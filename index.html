@@ -413,6 +413,63 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 @media (prefers-reduced-motion:reduce){.card,.meter i,.btn{transition:none}.pop,.plus{animation:none}}
 @media (max-height:640px){.stage{padding-top:30px}.btn{min-height:54px}.cheer .cat{width:44px;height:44px}}
 </style>
+<style id="cutCss">
+/* ---------- cut corner (立体を切ろう): its own full-screen layer, ids and classes start with "cut" ---------- */
+.cutV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cutV[hidden]{display:none!important}
+.cutIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.cutBar{display:flex;align-items:center;gap:8px;min-height:48px}
+.cutIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
+.cutIc svg{width:24px;height:24px}
+.cutTitle{flex:1;font-weight:900;font-size:20px;white-space:nowrap;overflow:hidden}
+.cutZk{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:15px;padding:0 14px;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--deep);flex:none}
+.cutZk small{font-size:13px;font-weight:700;color:#5d6884}
+.cutZk:active,.cutB:active{transform:translateY(2px)}
+.cutSol{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(0,0,0,.16);border-radius:16px;padding:5px;margin:8px 0 8px}
+.cutSol button{min-height:44px;border-radius:12px;font-weight:900;font-size:15px;white-space:nowrap;color:#fff;padding:0 2px}
+.cutSol button[aria-pressed=true]{background:#fff;color:var(--btn)}
+.cutStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.17),rgba(255,255,255,.05) 62%,rgba(0,0,0,.06))}
+.cutStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.cutRule{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(10,18,54,.62);color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:5px 14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.cutRule.on{opacity:1}
+.cutRule i{font-style:normal;color:#ffe27a;margin-right:4px}
+.cutOdai{position:absolute;left:10px;top:10px;background:#fff;color:var(--btn);font-weight:900;font-size:14px;border-radius:12px;padding:4px 10px;pointer-events:none;box-shadow:0 3px 0 var(--deep)}
+.cutRule.on+.cutOdai{opacity:0}
+.cutCat{position:absolute;left:8px;bottom:-130px;width:110px;pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.3,1.25)}
+.cutCat img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #fff;display:block;box-shadow:0 4px 0 var(--deep)}
+.cutCat em{position:absolute;left:96px;top:6px;background:#fff;color:var(--btn);font-style:normal;font-weight:900;font-size:15px;border-radius:12px;padding:4px 10px;white-space:nowrap}
+.cutCat.on{transform:translateY(-142px)}
+.cutInfo{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:4px 2px 0;overflow:hidden}
+.cutMsg{flex:1;font-weight:700;font-size:15px;line-height:1.4;text-wrap:pretty}
+.cutMsg b{font-size:22px;line-height:1.25;font-weight:900;color:#ffe27a;margin-right:6px;white-space:nowrap}
+.cutMsg .cutNew{display:inline-block;background:#ff9db0;color:#5a1020;font-size:13px;font-weight:900;border-radius:8px;padding:1px 7px;margin-right:6px;vertical-align:3px}
+.cutMsg small{display:block;font-size:14px;opacity:.92}
+.cutHintB{flex:none;min-height:44px;border-radius:14px;border:2px solid rgba(255,255,255,.75);color:#fff;font-weight:900;font-size:15px;padding:0 12px}
+.cutDock{display:flex;gap:12px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+.cutB{flex:1;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 8px;transition:transform .08s}
+.cutB.main{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep)}
+.cutB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
+.cutB:disabled{opacity:.4}
+.cutSh{position:absolute;left:-16px;right:-16px;top:-10px;bottom:0;z-index:5;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
+.cutSh[hidden]{display:none!important}
+.cutShIn{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cutShTop{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cutShTop b{flex:1;font-size:20px;font-weight:900}
+.cutShTop .cutIc{background:var(--rule);color:var(--ink)}
+.cutShNote{margin:0 0 10px;font-weight:700;font-size:14px;color:var(--sub);line-height:1.5}
+.cutGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cutTile{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--rule);color:var(--ink);border-radius:14px;padding:8px 4px 6px;min-height:96px;font-weight:900;font-size:13px;line-height:1.25;text-align:center}
+.cutTile svg{width:46px;height:40px}
+.cutTile .cutLong{font-size:11.5px;letter-spacing:-.04em;white-space:nowrap}
+.cutTile small{font-weight:700;font-size:12px;color:var(--sub)}
+.cutTile.got{background:#ffe3ea;color:#18213a}
+.cutTile.got small{color:#7a3d4d}
+.cutTile.odai{outline:3px solid var(--red);outline-offset:-3px}
+.cutFact{margin:12px 0 0;font-weight:700;font-size:14px;line-height:1.55;color:var(--ink);background:var(--rule);border-radius:12px;padding:10px 12px}
+@media (prefers-color-scheme:dark){.cutTile.got{background:#5b3443;color:#f3f0e6}.cutTile.got small{color:#ffc9d6}.cutZk small{color:#5d6884}}
+.cutGo{display:flex;align-items:center;justify-content:center;gap:2px;min-height:46px;border-radius:12px;background:#ffe27a;color:#1d3cb4;font-weight:900;font-size:clamp(13px,3.9vw,16px);white-space:nowrap;padding:0 2px}
+.cutGo svg{width:22px;height:22px;flex:none}
+</style>
 </head>
 <body>
 <div class="app">
@@ -2487,6 +2544,1142 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   show('main');
   renderMain();
   bootData();
+}
+</script>
+<script id="cutJs">
+{
+/* ---------- cutting core: convex solids, plane cuts, shape names (no DOM) ---------- */
+const CUTCORE = (() => {
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len = a => Math.sqrt(dot(a, a));
+  const unit = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const EPS = 1e-7;
+
+  // Newell normal of a loop of points (not normalised)
+  const newell = P => {
+    const n = [0, 0, 0];
+    for (let i = 0; i < P.length; i++) {
+      const a = P[i], b = P[(i + 1) % P.length];
+      n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+    }
+    return n;
+  };
+  const centroid = P => { const c = [0, 0, 0]; for (const p of P) { c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; } return mul(c, 1 / P.length); };
+
+  /* A solid is { V: [[x,y,z]], F: [[vertex index, ...]] } with every face a convex loop.
+     build() merges equal points, drops repeated / straight-through corners, turns every
+     face outward and lists the edges with the two faces that meet there. */
+  const build = (faceLoops, size) => {
+    const tol = (size || 1) * 1e-7;
+    const V = [], keyOf = new Map();
+    const q = x => Math.round(x / (tol * 10));
+    const idx = p => {
+      const k = q(p[0]) + ',' + q(p[1]) + ',' + q(p[2]);
+      if (keyOf.has(k)) return keyOf.get(k);
+      for (let i = 0; i < V.length; i++) if (Math.abs(V[i][0] - p[0]) < tol * 20 && Math.abs(V[i][1] - p[1]) < tol * 20 && Math.abs(V[i][2] - p[2]) < tol * 20) { keyOf.set(k, i); return i; }
+      V.push([p[0], p[1], p[2]]); keyOf.set(k, V.length - 1); return V.length - 1;
+    };
+    const F = [];
+    for (const loop of faceLoops) {
+      let ids = loop.map(idx);
+      ids = ids.filter((v, i) => v !== ids[(i + 1) % ids.length]);
+      // drop corners that lie on the straight line of their neighbours
+      let changed = true;
+      while (changed && ids.length >= 3) {
+        changed = false;
+        for (let i = 0; i < ids.length; i++) {
+          const a = V[ids[(i + ids.length - 1) % ids.length]], b = V[ids[i]], c = V[ids[(i + 1) % ids.length]];
+          const cr = len(cross(sub(b, a), sub(c, b)));
+          if (cr <= tol * Math.max(1, len(sub(b, a)) * len(sub(c, b))) * 10) { ids.splice(i, 1); changed = true; break; }
+        }
+      }
+      if (ids.length < 3) continue;
+      const P = ids.map(i => V[i]);
+      if (len(newell(P)) < tol * 10) continue;
+      F.push(ids);
+    }
+    // keep only vertices that are used
+    const used = new Map(), V2 = [];
+    for (const f of F) for (const i of f) if (!used.has(i)) { used.set(i, V2.length); V2.push(V[i]); }
+    const F2 = F.map(f => f.map(i => used.get(i)));
+    const C = centroid(V2);
+    const faces = F2.map(f => {
+      let P = f.map(i => V2[i]);
+      let n = unit(newell(P));
+      if (dot(n, sub(centroid(P), C)) < 0) { f.reverse(); P = f.map(i => V2[i]); n = mul(n, -1); }
+      return { v: f, n, d: dot(n, P[0]) };
+    });
+    const em = new Map(), E = [];
+    faces.forEach((fc, fi) => {
+      const f = fc.v;
+      for (let i = 0; i < f.length; i++) {
+        const a = f[i], b = f[(i + 1) % f.length], k = a < b ? a + '-' + b : b + '-' + a;
+        if (em.has(k)) E[em.get(k)].f.push(fi);
+        else { em.set(k, E.length); E.push({ a: Math.min(a, b), b: Math.max(a, b), f: [fi] }); }
+      }
+    });
+    let R = 0;
+    for (const v of V2) R = Math.max(R, len(sub(v, C)));
+    return { V: V2, F: faces, E, C, R, size: size || R };
+  };
+
+  // ---- the solids (edge lengths chosen so that 1:2 points are whole numbers on the cube)
+  const prism = (base, h) => {
+    const n = base.length;
+    const bot = base.map(([x, z]) => [x, 0, z]), top = base.map(([x, z]) => [x, h, z]);
+    const loops = [bot.slice().reverse(), top];
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; loops.push([bot[i], bot[j], top[j], top[i]]); }
+    return loops;
+  };
+  const S3 = Math.sqrt(3);
+  const SOLIDS = {
+    cube: { name: '立方体', loops: () => prism([[0, 0], [6, 0], [6, 6], [0, 6]], 6) },
+    box: { name: '直方体', loops: () => prism([[0, 0], [8, 0], [8, 6], [0, 6]], 4) },
+    tri: { name: '三角柱', loops: () => prism([[0, 0], [6, 0], [3, 3 * S3]], 6) },
+    pyr: { name: '四角すい', loops: () => { const h = 6 / Math.SQRT2, b = [[0, 0, 0], [6, 0, 0], [6, 0, 6], [0, 0, 6]], t = [3, h, 3]; return [b.slice().reverse(), [b[0], b[1], t], [b[1], b[2], t], [b[2], b[3], t], [b[3], b[0], t]]; } }
+  };
+  const make = key => build(SOLIDS[key].loops(), 6);
+
+  /* points a child may pick: corners, edge middles, and the two points that split an edge 1:2 */
+  const points = S => {
+    const out = [];
+    S.V.forEach((p, i) => out.push({ p, kind: 'v', vi: i, ei: -1, t: 0 }));
+    S.E.forEach((e, i) => {
+      for (const t of [1 / 3, 1 / 2, 2 / 3]) out.push({ p: lerp(S.V[e.a], S.V[e.b], t), kind: t === 1 / 2 ? 'm' : 't', vi: -1, ei: i, t });
+    });
+    for (const pt of out) pt.faces = facesAt(S, pt.p);
+    return out;
+  };
+  // faces whose plane passes through p (for a convex solid that means p is on that face)
+  const facesAt = (S, p) => { const tol = S.size * 1e-6; const r = []; S.F.forEach((f, i) => { if (Math.abs(dot(f.n, p) - f.d) < tol) r.push(i); }); return r; };
+
+  /* plane through three picked points. err: 'line' (all on one straight line) / 'face' (no cut: all on one face) */
+  const planeOf = (S, a, b, c) => {
+    const n0 = cross(sub(b, a), sub(c, a));
+    const s = S.size;
+    if (len(n0) <= s * s * 1e-6) return { err: 'line' };
+    const n = unit(n0), d = dot(n, a);
+    let lo = Infinity, hi = -Infinity;
+    for (const v of S.V) { const x = dot(n, v) - d; lo = Math.min(lo, x); hi = Math.max(hi, x); }
+    if (hi <= s * 1e-6 || lo >= -s * 1e-6) return { err: 'face' };
+    return { n, d };
+  };
+
+  /* convex hull of points lying on a plane (normal n); returns them in counter-clockwise order seen from +n, no straight-through corners */
+  const hullOnPlane = (pts, n, tol) => {
+    const u = unit(Math.abs(n[0]) < .9 ? cross(n, [1, 0, 0]) : cross(n, [0, 1, 0])), w = cross(n, u);
+    const uniq = [];
+    for (const p of pts) if (!uniq.some(q => len(sub(p, q)) < tol)) uniq.push(p);
+    const Q = uniq.map(p => ({ p, x: dot(p, u), y: dot(p, w) })).sort((a, b) => a.x - b.x || a.y - b.y);
+    if (Q.length < 3) return Q.map(q => q.p);
+    const crs = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+    const ct = tol * tol * 10;
+    const lower = [], upper = [];
+    for (const q of Q) { while (lower.length >= 2 && crs(lower[lower.length - 2], lower[lower.length - 1], q) <= ct) lower.pop(); lower.push(q); }
+    for (let i = Q.length - 1; i >= 0; i--) { const q = Q[i]; while (upper.length >= 2 && crs(upper[upper.length - 2], upper[upper.length - 1], q) <= ct) upper.pop(); upper.push(q); }
+    upper.pop(); lower.pop();
+    return lower.concat(upper).map(q => q.p);
+  };
+
+  /* cut S by plane {n,d}: returns { pos, neg, cap } — pos is the side n points to; cap is the cut face (ordered, CCW seen from +n) */
+  const cut = (S, pl) => {
+    const tol = S.size * 1e-6;
+    const sd = p => dot(pl.n, p) - pl.d;
+    const posL = [], negL = [], capPts = [];
+    for (const f of S.F) {
+      const P = f.v.map(i => S.V[i]), s = P.map(sd);
+      const pp = [], nn = [];
+      for (let i = 0; i < P.length; i++) {
+        const j = (i + 1) % P.length, a = P[i], b = P[j], sa = s[i], sb = s[j];
+        if (sa >= -tol) pp.push(a);
+        if (sa <= tol) nn.push(a);
+        if (Math.abs(sa) <= tol) capPts.push(a);
+        if ((sa > tol && sb < -tol) || (sa < -tol && sb > tol)) {
+          const x = lerp(a, b, sa / (sa - sb));
+          pp.push(x); nn.push(x); capPts.push(x);
+        }
+      }
+      if (pp.length >= 3) posL.push(pp);
+      if (nn.length >= 3) negL.push(nn);
+    }
+    const cap = hullOnPlane(capPts, pl.n, tol);
+    if (cap.length < 3) return null;
+    const capRev = cap.slice().reverse();
+    const pos = build(posL.concat([capRev]), S.size);   // outward normal of the cap on the pos piece is -n
+    const neg = build(negL.concat([cap]), S.size);
+    return { pos, neg, cap };
+  };
+
+  const volume = S => {
+    let v = 0;
+    for (const f of S.F) { const P = f.v.map(i => S.V[i]); for (let i = 1; i + 1 < P.length; i++) v += dot(P[0], cross(P[i], P[i + 1])); }
+    return v / 6;
+  };
+
+  /* shape name of a flat convex polygon */
+  const KAN = ['', '', '', '三', '四', '五', '六', '七', '八', '九', '十'];
+  const classify = P0 => {
+    const n = P0.length;
+    const E = P0.map((p, i) => sub(P0[(i + 1) % n], p));
+    const L = E.map(e => dot(e, e));
+    const mx = Math.max(...L), tol = mx * 1e-6;
+    const eq = (a, b) => Math.abs(a - b) <= tol;
+    const allEq = L.every(l => eq(l, L[0]));
+    const par = (a, b) => len(cross(a, b)) <= Math.sqrt(dot(a, a) * dot(b, b)) * 1e-6;
+    const right = (a, b) => Math.abs(dot(a, b)) <= Math.sqrt(dot(a, a) * dot(b, b)) * 1e-6;
+    // interior angles as cosines between consecutive edges
+    const cosAt = i => { const a = mul(E[(i + n - 1) % n], -1), b = E[i]; return dot(a, b) / Math.sqrt(dot(a, a) * dot(b, b)); };
+    const angEq = () => { const c0 = cosAt(0); for (let i = 1; i < n; i++) if (Math.abs(cosAt(i) - c0) > 1e-6) return false; return true; };
+    if (n === 3) {
+      const [a, b, c] = L.slice().sort((x, y) => x - y);
+      const iso = eq(a, b) || eq(b, c);
+      if (allEq) return '正三角形';
+      if (Math.abs(a + b - c) <= tol * 3) return iso ? '直角二等辺三角形' : '直角三角形';
+      return iso ? '二等辺三角形' : '三角形';
+    }
+    if (n === 4) {
+      const p02 = par(E[0], E[2]), p13 = par(E[1], E[3]);
+      if (p02 && p13) {
+        const r = right(E[0], E[1]);
+        if (allEq && r) return '正方形';
+        if (r) return '長方形';
+        if (allEq) return 'ひし形';
+        return '平行四辺形';
+      }
+      if (p02 || p13) {
+        const legs = p02 ? [L[1], L[3]] : [L[0], L[2]];
+        return eq(legs[0], legs[1]) ? '等脚台形' : '台形';
+      }
+      return '四角形';
+    }
+    return (allEq && angEq() ? '正' : '') + (KAN[n] || n) + '角形';
+  };
+
+  /* how the cut lines are found, in the order a textbook draws them:
+       same — two known points on one face: join them
+       par  — a face opposite (parallel to) a face already drawn: draw the parallel line
+       ext  — stretch a drawn line and an edge outside the face; the crossing point is on the next face
+       free — nothing applies (none of the picked points share a face): just draw it
+     Returns strokes in drawing order: { kind, face, a, b, ref?, X?, from? } with a→b the drawn segment. */
+  const construct = (S, pl, cap, picks) => {
+    const tol = S.size * 1e-6;
+    const onFace = (p, fi) => Math.abs(dot(S.F[fi].n, p) - S.F[fi].d) < tol;
+    // the cut edge lying on each face
+    const segOf = new Map();
+    for (let i = 0; i < cap.length; i++) {
+      const a = cap[i], b = cap[(i + 1) % cap.length];
+      for (let fi = 0; fi < S.F.length; fi++) if (onFace(a, fi) && onFace(b, fi) && !segOf.has(fi)) { segOf.set(fi, [a, b]); break; }
+    }
+    // a cut edge that runs along an edge of the solid sits on two faces; count it once
+    const todo = new Set(segOf.keys());
+    const known = picks.map(p => p.slice());   // points on the surface that are already fixed
+    const same = (p, q) => len(sub(p, q)) < tol * 10;
+    const addKnown = p => { if (!known.some(q => same(p, q))) known.push(p); };
+    const knownOn = fi => known.filter(p => onFace(p, fi));
+    const done = new Map(); // face -> [a,b]
+    const strokes = [];
+    const finish = (fi, kind, extra) => {
+      const [p, q] = segOf.get(fi);
+      // draw from a point that was already known, toward the other end
+      const k = knownOn(fi);
+      let a = p, b = q;
+      if (!k.some(x => same(x, p)) && k.some(x => same(x, q))) { a = q; b = p; }
+      strokes.push(Object.assign({ kind, face: fi, a, b }, extra || {}));
+      done.set(fi, [a, b]); todo.delete(fi);
+      // a cut edge that lies along an edge of the solid also finishes the face on the other side
+      for (const fj of [...todo]) { const s2 = segOf.get(fj); if ((same(s2[0], p) && same(s2[1], q)) || (same(s2[0], q) && same(s2[1], p))) { done.set(fj, [a, b]); todo.delete(fj); } }
+      addKnown(p); addKnown(q);
+    };
+    const parallelFaces = (f1, f2) => len(cross(S.F[f1].n, S.F[f2].n)) < 1e-6;
+    let guard = 0;
+    while (todo.size && guard++ < 50) {
+      // 1) two known points on the same face
+      let hit = [...todo].find(fi => { const k = knownOn(fi); return k.length >= 2; });
+      if (hit !== undefined) { finish(hit, 'same'); continue; }
+      // 2) parallel to a drawn face, through a known point
+      hit = undefined; let ref = null;
+      for (const fi of todo) {
+        if (!knownOn(fi).length) continue;
+        for (const [gj, sg] of done) if (parallelFaces(fi, gj)) { hit = fi; ref = sg; break; }
+        if (hit !== undefined) break;
+      }
+      if (hit !== undefined) { finish(hit, 'par', { ref }); continue; }
+      // 3) stretch a drawn line and an edge of that face until they cross; the crossing is on the neighbour face
+      let best = null;
+      for (const [gj, sg] of done) {
+        const u = sub(sg[1], sg[0]);
+        const fv = S.F[gj].v;
+        for (let i = 0; i < fv.length; i++) {
+          const e1 = S.V[fv[i]], e2 = S.V[fv[(i + 1) % fv.length]], w = sub(e2, e1);
+          const den = cross(u, w), dd = dot(den, den);
+          if (dd < 1e-12 * dot(u, u) * dot(w, w)) continue;
+          const t = dot(cross(sub(e1, sg[0]), w), den) / dd; // position on the drawn line
+          const X = add(sg[0], mul(u, t));
+          const te = dot(sub(X, e1), w) / dot(w, w);       // position on the edge
+          if (te > -1e-6 && te < 1 + 1e-6) continue;       // crossing inside the edge: already a corner of the cut
+          const ek = fv[i] < fv[(i + 1) % fv.length] ? [fv[i], fv[(i + 1) % fv.length]] : [fv[(i + 1) % fv.length], fv[i]];
+          const edge = S.E.find(e => e.a === ek[0] && e.b === ek[1]);
+          if (!edge) continue;
+          const hj = edge.f.find(f => f !== gj);
+          if (hj === undefined || !todo.has(hj)) continue;
+          const kk = knownOn(hj).filter(p => !same(p, X));
+          if (!kk.length) continue;
+          const far = Math.min(Math.abs(te), Math.abs(te - 1));
+          if (!best || far < best.far) best = { hj, X, far, lineFrom: t < .5 ? sg[0] : sg[1], edgeFrom: te < 0 ? e1 : e2, via: kk[0] };
+        }
+      }
+      if (best) {
+        finish(best.hj, 'ext', { X: best.X, lineFrom: best.lineFrom, edgeFrom: best.edgeFrom, via: best.via });
+        continue;
+      }
+      // 4) nothing applies: draw the cut edge on a face that holds a picked point
+      hit = [...todo].find(fi => knownOn(fi).length);
+      if (hit === undefined) hit = [...todo][0];
+      finish(hit, 'free');
+    }
+    return strokes;
+  };
+
+  return { sub, add, mul, dot, cross, len, unit, lerp, build, make, points, facesAt, planeOf, cut, volume, classify, construct, hullOnPlane, SOLIDS };
+})();
+/* ---------- cut corner UI: pick 3 points, watch the cut lines run, the solid splits ---------- */
+{
+  const K = CUTCORE;
+  const { sub, add, mul, dot, cross, len, unit, lerp } = K;
+  const SKEY = 'tangocho-cut-v1';   // the only storage key this corner uses (shapes found so far, last solid)
+  const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+  const st = Object.assign({ v: 1, got: {}, solid: 'cube' }, loadSt());
+  if (!st.got || typeof st.got !== 'object') st.got = {};
+  if (!K.SOLIDS[st.solid]) st.solid = 'cube';
+  const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+  const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  const easeOut = u => 1 - Math.pow(1 - u, 3);
+  const springy = u => u >= 1 ? 1 : 1 - Math.exp(-5.5 * u) * Math.cos(8.5 * u);   // overshoots a little, then settles
+
+  /* ---------- words ---------- */
+  const ZUKAN = ['正三角形', '二等辺三角形', '直角二等辺三角形', '直角三角形', '三角形', '正方形', '長方形', 'ひし形', '平行四辺形', '等脚台形', '台形', '四角形', '五角形', '六角形', '正六角形'];
+  const DESC = {
+    '正三角形': '3つの辺の長さが同じ', '二等辺三角形': '2つの辺の長さが同じ', '直角二等辺三角形': '直角があって、2つの辺が同じ長さ',
+    '直角三角形': '直角が1つある', '三角形': '3つの辺の長さがみんなちがう', '正方形': '4つの辺が同じで、角はみんな直角',
+    '長方形': '4つの角がみんな直角', 'ひし形': '4つの辺の長さが同じ', '平行四辺形': '向かい合う辺が2組とも平行',
+    '等脚台形': '1組の辺が平行で、ななめの2辺が同じ長さ', '台形': '向かい合う辺が1組だけ平行', '四角形': '平行な辺がない四角形',
+    '正六角形': '6つの辺と6つの角がみんな同じ'
+  };
+  const descOf = nm => DESC[nm] || (/角形$/.test(nm) ? '頂点が' + ({ '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 }[nm.replace(/^正/, '')[0]] || '') + 'つ' : '');
+  // a simple three-point cut for every name (found by trying every choice; checked by the tests)
+  const HINT = {"長方形":["cube",[[0,0,6],[6,0,6],[0,6,0]]],"正三角形":["cube",[[0,0,6],[6,0,0],[0,6,0]]],"等脚台形":["cube",[[0,0,6],[6,0,0],[3,6,6]]],"二等辺三角形":["cube",[[0,0,6],[6,0,0],[0,3,0]]],"平行四辺形":["cube",[[0,0,6],[6,6,0],[4,0,0]]],"ひし形":["cube",[[0,0,6],[6,6,0],[3,0,0]]],"五角形":["cube",[[0,0,6],[3,0,0],[6,6,3]]],"台形":["cube",[[0,0,6],[3,0,0],[0,6,3]]],"三角形":["cube",[[0,0,6],[4,0,0],[0,3,0]]],"六角形":["cube",[[4,0,0],[6,0,3],[3,6,6]]],"正方形":["cube",[[3,0,0],[3,0,6],[3,6,6]]],"正六角形":["cube",[[3,0,0],[6,0,3],[3,6,6]]],"直角三角形":["tri",[[3,0,5.196152],[0,6,0],[3,0,0]]],"四角形":["tri",[[3,0,5.196152],[4.5,6,2.598076],[0,3,0]]],"直角二等辺三角形":["pyr",[[0,0,6],[6,0,0],[3,4.242641,3]]]};
+  // the demo shows a classic cut of the solid on screen, a different one each time
+  const DEMO = { cube: ['正六角形', 'ひし形', '等脚台形', '正三角形', '五角形', '長方形'], box: [], tri: ['直角三角形', '四角形'], pyr: ['直角二等辺三角形'] };
+  const RULE = { same: ['①', '同じ面の2点をむすぶ'], par: ['②', '向かい合う面は平行に'], ext: ['③', '面の外へのばして交わる点'] };
+  // little pictures for the shape book (x,y in a 46x40 box)
+  const ICON = {
+    '正三角形': [[23, 4], [43, 37], [3, 37]], '二等辺三角形': [[23, 3], [36, 37], [10, 37]], '直角二等辺三角形': [[6, 4], [40, 37], [6, 37]],
+    '直角三角形': [[6, 6], [42, 37], [6, 37]], '三角形': [[14, 5], [44, 37], [2, 30]], '正方形': [[8, 3], [42, 3], [42, 37], [8, 37]],
+    '長方形': [[2, 9], [44, 9], [44, 33], [2, 33]], 'ひし形': [[23, 2], [42, 20], [23, 38], [4, 20]], '平行四辺形': [[12, 7], [44, 7], [34, 33], [2, 33]],
+    '等脚台形': [[13, 7], [33, 7], [44, 33], [2, 33]], '台形': [[4, 7], [26, 7], [44, 33], [4, 33]], '四角形': [[9, 4], [40, 12], [34, 36], [3, 28]],
+    '五角形': [[20, 3], [43, 14], [36, 37], [7, 34], [3, 13]], '六角形': [[13, 3], [36, 6], [44, 22], [33, 37], [10, 35], [2, 18]],
+    '正六角形': [[12, 3], [34, 3], [45, 20], [34, 37], [12, 37], [1, 20]]
+  };
+
+  /* ---------- the layer (made here, so the page markup does not change) ---------- */
+  const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  const CUBE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7z" fill="#fff" stroke="#1d3cb4" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 7l9 4.5L21 7M12 11.5V21.5" fill="none" stroke="#1d3cb4" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.2 8.1 12 4.6l6.8 3.5L12 15.2z" fill="#ff8fa8" stroke="#e8476a" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  const root = document.createElement('section');
+  root.className = 'cutV'; root.id = 'cutView'; root.hidden = true;
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', '立体を切ろう');
+  root.innerHTML =
+    '<div class="cutIn">' +
+      '<div class="cutBar"><button class="cutIc" id="cutX" aria-label="もどる">×</button><b class="cutTitle">立体を切ろう</b>' +
+        '<button class="cutZk" id="cutZk">ずかん<small id="cutZkN"></small></button><button class="cutIc" id="cutMu"></button></div>' +
+      '<div class="cutSol" id="cutSol" role="group" aria-label="立体をえらぶ">' +
+        Object.keys(K.SOLIDS).map(k => '<button data-s="' + k + '" aria-pressed="false">' + K.SOLIDS[k].name + '</button>').join('') + '</div>' +
+      '<div class="cutStage" id="cutStage"><canvas id="cutCv"></canvas><div class="cutRule" id="cutRule"></div><div class="cutOdai" id="cutOdai" hidden></div>' +
+        '<div class="cutCat" id="cutCat" aria-hidden="true"></div></div>' +
+      '<div class="cutInfo"><p class="cutMsg" id="cutMsg" role="status" aria-live="polite"></p><button class="cutHintB" id="cutHintB" hidden>ヒント</button></div>' +
+      '<div class="cutDock"><button class="cutB ghost" id="cutL"></button><button class="cutB main" id="cutR">もう1回</button></div>' +
+      '<div class="cutSh" id="cutSh" hidden><div class="cutShIn" id="cutShIn"></div></div>' +
+    '</div>';
+  document.body.appendChild(root);
+  const $c = id => document.getElementById(id);
+  const cv = $c('cutCv'), stage = $c('cutStage');
+  const g = cv.getContext('2d');
+
+  /* ---------- sound: made in the page, follows the app's mute switch ---------- */
+  let lmute = false;   // only used when the page has no mute switch (the test page)
+  const muted = () => { const m = document.getElementById('mute'); return m ? m.getAttribute('aria-pressed') === 'false' : lmute; };
+  let actx = null, noiseBuf = null;
+  const ac = () => {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  };
+  const tone = (a, t, f, d, type, vol, f2) => {
+    const o = a.createOscillator(), gn = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .008); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + d + .03);
+  };
+  const noise = (a, t, d, f1, f2, vol, q) => {
+    if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate * .5, a.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const s = a.createBufferSource(), bp = a.createBiquadFilter(), gn = a.createGain();
+    s.buffer = noiseBuf; bp.type = 'bandpass'; bp.Q.value = q || 1.2;
+    bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + d);
+    gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .01); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+    s.connect(bp); bp.connect(gn); gn.connect(a.destination); s.start(t); s.stop(t + d + .02);
+  };
+  const sfx = kind => {
+    if (muted()) return;
+    try {
+      const a = ac(); if (!a) return;
+      const t = a.currentTime + .005;
+      if (kind === 'p1') tone(a, t, 784, .14, 'triangle', .16);
+      else if (kind === 'p2') tone(a, t, 988, .14, 'triangle', .16);
+      else if (kind === 'p3') tone(a, t, 1175, .16, 'triangle', .17);
+      else if (kind === 'un') tone(a, t, 620, .1, 'sine', .1, 440);
+      else if (kind === 'bad') { tone(a, t, 440, .16, 'sine', .13, 400); tone(a, t + .15, 330, .26, 'sine', .13, 300); }
+      else if (kind === 'tick') tone(a, t, 2200, .035, 'sine', .05);
+      else if (kind === 'slice') { noise(a, t, .16, 900, 7500, .42, 1.6); tone(a, t + .02, 2900, .3, 'sine', .07, 2500); tone(a, t, 180, .09, 'triangle', .14, 90); }
+      else if (kind === 'thud') { tone(a, t, 120, .2, 'sine', .3, 62); noise(a, t, .09, 500, 160, .12, .8); }
+      else if (kind === 'soft') { tone(a, t, 100, .14, 'sine', .16, 70); }
+      else if (kind === 'swish') noise(a, t, .22, 2400, 600, .14, .9);
+      else if (kind === 'new') [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(a, t + i * .09, f, i === 3 ? .4 : .14, 'triangle', .13));
+      else if (kind === 'pop') tone(a, t, 520, .12, 'sine', .12, 880);
+    } catch (e) {}
+  };
+  const renderMute = () => { const m = muted(); $c('cutMu').innerHTML = m ? SPK_OFF : SPK_ON; $c('cutMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
+
+  /* ---------- colours from the page's own variables (light and dark) ---------- */
+  let COL = {};
+  const readColors = () => {
+    const cs = getComputedStyle(document.documentElement);
+    const v = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
+    const dark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    COL = {
+      dark, paper: v('--paper', '#fffdf7'), ink: v('--ink', '#18213a'), red: v('--red', '#d83a22'),
+      cap: '#ff8fa8', capLine: dark ? '#ffb3c4' : '#e0406a', capOld: dark ? '#8a5368' : '#ffd0db',
+      glow: '#ffe27a', shade: dark ? '0,0,0' : '20,30,70', dot: dark ? '#f3f0e6' : '#18213a'
+    };
+  };
+
+  /* ---------- state ---------- */
+  let W = 300, H = 300, DPR = 1;
+  let yaw = -.62, pitch = .44;           // camera turn (radians)
+  let vyaw = 0, vpitch = 0;              // fling speed
+  let solidKey = st.solid;
+  let main = null, tray = null;          // pieces: { S, caps:[{n,d}], o:[x,y], s, tilt, fade }
+  let pts = [], picks = [];              // candidate points of the main piece, indices of picked ones
+  let A = null;                          // running cut animation
+  let SW = null;                         // running swap / reset animation
+  let bad = null;                        // a cut that could not be made (flash)
+  let hintPts = null, hintT = 0;         // glowing hint points
+  let demo = null;                       // the demo picks one point at a time
+  let last = null;                       // the last cut, for the slow replay
+  let result = null;                     // { name, isNew, clear }
+  let odai = null;                       // the shape asked for in the book
+  let sparks = [], confetti = [];
+  let press = -1;                        // point under the finger
+  let open = false, raf = 0;
+  let shakeT = 0;
+  let pristine = true;                   // nothing cut and nothing picked since the solid was set
+  let dim = false;                       // points drawn faintly right after a cut
+
+  const mkPiece = (S, caps) => ({ S, caps: caps || [], o: [W / 2, H / 2], s: 1, tilt: 0, fade: 1 });
+  const fitS = (S, k) => k * Math.min(W, H) / S.R;
+  const trayR = () => Math.round(Math.min(W, H) * .16);
+  const trayC = () => [W - trayR() - 10, H - trayR() - 10];
+  const mainTarget = () => ({ o: [W / 2, H / 2 - (tray ? Math.min(W, H) * .03 : 0)], s: fitS(main.S, tray ? .37 : .42) });
+  const trayTarget = () => ({ o: trayC(), s: trayR() * .78 / tray.S.R });
+  const place = () => { if (main) { const t = mainTarget(); main.o = t.o; main.s = t.s; } if (tray) { const t = trayTarget(); tray.o = t.o; tray.s = t.s; } };
+  const setPts = () => { pts = main ? K.points(main.S) : []; picks = []; press = -1; };
+
+  // camera: R = turn up/down (pitch) after turning around (yaw); z points to the viewer
+  const camR = (yw, pt) => {
+    const cy = Math.cos(yw), sy = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt);
+    return v => { const x = cy * v[0] + sy * v[2], z = -sy * v[0] + cy * v[2], y = v[1]; return [x, cp * y - sp * z, sp * y + cp * z]; };
+  };
+  const viewDir = (yw, pt) => [-Math.sin(yw) * Math.cos(pt), Math.sin(pt), Math.cos(yw) * Math.cos(pt)];
+  const camFor = (w, yw0) => {
+    const pt = Math.asin(clamp(w[1], -.985, .985));
+    let yw = Math.atan2(-w[0], w[2]);
+    while (yw - yw0 > Math.PI) yw -= 2 * Math.PI;
+    while (yw - yw0 < -Math.PI) yw += 2 * Math.PI;
+    return { yaw: yw, pitch: clamp(pt, -1.39, 1.39) };
+  };
+  // screen position of a point of piece P
+  const proj = (R, P, v, tilt) => {
+    const q = R(sub(v, P.S.C));
+    let x = q[0] * P.s, y = -q[1] * P.s;
+    if (tilt) { const c = Math.cos(tilt), s = Math.sin(tilt); const x2 = c * x - s * y; y = s * x + c * y; x = x2; }
+    return [P.o[0] + x, P.o[1] + y, q[2]];
+  };
+  const isCap = (P, f) => P.caps.findIndex(c => Math.abs(dot(c.n, f.n) - 1) < 1e-6 && Math.abs(c.d - f.d) < P.S.size * 1e-5);
+
+  /* ---------- drawing ---------- */
+  const path = Q => { g.beginPath(); g.moveTo(Q[0][0], Q[0][1]); for (let i = 1; i < Q.length; i++) g.lineTo(Q[i][0], Q[i][1]); g.closePath(); };
+  const LIGHT = unit([-.45, .75, .55]);
+  const drawPiece = (R, P, opt) => {
+    const S = P.S, tilt = P.tilt || 0;
+    g.globalAlpha = P.fade == null ? 1 : P.fade;
+    const Pv = S.V.map(v => proj(R, P, v, tilt));
+    const fn = S.F.map(f => R(f.n));
+    const front = fn.map(n => n[2] > 1e-9);
+    const capOf = S.F.map(f => isCap(P, f));
+    const latest = P.caps.length - 1;
+    const flash = opt && opt.flash || 0;
+    // faces that look at us
+    S.F.forEach((f, i) => {
+      if (!front[i]) return;
+      const Q = f.v.map(k => Pv[k]);
+      path(Q);
+      const ci = capOf[i];
+      g.fillStyle = ci < 0 ? COL.paper : ci === latest ? COL.cap : COL.capOld;
+      g.fill();
+      const lam = clamp(dot(fn[i], LIGHT), 0, 1);
+      g.fillStyle = 'rgba(' + COL.shade + ',' + ((1 - lam) * (COL.dark ? .28 : .16)).toFixed(3) + ')';
+      g.fill();
+      if (ci === latest && flash > 0) { g.fillStyle = 'rgba(255,255,255,' + flash.toFixed(3) + ')'; g.fill(); }
+    });
+    // the newest cut face seen from behind, faintly
+    S.F.forEach((f, i) => {
+      if (front[i] || capOf[i] !== latest || latest < 0) return;
+      path(f.v.map(k => Pv[k]));
+      g.fillStyle = 'rgba(255,143,168,.26)'; g.fill();
+    });
+    // edges: hidden ones dashed, the rest solid
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    const capEdge = e => e.f.some(fi => capOf[fi] === latest && latest >= 0);
+    g.setLineDash([5, 5]); g.lineWidth = 1.5; g.strokeStyle = COL.ink; g.globalAlpha = (P.fade == null ? 1 : P.fade) * .42;
+    g.beginPath();
+    for (const e of S.E) if (!front[e.f[0]] && !front[e.f[1]]) { g.moveTo(Pv[e.a][0], Pv[e.a][1]); g.lineTo(Pv[e.b][0], Pv[e.b][1]); }
+    g.stroke();
+    g.setLineDash([]); g.globalAlpha = P.fade == null ? 1 : P.fade;
+    g.lineWidth = Math.max(1.6, Math.min(2.6, P.s * .1)); g.strokeStyle = COL.ink;
+    g.beginPath();
+    for (const e of S.E) if ((front[e.f[0]] || front[e.f[1]]) && !capEdge(e)) { g.moveTo(Pv[e.a][0], Pv[e.a][1]); g.lineTo(Pv[e.b][0], Pv[e.b][1]); }
+    g.stroke();
+    g.strokeStyle = COL.capLine; g.lineWidth += .6;
+    g.beginPath();
+    for (const e of S.E) if ((front[e.f[0]] || front[e.f[1]]) && capEdge(e)) { g.moveTo(Pv[e.a][0], Pv[e.a][1]); g.lineTo(Pv[e.b][0], Pv[e.b][1]); }
+    g.stroke();
+    g.globalAlpha = 1;
+    return { Pv, front };
+  };
+  const glowLine = (a, b, w) => {
+    g.lineCap = 'round';
+    g.strokeStyle = 'rgba(255,226,122,.38)'; g.lineWidth = (w || 1) * 11; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    g.strokeStyle = 'rgba(255,226,122,.85)'; g.lineWidth = (w || 1) * 5; g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = (w || 1) * 2.2; g.stroke();
+  };
+  const dashLine = (a, b, alpha) => {
+    g.setLineDash([6, 5]); g.lineCap = 'butt';
+    g.strokeStyle = 'rgba(255,226,122,' + (alpha == null ? .95 : alpha) + ')'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]);
+  };
+  const ring = (p, r, col, w) => { g.beginPath(); g.arc(p[0], p[1], r, 0, Math.PI * 2); g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
+  const disc = (p, r, col) => { g.beginPath(); g.arc(p[0], p[1], r, 0, Math.PI * 2); g.fillStyle = col; g.fill(); };
+
+  // candidate points and the picked ones
+  let popT = {};
+  const drawPoints = (R, now) => {
+    const front = main.S.F.map(f => R(f.n)[2] > 1e-9);
+    const sp = pts.map(pt => { const p = proj(R, main, pt.p, 0); p.vis = pt.faces.some(fi => front[fi]); return p; });
+    for (let i = 0; i < pts.length; i++) {
+      if (picks.includes(i)) continue;
+      const p = sp[i], k = pts[i].kind;
+      const r = k === 'v' ? 5.5 : k === 'm' ? 4.4 : 3.3;
+      if (p.vis) { g.globalAlpha = dim ? .35 : 1; disc(p, r + 1.6, COL.paper); disc(p, r, COL.dot); }
+      else { g.globalAlpha = dim ? .18 : .45; ring(p, r - .6, COL.dot, 1.4); }
+      g.globalAlpha = 1;
+    }
+    // two picks on one face: show the straight line they make
+    if (picks.length === 2) {
+      const a = pts[picks[0]], b = pts[picks[1]];
+      if (a.faces.some(f => b.faces.includes(f))) dashLine(sp[picks[0]], sp[picks[1]], .9);
+    }
+    if (press >= 0 && !picks.includes(press)) ring(sp[press], 15, 'rgba(255,255,255,.85)', 3);
+    if (hintPts && now - hintT < 4200) {
+      const ph = (now - hintT) / 420;
+      for (const i of hintPts) if (!picks.includes(i)) ring(sp[i], 11 + 5 * Math.abs(Math.sin(ph)), 'rgba(255,226,122,.95)', 3.5);
+    }
+    picks.forEach((i, n) => {
+      const p = sp[i];
+      const age = now - (popT[i] || 0);
+      const sc = age < 260 ? 1 + .55 * Math.sin(age / 260 * Math.PI) : 1;
+      disc(p, 11 * sc, '#fff'); disc(p, 8.6 * sc, COL.red);
+      g.fillStyle = '#fff'; g.font = '900 12px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(String(n + 1), p[0], p[1] + .5);
+      const k = pts[i].kind;
+      if (k !== 'v') {
+        const tag = k === 'm' ? 'まん中' : '1：2';
+        g.font = '900 13px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';
+        const tw = g.measureText(tag).width + 12, tx = clamp(p[0] + 16, 2, W - tw - 2), ty = clamp(p[1] - 26, 2, H - 22);
+        g.fillStyle = 'rgba(10,18,54,.7)'; g.beginPath(); g.roundRect ? g.roundRect(tx, ty, tw, 20, 8) : g.rect(tx, ty, tw, 20); g.fill();
+        g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(tag, tx + 6, ty + 10.5);
+      }
+    });
+    return sp;
+  };
+
+  const drawTrayBack = () => {
+    if (!tray) return;
+    const c = SW ? null : trayC();
+    if (!c) return;
+    g.beginPath(); g.arc(c[0], c[1], trayR() + 4, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(255,255,255,.12)'; g.fill();
+    g.setLineDash([4, 6]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; g.stroke(); g.setLineDash([]);
+  };
+
+  /* ---------- the cut animation ---------- */
+  const DUR = { same: 120, par: 190, ext: 330, free: 120 };
+  const startCut = (pl, slow, auto) => {
+    const P = main, S = P.S;
+    const r = K.cut(S, pl);
+    if (!r) { showBad('face', picks.slice()); return; }
+    const pickP = picks.map(i => pts[i].p);
+    const strokes = K.construct(S, pl, r.cap, pickP);
+    const k = slow ? 5 : 1;
+    let t = slow ? 250 : 0;
+    const seq = strokes.map(s => { const d = DUR[s.kind] * k; const o = { s, t0: t, d }; t += d + (slow ? 260 : 0); return o; });
+    if (!slow && t > 760) { const f = 760 / t; for (const o of seq) { o.t0 *= f; o.d *= f; } t = 760; }
+    if (reducedMo() && !slow) { for (const o of seq) { o.t0 = 0; o.d = 1; } t = 1; }
+    const vP = K.volume(r.pos), vN = K.volume(r.neg);
+    const pos = mkPiece(r.pos, P.caps.filter(c => r.pos.F.some(f => Math.abs(dot(c.n, f.n) - 1) < 1e-6 && Math.abs(c.d - f.d) < S.size * 1e-5)).concat([{ n: mul(pl.n, -1), d: -pl.d }]));
+    const neg = mkPiece(r.neg, P.caps.filter(c => r.neg.F.some(f => Math.abs(dot(c.n, f.n) - 1) < 1e-6 && Math.abs(c.d - f.d) < S.size * 1e-5)).concat([{ n: pl.n.slice(), d: pl.d }]));
+    const w0 = viewDir(yaw, pitch);
+    let stay;
+    if (Math.abs(vP - vN) > .02 * (vP + vN)) stay = vP > vN ? 'pos' : 'neg';
+    else {   // two equal halves: keep the one whose cut face looks at us, and rather up than down
+      const sc = n => dot(n, w0) + .6 * n[1];
+      stay = sc(mul(pl.n, -1)) >= sc(pl.n) ? 'pos' : 'neg';
+    }
+    const nc = stay === 'pos' ? mul(pl.n, -1) : pl.n;
+    const side = sub(w0, mul(nc, dot(w0, nc)));
+    const wt = unit(len(side) > 1e-3 ? add(nc, mul(unit(side), .3)) : add(nc, [0, .3, 0]));   // nearly face-on, so lengths on the cut face look true
+    const sl = slow ? 1.7 : 1;
+    const T = { trace: t, split: t + 430 * sl, moveA: t + 300 * sl, end: t + 300 * sl + 520 * sl };
+    last = { S, caps: P.caps.slice(), pl, picks: picks.slice(), yaw, pitch };
+    A = { t0: performance.now(), seq, T, r, pl, pos, neg, stay, name: K.classify(r.cap), S, P0: P, o0: P.o.slice(), s0: P.s, wt, oldTray: tray, slow, auto: !!auto, snapped: false, landed: false, ticked: -1 };
+    tray = null; hintPts = null; msgOver = null; result = null;
+    vyaw = vpitch = 0;
+    pristine = false;
+    setRule(null);
+    updUI();
+    kick();
+  };
+  // where each piece is at time t of the animation (centre o, scale s, tilt)
+  const splitPose = (R, piece, sign, u) => {
+    const D = A.S.R * .26;
+    const off = mul(A.pl.n, sign * D * springy(u));
+    const c = add(sub(piece.S.C, A.S.C), off);
+    const q = R(c);
+    return { o: [A.o0[0] + q[0] * A.s0, A.o0[1] - q[1] * A.s0], s: A.s0 };
+  };
+  const stepCut = now => {
+    const t = now - A.t0, T = A.T;
+    // rule caption follows the stroke being drawn
+    if (t < T.trace + (A.slow ? 700 : 320)) {
+      let k = null;
+      for (const o of A.seq) if (t >= o.t0 && RULE[o.s.kind]) k = o.s.kind;
+      setRule(k);
+      if (t < T.trace) A.seq.forEach((o, i) => { if (t >= o.t0 && A.ticked < i) { A.ticked = i; sfx('tick'); } });
+    } else setRule(null);
+    if (t >= T.end) { finishCut(); return false; }
+    if (!A.snapped && t >= T.trace) {
+      A.snapped = true; sfx('slice'); shakeT = now; makeSparks(now);
+      onResult(A.name, A.auto);
+    }
+    if (!A.landed && t >= T.trace + 170 * (A.slow ? 1.7 : 1)) { A.landed = true; sfx('thud'); }
+    return true;
+  };
+  const finishCut = () => {
+    if (!A) return;
+    if (!A.snapped) { A.snapped = true; sfx('slice'); onResult(A.name, A.auto); }
+    const keep = A.stay === 'pos' ? A.pos : A.neg, other = A.stay === 'pos' ? A.neg : A.pos;
+    const A0landed = A.landed;
+    if (!A.c0) A.cam1 = camFor(A.wt, yaw);
+    yaw = A.cam1.yaw; pitch = A.cam1.pitch;
+    main = keep; tray = other; main.tilt = 0; tray.tilt = 0; main.fade = tray.fade = 1;
+    A = null; setRule(null);
+    setPts(); place(); dim = true; updUI(); kick();
+    if (A0landed) sfx('soft');
+  };
+  const drawCut = now => {
+    const t = now - A.t0, T = A.T;
+    if (t < T.trace) {
+      const R = camR(yaw, pitch);
+      if (A.oldTray) { const ot = A.oldTray; ot.fade = clamp(1 - t / 220, 0, 1); if (ot.fade > 0) drawPiece(R, ot); }
+      drawPiece(R, A.P0);
+      const P = A.P0;
+      const pr = v => proj(R, P, v, 0);
+      // finished helper lines stay faint, finished strokes keep glowing
+      for (const o of A.seq) {
+        if (t < o.t0) break;
+        const u = clamp((t - o.t0) / o.d, 0, 1), s = o.s;
+        let a = pr(s.a), b = pr(s.b);
+        if (s.kind === 'ext') {
+          const X = pr(s.X), lf = pr(s.lineFrom), ef = pr(s.edgeFrom);
+          const u1 = clamp(u / .45, 0, 1);
+          dashLine(lf, lerp2(lf, X, u1), u >= 1 ? .55 : .95); dashLine(ef, lerp2(ef, X, u1), u >= 1 ? .55 : .95);
+          if (u > .4) { ring(X, 6 + (u < .55 ? 6 * (1 - (u - .4) / .15) : 0), '#fff', 2.5); }
+          if (len2(X, a) > len2(X, b)) { const tmp = a; a = b; b = tmp; }
+          const u2 = clamp((u - .55) / .45, 0, 1);
+          if (u2 > 0) { dashLine(X, lerp2(X, a, Math.min(1, u2 * 2)), u >= 1 ? .55 : .95); if (u2 > .5) glowLine(a, lerp2(a, b, (u2 - .5) * 2)); }
+        } else if (s.kind === 'par') {
+          const ra = pr(s.ref[0]), rb = pr(s.ref[1]);
+          if (u < 1) { const pulse = Math.sin(clamp(u / .4, 0, 1) * Math.PI); g.globalAlpha = .3 + .7 * pulse; glowLine(ra, rb, 1.25); g.globalAlpha = 1; }
+          const u2 = clamp((u - .35) / .65, 0, 1);
+          if (u2 > 0) glowLine(a, lerp2(a, b, u2));
+        } else glowLine(a, lerp2(a, b, u));
+      }
+      // the picked points stay on top
+      for (const i of picks) { const p = pr(pts[i].p); disc(p, 11, '#fff'); disc(p, 8.6, COL.red); }
+      return;
+    }
+    // split and move
+    const sl = A.slow ? 1.7 : 1;
+    const u = clamp((t - T.trace) / (430 * sl), 0, 1);
+    const v = ease(clamp((t - T.moveA) / (T.end - T.moveA), 0, 1));
+    if (!A.c0) { A.c0 = true; A.cam0 = { yaw, pitch }; A.cam1 = camFor(A.wt, yaw); }
+    const yw = A.cam0.yaw + (A.cam1.yaw - A.cam0.yaw) * v, pt = A.cam0.pitch + (A.cam1.pitch - A.cam0.pitch) * v;
+    yaw = yw; pitch = pt;
+    const R = camR(yaw, pitch);
+    const keep = A.stay === 'pos' ? A.pos : A.neg, other = A.stay === 'pos' ? A.neg : A.pos;
+    const kSign = A.stay === 'pos' ? 1 : -1;
+    const pk = splitPose(R, keep, kSign, u), po = splitPose(R, other, -kSign, u);
+    // targets after the move
+    const saveMain = main, saveTray = tray;
+    main = keep; tray = other;
+    const tk = mainTarget(), to = trayTarget();
+    main = saveMain; tray = saveTray;
+    keep.o = [pk.o[0] + (tk.o[0] - pk.o[0]) * v, pk.o[1] + (tk.o[1] - pk.o[1]) * v]; keep.s = pk.s + (tk.s - pk.s) * v;
+    other.o = [po.o[0] + (to.o[0] - po.o[0]) * v, po.o[1] + (to.o[1] - po.o[1]) * v]; other.s = po.s + (to.s - po.s) * v;
+    const wob = Math.sin(clamp(u, 0, 1) * Math.PI) * (1 - v);
+    keep.tilt = .05 * wob * kSign; other.tilt = -.11 * wob * kSign + .12 * Math.sin(v * Math.PI);
+    const flash = clamp(1 - (t - T.trace) / 260, 0, 1);
+    // the piece nearer to us is drawn last
+    const w = viewDir(yaw, pitch);
+    const posNear = dot(A.pl.n, w) > 0;
+    const order = v > .5 ? [keep, other] : (posNear ? [A.neg, A.pos] : [A.pos, A.neg]);
+    for (const P of order) drawPiece(R, P, { flash });
+    // the cut line keeps glowing for a moment
+    if (flash > 0) {
+      g.globalAlpha = flash;
+      for (const P of [A.pos, A.neg]) { const Q = A.r.cap.map(p => proj(R, P, p, P.tilt)); for (let i = 0; i < Q.length; i++) glowLine(Q[i], Q[(i + 1) % Q.length], .8); }
+      g.globalAlpha = 1;
+    }
+  };
+  const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const len2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+  const makeSparks = now => {
+    if (reducedMo()) return;
+    const R = camR(yaw, pitch);
+    const Q = A.r.cap.map(p => proj(R, A.P0, p, 0));
+    const cx = Q.reduce((s, q) => s + q[0], 0) / Q.length, cy = Q.reduce((s, q) => s + q[1], 0) / Q.length;
+    for (let i = 0; i < 26; i++) {
+      const e = Math.floor(Math.random() * Q.length), f = Math.random();
+      const p = lerp2(Q[e], Q[(e + 1) % Q.length], f);
+      const dx = p[0] - cx, dy = p[1] - cy, dl = Math.hypot(dx, dy) || 1, sp = 120 + Math.random() * 260;
+      sparks.push({ x: p[0], y: p[1], vx: dx / dl * sp + (Math.random() - .5) * 80, vy: dy / dl * sp + (Math.random() - .5) * 80, t0: now, life: 260 + Math.random() * 220 });
+    }
+  };
+  const drawSparks = now => {
+    sparks = sparks.filter(s => now - s.t0 < s.life);
+    g.lineCap = 'round';
+    for (const s of sparks) {
+      const a = (now - s.t0) / 1000, k = 1 - (now - s.t0) / s.life;
+      const x = s.x + s.vx * a, y = s.y + s.vy * a + 260 * a * a;
+      g.strokeStyle = 'rgba(255,240,170,' + k.toFixed(3) + ')'; g.lineWidth = 2.4;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x - s.vx * .03, y - s.vy * .03); g.stroke();
+    }
+    return sparks.length > 0;
+  };
+  const makeConfetti = (now, n) => {
+    if (reducedMo()) n = Math.min(n, 10);
+    const cols = ['#ff8fa8', '#ffe27a', '#ffffff', '#9fd4ff', '#ffb15c'];
+    for (let i = 0; i < n; i++) confetti.push({ x: W * (.2 + .6 * Math.random()), y: H * .45, vx: (Math.random() - .5) * 420, vy: -260 - Math.random() * 380, r: 5 + Math.random() * 6, k: 3 + Math.floor(Math.random() * 4), rot: Math.random() * 6, vr: (Math.random() - .5) * 12, c: cols[i % cols.length], t0: now, life: 1100 + Math.random() * 500 });
+  };
+  const drawConfetti = now => {
+    confetti = confetti.filter(c => now - c.t0 < c.life);
+    for (const c of confetti) {
+      const a = (now - c.t0) / 1000, k = clamp((c.life - (now - c.t0)) / 300, 0, 1);
+      const x = c.x + c.vx * a, y = c.y + c.vy * a + 700 * a * a, rot = c.rot + c.vr * a;
+      g.globalAlpha = k; g.fillStyle = c.c; g.beginPath();
+      for (let j = 0; j < c.k; j++) { const an = rot + j * 2 * Math.PI / c.k; const px = x + Math.cos(an) * c.r, py = y + Math.sin(an) * c.r; j ? g.lineTo(px, py) : g.moveTo(px, py); }
+      g.closePath(); g.fill();
+    }
+    g.globalAlpha = 1;
+    return confetti.length > 0;
+  };
+
+  /* ---------- results, the shape book, the request ---------- */
+  const zukanCount = () => ZUKAN.filter(n => st.got[n]).length;
+  const onResult = (name, auto) => {
+    const isNew = !auto && !st.got[name];
+    if (!auto) { st.got[name] = (st.got[name] || 0) + 1; saveSt(); }
+    const clear = !auto && odai && odai === name;
+    result = { name, isNew, clear };
+    if (clear) odai = null;
+    if (isNew || clear) { setTimeout(() => { sfx('new'); makeConfetti(performance.now(), clear ? 70 : 40); catPop(clear ? 'お題クリア！' : 'はじめて！'); kick(); }, 380); }
+    updUI();
+  };
+  let catTimer = 0;
+  const catPop = word => {
+    const img = document.querySelector('#headCat img.photo');
+    const el = $c('cutCat');
+    if (!img || reducedMo()) return;
+    el.innerHTML = '<img src="' + img.getAttribute('src') + '" alt=""><em>' + word + '</em>';
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    clearTimeout(catTimer); catTimer = setTimeout(() => el.classList.remove('on'), 1700);
+  };
+  const svgIcon = (nm, on) => {
+    const P = ICON[nm]; if (!P) return '';
+    return '<svg viewBox="0 0 46 40" aria-hidden="true"><path d="M' + P.map(p => p.join(' ')).join('L') + 'z" fill="' + (on ? '#ff8fa8' : 'none') + '" stroke="' + (on ? '#e0406a' : 'currentColor') + '" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="' + (on ? '' : '4 3') + '" opacity="' + (on ? 1 : .55) + '"/></svg>';
+  };
+  const openBook = () => {
+    const extra = Object.keys(st.got).filter(n => !ZUKAN.includes(n));
+    const tile = nm => { const c = st.got[nm] || 0; return '<button class="cutTile' + (c ? ' got' : '') + (odai === nm ? ' odai' : '') + '" data-nm="' + nm + '">' + svgIcon(nm, c > 0) + '<span' + (nm.length > 6 ? ' class="cutLong"' : '') + '>' + nm + '</span><small>' + (c ? c + '回' : 'まだ') + '</small></button>'; };
+    $c('cutShIn').innerHTML =
+      '<div class="cutShTop"><b>切り口ずかん　' + zukanCount() + '／' + ZUKAN.length + '</b><button class="cutIc" id="cutShX" aria-label="とじる">×</button></div>' +
+      '<p class="cutShNote">まだの形をタップすると、お題になるよ。</p>' +
+      '<div class="cutGrid">' + ZUKAN.map(tile).join('') + extra.map(nm => '<button class="cutTile got" data-nm="' + nm + '" disabled><span>' + nm + '</span><small>' + st.got[nm] + '回</small></button>').join('') + '</div>' +
+      '<p class="cutFact">立方体を切っても、直角三角形と正五角形はできないよ。三角柱や四角すいでは、どうかな？</p>';
+    $c('cutSh').hidden = false;
+  };
+  const closeBook = () => { $c('cutSh').hidden = true; };
+
+  /* ---------- words under the stage and the buttons ---------- */
+  const RULE_EL = $c('cutRule');
+  let ruleNow = null;
+  const setRule = kind => {
+    if (kind === ruleNow) return;
+    ruleNow = kind;
+    if (kind && RULE[kind]) { RULE_EL.innerHTML = '<i>' + RULE[kind][0] + '</i>' + RULE[kind][1]; RULE_EL.classList.add('on'); }
+    else RULE_EL.classList.remove('on');
+  };
+  let msgOver = null;   // a short message that replaces the usual one (e.g. a cut that cannot be made)
+  const updUI = () => {
+    for (const b of $c('cutSol').children) b.setAttribute('aria-pressed', String(b.dataset.s === solidKey));
+    $c('cutZkN').textContent = zukanCount() + '／' + ZUKAN.length;
+    const od = $c('cutOdai');
+    od.hidden = !odai; if (odai) od.textContent = 'お題：' + odai;
+    let m;
+    if (msgOver) m = msgOver;
+    else if (A || (result && !picks.length)) {
+      const r = result;
+      m = r ? (r.clear ? '<span class="cutNew">お題クリア</span>' : r.isNew ? '<span class="cutNew">はじめて</span>' : '') + '<b>' + r.name + '</b><small>' + descOf(r.name) + '</small>' : '';
+    } else if (demo) m = 'お手本：点を3つえらぶと…';
+    else if (picks.length === 0) m = odai ? '3つの点をえらんで<small>' + odai + 'を作ってみよう</small>' : (tray ? '続けて切れるよ<small>右下の切れはしをタップで入れかえ</small>' : '切りたい点を3つタップしてね<small>指でなぞると回るよ</small>');
+    else if (picks.length === 1) m = 'あと2つ';
+    else m = 'あと1つ<small>3つめで切れるよ</small>';
+    $c('cutMsg').innerHTML = m;
+    $c('cutHintB').hidden = !(odai && !A && !demo);
+    const L = $c('cutL'), Rb = $c('cutR');
+    if (picks.length && !A && !demo) { L.textContent = '1つもどす'; L.dataset.act = 'undo'; L.disabled = false; }
+    else if (last && !pristine) { L.textContent = 'ゆっくり見る'; L.dataset.act = 'slow'; L.disabled = !!(A || demo); }
+    else { L.textContent = 'お手本'; L.dataset.act = 'demo'; L.disabled = !!(A || demo); }
+    Rb.disabled = pristine && !picks.length && !A;
+    renderMute();
+  };
+
+  /* ---------- actions ---------- */
+  const setSolid = (key, keepCam) => {
+    solidKey = key; st.solid = key; saveSt();
+    main = mkPiece(K.make(key)); tray = null; A = null; demo = null; bad = null; last = null; result = null; msgOver = null;
+    if (!keepCam) { yaw = -.62; pitch = .44; }
+    setPts(); place(); pristine = true; setRule(null);
+    SW = { t0: performance.now(), kind: 'pop' };
+    updUI(); kick();
+  };
+  const tryCut = () => {
+    const [a, b, c] = picks.map(i => pts[i].p);
+    const pl = K.planeOf(main.S, a, b, c);
+    if (pl.err) { showBad(pl.err, picks.slice()); return; }
+    startCut(pl, false);
+  };
+  const showBad = (kind, which) => {
+    bad = { t0: performance.now(), kind, pts: which.map(i => pts[i].p), face: kind === 'face' ? pts[which[0]].faces.find(f => pts[which[1]].faces.includes(f) && pts[which[2]].faces.includes(f)) : -1 };
+    sfx('bad');
+    picks.pop();
+    msgOver = kind === 'line' ? '3つの点が一直線だと、切る面が決まらないよ<small>3つめをちがう点にしてね</small>' : '3つとも同じ面の上だと、切れないよ<small>ほかの面の点もえらんでね</small>';
+    updUI(); kick();
+  };
+  const drawBad = (R, now) => {
+    const u = (now - bad.t0) / 1400;
+    if (u >= 1) { bad = null; return false; }
+    const k = u < .7 ? 1 : 1 - (u - .7) / .3;
+    if (bad.face >= 0) { const f = main.S.F[bad.face]; path(f.v.map(i => proj(R, main, main.S.V[i], 0))); g.fillStyle = 'rgba(255,122,99,' + (.35 * k).toFixed(3) + ')'; g.fill(); }
+    const Q = bad.pts.map(p => proj(R, main, p, 0));
+    if (bad.kind === 'line') {
+      const a = Q.reduce((m, q) => (q[0] + q[1] < m[0] + m[1] ? q : m)), b = Q.reduce((m, q) => (q[0] + q[1] > m[0] + m[1] ? q : m));
+      const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1]) || 1;
+      g.setLineDash([7, 6]); g.strokeStyle = 'rgba(255,122,99,' + k.toFixed(3) + ')'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(a[0] - d[0] / l * 30, a[1] - d[1] / l * 30); g.lineTo(b[0] + d[0] / l * 30, b[1] + d[1] / l * 30); g.stroke(); g.setLineDash([]);
+    }
+    const shake = u < .3 ? Math.sin(u * 60) * 3 * (1 - u / .3) : 0;
+    for (const q of Q) { g.globalAlpha = k; disc([q[0] + shake, q[1]], 10, '#fff'); disc([q[0] + shake, q[1]], 7.5, '#ff7a63'); g.globalAlpha = 1; }
+    return true;
+  };
+  const pick = i => {
+    if (picks.includes(i)) { picks.splice(picks.indexOf(i), 1); sfx('un'); msgOver = null; updUI(); kick(); return; }
+    if (picks.length >= 3) return;
+    picks.push(i); popT[i] = performance.now(); pristine = false; msgOver = null;
+    if (picks.length === 1) result = null;
+    sfx('p' + picks.length);
+    if (picks.length === 3) tryCut();
+    updUI(); kick();
+  };
+  const undo = () => { if (!picks.length) return; picks.pop(); sfx('un'); msgOver = null; updUI(); kick(); };
+  const slowReplay = () => {
+    if (!last || A) return;
+    const L = last;
+    main = mkPiece(L.S, L.caps); tray = null; yaw = L.yaw; pitch = L.pitch; place();
+    pts = K.points(main.S); picks = L.picks.slice(); press = -1;
+    startCut(L.pl, true, true);
+  };
+  const findPts = coords => coords.map(c => pts.findIndex(p => Math.abs(p.p[0] - c[0]) < 1e-3 && Math.abs(p.p[1] - c[1]) < 1e-3 && Math.abs(p.p[2] - c[2]) < 1e-3));
+  const startDemo = () => {
+    if (A || demo) return;
+    const list = DEMO[solidKey] && DEMO[solidKey].length ? DEMO[solidKey] : Object.keys(HINT).filter(n => HINT[n][0] === solidKey);
+    let idx = [];
+    if (list.length) {
+      st.demoN = ((st.demoN || 0) + 1) % 1000; saveSt();
+      const nm = list[st.demoN % list.length];
+      if (HINT[nm] && HINT[nm][0] === solidKey) idx = findPts(HINT[nm][1]);
+    }
+    if (idx.length !== 3 || idx.includes(-1)) {
+      // any three points that cut (for solids without a listed example)
+      for (let tries = 0; tries < 400; tries++) {
+        const c = [0, 0, 0].map(() => Math.floor(Math.random() * pts.length));
+        if (new Set(c).size < 3) continue;
+        const pl = K.planeOf(main.S, pts[c[0]].p, pts[c[1]].p, pts[c[2]].p);
+        if (!pl.err) { idx = c; break; }
+      }
+    }
+    picks = []; result = null; msgOver = null;
+    demo = { t0: performance.now(), idx, n: 0 };
+    updUI(); kick();
+  };
+  const stepDemo = now => {
+    const t = now - demo.t0;
+    while (demo.n < 3 && t >= 350 + demo.n * 480) { const i = demo.idx[demo.n++]; picks.push(i); popT[i] = now; sfx('p' + picks.length); }
+    if (demo.n >= 3 && t >= 350 + 3 * 480 + 200) {
+      demo = null;
+      const [a, b, c] = picks.map(i => pts[i].p);
+      const pl = K.planeOf(main.S, a, b, c);
+      if (pl.err) { picks = []; updUI(); return; }
+      startCut(pl, true, true);
+    }
+    return true;
+  };
+  const showHint = () => {
+    if (!odai || !HINT[odai]) return;
+    const [key, coords] = HINT[odai];
+    if (key !== solidKey || main.S !== null && (main.caps.length || tray)) setSolid(key, true);
+    picks = [];
+    const idx = findPts(coords);
+    if (idx.includes(-1)) return;
+    hintPts = idx; hintT = performance.now();
+    msgOver = '光っている3つの点をえらんでみてね';
+    updUI(); kick();
+  };
+  const swap = () => {
+    if (!tray || A) return;
+    const m = main, t = tray;
+    SW = { t0: performance.now(), kind: 'swap', m, t, mo: m.o.slice(), ms: m.s, to: t.o.slice(), ts: t.s };
+    main = t; tray = m; setPts(); result = null; msgOver = null;
+    sfx('swish'); updUI(); kick();
+  };
+  const stepSwap = now => {
+    const u = clamp((now - SW.t0) / (SW.kind === 'pop' ? 260 : 380), 0, 1);
+    if (SW.kind === 'pop') { const tg = mainTarget(); main.o = tg.o; main.s = tg.s * (.82 + .18 * springy(u)); }
+    else {
+      const v = ease(u), tm = trayTarget(), tk = mainTarget();
+      // old main shrinks into the tray, the old tray grows into the middle
+      SW.m.o = [SW.mo[0] + (tm.o[0] - SW.mo[0]) * v, SW.mo[1] + (tm.o[1] - SW.mo[1]) * v]; SW.m.s = SW.ms + (tm.s - SW.ms) * v;
+      SW.t.o = [SW.to[0] + (tk.o[0] - SW.to[0]) * v, SW.to[1] + (tk.o[1] - SW.to[1]) * v]; SW.t.s = SW.ts + (tk.s - SW.ts) * v;
+    }
+    if (u >= 1) { SW = null; place(); if (tray) sfx('soft'); return false; }
+    return true;
+  };
+
+  /* ---------- frame loop: draws only while something moves ---------- */
+  const kick = () => { if (open && !raf) raf = requestAnimationFrame(frame); };
+  let lastT = 0;
+  const frame = now => {
+    raf = 0;
+    const dt = lastT ? Math.min(50, now - lastT) : 16; lastT = now;
+    let more = false;
+    if (Math.abs(vyaw) + Math.abs(vpitch) > 1e-5 && !dragging) {
+      yaw += vyaw * dt; pitch = clamp(pitch + vpitch * dt, -1.39, 1.39);
+      if (Math.abs(pitch) >= 1.39) vpitch = 0;
+      const f = Math.exp(-dt / 260); vyaw *= f; vpitch *= f; more = true;
+    }
+    if (demo && stepDemo(now)) more = true;
+    if (A && stepCut(now)) more = true;
+    if (SW && stepSwap(now)) more = true;
+    if (draw(now)) more = true;
+    if (more) kick(); else lastT = 0;
+  };
+  const draw = now => {
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    g.clearRect(0, 0, W, H);
+    let more = false;
+    if (shakeT && now - shakeT < 170 && !reducedMo()) { const k = 1 - (now - shakeT) / 170; g.translate((Math.random() - .5) * 7 * k, (Math.random() - .5) * 7 * k); more = true; }
+    if (A) { drawCut(now); more = true; }
+    else if (main) {
+      const R = camR(yaw, pitch);
+      drawTrayBack();
+      drawPiece(R, main);
+      if (tray) drawPiece(R, tray);
+      if (!SW || SW.kind === 'pop') drawPoints(R, now);
+      if (bad && drawBad(R, now)) more = true;
+      if (hintPts && now - hintT < 4200) more = true;
+      if (picks.some(i => now - (popT[i] || 0) < 300)) more = true;
+    }
+    if (sparks.length && drawSparks(now)) more = true;
+    if (confetti.length && drawConfetti(now)) more = true;
+    return more;
+  };
+
+  /* ---------- size ---------- */
+  const resize = () => {
+    const r = stage.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    if (!A && !SW) place();
+    kick();
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => { if (open) resize(); }).observe(stage);
+  window.addEventListener('resize', () => { if (open) resize(); });
+
+  /* ---------- finger: tap picks the nearest point, a drag turns the solid ---------- */
+  let down = null, dragging = false;
+  const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const nearest = (x, y) => {
+    if (!main || A) return -1;
+    if (SW) { SW = null; place(); }   // a short reset or swap never swallows a tap
+    const R = camR(yaw, pitch);
+    const front = main.S.F.map(f => R(f.n)[2] > 1e-9);
+    let best = -1, bd = Infinity;
+    pts.forEach((pt, i) => {
+      const p = proj(R, main, pt.p, 0);
+      const vis = pt.faces.some(fi => front[fi]);
+      const d = Math.hypot(p[0] - x, p[1] - y) + (vis ? 0 : 9) + (pt.kind === 'v' ? -2 : 0);
+      if (d < bd && d < (vis ? 30 : 22)) { bd = d; best = i; }
+    });
+    return best;
+  };
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+    if (down) return;   // a second finger is ignored
+    const p = local(e);
+    down = { id: e.pointerId, x: p[0], y: p[1], lx: p[0], ly: p[1], lt: performance.now(), t0: performance.now() };
+    dragging = false; vyaw = vpitch = 0; dim = false;
+    ac();
+    if (!A && !demo) { press = nearest(p[0], p[1]); kick(); }
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== down.id) return;
+    const p = local(e);
+    if (!dragging && Math.hypot(p[0] - down.x, p[1] - down.y) > 9) { dragging = true; press = -1; }
+    if (dragging) {
+      const now = performance.now(), dx = p[0] - down.lx, dy = p[1] - down.ly, dt = Math.max(8, now - down.lt);
+      yaw += dx * .0105; pitch = clamp(pitch + dy * .0105, -1.39, 1.39);
+      vyaw = vyaw * .6 + dx * .0105 / dt * .4; vpitch = vpitch * .6 + dy * .0105 / dt * .4;
+      down.lx = p[0]; down.ly = p[1]; down.lt = now;
+      kick();
+    }
+  });
+  const up = e => {
+    if (!down || e.pointerId !== down.id) return;
+    const p = local(e);
+    const wasDrag = dragging;
+    if (wasDrag && performance.now() - down.lt > 80) vyaw = vpitch = 0;
+    const vm = Math.hypot(vyaw, vpitch); if (vm > .008) { vyaw *= .008 / vm; vpitch *= .008 / vm; }   // a hard flick spins, but not wildly
+    down = null; dragging = false;
+    const pr = press; press = -1;
+    if (e.type === 'pointercancel') { kick(); return; }
+    if (!wasDrag) {
+      if (A) { A.t0 -= 1e6; kick(); return; }               // a tap finishes the animation at once
+      if (demo) { demo.t0 -= 1e6; kick(); return; }
+      if (tray && Math.hypot(p[0] - trayC()[0], p[1] - trayC()[1]) < trayR() + 8) { swap(); return; }
+      const i = pr >= 0 ? pr : nearest(p[0], p[1]);
+      if (i >= 0) pick(i);
+    }
+    kick();
+  };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* ---------- buttons ---------- */
+  $c('cutX').addEventListener('click', () => closeCut());
+  $c('cutMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
+  $c('cutSol').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b || A) return; if (b.dataset.s === solidKey && pristine) return; setSolid(b.dataset.s); });
+  $c('cutR').addEventListener('click', () => { if (A) finishCut(); setSolid(solidKey, true); sfx('pop'); });
+  $c('cutL').addEventListener('click', () => { const a = $c('cutL').dataset.act; if (a === 'undo') undo(); else if (a === 'slow') slowReplay(); else if (a === 'demo') startDemo(); });
+  $c('cutZk').addEventListener('click', () => { if (A) return; openBook(); });
+  $c('cutHintB').addEventListener('click', showHint);
+  $c('cutSh').addEventListener('click', e => {
+    if (e.target.id === 'cutSh' || e.target.closest('#cutShX')) { closeBook(); return; }
+    const tb = e.target.closest('.cutTile'); if (!tb || tb.disabled) return;
+    const nm = tb.dataset.nm;
+    odai = odai === nm ? null : nm; closeBook();
+    if (odai) { const h = HINT[odai]; if (h && h[0] !== solidKey) setSolid(h[0]); else if (main.caps.length || tray) setSolid(solidKey, true); }
+    result = null; msgOver = null; hintPts = null; updUI(); kick();
+  });
+  document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (!$c('cutSh').hidden) closeBook(); else closeCut(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; lastT = 0; } else if (!document.hidden) kick(); });
+  if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => { readColors(); kick(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener && mq.addListener(f); }
+
+  /* ---------- open / close ---------- */
+  const openCut = () => {
+    open = true; root.hidden = false; readColors();
+    if (!main) setSolid(solidKey);
+    resize(); updUI(); kick();
+  };
+  const closeCut = () => {
+    if (A) finishCut();
+    open = false; root.hidden = true; closeBook();
+    if (raf) { cancelAnimationFrame(raf); raf = 0; } lastT = 0;
+  };
+  window.__cutOpen = openCut;   // for the test page and for checking
+  window.__cutState = withPts => {
+    const st = { open, solid: solidKey, picks: picks.slice(), pts: pts.length, anim: !!A, sw: SW && SW.kind, demo: !!demo, down: !!down, tray: !!tray, yaw: +yaw.toFixed(3), pitch: +pitch.toFixed(3), W, H, result: result && result.name };
+    if (withPts && main) {   // where each point is on the screen (for checking only)
+      const R = camR(yaw, pitch), front = main.S.F.map(f => R(f.n)[2] > 1e-9), r = cv.getBoundingClientRect();
+      st.at = pts.map((pt, i) => { const p = proj(R, main, pt.p, 0); return { i, x: Math.round(r.left + p[0]), y: Math.round(r.top + p[1]), vis: pt.faces.some(fi => front[fi]), faces: pt.faces.slice() }; });
+      st.capFace = main.S.F.map((f, i) => isCap(main, f) >= 0 ? i : -1).filter(i => i >= 0);
+    }
+    return st;
+  };
+
+  /* ---------- the way in: a button at the end of the tab row (made after the tabs were wired up) ---------- */
+  const tabs = document.querySelector('#main .tabs');
+  if (tabs) {
+    const n = tabs.querySelectorAll('button').length;
+    const go = document.createElement('button');
+    go.className = 'cutGo'; go.id = 'cutGo'; go.type = 'button';
+    go.title = '立体を切ろう';
+    go.innerHTML = CUBE_ICON + '<span>切る</span>';
+    go.addEventListener('click', e => { e.stopPropagation(); openCut(); });
+    tabs.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr)) auto';
+    tabs.appendChild(go);
+  }
+  readColors();
+}
 }
 </script>
 </body>
