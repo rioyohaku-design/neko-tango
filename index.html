@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ねこの単語帳</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ねこの単語帳">
+<meta name="theme-color" content="#fff8ec">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for an 11-year-old: quick, cheerful, one thumb, cats everywhere when she gets it right
+   IDEA a ring-bound 単語カード plus a pocket-money book, kept by a crowd of cats
+   COLOUR cobalt cover ground, paper-white cards, red-pen ○ for 正解, pink paw stamps
+   TYPE Zen Maru Gothic 900 for numbers and titles, 500/700 for text */
+:root{color-scheme:light dark;--bg:#2446c8;--deep:#1a35a0;--paper:#fffdf7;--ink:#18213a;--sub:#5d6884;--rule:#e6ecf8;--red:#d83a22;--btn:#1d3cb4;--soft:#cdd9ff;--softink:#18213a;--pink:#ff9db0}
+@media (prefers-color-scheme:dark){:root{--bg:#101b4d;--deep:#0a1236;--paper:#252c44;--ink:#f3f0e6;--sub:#b3bbd2;--rule:#313a58;--red:#ff7a63;--btn:#101b4d;--soft:#2a3c86;--softink:#f3f0e6}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:#fff;font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.app{height:100%;max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.view{height:100%;display:flex;flex-direction:column;padding-top:max(12px,env(safe-area-inset-top))}
+.view[hidden],[hidden]{display:none!important}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.dock{display:flex;gap:12px;padding:12px 0 max(16px,env(safe-area-inset-bottom))}
+.btn{flex:1;min-height:60px;border-radius:18px;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s;padding:0 10px}
+.btn:active{transform:translateY(2px)}
+.main{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep)}
+.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
+.btn:disabled{opacity:.45}
+.maru{width:20px;height:20px;border:3.5px solid #d83a22;border-radius:50%;flex:none}
+.head{display:flex;align-items:center;gap:10px}
+.head .cat{width:58px;height:58px;flex:none}
+h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;margin:0;letter-spacing:-.01em}
+.mute{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.mute svg{width:24px;height:24px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(0,0,0,.16);border-radius:16px;padding:5px;margin:12px 0 16px}
+.tabs button{min-height:46px;border-radius:12px;font-weight:900;font-size:clamp(13px,3.9vw,16px);white-space:nowrap;padding:0 2px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--btn)}
+.lead{margin:0 0 12px;font-weight:700;opacity:.95}
+.lead b{color:#ffe27a}
+.note{font-size:13px;opacity:.85;margin:14px 0 4px}
+#vNote{font-size:15px}
+.oncemsg{margin:8px 0 0}
+.link{min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px;font-size:15px;opacity:.9}
+.sec{font-weight:900;font-size:17px;margin:18px 0 10px}
+.sec small{font-weight:700;opacity:.8;font-size:13px;margin-left:6px}
+.msg{background:rgba(0,0,0,.2);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-weight:700}
+.stamps{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:0 0 6px;font-weight:700}
+.stamps .lab{margin-right:6px}
+.paw{width:24px;height:24px;fill:var(--pink)}
+/* lock */
+.lockbox{background:rgba(0,0,0,.18);border-radius:18px;padding:16px}
+.lockbox input{font:inherit;font-size:20px;min-height:54px;width:100%;border-radius:12px;border:2px solid rgba(255,255,255,.8);background:rgba(255,255,255,.12);color:#fff;padding:0 14px;margin:6px 0 12px;letter-spacing:.06em}
+.lockbox .btn{width:100%;flex:none}
+/* redo list */
+.items{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:12px;text-align:left;background:var(--paper);color:var(--ink);border-radius:14px;padding:10px 14px;min-height:60px;box-shadow:0 3px 0 var(--deep)}
+.item:active{transform:translateY(2px)}
+.item .il{font-weight:900;white-space:nowrap}
+.item .it{flex:1;color:var(--sub);font-weight:700;font-size:15px;line-height:1.35}
+.item .st{font-size:13px;font-weight:900;white-space:nowrap;border-radius:8px;padding:2px 8px;background:#eef2ff;color:#1d3cb4}
+.item.done{background:var(--soft);color:var(--softink);box-shadow:none}
+.item.done .st{background:transparent;color:var(--red)}
+/* decks */
+.decks{display:grid;gap:8px}
+.deck{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;text-align:left;background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 3px 0 var(--deep)}
+.deck:active{transform:translateY(2px)}
+.deck b{font-weight:900;font-size:17px;line-height:1.3}
+.deck small{display:block;font-weight:700;color:var(--sub);font-size:13px}
+.deck .dn{font-weight:900;font-size:14px;white-space:nowrap;color:var(--red)}
+.deck .m{grid-column:1/-1;height:6px;border-radius:6px;background:var(--rule);overflow:hidden;display:block}
+.deck .m i{display:block;height:100%;background:var(--red);border-radius:6px}
+.wide{width:100%;flex:none;margin:6px 0 4px}
+/* past exam log */
+.school{background:rgba(0,0,0,.16);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.sh{display:flex;align-items:center;gap:8px;width:100%;min-height:54px;padding:0 14px;text-align:left;font-weight:900;font-size:18px}
+.sh span{flex:1}
+.sh small{font-size:13px;font-weight:700;opacity:.85}
+.sh i{font-style:normal;transition:transform .2s}
+.sh[aria-expanded=true] i{transform:rotate(90deg)}
+.rounds{padding:0 10px 10px}
+.rd{background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 10px 10px;margin-top:8px}
+.rd.keep{opacity:.6}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-weight:900;margin-bottom:6px}
+.rh small{font-weight:700;color:var(--sub);font-size:12px}
+.subs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sb{border-radius:10px;min-height:54px;padding:4px 2px;background:var(--rule);color:var(--sub);font-weight:700;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sb b{font-size:16px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.sb b small{font-size:12px;color:var(--sub)}
+.sb.done{background:#fff;outline:2.5px solid var(--red);outline-offset:-2.5px}
+.sb.mine{background:#fff;outline:2.5px dashed var(--red);outline-offset:-2.5px}
+.sb.done,.sb.mine{background:#ffe0d6;color:#8a3a2a}
+.sb.done b,.sb.mine b{color:#18213a}
+.sb.done b small,.sb.mine b small{color:#5d6884}
+.sb i{font-style:normal;font-size:12px;font-weight:700;color:#8a3a2a}
+.kknote{font-size:14px;font-weight:700;opacity:.9;margin:0 0 10px}
+.sheet{position:fixed;inset:0;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center;z-index:40}
+.sheetIn{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom));max-height:85%;overflow-y:auto}
+.sheetIn h3{margin:0 0 10px;font-size:20px;font-weight:900;line-height:1.35}
+.sheetIn dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px}
+.sheetIn dt{color:var(--sub);font-weight:700}
+.sheetIn dd{margin:0;font-weight:900}
+.sheetIn dd small{display:block;font-size:13px;font-weight:700;color:var(--sub);line-height:1.5}
+.sheetIn dd small.ok{color:#1f8a4c}
+.sheetIn dd small.near{color:#c2610c}
+@media (prefers-color-scheme:dark){.sheetIn dd small.ok{color:#72dca0}.sheetIn dd small.near{color:#ffb15c}}
+.sheetIn p{margin:0 0 12px;line-height:1.7}
+.sheetIn .btn.main{background:var(--btn);color:#fff;box-shadow:none}
+.sheetIn .btn.ghost{border-color:var(--sub);color:var(--ink)}
+.sheetIn .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.sheetIn .row .btn{flex:1 1 100%}
+.sheetIn .row .btn.half{flex:1 1 calc(50% - 5px);min-height:52px;font-size:17px}
+.sheetIn .btn.send{background:#ffd54a;color:#18213a}
+.sheetIn .hnote{font-size:13px;color:var(--sub);margin:6px 0 4px}
+.sheetIn .hnote b{display:block;font-size:12px}
+.sheetIn .locked{font-weight:700;font-size:15px;margin:4px 0}
+/* money */
+.sum{background:var(--paper);color:var(--ink);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;box-shadow:0 6px 0 var(--deep);margin-bottom:18px}
+.sum .k{font-weight:700;color:var(--sub);grid-column:1/-1}
+.sum b{font-size:clamp(46px,14vw,68px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum b small{font-size:.45em;margin-left:2px}
+.sum .today{font-weight:900;color:var(--red);white-space:nowrap;text-align:right}
+.sum .today span{display:block;font-size:13px;color:var(--sub);font-weight:700}
+.plus{position:fixed;left:50%;top:38%;transform:translateX(-50%);font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 var(--deep);pointer-events:none;animation:rise 1.1s ease-out forwards;z-index:60;white-space:nowrap}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-60px)}}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-bottom:8px}
+.task{min-height:78px;border-radius:16px;background:#fff;color:var(--btn);font-weight:900;text-align:left;padding:10px 14px;box-shadow:0 4px 0 var(--deep);font-size:16px;line-height:1.3}
+.task b{display:block;font-size:24px;margin-top:4px;color:#18213a}
+.tg{width:100%;margin-bottom:6px}
+.tg .dots{display:block;font-size:24px;letter-spacing:6px;color:var(--red);margin-top:4px;line-height:1.1}
+.tg small{display:block;font-size:14px;color:#5d6884;font-weight:700}
+.tgback{display:block;margin:0 0 8px auto}
+.task:active{transform:translateY(2px)}
+.task:disabled{opacity:.45}
+.once{display:grid;grid-template-columns:minmax(0,1fr) 5.5em auto;gap:8px;align-items:center}
+.once input,.edit input{font:inherit;font-size:16px;min-height:48px;width:100%;border-radius:10px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;padding:0 10px}
+.once input::placeholder,.edit input::placeholder{color:rgba(255,255,255,.6)}
+.once button{min-height:48px;border-radius:12px;background:#fff;color:var(--btn);font-weight:900;padding:0 14px}
+.once button:disabled{opacity:.45}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.log .d{font-size:13px;opacity:.8;width:3.4em;flex:none;font-variant-numeric:tabular-nums}
+.log .n{flex:1;font-weight:700;line-height:1.35}
+.log .y{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.log .paid{opacity:.55}
+.log .chip{font-size:12px;border:1.5px solid rgba(255,255,255,.6);border-radius:8px;padding:1px 6px;white-space:nowrap}
+.log .undo{min-height:44px;min-width:44px;font-size:14px;text-decoration:underline;opacity:.85;white-space:nowrap}
+.ask-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px}
+.edit{background:rgba(0,0,0,.18);border-radius:16px;padding:12px;margin:0 0 16px}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) 6.5em 44px;gap:8px;margin-bottom:8px;align-items:center}
+.erow.fixed{grid-template-columns:minmax(0,1fr) 6.5em 44px}
+.erow.fixed span{font-weight:700;font-size:15px;line-height:1.3}
+.edit .x{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:20px}
+.edit .acts{display:flex;gap:10px;margin-top:6px}
+.edit .acts button{flex:1;min-height:48px;border-radius:12px;font-weight:900}
+.edit .save{background:#fff;color:var(--btn)}
+.edit .cancel{border:2px solid rgba(255,255,255,.7)}
+.paybox{display:flex;flex-direction:column;gap:8px;flex:1}
+.paybox p{margin:0;font-weight:700;text-align:center}
+.paybox .row{display:flex;gap:12px}
+/* ねこのおさいふ */
+.wallet{position:relative;background:var(--paper);color:var(--ink);border-radius:22px;padding:22px 18px 16px;margin:14px 0 18px;box-shadow:0 6px 0 var(--deep);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 12px}
+.wallet::before{content:"";position:absolute;inset:7px;border:2px dashed var(--rule);border-radius:16px;pointer-events:none}
+.wallet::after{content:"";position:absolute;left:22%;right:22%;top:0;height:7px;border-radius:0 0 8px 8px;background:#e0b23a}
+.wclasp{position:absolute;top:-9px;left:50%;transform:translateX(-50%);display:flex;gap:1px}
+.wclasp i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#e0b23a 60%,#a8760e);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.wname{grid-column:1/-1;font-weight:900;font-size:18px;position:relative}
+.wk{grid-column:1/-1;font-weight:700;color:var(--sub);font-size:14px;margin-top:2px;position:relative}
+.wbal{font-size:clamp(48px,15vw,70px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;position:relative}
+.wbal small{font-size:.42em;margin-left:2px}
+.wtoday{grid-column:1/-1;font-weight:700;color:var(--sub);font-size:14px;white-space:nowrap;position:relative;margin-top:6px}
+.wtoday em{font-style:normal;font-weight:900;font-size:18px;color:var(--red)}
+.wintro{line-height:1.6}
+.wintro .link{display:block;margin:4px 0 0 auto}
+.givebox{background:rgba(0,0,0,.18);border-radius:16px;padding:4px 14px 14px;margin:0 0 16px}
+.givebox .sec{margin:10px 0 4px}
+.gl{display:block;font-weight:700;margin:10px 0 6px}
+.gamt{display:flex;align-items:center;gap:8px}
+.gamt span{font-weight:900;font-size:22px}
+.gamt input,#gMemo{font:inherit;color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.75);border-radius:12px;padding:0 12px;width:100%}
+.gamt input{flex:1;font-size:30px;font-weight:900;min-height:58px;text-align:right;font-variant-numeric:tabular-nums}
+#gMemo{font-size:16px;min-height:50px}
+.gamt input::placeholder,#gMemo::placeholder{color:rgba(255,255,255,.55)}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.gchips button{min-height:44px;border-radius:12px;background:rgba(255,255,255,.16);font-weight:900;padding:0 14px}
+.gmsg{min-height:2.8em;margin:10px 0 0;font-weight:900;font-size:15px;line-height:1.4;color:#ffe27a}
+.givebox .acts{display:flex;gap:10px;margin-top:4px}
+.givebox .acts button{flex:1;min-height:54px;border-radius:14px;font-weight:900;font-size:17px}
+.givebox .save{background:#fff;color:var(--btn)}
+.givebox .cancel{border:2px solid rgba(255,255,255,.7)}
+.wfilter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(0,0,0,.16);border-radius:14px;padding:4px;margin:0 0 4px}
+.wfilter button{min-height:44px;border-radius:10px;font-weight:900;font-size:15px}
+.wfilter button[aria-pressed=true]{background:#fff;color:var(--btn)}
+.log li.out .y{color:#ffe27a}
+.log li.void .n,.log li.void .y{text-decoration:line-through;opacity:.6}
+.log .n small{display:block;font-size:12px;opacity:.85}
+/* 渡す画面（バーコード） */
+.paysc{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.psIn{max-width:560px;margin:0 auto;min-height:100%;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+.psTop{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px;min-height:48px}
+.psCard{position:relative;background:var(--paper);color:var(--ink);border-radius:22px;padding:30px 16px 16px;margin-top:22px;box-shadow:0 6px 0 var(--deep);display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.pscat{position:absolute;top:-30px;left:50%;width:60px;height:60px;margin-left:-30px}
+.pscat .cat{width:100%;height:100%}
+.psHead{width:100%;display:flex;justify-content:space-between;font-weight:900;font-size:14px;color:var(--sub)}
+.psYen{font-size:clamp(46px,14vw,66px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:6px}
+.psMemo{font-weight:700;color:var(--sub);line-height:1.4;text-wrap:balance}
+.bc{position:relative;width:100%;background:#fff;border-radius:14px;padding:14px 16px 8px;margin-top:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.bc svg{display:block;width:100%;height:clamp(66px,20vw,92px);fill:#111}
+.bc .laser{position:absolute;left:10px;right:10px;top:16px;height:2px;border-radius:2px;background:#e8483a;box-shadow:0 0 8px 2px rgba(232,72,58,.55);animation:laser 1.5s ease-in-out infinite alternate}
+@keyframes laser{0%{top:16px}100%{top:calc(100% - 34px)}}
+.bc.hit{animation:hit .38s ease-out}
+@keyframes hit{0%,100%{background:#fff}40%{background:#fff1b8}}
+.bcnum{display:block;margin-top:6px;color:#18213a;font:700 15px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;white-space:nowrap}
+.pstime{font-size:13px;font-weight:700;color:var(--sub);margin-top:8px;font-variant-numeric:tabular-nums}
+.psLeft{font-weight:900;margin-top:4px}
+.psIn .btn{flex:none;width:100%}
+.psIn .link{align-self:center}
+/* レシート・4けた */
+.rcpt{position:relative;background:var(--soft);color:var(--softink);border-radius:16px;padding:12px 16px 4px;margin:0 0 12px}
+.rcpt .rh{display:flex;justify-content:space-between;font-weight:900;font-size:14px;opacity:.85}
+.rcpt .rr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 6px}
+.rcpt .ry{display:block;font-size:clamp(40px,12vw,54px);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.rcpt.void .ry{text-decoration:line-through;opacity:.6}
+.rcpt dl{grid-template-columns:auto 1fr}
+.rcpt dt{color:inherit;opacity:.8}
+.stamp{flex:none;width:72px;height:72px;border:3px solid var(--red);border-radius:50%;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);opacity:.9;font-weight:900;font-size:13px;line-height:1.1}
+.stamp .paw{width:26px;height:26px;fill:var(--red)}
+.pindots{display:flex;justify-content:center;gap:16px;margin:4px 0 14px}
+.pindots i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink)}
+.pindots i.on{background:var(--ink)}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px}
+.pinpad button{min-height:56px;border-radius:14px;background:var(--soft);color:var(--softink);font-size:24px;font-weight:900}
+.pinpad button:disabled{opacity:.4}
+@media (max-height:700px){.pinpad button{min-height:46px}.pindots{margin:0 0 10px}}
+.sheetIn .msg{background:var(--soft);color:var(--softink)}
+.rcpt .rback{margin:0 0 10px;font-weight:900}
+#payDock{flex-wrap:wrap}
+.paynote{flex:1 1 100%;margin:0 0 -2px;text-align:center;font-weight:700;font-size:14px}
+.task.dup{box-shadow:0 0 0 3px #ffe27a,0 4px 0 var(--deep)}
+.task.dup b{font-size:17px;color:var(--red)}
+/* 渡したときのねこ */
+.party.give{z-index:56;animation:gbg 2.3s ease-out both}
+@keyframes gbg{0%{background:rgba(10,18,54,0)}12%,80%{background:rgba(10,18,54,.62)}100%{background:rgba(10,18,54,0)}}
+.gcat{position:absolute;left:50%;bottom:-8px;width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);animation:gcat 2.3s cubic-bezier(.3,.7,.3,1) both}
+.gcat svg,.gcat img{width:100%;height:100%;display:block}
+.gcat em{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:#fff;color:var(--btn);font-style:normal;font-weight:900;font-size:18px;border-radius:12px;padding:2px 10px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+@keyframes gcat{0%{transform:translateY(110%)}16%{transform:translateY(-8%)}24%,40%{transform:translateY(0)}46%{transform:translateY(-6%)}52%,58%{transform:translateY(0)}64%{transform:translateY(-6%)}70%,76%{transform:translateY(0)}100%{transform:translate(calc(50vw + var(--s)),-6%)}}
+.gcoin{position:absolute;left:calc(50% + var(--x));top:-60px;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4,#f2c335 55%,#c48a10);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.2);display:grid;place-items:center;animation:gdrop .6s cubic-bezier(.5,0,.9,.6) var(--dl) both}
+.gcoin .paw{width:26px;height:26px;fill:#a8760e}
+@keyframes gdrop{0%{opacity:0;transform:translateY(0) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translateY(var(--to)) rotate(320deg)}}
+.gfly{position:absolute;left:0;right:0;top:20%;text-align:center;font-size:clamp(42px,13vw,62px);font-weight:900;color:#fff;text-shadow:0 3px 0 var(--deep);line-height:1.1;animation:gfly 2.3s ease-out both}
+.gfly small{display:block;font-size:20px}
+@keyframes gfly{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.08)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+@media (prefers-reduced-motion:reduce){.bc .laser,.gcat,.gfly{animation:none}.gcoin{display:none}}
+/* top bar in play/video */
+.bar{display:flex;align-items:center;gap:12px;min-height:48px}
+.icon{width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;background:rgba(255,255,255,.14);flex:none}
+.meter{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.22);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#fff;border-radius:8px;transition:width .25s}
+.pos{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vtitle{flex:1;font-weight:900;font-size:18px;line-height:1.3}
+/* video */
+.vbox{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin:8px 0 10px}
+.vbox video{width:100%;height:100%;display:block;background:#000}
+.vload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:700;padding:12px}
+.vsum{background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;margin:6px 0;font-weight:700;line-height:1.7}
+.vsum small{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.watch{display:flex;align-items:center;gap:10px;font-weight:900}
+.watch .meter{background:rgba(255,255,255,.22)}
+.watch .meter i{background:#ffe27a}
+/* card */
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:32px 6px 6px;perspective:1400px}
+.wrap{position:relative;width:100%;height:100%;max-height:460px;min-height:220px}
+.wrap::before,.wrap::after{content:"";position:absolute;border-radius:20px;background:var(--paper)}
+.wrap::before{inset:10px -7px -10px 7px;opacity:.35;transform:rotate(1.6deg)}
+.wrap::after{inset:5px -3px -5px 3px;opacity:.6;transform:rotate(.7deg)}
+.ring{position:absolute;left:16px;top:-32px;width:30px;height:60px;border-radius:15px;border:5px solid #d3d9e3;border-right-color:#98a2b4;border-bottom-color:#aab3c3;z-index:3;pointer-events:none}
+.card{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .34s cubic-bezier(.3,.7,.3,1);cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:20px}
+.card.on{transform:rotateY(180deg)}
+.card.snap{transition:none}
+.face{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:absolute;inset:0;border-radius:20px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:46px 16px 18px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 0 var(--deep);overflow-y:auto}
+.back{transform:rotateY(180deg)}
+.face>.pre{align-self:stretch;font-size:14px;font-weight:700;color:var(--sub);line-height:1.6;white-space:pre-line;word-break:break-word;text-align:left;border-bottom:1px dashed currentColor;padding-bottom:8px}
+.face>.pre[hidden]{display:none}
+.face>.qt{margin-top:auto}.face>:last-child{margin-bottom:auto}
+.hole{position:absolute;left:22px;top:20px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.tag{position:absolute;top:18px;right:18px;left:54px;text-align:right;font-size:13px;font-weight:700;color:var(--sub);line-height:1.3}
+.back .tag{color:var(--red)}
+.qt{font-weight:900;white-space:pre-line;line-height:1.45;word-break:break-word}
+.qt.L{font-size:clamp(34px,10vw,48px);line-height:1.2}
+.qt.M{font-size:clamp(22px,6.4vw,28px)}
+.qt.S{font-size:clamp(16px,4.6vw,19px);line-height:1.55;text-align:left}
+.why{font-size:15px;font-weight:700;color:var(--sub);max-width:21em;line-height:1.55;white-space:pre-line;text-align:left}
+.cheer{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin-top:4px}
+.cheer .cat{width:56px;height:56px;flex:none}
+.bubble{background:#fff;color:var(--btn);font-weight:900;border-radius:14px;padding:6px 12px;font-size:15px;position:relative;line-height:1.4}
+.bubble::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#fff;border-left:0}
+.choices{display:grid;gap:8px;flex:1}
+.choices button{min-height:50px;border-radius:14px;background:var(--paper);color:var(--ink);font-weight:700;text-align:left;padding:8px 14px;line-height:1.35;box-shadow:0 3px 0 var(--deep);display:flex;gap:10px;align-items:center}
+.choices button b{color:var(--red);flex:none}
+.choices button.right{background:#fff3c4;color:#18213a;outline:3px solid var(--red);outline-offset:-3px}
+.choices button.wrong{opacity:.5;text-decoration:line-through}
+.hint{flex:0 0 30%}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:none}35%{transform:translateY(-12px) scale(1.08)}100%{transform:none}}
+h2{flex:1;font-size:clamp(28px,8.5vw,40px);line-height:1.1;font-weight:900;margin:0}
+.donehead{display:flex;align-items:center;gap:12px;margin:14px 0 16px}
+.donehead .cat{width:96px;height:96px;flex:none}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.tally div{background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 16px}
+.tally b{display:block;font-size:44px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.tally span{font-weight:700;color:var(--sub)}
+.tally .r b{color:var(--red)}
+.reward{background:var(--paper);color:var(--ink);border-radius:20px;padding:16px 18px;text-align:center;margin-bottom:16px;box-shadow:0 6px 0 var(--deep)}
+.reward b{display:block;font-size:clamp(48px,15vw,72px);font-weight:900;line-height:1.05;color:var(--red)}
+.reward span{font-weight:700;color:var(--sub)}
+.misslist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.misslist li{background:var(--soft);color:var(--softink);border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.45}
+.misslist li b{display:block;color:var(--red)}
+.mhow summary{font-weight:900;cursor:pointer;min-height:44px;display:flex;align-items:center;color:inherit}
+.mhow .csteps{margin-top:4px}
+.bubble,.menu small,.lead,.note,.repnote,#rewardNote{text-wrap:pretty}
+#rewardNote{white-space:pre-line}
+.bubble{text-wrap:balance}
+#cBubble{white-space:pre-line}
+.center{display:block;margin:10px auto 0}
+/* cats everywhere */
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.pc{position:absolute;width:var(--s);height:var(--s);will-change:transform,opacity}
+.pc svg,.pc img{width:100%;height:100%;display:block}
+img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.22);background:#fff;aspect-ratio:1}
+.pc img.cat.photo{border-width:4px}
+.donebox{margin-top:14px}
+.donebox summary{cursor:pointer;font-weight:800;padding:10px 4px;color:inherit}
+.alldone{margin:4px 0 0;font-weight:800}
+.pc em{position:absolute;left:50%;top:-6px;transform:translateX(-50%);background:#fff;color:var(--btn);font-style:normal;font-weight:900;font-size:14px;border-radius:10px;padding:1px 7px;white-space:nowrap}
+.fall .pc{top:calc(var(--s) * -1.2);left:var(--x);animation:fall var(--d) cubic-bezier(.35,.05,.6,1) var(--dl) both}
+@keyframes fall{0%{transform:translateY(0) rotate(var(--r0))}100%{transform:translateY(calc(100vh + var(--s) * 2.4)) rotate(var(--r1))}}
+.burst .pc{left:var(--x);top:var(--y);animation:boing var(--d) cubic-bezier(.2,.8,.3,1.2) var(--dl) both}
+@keyframes boing{0%{opacity:0;transform:scale(.1) rotate(var(--r0))}22%{opacity:1;transform:scale(1.18) rotate(var(--r1))}40%{transform:scale(.92) rotate(var(--r1))}58%{transform:scale(1.04) rotate(var(--r1))}82%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-40px) rotate(var(--r1))}}
+.peek .pc{left:var(--x);bottom:-10px;animation:peek 1.4s ease-in-out both}
+@keyframes peek{0%{transform:translateY(100%)}30%,70%{transform:translateY(25%)}100%{transform:translateY(100%)}}
+.boss{position:fixed;left:50%;top:50%;width:min(80vw,420px);height:min(80vw,420px);margin:calc(min(80vw,420px) / -2) 0 0 calc(min(80vw,420px) / -2);z-index:55;pointer-events:none;animation:boss 2.2s cubic-bezier(.2,.8,.3,1.1) both}
+.boss svg,.boss img{width:100%;height:100%}
+.boss em{position:absolute;left:50%;top:2%;transform:translateX(-50%);background:#fff;color:var(--red);font-style:normal;font-weight:900;font-size:clamp(28px,9vw,44px);border-radius:18px;padding:2px 16px;white-space:nowrap;box-shadow:0 4px 0 var(--deep)}
+@keyframes boss{0%{opacity:0;transform:scale(.2) rotate(-25deg)}25%{opacity:1;transform:scale(1.08) rotate(6deg)}38%{transform:scale(.96) rotate(-3deg)}50%{transform:scale(1) rotate(0)}85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+.catvid{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.catvid video{max-width:100%;max-height:75vh;border-radius:16px}
+.catvid .btn{flex:none;width:min(320px,100%)}
+/* きょうのメニュー */
+.rep{white-space:pre-wrap;font:inherit;font-size:14px;font-weight:700;line-height:1.65;background:var(--soft);color:var(--softink);border-radius:12px;padding:10px 12px;max-height:34vh;overflow:auto;margin:8px 0;-webkit-user-select:text;user-select:text}
+.repnote{font-size:13px;color:var(--sub);margin:4px 0 0}
+.today{background:rgba(0,0,0,.16);border-radius:18px;padding:2px 12px 10px;margin:0 0 10px}
+.today .sec{margin:10px 0 8px}
+.menu{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:100%;text-align:left;background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 3px 0 var(--deep);margin:0 0 8px}
+.menu:active{transform:translateY(2px)}
+.menu b{font-weight:900;font-size:18px;line-height:1.3}
+.menu small{display:block;font-weight:700;color:var(--sub);font-size:13px;line-height:1.4}
+.menu .ck{font-weight:900;color:var(--red);font-size:14px;white-space:nowrap;text-align:right}
+.menu.did{background:#fff3c4;color:#18213a}
+.menu.did small{color:#5d6884}
+.menu.did .ck{color:#c4321b}
+.menu.did .ck small{color:#5d6884}
+.streak{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin:2px 0 0}
+/* 計算ドリル */
+#cScroll{display:flex;flex-direction:column;gap:10px;padding-top:10px}
+.cbox{background:var(--paper);color:var(--ink);border-radius:20px;padding:12px 14px 14px;box-shadow:0 5px 0 var(--deep)}
+.ctype{font-weight:900;font-size:13px;color:var(--red);margin:0 0 6px}
+.cq{font-weight:700;font-size:clamp(21px,6vw,27px);line-height:1.9;display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
+.cq .op,.csteps .op{font-weight:700;margin:0 .2em}
+.nm{display:inline-flex;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;font-size:.8em;line-height:1.12;margin:0 .08em;vertical-align:middle}
+.fr i{font-style:normal;padding:0 .18em;min-width:.9em}
+.fr i:first-child{border-bottom:2px solid currentColor}
+.pa{font-weight:500;font-size:1.1em;margin:0 .03em}
+.sq{display:inline-block;width:1.35em;height:1.35em;border:2.5px solid var(--red);border-radius:6px;color:transparent;overflow:hidden;margin:0 .1em;vertical-align:middle;flex:none}
+.ask{color:var(--red);font-weight:900;margin-left:.1em}
+.cans{min-height:60px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;border-top:2px dashed var(--rule);margin-top:10px;padding-top:10px;font-weight:900;font-size:28px}
+.cans .lab{font-size:15px;font-weight:900;color:var(--sub)}
+.cans .ph{font-size:16px;color:var(--sub);font-weight:700}
+.cans .bx{display:inline-block;width:.8em;height:.9em;border:2px dashed var(--sub);border-radius:4px;vertical-align:middle}
+.cans .cur{background:rgba(255,196,0,.38);border-radius:4px}
+.cans .bx.cur{border-style:solid;border-color:var(--red)}
+.cans .ph small{display:block;font-size:14px;margin-top:2px}
+.cans.right .lab:first-child{color:var(--red);font-size:22px}
+.cans.wrong .val{text-decoration:line-through;opacity:.55}
+.cans .fix{color:var(--red)}
+.csteps{background:var(--soft);color:var(--softink);border-radius:14px;padding:10px 14px;font-weight:700;line-height:1.9;font-size:17px}
+.csteps .fr{font-size:.92em}
+.nw{display:inline-flex;align-items:center;white-space:nowrap}
+.csteps p{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center}
+.csteps .cright{font-size:19px;font-weight:900}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.keys button{min-height:52px;border-radius:14px;background:var(--paper);color:var(--ink);font-weight:900;font-size:24px;box-shadow:0 3px 0 var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.keys button small{font-size:12.5px;font-weight:700;color:var(--sub)}
+.keys button:active{transform:translateY(2px)}
+.keys .go{grid-column:span 2;background:#fff;color:#1d3cb4;font-size:20px}
+.ctime{font-weight:900;font-variant-numeric:tabular-nums;font-size:14px;opacity:.9;white-space:nowrap}
+.misslist .cq{font-size:18px;line-height:1.8;color:inherit}
+.misslist .cq b.op{display:inline;color:inherit}
+.misslist li b .nm{color:inherit}
+@media (max-height:700px){.keys button{min-height:46px;font-size:21px}.cq{font-size:clamp(19px,5.4vw,24px)}}
+@media (orientation:landscape) and (max-height:540px){#vview .vsum,#vview .note,#vFull{display:none}.app:has(#vview:not([hidden])){max-width:none}#vview{padding-top:max(4px,env(safe-area-inset-top))}#vview .bar{min-height:40px}#vview .icon{width:38px;height:38px;font-size:22px}#vview .vbox{aspect-ratio:auto;height:calc(100vh - 124px);height:calc(100dvh - 124px);margin:2px auto 4px}#vview .vbox video{object-fit:contain}#vview .watch{font-size:13px}#vview .dock{padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}#vview .btn{min-height:42px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){.card,.meter i,.btn{transition:none}.pop,.plus{animation:none}}
+@media (max-height:640px){.stage{padding-top:30px}.btn{min-height:54px}.cheer .cat{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="view" id="main">
+  <div class="scroll" id="mainScroll">
+    <div class="head">
+      <span id="headCat"></span>
+      <h1>ねこの単語帳</h1>
+      <button class="mute" id="mute" aria-label="音"></button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="redo">解き直し</button>
+      <button role="tab" data-tab="cards">カード</button>
+      <button role="tab" data-tab="log">過去問</button>
+      <button role="tab" data-tab="money">おさいふ</button>
+    </div>
+
+    <div id="pLock" hidden>
+      <div class="lockbox">
+        <p class="lead">4けたの数字を入れると、解き直し・カード・過去問が開きます。</p>
+        <p class="note" style="margin-top:0">おうちの人が、さいしょに1回だけ入れます。入れたあとは、この画面はもう出ません。おさいふのタブは、数字を入れなくても使えます。</p>
+        <input id="phrase" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="4けたの数字" aria-label="4けたの数字">
+        <button class="btn main" id="phraseGo">ひらく</button>
+        <p class="msg" id="lockMsg" hidden style="margin:12px 0 0"></p>
+      </div>
+    </div>
+    <div id="pLoading" hidden><p class="msg">読みこんでいます…</p></div>
+
+    <div id="pRedo" hidden></div>
+    <div id="pCards" hidden></div>
+    <div id="pLog" hidden></div>
+
+    <div id="pMoney" hidden>
+      <div class="wallet">
+        <span class="wclasp" aria-hidden="true"><i></i><i></i></span>
+        <span class="wname">ねこのおさいふ</span>
+        <span class="wk">いま入っているお金</span>
+        <b class="wbal" id="wBal">0<small>円</small></b>
+        <span class="wtoday">きょう入った　<em id="wToday">+0円</em></span>
+      </div>
+      <p class="msg" id="moneyMsg" hidden></p>
+      <div class="msg wintro" id="wIntro" hidden></div>
+      <div class="givebox" id="giveBox" hidden>
+        <p class="sec">おうちの人に渡す</p>
+        <label class="gl" for="gYen">いくら渡す？</label>
+        <div class="gamt"><input id="gYen" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" placeholder="0"><span>円</span></div>
+        <div class="gchips" id="gChips"></div>
+        <label class="gl" for="gMemo">なにを買うため？（ひとこと）</label>
+        <input id="gMemo" type="text" maxlength="20" autocomplete="off" placeholder="れい：缶バッジ、アクスタ">
+        <p class="gmsg" id="gMsg" role="status" aria-live="polite"></p>
+        <div class="acts"><button class="cancel" id="gCancel">やめる</button><button class="save" id="gNext">つぎへ</button></div>
+      </div>
+      <p class="sec" style="margin-top:0">やったらタップ</p>
+      <div class="tasks" id="tasks"></div>
+      <p class="kknote" id="kkNote" hidden>過去問は「過去問」のタブで、解いた教科の「きょうやった」を押すと入ります。</p>
+      <div id="tangen"></div>
+      <p class="sec">ほかの宿題<small>その日だけの名前と金額</small></p>
+      <div class="once">
+        <input id="onceName" type="text" maxlength="20" placeholder="やったこと" aria-label="やったこと">
+        <input id="onceYen" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="円" aria-label="金額（円）">
+        <button id="onceAdd">記録</button>
+      </div>
+      <p class="msg oncemsg" id="onceMsg" hidden></p>
+      <div class="ask-row" style="margin-top:8px"><button class="link" id="editBtn">金額を変える</button></div>
+      <div class="edit" id="editBox" hidden>
+        <div id="editRows"></div>
+        <button class="link" id="addRow">＋行を足す</button>
+        <div class="erow fixed"><span>単元ジャンル5つごと</span><input id="tgYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="単元ジャンル5つの金額（円）"><span></span></div>
+        <div class="erow fixed"><span>解き直しの動画（カードまでおわったら入る）</span><input id="vidYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直しの動画1本の金額（円）"><span></span></div>
+        <div class="erow fixed"><span>解き直し1問ごと（自動で入る）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（円）"><span></span></div>
+        <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（円）"><span></span></div>
+        <div class="erow fixed"><span>カードは1日この金額まで</span><input id="cardMaxIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カードの1日の上限（円）"><span></span></div>
+        <div class="acts"><button class="cancel" id="editCancel">やめる</button><button class="save" id="editSave">保存する</button></div>
+      </div>
+      <p class="sec">きろく</p>
+      <div class="wfilter" id="wFilter" role="group" aria-label="きろくの見かた"><button data-f="all" aria-pressed="true">ぜんぶ</button><button data-f="in" aria-pressed="false">入った</button><button data-f="out" aria-pressed="false">渡した</button></div>
+      <ul class="log" id="log"></ul>
+      <button class="link center" id="wMore" hidden>もっと前を見る</button>
+      <p class="note">おさいふの記録は、この端末の中にだけ残ります。</p>
+    </div>
+  </div>
+  <div class="dock" id="payDock" hidden>
+    <p class="paynote" id="payNote" hidden>おさいふが0円のときは渡せないよ</p>
+    <button class="btn main" id="payBtn" disabled>おうちの人に渡す</button>
+  </div>
+  <div class="dock" id="payAsk" hidden></div>
+  <div class="paysc" id="paySc" hidden>
+    <div class="psIn">
+      <div class="psTop"><button class="icon" id="psX" aria-label="やめる">×</button><span>おうちの人に見せてね</span></div>
+      <div class="psCard">
+        <span class="pscat" id="psCat"></span>
+        <div class="psHead"><span>ねこのおさいふ</span><span id="psNo"></span></div>
+        <b class="psYen" id="psYen">0円</b>
+        <span class="psMemo" id="psMemo"></span>
+        <div class="bc" id="psBc"><span id="psSvg"></span><i class="laser"></i><span class="bcnum" id="psNum"></span></div>
+        <span class="pstime" id="psTime"></span>
+        <span class="psLeft" id="psLeft"></span>
+      </div>
+      <button class="btn main" id="psScan">ピッ　おうちの人が読みとる</button>
+      <button class="link" id="psCancel">やめる</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="vview" hidden>
+  <div class="bar">
+    <button class="icon" id="vQuit" aria-label="もどる">×</button>
+    <span class="vtitle" id="vTitle"></span>
+  </div>
+  <div class="scroll">
+    <div class="vsum" id="vSum"></div>
+    <div class="vbox"><video id="vEl" playsinline controls preload="auto"></video><div class="vload" id="vLoad"></div></div>
+    <div class="watch"><span id="vPct">見た　0％</span><div class="meter"><i id="vFill"></i></div></div>
+    <button class="btn ghost wide" id="vFull">横長の全画面で見る</button>
+    <p class="note" id="vNote">最後まで見ると、カードに進めます。早送りしたところは「見た」に入りません。</p>
+  </div>
+  <div class="dock"><button class="btn main" id="vGo" disabled>カードへ</button></div>
+</section>
+
+<section class="view" id="play" hidden>
+  <div class="bar">
+    <button class="icon" id="quit" aria-label="もどる">×</button>
+    <div class="meter"><i id="meterFill"></i></div>
+    <span class="pos" id="pos">1 / 10</span>
+  </div>
+  <div class="stage">
+    <div class="wrap">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="card" id="card" role="button" tabindex="0" aria-label="カードをめくる">
+        <div class="face front"><span class="hole"></span><span class="tag" id="fTag"></span><span class="pre" id="fPre" hidden></span><span class="qt" id="fText"></span></div>
+        <div class="face back"><span class="hole"></span><span class="tag">こたえ</span><span class="qt" id="bText"></span><span class="why" id="bWhy"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cheer"><span id="playCat"></span><span class="bubble" id="bubble">考えてから、カードをタップ</span></div>
+  <div class="dock" id="dockFlip"><button class="btn ghost hint" id="hintBtn" hidden>ヒント</button><button class="btn main" id="flipBtn">めくる</button></div>
+  <div class="dock" id="dockJudge" hidden>
+    <button class="btn ghost" id="missBtn">まちがえた</button>
+    <button class="btn main" id="okBtn"><span class="maru"></span>正解</button>
+  </div>
+  <div class="dock" id="dockChoice" hidden><div class="choices" id="choices"></div></div>
+  <div class="dock" id="dockNext" hidden><button class="btn main" id="nextBtn">つぎへ</button></div>
+</section>
+
+<section class="view" id="done" hidden>
+  <div class="bar"><button class="icon" id="doneQuit" aria-label="もどる">×</button></div>
+  <div class="scroll">
+    <div class="donehead"><span id="doneCat"></span><h2 id="doneTitle">おわり</h2></div>
+    <div class="reward" id="rewardBox" hidden><b id="rewardYen">+50円</b><span id="rewardNote">おこづかいに入れたよ</span></div>
+    <div class="tally" id="tallyBox"><div class="r"><b id="tOk">0</b><span>正解</span></div><div><b id="tMiss">0</b><span>まちがえた</span></div></div>
+    <div class="stamps" id="stampsDone"></div>
+    <button class="btn main wide" id="catVidBtn" hidden>ごほうびのねこ動画</button>
+    <ul class="misslist" id="missList"></ul>
+    <button class="link center" id="toHome">もどる</button>
+  </div>
+  <div class="dock">
+    <button class="btn ghost" id="againWeak" hidden>苦手だけ</button>
+    <button class="btn main" id="againBtn">もう1セット</button>
+  </div>
+</section>
+
+<section class="view" id="calc" hidden>
+  <div class="bar">
+    <button class="icon" id="cQuit" aria-label="もどる">×</button>
+    <div class="meter"><i id="cFill"></i></div>
+    <span class="pos" id="cPos">1 / 5</span>
+    <span class="ctime" id="cTime">0:00</span>
+  </div>
+  <div class="scroll" id="cScroll">
+    <div class="cbox">
+      <p class="ctype" id="cType">計算</p>
+      <div class="cq" id="cQ"></div>
+      <div class="cans" id="cAns"></div>
+    </div>
+    <div id="cFb"></div>
+  </div>
+  <div class="cheer"><span id="calcCat"></span><span class="bubble" id="cBubble">紙に書いて計算してから、答えを入れてね</span></div>
+  <div class="dock" id="cKeysDock"><div class="keys" id="cKeys">
+    <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="del" aria-label="1文字けす">⌫</button>
+    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="/">／<small>分数</small></button>
+    <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="と">と<small>帯分数</small></button>
+    <button data-key="0">0</button><button data-key=".">.<small>小数</small></button><button class="go" data-key="go">こたえる</button>
+  </div></div>
+  <div class="dock" id="cNextDock" hidden><button class="btn main" id="cNext">つぎへ</button></div>
+</section>
+
+</div>
+
+<div class="sheet" id="sheet" hidden><div class="sheetIn" id="sheetIn"></div></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const yen = n => Number(n || 0).toLocaleString('ja-JP');
+  const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  const md = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); };
+  const mdj = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? (+m[2]) + '月' + (+m[3]) + '日' : (s || ''); };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* ---------- device storage ---------- */
+  const readLS = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const KEY = 'tangocho-sansu-v1';      // card marks (same key as before)
+  const UIKEY = 'tangocho-ui-v1';       // sound, paw stamps, last tab
+  const MKEY = 'tangocho-money-v1';     // pocket money
+  const RKEY = 'tangocho-redo-v1';      // redo progress
+  const PKEY = 'tangocho-kakomon-v1';   // past exams marked done on this device
+  const KKEY = 'tangocho-key-v1';       // key made from the family passphrase
+  const DKEY = 'tangocho-data-v1';      // last opened data, for offline use
+  const saved = readLS(KEY);
+  let rec = saved.rec || {};
+  const persist = () => writeLS(KEY, Object.assign({}, saved, { rec }));
+  const ui = Object.assign({ mute: false, stamps: {}, tab: 'redo' }, readLS(UIKEY));
+  if (!['redo', 'cards', 'log', 'money'].includes(ui.tab)) ui.tab = 'redo';
+  const saveUI = () => writeLS(UIKEY, ui);
+  let redoP = readLS(RKEY);
+  const saveRedo = () => writeLS(RKEY, redoP);
+  let pmark = readLS(PKEY);
+  const savePmark = () => writeLS(PKEY, pmark);
+
+  /* ---------- cats ---------- */
+  const COATS = [
+    { b: '#f2a54a', d: '#d97a2b', t: '#e8913a', w: '#fff3df', e: '#2a2320', s: '#fff' },
+    { b: '#a9b0ba', d: '#6f7783', t: '#8d95a0', w: '#f6f3ee', e: '#2a2320', s: '#fff' },
+    { b: '#2f2a2b', d: '#2f2a2b', t: '#2f2a2b', w: '#3b3536', e: '#f6c945', s: '#cfc8bf' },
+    { b: '#fbf8f2', d: '#e7ded0', t: '#efe6d8', w: '#ffffff', e: '#3a6fd8', s: '#cfc8bf' },
+    { b: '#fbf6ee', d: '#2f2a2b', t: '#e48d3c', w: '#ffffff', e: '#2a2320', s: '#cfc8bf', calico: 1 },
+    { b: '#c9a27a', d: '#8a6545', t: '#b88d64', w: '#f6ead8', e: '#2a6b3a', s: '#fff' }
+  ];
+  const eyes = (m, c) => {
+    const e = c.e;
+    if (m === 'happy') return '<path d="M43 59q5-7 10 0M67 59q5-7 10 0" fill="none" stroke="' + e + '" stroke-width="3" stroke-linecap="round"/>';
+    if (m === 'think') return '<ellipse cx="48" cy="58" rx="3.6" ry="4.4" fill="' + e + '"/><path d="M67 58h10" stroke="' + e + '" stroke-width="3" stroke-linecap="round"/>';
+    if (m === 'love') return '<path d="M42 55c0-4 5-5 6-1c1-4 6-3 6 1c0 4-6 8-6 8s-6-4-6-8zM66 55c0-4 5-5 6-1c1-4 6-3 6 1c0 4-6 8-6 8s-6-4-6-8z" fill="#ff5a7a"/>';
+    if (m === 'wink') return '<ellipse cx="48" cy="57" rx="3.6" ry="5" fill="' + e + '"/><circle cx="49.3" cy="55" r="1.3" fill="#fff"/><path d="M67 59q5-7 10 0" fill="none" stroke="' + e + '" stroke-width="3" stroke-linecap="round"/>';
+    if (m === 'wow') return '<circle cx="48" cy="57" r="6" fill="' + e + '"/><circle cx="72" cy="57" r="6" fill="' + e + '"/><circle cx="50" cy="54.5" r="2.2" fill="#fff"/><circle cx="74" cy="54.5" r="2.2" fill="#fff"/>';
+    return '<ellipse cx="48" cy="57" rx="3.6" ry="5" fill="' + e + '"/><ellipse cx="72" cy="57" rx="3.6" ry="5" fill="' + e + '"/><circle cx="49.3" cy="55" r="1.3" fill="#fff"/><circle cx="73.3" cy="55" r="1.3" fill="#fff"/>';
+  };
+  const catSVG = (mood, coat) => {
+    const c = COATS[coat || 0] || COATS[0];
+    const mouth = mood === 'happy' || mood === 'love' || mood === 'wow'
+      ? '<path d="M54 67q6 9 12 0z" fill="#e86d7a"/>'
+      : '<path d="M60 66.5q-3 4-7 2M60 66.5q3 4 7 2" fill="none" stroke="' + (c.e === '#f6c945' ? '#cfc8bf' : '#2a2320') + '" stroke-width="1.8" stroke-linecap="round"/>';
+    return '<svg class="cat" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<path d="M86 104q26-2 24-28q-1-10-8-8q-5 2-2 9q3 13-15 15z" fill="' + c.t + '"/>' +
+      '<ellipse cx="60" cy="96" rx="32" ry="22" fill="' + c.b + '"/>' +
+      '<ellipse cx="60" cy="101" rx="17" ry="13" fill="' + c.w + '"/>' +
+      '<ellipse cx="47" cy="113" rx="9" ry="5.5" fill="' + c.w + '"/><ellipse cx="73" cy="113" rx="9" ry="5.5" fill="' + c.w + '"/>' +
+      '<path d="M33 46L29 13L56 32z" fill="' + (c.calico ? c.t : c.b) + '"/><path d="M87 46L91 13L64 32z" fill="' + (c.calico ? c.d : c.b) + '"/>' +
+      '<path d="M36 38L34 21L48 32z" fill="#f7b9b0"/><path d="M84 38L86 21L72 32z" fill="#f7b9b0"/>' +
+      '<circle cx="60" cy="58" r="30" fill="' + c.b + '"/>' +
+      (c.calico ? '<path d="M31 50q2-20 22-21q-6 12-4 22q-10 4-18-1z" fill="' + c.t + '"/><path d="M89 50q-2-20-22-21q5 12 3 20q10 5 19 1z" fill="' + c.d + '"/>' :
+        '<path d="M52 31l2 8M60 29v9M68 31l-2 8" stroke="' + c.d + '" stroke-width="3" stroke-linecap="round"/>') +
+      '<ellipse cx="60" cy="69" rx="13" ry="9" fill="' + c.w + '"/>' +
+      eyes(mood, c) +
+      '<circle cx="39" cy="67" r="4.5" fill="#f7a6a0" opacity=".75"/><circle cx="81" cy="67" r="4.5" fill="#f7a6a0" opacity=".75"/>' +
+      '<path d="M57 63h6l-3 3.5z" fill="#e86d7a"/>' + mouth +
+      '<path d="M28 64l12 2M28 71h12M92 64l-12 2M92 71H80" stroke="' + c.s + '" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>' +
+      '</svg>';
+  };
+  const PAW = '<svg class="paw" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="16" rx="4" ry="5"/><ellipse cx="15.5" cy="9" rx="4" ry="5"/><ellipse cx="24.5" cy="9" rx="4" ry="5"/><ellipse cx="31.5" cy="16" rx="4" ry="5"/></svg>';
+  const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  // real kitten photos (cats/photos.json); the drawn cat is only a fallback until they load
+  let PH = [];
+  const photoCat = u => '<img class="cat photo" src="' + esc(u) + '" alt="" draggable="false">';
+  const catPic = (mood, coat) => PH.length ? photoCat(pick(PH)) : catSVG(mood, coat);
+  const setCat = (id, mood, bounce, coat) => {
+    const el = $(id);
+    el.innerHTML = !PH.length ? catSVG(mood, coat) : id === 'headCat' ? photoCat(PH[Math.floor(Date.now() / 864e5) % PH.length]) : photoCat(pick(PH));
+    if (bounce) el.firstChild.classList.add('pop');
+  };
+  const stampsHTML = () => { const n = ui.stamps[dayKey(Date.now())] || 0; return '<span class="lab">きょうの肉球</span>' + (n ? PAW.repeat(Math.min(n, 12)) + (n > 12 ? '<span>×' + n + '</span>' : '') : '<span>まだ0こ。1セットで1こ</span>'); };
+  const addStamp = () => { const k = dayKey(Date.now()); ui.stamps[k] = (ui.stamps[k] || 0) + 1; const ks = Object.keys(ui.stamps); if (ks.length > 30) for (const d of ks.slice(0, ks.length - 30)) delete ui.stamps[d]; saveUI(); };
+
+  const NYA = ['にゃー！', 'にゃ！', 'みゃー', 'にゃーん', 'すごい！', 'せいかい！'];
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layer = (cls, ms) => { const l = document.createElement('div'); l.className = 'party ' + cls; document.body.appendChild(l); setTimeout(() => l.remove(), ms); return l; };
+  const oneCat = (mood, size, vars, word) => {
+    const d = document.createElement('div');
+    d.className = 'pc';
+    d.style.setProperty('--s', size + 'px');
+    for (const k in vars) d.style.setProperty(k, vars[k]);
+    d.innerHTML = catPic(mood, Math.floor(Math.random() * COATS.length)) + (word ? '<em>' + word + '</em>' : '');
+    return d;
+  };
+  // a crowd of cats popping up all over the screen
+  const catBurst = n => {
+    const l = layer('burst', 2600);
+    const W = innerWidth, H = innerHeight;
+    for (let i = 0; i < (reduced() ? 3 : n); i++) {
+      const s = Math.round(rnd(70, Math.min(230, W * .55)));
+      l.appendChild(oneCat(pick(['happy', 'love', 'wink', 'wow', 'happy']), s, {
+        '--x': Math.round(rnd(-s * .3, W - s * .7)) + 'px', '--y': Math.round(rnd(-s * .2, H - s * .8)) + 'px',
+        '--d': rnd(1.1, 1.6).toFixed(2) + 's', '--dl': (i * rnd(.03, .07)).toFixed(2) + 's',
+        '--r0': Math.round(rnd(-60, 60)) + 'deg', '--r1': Math.round(rnd(-18, 18)) + 'deg'
+      }, i % 3 === 0 ? pick(NYA) : ''));
+    }
+  };
+  // it rains cats
+  const catRain = n => {
+    const l = layer('fall', 5200);
+    const W = innerWidth;
+    for (let i = 0; i < (reduced() ? 6 : n); i++) {
+      const s = Math.round(rnd(60, Math.min(200, W * .45)));
+      l.appendChild(oneCat(pick(['happy', 'love', 'wink', 'wow']), s, {
+        '--x': Math.round(rnd(-s * .3, W - s * .6)) + 'px',
+        '--d': rnd(1.8, 3.2).toFixed(2) + 's', '--dl': rnd(0, 1.6).toFixed(2) + 's',
+        '--r0': Math.round(rnd(-40, 40)) + 'deg', '--r1': Math.round(rnd(-540, 540)) + 'deg'
+      }, i % 4 === 0 ? pick(NYA) : ''));
+    }
+    const boss = document.createElement('div');
+    boss.className = 'boss';
+    boss.innerHTML = catPic('love', Math.floor(Math.random() * COATS.length)) + '<em>できた！</em>';
+    document.body.appendChild(boss);
+    setTimeout(() => boss.remove(), 2300);
+  };
+  const catPeek = () => {
+    const l = layer('peek', 1500);
+    const s = Math.round(Math.min(160, innerWidth * .4));
+    l.appendChild(oneCat('think', s, { '--x': Math.round(rnd(10, innerWidth - s - 10)) + 'px' }, 'どんまい'));
+  };
+
+  /* ---------- sound (made in the page, started from a tap) ---------- */
+  let actx = null;
+  const ac = () => {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  };
+  const SOUNDS = {
+    flip: [[880, 0, .07, 'triangle', .07]],
+    ok: [[1318.5, 0, .16, 'sine', .2], [1760, .11, .34, 'sine', .2]],
+    miss: [[392, 0, .3, 'sine', .16, 262]],
+    done: [[1046.5, 0, .14, 'triangle', .15], [1318.5, .12, .14, 'triangle', .15], [1568, .24, .14, 'triangle', .15], [2093, .36, .45, 'triangle', .15]],
+    coin: [[2637, 0, .12, 'sine', .2], [3520, .07, .55, 'sine', .17], [5274, .07, .3, 'sine', .04]],
+    paid: [[784, 0, .12, 'triangle', .14], [1046.5, .1, .32, 'triangle', .14]]
+  };
+  const snd = kind => {
+    if (ui.mute) return;
+    try {
+      const a = ac(); if (!a) return;
+      const t0 = a.currentTime + .01;
+      for (const [f, s, d, type, vol, f2] of SOUNDS[kind]) {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t0 + s);
+        if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + s + d);
+        g.gain.setValueAtTime(.0001, t0 + s);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + s + .012);
+        g.gain.exponentialRampToValueAtTime(.0001, t0 + s + d);
+        o.connect(g); g.connect(a.destination);
+        o.start(t0 + s); o.stop(t0 + s + d + .03);
+      }
+    } catch (e) {}
+  };
+  // a short, soft kitten "mew": a high toy-like chirp that rises and falls
+  const meowAt = (a, dest, t0, p, dur, vol) => {
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+    const g = a.createGain();
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .025); g.gain.exponentialRampToValueAtTime(vol * .6, t0 + dur * .6); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    for (const [type, mul, lv] of [['triangle', 1, 1], ['sine', 2, .22]]) {
+      const o = a.createOscillator(); o.type = type;
+      const f = o.frequency;
+      f.setValueAtTime(980 * p * mul, t0); f.linearRampToValueAtTime(1380 * p * mul, t0 + dur * .35); f.exponentialRampToValueAtTime(1040 * p * mul, t0 + dur);
+      const og = a.createGain(); og.gain.value = lv;
+      o.connect(og); og.connect(lp);
+      o.start(t0); o.stop(t0 + dur + .03);
+    }
+    lp.connect(g); g.connect(dest);
+  };
+  const MEOW_VOL = .2;
+  const meow = (n = 1) => {
+    if (ui.mute) return;
+    try {
+      const a = ac(); if (!a) return;
+      for (let i = 0; i < n; i++) meowAt(a, a.destination, a.currentTime + .02 + i * rnd(.16, .24), rnd(.92, 1.2), rnd(.16, .24), MEOW_VOL);
+    } catch (e) {}
+  };
+  window.__meowAt = meowAt; // used by the self-check only
+  const renderMute = () => { $('mute').innerHTML = ui.mute ? SPK_OFF : SPK_ON; $('mute').setAttribute('aria-pressed', String(!ui.mute)); $('mute').setAttribute('aria-label', ui.mute ? '音を出す' : '音を消す'); };
+
+  /* ---------- encrypted study data ---------- */
+  let D = null;          // decrypted data
+  let aesKey = null;
+  let lockMsg = '';
+  let loading = false;
+  const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const b64e = u => { let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
+  const canCrypto = () => !!(window.crypto && crypto.subtle);
+  const getMeta = async () => { const r = await fetch('k/meta.json', { cache: 'no-store' }); if (!r.ok) throw new Error('meta'); return r.json(); };
+  const normPhrase = p => String(p).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const derive = async (phrase, m) => {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normPhrase(phrase)), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64d(m.salt), iterations: m.iter }, base, 256));
+  };
+  const importKey = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const openBox = async (buf, key) => {
+    const u = new Uint8Array(buf);
+    if (u.length < 31 || u[0] !== 78 || u[1] !== 75 || u[2] !== 49) throw new Error('box');
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(3, 15) }, key || aesKey, u.slice(15)));
+  };
+  const loadData = async m => {
+    const r = await fetch(m.data);
+    if (!r.ok) throw new Error('data');
+    const txt = new TextDecoder().decode(await openBox(await r.arrayBuffer()));
+    D = JSON.parse(txt);
+    try { localStorage.setItem(DKEY, JSON.stringify({ file: m.data, salt: m.salt, json: txt })); } catch (e) {}
+  };
+  const unlock = async phrase => {
+    if (!canCrypto()) { lockMsg = 'この画面では開けません。ホーム画面のアイコンから開いてください。'; return; }
+    loading = true; lockMsg = ''; renderMain();
+    try {
+      const m = await getMeta();
+      const raw = await derive(phrase, m);
+      const key = await importKey(raw);
+      let ok = false;
+      try { ok = new TextDecoder().decode(await openBox(b64d(m.check), key)) === 'neko-ok'; } catch (e) { ok = false; }
+      if (!ok) { lockMsg = '数字がちがうみたい。もう一度入れてください。'; $('phrase').value = ''; return; }
+      aesKey = key;
+      writeLS(KKEY, { salt: m.salt, k: b64e(raw) });
+      await loadData(m);
+      $('phrase').value = '';
+      meow(2); catBurst(10);
+    } catch (e) {
+      console.warn('unlock', e);
+      lockMsg = '読みこめませんでした。電波のあるところで、もう一度押してください。';
+    } finally { loading = false; renderMain(); }
+  };
+  const forgetKey = () => { aesKey = null; D = null; try { localStorage.removeItem(KKEY); localStorage.removeItem(DKEY); } catch (e) {} closeSheet(); renderMain(); };
+  const bootData = async () => {
+    const k = readLS(KKEY);
+    if (!k.k || !canCrypto()) return;
+    try { aesKey = await importKey(b64d(k.k)); } catch (e) { return; }
+    let cache = null;
+    try { cache = JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch (e) {}
+    if (cache && cache.json && cache.salt === k.salt) { try { D = JSON.parse(cache.json); renderMain(); } catch (e) {} }
+    try {
+      const m = await getMeta();
+      if (m.salt !== k.salt) { forgetKey(); lockMsg = '数字が新しくなりました。4けたの数字を入れてください。'; renderMain(); return; }
+      if (!cache || cache.file !== m.data || !D) { await loadData(m); renderMain(); }
+    } catch (e) { /* offline: keep what we have */ }
+  };
+
+  /* videos: fetched, opened on the device, played from memory */
+  const vurl = {};
+  const vorder = [];
+  const loadVideo = async (vid, prog) => {
+    if (vurl[vid]) return vurl[vid];
+    const v = D.videos && D.videos[vid];
+    if (!v) throw new Error('novid');
+    const r = await fetch(v.f);
+    if (!r.ok) throw new Error('vid');
+    let buf;
+    if (r.body && r.body.getReader) {
+      const rd = r.body.getReader(); const parts = []; let got = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; prog && prog(got / (v.bytes + 31)); }
+      buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    } else buf = new Uint8Array(await r.arrayBuffer());
+    const plain = await openBox(buf);
+    const url = URL.createObjectURL(new Blob([plain], { type: 'video/mp4' }));
+    vurl[vid] = url; vorder.push(vid);
+    while (vorder.length > 3) { const old = vorder.shift(); URL.revokeObjectURL(vurl[old]); delete vurl[old]; }
+    return url;
+  };
+
+  /* ---------- screens ---------- */
+  let view = 'main';
+  const show = v => { view = v; for (const id of ['main', 'vview', 'play', 'done', 'calc']) $(id).hidden = id !== v; };
+  const setTab = t => { ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0; };
+
+  const renderMain = () => {
+    for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === ui.tab));
+    const needData = ui.tab !== 'money';
+    $('pLoading').hidden = !(needData && !D && loading);
+    $('pLock').hidden = !(needData && !D && !loading);
+    $('lockMsg').hidden = !lockMsg; $('lockMsg').textContent = lockMsg;
+    $('pRedo').hidden = !(ui.tab === 'redo' && D);
+    $('pCards').hidden = !(ui.tab === 'cards' && D);
+    $('pLog').hidden = !(ui.tab === 'log' && D);
+    $('pMoney').hidden = ui.tab !== 'money';
+    $('payDock').hidden = ui.tab !== 'money' || !$('payAsk').hidden;
+    if (ui.tab !== 'money') $('payAsk').hidden = true;
+    if (ui.tab === 'redo' && D) renderRedo();
+    if (ui.tab === 'cards' && D) renderCards();
+    if (ui.tab === 'log' && D) renderLog();
+    if (ui.tab === 'money') renderMoney();
+    setCat('headCat', 'norm');
+  };
+
+  /* ---------- 解き直し ---------- */
+  const examName = g => g.subject + '　' + g.year + '年度' + g.round;
+  const allItems = () => (D && D.redo || []).flatMap(g => g.items.map(it => ({ g, it })));
+  const findItem = id => allItems().find(x => x.it.id === id);
+  const renderRedo = () => {
+    const groups = D.redo || [];
+    if (!groups.length) { $('pRedo').innerHTML = '<p class="msg">解き直しはまだありません。</p>'; return; }
+    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + yen(redoYen + vidYen) + '円</b></p>';
+    const itemBtn = it => {
+      const p = redoP[it.id] || {};
+      const st = p.d ? '○ できた' : p.w ? 'カードだけ' : it.vid && Number(p.pos) > 1 ? '動画とちゅう' : (it.vid ? '動画→カード' : 'カード');
+      return '<button class="item' + (p.d ? ' done' : '') + '" data-item="' + esc(it.id) + '"><span class="il">' + esc(it.label) + '</span><span class="it">' + esc(it.title || (it.card && it.card.q ? String(it.card.q).slice(0, 26) + '…' : '')) + '</span><span class="st">' + st + '</span></button>';
+    };
+    let fin = '', finN = 0, body = '';
+    for (const g of groups) {
+      const n = g.items.length, done = g.items.filter(it => redoP[it.id] && redoP[it.id].d), dn = done.length;
+      body += '<p class="sec" id="g-' + esc(g.school + g.subject + g.year + g.round) + '">' + esc(examName(g)) + '<small>' + esc(g.school) + '　' + dn + '／' + n + '</small></p>';
+      const left = g.items.filter(it => !(redoP[it.id] && redoP[it.id].d));
+      body += left.length ? '<div class="items">' + left.map(itemBtn).join('') + '</div>' : '<p class="alldone">ぜんぶおわった！</p>';
+      if (dn) { fin += '<p class="sec">' + esc(examName(g)) + '</p><div class="items">' + done.map(itemBtn).join('') + '</div>'; finN += dn; }
+    }
+    if (finN) h += '<details class="donebox"><summary>おわった問題（' + finN + '）</summary>' + fin + '</details>';
+    $('pRedo').innerHTML = h + body;
+  };
+
+  let cur = null; // { g, it } being redone
+  const openItem = id => {
+    const x = findItem(id); if (!x) return;
+    if (!ui.mute) ac();
+    cur = x;
+    const it = x.it;
+    if (!it.vid) { startRedoCards(); return; }
+    $('vTitle').textContent = x.g.subject + '　' + it.label + (it.title ? '　' + it.title : '');
+    const sum = it.summary || (it.card && it.card.q) || '';
+    $('vSum').innerHTML = esc(sum) + (it.figure ? '<small>図は問題用紙で見てね</small>' : '');
+    $('vSum').hidden = !sum;
+    const pr = redoP[it.id] || {}, watched = !!pr.w;
+    setWatch(watched ? 1 : pr.dur ? Math.min(1, rgLen(pr.rg) / pr.dur) : 0, watched);
+    show('vview');
+    const v = $('vEl');
+    v.removeAttribute('src'); v.load();
+    $('vLoad').hidden = false; $('vLoad').textContent = '動画を読みこんでいます…';
+    loadVideo(it.vid, f => { $('vLoad').textContent = '動画を読みこんでいます…　' + Math.min(99, Math.round(f * 100)) + '％'; })
+      .then(url => {
+        if (cur !== x || view !== 'vview') return;
+        v.src = url; $('vLoad').hidden = true;
+        const q = redoP[it.id] || {};
+        if (!q.w && q.pos > 2) v.addEventListener('loadedmetadata', () => { if (cur === x && q.pos < v.duration - 2) v.currentTime = q.pos; }, { once: true });
+      })
+      .catch(() => { $('vLoad').textContent = '動画を読みこめませんでした。電波のあるところで開き直してください。'; });
+  };
+  const setWatch = (f, ok) => {
+    const pct = Math.min(100, Math.round(f * 100));
+    $('vPct').textContent = '見た　' + pct + '％';
+    $('vFill').style.width = pct + '%';
+    $('vGo').disabled = !ok;
+    const cw = cur && cur.it.steps && cur.it.steps.length ? '式のカード' : 'カード';
+    $('vGo').textContent = cw + 'へ';
+    const pp = cur ? redoP[cur.it.id] || {} : {}, yy = pp.d ? 0 : redoYen + (pp.vy ? 0 : vidYen);
+    $('vNote').textContent = ok ? cw + 'へ進めます。' + (yy ? cw + 'までおわると+' + yen(yy) + '円。' : 'もう一度見てもいいよ。') : '最後まで見ると、' + cw + 'に進めます。早送りしたところは「見た」に入りません。';
+  };
+  // 見た範囲を、閉じても問題ごとに残す（早送りしたところは入らない）
+  const mergeRg = (a, v) => {
+    const rs = (Array.isArray(a) ? a : []).map(x => [x[0], x[1]]);
+    for (let i = 0; i < v.played.length; i++) rs.push([v.played.start(i), v.played.end(i)]);
+    rs.sort((x, y) => x[0] - y[0]);
+    const out = [];
+    for (const r of rs) { const l = out[out.length - 1]; if (l && r[0] <= l[1] + 0.3) l[1] = Math.max(l[1], r[1]); else out.push([r[0], r[1]]); }
+    return out.slice(0, 40).map(x => [Math.round(x[0] * 10) / 10, Math.round(x[1] * 10) / 10]);
+  };
+  const rgLen = rg => (rg || []).reduce((s, x) => s + Math.max(0, x[1] - x[0]), 0);
+  let lastSave = 0;
+  const coverage = v => { const p = (cur && redoP[cur.it.id]) || {}; return v.duration ? Math.min(1, rgLen(mergeRg(p.rg, v)) / v.duration) : 0; };
+  const onWatch = () => {
+    if (!cur || view !== 'vview') return;
+    const v = $('vEl');
+    const f = coverage(v);
+    const p = redoP[cur.it.id] || {};
+    const ok = !!p.w || f >= .9;
+    if (!p.w && v.duration) {
+      p.rg = mergeRg(p.rg, v); p.pos = Math.round(v.currentTime * 10) / 10; p.dur = Math.round(v.duration * 10) / 10; redoP[cur.it.id] = p;
+      if (Date.now() - lastSave > 3000 || v.paused || v.ended) { lastSave = Date.now(); saveRedo(); }
+    }
+    if (ok && !p.w) { p.w = Date.now(); delete p.rg; delete p.pos; redoP[cur.it.id] = p; saveRedo(); meow(1); catBurst(6); }
+    setWatch(p.w ? Math.max(f, 1) : f, ok);
+  };
+  const startRedoCards = () => {
+    const { g, it } = cur;
+    $('vEl').pause();
+    let cards;
+    if (it.steps && it.steps.length) {
+      // 動画がないときは、もとの問題をまだ見ていないので、1枚目に問題文と図の一言を出す
+      const pre = !it.vid && (it.summary || it.figure) ? (it.summary ? 'もとの問題\n' + it.summary : '') + (it.figure ? (it.summary ? '\n' : '') + '図は問題用紙で見てね' : '') : '';
+      cards = it.steps.map((s, k) => ({ id: it.id + '#' + k, tag: g.subject + '　' + it.label + '　' + (k + 1) + '／' + it.steps.length, front: s.front, back: s.back, hint: s.hint, pre: k === 0 ? pre : '' }));
+    } else if (it.card) {
+      const c = it.card;
+      cards = [{ id: it.id, tag: g.subject + '　' + it.label, front: c.q, back: backOf(c), why: c.why, choices: c.choices, ai: c.answer_index }];
+    } else return;
+    startSession({ kind: 'redo', cards, ordered: true });
+  };
+
+  /* ---------- カード ---------- */
+  const KANA1 = /^[アイウエオカキク]$/;
+  const backOf = c => {
+    const a = String(c.a == null ? '' : c.a).trim();
+    if (!KANA1.test(a) || !Array.isArray(c.choices) || !Number.isInteger(c.answer_index) || c.choices[c.answer_index] == null) return c.a;
+    const t = String(c.choices[c.answer_index]).trim();
+    return t.startsWith(a) ? t : a + '　' + t;
+  };
+  // 春夏秋冬・数字のように順に意味がある選択肢、正誤の2択（正しい→まちがい）、過去問の記号の選択肢は並べかえない
+  const KEEP_ORDER = /^(春|夏|秋|冬|新年|東|西|南|北|正しい|まちがい|誤り|[0-9０-９.,，．]+\S{0,3})$/;
+  const mixChoices = c => {
+    const ch = c.choices, ai = c.answer_index;
+    if (!Array.isArray(ch) || ch.length < 2 || !Number.isInteger(ai) || ai < 0 || ai >= ch.length) return [ch, ai];
+    if (KANA1.test(String(c.a == null ? '' : c.a).trim()) || ch.every(t => KEEP_ORDER.test(String(t).trim()))) return [ch, ai];
+    const idx = shuffle(ch.map((_, i) => i));
+    return [idx.map(i => ch[i]), idx.indexOf(ai)];
+  };
+  const deckCards = d => d.cards.map(c => { const [ch, ai] = mixChoices(c); return { id: c.id, tag: d.title + (c.src ? '　' + c.src : ''), front: c.q, back: backOf(c), why: c.why, choices: ch, ai, mix: ch !== c.choices }; });
+  const remix = c => {
+    if (!c.mix || !Array.isArray(c.choices) || c.choices.length < 2) return c;
+    for (let k = 0; k < 8; k++) { const idx = shuffle(c.choices.map((_, i) => i)), ai = idx.indexOf(c.ai); if (ai !== c.ai) return Object.assign({}, c, { choices: idx.map(i => c.choices[i]), ai }); }
+    return c;
+  };
+  const score = c => { const r = rec[c.id]; if (!r) return 1; if (r.r === 'miss') return 0; return r.s >= 2 ? 3 : 2; };
+  // 過去問から作ったカード（ex＝過去問タブのマスのキー）は、その回を解いたあとにだけ出す（ご家庭「解き終わったからカードに回したい」）
+  const solvedKeys = () => {
+    const s = new Set();
+    for (const e of (D && D.exams || [])) for (const r of e.rounds) for (const sb of r.subjects) {
+      const k = pkey(e.school, r, sb);
+      if (sb.score != null || sb.date || marks(k).length) s.add(k);
+    }
+    return s;
+  };
+  const visDecks = () => {
+    const done = solvedKeys();
+    return (D && D.decks || []).map(d => d.cards.some(c => c.ex) ? Object.assign({}, d, { cards: d.cards.filter(c => !c.ex || done.has(c.ex)) }) : d).filter(d => d.cards.length);
+  };
+  const lockedN = () => { const done = solvedKeys(); return (D && D.decks || []).reduce((n, d) => n + d.cards.filter(c => c.ex && !done.has(c.ex)).length, 0); };
+  const weakAll = () => visDecks().flatMap(d => deckCards(d).filter(c => rec[c.id] && rec[c.id].r === 'miss'));
+  const renderCards = () => {
+    const decks = visDecks();
+    let h = todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
+    if (ready() && cardYen > 0 && cardMax > 0) h += '<p class="lead">1セットおわるごとに<b>+' + yen(cardYen) + '円</b>（きょう' + yen(Math.min(cardToday(), cardMax)) + '／' + yen(cardMax) + '円）</p>';
+    const w = weakAll().length;
+    const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
+    if (w) h += '<button class="btn main wide" id="weakAllBtn">苦手だけ（' + w + '枚' + (addN ? '＋おさらい' + addN + '枚' : '') + '）</button>';
+    let lastGroup = '';
+    for (const d of decks) {
+      if (d.group !== lastGroup) { if (lastGroup) h += '</div>'; h += '<p class="sec">' + esc(d.group) + (d.group === '解いた過去問から' ? '<small>解いた回のカードだけ</small>' : '') + '</p><div class="decks">'; lastGroup = d.group; }
+      const n = d.cards.length, ok = d.cards.filter(c => rec[c.id] && rec[c.id].r === 'ok').length;
+      h += '<button class="deck" data-deck="' + esc(d.id) + '"><span><b>' + esc(d.title) + '</b><small>' + esc(d.sub || '') + '　' + n + '枚</small></span><span class="dn">○' + ok + '／' + n + '</span><span class="m"><i style="width:' + (n ? Math.round(ok / n * 100) : 0) + '%"></i></span></button>';
+    }
+    if (lastGroup) h += '</div>';
+    if (!decks.length) h += '<p class="msg">カードはまだありません。</p>';
+    const lk = lockedN();
+    if (lk) h += '<p class="note">過去問タブで、解いた教科に「きょうやった」を押すと、その回から作ったカードがここに出ます（あと' + lk + '枚）。</p>';
+    h += '<p class="note">カードの記録は、この端末の中にだけ残ります。</p>';
+    $('pCards').innerHTML = h;
+  };
+  let lastDeck = null;
+  const startDeck = id => {
+    const d = visDecks().find(x => x.id === id); if (!d) return;
+    lastDeck = id;
+    const list = deckCards(d);
+    const size = list.length <= 12 ? list.length : 10;
+    const picked = shuffle(list.slice()).sort((a, b) => score(a) - score(b)).slice(0, size);
+    startSession({ kind: 'deck', cards: shuffle(picked) });
+  };
+  const startWeak = () => {
+    lastDeck = '*weak';
+    let list = shuffle(weakAll()).slice(0, 10);
+    if (!list.length) { leavePlay(); return; }
+    if (list.length < CARD_MIN) {
+      const have = new Set(list.map(c => c.id)), p = todayPool();
+      const okLow = shuffle(p.all.filter(x => x.r && x.r.r === 'ok')).sort((a, b) => (a.r.s || 0) - (b.r.s || 0));
+      for (const x of shuffle(p.due.slice()).concat(okLow)) { if (list.length >= CARD_MIN) break; if (!have.has(x.c.id)) { have.add(x.c.id); list.push(x.c); } }
+    }
+    if (!ui.mute) ac();
+    startSession({ kind: 'deck', cards: list });
+  };
+
+  /* ---------- one card at a time ---------- */
+  let sess = null;
+  const say = (text, mood, bounce, coat) => { $('bubble').textContent = text; setCat('playCat', mood, bounce, coat); };
+  const sizeOf = t => { const s = String(t || ''); const n = s.length; return n <= 12 && !s.includes('\n') ? 'L' : n <= 44 ? 'M' : 'S'; };
+  const startSession = o => {
+    sess = { kind: o.kind, q: o.cards.slice(), i: 0, on: false, seen: false, answered: false, missed: [], rep: {}, total: o.cards.length, ok: 0 };
+    show('play');
+    renderCard();
+  };
+  const curCard = () => sess.q[sess.i];
+  const docks = which => { for (const id of ['dockFlip', 'dockJudge', 'dockChoice', 'dockNext']) $(id).hidden = id !== which; };
+  const setFlip = on => {
+    sess.on = on;
+    $('card').classList.toggle('on', on);
+    if (on) sess.seen = true;
+    const c = curCard();
+    if (c.choices) docks(sess.answered ? 'dockNext' : 'dockChoice');
+    else docks(sess.seen ? 'dockJudge' : 'dockFlip');
+  };
+  const renderCard = () => {
+    const card = $('card');
+    card.classList.add('snap'); card.classList.remove('on');
+    const c = curCard();
+    $('fTag').textContent = c.tag || '';
+    $('fPre').textContent = c.pre || ''; $('fPre').hidden = !c.pre;
+    $('fText').className = 'qt ' + sizeOf(c.front); $('fText').textContent = c.front || '';
+    $('bText').className = 'qt ' + sizeOf(c.back); $('bText').textContent = c.back || '';
+    $('bWhy').textContent = c.why || '';
+    $('pos').textContent = sess.i < sess.total ? (sess.i + 1) + ' / ' + sess.total : 'もう一度　のこり' + (sess.q.length - sess.i) + '枚';
+    $('meterFill').style.width = (sess.i / sess.q.length * 100) + '%';
+    $('hintBtn').hidden = !c.hint;
+    if (c.choices) {
+      $('choices').innerHTML = c.choices.map((t, k) => '<button data-k="' + k + '"><b>' + 'アイウエオカ'[k] + '</b><span>' + esc(String(t).replace(/^[アイウエオカ][．.、。:：\s]+/, '')) + '</span></button>').join('');
+    }
+    void card.offsetWidth;
+    card.classList.remove('snap');
+    sess.seen = false; sess.answered = false;
+    setFlip(false);
+    say(c.choices ? 'えらんでタップ' : (sess.kind === 'redo' ? '紙に書いてから、めくってね' : '考えてから、カードをタップ'), 'norm');
+  };
+  const flip = on => {
+    const c = curCard();
+    if (c.choices && !sess.answered) return; // choose first
+    if (on && !sess.seen) snd('flip');
+    setFlip(on);
+    if (on && !c.choices) say('あってた？', 'norm');
+  };
+  const record = ok => {
+    const c = curCard();
+    if (sess.kind === 'deck') {
+      const prev = rec[c.id];
+      if (ok) { if (!sess.missed.includes(c.id)) rec[c.id] = { r: 'ok', s: prev && prev.r === 'ok' ? prev.s + 1 : 1, t: Date.now() }; }
+      else rec[c.id] = { r: 'miss', s: 0, t: Date.now() };
+      persist();
+    }
+    if (ok) {
+      if (!sess.missed.includes(c.id)) sess.ok++;
+      snd('ok'); meow(1); catBurst(12);
+      say(pick(['にゃー！せいかい！', 'すごいにゃ！', 'てんさい！', 'その調子！', 'かんぺき！']), pick(['happy', 'love', 'wink']), true, Math.floor(Math.random() * COATS.length));
+    } else {
+      if (!sess.missed.includes(c.id)) sess.missed.push(c.id);
+      sess.rep[c.id] = (sess.rep[c.id] || 0) + 1;
+      if (sess.rep[c.id] <= 2) sess.q.push(remix(c));
+      snd('miss'); catPeek();
+      say('だいじょうぶ、あとでもう一回出るよ', 'think', true);
+    }
+  };
+  const advance = () => { sess.i++; sess.on = false; if (sess.i >= sess.q.length) finish(); else renderCard(); };
+  const judge = ok => { if (!sess || !sess.seen) return; record(ok); advance(); };
+  const choose = k => {
+    if (!sess || sess.answered) return;
+    const c = curCard();
+    sess.answered = true;
+    const ok = k === c.ai;
+    for (const b of $('choices').children) { const j = +b.dataset.k; if (j === c.ai) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); }
+    record(ok);
+    if (!ok) say('こたえは「' + c.back + '」', 'think', true);
+    setTimeout(() => { if (sess && sess.answered && curCard() === c) { snd('flip'); setFlip(true); } }, ok ? 450 : 700);
+    docks('dockChoice');
+    setTimeout(() => { if (sess && sess.answered && curCard() === c) docks('dockNext'); }, 300);
+  };
+
+  let cats = [];
+  const finish = () => {
+    $('meterFill').style.width = '100%';
+    addStamp();
+    const missN = sess.missed.length;
+    if (sess.kind !== 'redo') {
+      const dk = lastDeck && lastDeck[0] !== '*' ? visDecks().find(x => x.id === lastDeck) : null;
+      const tl = dk ? dk.title : lastDeck === '*today' ? 'きょうのカード' : '苦手だけ';
+      logDay(l => { l.cards = (l.cards || 0) + 1; l.ok = (l.ok || 0) + (sess.total - missN); l.miss = (l.miss || 0) + missN; l.decks = l.decks || {}; l.decks[tl] = (l.decks[tl] || 0) + 1; });
+    }
+    $('stampsDone').innerHTML = stampsHTML();
+    $('tOk').textContent = sess.total - missN;
+    $('tMiss').textContent = missN;
+    $('catVidBtn').hidden = !cats.length;
+    if (sess.kind === 'redo') {
+      const { g, it } = cur;
+      const p = redoP[it.id] || {};
+      let got = 0;
+      if (!p.d) { got = addReward('解き直し　' + g.subject + it.label, redoYen + (it.vid && !p.vy ? vidYen : 0), 'redo', it.id); if (got !== null) { p.d = Date.now(); p.y = got; redoP[it.id] = p; saveRedo(); } }
+      $('doneTitle').textContent = 'できた！';
+      $('rewardBox').hidden = false;
+      $('rewardYen').textContent = got ? '+' + yen(got) + '円' : 'できた！';
+      $('rewardNote').textContent = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした。もう一度やると入ります' : (p.y ? 'この問題のおこづかいは、もう入っているよ' : 'よくがんばったね');
+      $('tallyBox').hidden = true;
+      const ansT = it.card && KANA1.test(String(it.answer || '').trim()) ? backOf(Object.assign({}, it.card, { a: it.answer })) : it.answer;
+      $('missList').innerHTML = it.answer ? '<li><b>' + esc(g.subject + '　' + it.label) + 'の答え</b>' + esc(ansT) + '</li>' : '';
+      const next = g.items.find(x => x.id !== it.id && !(redoP[x.id] && redoP[x.id].d));
+      $('againBtn').textContent = next ? 'つぎの問題へ' : '解き直しにもどる';
+      $('againBtn').dataset.next = next ? next.id : '';
+      $('againWeak').hidden = true;
+    } else {
+      $('doneTitle').textContent = sess.total + '枚おわり';
+      if (lastDeck === '*today') markDaily('cards');
+      let got = 0, capped = false;
+      const short = sess.total < CARD_MIN && cardYen > 0;
+      if (sess.total >= CARD_MIN && cardYen > 0) {
+        const y = Math.min(cardYen, Math.max(0, cardMax - cardToday()));
+        const d = lastDeck && lastDeck[0] === '*' ? null : visDecks().find(x => x.id === lastDeck);
+        if (y > 0) got = addReward('カード　' + (d ? d.title : lastDeck === '*today' ? 'きょうのカード' : '苦手だけ'), y, 'card'); else capped = true;
+      }
+      $('rewardBox').hidden = !(got || got === null || capped || short);
+      $('rewardYen').textContent = got ? '+' + yen(got) + '円' : 'できた！';
+      $('rewardNote').textContent = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした' : short ? CARD_MIN + '枚より少ないセットは、おこづかいなし' : 'きょうのカードのおこづかいは' + yen(cardMax) + '円までだよ';
+      $('tallyBox').hidden = false;
+      const byId = {}; for (const c of sess.q) byId[c.id] = c;
+      $('missList').innerHTML = sess.missed.map(id => { const c = byId[id]; return '<li><b>' + esc(c.back) + '</b>' + esc(String(c.front).slice(0, 60)) + '</li>'; }).join('');
+      const w = weakAll().length;
+      $('againBtn').textContent = lastDeck === '*weak' && !w ? 'カードにもどる' : 'もう1セット';
+      $('againBtn').dataset.next = '';
+      $('againWeak').hidden = w === 0;
+      $('againWeak').textContent = '苦手だけ（' + w + '枚）';
+    }
+    show('done');
+    setCat('doneCat', 'love', true, Math.floor(Math.random() * COATS.length));
+    snd('done'); meow(3); catRain(48);
+  };
+  const leavePlay = () => { sess = null; show('main'); renderMain(); };
+  const again = () => {
+    const nx = $('againBtn').dataset.next;
+    if (sess && sess.kind === 'redo') { if (nx) openItem(nx); else { leavePlay(); } return; }
+    if (lastDeck === '*calc') startCalc(); else if (lastDeck === '*today') startToday(); else if (lastDeck === '*weak') startWeak(); else if (lastDeck) startDeck(lastDeck); else leavePlay();
+  };
+
+  /* CALC-ENGINE-START */
+  // 計算・逆算・計算のくふうの問題を、その場で作る（入試で毎回出る計算と逆算の形。答えは分数で正確に持つ）
+  const Calc = (() => {
+    const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; };
+    const F = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; };
+    const add = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+    const sub = (a, b) => F(a.n * b.d - b.n * a.d, a.d * b.d);
+    const mul = (a, b) => F(a.n * b.n, a.d * b.d);
+    const div = (a, b) => (b.n === 0 ? null : F(a.n * b.d, a.d * b.n));
+    const same = (a, b) => !!a && !!b && a.n === b.n && a.d === b.d;
+    const OPS = { '+': add, '-': sub, '*': mul, '/': div };
+    const SYM = { '+': '＋', '-': '−', '*': '×', '/': '÷' };
+    const PREC = { '+': 1, '-': 1, '*': 2, '/': 2 };
+    const R = a => a[Math.floor(Math.random() * a.length)];
+    const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const decF = s => { const [i, f = ''] = String(s).split('.'); const d = Math.pow(10, f.length); return F(Number(i || 0) * d + Number(f || 0), d); };
+    const isTerm = v => { let d = v.d; while (d % 2 === 0) d /= 2; while (d % 5 === 0) d /= 5; return d === 1; };
+    const decS = v => { // 有限小数の文字列（割り切れないときは分数の文字列にする）
+      if (!isTerm(v)) return v.n + '/' + v.d;
+      let k = 0, d = v.d; while (k < 15 && Math.pow(10, k) % d !== 0) k++;
+      const n = v.n * (Math.pow(10, k) / d), s = String(n).padStart(k + 1, '0');
+      return k ? (s.slice(0, s.length - k) + '.' + s.slice(s.length - k)).replace(/\.?0+$/, '') : s;
+    };
+
+    // ---- 表示（HTML）----
+    const frH = (n, d) => '<span class="fr"><i>' + n + '</i><i>' + d + '</i></span>';
+    const valH = v => {
+      if (v.d === 1) return '<span class="nm">' + v.n + '</span>';
+      const w = Math.floor(v.n / v.d), r = v.n - w * v.d;
+      return '<span class="nm">' + (w ? w : '') + frH(r, v.d) + '</span>';
+    };
+    const DECS = ['0.2', '0.25', '0.4', '0.5', '0.6', '0.75', '0.8', '1.2', '1.25', '1.5', '1.75', '2.5', '0.125', '0.375', '0.625', '1.6', '2.4', '3.2', '0.15', '0.35', '0.45', '0.05', '2.25', '3.75', '4.5', '0.3', '0.9', '1.8'];
+    const leaf = kind => {
+      if (kind === 'int') { const n = ri(2, 24); return { k: 'num', v: F(n), show: 'int' }; }
+      if (kind === 'dec') { const s = R(DECS); return { k: 'num', v: decF(s), show: 'dec', txt: s }; }
+      const d = R([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]), n = ri(1, d - 1), p = F(n, d);
+      if (kind === 'frac') return { k: 'num', v: p, show: 'frac' };
+      return { k: 'num', v: add(F(ri(1, 3)), p), show: 'mixed' };
+    };
+    const leafH = t => (t.show === 'dec' ? '<span class="nm">' + t.txt + '</span>' : valH(t.v));
+    const leafT = t => { // 検査用の文字列。分数は [n|d]、帯分数は [w,n|d]
+      if (t.show === 'dec') return t.txt;
+      const v = t.v; if (v.d === 1) return String(v.n);
+      const w = Math.floor(v.n / v.d), r = v.n - w * v.d;
+      return '[' + (w ? w + ',' : '') + r + '|' + v.d + ']';
+    };
+    const N = (op, a, b) => ({ k: 'op', op, a, b });
+    const HOLE = { k: 'hole' };
+    const hasHole = t => t.k === 'hole' || (t.k === 'op' && (hasHole(t.a) || hasHole(t.b)));
+    const paren = (t, pOp, right) => t.k === 'op' && (PREC[t.op] < PREC[pOp] || (right && PREC[t.op] === PREC[pOp] && (pOp === '-' || pOp === '/')));
+    // pre・suf は、いちばん左・右の数にくっつける「（」「）」（そこで行が折れないように）
+    const PAO = '<span class="pa">(</span>', PAC = '<span class="pa">)</span>';
+    const glue = (h, pre, suf) => (pre || suf ? '<span class="nw">' + pre + h + suf + '</span>' : h);
+    const toH = (t, pre = '', suf = '') => {
+      if (t.k === 'num') return glue(leafH(t), pre, suf);
+      if (t.k === 'hole') return glue('<span class="sq">□</span>', pre, suf);
+      const a = paren(t.a, t.op, false) ? toH(t.a, pre + PAO, PAC) : toH(t.a, pre, '');
+      const b = paren(t.b, t.op, true) ? toH(t.b, PAO, PAC + suf) : toH(t.b, '', suf);
+      return a + '<b class="op">' + SYM[t.op] + '</b>' + b;
+    };
+    const toT = t => {
+      if (t.k === 'num') return leafT(t);
+      if (t.k === 'hole') return 'X';
+      const a = paren(t.a, t.op, false) ? '(' + toT(t.a) + ')' : toT(t.a);
+      const b = paren(t.b, t.op, true) ? '(' + toT(t.b) + ')' : toT(t.b);
+      return a + t.op + b;
+    };
+    // 計算。途中が0以下・0で割る なら null。st に途中の分母と大きさを残す
+    const ev = (t, x, st) => {
+      if (t.k === 'num') return t.v;
+      if (t.k === 'hole') return x;
+      const a = ev(t.a, x, st), b = ev(t.b, x, st);
+      if (!a || !b) return null;
+      const r = OPS[t.op](a, b);
+      if (!r || r.n <= 0) return null;
+      if (st) { st.maxD = Math.max(st.maxD, r.d); st.maxV = Math.max(st.maxV, r.n / r.d); st.maxN = Math.max(st.maxN || 0, r.n); if (t.a.k === 'num' && t.b.k === 'num' && same(t.a.v, t.b.v)) st.twin = true; }
+      return r;
+    };
+    const maxIdx = t => (typeof t === 'number' ? t : t && t.k === 'op' ? Math.max(maxIdx(t.a), maxIdx(t.b)) : -1);
+    // 整数と分数だけのたし算・ひき算（2＋1/7 は 2と1/7 と同じで、本番にない形）
+    const intFrac = t => t.k === 'op' && (((t.op === '+' || t.op === '-') && t.a.k === 'num' && t.b.k === 'num' &&
+      ((t.a.show === 'int' && (t.b.show === 'frac' || t.b.show === 'mixed')) || (t.b.show === 'int' && (t.a.show === 'frac' || t.a.show === 'mixed')))) || intFrac(t.a) || intFrac(t.b));
+
+    // ---- とき方の1行 ----
+    // 分数のときは、仮分数にする・逆数をかける・通分するところまで書く。小数どうしで割り切れるときは小数のまま
+    const lcm = (a, b) => a / gcd(a, b) * b;
+    const NM = x => '<span class="nm">' + x + '</span>';
+    const NW = h => '<span class="nw">' + h + '</span>';
+    const OP = o => '<b class="op">' + o + '</b>';
+    const EQ = OP('＝');
+    const impH = v => (v.d === 1 ? NM(v.n) : NM(frH(v.n, v.d)));
+    const decH = v => NM(decS(v));
+    const showV = (v, mode) => (mode === 'dec' && v.d !== 1 ? decH(v) : valH(v));
+    const midH = (v, mode) => (mode === 'dec' && v.d !== 1 ? decH(v) : impH(v)); // 途中の値（帯分数にしない）
+    const isImp = v => v.d > 1 && v.n > v.d;
+    const leafX = t => ({ v: t.v, mode: t.show === 'dec' ? 'dec' : t.show === 'int' ? 'int' : 'frac', h: leafH(t), txt: t.show === 'dec' ? t.txt : null });
+    // A, B = { v, mode: 'int'|'dec'|'frac', h, txt } → { r, mode, line }
+    const arith = (op, A, B, ctx) => {
+      const r = OPS[op](A.v, B.v);
+      if (!r || r.n <= 0) return null;
+      const head = A.h + OP(SYM[op]) + B.h, decish = m => m === 'dec' || m === 'int';
+      if (A.mode === 'int' && B.mode === 'int') {
+        if (r.d === 1) return { r, mode: 'int', line: head + NW(EQ + impH(r)) };
+        const red = gcd(A.v.n, B.v.n) > 1;
+        return { r, mode: 'frac', line: head + NW(EQ + NM(frH(A.v.n, B.v.n))) + (red ? NW(EQ + impH(r)) : '') };
+      }
+      if (decish(A.mode) && decish(B.mode) && isTerm(r)) {
+        const m = r.d === 1 ? 'int' : 'dec';
+        return { r, mode: m, line: head + NW(EQ + (m === 'int' ? impH(r) : decH(r))) };
+      }
+      for (const X of [A, B]) { // 小数を分数に直すときは、問題の数でも途中の数でもヒントに出す
+        const tx = X.mode === 'dec' ? (X.txt || decS(X.v)) : null;
+        if (tx && !ctx.notes.some(n => n.txt === tx)) ctx.notes.push({ txt: tx, v: X.v });
+      }
+      const parts = [];
+      if (op === '+' || op === '-') {
+        const L = lcm(A.v.d, B.v.d); ctx.maxL = Math.max(ctx.maxL, L);
+        const an = A.v.n * (L / A.v.d), bn = B.v.n * (L / B.v.d), rn = op === '+' ? an + bn : an - bn;
+        const skip = [A, B].every(X => X.mode === 'frac' && X.v.d === L && (X.v.n < X.v.d || X.imp));
+        if (!skip) parts.push(NM(frH(an, L)) + OP(SYM[op]) + NM(frH(bn, L)));
+        parts.push(NM(frH(rn, L)));
+        if (r.d !== L) parts.push(impH(r));
+      } else {
+        if (op === '*') {
+          const skip = [A, B].every(X => X.mode !== 'dec' && (X.v.d === 1 || X.v.n < X.v.d || X.imp));
+          if (!skip) parts.push(impH(A.v) + OP('×') + impH(B.v));
+        } else parts.push(impH(A.v) + OP('×') + impH(F(B.v.d, B.v.n)));
+        parts.push(impH(r));
+      }
+      return { r, mode: r.d === 1 ? 'int' : 'frac', line: head + parts.map(p => NW(EQ + p)).join('') };
+    };
+    const explain = (t, ctx) => {
+      if (t.k === 'num') return leafX(t);
+      const A = explain(t.a, ctx), B = A && explain(t.b, ctx);
+      if (!A || !B) return null;
+      const s = arith(t.op, A, B, ctx);
+      if (!s) return null;
+      ctx.lines.push(s.line);
+      return { v: s.r, mode: s.mode, h: midH(s.r, s.mode), imp: s.mode === 'frac' };
+    };
+    const noteH = ctx => (ctx.notes.length ? '小数は分数にすると計算しやすい：' + ctx.notes.map((u, i) => NW(NM(u.txt) + '＝' + impH(u.v) + (i < ctx.notes.length - 1 ? '、' : ''))).join('') : '');
+    const newCtx = () => ({ lines: [], notes: [], maxL: 1 });
+    const pickShape = (o, SH) => (o && Number.isInteger(o.shape) && o.shape >= 0 && o.shape < SH.length ? o.shape : null);
+    const cnt = (ls, f) => ls.filter(f).length;
+    const isDecL = l => l.show === 'dec', isFrL = l => l.show === 'frac' || l.show === 'mixed', isIntL = l => l.show === 'int';
+
+    // ---- 1. 四則計算（小数・分数まじり）----
+    const SHAPES = [
+      () => N('-', N('*', 0, 1), N('/', 2, 3)),
+      () => N('+', N('*', N('-', 0, 1), 2), 3),
+      () => N('*', N('/', 0, N('-', 1, 2)), 3),
+      () => N('-', N('/', N('+', 0, 1), 2), 3),
+      () => N('-', 0, N('*', 1, N('+', 2, 3))),
+      () => N('/', N('-', N('*', 0, 1), 2), 3),
+      () => N('+', N('/', 0, 1), N('*', 2, 3)),
+    ];
+    // 長い計算：入試の計算問題と同じ組み立て（かっこ2組を横に並べ、演算6〜7個）
+    const LSHAPES = [
+      () => N('*', N('/', N('-', N('+', 0, N('*', 1, 2)), N('/', 3, 4)), N('-', 5, 6)), 7),
+      () => N('/', N('*', N('+', N('-', 0, N('/', 1, 2)), N('*', 3, 4)), N('+', 5, 6)), 7),
+      () => N('+', N('/', N('-', N('*', 0, 1), 2), N('+', 3, N('*', 4, 5))), 6),
+      () => N('-', N('*', N('-', 0, N('/', 1, 2)), N('+', 3, 4)), N('*', 5, 6)),
+    ];
+    const fill = (t, leaves) => (typeof t === 'number' ? leaves[t] : t.k === 'op' ? N(t.op, fill(t.a, leaves), fill(t.b, leaves)) : t);
+    const KINDS = ['int', 'dec', 'dec', 'frac', 'frac', 'mixed'];
+    const nice = (v, maxD, maxV) => v && v.d <= maxD && v.n / v.d <= maxV && v.n / v.d >= 0.05;
+    // 答えの形を、過去問15回分の計算に合わせる：整数4割・真分数3.5割・帯分数2.5割
+    const formOf = v => (Number(v.d) === 1 ? 'int' : Number(v.n) < Number(v.d) ? 'proper' : 'mixed');
+    const genKeisan = (o = {}) => {
+      const long = !!(o && o.long), SH = long ? LSHAPES : SHAPES, si = pickShape(o, SH), T = long ? 30000 : 6000;
+      const rr = Math.random(), want = rr < 0.4 ? 'int' : rr < 0.75 ? 'proper' : 'mixed';
+      for (let tries = 0; tries < T; tries++) {
+        const sh = si !== null ? si : Math.floor(Math.random() * SH.length), shape = SH[sh]();
+        const leaves = Array.from({ length: maxIdx(shape) + 1 }, () => leaf(R(KINDS)));
+        if (long ? (cnt(leaves, isIntL) > 2 || cnt(leaves, isDecL) < 2 || cnt(leaves, isFrL) < 2) : (cnt(leaves, isIntL) > 1 || cnt(leaves, isDecL) < 1 || cnt(leaves, isFrL) < 1)) continue;
+        const t = fill(shape, leaves), st = { maxD: 1, maxV: 0 };
+        if (intFrac(t)) continue;
+        const v = ev(t, null, st);
+        if (!nice(v, 12, 40) || st.twin || st.maxD > (long ? 15 : 60) || st.maxV > (long ? 30 : 200) || (long && st.maxN > 100)) continue;
+        if (formOf(v) !== want && tries < T * 0.8) continue;
+        const ctx = newCtx(), top = explain(t, ctx);
+        if (!top || ctx.maxL > (long ? 40 : 60)) continue;
+        if (top.mode === 'frac' && isImp(top.v) && ctx.lines.length) ctx.lines[ctx.lines.length - 1] += NW(EQ + valH(top.v));
+        return { kind: 'keisan', label: long ? '長い計算' : '計算', long, shape: sh, html: toH(t) + '<b class="op">＝</b><span class="ask">?</span>', text: toT(t), ans: v,
+          steps: [noteH(ctx)].filter(Boolean).concat(ctx.lines) };
+      }
+      return null;
+    };
+
+    // ---- 2. 逆算（□を求める）----
+    const RSHAPES = [
+      () => N('+', N('*', N('-', HOLE, 0), 1), 2),
+      () => N('-', 0, N('/', N('+', HOLE, 1), 2)),
+      () => N('/', N('-', N('*', 0, HOLE), 1), 2),
+      () => N('-', N('/', 0, N('-', HOLE, 1)), 2),
+      () => N('*', N('+', N('*', HOLE, 0), 1), 2),
+      () => N('+', N('*', 0, N('-', 1, HOLE)), 2),
+      () => N('-', N('/', N('+', HOLE, 0), 1), 2),
+    ];
+    // 長い逆算：入試の逆算と同じ組み立て（演算6個）
+    const LRSHAPES = [
+      () => N('+', N('-', N('/', N('-', N('*', HOLE, 0), 1), 2), N('*', 3, 4)), 5),
+      () => N('-', N('+', N('/', N('+', 0, N('*', 1, HOLE)), 2), N('*', 3, 4)), 5),
+      () => N('+', N('-', 0, N('/', N('-', HOLE, N('*', 1, 2)), 3)), N('*', 4, 5)),
+      () => N('+', N('-', N('*', N('+', HOLE, 0), 1), N('/', N('-', 2, 3), 4)), 5),
+    ];
+    // □までの道の、反対側の式を先に計算しておく
+    const presolve = (t, ctx, memo) => {
+      if (t.k !== 'op') return true;
+      const hl = hasHole(t.a), side = hl ? t.b : t.a, path = hl ? t.a : t.b;
+      const K = side.k === 'op' ? explain(side, ctx) : leafX(side);
+      if (!K) return false;
+      memo.set(side, K);
+      return presolve(path, ctx, memo);
+    };
+    const invert = (t, V, ctx, memo) => {
+      if (t.k === 'hole') return V;
+      const hl = hasHole(t.a), side = hl ? t.b : t.a, K = memo.get(side);
+      if (!K) return null;
+      let s, pre;
+      if (t.op === '+') { s = arith('-', V, K, ctx); pre = '＋' + K.h + ' をもどす：'; }
+      else if (t.op === '-' && hl) { s = arith('+', V, K, ctx); pre = '−' + K.h + ' をもどす：'; }
+      else if (t.op === '-') { s = arith('-', K, V, ctx); pre = K.h + OP('−') + '(　)' + EQ + V.h + ' だから：'; }
+      else if (t.op === '*') { s = arith('/', V, K, ctx); pre = '×' + K.h + ' をもどす：'; }
+      else if (hl) { s = arith('*', V, K, ctx); pre = '÷' + K.h + ' をもどす：'; }
+      else { s = arith('/', K, V, ctx); pre = K.h + OP('÷') + '(　)' + EQ + V.h + ' だから：'; }
+      if (!s) return null;
+      ctx.lines.push(pre + s.line);
+      return invert(hl ? t.a : t.b, { v: s.r, mode: s.mode, h: midH(s.r, s.mode), imp: s.mode === 'frac' }, ctx, memo);
+    };
+    const genGyakusan = (o = {}) => {
+      const long = !!(o && o.long), SH = long ? LRSHAPES : RSHAPES, si = pickShape(o, SH), T = long ? 30000 : 4000;
+      for (let tries = 0; tries < T; tries++) {
+        const sh = si !== null ? si : Math.floor(Math.random() * SH.length), shape = SH[sh]();
+        const x = leaf(R(['int', 'frac', 'frac', 'mixed', 'dec']));
+        const leaves = Array.from({ length: maxIdx(shape) + 1 }, () => leaf(R(KINDS)));
+        const nDec = cnt(leaves, isDecL) + (x.show === 'dec' ? 1 : 0);
+        if (long ? (nDec < 2 || cnt(leaves, isIntL) > 3) : (nDec < 1 || cnt(leaves, isFrL) < 1)) continue;
+        const t = fill(shape, leaves), st = { maxD: 1, maxV: 0 };
+        if (intFrac(t)) continue;
+        const v = ev(t, x.v, st);
+        if (!nice(v, 12, 30) || st.twin || st.maxD > (long ? 15 : 60) || st.maxV > (long ? 30 : 120) || (long && st.maxN > 100)) continue;
+        const useDec = isTerm(v) && v.d > 1 && Math.random() < (long ? 0.7 : 0.5);
+        const V = useDec ? { v, mode: 'dec', h: decH(v), txt: decS(v) } : { v, mode: v.d === 1 ? 'int' : 'frac', h: valH(v) };
+        const pc = newCtx(), memo = new Map();
+        if (!presolve(t, pc, memo)) continue;
+        const ic = { lines: [], notes: pc.notes, maxL: pc.maxL };
+        const back = invert(t, V, ic, memo);
+        if (!back || !same(back.v, x.v) || ic.maxL > (long ? 40 : 60)) continue;
+        const note = noteH(ic);
+        return { kind: 'gyaku', label: long ? '長い逆算' : '逆算', long, shape: sh, html: toH(t) + '<b class="op">＝</b>' + V.h, text: toT(t) + '=' + (useDec ? decS(v) : leafT({ show: 'frac', v })), ans: x.v,
+          steps: (note ? [note] : []).concat(pc.lines.length ? ['先に、□のないところを計算する'].concat(pc.lines) : [], ['外側の計算から順にもどす'], ic.lines, ['□＝' + showV(x.v, back.mode) + (back.mode === 'dec' && x.v.d !== 1 ? EQ + valH(x.v) : '')]) };
+      }
+      return null;
+    };
+
+    // ---- 3. 計算のくふう ----
+    const nm = s => '<span class="nm">' + s + '</span>';
+    const X = '<b class="op">×</b>', P = '<b class="op">＋</b>', M = '<b class="op">−</b>', E = '<b class="op">＝</b>';
+    const KUFU = [
+      () => { // 同じ数でくくる
+        const c = R(['3.14', '1.25', '2.5', '0.75', '1.7', '2.4', '0.6', '12', '25', '17', '0.8']);
+        const S = R([10, 20, 40, 50, 100, 4, 8]); const a = ri(1, S - 1), b = S - a;
+        if (a === b) return null;
+        const cv = decF(c), ans = mul(cv, F(S));
+        return { html: nm(c) + X + nm(a) + P + nm(b) + X + nm(c), text: c + '*' + a + '+' + b + '*' + c, ans,
+          steps: ['どちらにも ' + nm(c) + ' がある → ' + nm(c) + ' でくくる', nm(c) + X + '(' + nm(a) + P + nm(b) + ')' + E + nm(c) + X + nm(S) + E + valH(ans)] };
+      },
+      () => { // ひき算でくくる
+        const c = R(['3.14', '1.25', '2.5', '0.75', '1.7', '0.6', '12', '25', '0.8']);
+        const S = R([10, 20, 40, 50, 100, 4, 8]); const b = ri(1, 30), a = S + b;
+        const cv = decF(c), ans = mul(cv, F(S));
+        return { html: nm(a) + X + nm(c) + M + nm(c) + X + nm(b), text: a + '*' + c + '-' + c + '*' + b, ans,
+          steps: [nm(c) + ' でくくる', nm(c) + X + '(' + nm(a) + M + nm(b) + ')' + E + nm(c) + X + nm(S) + E + valH(ans)] };
+      },
+      () => { // 小数点をずらしてそろえる
+        const c = R([13, 17, 23, 31, 27, 19]); const a10 = R([36, 24, 72, 18, 45, 64, 28]); const b10 = 100 - a10;
+        const aS = decS(F(a10, 10)), bS = decS(F(b10, 10)), cS = decS(F(c, 10));
+        const ans = F(c * 10);
+        return { html: nm(cS) + X + nm(a10) + P + nm(c) + X + nm(bS), text: cS + '*' + a10 + '+' + c + '*' + bS, ans,
+          steps: [nm(cS) + X + nm(a10) + ' は ' + nm(c) + X + nm(aS) + ' と同じ（小数点を1けたずつずらす）', nm(c) + X + '(' + nm(aS) + P + nm(bS) + ')' + E + nm(c) + X + nm(10) + E + valH(ans)] };
+      },
+      () => { // 25×4、125×8 を先に
+        const [p, q] = R([[25, 4], [125, 8], [25, 8], [125, 4]]); const n = ri(11, 49); const ans = F(p * q * n);
+        return { html: nm(p) + X + nm(n) + X + nm(q), text: p + '*' + n + '*' + q, ans,
+          steps: ['かけ算は順番を入れかえてよい', nm(p) + X + nm(q) + E + nm(p * q) + ' を先に計算', nm(p * q) + X + nm(n) + E + valH(ans)] };
+      },
+      () => { // 99×n、101×n
+        const [a, base, dlt] = R([[99, 100, -1], [101, 100, 1], [999, 1000, -1], [98, 100, -2], [102, 100, 2]]); const n = ri(12, 89); const ans = F(a * n);
+        return { html: nm(a) + X + nm(n), text: a + '*' + n, ans,
+          steps: [nm(a) + E + nm(base) + (dlt < 0 ? M + nm(-dlt) : P + nm(dlt)) + ' と考える', nm(base) + X + nm(n) + (dlt < 0 ? M : P) + nm(Math.abs(dlt)) + X + nm(n) + E + nm(base * n) + (dlt < 0 ? M : P) + nm(Math.abs(dlt * n)) + E + valH(ans)] };
+      },
+      () => { // 分数の分解（部分分数）
+        const a = ri(1, 5), k = ri(3, 5); let ans = F(0); const parts = [], ts = [];
+        for (let m = a; m < a + k; m++) { ans = add(ans, F(1, m * (m + 1))); parts.push(frH(1, m * (m + 1))); ts.push('[1|' + (m * (m + 1)) + ']'); }
+        return { html: parts.join(P), text: ts.join('+'), ans,
+          steps: [frH(1, a * (a + 1)) + E + frH(1, a) + M + frH(1, a + 1) + ' のように、となりどうしの差に分ける', 'まん中が消えて ' + (a === 1 ? nm(1) : frH(1, a)) + M + frH(1, a + k) + E + valH(ans)] };
+      },
+      () => { // 等差数列の和
+        const s = ri(1, 9), d = ri(2, 4), n = ri(8, 16), last = s + d * (n - 1), ans = F((s + last) * n / 2);
+        const list = [s, s + d, s + 2 * d].map(nm).join(P) + P + '…' + P + nm(last);
+        return { html: list, text: 'SUM(' + s + ',' + d + ',' + n + ')', ans,
+          steps: ['数の個数は (' + nm(last) + M + nm(s) + ')' + '<b class="op">÷</b>' + nm(d) + P + nm(1) + E + nm(n) + '個', '(はじめ＋おわり)×個数÷2：(' + nm(s) + P + nm(last) + ')' + X + nm(n) + '<b class="op">÷</b>' + nm(2) + E + valH(ans)] };
+      },
+    ];
+    const genKufu = (o = {}) => {
+      const si = pickShape(o, KUFU);
+      for (let tries = 0; tries < 200; tries++) { const sh = si !== null ? si : Math.floor(Math.random() * KUFU.length), p = KUFU[sh](); if (p) return Object.assign({ kind: 'kufu', label: '計算のくふう', shape: sh }, p, { html: p.html + E + '<span class="ask">?</span>' }); }
+      return null;
+    };
+
+    // ---- 答えの読み取り ----
+    // 入れ方：整数・小数「2.75」、分数「11/4」、帯分数「2と3/4」
+    const parse = s => {
+      s = String(s || '').trim();
+      let m = /^(\d+)と(\d+)\/(\d+)$/.exec(s);
+      if (m) { const d = +m[3]; if (!d) return null; return { v: add(F(+m[1]), F(+m[2], d)), w: +m[1], n: +m[2], d }; }
+      m = /^(\d+)\/(\d+)$/.exec(s);
+      if (m) { const d = +m[2]; if (!d) return null; return { v: F(+m[1], d), w: 0, n: +m[1], d }; }
+      m = /^\d+(\.\d+)?$/.exec(s);
+      if (m) return { v: decF(s) };
+      return null;
+    };
+    // 'ok' | 'reduce'（約分できる）| 'mixed'（帯分数の分数が1以上）| 'no' | 'bad'（読めない）
+    const judge = (s, ans) => {
+      const p = parse(s); if (!p) return 'bad';
+      if (p.d && p.n >= p.d && p.w) return 'mixed';
+      if (!same(p.v, ans)) return 'no';
+      if (p.d && gcd(p.n, p.d) > 1) return 'reduce';
+      return 'ok';
+    };
+    const ansText = v => { // 答えの見せ方（帯分数。有限小数なら小数も）
+      if (v.d === 1) return String(v.n);
+      const w = Math.floor(v.n / v.d), r = v.n - w * v.d;
+      return (w ? w + 'と' : '') + r + '/' + v.d + (isTerm(v) ? '（' + decS(v) + '）' : '');
+    };
+    return { F, add, sub, mul, div, same, decF, parse, judge, valH, frH, ansText, genKeisan, genGyakusan, genKufu, gcd };
+  })();
+  /* CALC-ENGINE-END */
+
+  /* ---------- きょうのメニュー（計算と逆算・きょうのカード） ---------- */
+  const EXAM_DAY = new Date(2027, 1, 1);
+  const daysLeft = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((EXAM_DAY - t) / 86400000); };
+  const streakN = () => { // 肉球のついた日が、きょう（なければきのう）から何日つづいているか
+    let t = Date.now(); if (!ui.stamps[dayKey(t)]) t -= 86400000;
+    let n = 0; while (ui.stamps[dayKey(t)] && n < 60) { n++; t -= 86400000; }
+    return n;
+  };
+  const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
+  const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
+  /* ---------- おうちの人に送る記録 ---------- */
+  const LKEY = 'tangocho-log-v1';
+  const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
+  const saveLog = () => writeLS(LKEY, logSt);
+  if (!readLS(LKEY).since) saveLog();
+  const logDay = f => {
+    const k = dayKey(Date.now()), l = logSt.d[k] || {};
+    f(l); logSt.d[k] = l;
+    const ks = Object.keys(logSt.d); if (ks.length > 60) for (const x of ks.slice(0, ks.length - 60)) delete logSt.d[x];
+    saveLog();
+  };
+  const WD = '日月火水木金土';
+  const dLabel = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; };
+  const kkName = key => { const p = String(key).split('|'); return p.length === 4 ? p[0] + '　' + p[1] + '年度' + p[2] + '　' + p[3] : key; };
+  const dayStats = k => {
+    const lg = logSt.d[k] || {}, cd = calcSt.days[k] || null;
+    const redo = allItems().filter(x => redoP[x.it.id] && redoP[x.it.id].d && dayKey(redoP[x.it.id].d) === k);
+    const kk = [];
+    for (const key of Object.keys(pmark)) marks(key).forEach(r => { if (dayKey(r.t) === k) kk.push(kkName(key)); });
+    const yenDay = ledger.filter(x => dayKey(x.at) === k).reduce((a, x) => a + (Number(x.yen) || 0), 0);
+    return { lg, cd, redo, kk, yenDay };
+  };
+  const reportText = () => {
+    const now = Date.now(), k = dayKey(now), st = dayStats(k), L = [];
+    L.push('ねこの単語帳　' + dLabel(now) + 'の記録');
+    L.push('■計算と逆算：' + (st.cd ? st.cd.sets + '回（' + st.cd.n + '問中' + st.cd.ok + '問を1回で正解・' + fmtSec(st.cd.sec) + '）' : 'なし'));
+    L.push('■カード：' + (st.lg.cards ? st.lg.cards + 'セット（正解' + (st.lg.ok || 0) + '・まちがえ' + (st.lg.miss || 0) + '）' : 'なし'));
+    if (st.lg.cards && st.lg.decks) L.push('　' + Object.entries(st.lg.decks).map(([t, n]) => t + (n > 1 ? '×' + n : '')).join('、'));
+    if (st.redo.length) {
+      const by = new Map(); for (const x of st.redo) { const n = examName(x.g); by.set(n, (by.get(n) || []).concat([x.it.label])); }
+      L.push('■解き直し：' + st.redo.length + '問');
+      for (const [n, ls] of by) L.push('　' + n + '　' + ls.join('、'));
+    } else L.push('■解き直し：なし');
+    L.push('■過去問：' + (st.kk.length ? st.kk.join('、') : 'なし'));
+    L.push('■おさいふ：きょう+' + yen(st.yenDay) + '円（いま' + yen(balance()) + '円）');
+    const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
+    if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + '円（' + x.memo + '）').join('、'));
+    const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
+    if (hw.length) L.push('■宿題：' + hw.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + '円）').join('、'));
+    const w = weakAll();
+    if (w.length) {
+      const by = {}; for (const c of w) { const t = String(c.tag).split('　')[0]; by[t] = (by[t] || 0) + 1; }
+      L.push('■苦手のカード：' + w.length + '枚');
+      L.push('　' + Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([t, n]) => t + '　' + n + '枚').join('、'));
+    } else L.push('■苦手のカード：0枚');
+    const sk = streakN();
+    L.push('■2月1日まであと' + daysLeft() + '日');
+    if (sk >= 2) L.push('■' + sk + '日つづけている');
+    L.push('');
+    L.push('これまでに終わったもの');
+    const gs = (D && D.redo || []).map(g => ({ g, n: g.items.length, dn: g.items.filter(it => redoP[it.id] && redoP[it.id].d) })).filter(x => x.dn.length);
+    if (gs.length) for (const x of gs) {
+      const left = x.g.items.filter(it => !(redoP[it.id] && redoP[it.id].d));
+      L.push('解き直し　' + examName(x.g) + '　' + x.dn.length + '／' + x.n + '問' + (left.length && left.length <= 4 ? '（のこり' + left.map(it => it.label).join('、') + '）' : ''));
+    } else L.push('解き直し　まだなし');
+    const pk = Object.keys(pmark).filter(key => marks(key).length).sort();
+    if (pk.length) for (const key of pk) L.push('過去問　' + kkName(key) + '　' + marks(key).map(r => dLabel(r.t)).join('、'));
+    else L.push('過去問　まだなし');
+    L.push('');
+    L.push('この1週間' + (logSt.since > now - 7 * 86400000 ? '（計算とカードの回数は' + dLabel(logSt.since) + 'から数えています）' : ''));
+    for (let i = 6; i >= 0; i--) {
+      const t = now - i * 86400000, x = dayStats(dayKey(t));
+      const it = [['計算', x.cd ? x.cd.sets : 0], ['カード', x.lg.cards || 0], ['解き直し', x.redo.length], ['過去問', x.kk.length]].filter(a => a[1] > 0);
+      L.push(dLabel(t) + '　' + (it.length ? it.map(a => a[0] + a[1]).join('・') : 'なし'));
+    }
+    return L.join('\n');
+  };
+  const openReport = () => {
+    const t = reportText();
+    openSheet('<h3>おうちの人に送る</h3><p class="repnote">「メッセージで送る」を押して、おうちの人をえらんで送ってね。</p><pre class="rep" id="repText">' + esc(t) + '</pre>' +
+      (logSt.sent ? '<p class="repnote">この前に送ったのは' + esc(dLabel(logSt.sent)) + '</p>' : '') +
+      '<div class="row"><button class="btn main send" data-sms="1">メッセージで送る</button>' + (navigator.share ? '<button class="btn ghost half" data-share="1">ほかの方法で</button>' : '') +
+      '<button class="btn ghost half" data-copy="1">コピーする</button><button class="btn ghost' + (navigator.share ? '' : ' half') + '" data-close="1">とじる</button></div>');
+  };
+  const markSent = () => { logSt.sent = Date.now(); saveLog(); markDaily('sent'); if (ui.tab === 'cards' && view === 'main') renderMain(); };
+  // 次に出すまでの日数（正解がつづいた回数ごと）。まちがえたカードは毎日出る
+  const DUE_GAP = [0, 1, 3, 7, 14, 30];
+  const isDue = (r, now) => !!r && (r.r === 'miss' || now - (r.t || 0) >= DUE_GAP[Math.min(r.s || 1, 5)] * 86400000 - 4 * 3600000);
+  // 入試でよく出て、本人が落としている単元を多めに（親用の出題と弱点の分析から）
+  const PRIO = [[/間違えた|誤答|テスト/, 3], [/憲法|数字の穴埋め/, 2.5], [/近現代|明治|大正|昭和|江戸|年号/, 2.5], [/地層|流水|火山|地震|大地|岩石/, 2.5], [/電気|回路|電流|電熱|電磁/, 2.5], [/水溶液|中和|溶解/, 2], [/漢字/, 2], [/歴史/, 2], [/言葉|慣用句|四字熟語|ことわざ/, 1.5]];
+  const deckW = d => { const s = [d.group, d.title, d.sub].join(' '); let w = 1; for (const [re, x] of PRIO) if (re.test(s)) w = Math.max(w, x); return w; };
+  const todayPool = () => {
+    const now = Date.now();
+    const all = visDecks().flatMap(d => { const w = deckW(d); return deckCards(d).map(c => ({ c, w, d: d.id, r: rec[c.id] })); });
+    return { all, miss: all.filter(x => x.r && x.r.r === 'miss'), due: all.filter(x => x.r && x.r.r === 'ok' && isDue(x.r, now)), fresh: all.filter(x => !x.r) };
+  };
+  const wTake = (arr, k, out, per, cap) => {
+    const a = arr.filter(x => !out.some(y => y.c.id === x.c.id));
+    while (k > 0 && a.length) {
+      let tot = 0; for (const x of a) tot += x.w;
+      let r = Math.random() * tot, j = 0;
+      for (; j < a.length - 1; j++) { r -= a[j].w; if (r <= 0) break; }
+      const x = a.splice(j, 1)[0];
+      if ((per[x.d] || 0) >= cap) continue;
+      per[x.d] = (per[x.d] || 0) + 1; out.push(x); k--;
+    }
+  };
+  const TODAY_N = 10;
+  const startToday = () => {
+    const p = todayPool(), out = [], per = {};
+    wTake(p.miss, 4, out, per, 3);
+    wTake(p.due, 3, out, per, 3);
+    wTake(p.fresh, TODAY_N - out.length, out, per, 3);
+    if (out.length < TODAY_N) wTake(p.miss.concat(p.due), TODAY_N - out.length, out, per, 5);
+    if (out.length < TODAY_N) wTake(p.all, TODAY_N - out.length, out, {}, 99);
+    if (!out.length) { leavePlay(); return; }
+    if (!ui.mute) ac();
+    lastDeck = '*today';
+    startSession({ kind: 'deck', cards: shuffle(out.map(x => x.c)) });
+  };
+  const todayMenuH = () => {
+    const dl = daysLeft(), st = streakN(), dy = dailyNow(), p = todayPool();
+    let h = '<div class="today"><p class="sec">きょうのメニュー' + (dl > 0 ? '<small>2月1日まで、あと' + dl + '日</small>' : '') + '</p>';
+    h += '<button class="menu' + (dy.calc ? ' did' : '') + '" id="mCalc"><span><b>計算と逆算　' + CALC_N + '問</b><small>入試で毎回出る形。長い式も2問。紙に書いてから答えを入れる</small></span><span class="ck">' + (dy.calc ? '○' + dy.calc + '回' : '') + (calcSt.bestL ? '<small>ベスト' + fmtSec(calcSt.bestL) + '</small>' : '') + '</span></button>';
+    const parts = (p.miss.length ? ['苦手' + p.miss.length + '枚'] : []).concat(p.due.length ? ['そろそろ復習' + p.due.length + '枚'] : []);
+    const sub = parts.length ? parts.join('と、') + 'から先に出るよ' : '入試によく出る単元から多めに出るよ';
+    h += '<button class="menu' + (dy.cards ? ' did' : '') + '" id="mToday"><span><b>きょうのカード　' + TODAY_N + '枚</b><small>' + sub + '</small></span><span class="ck">' + (dy.cards ? '○' + dy.cards + 'セット' : '') + '</span></button>';
+    h += '<button class="menu' + (dy.sent ? ' did' : '') + '" id="mSend"><span><b>おうちの人に送る</b><small>' + (!dy.sent && dy.calc && dy.cards ? 'さいごにこれ。' : '') + 'きょうやったことを、メッセージで送る</small></span><span class="ck">' + (dy.sent ? '○送った' : '') + '</span></button>';
+    if (st >= 2) h += '<p class="streak">' + PAW + st + '日つづけてるよ</p>';
+    return h + '</div>';
+  };
+
+  /* ---------- 計算と逆算（5問） ---------- */
+  const CKEY = 'tangocho-calc-v1';
+  const calcSt = (() => {
+    const v = readLS(CKEY);
+    return { days: v.days && typeof v.days === 'object' ? v.days : {}, bestL: Number(v.bestL) || 0,
+      lastSid: Number(v.lastSid) || 0, miss: Array.isArray(v.miss) ? v.miss.filter(p => p && typeof p.html === 'string' && p.ans && p.ans.d && Array.isArray(p.steps)).map((p, i) => Object.assign(p, { html: p.html.replace(/class="hole"/g, 'class="sq"'), mid: p.mid || ('old' + i + '-' + (Number(p.sid) || 0)) })) : [] };
+  })();
+  const saveCalc = () => writeLS(CKEY, calcSt);
+  const CALC_N = 5;
+  const newMid = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const CALC_TIP = { keisan: 'かっこの中から順に。\n紙に式を書いてね', gyaku: '□は、外側の計算から順にもどして求めるよ', kufu: 'そのまま計算する前に、くふうできないか見てみよう' };
+  let csess = null, cTimer = null;
+  const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const fmtSec = s => (s >= 60 ? Math.floor(s / 60) + '分' : '') + (s % 60) + '秒';
+  const startCalc = () => {
+    if (!ui.mute) ac();
+    const genOf = k => (k === 'keisan' ? Calc.genKeisan : k === 'gyaku' ? Calc.genGyakusan : Calc.genKufu);
+    const replay = p => {
+      const q = Number.isInteger(p.shape) ? genOf(p.kind)({ shape: p.shape, long: !!p.long }) : null;
+      return q ? Object.assign(q, { again: true, re: true, mid: p.mid }) : Object.assign({}, p, { again: true });
+    };
+    // 長い問題は作るのに時間がかかることがあるので、出す直前か裏で作る
+    const lazy = (k, o) => () => genOf(k)(o) || genOf(k)();
+    const slots = [Calc.genKeisan(), lazy('keisan', { long: true }), Calc.genKufu(), Calc.genGyakusan(), lazy('gyaku', { long: true })];
+    const slotOf = p => (p.kind === 'kufu' ? 2 : p.kind === 'keisan' ? (p.long ? 1 : 0) : (p.long ? 4 : 3));
+    const used = new Set();
+    for (const p of calcSt.miss.filter(p => !p.sid || p.sid !== calcSt.lastSid)) {
+      if (used.size >= 2) break;
+      let k = slotOf(p);
+      if (used.has(k)) { if (p.long) continue; k = [0, 3].find(x => !used.has(x)); if (k === undefined) continue; }
+      used.add(k); slots[k] = replay(p);
+    }
+    const list = slots.filter(Boolean);
+    if (!list.length) return;
+    sess = null; lastDeck = '*calc';
+    csess = { list, i: 0, buf: '', tries: 0, ok: 0, right: 0, retry: 0, missed: [], t0: Date.now(), state: 'input' };
+    show('calc'); renderCalcQ();
+    setTimeout(() => { if (csess && csess.list === list) list.forEach((p, i) => { if (typeof p === 'function') list[i] = p(); }); }, 60);
+    $('cTime').textContent = '0:00';
+    clearInterval(cTimer);
+    cTimer = setInterval(() => { if (csess && view === 'calc') $('cTime').textContent = mmss(Math.floor((Date.now() - csess.t0) / 1000)); }, 1000);
+  };
+  const calcSets = () => Object.values(calcSt.days).reduce((a, d) => a + (Number(d && d.sets) || 0), 0);
+  const inputH = (b, live) => {
+    if (!b) return '<span class="ph">下のキーで答えを入れてね' + (calcSets() < 5 ? '<small>2と3/4は、2→と→3→／→4の順</small>' : '') + '</span>';
+    let w = '', num = b, den = null, frac = false;
+    if (b.includes('/')) { frac = true; [num, den] = b.split('/'); }
+    if (num.includes('と')) { frac = true; [w, num] = num.split('と'); }
+    if (!frac) return '<span class="val nm">' + esc(b) + '</span>';
+    const onDen = den !== null, bx = (x, on) => (x ? (on && live ? '<span class="cur">' + esc(x) + '</span>' : esc(x)) : '<span class="bx' + (on && live ? ' cur' : '') + '"></span>');
+    return '<span class="val nm">' + esc(w) + Calc.frH(bx(num, !onDen), bx(den, onDen)) + '</span>';
+  };
+  const showAns = () => { $('cAns').innerHTML = '<span class="lab">答え</span>' + inputH(csess.buf, true); };
+  const renderCalcQ = () => {
+    const c = csess;
+    if (typeof c.list[c.i] === 'function') c.list[c.i] = c.list[c.i]();
+    const p = c.list[c.i];
+    c.buf = ''; c.tries = 0; c.prev = ''; c.state = 'input';
+    $('cPos').textContent = (c.i + 1) + ' / ' + c.list.length;
+    $('cFill').style.width = (c.i / c.list.length * 100) + '%';
+    $('cType').textContent = p.label + (p.again ? (p.re ? '　まえにまちがえた形（数字を変えたよ）' : '　まえにまちがえた問題') : '');
+    $('cQ').innerHTML = p.html;
+    $('cAns').className = 'cans'; showAns();
+    $('cFb').innerHTML = '';
+    $('cKeysDock').hidden = false; $('cNextDock').hidden = true;
+    $('cBubble').textContent = p.kind === 'keisan' && !p.html.includes('class="pa"') ? 'かけ算・わり算から先に。\n紙に式を書いてね' : p.long && p.kind === 'keisan' ? '長い式。\nかっこの中から順に、紙に書いてね' : (CALC_TIP[p.kind] || '紙に書いて計算してから、答えを入れてね');
+    setCat('calcCat', 'norm');
+    $('cScroll').scrollTop = 0;
+  };
+  const calcKey = k => {
+    const c = csess; if (!c || c.state !== 'input') return;
+    if (k === 'go') { calcSubmit(); return; }
+    const b = c.buf, lastDigit = /\d$/.test(b), no = t => { $('cBubble').textContent = t; setCat('calcCat', 'think', true); };
+    if (k === 'del') c.buf = b.slice(0, -1);
+    else if (/^\d$/.test(k)) { if (b.length < 12) c.buf = b + k; }
+    else if (k === '.') { if (!/[./と]/.test(b) && b.length < 10) c.buf = (b || '0') + '.'; else no(/[/と]/.test(b) ? '分数の中に小数点は入れられないよ' : '小数点はもう入っているよ'); }
+    else if (k === '/') { if (lastDigit && !/[./]/.test(b)) c.buf = b + '/'; else no(/\//.test(b) ? '「／」はもう入っているよ' : /\./.test(b) ? '小数の中に「／」は入れられないよ' : 'さきに分子の数字を入れてから「／」だよ'); }
+    else if (k === 'と') { if (lastDigit && !/[./と]/.test(b)) c.buf = b + 'と'; else no(/と/.test(b) ? '「と」はもう入っているよ' : /[./]/.test(b) ? '「と」は分数の前に入れるよ（2と3/4）' : 'さきに整数の数字を入れてから「と」だよ'); }
+    showAns();
+  };
+  const calcSubmit = () => {
+    const c = csess, p = c.list[c.i];
+    const tell = (t, mood) => { $('cBubble').textContent = t; setCat('calcCat', mood || 'think', true); };
+    if (!c.buf) { tell('答えを入れてから「こたえる」を押してね', 'norm'); return; }
+    const r = Calc.judge(c.buf, p.ans);
+    if (r === 'bad') { tell('答えの形を見直してね（2と3/4、11/4、2.75 など）'); return; }
+    if (r === 'reduce') { tell('あと少し！約分できるよ'); return; }
+    if (r === 'mixed') { tell('帯分数の分数のところは、1より小さくしてね'); return; }
+    if (r === 'no' && c.tries === 1 && c.buf === c.prev) { tell('さっきと同じ答えだよ。式を見直してね'); return; }
+    if (r === 'no' && c.tries === 0) { c.tries = 1; c.prev = c.buf; snd('miss'); catPeek(); tell('ちがうみたい。式を見直して、もう1回（⌫で直せるよ）'); showAns(); return; }
+    const ok = r === 'ok', first = c.tries === 0;
+    c.state = 'result';
+    if (ok && first) c.ok++;
+    if (ok) c.right++;
+    if (ok && !first) c.retry++;
+    if (ok) { snd('ok'); meow(1); catBurst(12); tell(first ? pick(['にゃー！せいかい！', 'すごいにゃ！', 'てんさい！', 'かんぺき！']) : '見直して正解できたね！', pick(['happy', 'love', 'wink'])); }
+    else { snd('miss'); tell('だいじょうぶ。とき方を見て、次につなげよう'); }
+    $('cAns').className = 'cans ' + (ok ? 'right' : 'wrong');
+    $('cAns').innerHTML = (ok ? '<span class="lab">○</span>' + inputH(c.buf) : '<span class="lab">答え</span>' + inputH(c.buf) + '<span class="fix">' + Calc.valH(p.ans) + '</span>');
+    const steps = p.steps.map(x => '<p>' + x + '</p>').join('');
+    $('cFb').innerHTML = ok ? '<button class="link" id="cHow">とき方を見る</button><div class="csteps" id="cSteps" hidden>' + steps + '</div>'
+      : '<div class="csteps"><p class="cright">答えは' + Calc.valH(p.ans) + '</p>' + steps + '</div>';
+    if (p.again && ok && first) calcSt.miss = calcSt.miss.filter(x => x.mid !== p.mid);
+    else if (p.again) { const h = calcSt.miss.find(x => x.mid === p.mid); if (h) h.sid = c.t0; }
+    if (!ok) c.missed.push(p);
+    if (!ok && !p.again) calcSt.miss.unshift({ mid: newMid(), kind: p.kind, label: p.label, long: !!p.long, shape: p.shape, html: p.html, ans: p.ans, steps: p.steps, sid: c.t0 });
+    calcSt.miss = calcSt.miss.slice(0, 30);
+    saveCalc();
+    $('cKeysDock').hidden = true; $('cNextDock').hidden = false;
+    $('cNext').textContent = c.i + 1 < c.list.length ? 'つぎへ' : 'おわり';
+  };
+  const calcNext = () => { const c = csess; if (!c || c.state !== 'result') return; c.i++; if (c.i >= c.list.length) finishCalc(); else renderCalcQ(); };
+  const finishCalc = () => {
+    const c = csess; clearInterval(cTimer);
+    const sec = Math.max(1, Math.round((Date.now() - c.t0) / 1000)), n = c.list.length, k = dayKey(Date.now());
+    const dd = calcSt.days[k] || { sets: 0, n: 0, ok: 0, sec: 0 };
+    calcSt.days[k] = { sets: dd.sets + 1, n: dd.n + n, ok: dd.ok + c.ok, sec: dd.sec + sec };
+    const ks = Object.keys(calcSt.days); if (ks.length > 90) for (const d of ks.slice(0, ks.length - 90)) delete calcSt.days[d];
+    const perfect = c.ok === n, newBest = perfect && n === CALC_N && (!calcSt.bestL || sec < calcSt.bestL);
+    if (newBest) calcSt.bestL = sec;
+    calcSt.lastSid = c.t0;
+    saveCalc();
+    addStamp(); markDaily('calc');
+    $('stampsDone').innerHTML = stampsHTML();
+    $('doneTitle').textContent = '計算' + n + '問おわり';
+    $('rewardBox').hidden = false;
+    $('rewardYen').textContent = fmtSec(sec);
+    $('rewardNote').textContent = 'かかった時間。\n' + (perfect ? (newBest ? 'ぜんぶ1回で正解、\u2060じ\u2060こ\u2060ベ\u2060ス\u2060ト\u2060！' : 'ぜんぶ1回で正解！') : (c.retry ? '見直して正解が' + c.retry + '問。' : '') + (c.missed.length ? 'まちがえた問題は、あとの計算でまた出るよ' : 'よくがんばったね'));
+    $('tallyBox').hidden = false; $('tOk').textContent = c.right; $('tMiss').textContent = n - c.right;
+    $('catVidBtn').hidden = !cats.length;
+    $('missList').innerHTML = c.missed.map(p => '<li><span class="cq">' + p.html + '</span><b>答え　' + Calc.valH(p.ans) + '</b><details class="mhow"><summary>とき方を見る</summary><div class="csteps">' + p.steps.map(x => '<p>' + x + '</p>').join('') + '</div></details></li>').join('');
+    $('againBtn').textContent = 'もう' + CALC_N + '問'; $('againBtn').dataset.next = '';
+    $('againWeak').hidden = true;
+    csess = null;
+    show('done');
+    setCat('doneCat', 'love', true, Math.floor(Math.random() * COATS.length));
+    snd('done'); meow(3); catRain(perfect ? 60 : 30);
+  };
+  const leaveCalc = () => { clearInterval(cTimer); if (csess) { calcSt.lastSid = csess.t0; saveCalc(); } csess = null; show('main'); renderMain(); };
+
+  /* reward cat video (plain files in cats/) */
+  const playCatVideo = () => {
+    if (!cats.length) return;
+    const box = document.createElement('div');
+    box.className = 'catvid';
+    box.innerHTML = '<video playsinline autoplay controls></video><button class="btn main">とじる</button>';
+    const v = box.querySelector('video');
+    v.src = pick(cats);
+    v.muted = !!ui.mute;
+    box.querySelector('button').addEventListener('click', () => { v.pause(); box.remove(); });
+    document.body.appendChild(box);
+    v.play().catch(() => {});
+  };
+  fetch('cats/list.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(a => { cats = Array.isArray(a) ? a : []; }).catch(() => {});
+  fetch('cats/photos.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(a => {
+    PH = Array.isArray(a) ? a.filter(u => typeof u === 'string') : [];
+    for (const u of PH) { const im = new Image(); im.src = u; }
+    if (PH.length) setCat('headCat', 'norm');
+  }).catch(() => {});
+
+  /* ---------- 過去問 ---------- */
+  const SUBJ_SHORT = { '国語': '国語', '算数': '算数', '理科': '理科', '社会': '社会' };
+  let openSchool = null;
+  const pkey = (sc, r, s) => sc + '|' + r.year + '|' + r.round + '|' + s.subj;
+  const markT = v => (typeof v === 'number' ? v : v && v.t) || 0;
+  // 1教科に何回も解ける（解き直しの2回目など）。古い形（数字1つ・{t,lid}1つ）も読む
+  const marks = k => { const v = pmark[k]; return !v ? [] : Array.isArray(v) ? v : [typeof v === 'number' ? { t: v } : v]; };
+  const CIRC = '①②③④⑤⑥⑦⑧⑨';
+  const solves = (s, k) => {
+    const days = new Map();
+    if (s.date) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s.date); if (m) { const t = new Date(+m[1], +m[2] - 1, +m[3]).getTime(); days.set(dayKey(t), { t, rec: true }); } }
+    for (const r of marks(k)) { const dk = dayKey(r.t); if (!days.has(dk)) days.set(dk, { t: r.t, rec: false }); }
+    return [...days.values()].sort((a, b) => a.t - b.t);
+  };
+  const mdS = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? (+m[2]) + '/' + (+m[3]) : ''; };
+  const kakomonYen = () => { const p = prices.find(x => x.id === 'kakomon'); return p ? Number(p.yen) || 0 : 0; };
+  // 合格最低点は、その回の全教科の合計（4科なら320点満点）。教科ごとの最低点は学校が出していないので、
+  // 同じ割合をその教科の満点に当てはめた点を「合格最低点の目安」として出す。判定の分け方は記録表（実施一覧）と同じ。
+  // 5点以内の知らせは、データで優遇がある（yugu）回だけに出す（午後の1教科も入る）
+  const f1 = n => String(Math.round(n * 10) / 10);
+  const roundMax = r => r.subjects.length && r.subjects.every(x => x.max) ? r.subjects.reduce((n, x) => n + x.max, 0) : 0;
+  const passT = (d, yugu) => d >= 0 ? '<small class="ok">合格最低点クリア' + (d > 0 ? '（' + f1(d) + '点上）' : '') + '</small>' : d >= -5 && yugu ? '<small class="near">合格最低点まであと' + f1(-d) + '点（5点以内なので、本番なら次に受ける回から5点プラス）</small>' : '<small>合格最低点まであと' + f1(-d) + '点</small>';
+  const chip = (sc, r, s) => {
+    const k = pkey(sc, r, s);
+    let cls = '', val = '—', day = '';
+    const sv = solves(s, k), last = sv.length ? md(sv[sv.length - 1].t) + (sv.length > 1 ? CIRC[Math.min(sv.length, 9) - 1] : '') : '';
+    if (s.score != null) { cls = 'done'; val = s.score + (s.max ? '<small>／' + s.max + '</small>' : ''); day = last; }
+    else if (sv.length) { cls = s.date ? 'done' : 'mine'; val = last; }
+    else if (r.keep) val = '温存';
+    return '<button class="sb ' + cls + '" data-k="' + esc(k) + '">' + esc(SUBJ_SHORT[s.subj] || s.subj) + '<b>' + val + '</b>' + (day ? '<i>' + day + '</i>' : '') + '</button>';
+  };
+  const doneCount = e => e.rounds.reduce((n, r) => n + r.subjects.filter(s => s.score != null || s.date || pmark[pkey(e.school, r, s)]).length, 0);
+  const renderLog = () => {
+    const ex = D.exams || [];
+    if (openSchool === null && ex.length) openSchool = ex[0].school;
+    const ky = kakomonYen();
+    let h = '<p class="lead">うまったマスが、やった教科。大きい数字は点数、小さい数字は解いた日（②は2回目）です。教科を押すと、合格最低点や受験者平均とくらべられます。' + (ky > 0 ? '解いたら教科を押して「きょうやった」を押すと<b>+' + yen(ky) + '円</b>。2回目もおなじ。' : '') + '</p>';
+    for (const e of ex) {
+      const op = openSchool === e.school;
+      h += '<div class="school"><button class="sh" data-school="' + esc(e.school) + '" aria-expanded="' + op + '"><span>' + esc(e.school) + '</span><small>やった教科 ' + doneCount(e) + '</small><i>›</i></button>';
+      if (op) {
+        h += '<div class="rounds">';
+        for (const r of e.rounds.filter(r => !r.keep).concat(e.rounds.filter(r => r.keep))) {
+          const tot = roundMax(r), allSc = r.subjects.length > 1 && r.subjects.every(x => x.score != null);
+          const minT = r.minScore ? '合格最低点 ' + r.minScore + (tot ? '／' + tot : r.kind === '算数1教科' ? '／100' : r.kind === '4科' ? '／320' : '') : '';
+          const sumT = allSc ? '合計　' + f1(r.subjects.reduce((n, x) => n + Number(x.score), 0)) + (tot ? '／' + tot : '') : '';
+          h += '<div class="rd' + (r.keep ? ' keep' : '') + '"><div class="rh">' + r.year + '年度　' + esc(r.round) + (r.keep ? '<small>温存中（塾の指示）</small>' : '') + (minT ? '<small>' + minT + '</small>' : '') + (sumT ? '<small>' + sumT + '</small>' : '') + '</div><div class="subs">' + r.subjects.map(s => chip(e.school, r, s)).join('') + '</div></div>';
+        }
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    h += '<p class="note">学校のくわしい記録は、おうちの記録表がもとです。点線のマスは、この端末で記録したものです。' + (D.built ? '　データ　' + esc(D.built) : '') + '</p>';
+    h += '<div class="ask-row"><button class="link" id="forgetBtn">4けたの数字を入れ直す</button></div>';
+    $('pLog').innerHTML = h;
+  };
+  const findExam = k => {
+    for (const e of D.exams || []) for (const r of e.rounds) for (const s of r.subjects) if (pkey(e.school, r, s) === k) return { e, r, s };
+    return null;
+  };
+  const openSheet = html => { $('sheetIn').innerHTML = html; $('sheet').hidden = false; };
+  const closeSheet = () => { $('sheet').hidden = true; };
+  const showExam = k => {
+    const x = findExam(k); if (!x) return;
+    const { e, r, s } = x;
+    const sv = solves(s, k), todayRec = marks(k).find(x => dayKey(x.t) === dayKey(Date.now()));
+    const todayPaid = todayRec && todayRec.lid && ledger.find(l => l.id === todayRec.lid && !canUndo(l));
+    let h = '<h3>' + esc(e.school) + '<br>' + r.year + '年度' + esc(r.round) + '　' + esc(s.subj) + '</h3><dl>';
+    h += '<dt>やった日</dt><dd>' + (sv.length ? sv.map((x, i) => (sv.length > 1 ? CIRC[Math.min(i + 1, 9) - 1] : '') + esc(md(x.t)) + (x.rec ? '' : '（この端末）')).join('　') : (r.keep ? 'まだ（温存中）' : 'まだ')) + '</dd>';
+    const tot = roundMax(r), one = r.subjects.length === 1, has = s.score != null;
+    const line = r.minScore && tot && !one && s.max ? r.minScore * s.max / tot : null;
+    if (has) h += '<dt>点数</dt><dd>' + esc(s.score) + (s.max ? '／' + s.max : '') + '</dd>';
+    if (line != null) h += '<dt>合格最低点の目安</dt><dd>' + f1(line) + '／' + s.max + (has ? (Math.abs(s.score - line) < 0.05 ? '<small class="ok">目安と同じ</small>' : s.score > line ? '<small class="ok">目安より' + f1(s.score - line) + '点上</small>' : '<small>目安まであと' + f1(line - s.score) + '点</small>') : '') + '</dd>';
+    if (s.avg != null) h += '<dt>受験者平均</dt><dd>' + esc(s.avg) + (s.max ? '／' + s.max : '') + (has ? (s.score >= s.avg ? '<small class="ok">' + (s.score > s.avg ? '平均より' + f1(s.score - s.avg) + '点上' : '平均と同じ') + '</small>' : '<small>平均まであと' + f1(s.avg - s.score) + '点</small>') : '') + '</dd>';
+    if (r.minScore) h += '<dt>合格最低点</dt><dd>' + esc(r.minScore) + (tot ? '／' + tot : r.kind === '4科' ? '／320' : r.kind === '算数1教科' ? '／100' : '') + (one ? (has ? passT(s.score - r.minScore, r.yugu) : '') : '（' + r.subjects.length + '教科の合計）') + '</dd>';
+    const scd = r.subjects.filter(x => x.score != null);
+    if (r.minScore && tot && !one && scd.length) {
+      const sum = scd.reduce((n, x) => n + Number(x.score), 0), rest = r.subjects.filter(x => x.score == null);
+      h += '<dt>この回の合計</dt><dd>' + (rest.length
+        ? f1(sum) + '点（' + scd.map(x => esc(x.subj)).join('・') + '）' + (sum >= r.minScore ? '<small class="ok">もう合格最低点にとどいた</small>' : '<small>' + r.subjects.length + '教科そろうと、合格最低点とくらべられます</small>')
+        : f1(sum) + '／' + tot + passT(sum - r.minScore, r.yugu)) + '</dd>';
+    }
+    if (s.redoDate) h += '<dt>解き直した日</dt><dd>' + esc(mdj(s.redoDate)) + '</dd>';
+    h += '</dl>';
+    if (line != null) h += '<p class="hnote"><b>合格最低点の目安とは</b>合格最低点は' + r.subjects.length + '教科の合計です。どの教科も同じ割合でとると、' + esc(s.subj) + 'は' + f1(line) + '点。これが目安で、ほかの教科でとりかえすこともできます。</p>';
+    if (s.note) h += '<p class="hnote"><b>おうちの記録のメモ</b>' + esc(s.note) + '</p>';
+    const g = (D.redo || []).find(g => g.school === e.school && g.year === r.year && g.round === r.round && g.subject === s.subj);
+    h += '<div class="row">';
+    if (g) h += '<button class="btn main" data-goredo="' + esc(g.school + g.subject + g.year + g.round) + '">解き直しを見る</button>';
+    if (!r.keep) h += todayPaid ? '<p class="locked">きょうの' + yen(todayPaid.yen) + '円は' + (todayPaid.paidAt ? 'もうもらった' : 'もうおうちの人に渡した') + 'ので、記録は消せません。</p>' : todayRec ? '<button class="btn ghost" data-unmark="' + esc(k) + '">きょうの記録を消す</button>'
+      : '<button class="btn main" data-mark="' + esc(k) + '">' + (sv.some(d => dayKey(d.t) !== dayKey(Date.now())) ? 'きょう' + (sv.filter(d => dayKey(d.t) !== dayKey(Date.now())).length + 1) + '回目をやった' : 'きょうやった') + (kakomonYen() > 0 && ready() ? '（+' + yen(kakomonYen()) + '円）' : '') + '</button>';
+    h += '<button class="btn ghost" data-close="1">とじる</button></div>';
+    openSheet(h);
+  };
+
+  /* ---------- pocket money (kept on this device only) ---------- */
+  const DEFAULT_PRICES = [
+    { id: 'kakomon', name: '過去問', yen: 300, order: 1 },
+    { id: 'mihiraki', name: '問題集見開き', yen: 100, order: 2 },
+    { id: 'column', name: '今日のコラム＆日々計', yen: 50, order: 3 }
+  ];
+  let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
+  const CARD_MIN = 5; // 5枚より少ないセットはおこづかいに数えない
+  const TG_EVERY = 5; // 単元ジャンル5つごとに（ご家庭の約束）
+  let moneyOff = false, note = '', editing = false, undoArm = null;
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  // xfers：おうちの人に渡した記録 {id,no,yen,memo,at,after,sentAt?,voidAt?}。
+  // 残高＝paidAt のない記録の合計−取り消していない xfers の合計。前の「おこづかいをもらった」（paidAt）は残高に入らないので、移し替えはいらない
+  const objsOf = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : [];
+  const rowsOf = a => objsOf(a).map(x => Number.isFinite(x.yen) && Number.isFinite(x.at) ? x : Object.assign({}, x, { yen: Number(x.yen) || 0, at: Number(x.at) || 0 }));
+  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, tgN, tgYen, cardYen, cardMax });
+  // 渡した記録は別のキーにも写しておく。古い版の画面が tangocho-money-v1 を書きかえて xfers を落としても、読み込みで合わせてもどす
+  // （渡した記録は消さずに「取り消し」の印をつけるだけなので、両方を合わせても数がふえすぎることはない）
+  const XKEY = MKEY + '-x';
+  const readX = () => { try { const o = JSON.parse(localStorage.getItem(XKEY) || 'null'); return o && Array.isArray(o.xfers) ? { at: Number(o.at) || 0, xfers: rowsOf(o.xfers) } : null; } catch (e) { return null; } };
+  const writeX = () => { try { localStorage.setItem(XKEY, JSON.stringify({ at: Date.now(), xfers })); } catch (e) {} };
+  const mergeX = (a, b) => {
+    const m = new Map(); let n = 0;
+    for (const x of a.concat(b.filter(x => x.id != null))) { // idのない行は本体の側だけから（写しと重なってふえないように）
+      const k = x.id != null ? 'i' + x.id : 'n' + (n++), p = m.get(k);
+      m.set(k, p ? Object.assign({}, x, p, { voidAt: p.voidAt || x.voidAt || undefined, sentAt: p.sentAt || x.sentAt || undefined, lump: p.lump || x.lump || undefined }) : x);
+    }
+    return [...m.values()].sort((p, q) => q.at - p.at);
+  };
+  const loadMoney = () => {
+    try {
+      const raw = localStorage.getItem(MKEY);
+      let o = null;
+      try { o = JSON.parse(raw || 'null'); } catch (e) { o = null; try { if (!localStorage.getItem(MKEY + '-broken')) localStorage.setItem(MKEY + '-broken', raw); } catch (e2) {} note = '前の記録が読めなかったので、新しく始めました。'; }
+      if (o && Array.isArray(o.prices) && Array.isArray(o.ledger)) {
+        prices = objsOf(o.prices); ledger = rowsOf(o.ledger);
+        const mx = readX();
+        xfers = mergeX(rowsOf(o.xfers), mx ? mx.xfers : []);
+        // おさいふの前の版が xfers を落とし、そのあと「もらった」を押していたら、それより前に渡した分はその「もらった」にふくまれる（二重に引かない）
+        if (!Array.isArray(o.xfers) && mx && mx.xfers.length) {
+          const T = ledger.reduce((m, x) => Math.max(m, Number(x.paidAt) || 0), 0);
+          if (T > mx.at) xfers = xfers.map(x => !x.voidAt && !x.lump && x.at < T ? Object.assign({}, x, { lump: T }) : x);
+        }
+        if (xfers.length || mx) writeX();
+        redoYen = Number.isFinite(o.redoYen) ? o.redoYen : 50; vidYen = Number.isFinite(o.vidYen) ? o.vidYen : 10; tgN = Number.isInteger(o.tgN) && o.tgN >= 0 && o.tgN < TG_EVERY ? o.tgN : 0; tgYen = Number.isFinite(o.tgYen) ? o.tgYen : 100; cardYen = Number.isFinite(o.cardYen) ? o.cardYen : 10; cardMax = Number.isFinite(o.cardMax) ? o.cardMax : 100; return; }
+      // 記録が読めないときは、写しも控えにまわして、まっさらから始める（写しだけ残ると残高がマイナスになるため）
+      try { const rx = localStorage.getItem(XKEY); if (rx !== null) { if (!localStorage.getItem(XKEY + '-broken')) localStorage.setItem(XKEY + '-broken', rx); localStorage.removeItem(XKEY); } } catch (e) {}
+      prices = DEFAULT_PRICES.map(p => Object.assign({}, p)); ledger = []; xfers = [];
+      localStorage.setItem(MKEY, JSON.stringify(moneyObj()));
+    } catch (e) {
+      prices = DEFAULT_PRICES.map(p => Object.assign({}, p)); ledger = []; xfers = [];
+      moneyOff = true; note = 'この画面では記録を残せません。';
+    }
+  };
+  const saveMoney = () => {
+    if (ledger.length > 500) { const room = 500 - ledger.filter(x => !x.paidAt).length; let n = 0; ledger = ledger.filter(x => !x.paidAt || ++n <= room); }
+    try { localStorage.setItem(MKEY, JSON.stringify(moneyObj())); } catch (e) { return false; }
+    writeX(); return true;
+  };
+  const commit = (nextPrices, nextLedger, nextRedo, nextVid, nextTg, nextCard, nextCardMax) => {
+    const bp = prices, bl = ledger, br = redoYen, bv = vidYen, bt = tgYen, bc = cardYen, bm = cardMax;
+    prices = nextPrices; ledger = nextLedger; if (nextRedo !== undefined) redoYen = nextRedo; if (nextVid !== undefined) vidYen = nextVid; if (nextTg !== undefined) tgYen = nextTg; if (nextCard !== undefined) cardYen = nextCard; if (nextCardMax !== undefined) cardMax = nextCardMax;
+    if (!saveMoney()) { prices = bp; ledger = bl; redoYen = br; vidYen = bv; tgYen = bt; cardYen = bc; cardMax = bm; note = '保存できませんでした。もう一度押してください。'; return false; }
+    note = ''; return true;
+  };
+  const commitX = next => {
+    const bx = xfers, bl = ledger;
+    xfers = next;
+    if (!saveMoney()) { xfers = bx; ledger = bl; note = '保存できませんでした。もう一度押してください。'; return false; }
+    note = ''; return true;
+  };
+  const balance = () => ledger.reduce((s, x) => s + (x.paidAt ? 0 : Number(x.yen) || 0), 0) - xfers.reduce((s, x) => s + (x.voidAt || x.lump ? 0 : Number(x.yen) || 0), 0);
+  const unpaidSum = balance; // 前の名前
+  // 入った記録を取り消せるのは、前の「もらった」の印がなく、取り消しても残高がマイナスにならないときだけ
+  const canUndo = e => !!e && !e.paidAt && balance() - (Number(e.yen) || 0) >= 0;
+  const cardToday = () => { const k = dayKey(Date.now()); return ledger.filter(x => x.k === 'card' && dayKey(x.at) === k).reduce((s, x) => s + (Number(x.yen) || 0), 0); };
+  const todaySum = () => { const k = dayKey(Date.now()); return ledger.filter(x => dayKey(x.at) === k).reduce((s, x) => s + (Number(x.yen) || 0), 0); };
+  const ready = () => !moneyOff;
+  const renderMoney = () => {
+    const bal = balance();
+    $('wBal').innerHTML = (bal < 0 ? '−' : '') + yen(Math.abs(bal)) + '<small>円</small>';
+    $('wToday').textContent = '+' + yen(todaySum()) + '円';
+    renderIntro();
+    $('moneyMsg').hidden = !note; $('moneyMsg').textContent = note;
+    const ok = ready();
+    const shown = prices.filter(p => p.id !== 'kakomon');
+    $('kkNote').hidden = !prices.some(p => p.id === 'kakomon');
+    $('tasks').innerHTML = shown.length
+      ? shown.map(p => '<button class="task' + (dupArm === p.id ? ' dup' : '') + '" data-id="' + esc(p.id) + '"' + (ok ? '' : ' disabled') + '>' + esc(p.name) + '<b>' + (dupArm === p.id ? 'もう一度入れる？' : yen(p.yen) + '円') + '</b></button>').join('')
+      : (ok ? '<p class="msg">金額の表がまだありません。「金額を変える」から足してください。</p>' : '');
+    const all = (wf === 'out' ? [] : ledger.map(x => ({ k: 'in', t: Number(x.at) || 0, x })))
+      .concat(wf === 'in' ? [] : xfers.map(x => ({ k: 'out', t: Number(x.at) || 0, x })).concat(oldLumps().map(x => ({ k: 'old', t: x.at, x }))))
+      .sort((a, b) => b.t - a.t);
+    const rows = all.slice(0, wn).map(({ k, x }) => {
+      if (k === 'old') return '<li class="out"><span class="d">' + md(x.at) + '</span><span class="n">おこづかいをもらった</span><span class="y">−' + yen(x.yen) + '円</span></li>';
+      if (k === 'out') return '<li class="out' + (x.voidAt ? ' void' : '') + '"><span class="d">' + md(x.at) + '</span><span class="n">渡した　' + esc(x.memo) + (x.voidAt ? '<small>取り消した</small>' : x.lump ? '<small>あとの「おこづかいをもらった」にふくまれる</small>' : '') + '</span><span class="y">−' + yen(x.yen) + '円</span><button class="undo" data-rc="' + esc(x.id) + '">レシート</button></li>';
+      const right = ok && canUndo(x) ? '<button class="undo" data-undo="' + esc(x.id) + '">' + (undoArm === x.id ? '消す？' : '取り消し') + '</button>' : '';
+      return '<li><span class="d">' + md(x.at) + '</span><span class="n">' + esc(x.name) + '</span><span class="y">+' + yen(x.yen) + '円</span>' + right + '</li>';
+    }).join('');
+    $('log').innerHTML = rows || '<li><span class="n">' + (wf === 'out' ? 'まだ渡していません' : 'まだ記録はありません') + '</span></li>';
+    $('wMore').hidden = all.length <= wn;
+    for (const b of $('wFilter').querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', String(b.dataset.f === wf));
+    $('payBtn').disabled = !ok || bal <= 0 || giveOpen || giving;
+    $('payNote').hidden = !(ok && bal <= 0);
+    $('tangen').innerHTML = '<button class="task tg" id="tgBtn"' + (ok ? '' : ' disabled') + '>単元ジャンル　1つおわった<span class="dots">' + '●'.repeat(tgN) + '○'.repeat(TG_EVERY - tgN) + '</span><small>' + TG_EVERY + 'つで' + yen(tgYen) + '円</small></button>' +
+      (ok && tgN ? '<button class="link tgback" id="tgBack">1つもどす</button>' : '');
+    $('editBtn').hidden = !ok || editing;
+    $('onceAdd').disabled = !ok;
+  };
+  const editRow = p => '<div class="erow"' + (p.id ? ' data-id="' + esc(p.id) + '"' : '') + '>' +
+    '<input type="text" maxlength="20" placeholder="やること" value="' + esc(p.name || '') + '" aria-label="やること">' +
+    '<input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="円" value="' + (p.yen === undefined ? '' : esc(p.yen)) + '" aria-label="金額（円）">' +
+    '<button class="x" aria-label="この行を消す">×</button></div>';
+  const openEdit = () => { editing = true; $('editRows').innerHTML = prices.map(editRow).join('') + editRow({}); $('redoYenIn').value = redoYen; $('vidYenIn').value = vidYen; $('tgYenIn').value = tgYen; $('cardYenIn').value = cardYen; $('cardMaxIn').value = cardMax; $('editBox').hidden = false; $('editBtn').hidden = true; };
+  const closeEdit = () => { editing = false; $('editBox').hidden = true; $('editBtn').hidden = !ready(); };
+  const saveEdit = () => {
+    if (!ready()) return;
+    const next = [];
+    for (const r of $('editRows').querySelectorAll('.erow')) {
+      const [n, y] = r.querySelectorAll('input');
+      const name = n.value.trim().slice(0, 20);
+      const v = Math.round(Number(y.value));
+      if (!name || y.value.trim() === '' || !Number.isFinite(v) || v < 0 || v > 100000) continue;
+      next.push({ id: r.dataset.id || newId(), name, yen: v, order: next.length + 1 });
+    }
+    let ry = Math.round(Number($('redoYenIn').value));
+    if ($('redoYenIn').value.trim() === '' || !Number.isFinite(ry) || ry < 0 || ry > 100000) ry = redoYen;
+    let vy = Math.round(Number($('vidYenIn').value));
+    if ($('vidYenIn').value.trim() === '' || !Number.isFinite(vy) || vy < 0 || vy > 100000) vy = vidYen;
+    let ty = Math.round(Number($('tgYenIn').value));
+    if ($('tgYenIn').value.trim() === '' || !Number.isFinite(ty) || ty < 0 || ty > 100000) ty = tgYen;
+    let cy = Math.round(Number($('cardYenIn').value));
+    if ($('cardYenIn').value.trim() === '' || !Number.isFinite(cy) || cy < 0 || cy > 100000) cy = cardYen;
+    let cm = Math.round(Number($('cardMaxIn').value));
+    if ($('cardMaxIn').value.trim() === '' || !Number.isFinite(cm) || cm < 0 || cm > 100000) cm = cardMax;
+    if (commit(next, ledger, ry, vy, ty, cy, cm)) closeEdit();
+    renderMoney();
+  };
+  const plus = text => { const el = document.createElement('div'); el.className = 'plus'; el.textContent = text; document.body.appendChild(el); setTimeout(() => el.remove(), 1150); };
+  const addLedger = (name, y, kind, ref) => {
+    if (!ready()) return null;
+    const entry = { id: newId(), name: String(name).slice(0, 40), yen: Number(y) || 0, at: Date.now(), paidAt: null };
+    if (kind) entry.k = kind;
+    if (ref != null) entry.ref = String(ref);
+    if (!commit(prices, [entry].concat(ledger))) return null;
+    snd('coin'); plus('+' + yen(entry.yen) + '円');
+    return entry.yen;
+  };
+  const addReward = (name, y, kind, ref) => (y > 0 ? addLedger(name, y, kind, ref) : 0);
+  // 同じ宿題を10秒のうちにもう一度押したときだけ「もう一度入れる？」と聞く（押しまちがいで2回入らないように。金額の決まりは変えない）
+  const DUP_MS = 10000;
+  let dupArm = null, dupT = null, lastTask = null;
+  const addEntry = id => {
+    const p = prices.find(x => x.id === id);
+    if (!p) return;
+    if (dupArm !== id && lastTask && lastTask.id === id && Date.now() - lastTask.t < DUP_MS) {
+      dupArm = id; clearTimeout(dupT); dupT = setTimeout(() => { if (dupArm === id) { dupArm = null; renderMoney(); } }, 4000);
+      snd('flip'); renderMoney(); return;
+    }
+    dupArm = null; clearTimeout(dupT);
+    if (addLedger(p.name, p.yen) !== null) { lastTask = { id, t: Date.now() }; setCat('headCat', 'happy', true); meow(1); catBurst(7); }
+    renderMoney();
+  };
+  const addOnce = () => {
+    const name = $('onceName').value.trim();
+    const v = Math.round(Number($('onceYen').value));
+    const om = t => { const m = $('onceMsg'); m.textContent = t; m.hidden = !t; };
+    if (!name) { om('やったことを書いてください。'); $('onceName').focus(); return; }
+    if ($('onceYen').value.trim() === '' || !Number.isFinite(v) || v < 0 || v > 100000) { om('金額を入れてください。'); $('onceYen').focus(); return; }
+    om('');
+    if (addLedger(name, v) !== null) { $('onceName').value = ''; $('onceYen').value = ''; meow(1); catBurst(7); }
+    renderMoney();
+  };
+  const undo = id => {
+    if (!ready()) return;
+    if (undoArm !== id) { undoArm = id; renderMoney(); setTimeout(() => { if (undoArm === id) { undoArm = null; renderMoney(); } }, 3000); return; }
+    undoArm = null;
+    const e = ledger.find(x => x.id === id);
+    if (!e || !canUndo(e)) { renderMoney(); return; }
+    const tg0 = tgN;
+    const isTg = e.k === 'tangen' || e.name === '単元ジャンル' + TG_EVERY + 'つ';
+    if (isTg) tgN = Math.min(TG_EVERY - 1, tgN + TG_EVERY - 1);
+    if (!commit(prices, ledger.filter(x => x.id !== id))) { tgN = tg0; renderMoney(); return; }
+    // 過去問：その300円でつけたマスの記録を消す（その回のカードも、また隠れる）
+    let pm = false;
+    for (const k of Object.keys(pmark)) {
+      const all = marks(k), rest = all.filter(r => r.lid !== id);
+      if (rest.length !== all.length) { pm = true; if (rest.length) pmark[k] = rest; else delete pmark[k]; }
+    }
+    if (pm) savePmark();
+    // 解き直し：その問題を「まだ」にもどす（見た動画の記録は残す）
+    const rid = e.ref && e.k === 'redo' ? e.ref : !e.k && String(e.name).startsWith('解き直し　') ? (allItems().find(x => '解き直し　' + x.g.subject + x.it.label === e.name && redoP[x.it.id] && redoP[x.it.id].d) || { it: {} }).it.id : null;
+    if (rid && redoP[rid]) { delete redoP[rid].d; delete redoP[rid].y; saveRedo(); }
+    renderMoney();
+  };
+  /* ---------- ねこのおさいふ：おうちの人に渡す ---------- */
+  let wf = 'all', wn = 60, giveOpen = false, giving = false, pend = null, psTimer = null, psEnd = 0;
+  const wdt = t => { const d = new Date(t); return (d.getMonth() + 1) + '月' + d.getDate() + '日（' + '日月火水木金土'[d.getDay()] + '）' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  // 前の「おこづかいをもらった」は、押した時刻ごとに1行にまとめて「渡した」に出す（残高には入らない）
+  const oldLumps = () => {
+    const m = new Map();
+    for (const x of ledger) if (x.paidAt) { const k = String(x.paidAt), g = m.get(k) || { at: Number(x.paidAt) || Number(x.at) || 0, yen: 0 }; g.yen += Number(x.yen) || 0; m.set(k, g); }
+    return [...m.values()];
+  };
+  const nextNo = () => xfers.reduce((m, x) => Math.max(m, Number(x.no) || 0), 0) + 1;
+  const renderIntro = () => {
+    const on = !ui.wIntro && ready();
+    $('wIntro').hidden = !on;
+    if (on) $('wIntro').innerHTML = 'おこづかいが「ねこのおさいふ」になったよ。ほしいものがあるときは、「おうちの人に渡す」でおうちの人に渡してね。' +
+      (ledger.some(x => x.paidAt) ? 'これまでにもらったおこづかいは、きろくの「渡した」に「おこづかいをもらった」として入っているよ。' : '') + '<button class="link" id="wIntroOk">わかった</button>';
+  };
+  const gm = t => { $('gMsg').textContent = t; };
+  const renderChips = () => {
+    const b = balance();
+    $('gChips').innerHTML = [100, 300, 500, 1000].filter(v => v < b).map(v => '<button data-v="' + v + '">' + yen(v) + '円</button>').join('') +
+      (b > 0 ? '<button data-v="' + b + '">ぜんぶ（' + yen(b) + '円）</button>' : '');
+  };
+  const openGive = () => {
+    if (!ready() || giving || balance() <= 0) return;
+    giveOpen = true; pend = null;
+    $('gYen').value = ''; $('gMemo').value = ''; gm(''); renderChips();
+    $('giveBox').hidden = false; $('payDock').hidden = true;
+    renderMoney();
+    $('giveBox').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+    snd('flip');
+  };
+  const closeGive = () => { giveOpen = false; pend = null; $('giveBox').hidden = true; $('payDock').hidden = ui.tab !== 'money'; renderMoney(); };
+  const giveNext = () => {
+    if (!ready() || giving) return;
+    const b = balance(), s = String($('gYen').value).normalize('NFKC').replace(/[,円\s]/g, '');
+    const v = /^\d{1,7}$/.test(s) ? Number(s) : NaN, memo = $('gMemo').value.normalize('NFKC').trim().replace(/\s+/g, '　').slice(0, 20);
+    if (!(v > 0)) { gm('渡す金額を入れてね。'); $('gYen').focus(); return; }
+    if (v > b) { gm('おさいふには' + yen(b) + '円まで入っているよ。'); $('gYen').focus(); return; }
+    if (!memo) { gm('なにを買うためか、ひとこと書いてね。'); $('gMemo').focus(); return; }
+    gm(''); pend = { yen: v, memo };
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    openPay();
+  };
+  // バーコードはおさいふの中だけの、見た目のもの（どこにもつながっていない）
+  const bcSVG = seed => {
+    let h = 2166136261;
+    for (const c of seed) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    const r = () => { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
+    let x = 0, out = '';
+    const put = (w, on) => { if (on) out += '<rect x="' + x + '" y="0" width="' + w + '" height="60"/>'; x += w; };
+    [[2, 1], [1, 0], [1, 1], [1, 0]].forEach(([w, on]) => put(w, on));
+    for (let i = 0; i < 44; i++) { put(1 + Math.floor(r() * 3), 1); put(1 + Math.floor(r() * 3), 0); }
+    [[1, 0], [1, 1], [1, 0], [2, 1]].forEach(([w, on]) => put(w, on));
+    return '<svg viewBox="0 0 ' + x + ' 60" preserveAspectRatio="none" aria-hidden="true">' + out + '</svg>';
+  };
+  const newCode = () => {
+    const n = '7' + Array.from({ length: 15 }, () => Math.floor(Math.random() * 10)).join('');
+    $('psSvg').innerHTML = bcSVG(n);
+    $('psNum').textContent = n.replace(/(\d{4})(?=\d)/g, '$1 ');
+    psEnd = Date.now() + 5 * 60000;
+  };
+  const payTick = () => {
+    let s = Math.ceil((psEnd - Date.now()) / 1000);
+    if (s <= 0 || s > 300) { newCode(); s = 300; }
+    $('psTime').textContent = 'このバーコードは　あと' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  const openPay = () => {
+    const b = balance();
+    $('psNo').textContent = 'No.' + nextNo();
+    $('psYen').textContent = yen(pend.yen) + '円';
+    $('psMemo').textContent = 'なにを買うため：' + pend.memo;
+    $('psLeft').textContent = '渡したあとの、のこり　' + yen(b - pend.yen) + '円';
+    $('psCat').innerHTML = catPic('happy', 0);
+    $('psBc').classList.remove('hit');
+    $('psScan').disabled = false;
+    newCode(); payTick();
+    clearInterval(psTimer); psTimer = setInterval(payTick, 1000);
+    $('paySc').hidden = false; $('paySc').scrollTop = 0;
+    snd('flip');
+  };
+  const closePay = () => { clearInterval(psTimer); psTimer = null; $('paySc').hidden = true; };
+  SOUNDS.scan = [[2730, 0, .11, 'square', .05]];
+  SOUNDS.give = [[2637, 0, .1, 'sine', .15], [3520, .05, .35, 'sine', .11], [2349, .26, .1, 'sine', .15], [3136, .31, .35, 'sine', .11], [2637, .52, .1, 'sine', .15], [3520, .57, .4, 'sine', .11], [784, 1.0, .14, 'triangle', .14], [1175, 1.12, .45, 'triangle', .14]];
+  const doGive = () => {
+    if (giving || !pend || !ready()) return;
+    const b = balance();
+    if (!(pend.yen > 0) || pend.yen > b) { closePay(); gm('おさいふには' + yen(b) + '円まで入っているよ。'); pend = null; return; }
+    giving = true; $('psScan').disabled = true;
+    const x = { id: newId(), no: nextNo(), yen: pend.yen, memo: pend.memo, at: Date.now(), after: b - pend.yen };
+    if (!commitX([x].concat(xfers))) { giving = false; closePay(); renderMoney(); return; }
+    snd('scan'); $('psBc').classList.add('hit');
+    setTimeout(() => {
+      closePay(); closeGive(); $('mainScroll').scrollTop = 0;
+      giveShow(x, () => { giving = false; renderMoney(); showReceipt(x.id, true); });
+    }, 420);
+  };
+  // ねこがお金を受けとって、おうちの人へとどけに走っていく
+  const giveShow = (x, done) => {
+    const s = Math.round(Math.min(190, innerWidth * .46)), l = layer('give', 2500);
+    const a = document.createElement('div'); a.className = 'gfly'; a.innerHTML = yen(x.yen) + '円<small>おうちの人へ</small>'; l.appendChild(a);
+    if (!reduced()) for (let i = 0; i < 5; i++) {
+      const g = document.createElement('div'); g.className = 'gcoin'; g.innerHTML = PAW;
+      g.style.setProperty('--x', Math.round(rnd(-s * .22, s * .22)) + 'px');
+      g.style.setProperty('--dl', (.3 + i * .16).toFixed(2) + 's');
+      g.style.setProperty('--to', Math.round(innerHeight - s * .55) + 'px');
+      l.appendChild(g);
+    }
+    const c = document.createElement('div'); c.className = 'gcat'; c.style.setProperty('--s', s + 'px');
+    c.innerHTML = catPic('love', Math.floor(Math.random() * COATS.length)) + '<em>とどけるにゃ！</em>'; l.appendChild(c);
+    snd('give'); setTimeout(() => meow(2), 1250);
+    setTimeout(done, reduced() ? 900 : 2300);
+  };
+  const giveText = x => ['【ねこのおさいふ】No.' + x.no, 'おうちの人に' + yen(x.yen) + '円を渡しました。', 'なにを買うため：' + x.memo, wdt(x.at), 'おさいふののこり：' + yen(x.after) + '円'].join('\n');
+  const showReceipt = (id, fresh) => {
+    const x = xfers.find(x => x.id === id); if (!x) return;
+    const v = !!x.voidAt, lp = !v && !!x.lump;
+    let h = '<h3>' + (fresh ? '渡したよ！' : v ? '取り消した記録' : '渡した記録') + '</h3>' +
+      '<div class="rcpt' + (v ? ' void' : '') + '"><div class="rh"><span>ねこのおさいふ</span><span>No.' + esc(x.no) + '</span></div><div class="rr"><b class="ry">' + yen(x.yen) + '円</b>' + (v ? '' : '<span class="stamp">' + PAW + 'おとどけ</span>') + '</div>' +
+      '<dl><dt>なにを買うため</dt><dd>' + esc(x.memo) + '</dd><dt>渡した日</dt><dd>' + esc(wdt(x.at)) + '</dd>' +
+      (Number.isFinite(x.after) && !v ? '<dt>のこり</dt><dd>' + yen(x.after) + '円</dd>' : '') + (v ? '<dt>取り消し</dt><dd>' + esc(wdt(x.voidAt)) + '</dd>' : '') + '</dl>' +
+      (v ? '<p class="rback">' + yen(x.yen) + '円をおさいふにもどしました</p>' : lp ? '<p class="rback">あとの「おこづかいをもらった」にふくまれています</p>' : '') + '</div>';
+    if (!v) h += '<p class="repnote">メッセージを送ると、おうちの人にとどくよ。</p>';
+    h += '<div class="row">' + (v ? '' : '<button class="btn main" data-wsms="' + esc(x.id) + '">' + (x.sentAt ? 'もう一度メッセージをひらく' : 'メッセージでおうちの人に送る') + '</button>') + '<button class="btn ghost" data-close="1">とじる</button></div>';
+    if (!v && !lp) h += '<div class="ask-row" style="justify-content:center;margin-top:22px"><button class="link" data-wvoid="' + esc(x.id) + '">まちがえたときは（おうちの人）</button></div>';
+    openSheet(h);
+  };
+  // 取り消しは、おうちの人の4けたの数字（合言葉と同じ仕組み：k/meta.json の check が開けるか）でだけ
+  let pin = '', pinFor = null, pinBusy = false, pinMiss = 0, pinWait = 0;
+  const pinDraw = msg => {
+    const d = $('pinDots'); if (!d) return;
+    d.innerHTML = [0, 1, 2, 3].map(i => '<i' + (i < pin.length ? ' class="on"' : '') + '></i>').join('');
+    const m = $('pinMsg'); m.textContent = msg || ''; m.hidden = !msg;
+    for (const b of $('pinPad').querySelectorAll('button')) b.disabled = pinBusy;
+  };
+  const openPin = id => {
+    const x = xfers.find(x => x.id === id); if (!x || x.voidAt || x.lump) return;
+    pin = ''; pinFor = id;
+    openSheet('<h3>取り消す（おうちの人）</h3><p>' + esc(md(x.at)) + 'に渡した' + yen(x.yen) + '円（' + esc(x.memo) + '）を取り消して、おさいふにもどします。おうちの人が4けたの数字を入れてください。</p>' +
+      '<div class="pindots" id="pinDots"></div><p class="msg" id="pinMsg" hidden></p><div class="pinpad" id="pinPad">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-pin="' + n + '">' + n + '</button>').join('') + '<span></span><button data-pin="0">0</button><button data-pin="del" aria-label="1文字けす">⌫</button></div>' +
+      '<div class="row"><button class="btn ghost" data-close="1">やめる</button></div>');
+    pinDraw(Date.now() < pinWait ? '少し待ってから、もう一度入れてください。' : '');
+  };
+  const checkPin = async () => {
+    const id = pinFor, p = pin;
+    let r = 'ng';
+    pinBusy = true; pinDraw('たしかめています…');
+    try {
+      if (!canCrypto()) r = 'cant';
+      else {
+        let m = null;
+        try { m = await getMeta(); } catch (e) { r = 'net'; }
+        if (m) { try { const key = await importKey(await derive(p, m)); r = new TextDecoder().decode(await openBox(b64d(m.check), key)) === 'neko-ok' ? 'ok' : 'ng'; } catch (e) { r = 'ng'; } }
+      }
+    } finally { pinBusy = false; pin = ''; }
+    if (!$('pinDots') || pinFor !== id) return; // とちゅうで閉じた
+    if (r === 'ok') { pinMiss = 0; voidGive(id); return; }
+    if (r === 'ng') { snd('miss'); if (++pinMiss >= 3) { pinMiss = 0; pinWait = Date.now() + 30000; } }
+    pinDraw(r === 'ng' ? (Date.now() < pinWait ? '数字がちがいます。30秒待ってから、もう一度入れてください。' : '数字がちがいます。もう一度入れてください。')
+      : r === 'net' ? '読みこめませんでした。電波のあるところで、もう一度入れてください。' : 'この画面では、たしかめられません。');
+  };
+  const pinKey = k => {
+    if (pinBusy || !pinFor) return;
+    if (Date.now() < pinWait) { pinDraw('少し待ってから、もう一度入れてください。'); return; }
+    if (k === 'del') { pin = pin.slice(0, -1); pinDraw(''); return; }
+    if (pin.length >= 4) return;
+    pin += k; snd('flip'); pinDraw('');
+    if (pin.length === 4) checkPin();
+  };
+  const voidGive = id => {
+    const x = xfers.find(x => x.id === id);
+    if (!x || x.voidAt || x.lump) { closeSheet(); return; }
+    if (!commitX(xfers.map(y => y.id === id ? Object.assign({}, y, { voidAt: Date.now() }) : y))) { pinDraw('保存できませんでした。もう一度入れてください。'); return; }
+    pinFor = null; closeSheet();
+    note = '取り消して、' + yen(x.yen) + '円をおさいふにもどしました。';
+    snd('coin'); meow(1); plus('+' + yen(x.yen) + '円');
+    renderMoney();
+  };
+  window.addEventListener('storage', e => { if (e.key === MKEY) { loadMoney(); if (!editing && ui.tab === 'money') renderMoney(); } });
+
+  /* ---------- events ---------- */
+  for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => setTab(b.dataset.tab));
+  $('mute').addEventListener('click', () => { ui.mute = !ui.mute; saveUI(); renderMute(); if (!ui.mute) meow(1); });
+  $('phraseGo').addEventListener('click', () => { const p = $('phrase').value; if (normPhrase(p)) unlock(p); });
+  $('phrase').addEventListener('keydown', e => { if (e.key === 'Enter') $('phraseGo').click(); });
+  $('phrase').addEventListener('input', () => { const p = normPhrase($('phrase').value); if (/^[0-9]{4}$/.test(p) && !loading) unlock(p); });
+  $('pRedo').addEventListener('click', e => { const b = e.target.closest('[data-item]'); if (b) openItem(b.dataset.item); });
+  $('pCards').addEventListener('click', e => {
+    if (e.target.closest('#mCalc')) { startCalc(); return; }
+    if (e.target.closest('#mToday')) { startToday(); return; }
+    if (e.target.closest('#mSend')) { openReport(); return; }
+    const b = e.target.closest('[data-deck]'); if (b) startDeck(b.dataset.deck); else if (e.target.closest('#weakAllBtn')) startWeak();
+  });
+  $('cKeys').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) calcKey(b.dataset.key); });
+  $('cNext').addEventListener('click', calcNext);
+  $('cQuit').addEventListener('click', leaveCalc);
+  $('cFb').addEventListener('click', e => { if (e.target.closest('#cHow')) { const st = $('cSteps'); if (st) { st.hidden = !st.hidden; $('cHow').textContent = st.hidden ? 'とき方を見る' : 'とき方をとじる'; } } });
+  $('pLog').addEventListener('click', e => {
+    const sh = e.target.closest('[data-school]'); if (sh) { openSchool = openSchool === sh.dataset.school ? '' : sh.dataset.school; renderLog(); return; }
+    const sb = e.target.closest('.sb'); if (sb) { showExam(sb.dataset.k); return; }
+    if (e.target.closest('#forgetBtn')) openSheet('<h3>数字を入れ直しますか？</h3><p>入れ直すと、おうちの人に4けたの数字を入れてもらうまで、解き直し・カード・過去問は開けません。</p><p>この端末の解き直しの記録やおこづかいは消えません。</p><div class="row"><button class="btn ghost" data-close="1">やめる</button><button class="btn main" data-forget="1">入れ直す</button></div>');
+  });
+  $('sheet').addEventListener('click', e => {
+    if (e.target === $('sheet') || e.target.closest('[data-close]')) { closeSheet(); return; }
+    const m = e.target.closest('[data-mark]');
+    if (m) {
+      const k = m.dataset.mark, x = findExam(k), rec = { t: Date.now() }, ky = kakomonYen();
+      if (marks(k).some(r => dayKey(r.t) === dayKey(rec.t))) { showExam(k); return; }
+      const n = x ? solves(x.s, k).filter(d => dayKey(d.t) !== dayKey(rec.t)).length + 1 : 1;
+      if (x && ky > 0) { const got = addReward('過去問　' + x.e.school + x.r.year + '年度' + x.r.round + '　' + x.s.subj + (n > 1 ? '（' + n + '回目）' : ''), ky, 'kakomon', k); if (got) rec.lid = ledger[0].id; }
+      pmark[k] = marks(k).concat([rec]); savePmark(); meow(2); catBurst(10); renderLog(); showExam(k); return;
+    }
+    const u = e.target.closest('[data-unmark]');
+    if (u) {
+      const k = u.dataset.unmark, today = dayKey(Date.now()), rec = marks(k).find(r => dayKey(r.t) === today);
+      const lid = rec && rec.lid, x = lid && ledger.find(l => l.id === lid);
+      if (x && !canUndo(x)) { showExam(k); return; }
+      if (x && !commit(prices, ledger.filter(l => l.id !== lid))) return;
+      const rest = marks(k).filter(r => r !== rec);
+      if (rest.length) pmark[k] = rest; else delete pmark[k];
+      savePmark(); renderLog(); showExam(k); return;
+    }
+    if (e.target.closest('[data-sms]')) {
+      const a = document.createElement('a'); a.href = 'sms:&body=' + encodeURIComponent(reportText()); document.body.appendChild(a); a.click(); a.remove();
+      markSent(); return;
+    }
+    if (e.target.closest('[data-share]')) { navigator.share({ text: reportText() }).then(markSent).catch(() => {}); return; }
+    if (e.target.closest('[data-copy]')) {
+      const t = reportText(), done = () => { const b = $('sheetIn').querySelector('[data-copy]'); if (b) b.textContent = 'コピーしたよ'; markSent(); };
+      const pick = () => { const r = document.createRange(), el = $('repText'), b = $('sheetIn').querySelector('[data-copy]'); if (el) { r.selectNodeContents(el); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); } if (b) b.textContent = '文をえらんだよ。長押しでコピーしてね'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(pick); else pick();
+      return;
+    }
+    const g = e.target.closest('[data-goredo]'); if (g) { const id = 'g-' + g.dataset.goredo; setTab('redo'); const el = document.getElementById(id); if (el) el.scrollIntoView(); return; }
+    if (e.target.closest('[data-forget]')) forgetKey();
+  });
+  const v = $('vEl');
+  for (const ev of ['timeupdate', 'ended', 'pause', 'seeked']) v.addEventListener(ev, onWatch);
+  $('vQuit').addEventListener('click', () => { v.pause(); cur = null; show('main'); renderMain(); });
+  $('vGo').addEventListener('click', startRedoCards);
+  $('vFull').addEventListener('click', () => {
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+    const done = () => { try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} };
+    if (v.webkitEnterFullscreen && !document.fullscreenEnabled) { try { v.webkitEnterFullscreen(); } catch (e) {} return; }
+    const el = $('vEl');
+    const r = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : el.webkitEnterFullscreen ? el.webkitEnterFullscreen() : null;
+    if (r && r.then) r.then(done).catch(() => { if (el.webkitEnterFullscreen) try { el.webkitEnterFullscreen(); } catch (e) {} });
+  });
+  $('quit').addEventListener('click', leavePlay);
+  $('toHome').addEventListener('click', leavePlay);
+  $('doneQuit').addEventListener('click', leavePlay);
+  $('againBtn').addEventListener('click', again);
+  $('againWeak').addEventListener('click', startWeak);
+  $('catVidBtn').addEventListener('click', playCatVideo);
+  $('card').addEventListener('click', () => { if (sess) flip(!sess.on); });
+  $('flipBtn').addEventListener('click', () => flip(true));
+  $('hintBtn').addEventListener('click', () => { const c = curCard(); if (c && c.hint) say('ヒント：' + c.hint, 'wink'); });
+  $('okBtn').addEventListener('click', () => judge(true));
+  $('missBtn').addEventListener('click', () => judge(false));
+  $('choices').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) choose(+b.dataset.k); });
+  $('nextBtn').addEventListener('click', advance);
+  $('tasks').addEventListener('click', e => { const b = e.target.closest('.task'); if (b) addEntry(b.dataset.id); });
+  $('tangen').addEventListener('click', e => {
+    if (!ready()) return;
+    if (e.target.closest('#tgBack')) { if (tgN > 0) { tgN--; if (!saveMoney()) { tgN++; note = '保存できませんでした。もう一度押してください。'; } } renderMoney(); return; }
+    if (!e.target.closest('#tgBtn')) return;
+    const n = tgN + 1;
+    if (n >= TG_EVERY) {
+      tgN = 0;
+      if (addLedger('単元ジャンル' + TG_EVERY + 'つ', tgYen, 'tangen') === null) tgN = n - 1; else { meow(2); catBurst(10); }
+    } else {
+      tgN = n;
+      if (saveMoney()) { snd('flip'); meow(1); plus('あと' + (TG_EVERY - n) + 'つ'); } else { tgN = n - 1; note = '保存できませんでした。もう一度押してください。'; }
+    }
+    renderMoney();
+  });
+  $('onceAdd').addEventListener('click', addOnce);
+  $('log').addEventListener('click', e => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo); });
+  $('editBtn').addEventListener('click', openEdit);
+  $('editCancel').addEventListener('click', () => { closeEdit(); renderMoney(); });
+  $('editSave').addEventListener('click', saveEdit);
+  $('addRow').addEventListener('click', () => $('editRows').insertAdjacentHTML('beforeend', editRow({})));
+  $('editRows').addEventListener('click', e => { const x = e.target.closest('.x'); if (x) x.closest('.erow').remove(); });
+  $('payBtn').addEventListener('click', openGive);
+  $('gCancel').addEventListener('click', closeGive);
+  $('gNext').addEventListener('click', giveNext);
+  $('gChips').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { $('gYen').value = b.dataset.v; gm(''); snd('flip'); } });
+  $('gYen').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('gMemo').focus(); } });
+  $('gMemo').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); giveNext(); } });
+  $('gYen').addEventListener('input', () => gm(''));
+  $('gMemo').addEventListener('input', () => gm(''));
+  $('psScan').addEventListener('click', doGive);
+  $('psX').addEventListener('click', () => { if (!giving) { closePay(); pend = null; } });
+  $('psCancel').addEventListener('click', () => { if (!giving) { closePay(); pend = null; } });
+  $('wFilter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { wf = b.dataset.f; wn = 60; renderMoney(); } });
+  $('wMore').addEventListener('click', () => { wn += 60; renderMoney(); });
+  $('wIntro').addEventListener('click', e => { if (e.target.closest('#wIntroOk')) { ui.wIntro = 1; saveUI(); renderMoney(); } });
+  $('log').addEventListener('click', e => { const b = e.target.closest('[data-rc]'); if (b) showReceipt(b.dataset.rc); });
+  $('sheet').addEventListener('click', e => {
+    const s = e.target.closest('[data-wsms]');
+    if (s) {
+      const x = xfers.find(x => x.id === s.dataset.wsms); if (!x) return;
+      const a = document.createElement('a'); a.href = 'sms:&body=' + encodeURIComponent(giveText(x)); document.body.appendChild(a); a.click(); a.remove();
+      if (!x.sentAt) { x.sentAt = Date.now(); saveMoney(); }
+      s.textContent = 'もう一度メッセージをひらく'; return;
+    }
+    const vo = e.target.closest('[data-wvoid]'); if (vo) { openPin(vo.dataset.wvoid); return; }
+    const k = e.target.closest('[data-pin]'); if (k) pinKey(k.dataset.pin);
+  });
+  document.addEventListener('keydown', e => {
+    if (view === 'calc' && csess) {
+      if (csess.state === 'result') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); calcNext(); } return; }
+      if (/^[0-9]$/.test(e.key) || e.key === '.' || e.key === '/') calcKey(e.key);
+      else if (e.key === 'Backspace') { e.preventDefault(); calcKey('del'); }
+      else if (e.key === 'Enter') { e.preventDefault(); calcKey('go'); }
+      return;
+    }
+    if (view !== 'play' || !sess) return;
+    const c = curCard();
+    if (c.choices) { if (!sess.answered && /^[1-4]$/.test(e.key)) choose(+e.key - 1); else if (sess.answered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); advance(); } return; }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(!sess.on); }
+    else if (e.key === 'ArrowRight') judge(true);
+    else if (e.key === 'ArrowLeft') judge(false);
+    else if (e.key === 'Escape') leavePlay();
+  });
+
+  /* ---------- start ---------- */
+  renderMute();
+  loadMoney();
+  show('main');
+  renderMain();
+  bootData();
+}
+</script>
+</body>
+</html>
