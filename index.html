@@ -2763,6 +2763,7 @@ const CUTCORE = (() => {
   /* how the cut lines are found, in the order a textbook draws them:
        same — two known points on one face: join them
        par  — a face opposite (parallel to) a face already drawn: draw the parallel line
+       par2 — a face with an edge parallel to a drawn line: draw it parallel to that line
        ext  — stretch a drawn line and an edge outside the face; the crossing point is on the next face
        free — nothing applies (none of the picked points share a face): just draw it
      Returns strokes in drawing order: { kind, face, a, b, ref?, X?, from? } with a→b the drawn segment. */
@@ -2773,7 +2774,7 @@ const CUTCORE = (() => {
     const segOf = new Map();
     for (let i = 0; i < cap.length; i++) {
       const a = cap[i], b = cap[(i + 1) % cap.length];
-      for (let fi = 0; fi < S.F.length; fi++) if (onFace(a, fi) && onFace(b, fi) && !segOf.has(fi)) { segOf.set(fi, [a, b]); break; }
+      for (let fi = 0; fi < S.F.length; fi++) if (onFace(a, fi) && onFace(b, fi) && !segOf.has(fi)) segOf.set(fi, [a, b]);   // along an edge of the solid: both faces
     }
     // a cut edge that runs along an edge of the solid sits on two faces; count it once
     const todo = new Set(segOf.keys());
@@ -2837,7 +2838,15 @@ const CUTCORE = (() => {
         finish(best.hj, 'ext', { X: best.X, lineFrom: best.lineFrom, edgeFrom: best.edgeFrom, via: best.via });
         continue;
       }
-      // 4) nothing applies: draw the cut edge on a face that holds a picked point
+      // 4) a face with an edge parallel to a drawn line (a 四角すい base edge, a 三角柱 side edge): draw it parallel to that line
+      hit = undefined; ref = null;
+      for (const fi of todo) {
+        if (!knownOn(fi).length) continue;
+        for (const [, sg] of done) { const d = unit(sub(sg[1], sg[0])), fv = S.F[fi].v; if (fv.some((v, m) => len(cross(d, unit(sub(S.V[fv[(m + 1) % fv.length]], S.V[v])))) < 1e-6)) { hit = fi; ref = sg; break; } }
+        if (hit !== undefined) break;
+      }
+      if (hit !== undefined) { finish(hit, 'par2', { ref }); continue; }
+      // 5) nothing applies: draw the cut edge on a face that holds a picked point
       hit = [...todo].find(fi => knownOn(fi).length);
       if (hit === undefined) hit = [...todo][0];
       finish(hit, 'free');
@@ -2877,7 +2886,7 @@ const CUTCORE = (() => {
   const HINT = {"長方形":["cube",[[0,0,6],[6,0,6],[0,6,0]]],"正三角形":["cube",[[0,0,6],[6,0,0],[0,6,0]]],"等脚台形":["cube",[[0,0,6],[6,0,0],[3,6,6]]],"二等辺三角形":["cube",[[0,0,6],[6,0,0],[0,3,0]]],"平行四辺形":["cube",[[0,0,6],[6,6,0],[4,0,0]]],"ひし形":["cube",[[0,0,6],[6,6,0],[3,0,0]]],"五角形":["cube",[[0,0,6],[3,0,0],[6,6,3]]],"台形":["cube",[[0,0,6],[3,0,0],[0,6,3]]],"三角形":["cube",[[0,0,6],[4,0,0],[0,3,0]]],"六角形":["cube",[[4,0,0],[6,0,3],[3,6,6]]],"正方形":["cube",[[3,0,0],[3,0,6],[3,6,6]]],"正六角形":["cube",[[3,0,0],[6,0,3],[3,6,6]]],"直角三角形":["tri",[[3,0,5.196152],[0,6,0],[3,0,0]]],"四角形":["tri",[[3,0,5.196152],[4.5,6,2.598076],[0,3,0]]],"直角二等辺三角形":["pyr",[[0,0,6],[6,0,0],[3,4.242641,3]]]};
   // the demo shows a classic cut of the solid on screen, a different one each time
   const DEMO = { cube: ['正六角形', 'ひし形', '等脚台形', '正三角形', '五角形', '長方形'], box: [], tri: ['直角三角形', '四角形'], pyr: ['直角二等辺三角形'] };
-  const RULE = { same: ['①', '同じ面の2点をむすぶ'], par: ['②', '向かい合う面は平行に'], ext: ['③', '面の外へのばして交わる点'] };
+  const RULE = { same: ['①', '同じ面の2点をむすぶ'], par: ['②', '向かい合う面は平行に'], ext: ['③', '面の外へのばして交わる点'], par2: ['②', '平行な辺がある面も平行に'] };
   // little pictures for the shape book (x,y in a 46x40 box)
   const ICON = {
     '正三角形': [[23, 4], [43, 37], [3, 37]], '二等辺三角形': [[23, 3], [36, 37], [10, 37]], '直角二等辺三角形': [[6, 4], [40, 37], [6, 37]],
@@ -2998,7 +3007,8 @@ const CUTCORE = (() => {
   const mainTarget = () => ({ o: [W / 2, H / 2 - (tray ? Math.min(W, H) * .03 : 0)], s: fitS(main.S, tray ? .37 : .42) });
   const trayTarget = () => ({ o: trayC(), s: trayR() * .78 / tray.S.R });
   const place = () => { if (main) { const t = mainTarget(); main.o = t.o; main.s = t.s; } if (tray) { const t = trayTarget(); tray.o = t.o; tray.s = t.s; } };
-  const setPts = () => { pts = main ? K.points(main.S) : []; picks = []; press = -1; };
+  const ptsOf = P => K.points(P.S).filter(p => p.kind !== 't' || !P.caps.length);   // after a cut: corners and middles only
+  const setPts = () => { pts = main ? ptsOf(main) : []; picks = []; press = -1; };
 
   // camera: R = turn up/down (pitch) after turning around (yaw); z points to the viewer
   const camR = (yw, pt) => {
@@ -3105,9 +3115,9 @@ const CUTCORE = (() => {
       if (a.faces.some(f => b.faces.includes(f))) dashLine(sp[picks[0]], sp[picks[1]], .9);
     }
     if (press >= 0 && !picks.includes(press)) ring(sp[press], 15, 'rgba(255,255,255,.85)', 3);
-    if (hintPts && now - hintT < 4200) {
-      const ph = (now - hintT) / 420;
-      for (const i of hintPts) if (!picks.includes(i)) ring(sp[i], 11 + 5 * Math.abs(Math.sin(ph)), 'rgba(255,226,122,.95)', 3.5);
+    if (hintPts) {   // pulses for a few seconds, then stays lit until the cut
+      const live = now - hintT < 4200, ph = (now - hintT) / 420;
+      for (const i of hintPts) if (!picks.includes(i)) ring(sp[i], live ? 11 + 5 * Math.abs(Math.sin(ph)) : 13, 'rgba(255,226,122,.95)', 3.5);
     }
     picks.forEach((i, n) => {
       const p = sp[i];
@@ -3138,7 +3148,7 @@ const CUTCORE = (() => {
   };
 
   /* ---------- the cut animation ---------- */
-  const DUR = { same: 120, par: 190, ext: 330, free: 120 };
+  const DUR = { same: 120, par: 190, par2: 190, ext: 330, free: 120 };
   const startCut = (pl, slow, auto) => {
     const P = main, S = P.S;
     const r = K.cut(S, pl);
@@ -3187,8 +3197,8 @@ const CUTCORE = (() => {
     // rule caption follows the stroke being drawn
     if (t < T.trace + (A.slow ? 700 : 320)) {
       let k = null;
-      for (const o of A.seq) if (t >= o.t0 && RULE[o.s.kind]) k = o.s.kind;
-      setRule(k);
+      for (const o of A.seq) if (t >= o.t0) k = RULE[o.s.kind] ? o.s.kind : null;
+      setRule(A.slow ? k : null);
       if (t < T.trace) A.seq.forEach((o, i) => { if (t >= o.t0 && A.ticked < i) { A.ticked = i; sfx('tick'); } });
     } else setRule(null);
     if (t >= T.end) { finishCut(); return false; }
@@ -3232,7 +3242,7 @@ const CUTCORE = (() => {
           if (len2(X, a) > len2(X, b)) { const tmp = a; a = b; b = tmp; }
           const u2 = clamp((u - .55) / .45, 0, 1);
           if (u2 > 0) { dashLine(X, lerp2(X, a, Math.min(1, u2 * 2)), u >= 1 ? .55 : .95); if (u2 > .5) glowLine(a, lerp2(a, b, (u2 - .5) * 2)); }
-        } else if (s.kind === 'par') {
+        } else if (s.kind === 'par' || s.kind === 'par2') {
           const ra = pr(s.ref[0]), rb = pr(s.ref[1]);
           if (u < 1) { const pulse = Math.sin(clamp(u / .4, 0, 1) * Math.PI); g.globalAlpha = .3 + .7 * pulse; glowLine(ra, rb, 1.25); g.globalAlpha = 1; }
           const u2 = clamp((u - .35) / .65, 0, 1);
@@ -3351,7 +3361,7 @@ const CUTCORE = (() => {
       '<div class="cutShTop"><b>切り口ずかん　' + zukanCount() + '／' + ZUKAN.length + '</b><button class="cutIc" id="cutShX" aria-label="とじる">×</button></div>' +
       '<p class="cutShNote">まだの形をタップすると、お題になるよ。</p>' +
       '<div class="cutGrid">' + ZUKAN.map(tile).join('') + extra.map(nm => '<button class="cutTile got" data-nm="' + nm + '" disabled><span>' + nm + '</span><small>' + st.got[nm] + '回</small></button>').join('') + '</div>' +
-      '<p class="cutFact">立方体を切っても、直角三角形と正五角形はできないよ。三角柱や四角すいでは、どうかな？</p>';
+      '<p class="cutFact">立方体を切っても、直角三角形と正五角形はできないよ。直角三角形なら、三角柱や四角すいでさがしてみよう。</p>';
     $c('cutSh').hidden = false;
   };
   const closeBook = () => { $c('cutSh').hidden = true; };
@@ -3393,7 +3403,7 @@ const CUTCORE = (() => {
   /* ---------- actions ---------- */
   const setSolid = (key, keepCam) => {
     solidKey = key; st.solid = key; saveSt();
-    main = mkPiece(K.make(key)); tray = null; A = null; demo = null; bad = null; last = null; result = null; msgOver = null;
+    main = mkPiece(K.make(key)); tray = null; A = null; demo = null; bad = null; last = null; result = null; msgOver = null; hintPts = null;
     if (!keepCam) { yaw = -.62; pitch = .44; }
     setPts(); place(); pristine = true; setRule(null);
     SW = { t0: performance.now(), kind: 'pop' };
@@ -3442,7 +3452,7 @@ const CUTCORE = (() => {
     if (!last || A) return;
     const L = last;
     main = mkPiece(L.S, L.caps); tray = null; yaw = L.yaw; pitch = L.pitch; place();
-    pts = K.points(main.S); picks = L.picks.slice(); press = -1;
+    pts = ptsOf(main); picks = L.picks.slice(); press = -1;
     startCut(L.pl, true, true);
   };
   const findPts = coords => coords.map(c => pts.findIndex(p => Math.abs(p.p[0] - c[0]) < 1e-3 && Math.abs(p.p[1] - c[1]) < 1e-3 && Math.abs(p.p[2] - c[2]) < 1e-3));
@@ -3495,7 +3505,7 @@ const CUTCORE = (() => {
     if (!tray || A) return;
     const m = main, t = tray;
     SW = { t0: performance.now(), kind: 'swap', m, t, mo: m.o.slice(), ms: m.s, to: t.o.slice(), ts: t.s };
-    main = t; tray = m; setPts(); result = null; msgOver = null;
+    main = t; tray = m; setPts(); result = null; msgOver = null; hintPts = null;
     sfx('swish'); updUI(); kick();
   };
   const stepSwap = now => {
