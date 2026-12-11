@@ -435,6 +435,11 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .cardcap .cg .link{text-align:left;font-weight:700}
 .deck:disabled,.menu:disabled,#weakAllBtn:disabled{opacity:.45;transform:none}
 .capnote{margin:-4px 0 14px;font-weight:900;text-align:center;white-space:pre-line}
+/* 計算と逆算の1日1回のおこづかい（おわりの画面の、かかった時間の下） */
+.calcpay{margin:-4px 0 16px;text-align:center;font-weight:900;line-height:1.45}
+.calcpay b{display:block;font-size:30px;line-height:1.2;color:#ffe27a}
+.calcpay b .hcu{font-size:.6em;margin-left:2px}
+.calcpay small{display:block;font-size:14px;font-weight:700;opacity:.85}
 /* 計算ドリル */
 #cScroll{display:flex;flex-direction:column;gap:10px;padding-top:10px}
 .cbox{background:var(--paper);color:var(--ink);border-radius:20px;padding:12px 14px 14px;box-shadow:0 5px 0 var(--deep)}
@@ -1175,6 +1180,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
         <div class="erow fixed"><span>そのうち、白紙でもう一度できたら</span><input id="redo2YenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="白紙でもう一度できたときの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カードは1日この金額まで</span><input id="cardMaxIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カードの1日の上限（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>計算と逆算（1日1回）</span><input id="calcYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算と逆算の1日1回の金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カードのセット数（ふだんの1日）</span><input id="capBaseIn" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="カードのセット数（ふだんの1日）"><span></span></div>
         <div class="erow fixed"><span>解き直し1問おわるとふえるセット数</span><input id="capRedoIn" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="解き直し1問おわるとふえるカードのセット数"><span></span></div>
         <div class="erow fixed"><span>過去問をといた日にふえるセット数</span><input id="capKakoIn" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="過去問をといた日にふえるカードのセット数"><span></span></div>
@@ -1257,6 +1263,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   <div class="scroll">
     <div class="donehead"><span id="doneCat"></span><h2 id="doneTitle">おわり</h2></div>
     <div class="reward" id="rewardBox" hidden><b id="rewardYen">+<i class="ym">50<i class="hcu">ﾊﾑｺｲﾝ</i></i></b><span id="rewardNote">おこづかいに入れたよ</span></div>
+    <p class="calcpay" id="calcPay" hidden></p>
     <div class="tally" id="tallyBox"><div class="r"><b id="tOk">0</b><span>正解</span></div><div><b id="tMiss">0</b><span>まちがえた</span></div></div>
     <div class="stamps" id="stampsDone"></div>
     <button class="btn main wide" id="catVidBtn" hidden>ごほうびのねこ動画</button>
@@ -2230,6 +2237,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     }
     $('stampsDone').innerHTML = stampsHTML();
     $('tOk').textContent = sess.total - missN;
+    $('calcPay').hidden = true; // 計算と逆算のおこづかいの一言は、計算のおわりだけに出す
     $('tMiss').textContent = missN;
     $('catVidBtn').hidden = !cats.length;
     if (sess.kind === 'redo') {
@@ -2681,7 +2689,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     L.push('■おさいふ（1ﾊﾑｺｲﾝ＝1円）：きょう+' + yen(st.yenDay) + 'ﾊﾑｺｲﾝ（いま' + yen(balance()) + 'ﾊﾑｺｲﾝ）');
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
     if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + 'ﾊﾑｺｲﾝ（' + x.memo + '）').join('、'));
-    const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
+    const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && x.k !== 'calc' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
     if (hw.length) L.push('■宿題：' + hw.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + 'ﾊﾑｺｲﾝ）').join('、'));
     const w = weakAll();
     if (w.length) {
@@ -2906,6 +2914,11 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     $('againBtn').textContent = 'もう' + CALC_N + '問'; $('againBtn').dataset.next = '';
     $('againWeak').hidden = true;
     $('capNote').hidden = true; // カードのセット数の知らせは、計算の終わりには出さない
+    // 計算と逆算のおこづかい：その日の最初の1回だけ。正解の数は問わない
+    const paid0 = calcPaid(), cgot = calcYen > 0 && !paid0 ? addReward('計算と逆算', calcYen, 'calc') : 0;
+    $('calcPay').hidden = !(cgot || cgot === null || (calcYen > 0 && paid0));
+    $('calcPay').innerHTML = cgot ? '<b>+' + ym(cgot) + '</b><small>計算と逆算のおこづかい（1日1回）</small>'
+      : cgot === null ? 'おこづかいの記録ができませんでした' : 'きょうの分は、もう入っているよ<small>計算と逆算のおこづかいは1日1回</small>';
     csess = null;
     show('done');
     setCat('doneCat', 'love', true, Math.floor(Math.random() * COATS.length));
@@ -3040,6 +3053,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     { id: 'mihiraki', name: '問題集見開き', yen: 100, order: 2 },
     { id: 'column', name: '今日のコラム＆日々計', yen: 50, order: 3 }
   ];
+  let calcYen = 20; // 計算と逆算：その日の最初の1回を終えたら入る（ご家庭「つける」。30分で100円の目安、計算と逆算は5〜8分）
   let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, redo2Yen = 30, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
   const CARD_MIN = 5; // 5枚より少ないセットはおこづかいに数えない
   // カードの1日のセット数（ご家庭「カードはやらせたいけど偏りすぎないようにしたい」）：ふだん capBase セット、解き直しが1問おわるごとに +capRedo、
@@ -3052,7 +3066,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   // 残高＝paidAt のない記録の合計−取り消していない xfers の合計。前の「おこづかいをもらった」（paidAt）は残高に入らないので、移し替えはいらない
   const objsOf = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : [];
   const rowsOf = a => objsOf(a).map(x => Number.isFinite(x.yen) && Number.isFinite(x.at) ? x : Object.assign({}, x, { yen: Number(x.yen) || 0, at: Number(x.at) || 0 }));
-  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax });
+  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen });
   // 渡した記録は別のキーにも写しておく。古い版の画面が tangocho-money-v1 を書きかえて xfers を落としても、読み込みで合わせてもどす
   // （渡した記録は消さずに「取り消し」の印をつけるだけなので、両方を合わせても数がふえすぎることはない）
   const XKEY = MKEY + '-x';
@@ -3083,6 +3097,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
         if (xfers.length || mx) writeX();
         const capN = (v, d) => (Number.isInteger(v) && v >= 0 && v <= 999 ? v : d); // 前の版の記録には無いので、そのときは決めた数
         capBase = capN(o.capBase, 10); capRedo = capN(o.capRedo, 1); capKako = capN(o.capKako, 5); capMax = capN(o.capMax, 20);
+        calcYen = Number.isFinite(o.calcYen) && o.calcYen >= 0 ? Math.round(o.calcYen) : 20; // 前の版の記録には無いので、そのときは20
         redoYen = Number.isFinite(o.redoYen) ? o.redoYen : 50; redo2Yen = Number.isFinite(o.redo2Yen) ? Math.max(0, Math.min(o.redo2Yen, redoYen)) : Math.min(30, redoYen); vidYen = Number.isFinite(o.vidYen) ? o.vidYen : 10; tgN = Number.isInteger(o.tgN) && o.tgN >= 0 && o.tgN < TG_EVERY ? o.tgN : 0; tgYen = Number.isFinite(o.tgYen) ? o.tgYen : 100; cardYen = Number.isFinite(o.cardYen) ? o.cardYen : 10; cardMax = Number.isFinite(o.cardMax) ? o.cardMax : 100; return; }
       // 記録が読めないときは、写しも控えにまわして、まっさらから始める（写しだけ残ると残高がマイナスになるため）
       try { const rx = localStorage.getItem(XKEY); if (rx !== null) { if (!localStorage.getItem(XKEY + '-broken')) localStorage.setItem(XKEY + '-broken', rx); localStorage.removeItem(XKEY); } } catch (e) {}
@@ -3115,6 +3130,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   window.nekoBalance = () => balance(); // ためる目標カレンダー（nkgJs）が残高を読むだけ。おさいふの記録は書きかえない
   // 入った記録を取り消せるのは、前の「もらった」の印がなく、取り消しても残高がマイナスにならないときだけ
   const canUndo = e => !!e && !e.paidAt && balance() - (Number(e.yen) || 0) >= 0;
+  // 計算と逆算のおこづかいが、きょう入っているか。台帳のきょうの calc の記録で見る（取り消して消えたら、また入る）。日の区切りは cardToday と同じ
+  const calcPaid = () => { const k = dayKey(Date.now()); return ledger.some(x => x.k === 'calc' && dayKey(x.at) === k); };
   const cardToday = () => { const k = dayKey(Date.now()); return ledger.filter(x => x.k === 'card' && dayKey(x.at) === k).reduce((s, x) => s + (Number(x.yen) || 0), 0); };
   // きょうのカードのセット数。日の区切りは cardToday と同じ dayKey。おこづかいが0でも数えられるように、ごほうびの記録ではなく
   // 解き直しのおわった印（p.d）・過去問の「きょうやった」（pmark）・カードのタブで始めた5枚以上のセットの数（ui.daily.cs）で数える
@@ -3206,8 +3223,12 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const capIn = (id, d) => { const el = $(id), v = Math.round(Number(el.value)); return el.value.trim() === '' || !Number.isFinite(v) || v < 0 || v > 999 ? d : v; };
     const capB = [capBase, capRedo, capKako, capMax];
     capBase = capIn('capBaseIn', capBase); capRedo = capIn('capRedoIn', capRedo); capKako = capIn('capKakoIn', capKako); capMax = capIn('capMaxIn', capMax);
+    const calcB = calcYen; let ccy = Math.round(Number($('calcYenIn').value));
+    if ($('calcYenIn').value.trim() === '' || !Number.isFinite(ccy) || ccy < 0 || ccy > 100000) ccy = calcYen;
+    calcYen = ccy;
     if (commit(next, ledger, ry, vy, ty, cy, cm, r2y)) closeEdit();
     if (editing) [capBase, capRedo, capKako, capMax] = capB; // 保存できなかったとき（closeEdit されていない）は、セット数ももとにもどす
+    if (editing) calcYen = calcB; // 計算と逆算の金額も、もとにもどす
     renderMoney();
   };
   const plus = text => { const el = document.createElement('div'); el.className = 'plus'; el.innerHTML = text; document.body.appendChild(el); setTimeout(() => el.remove(), 1150); };
@@ -3925,6 +3946,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   $('log').addEventListener('click', e => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo); });
   $('editBtn').addEventListener('click', openEdit);
   $('editBtn').addEventListener('click', () => { $('capBaseIn').value = capBase; $('capRedoIn').value = capRedo; $('capKakoIn').value = capKako; $('capMaxIn').value = capMax; }); // カードのセット数の4つ
+  $('editBtn').addEventListener('click', () => { $('calcYenIn').value = calcYen; }); // 計算と逆算（1日1回）の金額
   $('editCancel').addEventListener('click', () => { closeEdit(); renderMoney(); });
   $('editSave').addEventListener('click', saveEdit);
   $('addRow').addEventListener('click', () => $('editRows').insertAdjacentHTML('beforeend', editRow({})));
