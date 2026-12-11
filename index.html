@@ -1201,7 +1201,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   <div class="cheer"><span id="calcCat"></span><span class="bubble" id="cBubble">紙に書いて計算してから、答えを入れてね</span></div>
   <div class="dock" id="cKeysDock"><div class="keys" id="cKeys">
     <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="del" aria-label="1文字けす">⌫</button>
-    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="/">／<small>分数</small></button>
+    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="/" aria-label="分の（分数）">分の<small>分数</small></button>
     <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="と">と<small>帯分数</small></button>
     <button data-key="0">0</button><button data-key=".">.<small>小数</small></button><button class="go" data-key="go">こたえる</button>
   </div></div>
@@ -2520,13 +2520,14 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   };
   const calcSets = () => Object.values(calcSt.days).reduce((a, d) => a + (Number(d && d.sets) || 0), 0);
   const inputH = (b, live) => {
-    if (!b) return '<span class="ph">下のキーで答えを入れてね' + (calcSets() < 5 ? '<small>2と3/4は、2→と→3→／→4の順</small>' : '') + '</span>';
-    let w = '', num = b, den = null, frac = false;
-    if (b.includes('/')) { frac = true; [num, den] = b.split('/'); }
-    if (num.includes('と')) { frac = true; [w, num] = num.split('と'); }
+    if (!b) return '<span class="ph">下のキーで答えを入れてね' + (calcSets() < 5 ? '<small>2と4分の3は、2→と→4→分の→3の順</small>' : '') + '</span>';
+    // 入れる順は読む順と同じ：分母→「分の」→分子。b は「2と4/3」（と の後ろが分母、/ の後ろが分子）
+    let w = '', den = b, num = null, frac = false;
+    if (b.includes('/')) { frac = true; [den, num] = b.split('/'); }
+    if (den.includes('と')) { frac = true; [w, den] = den.split('と'); }
     if (!frac) return '<span class="val nm">' + esc(b) + '</span>';
-    const onDen = den !== null, bx = (x, on) => (x ? (on && live ? '<span class="cur">' + esc(x) + '</span>' : esc(x)) : '<span class="bx' + (on && live ? ' cur' : '') + '"></span>');
-    return '<span class="val nm">' + esc(w) + Calc.frH(bx(num, !onDen), bx(den, onDen)) + '</span>';
+    const onNum = num !== null, bx = (x, on) => (x ? (on && live ? '<span class="cur">' + esc(x) + '</span>' : esc(x)) : '<span class="bx' + (on && live ? ' cur' : '') + '"></span>');
+    return '<span class="val nm">' + esc(w) + Calc.frH(bx(num, onNum), bx(den, !onNum)) + '</span>';
   };
   const showAns = () => { $('cAns').innerHTML = '<span class="lab">答え</span>' + inputH(csess.buf, true); };
   const renderCalcQ = () => {
@@ -2552,16 +2553,17 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if (k === 'del') c.buf = b.slice(0, -1);
     else if (/^\d$/.test(k)) { if (b.length < 12) c.buf = b + k; }
     else if (k === '.') { if (!/[./と]/.test(b) && b.length < 10) c.buf = (b || '0') + '.'; else no(/[/と]/.test(b) ? '分数の中に小数点は入れられないよ' : '小数点はもう入っているよ'); }
-    else if (k === '/') { if (lastDigit && !/[./]/.test(b)) c.buf = b + '/'; else no(/\//.test(b) ? '「／」はもう入っているよ' : /\./.test(b) ? '小数の中に「／」は入れられないよ' : 'さきに分子の数字を入れてから「／」だよ'); }
-    else if (k === 'と') { if (lastDigit && !/[./と]/.test(b)) c.buf = b + 'と'; else no(/と/.test(b) ? '「と」はもう入っているよ' : /[./]/.test(b) ? '「と」は分数の前に入れるよ（2と3/4）' : 'さきに整数の数字を入れてから「と」だよ'); }
+    else if (k === '/') { if (lastDigit && !/[./]/.test(b)) { if (/(^|と)0+$/.test(b)) no('分母に0は入れられないよ'); else c.buf = b + '/'; } else no(/\//.test(b) ? '「分の」はもう入っているよ' : /\./.test(b) ? '小数の中に「分の」は入れられないよ' : 'さきに分母の数字を入れてから「分の」だよ（4分の3なら、4→分の→3）'); }
+    else if (k === 'と') { if (lastDigit && !/[./と]/.test(b)) c.buf = b + 'と'; else no(/と/.test(b) ? '「と」はもう入っているよ' : /[./]/.test(b) ? '「と」は分数の前に入れるよ（2と4分の3なら、2→と→4→分の→3）' : 'さきに整数の数字を入れてから「と」だよ'); }
     showAns();
   };
   const calcSubmit = () => {
     const c = csess, p = c.list[c.i];
     const tell = (t, mood) => { $('cBubble').textContent = t; setCat('calcCat', mood || 'think', true); };
     if (!c.buf) { tell('答えを入れてから「こたえる」を押してね', 'norm'); return; }
-    const r = Calc.judge(c.buf, p.ans);
-    if (r === 'bad') { tell('答えの形を見直してね（2と3/4、11/4、2.75 など）'); return; }
+    const canon = s => { const m = /^(?:(\d+)と)?(\d+)\/(\d+)$/.exec(s); return m ? (m[1] ? m[1] + 'と' : '') + m[3] + '/' + m[2] : s; }; // 入れた順（分母/分子）→ 読み取りの形（分子/分母）
+    const r = Calc.judge(canon(c.buf), p.ans);
+    if (r === 'bad') { tell(/[/と]$|と\d+$/.test(c.buf) ? '分数を最後まで入れてね（分母→分の→分子）' : '答えの形を見直してね（2と4分の3、4分の11、2.75 など）'); return; }
     if (r === 'reduce') { tell('あと少し！約分できるよ'); return; }
     if (r === 'mixed') { tell('帯分数の分数のところは、1より小さくしてね'); return; }
     if (r === 'no' && c.tries === 1 && c.buf === c.prev) { tell('さっきと同じ答えだよ。式を見直してね'); return; }
