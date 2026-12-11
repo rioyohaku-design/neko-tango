@@ -6161,7 +6161,7 @@ const examsOf = s => {
         for (const d of sv) { const dk = dayKey(d.t); days.add(dk); if (dk === tk) now = true; }
         if (now) today++;
         n++; if (done) dn++;
-        return { subj: sb.subj, done, now };
+        return { subj: sb.subj, done, now, dev: marks(k).length > 0 };
       });
       if (cells.length) rows.push({ year: r.year, round: r.round, cells });
     }
@@ -6362,7 +6362,8 @@ window.__nekoProgText = () => {
   const ex = examsOf(s), rd = redoOf(s), cd = cardsOf(s), cal = calOf(s, ex), L = ['どこまでやったか'];
   if (ex.schools.length) {
     const top = ex.schools[0], rest = ex.schools.slice(1).filter(x => x.dn);
-    L.push('■' + top.short + 'の過去問：' + top.dn + '／' + top.n + 'マス');
+    const dv = top.rows.reduce((a, r) => a + r.cells.filter(c => c.done && c.dev).length, 0);
+    L.push('■' + top.short + 'の過去問：' + top.dn + '／' + top.n + 'マス' + (top.dn ? '（おうちの記録表から' + (top.dn - dv) + '・この端末の「きょうやった」から' + dv + '）' : ''));
     if (rest.length) L.push('■ほかの学校の過去問：' + rest.map(x => x.short + '　' + x.dn + '／' + x.n).join('、'));
     L.push('■この2週間で過去問をやった日：' + cal.filter(c => c.kk).length + '日');
   }
