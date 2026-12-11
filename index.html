@@ -146,6 +146,9 @@ h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;marg
 .saiqt{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--sub);color:var(--sub);border-radius:999px;padding:0 7px;margin:2px 4px 0 0;line-height:1.5;white-space:nowrap}
 .saiqa{grid-column:1;font-size:19px;font-weight:900;line-height:1.45;overflow-wrap:anywhere}
 .saiq.long .saiqa{grid-column:1/-1;font-size:16px;font-weight:700;line-height:1.75;background:var(--soft);color:var(--softink);border-radius:12px;padding:8px 12px}
+.saiqf{grid-column:1/-1;display:block;width:100%;margin:4px 0 0;padding:0;border:1.5px solid var(--rule);border-radius:12px;background:#fff;overflow:hidden;cursor:zoom-in}
+.saiqf img{display:block;width:100%;height:auto}
+.saiqfn{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--sub);line-height:1.5}
 .saiqm{grid-column:1/-1;font-size:13px;color:var(--sub);line-height:1.6}
 .saiqb{grid-column:2;grid-row:1/3;display:flex;gap:6px}
 .saiq.long .saiqb{grid-row:1}
@@ -3573,7 +3576,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   // 印の設問は g を 0点にして数える（つけ終わった扱い。解き直しにも出る）。おうちの人が ○・△・× を押すと印が消える
   const saiAsks = k => (sai.ask && sai.ask[k] && typeof sai.ask[k] === 'object') ? sai.ask[k] : {};
   const saiAskN = k => Object.keys(saiAsks(k)).length;
-  const saiAskable = it => !!(it.w || (it.t || []).some(t => t === '式・考え方も' || t === '漢字で' || t === '送りがなも'));
+  const saiAskable = it => !!(it.w || (it.t || []).some(t => t === '式・考え方も' || t === '漢字で' || t === '送りがなも' || t === '作図'));
   const saiTot = (k, s) => {
     if (!s || !s.ans) return null;
     const v = Object.values(saiMarks(k)).filter(x => typeof x === 'number' && isFinite(x));
@@ -3749,6 +3752,17 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if (!r.ok) throw new Error('ans');
     const a = JSON.parse(new TextDecoder().decode(await openBox(await r.arrayBuffer())));
     if (!a || !Array.isArray(a.items)) throw new Error('ans');
+    // 答えの図（fig）：JPEG の data URL だけを、開いたときに1回だけ画像にする。画面ではその住所（figu）を使い回す
+    for (const it of a.items) {
+      if (typeof it.fig === 'string' && it.fig.startsWith('data:image/jpeg;base64,')) {
+        try {
+          const b = atob(it.fig.slice(23)), u = new Uint8Array(b.length);
+          for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+          it.figu = URL.createObjectURL(new Blob([u], { type: 'image/jpeg' }));
+        } catch (e) {}
+      }
+      delete it.fig;
+    }
     return (saiBox[f] = a);
   };
   const saiOpen = async (k, ok) => {
@@ -3796,6 +3810,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       '<div class="saiqh">' + esc(it.q) + '<small>' + it.p + '点</small>' + (tags ? '<br>' + tags : '') + '</div>' +
       '<div class="saiqb">' + btn('o', '○', 'まる') + (it.part || st === 'h' ? btn('h', '△', 'さんかく（部分点）') : '') + btn('x', '×', 'ばつ') + '</div>' +
       '<div class="saiqa">' + esc(it.a).replace(/\n/g, '<br>') + '</div>';
+    if (it.figu) h += '<button class="saiqf" data-saifig="1" aria-label="答えの図を大きく見る"><img src="' + esc(it.figu) + '" alt="答えの図"></button><div class="saiqfn">答えの図だよ。おすと大きくなるよ</div>';
     if (it.m) h += '<div class="saiqm">' + esc(it.m) + '</div>';
     if (st === 'h') h += '<div class="saiqs"><span>△の点</span>' + (it.p > 2 ? '<button data-sv="-" aria-label="1点へらす"' + (v <= 1 ? ' disabled' : '') + '>－</button>' : '') + '<b>' + v + '点</b>' + (it.p > 2 ? '<button data-sv="+" aria-label="1点ふやす"' + (v >= it.p - 1 ? ' disabled' : '') + '>＋</button>' : '') + '</div>';
     if (saiAskable(it) || st === 'k') h += '<div class="saiqk"><button data-sv="k" aria-pressed="' + (st === 'k') + '">' + (st === 'k' ? '見てもらう（いまは0点）' : 'おうちの人に見てもらう') + '</button></div>';
@@ -3883,11 +3898,12 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   };
   const saiSent = k => { saiObj('sent')[k] = Date.now(); saiSave(); };
   $('sheet').addEventListener('click', e => {
-    const b = e.target.closest('[data-sai],[data-saiok],[data-sv],[data-saicmp],[data-saisend],[data-saisms],[data-saishare],[data-saicopy],[data-sairst]');
+    const b = e.target.closest('[data-saifig],[data-sai],[data-saiok],[data-sv],[data-saicmp],[data-saisend],[data-saisms],[data-saishare],[data-saicopy],[data-sairst]');
     if (!b) return;
     const d = b.dataset;
     if (d.sai != null) { saiOpen(d.sai); return; }
     if (d.saiok != null) { if (!b.disabled) saiOpen(d.saiok, true); return; }
+    if (d.saifig != null) { const im = b.querySelector('img'); if (im && im.src) openZoom(im.src, '答えの図'); return; }
     if (d.sv != null) { const q = b.closest('[data-q]'); if (q) saiMark(q.dataset.q, d.sv); return; }
     if (d.saicmp != null) { showExam(d.saicmp, true); return; }
     if (d.saisend != null) { saiSend(d.saisend); return; }
@@ -4118,6 +4134,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     { id: 6, d: '12/11', t: '理科の解き直しに解説動画', s: '理科（2025年度第1回）の解き直しで、解説動画が見られるよ。図も動画の中に出るよ。' },
     { id: 7, d: '12/11', t: 'カードの上限がなくなった', s: () => 'カードは何セットやってもいいよ。5枚以上のセットがおわるごとに、毎回+' + yen(cardYen) + 'ﾊﾑｺｲﾝ入るよ。' },
     { id: 8, d: '12/11', t: '12/11のカードの分', need: () => capfixN() > 0, s: () => '上限でもらえなかった' + capfixN() + 'セットの分を、おさいふに入れたよ。' },
+    { id: 9, d: '12/11', t: '丸つけで答えの図', s: '理科の丸つけで、答えが図の問題は、答えの下に図が出るよ。おすと大きくなるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
