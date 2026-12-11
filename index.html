@@ -2487,9 +2487,9 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   };
   const openSheet = html => { $('sheetIn').innerHTML = html; $('sheet').hidden = false; };
   const closeSheet = () => { $('sheet').hidden = true; };
-  const showExam = k => {
+  const showExam = (k, own) => {
     const x = findExam(k); if (!x) return;
-    const { e, r, s } = saiView(x);
+    const { e, r, s } = own ? saiOwn(x) : saiView(x);
     const sv = solves(s, k), todayRec = marks(k).find(x => dayKey(x.t) === dayKey(Date.now()));
     const todayPaid = todayRec && todayRec.lid && ledger.find(l => l.id === todayRec.lid && !canUndo(l));
     let h = '<h3>' + esc(e.school) + '<br>' + r.year + '年度' + esc(r.round) + '　' + esc(s.subj) + '</h3><dl>';
@@ -2497,6 +2497,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     const tot = roundMax(r), one = r.subjects.length === 1, has = s.score != null;
     const line = r.minScore && tot && !one && s.max ? r.minScore * s.max / tot : null;
     if (has) h += '<dt>' + (s.sai ? '自分の丸つけ' : '点数') + '</dt><dd>' + esc(s.score) + (s.max ? '／' + s.max : '') + '</dd>';
+    if (s.sai && s.recScore != null) h += '<dt>おうちの記録の点</dt><dd>' + esc(s.recScore) + (s.max ? '／' + s.max : '') + '<small>この回の合計は、この点で数えています</small></dd>';
     if (line != null) h += '<dt>合格最低点の目安</dt><dd>' + f1(line) + '／' + s.max + (has ? (Math.abs(s.score - line) < 0.05 ? '<small class="ok">目安と同じ</small>' : s.score > line ? '<small class="ok">目安より' + f1(s.score - line) + '点上</small>' : '<small>目安まであと' + f1(line - s.score) + '点</small>') : '') + '</dd>';
     if (s.avg != null) h += '<dt>受験者平均</dt><dd>' + esc(s.avg) + (s.max ? '／' + s.max : '') + (has ? (s.score >= s.avg ? '<small class="ok">' + (s.score > s.avg ? '平均より' + f1(s.score - s.avg) + '点上' : '平均と同じ') + '</small>' : '<small>平均まであと' + f1(s.avg - s.score) + '点</small>') : '') + '</dd>';
     if (r.minScore) h += '<dt>合格最低点</dt><dd>' + esc(r.minScore) + (tot ? '／' + tot : r.kind === '4科' ? '／320' : r.kind === '算数1教科' ? '／100' : '') + (one ? (has ? passT(s.score - r.minScore, r.yugu) : '') : '（' + r.subjects.length + '教科の合計）') + '</dd>';
@@ -2937,6 +2938,14 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     });
     return { e, r: Object.assign({}, r, { subjects: subs }), s: subs[r.subjects.indexOf(x.s)] };
   };
+  // 丸つけの「くらべる」から来たときだけ：記録の点がある教科も、その教科の行は自分の丸つけでくらべる。
+  // この回の合計（4教科）は記録の点のまま。記録の点は recScore に残して1行で見せる
+  const saiOwn = x => {
+    const v = saiView(x), s = x.s;
+    if (!s.ans || s.score == null) return v;
+    const t = saiTot(pkey(x.e.school, x.r, s), s);
+    return t == null ? v : Object.assign({}, v, { s: Object.assign({}, v.s, { score: t, max: s.max || s.ans.full, sai: 1, recScore: s.score }) });
+  };
   const saiPart = (k, r, s) => {
     let h = '';
     const own = r.subjects.filter(x => x.sai);
@@ -3006,7 +3015,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
       '<div class="saiqb">' + btn('o', '○', 'まる') + (it.part || st === 'h' ? btn('h', '△', 'さんかく（部分点）') : '') + btn('x', '×', 'ばつ') + '</div>' +
       '<div class="saiqa">' + esc(it.a).replace(/\n/g, '<br>') + '</div>';
     if (it.m) h += '<div class="saiqm">' + esc(it.m) + '</div>';
-    if (st === 'h') h += '<div class="saiqs"><span>△の点</span><button data-sv="-" aria-label="1点へらす"' + (v <= 1 ? ' disabled' : '') + '>－</button><b>' + v + '点</b><button data-sv="+" aria-label="1点ふやす"' + (v >= it.p - 1 ? ' disabled' : '') + '>＋</button></div>';
+    if (st === 'h') h += '<div class="saiqs"><span>△の点</span>' + (it.p > 2 ? '<button data-sv="-" aria-label="1点へらす"' + (v <= 1 ? ' disabled' : '') + '>－</button>' : '') + '<b>' + v + '点</b>' + (it.p > 2 ? '<button data-sv="+" aria-label="1点ふやす"' + (v >= it.p - 1 ? ' disabled' : '') + '>＋</button>' : '') + '</div>';
     return h + '</div>';
   };
   const saiDraw = keep => {
@@ -3017,8 +3026,9 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     h += '<h3>' + saiName(x) + '</h3>';
     h += '<p class="hnote">紙の答えと見くらべて、○か×を押してね。合計はすぐ出るよ。もう一度押すと消せます。' +
       (a.est ? '配点は予想です（学校は配点を出していないので、本の予想の配点で数えています）。' : '配点は学校の解答のとおりです。') + '</p>';
-    if (a.items.some(it => it.w)) h += '<p class="hnote">記述は、おうちの人に見てもらってもいいよ。△を押すと、部分点を1点ずつえらべます。</p>';
-    else if (a.items.some(it => it.part)) h += '<p class="hnote">△を押すと、部分点を1点ずつえらべます。</p>';
+    const hpt = a.items.some(it => it.part && it.p > 2) ? '△を押すと、部分点を1点ずつえらべます。' : '△は部分点で、1点です。';
+    if (a.items.some(it => it.w)) h += '<p class="hnote">記述は、おうちの人に見てもらってもいいよ。' + (a.items.some(it => it.part) ? hpt : '') + '</p>';
+    else if (a.items.some(it => it.part)) h += '<p class="hnote">' + hpt + '</p>';
     if (a.items.some(it => (it.t || []).includes('式・考え方も'))) h += '<p class="hnote">「式・考え方も」の問題は、式や考え方が書けているかも見てね。</p>';
     if (a.items.some(it => (it.t || []).includes('目安'))) h += '<p class="hnote">「目安」の印は、学校の決まりではなく、丸つけのめやすです。迷ったら、おうちの人に聞いてもいいよ。</p>';
     if (a.tips && a.tips.length) h += '<details class="saitip"><summary>丸つけのめやす</summary><ul>' + a.tips.map(t => '<li' + (t[0] === '\u3000' ? ' class="sub"' : '') + '>' + esc(t.trim()) + '</li>').join('') + '</ul></details>';
@@ -3035,6 +3045,8 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     }
     h += '<div class="saiend">';
     if (!sm.left) h += '<p class="saisum">合計　' + f1(sm.got) + '点／' + a.full + '点</p>';
+    // タイマーの「解き終わった」だけで開いたときは、解いた日の記録がまだない。おわりに「きょうやった」を出す
+    if (!x.r.keep && !solvedKeys().has(k)) h += '<p class="hnote">解いた日の記録は、まだついていないよ。' + (kakomonYen() > 0 && ready() ? '「きょうやった」を押すと+' + ym(kakomonYen()) + '。' : '') + '</p><div class="row"><button class="btn main" data-mark="' + esc(k) + '"><span>きょうやった' + (kakomonYen() > 0 && ready() ? '（+' + ym(kakomonYen()) + '）' : '') + '</span></button></div>';
     h += '<div class="row">' + (!sm.left ? '<button class="btn main" data-saicmp="' + esc(k) + '">合格最低点や平均とくらべる</button>' : '') +
       '<button class="btn main send" data-saisend="' + esc(k) + '">おうちの人に送る</button><button class="btn ghost" data-close="1">とじる</button></div>' +
       '<div class="ask-row" style="justify-content:center;margin-top:18px"><button class="link" data-sairst="' + esc(k) + '">' + (saiRst > Date.now() ? 'もう一度押すと、○と×がぜんぶ消えるよ' : '最初からつけなおす') + '</button></div></div></div>';
@@ -3063,7 +3075,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     if (!c || !x) return '';
     const m = saiMarks(k), sm = saiSum(c.a, m), a = c.a;
     const ng = a.items.filter(it => saiState(m[it.id], it) === 'x').map(it => it.q);
-    const half = a.items.filter(it => saiState(m[it.id], it) === 'h').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
+    const half = a.items.filter(it => !it.w && saiState(m[it.id], it) === 'h').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
     const kij = a.items.filter(it => it.w && typeof m[it.id] === 'number').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
     const L = ['過去問の丸つけ（自分で採点）', x.e.school + '　' + x.r.year + '年度' + x.r.round + '　' + x.s.subj,
       f1(sm.got) + '点／' + a.full + '点' + (a.est ? '（配点は予想）' : '') + (sm.left ? '　まだつけていない問題：' + sm.left + '問' : '')];
@@ -3088,7 +3100,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     if (d.sai != null) { saiOpen(d.sai); return; }
     if (d.saiok != null) { if (!b.disabled) saiOpen(d.saiok, true); return; }
     if (d.sv != null) { const q = b.closest('[data-q]'); if (q) saiMark(q.dataset.q, d.sv); return; }
-    if (d.saicmp != null) { showExam(d.saicmp); return; }
+    if (d.saicmp != null) { showExam(d.saicmp, true); return; }
     if (d.saisend != null) { saiSend(d.saisend); return; }
     if (d.saisms != null) {
       const a = document.createElement('a'); a.href = 'sms:&body=' + encodeURIComponent(saiText(d.saisms)); document.body.appendChild(a); a.click(); a.remove();
