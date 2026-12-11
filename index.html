@@ -537,6 +537,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 /* ---------- cut corner (立体を切ろう): its own full-screen layer, ids and classes start with "cut" ---------- */
 .cutV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cutV[hidden]{display:none!important}
+.cutV{word-break:keep-all;overflow-wrap:break-word;line-break:strict}   /* Japanese breaks only between phrases (<wbr> from the script, and after 、。); a word too long for the line still breaks */
 .cutIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
 .cutBar{display:flex;align-items:center;gap:8px;min-height:48px}
 .cutIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
@@ -555,6 +556,17 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .cutRule i{font-style:normal;color:#ffe27a;margin-right:4px}
 .cutOdai{position:absolute;left:10px;top:10px;background:#fff;color:var(--btn);font-weight:900;font-size:14px;border-radius:12px;padding:4px 10px;pointer-events:none;box-shadow:0 3px 0 var(--deep)}
 .cutRule.on+.cutOdai{opacity:0}
+.cutOdai{max-width:calc(100% - 152px)}   /* room for the switch (124px) in the other corner; a long name goes to a second line */
+/* the "draw the lines" switch in the top right corner of the stage (lit = on) */
+.cutSenB{position:absolute;right:8px;top:8px;z-index:2;width:124px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 6px;border-radius:22px;background:rgba(10,18,54,.5);border:2px solid rgba(255,255,255,.75);color:#fff;font-weight:900;font-size:14px;line-height:1;white-space:nowrap}
+.cutSenB[aria-pressed=true]{background:#ffe27a;border-color:#ffe27a;color:#1d3cb4;box-shadow:0 3px 0 rgba(0,0,0,.28)}
+/* the little on/off track: the knob goes right when on */
+.cutSenT{position:relative;flex:none;width:32px;height:20px;border-radius:10px;background:rgba(255,255,255,.3)}
+.cutSenT::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.cutSenB[aria-pressed=true] .cutSenT{background:#1d3cb4}
+.cutSenB[aria-pressed=true] .cutSenT::after{transform:translateX(12px)}
+.cutSenB:active{transform:translateY(2px)}
+.cutSenB[hidden]{display:none}
 .cutCat{position:absolute;left:8px;bottom:-130px;width:110px;pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.3,1.25)}
 .cutCat img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #fff;display:block;box-shadow:0 4px 0 var(--deep)}
 .cutCat em{position:absolute;left:96px;top:6px;background:#fff;color:var(--btn);font-style:normal;font-weight:900;font-size:15px;border-radius:12px;padding:4px 10px;white-space:nowrap}
@@ -632,7 +644,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .cutPartyIn .cutB.ghost{width:100%;flex:none;min-height:48px;font-size:16px;border-color:var(--sub);color:var(--ink)}
 @media (prefers-color-scheme:dark){.cutDone{background:#4a3f1c;color:#f3f0e6}.cutDone>b{color:#ffcf3f}.cutDone small{color:#e6dcc0}}
 @media (prefers-reduced-motion:reduce){.cutConf{display:none}.cutPartyIn{animation:none}}
-@media (max-width:359px){.cutBar{gap:4px}.cutTitle{font-size:14px}.cutZk{padding:0 9px;gap:3px;font-size:14px}.cutZk small{font-size:12px}.cutQzG button{padding:0 6px;gap:5px;font-size:14px}.cutQzG svg{width:26px;height:23px}.cutQzG .cutLong{font-size:12px}}   /* 320 wide: the title fits whole next to the book button */
+@media (max-width:359px){.cutBar{gap:4px}.cutTitle{font-size:14px}.cutZk{padding:0 9px;gap:3px;font-size:14px}.cutZk small{font-size:12px}.cutQzG button{padding:0 6px;gap:5px;font-size:14px}.cutQzG svg{width:26px;height:23px}.cutQzG .cutLong{font-size:12px}.cutQzTop b{font-size:15px}}   /* 320 wide: the title fits whole next to the book button, and the guess question fits next to its button */
 /* the line practice in the book (lap 3 draws the lines; the practice can be done in any lap) */
 .cutPr{margin:12px 0 0;background:var(--rule);border-radius:14px;padding:10px 12px}
 .cutPr>b{display:block;font-size:16px;font-weight:900}
@@ -4383,6 +4395,7 @@ const CUTCORE = (() => {
   const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
   // got: shapes found in this lap of the book / lap: which lap (1 = first) / all: shapes found in earlier laps / done: laps completed, with the day
   // pr: the line practice lessons done (bit 1 = lesson 1 … bit 8 = lesson 4)
+  // sen: the child's choice on the "draw the lines" switch (true / false); not there until the child uses the switch
   // (older records have only got: they become lap 1, nothing is dropped)
   const st = Object.assign({ v: 1, got: {}, solid: 'cube' }, loadSt());
   const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
@@ -4391,6 +4404,7 @@ const CUTCORE = (() => {
   if (!(Number.isInteger(st.lap) && st.lap >= 1)) st.lap = 1;
   if (!isObj(st.all)) st.all = {};
   if (!(Number.isInteger(st.pr) && st.pr >= 0 && st.pr <= 15)) st.pr = 0;
+  if ('sen' in st && typeof st.sen !== 'boolean') delete st.sen;
   if (!Array.isArray(st.done)) st.done = [];
   st.done = st.done.filter(d => isObj(d) && Number.isInteger(d.lap) && d.lap >= 1 && d.lap <= st.lap);
   const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
@@ -4410,6 +4424,23 @@ const CUTCORE = (() => {
     '正六角形': '6つの辺と6つの角がみんな同じ'
   };
   const descOf = nm => DESC[nm] || (/角形$/.test(nm) ? '頂点が' + ({ '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 }[nm.replace(/^正/, '')[0]] || '') + 'つ' : '');
+  // line breaks: the corner's words break only where a phrase ends (the CSS says word-break:keep-all, so a line breaks only at the <wbr> put here;
+  // the <wbr> after 、。！？： is put too, because Safari's keep-all may not break after them by itself).
+  // A phrase ends after a run of hiragana that ends in a particle (を・は・が・に・で・と・へ・も・や・ね・よ), or after three or more hiragana
+  // that do not end in の, when a kanji, katakana, number or 「 comes next. Short names in 「」 stay whole. A word longer than the line still breaks (overflow-wrap).
+  const JW_NEXT = /[一-龯々〆ヶァ-ヺー0-9A-Za-z０-９①-⑳○「『（]/, JW_H = /[ぁ-ゖ]/, JW_P = 'をはがにでとへもやねよ', JW_STOP = '、。！？：', JW_CLOSE = '」』）、。！？：';
+  const jwText = t => {
+    const keep = new Uint8Array(t.length + 1);   // 1 = no break before this letter (inside a short 「」)
+    t.replace(/「([^」]{1,9})」/g, (m, inner, at) => { for (let k = at + 2; k < at + 1 + inner.length; k++) keep[k] = 1; return m; });
+    let out = t[0] || '', run = JW_H.test(t[0] || '') ? 1 : 0;
+    for (let i = 1; i < t.length; i++) {
+      const a = t[i - 1], b = t[i];
+      if (!keep[i] && ((JW_STOP.includes(a) && !JW_CLOSE.includes(b)) || (run && JW_NEXT.test(b) && (JW_P.includes(a) || (run >= 3 && a !== 'の' && !(/[0-9]/.test(b) && t.slice(i - 3, i) === 'のこり')))))) out += '<wbr>';   // 「のこり3本」 stays together
+      out += b; run = JW_H.test(b) ? run + 1 : 0;
+    }
+    return out;
+  };
+  const jw = html => String(html).split(/(<[^>]*>)/).map(x => x[0] === '<' ? x : jwText(x)).join('');
   // a simple three-point cut for every name (found by trying every choice; checked by the tests)
   const HINT = {"長方形":["cube",[[0,0,6],[6,0,6],[0,6,0]]],"正三角形":["cube",[[0,0,6],[6,0,0],[0,6,0]]],"等脚台形":["cube",[[0,0,6],[6,0,0],[3,6,6]]],"二等辺三角形":["cube",[[0,0,6],[6,0,0],[0,3,0]]],"平行四辺形":["cube",[[0,0,6],[6,6,0],[4,0,0]]],"ひし形":["cube",[[0,0,6],[6,6,0],[3,0,0]]],"五角形":["cube",[[0,0,6],[3,0,0],[6,6,3]]],"台形":["cube",[[0,0,6],[3,0,0],[0,6,3]]],"三角形":["cube",[[0,0,6],[4,0,0],[0,3,0]]],"六角形":["cube",[[4,0,0],[6,0,3],[3,6,6]]],"正方形":["cube",[[3,0,0],[3,0,6],[3,6,6]]],"正六角形":["cube",[[3,0,0],[6,0,3],[3,6,6]]],"直角三角形":["tri",[[3,0,5.196152],[0,6,0],[3,0,0]]],"四角形":["tri",[[3,0,5.196152],[4.5,6,2.598076],[0,3,0]]],"直角二等辺三角形":["pyr",[[0,0,6],[6,0,0],[3,4.242641,3]]]};
   // the demo shows a classic cut of the solid on screen, a different one each time
@@ -4428,6 +4459,8 @@ const CUTCORE = (() => {
     : n === 4 ? { hint: false, demo: false, mode: 'yoso', tag: 'よそうして切る', rule: 'ヒントとお手本なし。切る前に切り口の形をよそうして、当たったらずかんに入るよ' }
     : { hint: false, demo: false, mode: 'nerau', tag: 'ねらって切る', rule: 'ヒントとお手本なし。お題にした形を作れたら、ずかんに入るよ' };
   const lv = () => LV(st.lap);
+  // drawing the lines: lap 3 always; other laps by the switch (until the child uses it: on after lap 3, off in laps 1 and 2)
+  const drawOn = () => st.lap === 3 || (typeof st.sen === 'boolean' ? st.sen : st.lap > 3);
   // the line practice: one rule at a time, on the cube as it first appears (the first lines sit on the faces in front)
   const PRAC = [
     { t: '①同じ面の2点', pk: [[6, 0, 6], [6, 6, 0], [0, 6, 6]] },
@@ -4463,6 +4496,7 @@ const CUTCORE = (() => {
       '<div class="cutSol" id="cutSol" role="group" aria-label="立体をえらぶ">' +
         Object.keys(K.SOLIDS).map(k => '<button data-s="' + k + '" aria-pressed="false">' + K.SOLIDS[k].name + '</button>').join('') + '</div>' +
       '<div class="cutStage" id="cutStage"><canvas id="cutCv"></canvas><div class="cutRule" id="cutRule"></div><div class="cutOdai" id="cutOdai" hidden></div>' +
+        '<button class="cutSenB" id="cutSenB" aria-pressed="false" aria-label="線を引いて切る" hidden><span>線を引く</span><i class="cutSenT" aria-hidden="true"></i></button>' +
         '<div class="cutCat" id="cutCat" aria-hidden="true"></div></div>' +
       '<div class="cutInfo"><p class="cutMsg" id="cutMsg" role="status" aria-live="polite"></p><button class="cutHintB" id="cutHintB" hidden>ヒント</button></div>' +
       '<div class="cutDock"><button class="cutB ghost" id="cutL"></button><button class="cutB main" id="cutR">もう1回</button></div>' +
@@ -4565,7 +4599,23 @@ const CUTCORE = (() => {
   const fitS = (S, k) => k * Math.min(W, H) / S.R;
   const trayR = () => Math.round(Math.min(W, H) * .16);
   const trayC = () => [W - trayR() - 10, H - trayR() - 10];
-  const mainTarget = () => ({ o: [W / 2, H / 2 - (tray ? Math.min(W, H) * .03 : 0)], s: fitS(main.S, tray ? .37 : .42) });
+  // the switch sits in the top right corner of the stage (CSS: right 8, top 8, 124 × 44). The solid keeps out of that corner and a finger's room around it,
+  // whichever way it is turned (its whole circle): it moves down (not after a cut: the cut-off piece is at the bottom right), then left, then gets smaller.
+  // It does this whether the switch is showing or not, so the solid does not jump when the switch hides while lines are drawn.
+  const SENB = { w: 124, h: 44, m: 8, gap: 14 };
+  const mainTarget = () => {
+    const o = [W / 2, H / 2 - (tray ? Math.min(W, H) * .03 : 0)];
+    let r = (tray ? .37 : .42) * Math.min(W, H);
+    const x0 = W - SENB.m - SENB.w - SENB.gap, y1 = SENB.m + SENB.h + SENB.gap;   // the corner kept free: x from x0 to the right edge, y from the top to y1
+    const dist = () => Math.hypot(Math.max(0, x0 - o[0]), Math.max(0, o[1] - y1));
+    if (dist() < r) {
+      const dx = Math.max(0, x0 - o[0]);
+      if (!tray) o[1] += clamp(y1 + Math.sqrt(Math.max(0, r * r - dx * dx)) - o[1], 0, Math.max(0, H - 4 - r - o[1]));
+      if (dist() < r - .5) { const dy = Math.max(0, o[1] - y1); o[0] -= clamp(o[0] - x0 + Math.sqrt(Math.max(0, r * r - dy * dy)), 0, Math.max(0, o[0] - r - 4)); }
+      r = Math.min(r, dist());
+    }
+    return { o, s: r / main.S.R };
+  };
   const trayTarget = () => ({ o: trayC(), s: trayR() * .78 / tray.S.R });
   const place = () => { if (main) { const t = mainTarget(); main.o = t.o; main.s = t.s; } if (tray) { const t = trayTarget(); tray.o = t.o; tray.s = t.s; } };
   const ptsOf = P => K.points(P.S).filter(p => p.kind !== 't' || !P.caps.length);   // after a cut: corners and middles only
@@ -4945,7 +4995,7 @@ const CUTCORE = (() => {
     const extra = Object.keys(st.got).filter(n => !ZUKAN.includes(n));
     const tile = nm => { const c = st.got[nm] || 0; return '<button class="cutTile' + (c ? ' got' : '') + (odai === nm ? ' odai' : '') + '" data-nm="' + nm + '">' + svgIcon(nm, c > 0) + nameSpan(nm) + '<small>' + (c ? c + '回' : 'まだ') + '</small></button>'; };
     const nx = nextWords(st.lap + 1);
-    $c('cutShIn').innerHTML =
+    $c('cutShIn').innerHTML = jw(
       '<div class="cutShTop"><b>切り口ずかん　' + zukanCount() + '／' + ZUKAN.length + '</b><button class="cutIc" id="cutShX" aria-label="とじる">×</button></div>' +
       (st.lap > 1 || st.done.length ? '<div class="cutLapL"><em>' + st.lap + '周目</em><span>' + L.tag + '</span><div class="cutMedals" aria-label="コンプリートした回数：' + st.done.length + '">' + st.done.map(d => medal(d.lap)).join('') + '</div></div>' : '') +
       (complete() ? '<div class="cutDone"><b>コンプリート！</b>' + nx[0] + '<small>' + nx[1] + '</small><button class="cutB main" id="cutNext">' + (st.lap + 1) + '周目をはじめる</button></div>' : '') +
@@ -4955,7 +5005,7 @@ const CUTCORE = (() => {
       '<div class="cutGrid">' + ZUKAN.map(tile).join('') + extra.map(nm => '<button class="cutTile got" data-nm="' + nm + '" disabled><span>' + nm + '</span><small>' + st.got[nm] + '回</small></button>').join('') + '</div>' +
       '<div class="cutPr"><b>線を引く練習</b><small>決まりを使って、切り口の線を1本ずつ引いてみよう</small><div class="cutPrB">' +
         PRAC.map((p, i) => '<button data-pr="' + (i + 1) + '"' + (st.pr & 1 << i ? ' class="ok" aria-label="' + p.t + '、できた"' : '') + '><i>' + p.t.slice(0, 1) + '</i><span>' + p.t.slice(1) + '</span></button>').join('') + '</div></div>' +
-      '<p class="cutFact">立方体を切っても、直角三角形と正五角形はできないよ。直角三角形なら、三角柱や四角すいでさがしてみよう。</p>';
+      '<p class="cutFact">立方体を切っても、直角三角形と正五角形はできないよ。直角三角形なら、三角柱や四角すいでさがしてみよう。</p>');
     $c('cutSh').hidden = false;
   };
   const closeBook = () => { $c('cutSh').hidden = true; };
@@ -4969,11 +5019,11 @@ const CUTCORE = (() => {
     const take = shuffle(same).slice(0, 3);
     return shuffle([name].concat(take, shuffle(near).slice(0, 3 - take.length)));
   };
-  const openQuiz = (pl, name) => {
-    quiz = { pl, name, ch: choicesFor(name) };
+  const openQuiz = (pl, name, r) => {
+    quiz = { pl, name, ch: choicesFor(name), r };
     const q = $c('cutQz');
     q.innerHTML = '<div class="cutQzTop"><b>切り口は、どんな形かな？</b><button class="cutQzBack" id="cutQzBack">1つもどす</button></div>' +
-      '<div class="cutQzG">' + quiz.ch.map(n => '<button data-nm="' + n + '">' + svgIcon(n, false, true) + nameSpan(n) + '</button>').join('') + '</div>';
+      '<div class="cutQzG">' + quiz.ch.map(n => '<button data-nm="' + n + '">' + svgIcon(n, false, true) + nameSpan(n) + '</button>').join('') + '</div>';   // every part of the guess panel stays on one line (no <wbr>: Chrome breaks at <wbr> even in nowrap)
     q.hidden = false;
     updUI(); kick();
   };
@@ -4982,6 +5032,7 @@ const CUTCORE = (() => {
   const answerQuiz = nm => {
     if (!quiz) return;
     const q = quiz; dropQuiz(); sfx('pop');
+    if (q.r) { startDraw(q.pl, q.r, 0); if (D) { D.guess = nm; updUI(); } return; }   // the switch is on: draw the lines, then the cut shows if the guess was right
     startCut(q.pl, false);
     if (A) A.guess = nm;
   };
@@ -5240,6 +5291,7 @@ const CUTCORE = (() => {
     if (!D || !D.closed) return;
     const d = D;
     startCut(d.pl, false, !!d.prac, { drawn: true, prac: d.prac, solo: d.solo });
+    if (A && d.guess) A.guess = d.guess;
   };
   const startPrac = n => {
     n = clamp(n | 0, 1, PRAC.length);
@@ -5259,7 +5311,7 @@ const CUTCORE = (() => {
     if (D.say) return D.say;
     if (D.prac) return PRAC[D.prac - 1].t + '<small>' + (D.sel >= 0 ? 'つなぐ先をタップしてね' : D.guide ? HTXT[D.guide.kind][0] : '') + '</small>';
     if (D.sel >= 0) return 'どこまで引く？<small>同じ面の赤い点か、辺の上をタップ</small>';
-    return '切り口の線を引こう<small>のこり' + lineLeft() + '本。赤い点からはじめてね</small>';
+    return '切り口の線を引こう<small>' + (D.guess ? 'よそうは' + D.guess + '。' : lv().mode === 'nerau' && !odai ? 'お題なしの練習。' : '') + 'のこり' + lineLeft() + '本。赤い点からはじめてね</small>';
   };
   // zoom out a little while a crossing point outside the solid is in use, so it stays on the screen
   const fitDraw = () => {
@@ -5359,7 +5411,7 @@ const CUTCORE = (() => {
     const img = document.querySelector('#headCat img.photo');
     const cols = ['#ff8fa8', '#ffe27a', '#9fd4ff', '#ffb15c', '#b6f0a0'];
     const conf = reducedMo() ? '' : Array.from({ length: 30 }, (_, i) => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + cols[i % cols.length] + ';animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;animation-duration:' + (2.2 + Math.random() * 1.4).toFixed(2) + 's"></i>').join('');
-    $c('cutParty').innerHTML = '<div class="cutConf" aria-hidden="true">' + conf + '</div>' +
+    $c('cutParty').innerHTML = jw('<div class="cutConf" aria-hidden="true">' + conf + '</div>' +
       '<div class="cutPartyIn" role="dialog" aria-label="ずかんコンプリート">' +
         (img ? '<img class="cutPartyCat" src="' + img.getAttribute('src') + '" alt="">' : '') +
         '<b class="cutPartyT">ずかんコンプリート！</b>' +
@@ -5368,7 +5420,7 @@ const CUTCORE = (() => {
         '<div class="cutNextBox">' + nx[0] + '<small>' + nx[1] + '</small></div>' +
         '<button class="cutB main" id="cutPartyGo">' + (n + 1) + '周目をはじめる</button>' +
         '<button class="cutB ghost" id="cutPartyLater">あとで</button>' +
-      '</div>';
+      '</div>');
     $c('cutParty').hidden = false;
     sfx('party');
   };
@@ -5385,11 +5437,13 @@ const CUTCORE = (() => {
   /* ---------- words under the stage and the buttons ---------- */
   const RULE_EL = $c('cutRule');
   let ruleNow = null;
+  const senVis = () => { $c('cutSenB').hidden = !!(D || demo || quiz || (A && A.slow) || ruleNow); };   // the switch: not while lines are drawn, a guess is asked, or a rule is named at the top
   const setRule = kind => {
     if (kind === ruleNow) return;
     ruleNow = kind;
-    if (kind && RULE[kind]) { RULE_EL.innerHTML = (RULE[kind][0] ? '<i>' + RULE[kind][0] + '</i>' : '') + RULE[kind][1]; RULE_EL.classList.add('on'); }
+    if (kind && RULE[kind]) { RULE_EL.innerHTML = (RULE[kind][0] ? '<i>' + RULE[kind][0] + '</i>' : '') + jw(RULE[kind][1]); RULE_EL.classList.add('on'); }
     else RULE_EL.classList.remove('on');
+    senVis();
   };
   let msgOver = null;   // a short message that replaces the usual one (e.g. a cut that cannot be made)
   const updUI = () => {
@@ -5399,7 +5453,9 @@ const CUTCORE = (() => {
     lb.hidden = st.lap < 2; lb.textContent = st.lap;
     $c('cutZk').setAttribute('aria-label', 'ずかん' + (st.lap > 1 ? '、' + st.lap + '周目' : '') + '、' + zukanCount() + '／' + ZUKAN.length);
     const od = $c('cutOdai');
-    od.hidden = !odai; if (odai) od.textContent = 'お題：' + odai;
+    od.hidden = !odai; if (odai) od.innerHTML = jw('お題：' + odai);
+    const senOn = drawOn(), sb = $c('cutSenB');
+    senVis(); sb.setAttribute('aria-pressed', senOn ? 'true' : 'false'); sb.classList.toggle('lock', st.lap === 3);
     let m;
     if (msgOver) m = msgOver;
     else if (D) m = drawMsg();
@@ -5408,29 +5464,29 @@ const CUTCORE = (() => {
       const pe = !A && pracEnd;   // a practice lesson just done: say what comes next
       const tag = !r ? '' : pe ? 'できた' : r.clear ? 'お題クリア' : r.hit ? 'あたり' : r.isNew ? 'はじめて' : r.miss === 'yoso' || r.miss && r.od ? 'ざんねん' : '';   // a free cut in lap 5 is not a failure
       const nx = pe && pracAfter(pe);
-      const sub = !r ? '' : pe ? (nx && !pracAll ? 'れんしゅう' + pe + 'できた。つぎは「' + PRAC[nx - 1].t + '」' : '線を引く練習は、ぜんぶできたよ')
+      const sub = !r ? '' : pe ? (nx && !pracAll ? '練習' + pe + 'ができた。つぎは「' + PRAC[nx - 1].t + '」' : '線を引く練習は、ぜんぶできたよ')
         : r.miss === 'yoso' ? 'よそうは' + r.guess + 'だったね' : r.miss === 'nerau' ? (odai ? 'お題は' + odai + '。もう1回' : 'お題にしてから作ろう') : r.solo ? '線をぜんぶ自分で引けたね' : descOf(r.name);
       m = r ? (tag ? '<span class="cutNew' + (tag === 'ざんねん' ? ' cutMiss' : r.hit && !r.clear || pe ? ' cutHit' : '') + '">' + tag + '</span>' : '') + '<b>' + r.name + '</b><small>' + sub + '</small>' : '';
     } else if (demo) m = 'お手本：点を3つえらぶと…';
     else if (picks.length === 0) m = odai ? '3つの点をえらんで<small>' + odai + 'を作ってみよう</small>'
       : tray ? '続けて切れるよ<small>右下の切れはしをタップで入れかえ</small>'
       : LVn.mode === 'nerau' ? 'ずかんでお題をえらんでね<small>' + st.lap + '周目：お題の形を作るとずかんに入るよ</small>'
-      : '切りたい点を3つタップしてね<small>' + (st.lap === 1 ? '指でなぞると回るよ' : LVn.mode === 'yoso' ? st.lap + '周目：切る前に形をよそうするよ' : LVn.mode === 'sen' ? st.lap + '周目：そのあと線を自分で引くよ' : st.lap + '周目：' + LVn.tag) + '</small>';
+      : '切りたい点を3つタップしてね<small>' + (st.lap === 1 ? '指でなぞると回るよ' : LVn.mode === 'yoso' ? st.lap + '周目：切る前に形をよそうするよ' : senOn ? st.lap + '周目：そのあと線を自分で引くよ' : st.lap + '周目：' + LVn.tag) + '</small>';
     else if (picks.length === 1) m = 'あと2つ';
-    else m = 'あと1つ<small>' + (LVn.mode === 'sen' ? '3つめのあと、線を引くよ' : '3つめで切れるよ') + '</small>';
-    $c('cutMsg').innerHTML = m;
-    $c('cutMsg').parentNode.classList.toggle('tall', !!D || LVn.mode === 'sen');   // lap 3: room for two lines of help (also for the "can't draw these points" words)
+    else m = 'あと1つ<small>' + (senOn ? (LVn.mode === 'yoso' ? '3つめのあと、よそうして線を引くよ' : '3つめのあと、線を引くよ') : '3つめで切れるよ') + '</small>';
+    $c('cutMsg').innerHTML = jw(m);
+    $c('cutMsg').parentNode.classList.toggle('tall', !!D || senOn || !!(A && A.prac) || !!pracEnd);   // lap 3 and the practice (drawing, its cut, its words after): room for a hint under the words; the height stays the same all through
     $c('cutHintB').hidden = D ? D.closed : !(odai && !A && !demo && LVn.hint);
     const L = $c('cutL'), Rb = $c('cutR');
     if (D) { L.textContent = '1つもどす'; L.dataset.act = 'dundo'; L.disabled = D.closed || (D.prac > 0 && !D.hist.length && D.sel < 0); }
     else if (picks.length && !A && !demo) { L.textContent = '1つもどす'; L.dataset.act = 'undo'; L.disabled = false; }
     else if (last && !pristine) { L.textContent = 'ゆっくり見る'; L.dataset.act = 'slow'; L.disabled = !!(A || demo); }
     else if (LVn.demo) { L.textContent = 'お手本'; L.dataset.act = 'demo'; L.disabled = !!(A || demo); }
-    else if (LVn.mode === 'sen' && (st.pr & 15) !== 15) { L.textContent = '線の練習'; L.dataset.act = 'prac'; L.disabled = !!A; }
+    else if (senOn && LVn.mode !== 'nerau' && (st.pr & 15) !== 15) { L.textContent = '線の練習'; L.dataset.act = 'prac'; L.disabled = !!A; }   // lap 5 on keeps お題をえらぶ (the practice is in the book)
     else { L.textContent = 'お題をえらぶ'; L.dataset.act = 'book'; L.disabled = !!A; }
     // the right button: start over, or (practice) the same lesson again / the next lesson
     if (D && D.prac) { Rb.textContent = 'はじめから'; Rb.dataset.act = 'prac'; Rb.dataset.n = D.prac; }
-    else if (pracEnd && !A && !pracAll && pracAfter(pracEnd)) { Rb.textContent = 'つぎのれんしゅう'; Rb.dataset.act = 'prac'; Rb.dataset.n = pracAfter(pracEnd); }
+    else if (pracEnd && !A && !pracAll && pracAfter(pracEnd)) { Rb.textContent = 'つぎの練習'; Rb.dataset.act = 'prac'; Rb.dataset.n = pracAfter(pracEnd); }
     else { Rb.textContent = 'もう1回'; Rb.dataset.act = ''; }
     Rb.disabled = pristine && !picks.length && !A && !D;
     renderMute();
@@ -5450,18 +5506,16 @@ const CUTCORE = (() => {
     const [a, b, c] = picks.map(i => pts[i].p);
     const pl = K.planeOf(main.S, a, b, c);
     if (pl.err) { showBad(pl.err, picks.slice()); return; }
-    if (lv().mode === 'sen') {    // lap 3: the child draws the lines (only cuts the rules can draw)
+    const toDraw = drawOn(), yoso = lv().mode === 'yoso';
+    if (toDraw || yoso) {
       const r = K.cut(main.S, pl);
       if (!r) { showBad('face', picks.slice()); return; }
-      const why = K.drawable(main.S, r.cap, [a, b, c], MAXX * main.S.R);
-      if (why) { showBad(why, picks.slice()); return; }
+      if (toDraw) {   // the child draws the lines (only cuts the rules can draw; checked before the guess, too)
+        const why = K.drawable(main.S, r.cap, [a, b, c], MAXX * main.S.R);
+        if (why) { showBad(why, picks.slice()); return; }
+      }
+      if (yoso) { openQuiz(pl, K.classify(r.cap), toDraw ? r : null); return; }   // lap 4: guess the shape first (then draw, when the switch is on)
       startDraw(pl, r, 0);
-      return;
-    }
-    if (lv().mode === 'yoso') {   // lap 4: guess the shape first
-      const r = K.cut(main.S, pl);
-      if (!r) { showBad('face', picks.slice()); return; }
-      openQuiz(pl, K.classify(r.cap));
       return;
     }
     startCut(pl, false);
@@ -5702,6 +5756,14 @@ const CUTCORE = (() => {
   $c('cutQz').addEventListener('click', e => { if (e.target.closest('#cutQzBack')) { cancelQuiz(); return; } const b = e.target.closest('button[data-nm]'); if (b) answerQuiz(b.dataset.nm); });
   $c('cutParty').addEventListener('click', e => { if (e.target.closest('#cutPartyGo')) nextLap(); else if (e.target.closest('#cutPartyLater')) { closeParty(); sfx('un'); } });
   $c('cutHintB').addEventListener('click', () => { if (D) drawHint(); else showHint(); });
+  // the "draw the lines" switch: the choice is kept (lap 3 always draws)
+  $c('cutSenB').addEventListener('click', () => {
+    if (A || D || demo || quiz) return;
+    if (st.lap === 3) { msgOver = '3周目は、いつも線を引く周だよ<small>ほかの周では、線を引くかどうかをえらべるよ</small>'; sfx('un'); updUI(); kick(); return; }
+    st.sen = !drawOn(); saveSt(); sfx('pop');
+    msgOver = st.sen ? '線を引いて切るよ<small>点を3つえらんだら、線を自分で引こう</small>' : '線を引かずに切るよ<small>点を3つえらぶと、すぐ切れるよ</small>';
+    updUI(); kick();
+  });
   $c('cutSh').addEventListener('click', e => {
     if (e.target.id === 'cutSh' || e.target.closest('#cutShX')) { closeBook(); return; }
     if (e.target.closest('#cutNext')) { if (lapDone()) nextLap(); else { closeBook(); maybeParty(); } return; }   // the party is never skipped
@@ -5738,7 +5800,7 @@ const CUTCORE = (() => {
       o.at = pts.map((pt, i) => { const p = proj(R, main, pt.p, 0); return { i, x: Math.round(r.left + p[0]), y: Math.round(r.top + p[1]), vis: pt.faces.some(fi => front[fi]), faces: pt.faces.slice(), p: pt.p.map(v => +v.toFixed(4)) }; });
       o.capFace = main.S.F.map((f, i) => isCap(main, f) >= 0 ? i : -1).filter(i => i >= 0);
     }
-    o.pr = st.pr; o.pracEnd = pracEnd;
+    o.pr = st.pr; o.pracEnd = pracEnd; o.sen = drawOn(); o.senSaved = st.sen; o.senB = !$c('cutSenB').hidden;
     if (D) {   // drawing the lines: where things are on the screen (for checking only)
       const R = camR(yaw, pitch), r = cv.getBoundingClientRect(), sp = p => { const q = proj(R, main, p, 0); return [Math.round(r.left + q[0]), Math.round(r.top + q[1])]; };
       const h = nextHint();
