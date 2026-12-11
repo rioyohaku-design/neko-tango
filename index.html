@@ -601,9 +601,12 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .tmEndAt{opacity:.85;font-variant-numeric:tabular-nums}
 .tmMsg{margin:0;text-align:center;font-weight:900;font-size:19px;line-height:1.5;min-height:1.5em;white-space:pre-line;text-wrap:balance}
 .tmWake{margin:-6px 0 0;text-align:center;font-weight:700;font-size:13px;opacity:.8}
+/* アプリの音を消していると鐘も鳴らない。えらぶ画面とはかる画面に、そのことを出す */
+.tmMuteN{margin:-6px 0 0;text-align:center;font-weight:900;font-size:13px;color:#ffe27a;text-wrap:balance}
 .tmBtns{display:flex;gap:12px;margin-top:auto}
 .tmQuit{align-self:center;min-height:44px;padding:0 10px;font-size:15px;text-decoration:underline;text-underline-offset:4px;opacity:.9}
 .tmQuit.arm{text-decoration:none;opacity:1;background:#ffe27a;color:#18213a;border-radius:12px;font-weight:900}
+.tmV .btn.main.arm{background:#ffe27a;color:#18213a}
 .tmV.tmOver{background:#c2410c}
 @media (prefers-color-scheme:dark){.tmV.tmOver{background:#9a3412}}
 .tmV.tmOver .tmPg{transition:none}
@@ -631,6 +634,9 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .tmHist li em.ov{color:#ffe27a}
 .tmHh{margin:6px 0 0;font-weight:900;font-size:15px}
 @media (max-height:700px){.tmIn{gap:10px}.tmSteps button{min-height:46px}.tmPre button{min-height:54px}.tmMins button{min-height:46px}.tmV .btn{min-height:56px}}
+/* 幅320pxの画面では、時計のボタンが入ったぶん「ねこの単語帳」が2行に折れる。猫の絵と字を少し小さくして1行にする。
+   タイマーの「解き終わった」も「解き終わっ／た」と折れるので、ボタンの字を少し小さくする */
+@media (max-width:359px){#main .head{gap:6px}#main .head .cat{width:46px;height:46px}#main .head h1{font-size:22px}.tmV .tmBtns .btn{font-size:18px;padding-left:8px;padding-right:8px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.tmFlash{animation:none;opacity:0}.tmCue{animation:none;opacity:0}.tmPg{transition:none}}
 </style>
 <style id="nkgCss">
@@ -4526,6 +4532,7 @@ root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'タイマ�
 root.innerHTML =
   '<div class="tmIn">' +
   '<div class="tmTop"><button type="button" id="tmX" aria-label="とじる">×</button><b>タイマー</b><button type="button" id="tmMu"></button></div>' +
+  '<p class="tmMuteN" id="tmMuteN" hidden>音が消えているので、時間の鐘は鳴りません</p>' +
   '<div class="tmPane" id="tmSet">' +
   '<p class="tmLab" id="tmSLab"></p>' +
   '<label class="tmNum"><input id="tmIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="何分"><span>分</span></label>' +
@@ -4555,7 +4562,7 @@ root.innerHTML =
 document.body.appendChild(root);
 
 /* ---------- drawing ---------- */
-const renderMu = () => { const m = muted(); $t('tmMu').innerHTML = m ? SPK_OFF : SPK_ON; $t('tmMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
+const renderMu = () => { const m = muted(); $t('tmMu').innerHTML = m ? SPK_OFF : SPK_ON; $t('tmMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); $t('tmMuteN').hidden = !m || mode === 'done'; };
 const renderWake = () => { const w = $t('tmWake'); if (w) w.hidden = !(st.run && !paused(st.run) && !wl && mode === 'run' && remainOf(st.run, now()) > 0); };
 const runLabel = r => (r.label || r.subj || 'タイマー') + '　' + r.min + '分';
 const renderSet = () => {
@@ -4598,7 +4605,7 @@ const renderDone = () => {
   $t('tmHh').hidden = hs.length < 2;
   $t('tmHist').hidden = hs.length < 2;
   $t('tmHist').innerHTML = hs.length < 2 ? '' : hs.map(y => '<li><span>' + mdT(y.at) + '</span><b>' + escT(y.subj || y.label || 'タイマー') + '　' + y.min + '分</b>' +
-    (y.long ? '<em>延長なし</em>' : y.overMs > 0 ? '<em class="ov">延長' + escT(jMS(y.overMs)) + '</em>' : '<em>時間内</em>') + '</li>').join('');
+    (y.long ? '<em>延長は数えていない</em>' : y.overMs > 0 ? '<em class="ov">延長' + escT(jMS(y.overMs)) + '</em>' : '<em>時間内</em>') + '</li>').join('');
 };
 const renderGo = () => {
   const g = $t('tmGo'); if (!g) return;
@@ -4693,7 +4700,18 @@ $t('tmAgain').addEventListener('click', () => { const x = doneRec; if (x) sel = 
 $t('tmMu').addEventListener('click', () => { const m = $t('mute'); if (m) m.click(); else lmute = !lmute; renderMu(); if (!muted()) play('start'); });
 $t('tmStart').addEventListener('click', start);
 $t('tmPause').addEventListener('click', pauseOrGo);
-$t('tmFin').addEventListener('click', () => finish(false));
+// 時間になる前の「解き終わった」は、まちがって押したときのために、もう一度押してから終わる（時間のあとは1回で終わる）
+let finArm = 0;
+const finTap = () => {
+  const r = st.run, b = $t('tmFin'); if (!r) return;
+  if (remainOf(r, now()) > 0 && !finArm) {
+    finArm = setTimeout(() => { finArm = 0; b.classList.remove('arm'); }, 3000);
+    b.classList.add('arm'); note = 'もう一度押すと、おわります'; noteT = now() + 3000; renderRun(); return;
+  }
+  clearTimeout(finArm); finArm = 0; b.classList.remove('arm'); note = ''; noteT = 0;
+  finish(false);
+};
+$t('tmFin').addEventListener('click', finTap);
 $t('tmQuit').addEventListener('click', quit);
 root.addEventListener('pointerdown', () => { if (bus && st.run && remainOf(st.run, now()) <= 0) stopSound(); });
 root.addEventListener('click', e => {
