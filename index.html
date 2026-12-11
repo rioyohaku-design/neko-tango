@@ -3115,7 +3115,9 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const k = pkey(sc, r, s);
     let cls = '', val = '—', day = '';
     const sv = solves(s, k), last = sv.length ? md(sv[sv.length - 1].t) + (sv.length > 1 ? CIRC[Math.min(sv.length, 9) - 1] : '') : '';
-    if (s.score != null) { cls = 'done'; val = s.score + (s.max ? '<small>／' + s.max + '</small>' : ''); day = last; }
+    // s.sai：記録表に点がなく、自分の丸つけをぜんぶつけた点（renderLog で saiView を通したもの）。この端末の記録なので点線のマス
+    if (s.score != null) { cls = s.sai ? 'mine' : 'done'; val = s.score + (s.max ? '<small>／' + s.max + '</small>' : ''); day = last; }
+    else if (sv.length && s.ans && !r.keep) { cls = s.date ? 'done' : 'mine'; val = '丸つけ'; day = 'まだ'; } // 解いたが、丸つけがまだ（点が出ない理由を見せる）
     else if (sv.length) { cls = s.date ? 'done' : 'mine'; val = last; }
     else if (r.keep) val = '温存';
     return '<button class="sb ' + cls + '" data-k="' + esc(k) + '">' + esc(SUBJ_SHORT[s.subj] || s.subj) + '<b>' + val + '</b>' + (day ? '<i>' + day + '</i>' : '') + '</button>';
@@ -3131,7 +3133,10 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       h += '<div class="school"><button class="sh" data-school="' + esc(e.school) + '" aria-expanded="' + op + '"><span>' + esc(e.school) + '</span><small>やった教科 ' + doneCount(e) + '</small><i>›</i></button>';
       if (op) {
         h += '<div class="rounds">';
-        for (const r of e.rounds.filter(r => !r.keep).concat(e.rounds.filter(r => r.keep))) {
+        for (const r0 of e.rounds.filter(r => !r.keep).concat(e.rounds.filter(r => r.keep))) {
+          // 記録表に点のない教科は、自分の丸つけ（ぜんぶつけたもの）の点を重ねた写しで描く（D は書きかえない）
+          let r = r0;
+          try { if (r0.subjects.length) r = saiView({ e, r: r0, s: r0.subjects[0] }).r; } catch (err) { r = r0; }
           const tot = roundMax(r), allSc = r.subjects.length > 1 && r.subjects.every(x => x.score != null);
           const minT = r.minScore ? '合格最低点 ' + r.minScore + (tot ? '／' + tot : r.kind === '算数1教科' ? '／100' : r.kind === '4科' ? '／320' : '') : '';
           const sumT = allSc ? '合計　' + f1(r.subjects.reduce((n, x) => n + Number(x.score), 0)) + (tot ? '／' + tot : '') : '';
@@ -4161,6 +4166,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     { id: 8, d: '12/11', t: '12/11のカードの分', need: () => capfixN() > 0, s: () => '上限でもらえなかった' + capfixN() + 'セットの分を、おさいふに入れたよ。' },
     { id: 9, d: '12/11', t: '丸つけで答えの図', s: '理科の丸つけで、答えが図の問題は、答えの下に図が出るよ。おすと大きくなるよ。' },
     { id: 10, d: '12/11', t: 'ねこ動画からもどれるようにした', s: 'ねこ動画の「とじる」が、いつも押せるようにしたよ。動画をさわると、止まる・流れるが切りかわるよ。うまく流れないときは、つぎはほかの動画が出るよ。' },
+    { id: 11, d: '12/12', t: '過去問のマスに丸つけの点', s: '過去問のタブで、丸つけをぜんぶつけた教科は、マスに点数が出るよ。丸つけがまだの教科は「丸つけ　まだ」と出るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
