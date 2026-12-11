@@ -4077,6 +4077,19 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   /* ---------- start ---------- */
   renderMute();
   loadMoney();
+  // 12/11 のカードの上限でもらえなかった分を、1回だけ入れる（ご家庭「上限でお小遣いが貰えないと不満」。上限は 12/11 夜になくした）。
+  // その日におえたセットの数（おうちの人に送る記録）から、その日に入ったカードのおこづかいの数を引いた分 × 1セットの金額。入れたら印を残し、二度は入れない
+  (() => {
+    const FIXK = 'tangocho-capfix-v1', DAY = '2026-12-11', REF = 'cap-2026-12-11';
+    try {
+      if (localStorage.getItem(FIXK) || !ready() || cardYen <= 0 || ledger.some(x => x.ref === REF)) return;
+      const sets = Number((logSt.d[DAY] || {}).cards) || 0;
+      const paid = ledger.filter(x => x.k === 'card' && dayKey(x.at) === DAY && (Number(x.yen) || 0) > 0).length;
+      const n = Math.max(0, sets - paid);
+      if (n > 0 && addLedger('カード　12/11の上限の分（' + n + 'セット）', n * cardYen, 'card', REF) === null) return;
+      localStorage.setItem(FIXK, JSON.stringify({ at: Date.now(), n }));
+    } catch (e) {}
+  })();
   show('main');
   renderMain();
   bootData();
