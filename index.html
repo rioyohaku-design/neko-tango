@@ -218,19 +218,13 @@ h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;marg
 .wk{grid-column:1/-1;font-weight:700;color:var(--sub);font-size:14px;margin-top:2px;position:relative}
 .wbal{font-size:clamp(48px,15vw,70px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;position:relative}
 .wbal small{font-size:.42em;margin-left:2px}
-/* ハムコインの記号：「ハ」の下に「ム」をすき間なく重ねて「公」の形にする（読み上げは aria-label の「ハムコイン」） */
-.ym,.hc{font-style:normal}
-.ym{white-space:nowrap}
-.hc{display:inline-block;position:relative;width:.82em;height:1em;vertical-align:-.12em;margin:0 .03em}
-.hc::before,.hc::after{position:absolute;left:50%;font-size:.6em;line-height:1;white-space:nowrap}
-.hc::before{content:"ハ";top:-.03em;transform:translateX(-50%) scaleX(1.36)}
-.hc::after{content:"ム";bottom:.02em;transform:translateX(-50%) scaleX(1.22)}
-/* 記号は0.6倍の字で組むので、まわりの太字より線が細くなる。線を少し足して太さをそろえる */
-.hc::before,.hc::after{-webkit-text-stroke:.05em currentColor}
-/* 取り消した金額の横線は、記号の上にも引く（記号は inline-block なので、数字の line-through が届かない） */
-.log li.void .y .hc,.rcpt.void .ry .hc{background:linear-gradient(currentColor,currentColor) no-repeat 0 50.5%/100% .065em}
+/* ハムコインの単位：数字のすぐうしろに半角カタカナで「ﾊﾑｺｲﾝ」（1ﾊﾑｺｲﾝ＝1円）。数字と単位は行の終わりで分けない */
+.ym,.hcu{font-style:normal;white-space:nowrap}
+/* 大きい金額の字では、単位を小さくする（残高の <small> と同じ大きさ） */
+.plus .hcu,.reward b .hcu,.psYen .hcu,.rcpt .ry .hcu,.gfly .hcu{font-size:.42em;margin-left:2px}
+/* 取り消したレシートでは、小さい単位に数字の横線が通らず下に出るので、単位には単位の横線を引く */
+.rcpt.void .ry .hcu{display:inline-block;text-decoration:line-through}
 .hcintro{display:block;margin-bottom:6px}
-.hcintro .hc{font-size:1.35em}
 .wtoday{grid-column:1/-1;font-weight:700;color:var(--sub);font-size:14px;white-space:nowrap;position:relative;margin-top:6px}
 .wtoday em{font-style:normal;font-weight:900;font-size:18px;color:var(--red)}
 .wintro{line-height:1.6}
@@ -653,13 +647,13 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .nkg-root{--nkg-edge:rgba(24,33,58,.45);--nkg-nc:#a7aec0}
 @media (prefers-color-scheme:dark){.nkg-root{--nkg-edge:rgba(255,255,255,.55);--nkg-nc:#5f6782}}
 /* ハムコインの記号（おさいふと同じ形。おさいふ側の直しを当てる前でも後でも、ここでは同じに見える） */
-.nkg-root .ym,.nkg-root .hc{font-style:normal}
+.nkg-root .ym{font-style:normal}
+/* 単位「ﾊﾑｺｲﾝ」：文の中ではそのままの大きさ。大きな金額のところでは小さくして、数字が主役になるように */
+.nkg-root .nkg-u{font-weight:inherit}
+.nkg-gy .nkg-u,.nkg-py .nkg-u,#nkgBal .nkg-u{font-size:.62em;margin-left:.06em}
+/* ボタンの中の文は1つのかたまりにして、金額が文からはなれて折れないように */
+.nkg-root .nkg-nw{white-space:nowrap}
 .nkg-root .ym{white-space:nowrap}
-.nkg-root .hc{display:inline-block;position:relative;width:.82em;height:1em;vertical-align:-.12em;margin:0 .03em}
-.nkg-root .hc::before,.nkg-root .hc::after{position:absolute;left:50%;font-size:.6em;line-height:1;white-space:nowrap}
-.nkg-root .hc::before{content:"ハ";top:-.03em;transform:translateX(-50%) scaleX(1.36)}
-.nkg-root .hc::after{content:"ム";bottom:.02em;transform:translateX(-50%) scaleX(1.22)}
-.nkg-root .hc::before,.nkg-root .hc::after{-webkit-text-stroke:.05em currentColor}
 :where(.nkg-root) button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 .nkg-root button:active{transform:translateY(2px)}
 .nkg-root button:focus-visible,.nkg-root input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -677,7 +671,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 /* 目標 */
 .nkg-goal{position:relative;display:block;width:100%;text-align:left;background:var(--rule);color:var(--ink);border-radius:16px;padding:12px 14px 14px;margin:10px 0 0}
 .nkg-gh{display:flex;align-items:baseline;gap:10px}
-.nkg-gt{flex:1;font-size:18px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+.nkg-gt{flex:1;font-size:18px;font-weight:900;line-height:1.3;overflow-wrap:anywhere;text-wrap:balance}
 .nkg-gy{font-size:26px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.1}
 .nkg-gd{display:block;font-weight:900;font-size:15px;color:var(--sub);margin-top:2px}
 .nkg-bar{display:flex;align-items:center;gap:8px;margin:10px 0 8px}
@@ -802,11 +796,12 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .nkg-shIn input::placeholder{color:var(--sub);opacity:.75}
 .nkg-amt{display:flex;align-items:center;gap:8px}
 .nkg-amt input{font-size:30px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;min-height:58px}
-.nkg-amt>span{font-size:28px;font-weight:900;flex:none}
+.nkg-amt>span{font-size:18px;font-weight:900;flex:none}
 .nkg-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .nkg-seg button{min-height:50px;border-radius:12px;background:var(--rule);font-weight:900;font-size:15px;padding:0 2px}
 .nkg-seg button[aria-pressed=true]{background:var(--btn);color:#fff}
 .nkg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.nkg-chips4{display:grid;grid-template-columns:1fr 1fr} /* 金額の4つは2つずつ（単位が長いので、3つと1つに分かれないように） */
 .nkg-chips button{min-height:46px;border-radius:12px;background:var(--rule);font-weight:900;padding:0 14px;font-size:15px}
 .nkg-gsel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 4px}
 .nkg-gsel button{min-height:54px;border-radius:14px;background:var(--rule);font-weight:900;font-size:16px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:6px;opacity:.55}
@@ -903,8 +898,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
         <span class="wclasp" aria-hidden="true"><i></i><i></i></span>
         <span class="wname">ねこのおさいふ</span>
         <span class="wk">いま入っているお金</span>
-        <b class="wbal" id="wBal">0<small><i class="hc" role="img" aria-label="ハムコイン"></i></small></b>
-        <span class="wtoday">きょう入った　<em id="wToday">+<i class="ym">0<i class="hc" role="img" aria-label="ハムコイン"></i></i></em></span>
+        <b class="wbal" id="wBal">0<small><i class="hcu">ﾊﾑｺｲﾝ</i></small></b>
+        <span class="wtoday">きょう入った　<em id="wToday">+<i class="ym">0<i class="hcu">ﾊﾑｺｲﾝ</i></i></em></span>
       </div>
       <p class="msg" id="moneyMsg" hidden></p>
       <div class="msg wintro" id="wIntro" hidden></div>
@@ -912,7 +907,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       <div class="givebox" id="giveBox" hidden>
         <p class="sec">おうちの人に渡す</p>
         <label class="gl" for="gYen">いくら渡す？</label>
-        <div class="gamt"><input id="gYen" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" placeholder="0"><span><i class="hc" role="img" aria-label="ハムコイン"></i></span></div>
+        <div class="gamt"><input id="gYen" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" placeholder="0"><span><i class="hcu">ﾊﾑｺｲﾝ</i></span></div>
         <div class="gchips" id="gChips"></div>
         <label class="gl" for="gMemo">なにを買うため？（ひとこと）</label>
         <input id="gMemo" type="text" maxlength="20" autocomplete="off" placeholder="れい：缶バッジ、アクスタ">
@@ -926,7 +921,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       <p class="sec">ほかの宿題<small>その日だけの名前と金額</small></p>
       <div class="once">
         <input id="onceName" type="text" maxlength="20" placeholder="やったこと" aria-label="やったこと">
-        <input id="onceYen" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="公" aria-label="金額（ハムコイン）">
+        <input id="onceYen" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="ﾊﾑｺｲﾝ" aria-label="金額（ハムコイン）">
         <button id="onceAdd">記録</button>
       </div>
       <p class="msg oncemsg" id="onceMsg" hidden></p>
@@ -949,7 +944,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     </div>
   </div>
   <div class="dock" id="payDock" hidden>
-    <p class="paynote" id="payNote" hidden>おさいふが<i class="ym">0<i class="hc" role="img" aria-label="ハムコイン"></i></i>のときは渡せないよ</p>
+    <p class="paynote" id="payNote" hidden>おさいふが<i class="ym">0<i class="hcu">ﾊﾑｺｲﾝ</i></i>のときは渡せないよ</p>
     <button class="btn main" id="payBtn" disabled>おうちの人に渡す</button>
   </div>
   <div class="dock" id="payAsk" hidden></div>
@@ -959,7 +954,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       <div class="psCard">
         <span class="pscat" id="psCat"></span>
         <div class="psHead"><span>ねこのおさいふ</span><span id="psNo"></span></div>
-        <b class="psYen" id="psYen">0<i class="hc" role="img" aria-label="ハムコイン"></i></b>
+        <b class="psYen" id="psYen">0<i class="hcu">ﾊﾑｺｲﾝ</i></b>
         <span class="psMemo" id="psMemo"></span>
         <div class="bc" id="psBc"><span id="psSvg"></span><i class="laser"></i><span class="bcnum" id="psNum"></span></div>
         <span class="pstime" id="psTime"></span>
@@ -1016,7 +1011,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   <div class="bar"><button class="icon" id="doneQuit" aria-label="もどる">×</button></div>
   <div class="scroll">
     <div class="donehead"><span id="doneCat"></span><h2 id="doneTitle">おわり</h2></div>
-    <div class="reward" id="rewardBox" hidden><b id="rewardYen">+<i class="ym">50<i class="hc" role="img" aria-label="ハムコイン"></i></i></b><span id="rewardNote">おこづかいに入れたよ</span></div>
+    <div class="reward" id="rewardBox" hidden><b id="rewardYen">+<i class="ym">50<i class="hcu">ﾊﾑｺｲﾝ</i></i></b><span id="rewardNote">おこづかいに入れたよ</span></div>
     <div class="tally" id="tallyBox"><div class="r"><b id="tOk">0</b><span>正解</span></div><div><b id="tMiss">0</b><span>まちがえた</span></div></div>
     <div class="stamps" id="stampsDone"></div>
     <button class="btn main wide" id="catVidBtn" hidden>ごほうびのねこ動画</button>
@@ -1064,8 +1059,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const yen = n => Number(n || 0).toLocaleString('ja-JP');
-  // ハムコイン（1ハムコイン＝1円）：画面では数字のうしろに記号（ハの下にム＝「公」の形）をつける。数字と記号は行の終わりで分けない
-  const HC = '<i class="hc" role="img" aria-label="ハムコイン"></i>';
+  // ハムコイン（1ﾊﾑｺｲﾝ＝1円）：画面では数字のすぐうしろに半角カタカナの「ﾊﾑｺｲﾝ」をつける。数字と単位は行の終わりで分けない
+  const HC = '<i class="hcu">ﾊﾑｺｲﾝ</i>';
   const ym = n => '<i class="ym">' + yen(n) + HC + '</i>';
   const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   const md = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); };
@@ -2231,11 +2226,11 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       for (const [n, ls] of by) L.push('　' + n + '　' + ls.join('、'));
     } else L.push('■解き直し：なし');
     L.push('■過去問：' + (st.kk.length ? st.kk.join('、') : 'なし'));
-    L.push('■おさいふ（1ハムコイン＝1円）：きょう+' + yen(st.yenDay) + 'ハムコイン（いま' + yen(balance()) + 'ハムコイン）');
+    L.push('■おさいふ（1ﾊﾑｺｲﾝ＝1円）：きょう+' + yen(st.yenDay) + 'ﾊﾑｺｲﾝ（いま' + yen(balance()) + 'ﾊﾑｺｲﾝ）');
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
-    if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + 'ハムコイン（' + x.memo + '）').join('、'));
+    if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + 'ﾊﾑｺｲﾝ（' + x.memo + '）').join('、'));
     const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
-    if (hw.length) L.push('■宿題：' + hw.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + 'ハムコイン）').join('、'));
+    if (hw.length) L.push('■宿題：' + hw.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + 'ﾊﾑｺｲﾝ）').join('、'));
     const w = weakAll();
     if (w.length) {
       const by = {}; for (const c of w) { const t = String(c.tag).split('　')[0]; by[t] = (by[t] || 0) + 1; }
@@ -2691,7 +2686,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   };
   const editRow = p => '<div class="erow"' + (p.id ? ' data-id="' + esc(p.id) + '"' : '') + '>' +
     '<input type="text" maxlength="20" placeholder="やること" value="' + esc(p.name || '') + '" aria-label="やること">' +
-    '<input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="公" value="' + (p.yen === undefined ? '' : esc(p.yen)) + '" aria-label="金額（ハムコイン）">' +
+    '<input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="ﾊﾑｺｲﾝ" value="' + (p.yen === undefined ? '' : esc(p.yen)) + '" aria-label="金額（ハムコイン）">' +
     '<button class="x" aria-label="この行を消す">×</button></div>';
   const openEdit = () => { editing = true; $('editRows').innerHTML = prices.map(editRow).join('') + editRow({}); $('redoYenIn').value = redoYen; $('vidYenIn').value = vidYen; $('tgYenIn').value = tgYen; $('cardYenIn').value = cardYen; $('cardMaxIn').value = cardMax; $('editBox').hidden = false; $('editBtn').hidden = true; };
   const closeEdit = () => { editing = false; $('editBox').hidden = true; $('editBtn').hidden = !ready(); };
@@ -2788,7 +2783,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const renderIntro = () => {
     const on = !ui.wIntro && ready(), hn = !ui.hcIntro && ready();
     $('wIntro').hidden = !(on || hn);
-    if (on || hn) $('wIntro').innerHTML = (hn ? '<span class="hcintro">お金の単位は「ハムコイン」。「' + HC + '」をたてに読むと、ハム！<i class="ym">（1ハムコイン＝1円）</i></span>' : '') +
+    if (on || hn) $('wIntro').innerHTML = (hn ? '<span class="hcintro">お金の単位は「ﾊﾑｺｲﾝ」。<i class="ym">1ﾊﾑｺｲﾝ＝1円だよ。</i></span>' : '') +
       (on ? 'おこづかいが「ねこのおさいふ」になったよ。ほしいものがあるときは、「おうちの人に渡す」でおうちの人に渡してね。' +
       (ledger.some(x => x.paidAt) ? 'これまでにもらったおこづかいは、きろくの「渡した」に「おこづかいをもらった」として入っているよ。' : '') : '') + '<button class="link" id="wIntroOk">わかった</button>';
   };
@@ -2810,7 +2805,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const closeGive = () => { giveOpen = false; pend = null; $('giveBox').hidden = true; $('payDock').hidden = ui.tab !== 'money'; renderMoney(); };
   const giveNext = () => {
     if (!ready() || giving) return;
-    const b = balance(), s = String($('gYen').value).normalize('NFKC').replace(/[,円公\s]/g, '');
+    const b = balance(), s = String($('gYen').value).normalize('NFKC').replace(/ハムコイン|[,円公\s]/g, '');
     const v = /^\d{1,7}$/.test(s) ? Number(s) : NaN, memo = $('gMemo').value.normalize('NFKC').trim().replace(/\s+/g, '　').slice(0, 20);
     if (!(v > 0)) { gm('渡す金額を入れてね。'); $('gYen').focus(); return; }
     if (v > b) { gm('おさいふには' + ym(b) + 'まで入っているよ。'); $('gYen').focus(); return; }
@@ -2888,7 +2883,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     snd('give'); setTimeout(() => meow(2), 1250);
     setTimeout(done, reduced() ? 900 : 2300);
   };
-  const giveText = x => ['【ねこのおさいふ】No.' + x.no, 'おうちの人に' + yen(x.yen) + 'ハムコイン（' + yen(x.yen) + '円）を渡しました。', 'なにを買うため：' + x.memo, wdt(x.at), 'おさいふののこり：' + yen(x.after) + 'ハムコイン'].join('\n');
+  const giveText = x => ['【ねこのおさいふ】No.' + x.no, 'おうちの人に' + yen(x.yen) + 'ﾊﾑｺｲﾝ（' + yen(x.yen) + '円）を渡しました。', 'なにを買うため：' + x.memo, wdt(x.at), 'おさいふののこり：' + yen(x.after) + 'ﾊﾑｺｲﾝ'].join('\n');
   const showReceipt = (id, fresh) => {
     const x = xfers.find(x => x.id === id); if (!x) return;
     const v = !!x.voidAt, lp = !v && !!x.lump;
@@ -4946,8 +4941,9 @@ render(); loop(); tick(); wake();
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = n => String(n).padStart(2, '0');
   const num = n => Math.round(Number(n) || 0).toLocaleString('ja-JP');
-  // ハムコイン（1ハムコイン＝1円）。記号は、おさいふと同じ「ハの下にム」の形（CSSで描く）
-  const COIN = '<i class="hc" role="img" aria-label="ハムコイン"></i>';
+  // ハムコイン（1ハムコイン＝1円）。単位は半角カタカナの文字で、数字のすぐあとにつける（例：550ﾊﾑｺｲﾝ）。
+  // 書き方（クラス名・大きさ）はここと nkg.css の .nkg-u の1か所だけ。おさいふの書き方が決まったら、ここだけ合わせる
+  const COIN = '<span class="nkg-u">ﾊﾑｺｲﾝ</span>';
   const ym = n => '<i class="ym">' + (n < 0 ? '−' : '') + num(Math.abs(n)) + COIN + '</i>';
   // 肉球は本体と同じ形
   const PAW = '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="16" rx="4" ry="5"/><ellipse cx="15.5" cy="9" rx="4" ry="5"/><ellipse cx="24.5" cy="9" rx="4" ry="5"/><ellipse cx="31.5" cy="16" rx="4" ry="5"/></svg>';
@@ -5416,8 +5412,8 @@ render(); loop(); tick(); wake();
       }).join('') + '</div>' + (late ? '' : '<p class="nkg-hint">「ほしい！」をおすと、「' + esc(g ? g.t : gTitle(x)) + '」の目標に入るよ' + (g ? '（いま' + ym(g.y) + '）' : '') + '。いくつ買うかは、目標の紙で決められるよ。</p>' +
         (x.k === 'gd' && o.d > t ? '<p class="nkg-hint">はじまりは' + jd(o.d) + '。売り切れることもあるから、早めにためると安心だよ。</p>' : ''));
     }
-    if (g) h += '<button class="nkg-b nkg-yel" data-goal="' + esc(g.id) + '">この予定の目標を見る（' + ym(g.y) + '）</button>';
-    else if (!late && x.p && !its.length && x.k !== 'bd') h += '<button class="nkg-b nkg-yel" data-want="' + esc(x.id) + '" data-on="' + o.d + '">' + wantLabel(x) + '（' + ym(x.p) + 'を目標にする）</button>' +
+    if (g) h += '<button class="nkg-b nkg-yel" data-goal="' + esc(g.id) + '"><span>この予定の目標を見る<span class="nkg-nw">（' + ym(g.y) + '）</span></span></button>';
+    else if (!late && x.p && !its.length && x.k !== 'bd') h += '<button class="nkg-b nkg-yel" data-want="' + esc(x.id) + '" data-on="' + o.d + '"><span>' + wantLabel(x) + '（' + ym(x.p) + 'を目標にする）</span></button>' +
       '<button class="nkg-link" data-mkgoal="' + esc(x.id) + '" data-on="' + o.d + '">金額や日にちをえらんで目標にする</button>';
     else h += '<button class="nkg-b nkg-main" data-mkgoal="' + esc(x.id) + '" data-on="' + o.d + '">' + (its.length ? 'じぶんで金額を決めて目標にする' : 'この日までにためる目標にする') + '</button>';
     h += '<div class="nkg-acts"><button class="nkg-b nkg-ghost" data-edit="' + esc(x.id) + '">直す</button>' +
@@ -5459,7 +5455,7 @@ render(); loop(); tick(); wake();
     const x = id ? findItem(id) : null;
     const t = clean($('nkgFt').value, TL), who = $('nkgFw') ? clean($('nkgFw').value, 20) : '';
     const d = $('nkgFd').value, e = fk === 'bd' ? '' : $('nkgFe').value;
-    const ps = String($('nkgFp').value).normalize('NFKC').replace(/[,\s\u5186公]/g, ''), n = clean($('nkgFn').value, NL);
+    const ps = String($('nkgFp').value).normalize('NFKC').replace(/ハムコイン|[,\s\u5186公]/g, ''), n = clean($('nkgFn').value, NL);
     const k = x && x.pre ? x.k : fk;
     if (!isYMD(d)) { fm('日にちを入れてね。'); $('nkgFd').focus(); return; }
     if (e && !isYMD(e)) { fm('おわりの日の書き方がちがうよ。'); return; }
@@ -5504,7 +5500,7 @@ render(); loop(); tick(); wake();
     let h = '<h3>' + (g ? '目標を直す' : 'ためる目標をつくる') + '</h3>' +
       '<label class="nkg-fl" for="nkgGt">なにのため？</label><input id="nkgGt" type="text" maxlength="20" autocomplete="off" value="' + esc(tv) + '" placeholder="れい：缶バッジ、アクスタ">' +
       '<label class="nkg-fl" for="nkgGy">いくらためたい？</label><div class="nkg-amt"><input id="nkgGy" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" value="' + esc(yv) + '" placeholder="0"><span>' + COIN + '</span></div>' +
-      '<div class="nkg-chips">' + [500, 1000, 3000, 5000].map(v => '<button data-gyv="' + v + '">' + ym(v) + '</button>').join('') + '</div>' +
+      '<div class="nkg-chips nkg-chips4">' + [500, 1000, 3000, 5000].map(v => '<button data-gyv="' + v + '">' + ym(v) + '</button>').join('') + '</div>' +
       '<label class="nkg-fl" for="nkgGd">いつまでに？</label><input id="nkgGd" type="date" min="' + t + '" value="' + dv + '">';
     if (o && o.e) {
       const c = [];
@@ -5520,7 +5516,7 @@ render(); loop(); tick(); wake();
     goalPreview();
   };
   const readGoalForm = () => {
-    const ys = String($('nkgGy').value).normalize('NFKC').replace(/[,\s\u5186公]/g, '');
+    const ys = String($('nkgGy').value).normalize('NFKC').replace(/ハムコイン|[,\s\u5186公]/g, ''); // 単位の文字は読みとばす（NFKCで ﾊﾑｺｲﾝ→ハムコイン）
     return { t: clean($('nkgGt').value, 20), ys, y: /^\d{1,6}$/.test(ys) ? Number(ys) : 0, d: $('nkgGd').value };
   };
   const goalPreview = () => {
@@ -5842,6 +5838,9 @@ render(); loop(); tick(); wake();
     // 目標が別のタブで変わったら読み直す。おさいふが別のタブで変わったときも出し直す（本体が先に読み直した残高を読むだけ）
     window.addEventListener('storage', e => { if (e.key === KEY) { load(); refresh(); } else if (e.key === 'tangocho-money-v1') later(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    // おさいふのタブを開いたとき・ページが戻ってきたとき（iPhoneの「戻る」など）にも、目標のカードを描きなおす
+    document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.tabs [data-tab="money"]'); if (t) later(); });
+    window.addEventListener('pageshow', later);
     refresh();
   };
   window.NekoGoal = { refresh, open: tab => openSc(tab || 'cal') };
