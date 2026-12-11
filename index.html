@@ -943,7 +943,12 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .pgStreak .paw{width:22px;height:22px;fill:var(--pink);flex:none}
 /* きょう */
 .pgToday{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
-.pgT{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.3}
+.pgT{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-height:44px;padding:8px 1px 7px;border-radius:14px;background:var(--soft);font-size:12px;font-weight:700;color:var(--softink);line-height:1.3}
+.pgT:active{transform:translateY(2px)}
+.pgT:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pgTc{display:block;opacity:.85}
+.pgTc em{font-style:normal;font-weight:900;margin-left:2px}
+.pgT.pop i{animation:pgStamp .55s cubic-bezier(.3,.7,.3,1.3) .3s both}
 .pgT i{width:50px;height:50px;border-radius:50%;border:2px dashed var(--sub);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:28px;line-height:1;color:var(--red)}
 .pgT.on i{border:3.5px solid var(--red)}
 .pgT b{color:var(--ink);font-size:14px;font-weight:900;white-space:nowrap}
@@ -1012,7 +1017,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .pgSend{min-height:58px;border-radius:18px;background:#ffd54a;color:#18213a;font-weight:900;font-size:19px;box-shadow:0 4px 0 var(--deep);width:100%}
 .pgSend:active{transform:translateY(2px)}
 .pgNote{margin:-4px 0 6px;font-size:13px;opacity:.85;line-height:1.6;text-wrap:pretty}
-@media (prefers-reduced-motion:reduce){.pgC.now::after{animation:none}.pgSc .pgScH i{transition:none}}
+@media (prefers-reduced-motion:reduce){.pgC.now::after,.pgT.pop i{animation:none}.pgSc .pgScH i{transition:none}}
 </style>
 </head>
 <body>
@@ -2347,7 +2352,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
   // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
-  window.__nekoProg = () => ({ D, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport });
+  window.__nekoProg = () => ({ D, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -6259,6 +6264,8 @@ const build = () => {
     if (e.target.closest('#pgX')) { closePg(); return; }
     const sc = e.target.closest('[data-pgsc]');
     if (sc) { const i = sc.dataset.pgsc; openSc.which = openSc.which === i ? null : i; renderPg(); const b = root.querySelector('[data-pgsc="' + i + '"]'); if (b) b.focus({ preventScroll: true }); return; }
+    const jb = e.target.closest('[data-pgjump]');
+    if (jb) { jump(jb.dataset.pgjump); return; }
     if (e.target.closest('#pgSend')) { const s = snap(); if (s && typeof s.openReport === 'function') s.openReport(); }
   });
 };
@@ -6287,13 +6294,15 @@ const renderPg = (first) => {
     (img ? '<img class="cat photo" src="' + escP(img.getAttribute('src')) + '" alt="" draggable="false">' : '') +
     (st >= 2 ? '<span class="pgStreak">' + PAWP + st + '日つづけてるよ</span>' : '') + '</div>';
   // きょう
-  const chip = (on, label, cap, goal) => '<span class="pgT' + (on ? ' on' : '') + (goal && !on ? ' goal' : '') + '"><i aria-hidden="true">' + (on ? '○' : '') + '</i><b>' + label + '</b>' + cap + '</span>';
+  // 4つの丸はボタン：押すと全画面を閉じて、そこへ飛ぶ（過去問・解き直し・カードはタブ、計算はそのまま始める）
+  const chip = (jump, on, label, cap, aria, goal) => '<button type="button" class="pgT' + (on ? ' on' : '') + (goal && !on ? ' goal' : '') + '" data-pgjump="' + jump + '" aria-label="' + escP(aria) + '"><i aria-hidden="true">' + (on ? '○' : '') + '</i><b>' + label + '</b><span class="pgTc">' + cap + '<em aria-hidden="true">›</em></span></button>';
+  const rdT = [rd.today ? rd.today + '問' : '', rd.vtoday ? '動画' + rd.vtoday + '本' : ''].filter(Boolean), cN = s.CALC_N || 5;
   const now = new Date();
   h += '<div class="pgBox"><h3>きょう<small>' + (now.getMonth() + 1) + '月' + now.getDate() + '日（' + WDP[now.getDay()] + '）</small></h3><div class="pgToday">' +
-    chip(ex.today > 0, '過去問', ex.today ? ex.today + '教科' : '毎日1つ', true) +
-    chip(rd.today + rd.vtoday > 0, '解き直し', rd.today || rd.vtoday ? [rd.today ? rd.today + '問' : '', rd.vtoday ? '動画' + rd.vtoday + '本' : ''].filter(Boolean).join('<br>') : 'まだ') +
-    chip(td.cards > 0, 'カード', td.cards ? td.cards + 'セット' : 'まだ') +
-    chip(td.calc > 0, '計算', td.calc ? td.calc + '回' : 'まだ') + '</div></div>';
+    chip('kk', ex.today > 0, '過去問', ex.today ? ex.today + '教科' : '毎日1つ', '過去問のタブを開く。きょうの過去問は' + (ex.today ? ex.today + '教科やった' : 'まだ'), true) +
+    chip('redo', rdT.length > 0, '解き直し', rdT.length ? rdT.join('<br>') : 'まだ', '解き直しのタブを開く。きょうは' + (rdT.length ? rdT.join('と') : 'まだ')) +
+    chip('cards', td.cards > 0, 'カード', td.cards ? td.cards + 'セット' : 'まだ', 'カードのタブを開く。きょうは' + (td.cards ? td.cards + 'セットやった' : 'まだ')) +
+    chip('calc', td.calc > 0, '計算', td.calc ? td.calc + '回' : '逆算' + cN + '問', '計算と逆算を始める（' + cN + '問）。きょうは' + (td.calc ? td.calc + '回やった' : 'まだ')) + '</div></div>';
   // 過去問のマス
   if (ex.schools.length) {
     const top = ex.schools[0];
@@ -6350,14 +6359,42 @@ const openPg = () => {
   root.hidden = false; root.scrollTop = 0;
   try { $p('pgX').focus({ preventScroll: true }); } catch (e) {}
 };
-const closePg = () => {
+const closePg = noFocus => {
   if (!root || root.hidden) return;
   root.hidden = true;
   refreshBar();
+  if (noFocus === true) return;   // 丸から飛ぶとき：フォーカスは飛んだ先に置く
   const to = back && back !== document.body && document.contains(back) ? back : $p('pgGo');
   if (to && to.focus && !to.hidden) try { to.focus({ preventScroll: true }); } catch (e) {}
 };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && root && !root.hidden && (!$p('sheet') || $p('sheet').hidden)) closePg(); });
+
+/* ---------- きょうの丸から飛ぶ ---------- */
+const TABJ = { kk: 'log', redo: 'redo', cards: 'cards' };
+let calcBack = null;   // 計算を全画面から始めたとき、始める前のきょうの回数。#main にもどったら全画面を開き直す
+const jump = w => {
+  const s = snap(); if (!s) return;
+  if (w === 'calc') {
+    if (typeof s.startCalc !== 'function') return;
+    calcBack = todayOf(s).calc;
+    closePg(true);
+    s.startCalc();   // 本体の「計算と逆算」（#mCalc）を押したときと同じ
+    return;
+  }
+  const t = TABJ[w]; if (!t || typeof s.setTab !== 'function') return;
+  closePg(true);
+  s.setTab(t);   // カードはタブを開くだけ（始めない）。一番上の「きょうのメニュー」が見える位置
+  if (t === 'cards') { const m = document.querySelector('#pCards .today'); if (m && m.scrollIntoView) m.scrollIntoView({ block: 'nearest' }); }
+  const tb = document.querySelector('#main .tabs [aria-selected="true"]');
+  if (tb) try { tb.focus({ preventScroll: true }); } catch (e) {}
+};
+const backFromCalc = () => {
+  if (calcBack === null || !$p('main') || $p('main').hidden) return;
+  const n0 = calcBack; calcBack = null;
+  const s = snap(); if (!s) return;
+  openPg();
+  if (todayOf(s).calc > n0 && root) { const c = root.querySelector('[data-pgjump="calc"]'); if (c) c.classList.add('pop'); }
+};
 
 /* ---------- おうちの人に送る文に足す数行（本体の reportText が「これまでに終わったもの」の前で読む） ---------- */
 window.__nekoProgText = () => {
@@ -6378,7 +6415,7 @@ window.__nekoProgText = () => {
 
 /* ---------- いつ描き直すか：パネルの書きかえ・タブの切りかえ・#main の表示 ---------- */
 makeBar();
-const mo = new MutationObserver(later);
+const mo = new MutationObserver(() => { later(); backFromCalc(); });
 for (const id of ['pRedo', 'pCards', 'pLog', 'pLock', 'pLoading']) { const el = $p(id); if (el) mo.observe(el, { childList: true, attributes: true, attributeFilter: ['hidden'] }); }
 if ($p('main')) mo.observe($p('main'), { attributes: true, attributeFilter: ['hidden'] });
 const tabsEl = document.querySelector('#main .tabs');
