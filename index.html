@@ -476,6 +476,16 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .item.r2 .st{background:#fff3c4;color:#8a3a00}
 .r2box .item .il{flex:1;white-space:normal}
 .r2box .item .il small{display:block;font-size:12.5px;font-weight:700;opacity:.8;margin-top:1px}
+.r2def{margin:0 0 10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:700;font-size:14px;line-height:1.6}
+.r2def b{color:#ffe27a}
+.r2now{margin:2px 0 8px;font-weight:900;font-size:17px;line-height:1.5}
+.r2steps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:3px;font-weight:700;font-size:15px;line-height:1.5}
+.r2steps li{display:flex;gap:4px}
+.r2steps li b{flex:none;color:#ffe27a}
+.r2sub{margin:12px 0 6px;font-weight:800;font-size:13px;opacity:.85}
+.item .st.r2s{white-space:normal;text-align:center;line-height:1.3;padding:3px 8px}
+.r2def2{margin:10px 0 0}
+.r2def .k,.r2now .k,.r2steps .k,.r2lead .k,#pRedo>.sec small .k{display:inline-block}
 .r2where{margin:0 0 6px;font-weight:900;font-size:14px;color:var(--sub)}
 .r2where small{margin-left:6px;font-weight:700}
 .r2q{margin:0;font-weight:700;font-size:18px;line-height:1.7}
@@ -1129,6 +1139,29 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .pgUseCat span{position:relative;flex:1;background:var(--soft);color:var(--softink);border-radius:14px;padding:9px 12px;font-size:14px;font-weight:900;line-height:1.5}
 .pgUseCat span::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:var(--soft)}
 </style>
+<style id="memoCss">
+/* ---------- 指で書けるメモ（memoJs の NekoMemo）。名前は nmemo- で始める。今は計算と逆算の画面にだけ付けている ---------- */
+.nmemo-btn{flex:none;min-width:66px;min-height:52px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font-weight:900;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nmemo-btn b{display:flex;align-items:center;gap:3px;font-size:16px;font-weight:900}
+.nmemo-btn svg{width:17px;height:17px;flex:none}
+.nmemo-btn small{font-size:10.5px;font-weight:700;opacity:.92;white-space:nowrap}
+.nmemo-btn[aria-pressed=true]{background:#fff;color:#1d3cb4}
+.nmemo-btn:active,.nmemo-tl:active{transform:translateY(2px)}
+.nmemo-row>:first-child{margin-left:auto;flex-shrink:0}
+.nmemo-row>.nmemo-btn{margin-left:auto}
+.nmemo-tools{display:flex;gap:6px;flex:none;margin-left:auto}
+.nmemo-tl{min-width:48px;min-height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 6px;font-weight:900;font-size:10.5px;line-height:1.1;white-space:nowrap;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nmemo-tl svg{width:20px;height:20px;flex:none}
+.nmemo-tl:disabled{opacity:.4}
+.nmemo-card{position:relative}
+.nmemo-card.nmemo-fill{flex:1 0 auto}
+.nmemo-card.nmemo-on{outline:3px solid rgba(31,79,216,.4);outline-offset:-3px}
+.nmemo-card>.nmemo-tools{position:absolute;right:6px;bottom:6px;z-index:2}
+.nmemo-card>.nmemo-tools .nmemo-tl{background:var(--ink);color:var(--paper)}
+.nmemo-cv{--nmemo-ink:#1f4fd8;position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;display:block;border-radius:inherit;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:crosshair}
+.nmemo-cv.nmemo-rest{pointer-events:none;cursor:default}
+@media (prefers-color-scheme:dark){.nmemo-cv{--nmemo-ink:#8fd3ff}.nmemo-card.nmemo-on{outline-color:rgba(143,211,255,.45)}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1315,7 +1348,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     </div>
     <div id="cFb"></div>
   </div>
-  <div class="cheer"><span id="calcCat"></span><span class="bubble" id="cBubble">紙に書いて計算してから、答えを入れてね</span></div>
+  <div class="cheer"><span id="calcCat"></span><span class="bubble" id="cBubble">紙に書いて計算してから、答えを入れてね</span><button class="nmemo-btn" id="cMemo" type="button" aria-pressed="false" aria-label="メモ。紙がないときは、メモに書いてもいいよ"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.7 18.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>メモ</b><small>紙がないとき</small></button></div>
   <div class="dock" id="cKeysDock"><div class="keys" id="cKeys">
     <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="del" aria-label="1文字けす">⌫</button>
     <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="/" aria-label="分の（分数）">分の<small>分数</small></button>
@@ -1670,21 +1703,22 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const groups = redoGroups();
     if (!groups.length) { $('pRedo').innerHTML = '<p class="msg">解き直しはまだありません。</p>'; return; }
     const y2 = redo2Now();
-    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + ym(redoYen - y2 + vidYen) + '</b>' + (y2 ? '。つぎの日に白紙でもう一度できたら<b>+' + ym(y2) + '</b>' : '') + '</p>' + blankBoxH();
+    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + ym(redoYen - y2 + vidYen) + '</b>' + (y2 ? '。つぎの日から、白紙でもう一度できたら<b>+' + ym(y2) + '</b>' : '') + '</p>' + blankBoxH();
+    const bp = blankInfo().plan;
     const itemBtn = it => {
-      const p = redoP[it.id] || {};
-      const st = p.d && p.d2 ? '◎ 卒業' : r2Wait(p) ? '○ 白紙まち' : p.d ? '○ できた' : p.w ? 'カードだけ' : it.vid && Number(p.pos) > 1 ? '動画とちゅう' : (it.vid ? '動画→カード' : 'カード');
-      return '<button class="item' + (p.d ? ' done' : '') + '" data-item="' + esc(it.id) + '"><span class="il">' + esc(it.label) + '</span><span class="it">' + esc(it.title || (it.card && it.card.q ? String(it.card.q).slice(0, 26) + '…' : '')) + '</span><span class="st">' + st + '</span></button>';
+      const p = redoP[it.id] || {}, w = !p.d2 && bp[it.id];
+      const st = p.d && p.d2 ? '◎ 卒業' : w ? R2ST[w] : r2Wait(p) ? R2ST.seq : p.d ? '○ できた' : p.w ? 'カードだけ' : it.vid && Number(p.pos) > 1 ? '動画とちゅう' : (it.vid ? '動画→カード' : 'カード');
+      return '<button class="item' + (w === 'now' ? ' r2' : p.d ? ' done' : '') + '" ' + (w === 'now' ? 'data-blank' : 'data-item') + '="' + esc(it.id) + '"><span class="il">' + esc(it.label) + '</span><span class="it">' + esc(it.title || (it.card && it.card.q ? String(it.card.q).slice(0, 26) + '…' : '')) + '</span><span class="st' + (w ? ' r2s' : '') + '">' + st + '</span></button>';
     };
     let fin = '', finN = 0, body = '';
     for (const g of groups) {
       const n = g.items.length, done = g.items.filter(it => redoP[it.id] && redoP[it.id].d), dn = done.length;
-      body += '<p class="sec" id="g-' + esc(g.school + g.subject + g.year + g.round) + '">' + esc(examName(g)) + '<small>' + esc(g.school) + '　' + dn + '／' + n + '</small></p>';
+      body += '<p class="sec" id="g-' + esc(g.school + g.subject + g.year + g.round) + '">' + esc(examName(g)) + '<small>' + esc(g.school) + '　<span class="k">' + dn + '／' + n + '</span></small></p>';
       const left = g.items.filter(it => !(redoP[it.id] && redoP[it.id].d));
-      body += left.length ? '<div class="items">' + left.map(itemBtn).join('') + '</div>' : '<p class="alldone">ぜんぶおわった！</p>';
+      body += left.length ? '<div class="items">' + left.map(itemBtn).join('') + '</div>' : '<p class="alldone">' + (g.items.some(it => bp[it.id]) ? '動画とカードは、' : '') + 'ぜんぶおわった！</p>';
       if (dn) { fin += '<p class="sec">' + esc(examName(g)) + '</p><div class="items">' + done.map(itemBtn).join('') + '</div>'; finN += dn; }
     }
-    if (finN) h += '<details class="donebox"><summary>おわった問題（' + finN + '）</summary>' + fin + '</details>';
+    if (finN) h += '<details class="donebox"><summary>動画とカードがおわった問題（' + finN + '）</summary>' + fin + '</details>';
     $('pRedo').innerHTML = h + body;
   };
 
@@ -1782,19 +1816,41 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const due = wait.filter(x => { const p = redoP[x.it.id]; return dayStart(p.d) < t0 && !(p.a2 && dayStart(p.a2) === t0); })
       .sort((a, b) => redoP[a.it.id].d - redoP[b.it.id].d);
     const room = Math.max(0, R2_DAY - tried.length);
-    return { wait, due, today: due.slice(0, room), tried, later: wait.filter(x => dayStart(redoP[x.it.id].d) >= t0).length };
+    // いつ白紙で出すか。now＝きょう出ている、tmr＝あした出る、seq＝1日3問のじゅんばんで、あしたより先かもしれない。
+    // あしたの3問は、そのとき残っている中の古い3問。きょうの分をやらなくても出る分だけを tmr にする（うそにならないように）
+    const today = due.slice(0, room), plan = {}, q = wait.slice().sort((a, b) => redoP[a.it.id].d - redoP[b.it.id].d);
+    today.forEach(x => { plan[x.it.id] = 'now'; });
+    q.forEach((x, k) => { if (!plan[x.it.id]) plan[x.it.id] = k < R2_DAY ? 'tmr' : 'seq'; });
+    return { wait, due, today, tried, later: wait.filter(x => dayStart(redoP[x.it.id].d) >= t0).length, plan, tmrN: Math.min(R2_DAY, q.length) };
+  };
+  // 子どもに見せる状態の言い方（「白紙まち」とは書かない）
+  const R2ST = { now: 'きょう<br>白紙で', tmr: 'あした<br>白紙で', seq: 'じゅんばんに<br>白紙で' };
+  const R2TX = { now: 'きょう白紙で', tmr: 'あした白紙で', seq: 'じゅんばんに白紙で' };
+  const r2Cnt = (xs, bare) => {
+    const bp = blankInfo().plan, n = {};
+    xs.forEach(x => { const k = bp[x.it.id] || 'seq'; n[k] = (n[k] || 0) + 1; });
+    const ks = ['now', 'tmr', 'seq'].filter(k => n[k]);
+    return bare && ks.length === 1 ? R2TX[ks[0]] : ks.map(k => R2TX[k] + n[k] + '問').join('・');
   };
   const blankBoxH = () => {
     const bi = blankInfo();
     if (!bi.wait.length && !bi.tried.length) return '';
-    const btn = (x, st, attr) => '<button class="item' + (attr ? ' r2' : ' done') + '" ' + (attr || 'data-item="' + esc(x.it.id) + '"') + '><span class="il">' + esc(x.it.label) + '<small>' + esc(examName(x.g)) + '</small></span><span class="st">' + st + '</span></button>';
+    const btn = (x, st, attr) => '<button class="item' + (attr ? ' r2' : ' done') + '" ' + (attr || 'data-item="' + esc(x.it.id) + '"') + '><span class="il">' + esc(x.it.label) + '<small>' + esc(examName(x.g)) + '</small></span><span class="st r2s">' + st + '</span></button>';
+    const kp = (...a) => a.map(s => '<span class="k">' + s + '</span>').join('');   // 折れるのは、ことばの区切りだけ（「1日3問」を「1」と「日3問」に分けない）
+    // きょうやる問題があるときは、やること①②③と問題のボタンを先に出す（幅320でも、タブを開いた最初の画面にボタンが入るように）。「白紙で」の意味は、ボタンのすぐ下
+    const def = '<p class="r2def">' + kp('<b>白紙で</b>＝', '動画もカードも見ないで、', '何も書いていない紙に、', 'はじめから解くこと') + '</p>';
     let h = '<div class="r2box"><p class="sec">白紙でもう一度<small>できたら卒業</small></p>';
-    if (bi.today.length) h += '<p class="r2lead">前の日までに解き直した問題を、動画もヒントもなしで、紙にはじめから解いてね。</p><div class="items">' + bi.today.map(x => btn(x, '白紙で', 'data-blank="' + esc(x.it.id) + '"')).join('') + '</div>';
-    const rest = bi.due.length - bi.today.length;
-    h += '<p class="r2lead">' + (rest > 0 ? (bi.today.length ? 'のこり' : 'きょうの白紙は、ここまで。のこり') + rest + '問は、またあした（1日' + R2_DAY + '問まで）。' : !bi.today.length ? (bi.tried.length ? 'きょうの白紙は、おわり。' : '') + (bi.later ? 'きょう解き直した' + bi.later + '問は、あしたからここに出るよ。' : '') : '') + '</p>';
-    if (bi.tried.length) h += '<div class="items">' + bi.tried.map(x => btn(x, redoP[x.it.id].d2 ? '◎ 卒業' : 'あしたまた')).join('') + '</div>';
+    if (bi.today.length) h += '<p class="r2now">きょうやる白紙：' + bi.today.length + '問</p>' +
+      '<ol class="r2steps"><li><b>①</b><span>紙とえんぴつを出す</span></li><li><b>②</b><span>' + kp('下のボタンで', '問題を見る') + '</span></li><li><b>③</b><span>' + kp('何も見ないで解いて、', '答え合わせ') + '</span></li></ol>' +
+      '<div class="items">' + bi.today.map(x => btn(x, R2ST.now, 'data-blank="' + esc(x.it.id) + '"')).join('') + '</div>' + def.replace('r2def', 'r2def r2def2');
+    else h += def + '<p class="r2now">' + (bi.tried.length ? kp('きょうの白紙は、', 'おわり！') : kp('きょうは、', '白紙でやることはないよ。')) + '</p>';
+    if (bi.tried.length) h += '<p class="r2sub">きょうやった白紙</p><div class="items">' + bi.tried.map(x => btn(x, redoP[x.it.id].d2 ? '◎ 卒業' : R2ST[bi.plan[x.it.id]] || R2ST.seq)).join('') + '</div>';
+    const rest = bi.wait.filter(x => bi.plan[x.it.id] !== 'now').length, tm = new Date(dayStart(Date.now()) + 36 * 3600e3);
+    if (!bi.today.length && bi.wait.length) h += '<p class="r2lead">' + kp('つぎは、', 'あした（' + (tm.getMonth() + 1) + '月' + tm.getDate() + '日）。', bi.tmrN + '問出るよ。') + '</p>';
+    else if (rest) h += '<p class="r2lead">' + kp('このあと白紙でやる問題は、', 'あと' + rest + '問。', '1日' + R2_DAY + '問ずつ、', '古いものから出るよ。') + '</p>';
     return h + '</div>';
   };
+  window.__nekoBlank = () => r2Cnt(blankInfo().wait);   // 「どこまでやった？」の送る文が使う（白紙でやる問題を、いつ出るかで数える）
   // 数字だけの答え（単位つきもふくむ）なら { v, unit }。「26通り」は 26 と「通り」。比・時こく・答えが2つ以上のものは null
   const r2Num = a => {
     const t = String(a == null ? '' : a).trim().replace(/[\s　]+/g, '');
@@ -1873,7 +1929,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       const p = redoP[it.id] || {};
       res.innerHTML += state === 'pass'
         ? '<p class="r2res">◎ 卒業！</p>' + (r2.got ? '<p class="r2got">+' + ym(r2.got) + '</p>' : '') + '<p class="r2note">' + (r2.got ? 'おこづかいに入れたよ。' : '') + 'この問題は、もう白紙でも解けるね。</p>'
-        : '<p class="r2res">きょうは、ここまで</p><p class="r2note">' + (r2.saveNg ? 'おこづかいの記録ができませんでした。もう一度やると入ります。' : 'あしたもう一度出すよ。' + (it.vid ? '動画で、とき方をもう一度見ておこう。' : 'カードで、とき方をおさらいしておこう。')) + '</p>';
+        : '<p class="r2res">きょうは、ここまで</p><p class="r2note">' + (r2.saveNg ? 'おこづかいの記録ができませんでした。もう一度やると入ります。' : (blankInfo().plan[it.id] === 'seq' ? 'じゅんばんがきたら、もう一度出すよ。' : 'あしたもう一度出すよ。') + (it.vid ? '動画で、とき方をもう一度見ておこう。' : 'カードで、とき方をおさらいしておこう。')) + '</p>';
       $('r2Vid').hidden = state !== 'fail' || r2.saveNg;
       $('r2Vid').textContent = it.vid ? '動画をもう一度見る' : 'カードでおさらい';
       r2Docks('r2EndDock');
@@ -1920,7 +1976,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     r2.state = ok ? 'pass' : 'fail';
     r2Draw();
     if (ok) { r2Say(pick(['卒業！すごいにゃ！', 'かんぺき！', 'てんさい！']), 'love', true); snd('done'); meow(3); catRain(36); }
-    else { snd('miss'); r2Say(r2.saveNg ? 'もう一度やってね' : 'だいじょうぶ。あしたもう一度！', 'think', true); }
+    else { snd('miss'); r2Say(r2.saveNg ? 'もう一度やってね' : (blankInfo().plan[id] === 'seq' ? 'だいじょうぶ。またやろう！' : 'だいじょうぶ。あしたもう一度！'), 'think', true); }
     $('r2Scroll').scrollTop = $('r2Scroll').scrollHeight;
   };
   const leaveBlank = () => { r2 = null; show('main'); renderMain(); };
@@ -2275,7 +2331,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       $('rewardBox').hidden = false;
       $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
       $('rewardNote').textContent = (got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした。もう一度やると入ります' : (p.y ? 'この問題のおこづかいは、もう入っているよ' : 'よくがんばったね')) +
-        (just && r2Wait(p) ? '\nあした白紙でもう一度できたら' + (p.r2 ? '+' + yen(p.r2) + 'ﾊﾑｺｲﾝ' : '卒業') : '');
+        (just && r2Wait(p) ? (blankInfo().plan[it.id] === 'tmr' ? '\nあした白紙でもう一度できたら' : '\n白紙でもう一度できたら') + (p.r2 ? '+' + yen(p.r2) + 'ﾊﾑｺｲﾝ' : '卒業') +
+          (blankInfo().plan[it.id] === 'tmr' ? '' : '\n（白紙は、1日' + R2_DAY + '問ずつ出るよ）') : '');
       $('tallyBox').hidden = true;
       const ansT = it.card && KANA1.test(String(it.answer || '').trim()) ? backOf(Object.assign({}, it.card, { a: it.answer })) : it.answer;
       $('missList').innerHTML = it.answer ? '<li><b>' + esc(g.subject + '　' + it.label) + 'の答え</b>' + esc(ansT) + '</li>' : '';
@@ -2708,7 +2765,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       L.push('■解き直し：' + st.redo.length + '問');
       for (const [n, ls] of by) L.push('　' + n + '　' + ls.join('、'));
     } else L.push('■解き直し：なし');
-    if (st.b2.length || st.b2x.length) L.push('■白紙でもう一度：' + (st.b2.length ? 'できた' + st.b2.length + '問（' + st.b2.map(x => x.g.subject + x.it.label).join('、') + '）' : '') + (st.b2x.length ? (st.b2.length ? '・' : '') + 'あしたもう一度' + st.b2x.length + '問' : ''));
+    if (st.b2.length || st.b2x.length) L.push('■白紙でもう一度：' + (st.b2.length ? 'できた' + st.b2.length + '問（' + st.b2.map(x => x.g.subject + x.it.label).join('、') + '）' : '') + (st.b2x.length ? (st.b2.length ? '・' : '') + 'もう一度' + st.b2x.length + '問（' + r2Cnt(st.b2x, true) + '）' : ''));
     L.push('■過去問：' + (st.kk.length ? st.kk.join('、') : 'なし'));
     L.push('■おさいふ（1ﾊﾑｺｲﾝ＝1円）：きょう+' + yen(st.yenDay) + 'ﾊﾑｺｲﾝ（いま' + yen(balance()) + 'ﾊﾑｺｲﾝ）');
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
@@ -7693,7 +7750,7 @@ window.__nekoProgText = () => {
     L.push('■この2週間で過去問をやった日：' + cal.filter(c => c.kk).length + '日');
   }
   if (rd.n) L.push('■解き直し：' + rd.dn + '／' + rd.n + '問' + (rd.n > rd.dn ? '（のこり' + (rd.n - rd.dn) + '問）' : '（ぜんぶおわり）'));
-  if (rd.bdn || rd.bw) L.push('■白紙でできた：' + rd.bdn + '問' + (rd.bw ? '（白紙まち' + rd.bw + '問）' : ''));
+  if (rd.bdn || rd.bw) L.push('■白紙でできた：' + rd.bdn + '問' + (rd.bw ? '（' + (window.__nekoBlank ? window.__nekoBlank() : 'これから白紙で' + rd.bw + '問') + '）' : ''));
   if (rd.vn) L.push('■解説動画：' + rd.vdn + '／' + rd.vn + '本');
   if (cd.n) L.push('■カード：○になった' + cd.ok + '枚・苦手' + cd.ng + '枚・まだ' + cd.fresh + '枚（ぜんぶで' + cd.n + '枚）');
   return L.length > 1 ? use + '\n\n' + L.join('\n') : use;
@@ -7710,6 +7767,168 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) late
 refreshBar();
 window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
 }
+</script>
+<script id="memoJs">
+/* 指で書けるメモ（NekoMemo）。NekoMemo.attach({...}) で、ほかの画面にも付けられる。今は計算と逆算の画面にだけ付けている。
+   書いたものは、この画面を開いているあいだだけ持つ。端末の保存場所には書かない。外へも送らない。
+   attach に渡すもの：
+     card          書ける紙にする箱。この上に、すき通した canvas を重ねる（問題は見えたまま）
+     button        メモを出す・とじるボタン
+     toolsBefore   「もどす」「ぜんぶけす」を置く場所（この要素の前）。なければ箱の右下
+     hideWhileOpen メモを出しているあいだ、かくしておくもの
+     clearOn       この中身が入れかわったら、メモを白にもどす（次の問題）
+     restOn        これが出ているあいだは書くのを休み、下の画面を指で動かせるようにする（書いたものは残す）
+     view          これがかくれたら、メモを白にもどす（画面を出たとき） */
+(() => {
+  'use strict';
+  const IC = {
+    pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.7 18.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+    undo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5L4 9l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    clear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9.5 3.5h5M6.5 6.5l1 13.5h9l1-13.5M10.3 10.5v6M13.7 10.5v6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const attach = o => {
+    const card = o.card, btn = o.button, LW = 3.2;
+    const cv = document.createElement('canvas');
+    cv.className = 'nmemo-cv'; cv.hidden = true;
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'メモ（指で書けるところ）');
+    card.classList.add('nmemo-card'); card.appendChild(cv);
+    const tools = document.createElement('div');
+    tools.className = 'nmemo-tools'; tools.hidden = true;
+    tools.innerHTML = '<button type="button" class="nmemo-tl" data-nm="undo" aria-label="1画もどす">' + IC.undo + 'もどす</button>'
+      + '<button type="button" class="nmemo-tl" data-nm="clear" aria-label="ぜんぶけす">' + IC.clear + 'ぜんぶけす</button>';
+    if (o.toolsBefore) o.toolsBefore.parentNode.insertBefore(tools, o.toolsBefore); else card.appendChild(tools);
+    if (btn.parentNode) btn.parentNode.classList.add('nmemo-row');
+    const bUndo = tools.firstChild, bClear = tools.lastChild, ctx = cv.getContext('2d');
+    const hideEls = (o.hideWhileOpen || []).filter(Boolean), pts = new Map();
+    // S：書いた順の画（{p:[x,y,x,y…]}）と「ぜんぶけす」の印（{c:1}）。もどすは1つずつ取る（ぜんぶけすも、もどせる）
+    let open = false, rest = false, S = [], cur = null, mode = 0, did = null, t0 = 0, rect = null, lastY = 0, sc = null, hid0 = [], cw = 0, ch = 0, dpr = 0;
+    const shown = () => { let i = S.length; while (i-- > 0) if (S[i].c) break; return S.slice(i + 1); };
+    const fit = () => {
+      const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      if (r.width === cw && r.height === ch && d === dpr) return;
+      cw = r.width; ch = r.height; dpr = d;
+      cv.width = Math.max(1, Math.round(cw * d)); cv.height = Math.max(1, Math.round(ch * d));
+    };
+    const pen = () => {
+      ctx.setTransform(dpr || 1, 0, 0, dpr || 1, 0, 0);
+      ctx.lineWidth = LW; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = ctx.fillStyle = getComputedStyle(cv).getPropertyValue('--nmemo-ink').trim() || '#1f4fd8';
+    };
+    const dot = (x, y) => { ctx.beginPath(); ctx.arc(x, y, LW / 2, 0, Math.PI * 2); ctx.fill(); };
+    // k番目の点までの1こま（となりの点の間の中点をつなぐ曲線）。書いている最中も、あとで描き直すときも同じ線になる
+    const seg = (p, k) => {
+      const ax = p[2 * k - 2], ay = p[2 * k - 1], bx = p[2 * k], by = p[2 * k + 1];
+      ctx.beginPath();
+      if (k === 1) { ctx.moveTo(ax, ay); ctx.lineTo((ax + bx) / 2, (ay + by) / 2); }
+      else { const zx = p[2 * k - 4], zy = p[2 * k - 3]; ctx.moveTo((zx + ax) / 2, (zy + ay) / 2); ctx.quadraticCurveTo(ax, ay, (ax + bx) / 2, (ay + by) / 2); }
+      ctx.stroke();
+    };
+    const tail = p => {
+      const n = p.length / 2; if (n < 2) return;
+      const ax = p[2 * n - 4], ay = p[2 * n - 3], bx = p[2 * n - 2], by = p[2 * n - 1];
+      ctx.beginPath(); ctx.moveTo((ax + bx) / 2, (ay + by) / 2); ctx.lineTo(bx, by); ctx.stroke();
+    };
+    const whole = p => { dot(p[0], p[1]); for (let k = 1; k < p.length / 2; k++) seg(p, k); tail(p); };
+    const paint = () => {
+      if (!open) return;
+      fit(); pen(); ctx.clearRect(0, 0, cw, ch);
+      for (const s of shown()) whole(s.p);
+    };
+    const upd = () => { bUndo.disabled = !S.length; bClear.disabled = !shown().length; };
+    const finish = () => { if (cur && mode === 1) tail(cur.p); cur = null; did = null; mode = 0; };
+    const reset = () => { S = []; cur = null; did = null; mode = 0; pts.clear(); paint(); upd(); };
+    const layout = () => {
+      if (open && rest) {
+        // 正解・不正解の表示のあいだ：紙は、表示が出る前に描いた高さ（ch）のままにする。下に出た「とき方」は、指で動かして見られる
+        if (card.classList.contains('nmemo-fill')) { card.style.minHeight = (ch || card.getBoundingClientRect().height) + 'px'; card.classList.remove('nmemo-fill'); }
+      } else { card.style.minHeight = ''; card.classList.toggle('nmemo-fill', open); }
+      cv.classList.toggle('nmemo-rest', rest);
+    };
+    const setRest = v => { if (v === rest) return; finish(); pts.clear(); rest = v; layout(); paint(); upd(); };
+    const label = () => {
+      btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'メモをとじる' : 'メモ。紙がないときは、メモに書いてもいいよ');
+      btn.innerHTML = open ? '<b>とじる</b><small>メモ</small>' : '<b>' + IC.pen + 'メモ</b><small>紙がないとき</small>';
+    };
+    const setOpen = v => {
+      if (v === open) return;
+      finish(); pts.clear(); open = v;
+      if (v) { hid0 = hideEls.map(el => el.hidden); hideEls.forEach(el => { el.hidden = true; }); }
+      else hideEls.forEach((el, i) => { el.hidden = !!hid0[i]; });
+      card.classList.toggle('nmemo-on', v); cv.hidden = !v; tools.hidden = !v;
+      label(); layout(); paint(); upd();
+    };
+    btn.addEventListener('click', e => { setOpen(!open); if (e.detail) btn.blur(); });
+    tools.addEventListener('click', e => {
+      const b = e.target.closest('[data-nm]'); if (!b || b.disabled) return;
+      if (e.detail) b.blur();
+      finish();
+      if (b.dataset.nm === 'undo') S.pop(); else if (shown().length) S.push({ c: 1 });
+      paint(); upd();
+    });
+    const avgY = () => { let s = 0; for (const y of pts.values()) s += y; return pts.size ? s / pts.size : 0; };
+    const scroller = () => { for (let el = card.parentElement; el; el = el.parentElement) { const oy = getComputedStyle(el).overflowY; if (oy === 'auto' || oy === 'scroll') return el; } return null; };
+    cv.addEventListener('pointerdown', e => {
+      if (!open || rest || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault();
+      pts.set(e.pointerId, e.clientY);
+      if (mode === 2) { lastY = avgY(); return; }
+      if (mode === 1) {
+        // 2本目の指：書きはじめてすぐなら、その画は取り消して、2本の指で上下に動かす（あとから手がふれたときは、そのまま書く）
+        if (e.pointerType === 'touch' && e.timeStamp - t0 < 300) {
+          const i = S.indexOf(cur); if (i >= 0) S.splice(i, 1);
+          cur = null; did = null; mode = 2; sc = scroller(); lastY = avgY(); paint(); upd();
+        }
+        return;
+      }
+      if (pts.size > 1) return;
+      try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+      rect = cv.getBoundingClientRect();
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      cur = { p: [x, y] }; S.push(cur); mode = 1; did = e.pointerId; t0 = e.timeStamp;
+      pen(); dot(x, y); upd();
+    });
+    const add = (x, y) => {
+      const p = cur.p, n = p.length, dx = x - p[n - 2], dy = y - p[n - 1];
+      if (dx * dx + dy * dy < 0.6) return;
+      p.push(x, y); seg(p, p.length / 2 - 1);
+    };
+    cv.addEventListener('pointermove', e => {
+      if (pts.has(e.pointerId)) pts.set(e.pointerId, e.clientY);
+      if (mode === 2) { const y = avgY(); if (sc) sc.scrollTop -= y - lastY; lastY = y; return; }
+      if (mode !== 1 || e.pointerId !== did || !cur) return;
+      const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      for (const q of list.length ? list : [e]) add(q.clientX - rect.left, q.clientY - rect.top);
+    });
+    const end = e => {
+      if (!pts.has(e.pointerId) && e.pointerId !== did) return;
+      pts.delete(e.pointerId);
+      if (mode === 2) { if (!pts.size) mode = 0; else lastY = avgY(); return; }
+      if (mode === 1 && e.pointerId === did) { finish(); upd(); }
+    };
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(t, end);
+    cv.addEventListener('pointerleave', e => { if (mode === 1 && e.pointerId === did && !cv.hasPointerCapture(e.pointerId)) end(e); });
+    // 書いているあいだに、画面が動いたり大きくなったりしないように
+    const hold = e => { if (open && !rest) e.preventDefault(); };
+    cv.addEventListener('touchstart', hold, { passive: false });
+    cv.addEventListener('touchmove', hold, { passive: false });
+    cv.addEventListener('contextmenu', e => e.preventDefault());
+    if (o.clearOn) new MutationObserver(() => reset()).observe(o.clearOn, { childList: true });
+    const sync = () => setRest(!!o.restOn && !o.restOn.hidden && !(o.view && o.view.hidden));
+    if (o.restOn) new MutationObserver(sync).observe(o.restOn, { attributes: true, attributeFilter: ['hidden'] });
+    if (o.view) new MutationObserver(() => { if (o.view.hidden) reset(); sync(); }).observe(o.view, { attributes: true, attributeFilter: ['hidden'] });
+    if (window.ResizeObserver) new ResizeObserver(() => paint()).observe(card);
+    window.addEventListener('resize', () => paint());
+    const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', paint); else if (mq.addListener) mq.addListener(paint); }
+    label(); sync(); upd();
+    return { open: () => setOpen(true), close: () => setOpen(false), clear: reset, isOpen: () => open };
+  };
+  window.NekoMemo = { attach };
+  // 計算と逆算の画面にだけ付ける：問題の白い箱を紙にする。道具は上の帯（進み具合の線のかわり）に出す
+  const g = id => document.getElementById(id), calc = g('calc'), btn = g('cMemo'), card = calc && calc.querySelector('.cbox');
+  if (card && btn) attach({ view: calc, card, button: btn, toolsBefore: g('cPos'), hideWhileOpen: [calc.querySelector('.bar .meter')], clearOn: g('cQ'), restOn: g('cNextDock') });
+})();
 </script>
 </body>
 </html>
