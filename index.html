@@ -409,6 +409,17 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .catvid{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .catvid video{max-width:100%;max-height:75vh;border-radius:16px}
 .catvid .btn{flex:none;width:min(320px,100%)}
+/* あたらしくなったこと（起動したときのお知らせ） */
+.news{position:fixed;inset:0;z-index:90;background:rgba(10,18,54,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.news .nIn{background:var(--paper);color:var(--ink);border-radius:22px;width:min(440px,100%);max-height:88vh;display:flex;flex-direction:column;padding:18px 18px 16px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.news h2{margin:0;font-size:22px;font-weight:900;line-height:1.3}
+.news .nSub{margin:4px 0 8px;color:var(--sub);font-weight:700;font-size:14px}
+.news ul{margin:0 0 14px;padding:0;list-style:none;overflow:auto;flex:1 1 auto;min-height:0}
+.news li{padding:10px 0;border-top:1px solid var(--rule);font-weight:700;font-size:15px;line-height:1.6;line-break:strict;overflow-wrap:anywhere}
+.news li b{display:block;font-size:17px;font-weight:900;line-height:1.45}
+.news li small{color:var(--sub);font-weight:700;font-size:12px;margin-left:6px}
+.news .more{margin:0 0 10px;color:var(--sub);font-weight:700;font-size:14px}
+.news .btn{flex:none;width:100%;background:var(--btn);color:#fff;box-shadow:0 4px 0 var(--deep)}
 /* きょうのメニュー */
 .rep{white-space:pre-wrap;font:inherit;font-size:14px;font-weight:700;line-height:1.65;background:var(--soft);color:var(--softink);border-radius:12px;padding:10px 12px;max-height:34vh;overflow:auto;margin:8px 0;-webkit-user-select:text;user-select:text}
 .repnote{font-size:13px;color:var(--sub);margin:4px 0 0}
@@ -2034,6 +2045,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const lk = lockedN();
     if (lk) h += '<p class="note">過去問タブで、解いた教科に「きょうやった」を押すと、その回から作ったカードがここに出ます（あと' + lk + '枚）。</p>';
     h += '<p class="note">カードの記録は、この端末の中にだけ残ります。</p>';
+    h += '<p class="note"><button class="link" data-news>あたらしくなったこと</button></p>';
     $('pCards').innerHTML = h;
   };
   let lastDeck = null;
@@ -4093,6 +4105,44 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   show('main');
   renderMain();
   bootData();
+  // ---------- あたらしくなったこと ----------
+  // 公開のたびに、いちばん下に1つ足す（id は1ずつふやす。d は公開した日、t は見出し、s は1〜2文。学校名・点数は書かない）。
+  // need があるものは、それが true の端末だけに出す。s が関数のものは、今の金額などを入れて文を作る
+  const capfixN = () => { try { return Number((JSON.parse(localStorage.getItem('tangocho-capfix-v1') || 'null') || {}).n) || 0; } catch (e) { return 0; } };
+  const NEWS = [
+    { id: 1, d: '12/11', t: '計算と逆算でﾊﾑｺｲﾝ', s: () => '計算と逆算を1日1回やると、+' + yen(calcYen) + 'ﾊﾑｺｲﾝ入るよ。' },
+    { id: 2, d: '12/11', t: '立体を切ろう：線を引いて切る', s: '右上の「線を引く」を押すと、どの周でも、自分で線を引いて切れるよ。' },
+    { id: 3, d: '12/11', t: 'ねこ動画が30本ふえた', s: 'ごほうびのねこ動画が30本ふえたよ。まだ見ていない動画から先に流れるよ。' },
+    { id: 4, d: '12/11', t: '「白紙で」が分かりやすくなった', s: '解き直しに「きょう白紙で」「あした白紙で」のように、いつやるかが出るよ。「きょう白紙で」を押すと、白紙でやる画面が開くよ。' },
+    { id: 5, d: '12/11', t: '計算の画面にメモ', s: '紙がないときは「メモ」を押すと、問題の上に指で書けるよ。つぎの問題で消えるよ。' },
+    { id: 6, d: '12/11', t: '理科の解き直しに解説動画', s: '理科（2025年度第1回）の解き直しで、解説動画が見られるよ。図も動画の中に出るよ。' },
+    { id: 7, d: '12/11', t: 'カードの上限がなくなった', s: () => 'カードは何セットやってもいいよ。5枚以上のセットがおわるごとに、毎回+' + yen(cardYen) + 'ﾊﾑｺｲﾝ入るよ。' },
+    { id: 8, d: '12/11', t: '12/11のカードの分', need: () => capfixN() > 0, s: () => '上限でもらえなかった' + capfixN() + 'セットの分を、おさいふに入れたよ。' },
+  ];
+  const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
+  const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
+  const showNews = all => {
+    if ($('newsBox')) return;
+    const top = NEWS[NEWS.length - 1].id, last = all ? -1 : newsLast();
+    const list = NEWS.filter(n => n.id > last && (!n.need || n.need())).reverse();
+    if (!list.length) return;
+    const shown = list.slice(0, NEWS_MAX);
+    const box = document.createElement('div');
+    box.className = 'news'; box.id = 'newsBox';
+    box.innerHTML = '<div class="nIn" role="dialog" aria-modal="true" aria-labelledby="newsH"><h2 id="newsH">あたらしくなったこと</h2>' +
+      '<p class="nSub">' + (all ? 'さいきん新しくなったこと' : 'アプリが新しくなったよ') + '</p><ul>' +
+      shown.map(n => '<li><b>' + esc(n.t) + '<small>' + esc(n.d) + '</small></b>' + esc(typeof n.s === 'function' ? n.s() : n.s) + '</li>').join('') + '</ul>' +
+      (list.length > shown.length ? '<p class="more">ほかにも' + (list.length - shown.length) + 'こあるよ</p>' : '') +
+      '<button class="btn" id="newsOk">' + (all ? 'とじる' : 'わかった') + '</button></div>';
+    document.body.appendChild(box);
+    $('newsOk').addEventListener('click', () => {
+      if (!all || newsLast() < top) { try { localStorage.setItem(NEWSK, JSON.stringify({ last: top, at: Date.now() })); } catch (e) {} }
+      box.remove();
+    });
+    try { $('newsOk').focus({ preventScroll: true }); } catch (e) {}
+  };
+  document.addEventListener('click', e => { if (e.target.closest('[data-news]')) showNews(true); });
+  showNews(false);
 }
 </script>
 <script id="cutJs">
