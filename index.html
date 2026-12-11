@@ -158,6 +158,11 @@ h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;marg
 .saiqs b{min-width:64px;text-align:center;font-size:18px}
 .saiqs button{width:56px;height:48px;border-radius:12px;background:var(--soft);color:var(--softink);font-size:26px;font-weight:900}
 .saiqs button:disabled{opacity:.35}
+.saiqk{grid-column:1/-1;display:flex;justify-content:flex-end}
+.saiqk button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--rule);color:var(--sub);font-size:14px;font-weight:900;line-height:1.3}
+.saiqk button[aria-pressed=true]{background:#e9e0ff;border-color:#6a4bc4;color:#3f2796}
+.saibar span.ask{color:#5a3db8}
+@media (prefers-color-scheme:dark){.saiqk button[aria-pressed=true]{background:#3b2f6e;border-color:#cbb9ff;color:#ece4ff}.saibar span.ask{color:#cbb9ff}}
 .saiend{margin:18px 0 0}
 .saiend .saisum{font-size:20px;font-weight:900;margin:0 0 6px}
 .saiask .sainame{font-size:22px;font-weight:900;line-height:1.4;margin:0 0 10px}
@@ -3194,6 +3199,11 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   let saiCur = null, saiRst = 0;
   const saiBox = {};
   const saiMarks = k => (sai.g && sai.g[k] && typeof sai.g[k] === 'object') ? sai.g[k] : {};
+  // 「おうちの人に見てもらう」の印（ask＝印をつけた時刻）。記述・漢字・考え方の設問で、自分で決められないときに押す。
+  // 印の設問は g を 0点にして数える（つけ終わった扱い。解き直しにも出る）。おうちの人が ○・△・× を押すと印が消える
+  const saiAsks = k => (sai.ask && sai.ask[k] && typeof sai.ask[k] === 'object') ? sai.ask[k] : {};
+  const saiAskN = k => Object.keys(saiAsks(k)).length;
+  const saiAskable = it => !!(it.w || (it.t || []).some(t => t === '式・考え方も' || t === '漢字で' || t === '送りがなも'));
   const saiTot = (k, s) => {
     if (!s || !s.ans) return null;
     const v = Object.values(saiMarks(k)).filter(x => typeof x === 'number' && isFinite(x));
@@ -3229,11 +3239,12 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const saiPart = (k, r, s) => {
     let h = '';
     const own = r.subjects.filter(x => x.sai);
-    if (own.length) h += '<p class="hnote">' + own.map(x => esc(x.subj)).join('・') + 'は、自分の丸つけの点です' + (own.some(x => x.ans.est) ? '（配点は予想）' : '') + '。</p>';
+    const ownAsk = own.reduce((n, x) => n + saiAskN(pkey(k.split('|')[0], r, x)), 0);
+    if (own.length) h += '<p class="hnote">' + own.map(x => esc(x.subj)).join('・') + 'は、自分の丸つけの点です' + (own.some(x => x.ans.est) ? '（配点は予想）' : '') + '。' + (ownAsk ? '見てもらう' + ownAsk + '問は0点で数えています。' : '') + '</p>';
     if (!s.ans || r.keep) return h;
     if (!saiCanOpen(k)) return h + '<p class="hnote">「きょうやった」を押すと、答えを見て丸つけできるよ。</p>';
     const n = Object.keys(saiMarks(k)).length, t = saiTot(k, s);
-    return h + '<div class="row"><button class="btn main" data-sai="' + esc(k) + '">' + (t != null ? '丸つけを見る（' + f1(t) + '点）' : n ? '丸つけのつづき（' + n + '／' + s.ans.n + '問）' : '答えを見て丸つけ') + '</button></div>';
+    return h + '<div class="row"><button class="btn main" data-sai="' + esc(k) + '">' + (t != null ? '丸つけを見る（' + f1(t) + '点' + (saiAskN(k) ? '・見てもらう' + saiAskN(k) + '問' : '') + '）' : n ? '丸つけのつづき（' + n + '／' + s.ans.n + '問）' : '答えを見て丸つけ') + '</button></div>';
   };
   /* ---------- 先に入れておいた過去問（解いた教科だけ開く） ---------- */
   // ご家庭「過去問をまず解く→解いた後はそれがカードになるイメージですよね」（2026-12-11）。
@@ -3394,6 +3405,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       if (!it || typeof m[id] !== 'number' || !isFinite(m[id])) { delete m[id]; ch = true; }
       else if (m[id] > it.p || m[id] < 0) { m[id] = Math.min(it.p, Math.max(0, m[id])); ch = true; }
     }
+    const ak = saiAsks(k);
+    for (const id of Object.keys(ak)) if (!ids.has(id) || m[id] !== 0) { delete ak[id]; ch = true; }
     if (ch) saiSave();
     saiCur = { k, a, x };
     saiRst = 0;
@@ -3405,8 +3418,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     for (const it of a.items) if (typeof m[it.id] === 'number') { got += m[it.id]; n++; }
     return { got, n, left: a.items.length - n };
   };
-  const saiRow = (it, v) => {
-    const st = saiState(v, it), long = !!it.w || String(it.a).length > 14;
+  const saiRow = (it, v, ask) => {
+    const st = ask ? 'k' : saiState(v, it), long = !!it.w || String(it.a).length > 14;
     const tags = (it.t || []).map(t => '<span class="saiqt">' + esc(t) + '</span>').join('') + (it.w ? '<span class="saiqt">記述</span>' : '');
     const btn = (c, label, aria) => '<button class="' + c + '" data-sv="' + c + '" aria-pressed="' + (st === c) + '" aria-label="' + aria + '">' + label + '</button>';
     let h = '<div class="saiq' + (long ? ' long' : '') + '" data-q="' + esc(it.id) + '">' +
@@ -3415,18 +3428,20 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       '<div class="saiqa">' + esc(it.a).replace(/\n/g, '<br>') + '</div>';
     if (it.m) h += '<div class="saiqm">' + esc(it.m) + '</div>';
     if (st === 'h') h += '<div class="saiqs"><span>△の点</span>' + (it.p > 2 ? '<button data-sv="-" aria-label="1点へらす"' + (v <= 1 ? ' disabled' : '') + '>－</button>' : '') + '<b>' + v + '点</b>' + (it.p > 2 ? '<button data-sv="+" aria-label="1点ふやす"' + (v >= it.p - 1 ? ' disabled' : '') + '>＋</button>' : '') + '</div>';
+    if (saiAskable(it) || st === 'k') h += '<div class="saiqk"><button data-sv="k" aria-pressed="' + (st === 'k') + '">' + (st === 'k' ? '見てもらう（いまは0点）' : 'おうちの人に見てもらう') + '</button></div>';
     return h + '</div>';
   };
   const saiDraw = keep => {
     const c = saiCur; if (!c || !c.a) return;
-    const { k, a, x } = c, m = saiMarks(k), sm = saiSum(a, m);
+    const { k, a, x } = c, m = saiMarks(k), sm = saiSum(a, m), ak = saiAsks(k), na = Object.keys(ak).length;
     let h = '<div class="saiw"><div class="saibar"><b>' + f1(sm.got) + '<small>点</small></b><span>／' + a.full + '点' + (a.est ? '（配点は予想）' : '') + '</span>' +
-      (sm.left ? '<span>のこり' + sm.left + '問</span>' : '<span class="fin">ぜんぶつけた！</span>') + '</div>';
+      (sm.left ? '<span>のこり' + sm.left + '問</span>' : '<span class="fin">ぜんぶつけた！</span>') + (na ? '<span class="ask">見てもらう' + na + '問（0点）</span>' : '') + '</div>';
     h += '<h3>' + saiName(x) + '</h3>';
     h += '<p class="hnote">紙の答えと見くらべて、○か×を押してね。合計はすぐ出るよ。もう一度押すと消せます。' +
       (a.est ? '配点は予想です（学校は配点を出していないので、本の予想の配点で数えています）。' : '配点は学校の解答のとおりです。') + '</p>';
     const hpt = a.items.some(it => it.part && it.p > 2) ? '△を押すと、部分点を1点ずつえらべます。' : '△は部分点で、1点です。';
-    if (a.items.some(it => it.w)) h += '<p class="hnote">記述は、おうちの人に見てもらってもいいよ。' + (a.items.some(it => it.part) ? hpt : '') + '</p>';
+    if (a.items.some(saiAskable)) h += '<p class="hnote">' + (a.items.some(it => it.w) ? '記述など、' : '') + '自分で決められないときは「おうちの人に見てもらう」を押してね。おうちの人が○・△・×を押すまでは、0点で数えるよ。' + (a.items.some(it => it.part) ? hpt : '') + '</p>';
+    else if (a.items.some(it => it.w)) h += '<p class="hnote">記述は、おうちの人に見てもらってもいいよ。' + (a.items.some(it => it.part) ? hpt : '') + '</p>';
     else if (a.items.some(it => it.part)) h += '<p class="hnote">' + hpt + '</p>';
     if (a.items.some(it => (it.t || []).includes('式・考え方も'))) h += '<p class="hnote">「式・考え方も」の問題は、式や考え方が書けているかも見てね。</p>';
     if (a.items.some(it => (it.t || []).includes('目安'))) h += '<p class="hnote">「目安」の印は、学校の決まりではなく、丸つけのめやすです。迷ったら、おうちの人に聞いてもいいよ。</p>';
@@ -3440,10 +3455,10 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
           h += '<div class="saig"><span>' + esc(g) + '</span><span>' + f1(got) + '／' + tot + '点</span></div>';
         }
       }
-      h += saiRow(it, m[it.id]);
+      h += saiRow(it, m[it.id], !!ak[it.id]);
     }
     h += '<div class="saiend">';
-    if (!sm.left) h += '<p class="saisum">合計　' + f1(sm.got) + '点／' + a.full + '点</p>';
+    if (!sm.left) h += '<p class="saisum">合計　' + f1(sm.got) + '点／' + a.full + '点</p>' + (na ? '<p class="hnote">（見てもらう' + na + '問は0点で数えています）</p>' : '');
     // タイマーの「解き終わった」だけで開いたときは、解いた日の記録がまだない。おわりに「きょうやった」を出す
     if (!x.r.keep && !solvedKeys().has(k)) h += '<p class="hnote">解いた日の記録は、まだついていないよ。' + (kakomonYen() > 0 && ready() ? '「きょうやった」を押すと+' + ym(kakomonYen()) + '。' : '') + '</p><div class="row"><button class="btn main" data-mark="' + esc(k) + '"><span>きょうやった' + (kakomonYen() > 0 && ready() ? '（+' + ym(kakomonYen()) + '）' : '') + '</span></button></div>';
     h += '<div class="row">' + (!sm.left ? '<button class="btn main" data-saicmp="' + esc(k) + '">合格最低点や平均とくらべる</button>' : '') +
@@ -3457,14 +3472,17 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const c = saiCur; if (!c || !c.a) return;
     const it = c.a.items.find(y => y.id === id); if (!it) return;
     const g = saiObj('g'), m = (g[c.k] && typeof g[c.k] === 'object') ? g[c.k] : (g[c.k] = {});
-    const was = m[id], st = saiState(was, it), before = saiSum(c.a, m).left;
-    if (v === 'o') { if (st === 'o') delete m[id]; else m[id] = it.p; }
+    const ag = saiObj('ask'), ak = (ag[c.k] && typeof ag[c.k] === 'object') ? ag[c.k] : (ag[c.k] = {}), wasK = ak[id];
+    const was = m[id], st = wasK ? 'k' : saiState(was, it), before = saiSum(c.a, m).left;
+    if (v === 'k') { if (st === 'k') { delete ak[id]; delete m[id]; } else { ak[id] = Date.now(); m[id] = 0; } }
+    else if (v === 'o') { if (st === 'o') delete m[id]; else m[id] = it.p; }
     else if (v === 'x') { if (st === 'x') delete m[id]; else m[id] = 0; }
     else if (v === 'h') { if (st === 'h') delete m[id]; else m[id] = Math.min(it.p - 1, Math.max(1, it.pv || Math.floor(it.p / 2))); }
     else if (v === '-' || v === '+') { if (st !== 'h') return; m[id] = Math.min(it.p - 1, Math.max(1, was + (v === '+' ? 1 : -1))); }
     else return;
     if (it.p < 2 && v === 'h') delete m[id];
-    if (!saiSave()) { if (was === undefined) delete m[id]; else m[id] = was; return; }
+    if (v !== 'k') delete ak[id];
+    if (!saiSave()) { if (was === undefined) delete m[id]; else m[id] = was; if (wasK === undefined) delete ak[id]; else ak[id] = wasK; return; }
     const after = saiSum(c.a, m).left;
     if (before > 0 && after === 0) { snd('done'); meow(2); catBurst(8); } else snd('flip');
     saiDraw(true);
@@ -3472,15 +3490,17 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const saiText = k => {
     const c = saiCur && saiCur.k === k && saiCur.a ? saiCur : null, x = findExam(k);
     if (!c || !x) return '';
-    const m = saiMarks(k), sm = saiSum(c.a, m), a = c.a;
-    const ng = a.items.filter(it => saiState(m[it.id], it) === 'x').map(it => it.q);
-    const half = a.items.filter(it => !it.w && saiState(m[it.id], it) === 'h').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
-    const kij = a.items.filter(it => it.w && typeof m[it.id] === 'number').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
+    const m = saiMarks(k), sm = saiSum(c.a, m), a = c.a, ak = saiAsks(k);
+    const ask = a.items.filter(it => ak[it.id]).map(it => it.q);
+    const ng = a.items.filter(it => !ak[it.id] && saiState(m[it.id], it) === 'x').map(it => it.q);
+    const half = a.items.filter(it => !ak[it.id] && !it.w && saiState(m[it.id], it) === 'h').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
+    const kij = a.items.filter(it => !ak[it.id] && it.w && typeof m[it.id] === 'number').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
     const L = ['過去問の丸つけ（自分で採点）', x.e.school + '　' + x.r.year + '年度' + x.r.round + '　' + x.s.subj,
-      f1(sm.got) + '点／' + a.full + '点' + (a.est ? '（配点は予想）' : '') + (sm.left ? '　まだつけていない問題：' + sm.left + '問' : '')];
+      f1(sm.got) + '点／' + a.full + '点' + (a.est ? '（配点は予想）' : '') + (ask.length ? '（見てもらう' + ask.length + '問は0点で数えています）' : '') + (sm.left ? '　まだつけていない問題：' + sm.left + '問' : '')];
+    if (ask.length) L.push('■おうちの人に見てほしい問題：' + (x.e.short || x.e.school) + x.r.year + x.r.round + x.s.subj + '　' + ask.join('、'));
     if (ng.length) L.push('×：' + ng.join('、'));
     if (half.length) L.push('△：' + half.join('、'));
-    if (kij.length) L.push('記述（見てほしい）：' + kij.join('、'));
+    if (kij.length) L.push('記述（自分でつけた点）：' + kij.join('、'));
     if (sai.open && sai.open[k]) L.push('答えを開いた日：' + md(sai.open[k]));
     L.push('（ねこの単語帳から）');
     return L.join('\n');
@@ -3514,7 +3534,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       return;
     }
     if (d.sairst != null) {
-      if (saiRst > Date.now()) { if (sai.g) delete sai.g[d.sairst]; saiSave(); saiRst = 0; }
+      if (saiRst > Date.now()) { if (sai.g) delete sai.g[d.sairst]; if (sai.ask) delete sai.ask[d.sairst]; saiSave(); saiRst = 0; }
       else {
         saiRst = Date.now() + 4000;
         const rk = d.sairst;
