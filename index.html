@@ -633,6 +633,178 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 @media (max-height:700px){.tmIn{gap:10px}.tmSteps button{min-height:46px}.tmPre button{min-height:54px}.tmMins button{min-height:46px}.tmV .btn{min-height:56px}}
 @media (prefers-reduced-motion:reduce){.tmFlash{animation:none;opacity:0}.tmCue{animation:none;opacity:0}.tmPg{transition:none}}
 </style>
+<style id="nkgCss">
+/* ためる目標カレンダー（nkgJs）：おさいふのタブの中だけに出す。色と字体は本体の変数（--bg・--paper・--ink など）に合わせる */
+#nkgBox{margin:0 0 18px}
+#nkgBox:empty{display:none}
+.nkg-root{--nkg-bd:#ff9db0;--nkg-ev:#ffd54a;--nkg-gd:#86e0ad;--nkg-ot:#c9cfdc;--nkg-bdm:#f0587e;--nkg-evm:#e2a400;--nkg-gdm:#1f9e5c;--nkg-otm:#8c96ad;--nkg-sat:#2457d6;--nkg-ok:#1f8a4c}
+@media (prefers-color-scheme:dark){.nkg-root{--nkg-bdm:#ff8fab;--nkg-evm:#ffd54a;--nkg-gdm:#6bd99b;--nkg-otm:#aab3c8;--nkg-sat:#8fb0ff;--nkg-ok:#72dca0}}
+.nkg-root .nkgk-bd{--kc:var(--nkg-bd);--km:var(--nkg-bdm)}
+.nkg-root .nkgk-ev{--kc:var(--nkg-ev);--km:var(--nkg-evm)}
+.nkg-root .nkgk-gd{--kc:var(--nkg-gd);--km:var(--nkg-gdm)}
+.nkg-root .nkgk-ot{--kc:var(--nkg-ot);--km:var(--nkg-otm)}
+/* ハムコインの記号（おさいふと同じ形。おさいふ側の直しを当てる前でも後でも、ここでは同じに見える） */
+.nkg-root .ym,.nkg-root .hc{font-style:normal}
+.nkg-root .ym{white-space:nowrap}
+.nkg-root .hc{display:inline-block;position:relative;width:.82em;height:1em;vertical-align:-.12em;margin:0 .03em}
+.nkg-root .hc::before,.nkg-root .hc::after{position:absolute;left:50%;font-size:.6em;line-height:1;white-space:nowrap}
+.nkg-root .hc::before{content:"ハ";top:-.03em;transform:translateX(-50%) scaleX(1.36)}
+.nkg-root .hc::after{content:"ム";bottom:.02em;transform:translateX(-50%) scaleX(1.22)}
+.nkg-root .hc::before,.nkg-root .hc::after{-webkit-text-stroke:.05em currentColor}
+:where(.nkg-root) button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.nkg-root button:active{transform:translateY(2px)}
+.nkg-root button:focus-visible,.nkg-root input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* おさいふのタブの中のカード */
+.nkg-card{background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 14px;box-shadow:0 5px 0 var(--deep)}
+.nkg-ch{display:flex;align-items:center;gap:10px}
+.nkg-ch>b{flex:1;font-size:19px;font-weight:900}
+.nkg-open{min-height:50px;padding:0 18px;border-radius:14px;background:var(--btn);color:#fff;font-weight:900;font-size:17px;white-space:nowrap}
+.nkg-empty{margin:10px 2px 4px;font-weight:700;line-height:1.6;color:var(--sub)}
+.nkg-note{margin:10px 0 0;font-weight:900;color:var(--red)}
+.nkg-more{display:block;margin:8px 0 0 auto;min-height:44px;padding:0 6px;font-weight:900;text-decoration:underline;text-underline-offset:4px;color:var(--sub)}
+.nkg-next{margin:12px 2px 0;font-size:13px;font-weight:900;color:var(--sub)}
+.nkg-card .nkg-row{box-shadow:none;background:var(--rule)}
+/* 目標 */
+.nkg-goal{position:relative;display:block;width:100%;text-align:left;background:var(--rule);color:var(--ink);border-radius:16px;padding:12px 14px 14px;margin:10px 0 0}
+.nkg-gh{display:flex;align-items:baseline;gap:10px}
+.nkg-gt{flex:1;font-size:18px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+.nkg-gy{font-size:26px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.1}
+.nkg-gd{display:block;font-weight:900;font-size:15px;color:var(--sub);margin-top:2px}
+.nkg-bar{display:flex;align-items:center;gap:8px;margin:10px 0 8px}
+.nkg-track{flex:1;height:14px;border-radius:8px;background:var(--paper);overflow:hidden;box-shadow:inset 0 0 0 2px var(--sub)}
+.nkg-fill{display:block;height:100%;background:var(--red);border-radius:8px;min-width:0}
+.nkg-pct{font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.nkg-gs{display:block;font-weight:900;font-size:18px;line-height:1.4}
+.nkg-gp{display:block;font-weight:900;font-size:16px;line-height:1.45;color:var(--red)}
+.nkg-gp.nkg-late{color:var(--sub)}
+.nkg-goal.nkg-hit{background:#fff0b8;color:#18213a}
+.nkg-goal.nkg-hit .nkg-gd{color:#5d6884}
+.nkg-goal.nkg-hit .nkg-track{background:#fffdf7;box-shadow:inset 0 0 0 2px #5d6884}
+.nkg-goal.nkg-hit .nkg-gp{color:#1f8a4c}
+.nkg-goal.nkg-done{opacity:.7}
+.nkg-stamp{position:absolute;right:10px;bottom:10px;width:64px;height:64px;border:3px solid #d83a22;border-radius:50%;color:#d83a22;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font-weight:900;font-size:12px;line-height:1.1;pointer-events:none}
+.nkg-stamp svg{width:22px;height:22px;fill:#d83a22}
+.nkg-goal.nkg-hit .nkg-gs,.nkg-goal.nkg-hit .nkg-gp{padding-right:70px}
+.nkg-sum{background:rgba(0,0,0,.18);border-radius:14px;padding:10px 14px;margin:0 0 4px;font-weight:700;line-height:1.6}
+.nkg-sum b{font-weight:900;font-size:18px}
+/* 予定の行 */
+.nkg-rows{display:grid;gap:8px}
+.nkg-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);color:var(--ink);border-radius:14px;padding:8px 12px 8px 8px;min-height:66px;box-shadow:0 3px 0 var(--deep);border-left:9px solid var(--km)}
+.nkg-card .nkg-rows{margin-top:8px}
+.nkg-date{flex:none;width:3.5em;text-align:center;line-height:1.15}
+.nkg-date b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nkg-date small{font-size:13px;font-weight:900;color:var(--sub)}
+.nkg-rt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.nkg-rt b{font-weight:900;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.nkg-rt small{font-size:13px;font-weight:700;color:var(--sub);line-height:1.35}
+.nkg-tag{font-size:12px;font-weight:900;border-radius:7px;padding:1px 8px;color:#18213a;background:var(--kc);white-space:nowrap}
+.nkg-left{flex:none;font-weight:900;font-size:15px;color:var(--red);white-space:nowrap;text-align:right;line-height:1.25}
+.nkg-left small{display:block;font-size:12px;color:var(--sub)}
+.nkg-mon{font-weight:900;font-size:18px;margin:18px 2px 8px}
+.nkg-mon:first-child{margin-top:4px}
+/* 全画面のカレンダー */
+.nkg-sc{position:fixed;inset:0;z-index:42;background:var(--bg);color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.nkg-in{max-width:560px;margin:0 auto;min-height:100%;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.nkg-top{display:flex;align-items:center;gap:10px;min-height:56px}
+.nkg-x{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);font-size:26px;font-weight:900;flex:none;line-height:1}
+.nkg-top>b{flex:1;font-size:clamp(18px,5.4vw,22px);font-weight:900;line-height:1.2}
+.nkg-bal{flex:none;text-align:right;font-weight:700;font-size:12px;line-height:1.2}
+.nkg-bal b{display:block;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.nkg-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(0,0,0,.16);border-radius:16px;padding:5px;margin:8px 0 14px}
+.nkg-tabs button{min-height:48px;border-radius:12px;font-weight:900;font-size:16px}
+.nkg-tabs button[aria-selected=true]{background:#fff;color:var(--btn)}
+.nkg-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.nkg-tool{flex:1 1 40%;min-height:50px;border-radius:14px;border:2px solid rgba(255,255,255,.75);font-weight:900;font-size:16px;padding:0 8px}
+.nkg-tool.nkg-add{background:#fff;color:var(--btn);border-color:#fff}
+.nkg-calp{background:var(--paper);color:var(--ink);border-radius:20px;padding:10px 8px 12px;box-shadow:0 5px 0 var(--deep);margin:0 0 14px}
+.nkg-mh{display:flex;align-items:center;gap:6px;margin:0 2px 6px}
+.nkg-mh>b{flex:1;text-align:center;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.nkg-nav{width:50px;height:48px;border-radius:14px;background:var(--rule);font-size:22px;font-weight:900;flex:none}
+.nkg-tdy{min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--sub);font-weight:900;font-size:14px;flex:none}
+.nkg-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:700;color:var(--sub);margin:2px 6px 10px}
+.nkg-lg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.nkg-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.nkg-wd{text-align:center;font-size:13px;font-weight:900;color:var(--sub);padding-bottom:2px}
+.nkg-wd.nkg-sun{color:var(--red)}
+.nkg-wd.nkg-sat{color:var(--nkg-sat)}
+.nkg-cell{position:relative;min-height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 0 10px;color:var(--ink)}
+.nkg-cell.nkg-sun .nkg-dn{color:var(--red)}
+.nkg-cell.nkg-sat .nkg-dn{color:var(--nkg-sat)}
+.nkg-cell.nkg-today{background:var(--soft)}
+.nkg-cell.nkg-sel{box-shadow:inset 0 0 0 3px var(--ink)}
+.nkg-dn{font-size:17px;font-weight:900;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}
+.nkg-cell.nkg-today .nkg-dn{color:var(--softink)}
+.nkg-cell.nkg-gday .nkg-dn{box-shadow:0 0 0 3px var(--red)}
+.nkg-mk{display:flex;gap:3px;height:11px;align-items:center;margin-top:3px}
+.nkg-m{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--km);flex:none}
+.nkg-m.nkgk-ev{border-radius:2px;transform:rotate(45deg) scale(.86)}
+.nkg-m.nkgk-ot{border-radius:2px}
+.nkg-m.nkg-plus{width:auto;height:auto;background:none;font-size:11px;font-weight:900;line-height:1;color:var(--sub)}
+.nkg-bn{position:absolute;left:-2px;right:-2px;height:5px;background:var(--km)}
+.nkg-bn.nkg-s{left:18%;border-radius:4px 0 0 4px}
+.nkg-bn.nkg-e{right:18%;border-radius:0 4px 4px 0}
+.nkg-bn.nkg-s.nkg-e{border-radius:4px}
+.nkg-lg .nkg-bn{position:static;display:inline-block;width:20px;border-radius:4px}
+.nkg-lg .nkg-ring{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2.5px var(--red)}
+.nkg-dayh{font-weight:900;font-size:18px;margin:4px 2px 8px}
+.nkg-none{background:rgba(0,0,0,.16);border-radius:14px;padding:12px 14px;font-weight:700;margin:0}
+.nkg-hidden{display:block;margin:14px auto 0;min-height:44px;padding:0 6px;font-weight:700;text-decoration:underline;text-underline-offset:4px;opacity:.9}
+.nkg-addg{display:block;width:100%;min-height:58px;border-radius:16px;background:#fff;color:var(--btn);font-weight:900;font-size:18px;margin:12px 0 0;box-shadow:0 4px 0 var(--deep)}
+.nkg-doneh{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;font-weight:900;font-size:17px;margin:14px 0 0;text-align:left}
+.nkg-doneh span{flex:1}
+/* 下から出る紙 */
+.nkg-sh{position:fixed;inset:0;z-index:43;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
+.nkg-shIn{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom));max-height:90%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.nkg-shIn h3{margin:0 0 8px;font-size:21px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.nkg-shIn p{margin:0 0 10px;line-height:1.65}
+.nkg-shIn dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 12px}
+.nkg-shIn dt{color:var(--sub);font-weight:700}
+.nkg-shIn dd{margin:0;font-weight:900;overflow-wrap:anywhere}
+.nkg-big{font-size:20px}
+.nkg-src{font-size:13px;color:var(--sub);font-weight:700}
+.nkg-b{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:56px;border-radius:16px;font-size:18px;font-weight:900;padding:0 12px;margin:10px 0 0;line-height:1.25}
+.nkg-b.nkg-main{background:var(--btn);color:#fff}
+.nkg-b.nkg-yel{background:#ffd54a;color:#18213a}
+.nkg-b.nkg-ghost{border:2px solid var(--sub);color:var(--ink)}
+.nkg-acts{display:flex;gap:10px}
+.nkg-acts .nkg-b{flex:1}
+.nkg-link{display:block;margin:10px auto 0;min-height:44px;padding:0 8px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--sub)}
+.nkg-link.nkg-warn{color:var(--red)}
+.nkg-fl{display:block;font-weight:900;margin:14px 0 6px;font-size:15px;color:var(--sub)}
+.nkg-fix{font-weight:900;font-size:17px;margin:0}
+.nkg-shIn input{font:inherit;font-size:18px;font-weight:700;min-height:52px;width:100%;border-radius:12px;border:2px solid var(--sub);background:var(--paper);color:var(--ink);padding:0 12px;-webkit-appearance:none;appearance:none}
+.nkg-shIn input[type=date]{display:block;line-height:48px;text-align:left}
+.nkg-shIn input::placeholder{color:var(--sub);opacity:.75}
+.nkg-amt{display:flex;align-items:center;gap:8px}
+.nkg-amt input{font-size:30px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;min-height:58px}
+.nkg-amt>span{font-size:28px;font-weight:900;flex:none}
+.nkg-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nkg-seg button{min-height:50px;border-radius:12px;background:var(--rule);font-weight:900;font-size:15px;padding:0 2px}
+.nkg-seg button[aria-pressed=true]{background:var(--btn);color:#fff}
+.nkg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.nkg-chips button{min-height:46px;border-radius:12px;background:var(--rule);font-weight:900;padding:0 14px;font-size:15px}
+.nkg-gsel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 4px}
+.nkg-gsel button{min-height:54px;border-radius:14px;background:var(--rule);font-weight:900;font-size:16px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:6px;opacity:.55}
+.nkg-gsel button[aria-pressed=true]{background:var(--btn);color:#fff;opacity:1}
+.nkg-shIn .nkg-fm{min-height:2.8em;margin:12px 0 0;font-weight:900;font-size:16px;line-height:1.5;color:var(--red)}
+.nkg-shIn .nkg-fm.nkg-ok{color:var(--nkg-ok)}
+.nkg-shIn .nkg-hint{font-size:14px;font-weight:700;color:var(--sub);margin:8px 0 0}
+/* とどいたときのお祝い */
+.nkg-party{position:fixed;inset:0;z-index:58;display:grid;place-items:center;padding:24px;background:rgba(10,18,54,.62);overflow:hidden;animation:nkg-fade .3s ease-out both}
+.nkg-pc{position:relative;background:var(--paper);color:var(--ink);border-radius:24px;padding:24px 20px 18px;width:min(92vw,360px);text-align:center;box-shadow:0 8px 0 var(--deep);animation:nkg-pop .55s cubic-bezier(.3,1.6,.5,1) both;line-height:1.5}
+.nkg-pcat img{display:block;width:104px;height:104px;border-radius:50%;object-fit:cover;margin:-78px auto 8px;border:5px solid var(--paper);background:var(--paper)}
+.nkg-pt{display:block;font-size:36px;font-weight:900;color:var(--red);line-height:1.2}
+.nkg-pn{display:block;font-weight:900;font-size:17px;margin-top:4px;overflow-wrap:anywhere}
+.nkg-py{display:block;font-size:48px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.nkg-pd{display:block;font-weight:700;color:var(--sub);margin-top:4px}
+.nkg-pw{position:absolute;top:-60px;left:var(--x);width:var(--s);height:var(--s);animation:nkg-fall var(--d) cubic-bezier(.4,.1,.7,1) var(--dl) both;pointer-events:none}
+.nkg-pw svg{display:block;width:100%;height:100%;fill:var(--c)}
+@keyframes nkg-fade{0%{opacity:0}100%{opacity:1}}
+@keyframes nkg-pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes nkg-fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(115vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.nkg-pw{display:none}.nkg-pc,.nkg-party{animation:none}}
+@media (max-height:700px){.nkg-cell{min-height:50px}.nkg-dn{width:28px;height:28px;font-size:16px}.nkg-pcat img{width:84px;height:84px;margin-top:-64px}.nkg-py{font-size:42px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -676,6 +848,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
       </div>
       <p class="msg" id="moneyMsg" hidden></p>
       <div class="msg wintro" id="wIntro" hidden></div>
+      <div id="nkgBox"></div>
       <div class="givebox" id="giveBox" hidden>
         <p class="sec">おうちの人に渡す</p>
         <label class="gl" for="gYen">いくら渡す？</label>
@@ -2418,6 +2591,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   };
   const balance = () => ledger.reduce((s, x) => s + (x.paidAt ? 0 : Number(x.yen) || 0), 0) - xfers.reduce((s, x) => s + (x.voidAt || x.lump ? 0 : Number(x.yen) || 0), 0);
   const unpaidSum = balance; // 前の名前
+  window.nekoBalance = () => balance(); // ためる目標カレンダー（nkgJs）が残高を読むだけ。おさいふの記録は書きかえない
   // 入った記録を取り消せるのは、前の「もらった」の印がなく、取り消しても残高がマイナスにならないときだけ
   const canUndo = e => !!e && !e.paidAt && balance() - (Number(e.yen) || 0) >= 0;
   const cardToday = () => { const k = dayKey(Date.now()); return ledger.filter(x => x.k === 'card' && dayKey(x.at) === k).reduce((s, x) => s + (Number(x.yen) || 0), 0); };
@@ -4553,6 +4727,715 @@ window.__nekoTimer = { open, state: () => JSON.parse(JSON.stringify({ mode, open
 if (st.run) { mode = 'run'; root.hidden = false; }   // the app was closed while it ran: show it again at once
 render(); loop(); tick(); wake();
 }
+</script>
+<script id="nkgJs">
+/* ---------- ためる目標カレンダー（ねこのおさいふの中） ----------
+   - 推しの誕生日・イベント・グッズの販売期間をカレンダーと「近い順」で見て、「この日までに○ためたい」を作る。
+   - 保存は tangocho-goal-v1 だけ。おさいふの残高は window.nekoBalance() で読むだけ（おさいふの記録は書きかえない）。
+   - はじめから入っている予定（PRESET）はこのコードの中にだけ置く。保存するのは、子どもが直した所・かくした予定・足した予定・目標だけ。
+     （あとで公式の日付が変わってこのコードを直したとき、そのまま端末に届くように）
+   - 外への通信・外へのリンク・外からの読み込みはしない。絵は本体の肉球とねこの写真だけを使う。 */
+(() => {
+  'use strict';
+  if (window.NekoGoal) return;
+  const KEY = 'tangocho-goal-v1';
+  const PRESET = [{"id":"bd-rinu","k":"bd","g":"すとぷり","who":"莉犬","d":"05-24","src":"https://strawberryprince.stpr.com/live_information/schedule/list/?viewMode=default&year=2026&month=05","chk":"2026-12-11"},
+    {"id":"bd-colon","k":"bd","g":"すとぷり","who":"ころん","d":"05-29","src":"https://strawberryprince.stpr.com/live_information/schedule/list/?viewMode=default&year=2026&month=05","chk":"2026-12-11"},
+    {"id":"bd-jel","k":"bd","g":"すとぷり","who":"ジェル","d":"07-28","src":"https://strawberryprince.stpr.com/live_information/schedule/list/?viewMode=default&year=2026&month=07","chk":"2026-12-11"},
+    {"id":"bd-root","k":"bd","g":"すとぷり","who":"るぅと","d":"10-25","src":"https://strawberryprince.stpr.com/live_information/schedule/list/?viewMode=default&year=2026&month=10","chk":"2026-12-11"},
+    {"id":"bd-nanamori","k":"bd","g":"ソロ","who":"ななもり。","d":"06-23","n":"2026年10月18日に、すとぷりを卒業","src":"https://strawberryprince.stpr.com/live_information/schedule/list/?viewMode=default&year=2026&month=06","src2":"https://www.stpr.com/news/detail/10093245","chk":"2026-12-11"},
+    {"id":"bd-satomi","k":"bd","g":"ソロ","who":"さとみ","d":"02-24","n":"2026年10月18日に、すとぷりを卒業","src":"https://fc-satomi-official.stpr.com/live_information/schedule/list/?viewMode=default&year=2027&month=02","src2":"https://www.stpr.com/news/detail/10093245","chk":"2026-12-11"},
+    {"id":"gd-stpr-winter2026","k":"gd","g":"すとぷり","t":"すとぷり　Winter Style Official Goods","d":"2026-12-05","e":"2026-12-20","n":"STPR ONLINE STOREの通販。おわりは20日の23:59","src":"https://www.stpr.com/news/detail/10098809","chk":"2026-12-11"},
+    {"id":"ev-stpr10th-dv","k":"ev","g":"すとぷり","t":"すとぷり10周年ライブ　ツアーファイナル　ディレイビューイング","d":"2026-12-19","e":"2026-12-20","ds":["2026-12-19","2026-12-20"],"p":4500,"n":"全国の映画館。19日は15:00から、20日は12:00から（同じ内容）。全席指定","src":"https://www.stpr.com/news/detail/10096348","chk":"2026-12-11"},
+    {"id":"gd-hitouch-kuji1","k":"gd","g":"STPR","t":"STPR Family Hi-Touch Tour!くじ　第1弾（熊本・大阪・広島会場）","d":"2026-12-19","e":"2026-12-27","p":1300,"n":"STPR KUJIのオンラインくじ。ねだんは1回ぶん（10回だと10,000）。12:00から27日の23:59まで","src":"https://www.stpr.com/news/detail/10098701","chk":"2026-12-11"},
+    {"id":"ev-satomi-tour10th","k":"ev","g":"ソロ","who":"さとみ","t":"SATOMI UTATTEMITA TOUR 10th","d":"2026-12-28","e":"2027-01-11","ds":["2026-12-28","2026-12-29","2027-01-04","2027-01-05","2027-01-07","2027-01-08","2027-01-10","2027-01-11"],"n":"大阪（Zepp Namba）12/28・29、愛知（Zepp Nagoya）1/4・5、東京（Zepp Haneda）1/7・8、福岡（Zepp Fukuoka）1/10・11","src":"https://www.stpr.com/news/detail/79956640","chk":"2026-12-11"},
+    {"id":"gd-hitouch-kuji2","k":"gd","g":"STPR","t":"STPR Family Hi-Touch Tour!くじ　第2弾（福岡・愛知・長野・東京会場）","d":"2027-02-06","e":"2027-02-14","p":1300,"n":"STPR KUJIのオンラインくじ。ねだんは1回ぶん（10回だと10,000）。12:00から14日の23:59まで","src":"https://www.stpr.com/news/detail/10098701","chk":"2026-12-11"},
+    {"id":"ev-stpr-fmt2027","k":"ev","g":"すとぷり","t":"すとぷり　FAN MEETING TOUR 2027「Dear⇌You」","d":"2027-02-13","e":"2027-05-04","ds":["2027-02-13","2027-02-23","2027-02-28","2027-03-06","2027-03-07","2027-03-28","2027-03-31","2027-04-03","2027-04-18","2027-04-29","2027-05-03","2027-05-04"],"n":"静岡2/13・広島2/23・香川2/28・兵庫3/6・愛知3/7・宮城3/28・北海道3/31・奈良4/3・新潟4/18・大分4/29・千葉5/3と5/4","src":"https://www.stpr.com/news/detail/79956644","chk":"2026-12-11"},
+    {"id":"bd-kooku","k":"bd","g":"こくびび","who":"こーく","d":"12-07","n":"こくびびは、こーくとそらびびの2人のチャンネル","src":"https://x.com/newkooku/status/1589561612784259074","src2":"https://x.com/newkooku/status/1732415139461398604","chk":"2026-12-11"},
+    {"id":"gd-kooku-bd2026","k":"gd","g":"こくびび","who":"こーく","t":"こーく誕生日記念グッズ　2026","d":"2026-12-07","e":"2027-01-07","n":"こーくSHOP（BOOTH）の受注生産。おわりは1月7日の23:59。ねだんは1,100〜17,800","src":"https://booth.pm/ja/items/9298179","chk":"2026-12-11"},
+    {"id":"bd-kokone","k":"bd","g":"めておら","who":"心音","d":"02-02","src":"https://meteorites.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-roze","k":"bd","g":"めておら","who":"ロゼ","d":"06-14","src":"https://meteorites.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-lapis","k":"bd","g":"めておら","who":"Lapis","d":"12-07","src":"https://meteorites.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-melt","k":"bd","g":"めておら","who":"メルト・ダ・テンシ","d":"10-26","src":"https://meteorites.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-mikasa","k":"bd","g":"めておら","who":"みかさくん","d":"04-01","src":"https://meteorites.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-raito","k":"bd","g":"めておら","who":"明雷　らいと","d":"07-30","src":"https://meteorites.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-nishiki","k":"bd","g":"すにすて","who":"にしき","d":"12-24","src":"https://sneakerstep.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-rao","k":"bd","g":"すにすて","who":"らお","d":"06-25","src":"https://sneakerstep.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-daikiri","k":"bd","g":"すにすて","who":"だいきり","d":"07-24","src":"https://sneakerstep.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-tachibana","k":"bd","g":"すにすて","who":"たちばな","d":"06-21","src":"https://sneakerstep.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-yutakun","k":"bd","g":"すにすて","who":"ゆたくん","d":"08-16","src":"https://sneakerstep.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-yanato","k":"bd","g":"すにすて","who":"やなと","d":"01-26","src":"https://sneakerstep.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-osadei","k":"bd","g":"すにすて","who":"おさでい","d":"02-13","src":"https://sneakerstep.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-soara","k":"bd","g":"とぅるりぷ","who":"そあら","d":"11-14","src":"https://truelip.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-monokuro","k":"bd","g":"とぅるりぷ","who":"ものくろ","d":"01-26","src":"https://truelip.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-paruo","k":"bd","g":"とぅるりぷ","who":"パルオ","d":"04-19","src":"https://truelip.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-tsukishiro","k":"bd","g":"とぅるりぷ","who":"つきしろやしろ。","d":"03-22","src":"https://truelip.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-harima","k":"bd","g":"とぅるりぷ","who":"はりま","d":"02-28","src":"https://truelip.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-mahiromaru","k":"bd","g":"とぅるりぷ","who":"まひろまる。","d":"03-27","src":"https://truelip.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"gd-truelip-donttakeme","k":"gd","g":"とぅるりぷ","t":"「Don't Take Me」ブロマイド","d":"2026-12-01","e":"2026-12-31","p":200,"n":"ファミリーマートのマルチコピー機（famimaPRINT）。L判200・2L判300で、全13種のどれかが出る。おわりは31日の23:59","src":"https://www.stpr.com/news/detail/70098074","chk":"2026-12-11"},
+    {"id":"gd-lapis-bd2026","k":"gd","g":"めておら","who":"Lapis","t":"Lapis　BIRTHDAY GOODS 2026","d":"2026-12-07","e":"2026-12-20","n":"STPR ONLINE STOREの完全受注生産で、再販なし。おわりは20日の23:59","src":"https://www.stpr.com/news/detail/40098790","chk":"2026-12-11"},
+    {"id":"ev-sneakerstep-3rd","k":"ev","g":"すにすて","t":"We are SneakerStep! -3rd Step- “DAWN”","d":"2027-01-15","e":"2027-01-16","ds":["2027-01-15","2027-01-16"],"n":"SGC HALL ARIAKE。15日は18:00開演、16日は昼12:00と夜18:00開演。会場のグッズ販売も15日と16日。16日の夜は全国の映画館でライブビューイング（4,500）","src":"https://www.stpr.com/news/detail/79933661","src2":"https://we-are-sneakerstep.stpr.com/3rd/","src3":"https://liveviewing.jp/sneakerstep-3rd/","chk":"2026-12-11"},
+    {"id":"ev-meteorites-1st","k":"ev","g":"めておら","t":"Meteorites 1st Live Tour ASTERISK*","d":"2027-03-24","e":"2027-04-18","ds":["2027-03-24","2027-03-25","2027-03-29","2027-03-30","2027-04-01","2027-04-02","2027-04-05","2027-04-06","2027-04-17","2027-04-18"],"n":"大阪（Zepp Namba）3/24・25、東京（Zepp Haneda）3/29・30、福岡（Zepp Fukuoka）4/1・2、愛知（Zepp Nagoya）4/5・6、宮城（仙台PIT）4/17・18","src":"https://www.stpr.com/news/detail/79956643","chk":"2026-12-11"},
+    {"id":"bd-shiyun","k":"bd","g":"騎士X","who":"しゆん","d":"09-28","src":"https://knight-x.stpr.com/feature/shiyun","chk":"2026-12-11"},
+    {"id":"bd-take","k":"bd","g":"騎士X","who":"タケヤキ翔","d":"03-19","src":"https://knight-x.stpr.com/feature/take","chk":"2026-12-11"},
+    {"id":"bd-vau","k":"bd","g":"騎士X","who":"ばぁう","d":"03-07","src":"https://knight-x.stpr.com/feature/vau","chk":"2026-12-11"},
+    {"id":"bd-teruto","k":"bd","g":"騎士X","who":"てるとくん","d":"07-09","src":"https://knight-x.stpr.com/feature/teruto","chk":"2026-12-11"},
+    {"id":"bd-akkiy","k":"bd","g":"AMPTAKxCOLORS","who":"あっきぃ","d":"04-12","src":"https://amptak-colors.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-mazeta","k":"bd","g":"AMPTAKxCOLORS","who":"まぜ太","d":"05-20","src":"https://amptak-colors.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-pretz","k":"bd","g":"AMPTAKxCOLORS","who":"ぷりっつ","d":"01-06","src":"https://amptak-colors.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-tigusa","k":"bd","g":"AMPTAKxCOLORS","who":"ちぐさくん","d":"09-02","src":"https://amptak-colors.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-atto","k":"bd","g":"AMPTAKxCOLORS","who":"あっと","d":"07-04","src":"https://amptak-colors.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"bd-ketcha","k":"bd","g":"AMPTAKxCOLORS","who":"けちゃ","d":"08-02","src":"https://amptak-colors.stpr.com/news/2","chk":"2026-12-11"},
+    {"id":"ev-knightx-tour2627","k":"ev","g":"騎士X","t":"騎士X　Live Tour 2026-2027","d":"2026-12-30","e":"2027-01-03","ds":["2026-12-30","2026-12-31","2027-01-02","2027-01-03"],"n":"東京（豊洲PIT）12/30・31は12:00と18:00開演。愛知（COMTEC PORTBASE）1/2は18:00、1/3は12:00と18:00開演","src":"https://www.stpr.com/news/detail/79529979","chk":"2026-12-11"},
+    {"id":"ev-amptak-revival","k":"ev","g":"AMPTAKxCOLORS","t":"AMPTAKx侵略計画レインボーロード中93%〜REVIVAL〜","d":"2027-01-06","e":"2027-01-07","ds":["2027-01-06","2027-01-07"],"n":"パシフィコ横浜　国立大ホール。6日は12:30と18:00、7日は12:30開演。7日は全国の映画館でライブビューイング（4,500）。その一般発売（先着）は12/26の18:00から1/5の12:00まで","src":"https://www.stpr.com/news/detail/79933664","src2":"https://amptak-colors.stpr.com/news/detail/96962","src3":"https://liveviewing.jp/amptak-revival/","chk":"2026-12-11"},
+    {"id":"gd-knightx-combatmaid","k":"gd","g":"騎士X","t":"Combat Maid Official Goods","d":"2026-12-05","e":"2026-12-20","n":"STPR ONLINE STOREの通販。数に限りあり。おわりは20日の23:59","src":"https://knight-x.stpr.com/news/detail/98327","chk":"2026-12-11"},
+    {"id":"gd-knightx-resist","k":"gd","g":"騎士X","t":"「RESIST」ブロマイド","d":"2026-12-01","e":"2026-12-31","p":200,"n":"ファミリーマートのマルチコピー機（famimaPRINT）。L判200・2L判300で、全10種のどれかが出る。おわりは31日の23:59","src":"https://knight-x.stpr.com/news/detail/98071","chk":"2026-12-11"},
+    {"id":"gd-amptak-xmas","k":"gd","g":"AMPTAKxCOLORS","t":"AMPTAKxColorful Christmas Official Goods","d":"2026-12-06","e":"2026-12-20","n":"STPR ONLINE STOREの通販。数に限りあり。おわりは20日の23:59","src":"https://amptak-colors.stpr.com/news/detail/98797","chk":"2026-12-11"},
+    {"id":"gd-amptak-revival","k":"gd","g":"AMPTAKxCOLORS","t":"「AMPTAKx侵略計画レインボーロード中93％〜REVIVAL〜」OFFICIAL GOODS","d":"2026-12-06","e":"2026-12-20","n":"1月のライブのグッズを、STPR ONLINE STOREで先に通販。数に限りあり。おわりは20日の23:59","src":"https://amptak-colors.stpr.com/news/detail/98799","chk":"2026-12-11"},
+    {"id":"gd-amptak-kuji-xmas","k":"gd","g":"AMPTAKxCOLORS","t":"アンプタッくじ　～君のとなりで♡ないしょクリスマス～","d":"2026-11-30","e":"2026-12-14","p":550,"n":"STPR KUJIのオンラインくじ。ねだんは1回ぶん。STPR IDがあれば、ファンクラブに入っていなくても引ける。おわりは14日の23:59","src":"https://amptak-colors.stpr.com/news/detail/97930","chk":"2026-12-11"},
+    {"id":"gd-amptak-zero","k":"gd","g":"AMPTAKxCOLORS","t":"「零Percent」ブロマイド","d":"2026-12-01","e":"2026-12-31","p":200,"n":"ファミリーマートのマルチコピー機（famimaPRINT）。L判200・2L判300で、全13種のどれかが出る。おわりは31日の23:59","src":"https://amptak-colors.stpr.com/news/detail/97914","chk":"2026-12-11"}];
+  const GROUPS = ['すとぷり', '騎士X', 'AMPTAKxCOLORS', 'めておら', 'すにすて', 'とぅるりぷ', 'ソロ', 'STPR', 'こくびび'];
+  const MINE_G = 'じぶんで足した';
+  const KINDS = { bd: '誕生日', ev: 'イベント', gd: 'グッズ', ot: 'そのほか' };
+  const KORDER = { gd: 0, ev: 1, bd: 2, ot: 3 };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const num = n => Math.round(Number(n) || 0).toLocaleString('ja-JP');
+  // ハムコイン（1ハムコイン＝1円）。記号は、おさいふと同じ「ハの下にム」の形（CSSで描く）
+  const COIN = '<i class="hc" role="img" aria-label="ハムコイン"></i>';
+  const ym = n => '<i class="ym">' + (n < 0 ? '−' : '') + num(Math.abs(n)) + COIN + '</i>';
+  // 肉球は本体と同じ形
+  const PAW = '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="16" rx="4" ry="5"/><ellipse cx="15.5" cy="9" rx="4" ry="5"/><ellipse cx="24.5" cy="9" rx="4" ry="5"/><ellipse cx="31.5" cy="16" rx="4" ry="5"/></svg>';
+
+  /* ---------- 日付（その端末の日付で数える。年月日は文字 YYYY-MM-DD で持つ） ---------- */
+  const WD = '日月火水木金土';
+  const isYMD = s => {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const [y, m, d] = s.split('-').map(Number), t = new Date(Date.UTC(y, m - 1, d));
+    return y >= 2000 && y <= 2100 && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+  };
+  const isMD = s => typeof s === 'string' && /^\d{2}-\d{2}$/.test(s) && isYMD('2000-' + s);
+  const dn = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+  const fromDn = n => { const t = new Date(n * 864e5); return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()); };
+  const ymdLocal = t => t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
+  const today = () => (isYMD(window.__nkgToday) ? window.__nkgToday : ymdLocal(new Date())); // __nkgToday は確かめる時だけ使う
+  const leftDays = s => dn(s) - dn(today());
+  const wdOf = s => WD[((dn(s) % 7) + 11) % 7]; // 1970-01-01 は木曜
+  const jd = s => (+s.slice(5, 7)) + '月' + (+s.slice(8, 10)) + '日（' + wdOf(s) + '）';
+  const sd = s => (+s.slice(5, 7)) + '/' + (+s.slice(8, 10));
+  const leap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const bdOn = (mmdd, y) => y + '-' + (mmdd === '02-29' && !leap(y) ? '02-28' : mmdd);
+  // 入力された文字：前後の空白を取り、あいだの空白は全角1つにする
+  // 入れた文字はそのまま残す（全角・半角を変えない）。改行などは消し、空白が続いたら1つにする
+  const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().replace(/\s{2,}/g, m => m[0]).slice(0, n);
+  const TL = 60, NL = 160; // 予定のなまえ・メモの長さの上限（はじめからの予定がおさまる長さ）
+  const newId = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  /* ---------- 保存（tangocho-goal-v1 だけ） ---------- */
+  const blank = () => ({ v: 1, goals: [], mine: [], ov: {}, hide: {}, off: {}, tab: 'cal' });
+  let S = blank(), canSave = true, note = '';
+  const objs = a => (Array.isArray(a) ? a.filter(x => x && typeof x === 'object' && !Array.isArray(x)) : []);
+  const dict = o => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
+  const posInt = (v, max) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n > 0 && n <= max ? n : 0; };
+  const fixItem = x => {
+    const k = KINDS[x.k] ? x.k : 'ot';
+    const d = k === 'bd' ? (isMD(x.d) ? x.d : isYMD(x.d) ? x.d.slice(5) : '') : (isYMD(x.d) ? x.d : '');
+    if (!d) return null;
+    const o = { id: typeof x.id === 'string' && x.id ? x.id.slice(0, 40) : newId(), k, t: clean(x.t, TL), who: clean(x.who, 20), d, at: Number(x.at) || 0 };
+    if (!o.t && !(k === 'bd' && o.who)) return null;
+    if (k !== 'bd' && isYMD(x.e) && x.e > d) o.e = x.e;
+    const p = posInt(x.p, 999999); if (p) o.p = p;
+    const n = clean(x.n, NL); if (n) o.n = n;
+    return o;
+  };
+  const fixOv = (id, x) => {
+    const p = PRESET.find(q => q.id === id); if (!p) return null;
+    const o = {};
+    if (typeof x.t === 'string' && clean(x.t, TL)) o.t = clean(x.t, TL);
+    if (p.k === 'bd' ? isMD(x.d) : isYMD(x.d)) o.d = x.d;
+    if (p.k !== 'bd' && (x.e === '' || isYMD(x.e))) o.e = x.e;
+    if (x.p === 0 || posInt(x.p, 999999)) o.p = posInt(x.p, 999999);
+    if (typeof x.n === 'string') o.n = clean(x.n, NL);
+    if (x.nods && p.ds) o.nods = 1;
+    return Object.keys(o).length ? o : null;
+  };
+  const fixGoal = g => {
+    const y = posInt(g.y, 999999), d = isYMD(g.d) ? g.d : '';
+    if (!y || !d) return null;
+    return { id: typeof g.id === 'string' && g.id ? g.id.slice(0, 40) : newId(), t: clean(g.t, 20) || 'ためる目標', y, d, ref: typeof g.ref === 'string' ? g.ref.slice(0, 40) : '', at: Number(g.at) || 0, hitAt: Number(g.hitAt) || 0, doneAt: Number(g.doneAt) || 0 };
+  };
+  const load = () => {
+    let raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { S = blank(); canSave = false; note = 'この画面では、目標を残せません（とじると消えます）。'; return; }
+    canSave = true; note = '';
+    if (raw == null) { S = blank(); return; }
+    let o = null;
+    try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) {
+      S = blank(); S.broken = String(raw).slice(0, 50000); // 読めなかった記録は、同じキーの中に控えておく
+      note = 'まえの目標の記録が読めなかったので、新しく始めました。';
+      return;
+    }
+    const ov = {};
+    for (const [id, x] of Object.entries(dict(o.ov))) { const f = x && typeof x === 'object' ? fixOv(id, x) : null; if (f) ov[id] = f; }
+    const flags = a => { const r = {}; for (const [k, v] of Object.entries(dict(a))) if (v) r[k] = 1; return r; };
+    S = { v: 1, goals: objs(o.goals).map(fixGoal).filter(Boolean).slice(0, 60), mine: objs(o.mine).map(fixItem).filter(Boolean).slice(0, 300), ov, hide: flags(o.hide), off: flags(o.off), tab: ['cal', 'list', 'goal'].includes(o.tab) ? o.tab : 'cal' };
+    if (typeof o.broken === 'string') S.broken = o.broken.slice(0, 50000);
+  };
+  const save = () => { if (!canSave) return true; try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } };
+  // 変えて保存する。保存できなかったら元にもどす
+  const change = fn => {
+    const before = JSON.stringify(S);
+    fn();
+    if (save()) { if (canSave) note = ''; return true; }
+    S = JSON.parse(before); note = '保存できませんでした。もう一度おしてください。';
+    return false;
+  };
+
+  /* ---------- おさいふの残高（読むだけ） ---------- */
+  const bal = () => { try { const v = typeof window.nekoBalance === 'function' ? Number(window.nekoBalance()) : NaN; return Number.isFinite(v) ? v : null; } catch (e) { return null; } };
+
+  /* ---------- 予定 ---------- */
+  // 公演が飛び飛びの日にある予定（ツアーなど）は ds に公演の日を持つ。子どもが日にちを直したら、ds は使わず「はじまり〜おわり」にする
+  const viewP = p => { const v = Object.assign({}, p, S.ov[p.id] || {}, { pre: 1, edited: !!S.ov[p.id] }); if (v.nods) delete v.ds; delete v.nods; return v; };
+  const allItems = withHidden => PRESET.filter(p => withHidden || !S.hide[p.id]).map(viewP).concat(S.mine);
+  const findItem = id => { const p = PRESET.find(q => q.id === id); return p ? viewP(p) : S.mine.find(m => m.id === id) || null; };
+  const grpOf = x => x.g || MINE_G;
+  const shown = () => allItems().filter(x => !S.off[grpOf(x)]);
+  const titleOf = x => x.t || (x.k === 'bd' && x.who ? x.who + 'の誕生日' : KINDS[x.k]);
+  const whoLine = x => { const a = []; if (x.who && x.who !== x.g && !(x.k === 'bd' && !x.t)) a.push(x.who); if (x.g) a.push(x.g); return a.join('・'); };
+  const mmddOf = x => (x.d.length === 5 ? x.d : x.d.slice(5));
+  // a〜b（YYYY-MM-DD）にかかる予定。誕生日は毎年くり返す
+  // perDay：カレンダーでは公演の日ごとに出す。近い順では、つぎの公演の日を1行だけ出す
+  const occ = (x, a, b, perDay) => {
+    if (Array.isArray(x.ds) && x.ds.length) {
+      const in_ = x.ds.filter(s => s >= a && s <= b);
+      if (perDay) return in_.map(s => ({ x, d: s, e: '' }));
+      return in_.length ? [{ x, d: in_[0], e: '', more: x.ds.filter(s => s > in_[0]).length }] : [];
+    }
+    if (x.k === 'bd') {
+      const out = [], mmdd = mmddOf(x);
+      for (let y = +a.slice(0, 4); y <= +b.slice(0, 4); y++) { const s = bdOn(mmdd, y); if (s >= a && s <= b) out.push({ x, d: s, e: '' }); }
+      return out;
+    }
+    const e = x.e && x.e > x.d ? x.e : '';
+    return (e || x.d) >= a && x.d <= b ? [{ x, d: x.d, e }] : [];
+  };
+  const range = (a, b, perDay) => { const out = []; for (const x of shown()) for (const o of occ(x, a, b, perDay)) out.push(o); return out; };
+  const nextOcc = x => { const t = today(), o = occ(x, t, fromDn(dn(t) + 366))[0]; return o || { x, d: x.k === 'bd' ? bdOn(mmddOf(x), +t.slice(0, 4)) : x.d, e: x.e || '' }; };
+  const byDate = (p, q) => {
+    const t = today(), a = p.d < t ? t : p.d, b = q.d < t ? t : q.d;
+    if (a !== b) return a < b ? -1 : 1;
+    const pe = p.d < t ? p.e : '', qe = q.d < t ? q.e : ''; // いま販売中のものは、おわりが近い順
+    if (pe !== qe) return !pe ? 1 : !qe ? -1 : pe < qe ? -1 : 1;
+    return (KORDER[p.x.k] - KORDER[q.x.k]) || titleOf(p.x).localeCompare(titleOf(q.x), 'ja');
+  };
+  const upcoming = () => { const t = today(); return range(t, fromDn(dn(t) + 366)).sort(byDate); };
+
+  /* ---------- 目標 ---------- */
+  const active = () => S.goals.filter(g => !g.doneAt).sort((p, q) => (p.d < q.d ? -1 : p.d > q.d ? 1 : p.at - q.at));
+  const stat = (g, b) => {
+    const days = leftDays(g.d), have = b == null ? 0 : b, diff = g.y - have, hit = b != null && have >= g.y;
+    return { days, diff, hit, per: !hit && days > 0 ? Math.ceil(diff / days) : 0, pct: b == null ? 0 : Math.max(0, Math.min(1, have / g.y)) };
+  };
+  const goalHTML = (g, b) => {
+    const s = stat(g, b), pc = Math.floor(s.pct * 100);
+    let l1 = '', l2 = '', l2c = '';
+    if (g.doneAt) { l1 = 'おわった目標'; }
+    else if (b == null) { l1 = 'おさいふが読めないので、くらべられません'; }
+    else if (s.hit) { l1 = 'とどいた！' + (b > g.y ? '　' + ym(b - g.y) + 'あまる' : ''); l2 = s.days > 0 ? 'あと' + s.days + '日あるのに、もうたまったよ' : s.days === 0 ? 'きょうがその日。まにあったね' : ''; }
+    else if (s.days < 0) { l1 = 'あと' + ym(s.diff); l2 = jd(g.d) + 'はすぎたよ。日にちを変えるか、おわりにしよう'; l2c = ' nkg-late'; }
+    else if (s.days === 0) { l1 = 'あと' + ym(s.diff) + '・きょうがその日'; }
+    else { l1 = 'あと' + ym(s.diff) + '・のこり' + s.days + '日'; l2 = '1日' + ym(s.per) + 'ずつで間に合う'; }
+    return '<button class="nkg-goal' + (s.hit && !g.doneAt ? ' nkg-hit' : '') + (g.doneAt ? ' nkg-done' : '') + '" data-goal="' + esc(g.id) + '">' +
+      '<span class="nkg-gh"><b class="nkg-gt">' + esc(g.t) + '</b><b class="nkg-gy">' + ym(g.y) + '</b></span>' +
+      '<span class="nkg-gd">' + jd(g.d) + 'までに</span>' +
+      (g.doneAt ? '' : '<span class="nkg-bar"><span class="nkg-track"><span class="nkg-fill" style="width:' + pc + '%"></span></span><span class="nkg-pct">' + pc + '%</span></span>') +
+      '<span class="nkg-gs">' + l1 + '</span>' + (l2 ? '<span class="nkg-gp' + l2c + '">' + l2 + '</span>' : '') +
+      (s.hit && !g.doneAt ? '<span class="nkg-stamp" aria-hidden="true">' + PAW + 'とどいた</span>' : '') + '</button>';
+  };
+  const sumHTML = b => {
+    const ag = active();
+    if (ag.length < 2 || b == null) return '';
+    const sum = ag.reduce((s, g) => s + g.y, 0);
+    return '<p class="nkg-sum">目標をぜんぶ合わせると<b>' + ym(sum) + '</b>。' + (sum > b ? 'いまのおさいふより<b>' + ym(sum - b) + '</b>多いよ。1つ買うと、おさいふはへるよ。' : 'いまのおさいふで、ぜんぶに足りているよ。') + '</p>';
+  };
+
+  /* ---------- 行（近い順・その日の予定） ---------- */
+  const rowHTML = o => {
+    const x = o.x, t = today(), on = o.e && o.d <= t && o.e >= t;
+    const L = leftDays(on ? o.e : o.d);
+    const tag = on ? (x.k === 'gd' ? '販売中' : 'いま') : KINDS[x.k];
+    const when = on ? (L === 0 ? 'きょうで<br>おわり' : 'おわりまで<br>あと' + L + '日') : L === 0 ? 'きょう！' : L === 1 ? 'あした' : L > 0 ? 'あと' + L + '日' : '';
+    const has = S.goals.some(g => !g.doneAt && g.ref === x.id);
+    return '<button class="nkg-row nkgk-' + x.k + '" data-item="' + esc(x.id) + '" data-on="' + o.d + '">' +
+      '<span class="nkg-date"><b>' + sd(on ? o.e : o.d) + '</b><small>' + (on ? 'まで' : wdOf(o.d)) + '</small></span>' +
+      '<span class="nkg-rt"><span class="nkg-tag">' + tag + (has ? '・目標あり' : '') + '</span><b>' + esc(titleOf(x)) + '</b>' +
+      '<small>' + esc(whoLine(x)) + (o.e ? (whoLine(x) ? '　' : '') + sd(o.d) + '〜' + sd(o.e) : '') + (o.more ? (whoLine(x) ? '　' : '') + '全部で' + x.ds.length + '日' : '') + (x.p ? '　' + ym(x.p) + 'くらい' : '') + '</small></span>' +
+      '<span class="nkg-left">' + when + '</span></button>';
+  };
+
+  /* ---------- おさいふのタブの中のカード ---------- */
+  let box = null;
+  const renderCard = () => {
+    if (!box) return;
+    const b = bal(), ag = active();
+    let h = '<div class="nkg-card"><div class="nkg-ch"><b>ためる目標</b><button class="nkg-open" data-open="' + (ag.length ? 'goal' : 'cal') + '">カレンダー</button></div>';
+    if (note) h += '<p class="nkg-note">' + esc(note) + '</p>';
+    if (ag.length) {
+      h += ag.slice(0, 2).map(g => goalHTML(g, b)).join('');
+      if (ag.length > 2) h += '<button class="nkg-more" data-open="goal">ほかの目標も見る（あと' + (ag.length - 2) + 'こ）</button>';
+    } else {
+      h += '<p class="nkg-empty">カレンダーの予定から、「この日までに○' + COIN + 'ためたい」を作れるよ。</p>';
+      const nx = upcoming().slice(0, 2);
+      if (nx.length) h += '<p class="nkg-next">つぎの予定</p><div class="nkg-rows">' + nx.map(rowHTML).join('') + '</div>';
+    }
+    box.innerHTML = h + '</div>';
+  };
+
+  /* ---------- 全画面のカレンダー ---------- */
+  let sc = null, body = null, sheet = null, sheetIn = null, isOpen = false, calY = 0, calM = 0, selD = '', listN = 40, doneOpen = false, lastFocus = null;
+  const build = () => {
+    sc = document.createElement('div');
+    sc.className = 'nkg-sc nkg-root'; sc.id = 'nkgSc'; sc.hidden = true;
+    sc.setAttribute('role', 'dialog'); sc.setAttribute('aria-modal', 'true'); sc.setAttribute('aria-label', 'ためる目標カレンダー');
+    sc.innerHTML = '<div class="nkg-in"><div class="nkg-top"><button class="nkg-x" data-x="1" aria-label="とじる">×</button><b>ためる目標<br>カレンダー</b><span class="nkg-bal" id="nkgBal"></span></div>' +
+      '<div class="nkg-tabs" role="tablist"><button role="tab" data-tab="cal">カレンダー</button><button role="tab" data-tab="list">近い順</button><button role="tab" data-tab="goal">目標</button></div>' +
+      '<div id="nkgBody"></div></div><div class="nkg-sh" id="nkgSh" hidden><div class="nkg-shIn" id="nkgShIn"></div></div>';
+    document.body.appendChild(sc);
+    body = $('nkgBody'); sheet = $('nkgSh'); sheetIn = $('nkgShIn');
+    sc.addEventListener('click', onClick);
+    sc.addEventListener('input', onInput);
+    sc.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!sheet.hidden) closeSheet(); else closeSc(); } });
+  };
+  const openSc = (tab, then) => {
+    if (!sc) build();
+    if (tab) S.tab = tab;
+    const t = today();
+    if (!isOpen) { calY = +t.slice(0, 4); calM = +t.slice(5, 7); selD = t; listN = 40; lastFocus = document.activeElement; }
+    isOpen = true; sc.hidden = false; sc.scrollTop = 0;
+    renderSc();
+    if (then) then(); else { const x = sc.querySelector('[data-x]'); if (x) x.focus({ preventScroll: true }); }
+  };
+  const closeSc = () => {
+    if (!sc) return;
+    closeSheet(); isOpen = false; sc.hidden = true;
+    if (canSave) save();
+    renderCard();
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  };
+  const renderSc = () => {
+    if (!sc || !isOpen) return;
+    const b = bal();
+    $('nkgBal').innerHTML = b == null ? '' : 'いまのおさいふ<b>' + ym(b) + '</b>';
+    for (const t of sc.querySelectorAll('[data-tab]')) t.setAttribute('aria-selected', String(t.dataset.tab === S.tab));
+    let h = note ? '<p class="nkg-none" style="margin-bottom:12px">' + esc(note) + '</p>' : '';
+    if (S.tab === 'cal') h += calHTML();
+    else if (S.tab === 'list') h += listHTML();
+    else h += goalTabHTML(b);
+    body.innerHTML = h;
+  };
+  const toolsHTML = () => {
+    const off = groupsPresent().filter(g => S.off[g]).length;
+    return '<div class="nkg-tools"><button class="nkg-tool" data-groups="1">見るグループ' + (off ? '（' + off + 'つかくしている）' : '') + '</button><button class="nkg-tool nkg-add" data-additem="1">＋予定を足す</button></div>';
+  };
+  const calHTML = () => {
+    const first = calY + '-' + pad(calM) + '-01', nd = new Date(calY, calM, 0).getDate(), last = calY + '-' + pad(calM) + '-' + pad(nd);
+    const os = range(first, last, true), gs = active(), t = today();
+    if (!selD || selD.slice(0, 7) !== first.slice(0, 7)) selD = t.slice(0, 7) === first.slice(0, 7) ? t : first;
+    let h = toolsHTML() + '<div class="nkg-calp"><div class="nkg-mh"><button class="nkg-nav" data-mv="-1" aria-label="前の月">‹</button><b>' + calY + '年' + calM + '月</b>' +
+      (t.slice(0, 7) !== first.slice(0, 7) ? '<button class="nkg-tdy" data-mv="0">きょう</button>' : '') + '<button class="nkg-nav" data-mv="1" aria-label="つぎの月">›</button></div>' +
+      '<div class="nkg-lg"><span><i class="nkg-m nkgk-bd"></i>誕生日</span><span><i class="nkg-m nkgk-ev"></i>イベント</span><span><i class="nkg-bn nkgk-gd"></i>グッズ販売</span><span><i class="nkg-ring"></i>目標の日</span></div>' +
+      '<div class="nkg-grid" role="grid">';
+    for (let i = 0; i < 7; i++) h += '<span class="nkg-wd' + (i === 0 ? ' nkg-sun' : i === 6 ? ' nkg-sat' : '') + '">' + WD[i] + '</span>';
+    const lead = ((dn(first) % 7) + 11) % 7;
+    for (let i = 0; i < lead; i++) h += '<span></span>';
+    for (let d = 1; d <= nd; d++) {
+      const s = calY + '-' + pad(calM) + '-' + pad(d), w = (lead + d - 1) % 7;
+      const one = os.filter(o => !o.e && o.d === s), bands = os.filter(o => o.e && o.d <= s && o.e >= s), gday = gs.some(g => g.d === s);
+      const lab = [jd(s)];
+      for (const k of ['bd', 'ev', 'ot', 'gd']) { const n = one.filter(o => o.x.k === k).length + bands.filter(o => o.x.k === k).length; if (n) lab.push(KINDS[k] + n + 'つ'); }
+      if (gday) lab.push('目標の日');
+      let mk = one.slice(0, 3).map(o => '<i class="nkg-m nkgk-' + o.x.k + '"></i>').join('');
+      if (one.length > 3) mk += '<i class="nkg-m nkg-plus">+</i>';
+      const bk = [...new Set(bands.map(o => o.x.k))].slice(0, 2);
+      const bn = bk.map((k, j) => {
+        const st = bands.some(o => o.x.k === k && o.d === s) || w === 0 || d === 1, en = bands.some(o => o.x.k === k && o.e === s) || w === 6 || d === nd;
+        return '<i class="nkg-bn nkgk-' + k + (st ? ' nkg-s' : '') + (en ? ' nkg-e' : '') + '" style="bottom:' + (2 + j * 6) + 'px"></i>';
+      }).join('');
+      h += '<button class="nkg-cell' + (w === 0 ? ' nkg-sun' : w === 6 ? ' nkg-sat' : '') + (s === t ? ' nkg-today' : '') + (s === selD ? ' nkg-sel' : '') + (gday ? ' nkg-gday' : '') + '" data-day="' + s + '" aria-label="' + esc(lab.join('、')) + '">' +
+        '<span class="nkg-dn">' + d + '</span><span class="nkg-mk">' + mk + '</span>' + bn + '</button>';
+    }
+    h += '</div></div>';
+    // えらんだ日の予定
+    const one = range(selD, selD, true).sort(byDate), gl = active().filter(g => g.d === selD);
+    h += '<p class="nkg-dayh">' + (selD === t ? 'きょう・' : '') + jd(selD) + '</p>';
+    if (!one.length && !gl.length) h += '<p class="nkg-none">この日の予定はないよ。</p>';
+    else h += '<div class="nkg-rows">' + gl.map(g => goalHTML(g, bal())).join('') + one.map(rowHTML).join('') + '</div>';
+    return h;
+  };
+  const listHTML = () => {
+    const all = upcoming(), t = today();
+    let h = toolsHTML(), cur = '';
+    if (!all.length) h += '<p class="nkg-none">これから1年の予定はまだないよ。「＋予定を足す」で入れてね。</p>';
+    h += '<div class="nkg-rows">';
+    for (const o of all.slice(0, listN)) {
+      const d = o.d < t ? t : o.d, m = d.slice(0, 7);
+      if (m !== cur) { cur = m; h += '<p class="nkg-mon">' + (m.slice(0, 4) !== t.slice(0, 4) ? m.slice(0, 4) + '年' : '') + (+m.slice(5, 7)) + '月</p>'; }
+      h += rowHTML(o);
+    }
+    h += '</div>';
+    if (all.length > listN) h += '<button class="nkg-hidden" data-listmore="1">もっと見る</button>';
+    const hid = PRESET.filter(p => S.hide[p.id]).length;
+    if (hid) h += '<button class="nkg-hidden" data-hiddenlist="1">かくした予定を見る（' + hid + 'こ）</button>';
+    return h;
+  };
+  const goalTabHTML = b => {
+    const ag = active(), dg = S.goals.filter(g => g.doneAt).sort((p, q) => q.doneAt - p.doneAt);
+    let h = sumHTML(b);
+    if (!ag.length) h += '<p class="nkg-none">まだ目標はないよ。カレンダーや「近い順」の予定をタップして、「この日までにためる」をえらんでね。</p>';
+    h += ag.map(g => goalHTML(g, b)).join('');
+    h += '<button class="nkg-addg" data-newgoal="1">＋予定なしで目標をつくる</button>';
+    if (dg.length) {
+      h += '<button class="nkg-doneh" data-donetog="1" aria-expanded="' + doneOpen + '"><span>おわった目標（' + dg.length + 'こ）</span>' + (doneOpen ? '▲' : '▼') + '</button>';
+      if (doneOpen) h += dg.map(g => goalHTML(g, b)).join('');
+    }
+    return h;
+  };
+
+  /* ---------- 下から出る紙 ---------- */
+  let shFocus = null;
+  const openSheet = html => { shFocus = document.activeElement; sheetIn.innerHTML = html; sheet.hidden = false; sheetIn.scrollTop = 0; const f = sheetIn.querySelector('h3'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } };
+  const closeSheet = () => { if (!sheet || sheet.hidden) return; sheet.hidden = true; sheetIn.innerHTML = ''; if (shFocus && document.contains(shFocus)) shFocus.focus({ preventScroll: true }); };
+  const fm = (t, ok) => { const m = $('nkgFm'); if (m) { m.innerHTML = t; m.classList.toggle('nkg-ok', !!ok); } };
+
+  // 予定の紙
+  const itemSheet = (id, on) => {
+    const x = findItem(id); if (!x) return;
+    const o = on && occ(x, on, on, true).length ? occ(x, on, on, true)[0] : nextOcc(x);
+    const L = leftDays(o.d), t = today(), going = o.e && o.d <= t && o.e >= t;
+    const g = S.goals.find(q => !q.doneAt && q.ref === x.id);
+    let h = '<h3>' + esc(titleOf(x)) + '</h3><span class="nkgk-' + x.k + '"><span class="nkg-tag">' + KINDS[x.k] + '</span></span>' +
+      '<dl><dt>日にち</dt><dd class="nkg-big">' + jd(o.d) + (o.e ? '〜<br>' + jd(o.e) : '') + '</dd>' +
+      (x.ds && x.ds.length > 1 ? '<dt>' + (x.k === 'ev' ? '公演の日' : 'ある日') + '</dt><dd>' + x.ds.map(s => sd(s) + '（' + wdOf(s) + '）').join('・') + '</dd>' : '') +
+      '<dt>あと</dt><dd>' + (going ? (x.k === 'gd' ? 'いま販売中。' : 'いまやっているよ。') + 'おわりまであと' + leftDays(o.e) + '日' : L === 0 ? 'きょう！' : L > 0 ? L + '日' : 'おわったよ') + '</dd>' +
+      (whoLine(x) ? '<dt>だれ</dt><dd>' + esc(whoLine(x)) + '</dd>' : '') +
+      (x.p ? '<dt>ねだん</dt><dd>' + ym(x.p) + 'くらい</dd>' : '') +
+      (x.n ? '<dt>メモ</dt><dd>' + esc(x.n) + '</dd>' : '') + '</dl>' +
+      (x.pre ? '<p class="nkg-src">' + (x.edited ? 'じぶんで直した予定。' : (x.chk ? (+x.chk.slice(5, 7)) + '月' + (+x.chk.slice(8, 10)) + '日に、公式の発表でたしかめた予定。' : '') + 'ねだんや日にちは変わることがあるので、ちがっていたら「直す」で直してね。') + '</p>' : '<p class="nkg-src">じぶんで足した予定。</p>');
+    if (g) h += '<button class="nkg-b nkg-yel" data-goal="' + esc(g.id) + '">この予定の目標を見る（' + ym(g.y) + '）</button>';
+    else h += '<button class="nkg-b nkg-main" data-mkgoal="' + esc(x.id) + '" data-on="' + o.d + '">この日までにためる目標にする</button>';
+    h += '<div class="nkg-acts"><button class="nkg-b nkg-ghost" data-edit="' + esc(x.id) + '">直す</button>' +
+      (x.pre ? '<button class="nkg-b nkg-ghost" data-hide="' + esc(x.id) + '">かくす</button>' : '<button class="nkg-b nkg-ghost" data-del="' + esc(x.id) + '">消す</button>') + '</div>' +
+      '<button class="nkg-link" data-close="1">とじる</button>';
+    openSheet(h);
+  };
+
+  // 予定を足す・直す
+  let fk = 'gd';
+  const itemForm = id => {
+    const x = id ? findItem(id) : null;
+    if (id && !x) return;
+    fk = x ? x.k : 'gd';
+    const t = today(), dv = x ? (x.k === 'bd' ? nextOcc(x).d : x.d) : t;
+    let h = '<h3>' + (x ? '予定を直す' : '予定を足す') + '</h3>';
+    if (x && x.pre) h += '<p class="nkg-fix">' + KINDS[x.k] + (whoLine(x) ? '・' + esc(whoLine(x)) : '') + '</p>';
+    else h += '<p class="nkg-fl">しゅるい</p><div class="nkg-seg">' + ['bd', 'ev', 'gd', 'ot'].map(k => '<button data-fk="' + k + '" aria-pressed="' + (k === fk) + '">' + KINDS[k] + '</button>').join('') + '</div>';
+    h += '<label class="nkg-fl" for="nkgFt" id="nkgFtL">なまえ</label><input id="nkgFt" type="text" maxlength="60" autocomplete="off" value="' + esc(x ? x.t || '' : '') + '" placeholder="">';
+    if (!x || !x.pre) h += '<label class="nkg-fl" for="nkgFw">だれ・グループ（あれば）</label><input id="nkgFw" type="text" maxlength="20" autocomplete="off" value="' + esc(x ? x.who || '' : '') + '" placeholder="れい：るぅと">';
+    h += '<label class="nkg-fl" for="nkgFd" id="nkgFdL">日にち</label><input id="nkgFd" type="date" value="' + dv + '">' +
+      '<div id="nkgFeW"><label class="nkg-fl" for="nkgFe">おわりの日（あれば）</label><input id="nkgFe" type="date" value="' + (x && x.e ? x.e : '') + '"></div>' +
+      '<div id="nkgFpW"><label class="nkg-fl" for="nkgFp">ねだん（だいたいでよい）</label><div class="nkg-amt"><input id="nkgFp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" value="' + (x && x.p ? x.p : '') + '" placeholder="0"><span>' + COIN + '</span></div></div>' +
+      '<label class="nkg-fl" for="nkgFn">メモ（あれば）</label><input id="nkgFn" type="text" maxlength="160" autocomplete="off" value="' + esc(x ? x.n || '' : '') + '" placeholder="れい：オンラインストア">' +
+      '<p class="nkg-fm" id="nkgFm" role="status" aria-live="polite"></p>' +
+      '<div class="nkg-acts"><button class="nkg-b nkg-ghost" data-close="1">やめる</button><button class="nkg-b nkg-main" data-fsave="' + esc(id || '') + '">保存する</button></div>' +
+      (x && x.pre && x.edited ? '<button class="nkg-link" data-freset="' + esc(x.id) + '">はじめの予定にもどす</button>' : '');
+    openSheet(h);
+    formKind();
+  };
+  const formKind = () => {
+    const bd = fk === 'bd';
+    const ft = $('nkgFt'); if (ft) ft.placeholder = bd ? 'れい：るぅとの誕生日' : fk === 'gd' ? 'れい：誕生日グッズ' : fk === 'ev' ? 'れい：ライブ' : 'れい：コラボカフェ';
+    const fl = $('nkgFdL'); if (fl) fl.textContent = bd ? '誕生日（年は気にしなくてよい）' : fk === 'gd' ? 'はじまりの日' : '日にち';
+    const fe = $('nkgFeW'); if (fe) fe.hidden = bd;
+    for (const b of sheetIn.querySelectorAll('[data-fk]')) b.setAttribute('aria-pressed', String(b.dataset.fk === fk));
+  };
+  const saveItem = id => {
+    const x = id ? findItem(id) : null;
+    const t = clean($('nkgFt').value, TL), who = $('nkgFw') ? clean($('nkgFw').value, 20) : '';
+    const d = $('nkgFd').value, e = fk === 'bd' ? '' : $('nkgFe').value;
+    const ps = String($('nkgFp').value).normalize('NFKC').replace(/[,，\s公]/g, ''), n = clean($('nkgFn').value, NL);
+    const k = x && x.pre ? x.k : fk;
+    if (!isYMD(d)) { fm('日にちを入れてね。'); $('nkgFd').focus(); return; }
+    if (e && !isYMD(e)) { fm('おわりの日の書き方がちがうよ。'); return; }
+    if (e && e < d) { fm('おわりの日は、はじまりの日よりあとにしてね。'); $('nkgFe').focus(); return; }
+    if (ps && !/^\d{1,6}$/.test(ps)) { fm('ねだんは数字で入れてね。'); $('nkgFp').focus(); return; }
+    const p = ps ? Number(ps) : 0;
+    if (!t && !(k === 'bd' && (who || (x && x.who)))) { fm('なまえを入れてね。'); $('nkgFt').focus(); return; }
+    const ok = change(() => {
+      if (x && x.pre) {
+        const base = PRESET.find(q => q.id === x.id), ov = {};
+        if (t && t !== clean(base.t, TL)) ov.t = t;
+        const dd = k === 'bd' ? d.slice(5) : d;
+        if (dd !== base.d) ov.d = dd;
+        if (k !== 'bd' && (e || '') !== (base.e || '')) ov.e = e || '';
+        if (base.ds && (ov.d || ov.e !== undefined)) ov.nods = 1; // 日にちを直したら、公演の日の印はやめて「はじまり〜おわり」にする
+        if (p !== (base.p || 0)) ov.p = p;
+        if (n !== clean(base.n, NL)) ov.n = n;
+        if (Object.keys(ov).length) S.ov[x.id] = ov; else delete S.ov[x.id];
+      } else {
+        const it = fixItem({ id: x ? x.id : newId(), k, t, who, d: k === 'bd' ? d.slice(5) : d, e, p, n, at: x ? x.at : Date.now() });
+        if (!it) return;
+        if (x) S.mine = S.mine.map(m => (m.id === x.id ? it : m)); else S.mine.push(it);
+        if (S.off[MINE_G]) delete S.off[MINE_G];
+      }
+    });
+    if (!ok) { fm(esc(note)); return; }
+    if (k !== 'bd') { calY = +d.slice(0, 4); calM = +d.slice(5, 7); selD = d; }
+    closeSheet(); renderSc(); renderCard();
+    itemSheet(x ? x.id : S.mine[S.mine.length - 1].id, k === 'bd' ? '' : d);
+  };
+
+  // 目標をつくる・直す
+  let gRef = '', gEdit = '';
+  const goalForm = (gid, ref, on) => {
+    const g = gid ? S.goals.find(q => q.id === gid) : null, x = ref ? findItem(ref) : null;
+    if (gid && !g) return;
+    gEdit = g ? g.id : ''; gRef = g ? g.ref : x ? x.id : '';
+    const t = today(), o = x ? (on && occ(x, on, on, true).length ? occ(x, on, on, true)[0] : nextOcc(x)) : null;
+    const tv = g ? g.t : x ? titleOf(x).slice(0, 20) : '', yv = g ? g.y : x && x.p ? x.p : '';
+    const dv = g ? g.d : o ? (o.d < t ? (o.e && o.e >= t ? t : '') : o.d) : '';
+    let h = '<h3>' + (g ? '目標を直す' : 'ためる目標をつくる') + '</h3>' +
+      '<label class="nkg-fl" for="nkgGt">なにのため？</label><input id="nkgGt" type="text" maxlength="20" autocomplete="off" value="' + esc(tv) + '" placeholder="れい：缶バッジ、アクスタ">' +
+      '<label class="nkg-fl" for="nkgGy">いくらためたい？</label><div class="nkg-amt"><input id="nkgGy" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" value="' + esc(yv) + '" placeholder="0"><span>' + COIN + '</span></div>' +
+      '<div class="nkg-chips">' + [500, 1000, 3000, 5000].map(v => '<button data-gyv="' + v + '">' + ym(v) + '</button>').join('') + '</div>' +
+      '<label class="nkg-fl" for="nkgGd">いつまでに？</label><input id="nkgGd" type="date" min="' + t + '" value="' + dv + '">';
+    if (o && o.e) {
+      const c = [];
+      if (o.d >= t) c.push('<button data-gdv="' + o.d + '">はじまりの日（' + sd(o.d) + '）</button>');
+      if (o.e >= t) c.push('<button data-gdv="' + o.e + '">おわりの日（' + sd(o.e) + '）</button>');
+      h += '<div class="nkg-chips">' + c.join('') + '</div>';
+      if (x.k === 'gd') h += '<p class="nkg-hint">グッズは売り切れることもあるから、はじまりの日までにためると安心だよ。</p>';
+    }
+    h += '<p class="nkg-fm" id="nkgFm" role="status" aria-live="polite"></p>' +
+      '<div class="nkg-acts"><button class="nkg-b nkg-ghost" data-close="1">やめる</button><button class="nkg-b nkg-main" data-gsave="1">' + (g ? '保存する' : '目標にする') + '</button></div>';
+    openSheet(h);
+    goalPreview();
+  };
+  const readGoalForm = () => {
+    const ys = String($('nkgGy').value).normalize('NFKC').replace(/[,，\s公]/g, '');
+    return { t: clean($('nkgGt').value, 20), ys, y: /^\d{1,6}$/.test(ys) ? Number(ys) : 0, d: $('nkgGd').value };
+  };
+  const goalPreview = () => {
+    if (!$('nkgGy')) return;
+    const f = readGoalForm(), b = bal();
+    if (!f.y || !isYMD(f.d)) { fm(''); return; }
+    const L = leftDays(f.d);
+    if (L < 0) { fm('その日はもうすぎているよ。'); return; }
+    if (b == null) { fm(jd(f.d) + 'まで、あと' + L + '日。', true); return; }
+    if (b >= f.y) { fm('いまのおさいふで、もうたりているよ！', true); return; }
+    fm(L === 0 ? 'きょうまでだと、あと' + ym(f.y - b) + 'たりないよ。' : 'あと' + ym(f.y - b) + '。のこり' + L + '日なので、<br>1日' + ym(Math.ceil((f.y - b) / L)) + 'ずつで間に合うよ。', L > 0);
+  };
+  const saveGoal = () => {
+    const f = readGoalForm(), b = bal(), old = gEdit ? S.goals.find(q => q.id === gEdit) : null;
+    if (!f.ys || !f.y) { fm(f.ys ? 'いくらかは、1から999999までの数字で入れてね。' : 'いくらためたいか入れてね。'); $('nkgGy').focus(); return; }
+    if (!isYMD(f.d)) { fm('いつまでにを入れてね。'); $('nkgGd').focus(); return; }
+    if (leftDays(f.d) < 0) { fm('きょうよりあとの日にしてね。'); $('nkgGd').focus(); return; }
+    const t = f.t || (gRef && findItem(gRef) ? titleOf(findItem(gRef)).slice(0, 20) : 'ためる目標');
+    const reached = b != null && b >= f.y; // つくったときにもうたりているなら、お祝いは出さない
+    let id = '';
+    const ok = change(() => {
+      if (old) {
+        const moved = old.y !== f.y || old.d !== f.d;
+        Object.assign(old, { t, y: f.y, d: f.d });
+        if (moved) old.hitAt = reached ? Date.now() : 0;
+        id = old.id;
+      } else {
+        id = newId();
+        S.goals.push({ id, t, y: f.y, d: f.d, ref: gRef, at: Date.now(), hitAt: reached ? Date.now() : 0, doneAt: 0 });
+      }
+    });
+    if (!ok) { fm(esc(note)); return; }
+    closeSheet(); S.tab = 'goal'; renderSc(); renderCard();
+  };
+  const goalSheet = id => {
+    const g = S.goals.find(q => q.id === id); if (!g) return;
+    const b = bal(), s = stat(g, b), x = g.ref ? findItem(g.ref) : null;
+    let h = '<h3>' + esc(g.t) + '</h3><dl><dt>目標</dt><dd class="nkg-big">' + ym(g.y) + '</dd><dt>いつまでに</dt><dd>' + jd(g.d) + '</dd>' +
+      (b != null ? '<dt>いまのおさいふ</dt><dd>' + ym(b) + '</dd><dt>ちがい</dt><dd>' + (s.hit ? ym(b - g.y) + 'あまる' : 'あと' + ym(s.diff)) + '</dd>' : '') +
+      (!g.doneAt && s.days >= 0 ? '<dt>のこり</dt><dd>' + (s.days === 0 ? 'きょうがその日' : s.days + '日') + '</dd>' : '') +
+      (!g.doneAt && !s.hit && s.per ? '<dt>1日に</dt><dd>' + ym(s.per) + 'ずつで間に合う</dd>' : '') + '</dl>';
+    if (g.doneAt) {
+      h += '<button class="nkg-b nkg-main" data-undone="' + esc(g.id) + '">目標にもどす</button>';
+    } else {
+      if (s.hit && b > 0 && $('payBtn')) h += '<p class="nkg-hint">買うときは、おさいふの「おうちの人に渡す」で渡してね。「なにを買うため」には、この目標の名前を入れておくよ。</p><button class="nkg-b nkg-yel" data-give="' + esc(g.id) + '">おうちの人に渡す</button>';
+      h += '<button class="nkg-b nkg-main" data-donego="' + esc(g.id) + '">買えた！おわりにする</button>';
+      h += '<div class="nkg-acts"><button class="nkg-b nkg-ghost" data-gedit="' + esc(g.id) + '">直す</button>' + (x ? '<button class="nkg-b nkg-ghost" data-item="' + esc(x.id) + '">予定を見る</button>' : '') + '</div>';
+    }
+    h += '<button class="nkg-link nkg-warn" data-gdel="' + esc(g.id) + '">この目標を消す</button><button class="nkg-link" data-close="1">とじる</button>';
+    openSheet(h);
+  };
+  // 「おうちの人に渡す」は、おさいふにもとからある渡しかたを使う（金額と「なにを買うため」を入れておくだけ。渡すのは子どもがいつもどおり押す）
+  const giveFor = id => {
+    const g = S.goals.find(q => q.id === id); if (!g) return;
+    closeSc();
+    const pb = $('payBtn'); if (!pb || pb.disabled) return;
+    pb.click();
+    const yi = $('gYen'), mi = $('gMemo'), gb = $('giveBox'), b = bal();
+    if (!gb || gb.hidden || !yi || !mi || b == null) return;
+    yi.value = String(Math.max(0, Math.min(g.y, b)));
+    mi.value = g.t.slice(0, 20);
+    yi.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  let delArm = '';
+  const groupsPresent = () => { const set = new Set(allItems(true).map(grpOf)); return GROUPS.concat([MINE_G]).filter(g => set.has(g)); };
+  const groupSheet = () => {
+    const gs = groupsPresent();
+    openSheet('<h3>見るグループ</h3><p>おしたグループの予定を、出したりかくしたりできるよ。</p><div class="nkg-gsel">' +
+      gs.map(g => '<button data-grp="' + esc(g) + '" aria-pressed="' + !S.off[g] + '">' + (S.off[g] ? '' : '✓') + esc(g) + '</button>').join('') +
+      '</div><button class="nkg-b nkg-main" data-close="1">とじる</button>');
+  };
+  const hiddenSheet = () => {
+    const hs = PRESET.filter(p => S.hide[p.id]).map(viewP);
+    if (!hs.length) { closeSheet(); return; }
+    openSheet('<h3>かくした予定</h3><div class="nkg-rows">' + hs.map(x => '<button class="nkg-row nkgk-' + x.k + '" data-unhide="' + esc(x.id) + '"><span class="nkg-rt"><span class="nkg-tag">' + KINDS[x.k] + '</span><b>' + esc(titleOf(x)) + '</b><small>おすと、もどすよ</small></span></button>').join('') +
+      '</div><button class="nkg-b nkg-main" data-close="1">とじる</button>');
+  };
+
+  /* ---------- 押したとき ---------- */
+  const onClick = e => {
+    const T = e.target;
+    const q = s => T.closest('[' + s + ']'), dv = (el, k) => el.getAttribute(k);
+    if (T === sheet) { closeSheet(); return; }
+    let el;
+    if ((el = q('data-x'))) { closeSc(); return; }
+    if ((el = q('data-close'))) { closeSheet(); return; }
+    if ((el = q('data-tab'))) { S.tab = el.dataset.tab; sc.scrollTop = 0; renderSc(); return; }
+    if ((el = q('data-mv'))) {
+      const v = +el.dataset.mv;
+      if (v === 0) { const t = today(); calY = +t.slice(0, 4); calM = +t.slice(5, 7); selD = t; }
+      else { calM += v; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } selD = ''; }
+      renderSc(); return;
+    }
+    if ((el = q('data-day'))) { selD = el.dataset.day; renderSc(); const f = body.querySelector('[data-day="' + selD + '"]'); if (f) f.focus({ preventScroll: true }); return; }
+    if ((el = q('data-item'))) { itemSheet(dv(el, 'data-item'), dv(el, 'data-on') || ''); return; }
+    if ((el = q('data-goal'))) { goalSheet(dv(el, 'data-goal')); return; }
+    if ((el = q('data-mkgoal'))) { goalForm('', dv(el, 'data-mkgoal'), dv(el, 'data-on') || ''); return; }
+    if ((el = q('data-newgoal'))) { goalForm('', '', ''); return; }
+    if ((el = q('data-gedit'))) { goalForm(dv(el, 'data-gedit'), '', ''); return; }
+    if ((el = q('data-gyv'))) { $('nkgGy').value = el.dataset.gyv; goalPreview(); return; }
+    if ((el = q('data-gdv'))) { $('nkgGd').value = el.dataset.gdv; goalPreview(); return; }
+    if ((el = q('data-gsave'))) { saveGoal(); return; }
+    if ((el = q('data-donego'))) { const id = dv(el, 'data-donego'); change(() => { const g = S.goals.find(x => x.id === id); if (g) g.doneAt = Date.now(); }); closeSheet(); renderSc(); renderCard(); return; }
+    if ((el = q('data-undone'))) { const id = dv(el, 'data-undone'); change(() => { const g = S.goals.find(x => x.id === id); if (g) g.doneAt = 0; }); closeSheet(); renderSc(); renderCard(); return; }
+    if ((el = q('data-gdel'))) {
+      const id = dv(el, 'data-gdel');
+      if (delArm !== 'g' + id) { const was = el.textContent; delArm = 'g' + id; el.textContent = 'ほんとうに消す？もう一度おしてね'; setTimeout(() => { if (delArm === 'g' + id) { delArm = ''; if (el.isConnected) el.textContent = was; } }, 4000); return; }
+      delArm = ''; change(() => { S.goals = S.goals.filter(g => g.id !== id); }); closeSheet(); renderSc(); renderCard(); return;
+    }
+    if ((el = q('data-give'))) { giveFor(dv(el, 'data-give')); return; }
+    if ((el = q('data-additem'))) { itemForm(''); return; }
+    if ((el = q('data-edit'))) { itemForm(dv(el, 'data-edit')); return; }
+    if ((el = q('data-fk'))) { fk = el.dataset.fk; formKind(); return; }
+    if ((el = q('data-fsave'))) { saveItem(dv(el, 'data-fsave')); return; }
+    if ((el = q('data-freset'))) { const id = dv(el, 'data-freset'); change(() => { delete S.ov[id]; }); closeSheet(); renderSc(); renderCard(); itemSheet(id, ''); return; }
+    if ((el = q('data-hide'))) { const id = dv(el, 'data-hide'); change(() => { S.hide[id] = 1; }); closeSheet(); renderSc(); renderCard(); return; }
+    if ((el = q('data-unhide'))) { const id = dv(el, 'data-unhide'); change(() => { delete S.hide[id]; }); renderSc(); renderCard(); hiddenSheet(); return; }
+    if ((el = q('data-del'))) {
+      const id = dv(el, 'data-del');
+      if (delArm !== 'i' + id) { delArm = 'i' + id; el.textContent = '消す？'; setTimeout(() => { if (delArm === 'i' + id) { delArm = ''; if (el.isConnected) el.textContent = '消す'; } }, 3000); return; }
+      delArm = ''; change(() => { S.mine = S.mine.filter(m => m.id !== id); }); closeSheet(); renderSc(); renderCard(); return;
+    }
+    if ((el = q('data-groups'))) { groupSheet(); return; }
+    if ((el = q('data-grp'))) { const g = el.dataset.grp; change(() => { if (S.off[g]) delete S.off[g]; else S.off[g] = 1; }); renderSc(); renderCard(); groupSheet(); return; }
+    if ((el = q('data-hiddenlist'))) { hiddenSheet(); return; }
+    if ((el = q('data-listmore'))) { listN += 40; renderSc(); return; }
+    if ((el = q('data-donetog'))) { doneOpen = !doneOpen; renderSc(); return; }
+  };
+  const onInput = e => {
+    if (e.target.id === 'nkgGy' || e.target.id === 'nkgGd') goalPreview();
+    else if (e.target.closest && e.target.closest('#nkgShIn')) fm('');
+  };
+  const onCardClick = e => {
+    const o = e.target.closest('[data-open]'); if (o) { openSc(o.dataset.open); return; }
+    const g = e.target.closest('[data-goal]'); if (g) { openSc('goal', () => goalSheet(g.dataset.goal)); return; }
+    const it = e.target.closest('[data-item]'); if (it) { openSc('list', () => itemSheet(it.dataset.item, it.dataset.on || '')); }
+  };
+
+  /* ---------- とどいたときのお祝い（ねこの写真は本体の見出しのものを使う。読めていないときは出さない） ---------- */
+  let actx = null;
+  const soundOn = () => { const m = $('mute'); return !m || m.getAttribute('aria-pressed') !== 'false'; };
+  const chime = () => {
+    if (!soundOn()) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      actx = actx || new AC(); if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime + .02;
+      [[784, 0], [1046.5, .12], [1318.5, .24], [1568, .36], [2093, .5]].forEach(([f, s], i) => {
+        const o = actx.createOscillator(), g = actx.createGain(), d = i === 4 ? .6 : .16;
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t0 + s);
+        g.gain.setValueAtTime(.0001, t0 + s); g.gain.exponentialRampToValueAtTime(.15, t0 + s + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + s + d);
+        o.connect(g); g.connect(actx.destination); o.start(t0 + s); o.stop(t0 + s + d + .03);
+      });
+    } catch (e) {}
+  };
+  const party = (g, more) => {
+    const old = document.querySelector('.nkg-party'); if (old) old.remove();
+    const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const l = document.createElement('div');
+    l.className = 'nkg-party nkg-root'; l.setAttribute('role', 'alertdialog'); l.setAttribute('aria-label', 'もくひょうにとどいたよ');
+    const W = innerWidth, cols = ['#ff9db0', '#ffd54a', '#86e0ad', '#ffffff', '#cdd9ff'];
+    let paws = '';
+    for (let i = 0; i < (reduced ? 0 : 22); i++) {
+      const s = Math.round(22 + Math.random() * 26);
+      paws += '<i class="nkg-pw" style="--x:' + Math.round(Math.random() * (W - s)) + 'px;--s:' + s + 'px;--d:' + (1.6 + Math.random() * 1.6).toFixed(2) + 's;--dl:' + (Math.random() * 1.2).toFixed(2) + 's;--r:' + Math.round(-360 + Math.random() * 720) + 'deg;--c:' + cols[i % cols.length] + '">' + PAW + '</i>';
+    }
+    const im = document.querySelector('#headCat img.photo'), L = leftDays(g.d);
+    l.innerHTML = paws + '<div class="nkg-pc">' + (im && im.getAttribute('src') ? '<span class="nkg-pcat"><img src="' + esc(im.getAttribute('src')) + '" alt=""></span>' : '') +
+      '<b class="nkg-pt">やったね！</b><span class="nkg-pn">「' + esc(g.t) + '」の目標</span><b class="nkg-py">' + ym(g.y) + '</b><b class="nkg-pn">にとどいたよ！</b>' +
+      (L > 0 ? '<span class="nkg-pd">' + jd(g.d) + 'まで、まだ' + L + '日もあるのに！</span>' : L === 0 ? '<span class="nkg-pd">ちょうど、まにあったね！</span>' : '') +
+      (more > 1 ? '<span class="nkg-pd">ほかにも' + (more - 1) + 'この目標にとどいたよ</span>' : '') +
+      '<button class="nkg-b nkg-main" data-pok="1">やったー！</button></div>';
+    document.body.appendChild(l);
+    chime();
+    const bye = () => { if (l.isConnected) l.remove(); };
+    l.addEventListener('click', e => { if (e.target === l || e.target.closest('[data-pok]')) bye(); });
+    const ok = l.querySelector('[data-pok]'); if (ok) ok.focus({ preventScroll: true });
+    setTimeout(bye, 9000);
+  };
+  const visible = () => (box && box.offsetParent !== null) || isOpen;
+  // 残高が目標にとどいたら、1つの目標につき1回だけお祝いする（金額や日にちを直したら、またとどいたときに出す）
+  const check = () => {
+    const b = bal(); if (b == null || !visible()) return;
+    const hits = active().filter(g => b >= g.y && !g.hitAt);
+    if (!hits.length) return;
+    const now = Date.now();
+    if (!change(() => { for (const g of S.goals) if (!g.doneAt && b >= g.y && !g.hitAt) g.hitAt = now; })) return;
+    party(hits[0], hits.length);
+    return true;
+  };
+
+  /* ---------- はじめる ---------- */
+  // 先にカードを描く（空の #nkgBox は見えない扱いなので、描く前だと「見えているか」の判定が外れる）
+  const refresh = () => { renderCard(); if (check()) renderCard(); if (isOpen) renderSc(); };
+  let queued = false;
+  const later = () => { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; refresh(); }); };
+  const start = () => {
+    load();
+    box = $('nkgBox');
+    if (box) { box.classList.add('nkg-root'); box.addEventListener('click', onCardClick); }
+    // おさいふの金額が書きかわったら（本体の renderMoney のたびに）目標も合わせる。本体のコードには手を入れない
+    const w = $('wBal');
+    if (w && window.MutationObserver) new MutationObserver(later).observe(w, { childList: true, characterData: true, subtree: true });
+    window.addEventListener('storage', e => { if (e.key === KEY) { load(); refresh(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    refresh();
+  };
+  window.NekoGoal = { refresh, open: tab => openSc(tab || 'cal') };
+  window.__nkgState = () => JSON.parse(JSON.stringify(S)); // 確かめる時に読むだけ（子どもの画面には出ない）
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
 </script>
 </body>
 </html>
