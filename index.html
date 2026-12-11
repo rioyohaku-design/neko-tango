@@ -177,6 +177,17 @@ h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;marg
 .wk{grid-column:1/-1;font-weight:700;color:var(--sub);font-size:14px;margin-top:2px;position:relative}
 .wbal{font-size:clamp(48px,15vw,70px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;position:relative}
 .wbal small{font-size:.42em;margin-left:2px}
+/* ハムコインの記号：「ハ」の下に「ム」をすき間なく重ねて「公」の形にする（読み上げは aria-label の「ハムコイン」） */
+.ym,.hc{font-style:normal}
+.ym{white-space:nowrap}
+.hc{display:inline-block;position:relative;width:.82em;height:1em;vertical-align:-.12em;margin:0 .03em}
+.hc::before,.hc::after{position:absolute;left:50%;font-size:.6em;line-height:1;white-space:nowrap}
+.hc::before{content:"ハ";top:-.03em;transform:translateX(-50%) scaleX(1.36)}
+.hc::after{content:"ム";bottom:.02em;transform:translateX(-50%) scaleX(1.22)}
+/* 取り消した金額の横線は、記号の上にも引く（記号は inline-block なので、数字の line-through が届かない） */
+.log li.void .y .hc,.rcpt.void .ry .hc{background:linear-gradient(currentColor,currentColor) no-repeat 0 50.5%/100% .065em}
+.hcintro{display:block;margin-bottom:6px}
+.hcintro .hc{font-size:1.35em}
 .wtoday{grid-column:1/-1;font-weight:700;color:var(--sub);font-size:14px;white-space:nowrap;position:relative;margin-top:6px}
 .wtoday em{font-style:normal;font-weight:900;font-size:18px;color:var(--red)}
 .wintro{line-height:1.6}
@@ -526,15 +537,15 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
         <span class="wclasp" aria-hidden="true"><i></i><i></i></span>
         <span class="wname">ねこのおさいふ</span>
         <span class="wk">いま入っているお金</span>
-        <b class="wbal" id="wBal">0<small>円</small></b>
-        <span class="wtoday">きょう入った　<em id="wToday">+0円</em></span>
+        <b class="wbal" id="wBal">0<small><i class="hc" role="img" aria-label="ハムコイン"></i></small></b>
+        <span class="wtoday">きょう入った　<em id="wToday">+<i class="ym">0<i class="hc" role="img" aria-label="ハムコイン"></i></i></em></span>
       </div>
       <p class="msg" id="moneyMsg" hidden></p>
       <div class="msg wintro" id="wIntro" hidden></div>
       <div class="givebox" id="giveBox" hidden>
         <p class="sec">おうちの人に渡す</p>
         <label class="gl" for="gYen">いくら渡す？</label>
-        <div class="gamt"><input id="gYen" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" placeholder="0"><span>円</span></div>
+        <div class="gamt"><input id="gYen" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" placeholder="0"><span><i class="hc" role="img" aria-label="ハムコイン"></i></span></div>
         <div class="gchips" id="gChips"></div>
         <label class="gl" for="gMemo">なにを買うため？（ひとこと）</label>
         <input id="gMemo" type="text" maxlength="20" autocomplete="off" placeholder="れい：缶バッジ、アクスタ">
@@ -548,7 +559,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
       <p class="sec">ほかの宿題<small>その日だけの名前と金額</small></p>
       <div class="once">
         <input id="onceName" type="text" maxlength="20" placeholder="やったこと" aria-label="やったこと">
-        <input id="onceYen" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="円" aria-label="金額（円）">
+        <input id="onceYen" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="公" aria-label="金額（ハムコイン）">
         <button id="onceAdd">記録</button>
       </div>
       <p class="msg oncemsg" id="onceMsg" hidden></p>
@@ -556,11 +567,11 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
       <div class="edit" id="editBox" hidden>
         <div id="editRows"></div>
         <button class="link" id="addRow">＋行を足す</button>
-        <div class="erow fixed"><span>単元ジャンル5つごと</span><input id="tgYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="単元ジャンル5つの金額（円）"><span></span></div>
-        <div class="erow fixed"><span>解き直しの動画（カードまでおわったら入る）</span><input id="vidYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直しの動画1本の金額（円）"><span></span></div>
-        <div class="erow fixed"><span>解き直し1問ごと（自動で入る）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（円）"><span></span></div>
-        <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（円）"><span></span></div>
-        <div class="erow fixed"><span>カードは1日この金額まで</span><input id="cardMaxIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カードの1日の上限（円）"><span></span></div>
+        <div class="erow fixed"><span>単元ジャンル5つごと</span><input id="tgYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="単元ジャンル5つの金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>解き直しの動画（カードまでおわったら入る）</span><input id="vidYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直しの動画1本の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>解き直し1問ごと（自動で入る）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>カードは1日この金額まで</span><input id="cardMaxIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カードの1日の上限（ハムコイン）"><span></span></div>
         <div class="acts"><button class="cancel" id="editCancel">やめる</button><button class="save" id="editSave">保存する</button></div>
       </div>
       <p class="sec">きろく</p>
@@ -571,7 +582,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     </div>
   </div>
   <div class="dock" id="payDock" hidden>
-    <p class="paynote" id="payNote" hidden>おさいふが0円のときは渡せないよ</p>
+    <p class="paynote" id="payNote" hidden>おさいふが<i class="ym">0<i class="hc" role="img" aria-label="ハムコイン"></i></i>のときは渡せないよ</p>
     <button class="btn main" id="payBtn" disabled>おうちの人に渡す</button>
   </div>
   <div class="dock" id="payAsk" hidden></div>
@@ -581,7 +592,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
       <div class="psCard">
         <span class="pscat" id="psCat"></span>
         <div class="psHead"><span>ねこのおさいふ</span><span id="psNo"></span></div>
-        <b class="psYen" id="psYen">0円</b>
+        <b class="psYen" id="psYen">0<i class="hc" role="img" aria-label="ハムコイン"></i></b>
         <span class="psMemo" id="psMemo"></span>
         <div class="bc" id="psBc"><span id="psSvg"></span><i class="laser"></i><span class="bcnum" id="psNum"></span></div>
         <span class="pstime" id="psTime"></span>
@@ -637,7 +648,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   <div class="bar"><button class="icon" id="doneQuit" aria-label="もどる">×</button></div>
   <div class="scroll">
     <div class="donehead"><span id="doneCat"></span><h2 id="doneTitle">おわり</h2></div>
-    <div class="reward" id="rewardBox" hidden><b id="rewardYen">+50円</b><span id="rewardNote">おこづかいに入れたよ</span></div>
+    <div class="reward" id="rewardBox" hidden><b id="rewardYen">+<i class="ym">50<i class="hc" role="img" aria-label="ハムコイン"></i></i></b><span id="rewardNote">おこづかいに入れたよ</span></div>
     <div class="tally" id="tallyBox"><div class="r"><b id="tOk">0</b><span>正解</span></div><div><b id="tMiss">0</b><span>まちがえた</span></div></div>
     <div class="stamps" id="stampsDone"></div>
     <button class="btn main wide" id="catVidBtn" hidden>ごほうびのねこ動画</button>
@@ -685,6 +696,9 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const yen = n => Number(n || 0).toLocaleString('ja-JP');
+  // ハムコイン（1ハムコイン＝1円）：画面では数字のうしろに記号（ハの下にム＝「公」の形）をつける。数字と記号は行の終わりで分けない
+  const HC = '<i class="hc" role="img" aria-label="ハムコイン"></i>';
+  const ym = n => '<i class="ym">' + yen(n) + HC + '</i>';
   const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   const md = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); };
   const mdj = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? (+m[2]) + '月' + (+m[3]) + '日' : (s || ''); };
@@ -990,7 +1004,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const renderRedo = () => {
     const groups = D.redo || [];
     if (!groups.length) { $('pRedo').innerHTML = '<p class="msg">解き直しはまだありません。</p>'; return; }
-    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + yen(redoYen + vidYen) + '円</b></p>';
+    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + ym(redoYen + vidYen) + '</b></p>';
     const itemBtn = it => {
       const p = redoP[it.id] || {};
       const st = p.d ? '○ できた' : p.w ? 'カードだけ' : it.vid && Number(p.pos) > 1 ? '動画とちゅう' : (it.vid ? '動画→カード' : 'カード');
@@ -1042,7 +1056,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     const cw = cur && cur.it.steps && cur.it.steps.length ? '式のカード' : 'カード';
     $('vGo').textContent = cw + 'へ';
     const pp = cur ? redoP[cur.it.id] || {} : {}, yy = pp.d ? 0 : redoYen + (pp.vy ? 0 : vidYen);
-    $('vNote').textContent = ok ? cw + 'へ進めます。' + (yy ? cw + 'までおわると+' + yen(yy) + '円。' : 'もう一度見てもいいよ。') : '最後まで見ると、' + cw + 'に進めます。早送りしたところは「見た」に入りません。';
+    $('vNote').innerHTML = ok ? cw + 'へ進めます。' + (yy ? cw + 'までおわると+' + ym(yy) + '。' : 'もう一度見てもいいよ。') : '最後まで見ると、' + cw + 'に進めます。早送りしたところは「見た」に入りません。';
   };
   // 見た範囲を、閉じても問題ごとに残す（早送りしたところは入らない）
   const mergeRg = (a, v) => {
@@ -1126,7 +1140,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const renderCards = () => {
     const decks = visDecks();
     let h = todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
-    if (ready() && cardYen > 0 && cardMax > 0) h += '<p class="lead">1セットおわるごとに<b>+' + yen(cardYen) + '円</b>（きょう' + yen(Math.min(cardToday(), cardMax)) + '／' + yen(cardMax) + '円）</p>';
+    if (ready() && cardYen > 0 && cardMax > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>（きょう' + yen(Math.min(cardToday(), cardMax)) + '／' + ym(cardMax) + '）</p>';
     const w = weakAll().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
     if (w) h += '<button class="btn main wide" id="weakAllBtn">苦手だけ（' + w + '枚' + (addN ? '＋おさらい' + addN + '枚' : '') + '）</button>';
@@ -1417,7 +1431,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
       if (!p.d) { got = addReward('解き直し　' + g.subject + it.label, redoYen + (it.vid && !p.vy ? vidYen : 0), 'redo', it.id); if (got !== null) { p.d = Date.now(); p.y = got; redoP[it.id] = p; saveRedo(); } }
       $('doneTitle').textContent = 'できた！';
       $('rewardBox').hidden = false;
-      $('rewardYen').textContent = got ? '+' + yen(got) + '円' : 'できた！';
+      $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
       $('rewardNote').textContent = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした。もう一度やると入ります' : (p.y ? 'この問題のおこづかいは、もう入っているよ' : 'よくがんばったね');
       $('tallyBox').hidden = true;
       const ansT = it.card && KANA1.test(String(it.answer || '').trim()) ? backOf(Object.assign({}, it.card, { a: it.answer })) : it.answer;
@@ -1437,8 +1451,8 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
         if (y > 0) got = addReward('カード　' + (d ? d.title : lastDeck === '*today' ? 'きょうのカード' : '苦手だけ'), y, 'card'); else capped = true;
       }
       $('rewardBox').hidden = !(got || got === null || capped || short);
-      $('rewardYen').textContent = got ? '+' + yen(got) + '円' : 'できた！';
-      $('rewardNote').textContent = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした' : short ? CARD_MIN + '枚より少ないセットは、おこづかいなし' : 'きょうのカードのおこづかいは' + yen(cardMax) + '円までだよ';
+      $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
+      $('rewardNote').innerHTML = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした' : short ? CARD_MIN + '枚より少ないセットは、おこづかいなし' : 'きょうのカードのおこづかいは' + ym(cardMax) + 'までだよ';
       $('tallyBox').hidden = false;
       const byId = {}; for (const c of sess.q) byId[c.id] = c;
       $('missList').innerHTML = sess.missed.map(id => { const c = byId[id]; return '<li><b>' + esc(c.back) + '</b>' + esc(String(c.front).slice(0, 60)) + '</li>'; }).join('');
@@ -1843,11 +1857,11 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
       for (const [n, ls] of by) L.push('　' + n + '　' + ls.join('、'));
     } else L.push('■解き直し：なし');
     L.push('■過去問：' + (st.kk.length ? st.kk.join('、') : 'なし'));
-    L.push('■おさいふ：きょう+' + yen(st.yenDay) + '円（いま' + yen(balance()) + '円）');
+    L.push('■おさいふ（1ハムコイン＝1円）：きょう+' + yen(st.yenDay) + 'ハムコイン（いま' + yen(balance()) + 'ハムコイン）');
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
-    if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + '円（' + x.memo + '）').join('、'));
+    if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + 'ハムコイン（' + x.memo + '）').join('、'));
     const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
-    if (hw.length) L.push('■宿題：' + hw.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + '円）').join('、'));
+    if (hw.length) L.push('■宿題：' + hw.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + 'ハムコイン）').join('、'));
     const w = weakAll();
     if (w.length) {
       const by = {}; for (const c of w) { const t = String(c.tag).split('　')[0]; by[t] = (by[t] || 0) + 1; }
@@ -2127,7 +2141,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     const ex = D.exams || [];
     if (openSchool === null && ex.length) openSchool = ex[0].school;
     const ky = kakomonYen();
-    let h = '<p class="lead">うまったマスが、やった教科。大きい数字は点数、小さい数字は解いた日（②は2回目）です。教科を押すと、合格最低点や受験者平均とくらべられます。' + (ky > 0 ? '解いたら教科を押して「きょうやった」を押すと<b>+' + yen(ky) + '円</b>。2回目もおなじ。' : '') + '</p>';
+    let h = '<p class="lead">うまったマスが、やった教科。大きい数字は点数、小さい数字は解いた日（②は2回目）です。教科を押すと、合格最低点や受験者平均とくらべられます。' + (ky > 0 ? '解いたら教科を押して「きょうやった」を押すと<b>+' + ym(ky) + '</b>。2回目もおなじ。' : '') + '</p>';
     for (const e of ex) {
       const op = openSchool === e.school;
       h += '<div class="school"><button class="sh" data-school="' + esc(e.school) + '" aria-expanded="' + op + '"><span>' + esc(e.school) + '</span><small>やった教科 ' + doneCount(e) + '</small><i>›</i></button>';
@@ -2180,8 +2194,8 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     const g = (D.redo || []).find(g => g.school === e.school && g.year === r.year && g.round === r.round && g.subject === s.subj);
     h += '<div class="row">';
     if (g) h += '<button class="btn main" data-goredo="' + esc(g.school + g.subject + g.year + g.round) + '">解き直しを見る</button>';
-    if (!r.keep) h += todayPaid ? '<p class="locked">きょうの' + yen(todayPaid.yen) + '円は' + (todayPaid.paidAt ? 'もうもらった' : 'もうおうちの人に渡した') + 'ので、記録は消せません。</p>' : todayRec ? '<button class="btn ghost" data-unmark="' + esc(k) + '">きょうの記録を消す</button>'
-      : '<button class="btn main" data-mark="' + esc(k) + '">' + (sv.some(d => dayKey(d.t) !== dayKey(Date.now())) ? 'きょう' + (sv.filter(d => dayKey(d.t) !== dayKey(Date.now())).length + 1) + '回目をやった' : 'きょうやった') + (kakomonYen() > 0 && ready() ? '（+' + yen(kakomonYen()) + '円）' : '') + '</button>';
+    if (!r.keep) h += todayPaid ? '<p class="locked">きょうの' + ym(todayPaid.yen) + 'は' + (todayPaid.paidAt ? 'もうもらった' : 'もうおうちの人に渡した') + 'ので、記録は消せません。</p>' : todayRec ? '<button class="btn ghost" data-unmark="' + esc(k) + '">きょうの記録を消す</button>'
+      : '<button class="btn main" data-mark="' + esc(k) + '"><span>' + (sv.some(d => dayKey(d.t) !== dayKey(Date.now())) ? 'きょう' + (sv.filter(d => dayKey(d.t) !== dayKey(Date.now())).length + 1) + '回目をやった' : 'きょうやった') + (kakomonYen() > 0 && ready() ? '（+' + ym(kakomonYen()) + '）' : '') + '</span></button>';
     h += '<button class="btn ghost" data-close="1">とじる</button></div>';
     openSheet(h);
   };
@@ -2266,38 +2280,38 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const ready = () => !moneyOff;
   const renderMoney = () => {
     const bal = balance();
-    $('wBal').innerHTML = (bal < 0 ? '−' : '') + yen(Math.abs(bal)) + '<small>円</small>';
-    $('wToday').textContent = '+' + yen(todaySum()) + '円';
+    $('wBal').innerHTML = (bal < 0 ? '−' : '') + yen(Math.abs(bal)) + '<small>' + HC + '</small>';
+    $('wToday').innerHTML = '+' + ym(todaySum());
     renderIntro();
-    $('moneyMsg').hidden = !note; $('moneyMsg').textContent = note;
+    $('moneyMsg').hidden = !note; $('moneyMsg').innerHTML = note;
     const ok = ready();
     const shown = prices.filter(p => p.id !== 'kakomon');
     $('kkNote').hidden = !prices.some(p => p.id === 'kakomon');
     $('tasks').innerHTML = shown.length
-      ? shown.map(p => '<button class="task' + (dupArm === p.id ? ' dup' : '') + '" data-id="' + esc(p.id) + '"' + (ok ? '' : ' disabled') + '>' + esc(p.name) + '<b>' + (dupArm === p.id ? 'もう一度入れる？' : yen(p.yen) + '円') + '</b></button>').join('')
+      ? shown.map(p => '<button class="task' + (dupArm === p.id ? ' dup' : '') + '" data-id="' + esc(p.id) + '"' + (ok ? '' : ' disabled') + '>' + esc(p.name) + '<b>' + (dupArm === p.id ? 'もう一度入れる？' : ym(p.yen)) + '</b></button>').join('')
       : (ok ? '<p class="msg">金額の表がまだありません。「金額を変える」から足してください。</p>' : '');
     const all = (wf === 'out' ? [] : ledger.map(x => ({ k: 'in', t: Number(x.at) || 0, x })))
       .concat(wf === 'in' ? [] : xfers.map(x => ({ k: 'out', t: Number(x.at) || 0, x })).concat(oldLumps().map(x => ({ k: 'old', t: x.at, x }))))
       .sort((a, b) => b.t - a.t);
     const rows = all.slice(0, wn).map(({ k, x }) => {
-      if (k === 'old') return '<li class="out"><span class="d">' + md(x.at) + '</span><span class="n">おこづかいをもらった</span><span class="y">−' + yen(x.yen) + '円</span></li>';
-      if (k === 'out') return '<li class="out' + (x.voidAt ? ' void' : '') + '"><span class="d">' + md(x.at) + '</span><span class="n">渡した　' + esc(x.memo) + (x.voidAt ? '<small>取り消した</small>' : x.lump ? '<small>あとの「おこづかいをもらった」にふくまれる</small>' : '') + '</span><span class="y">−' + yen(x.yen) + '円</span><button class="undo" data-rc="' + esc(x.id) + '">レシート</button></li>';
+      if (k === 'old') return '<li class="out"><span class="d">' + md(x.at) + '</span><span class="n">おこづかいをもらった</span><span class="y">−' + ym(x.yen) + '</span></li>';
+      if (k === 'out') return '<li class="out' + (x.voidAt ? ' void' : '') + '"><span class="d">' + md(x.at) + '</span><span class="n">渡した　' + esc(x.memo) + (x.voidAt ? '<small>取り消した</small>' : x.lump ? '<small>あとの「おこづかいをもらった」にふくまれる</small>' : '') + '</span><span class="y">−' + ym(x.yen) + '</span><button class="undo" data-rc="' + esc(x.id) + '">レシート</button></li>';
       const right = ok && canUndo(x) ? '<button class="undo" data-undo="' + esc(x.id) + '">' + (undoArm === x.id ? '消す？' : '取り消し') + '</button>' : '';
-      return '<li><span class="d">' + md(x.at) + '</span><span class="n">' + esc(x.name) + '</span><span class="y">+' + yen(x.yen) + '円</span>' + right + '</li>';
+      return '<li><span class="d">' + md(x.at) + '</span><span class="n">' + esc(x.name) + '</span><span class="y">+' + ym(x.yen) + '</span>' + right + '</li>';
     }).join('');
     $('log').innerHTML = rows || '<li><span class="n">' + (wf === 'out' ? 'まだ渡していません' : 'まだ記録はありません') + '</span></li>';
     $('wMore').hidden = all.length <= wn;
     for (const b of $('wFilter').querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', String(b.dataset.f === wf));
     $('payBtn').disabled = !ok || bal <= 0 || giveOpen || giving;
     $('payNote').hidden = !(ok && bal <= 0);
-    $('tangen').innerHTML = '<button class="task tg" id="tgBtn"' + (ok ? '' : ' disabled') + '>単元ジャンル　1つおわった<span class="dots">' + '●'.repeat(tgN) + '○'.repeat(TG_EVERY - tgN) + '</span><small>' + TG_EVERY + 'つで' + yen(tgYen) + '円</small></button>' +
+    $('tangen').innerHTML = '<button class="task tg" id="tgBtn"' + (ok ? '' : ' disabled') + '>単元ジャンル　1つおわった<span class="dots">' + '●'.repeat(tgN) + '○'.repeat(TG_EVERY - tgN) + '</span><small>' + TG_EVERY + 'つで' + ym(tgYen) + '</small></button>' +
       (ok && tgN ? '<button class="link tgback" id="tgBack">1つもどす</button>' : '');
     $('editBtn').hidden = !ok || editing;
     $('onceAdd').disabled = !ok;
   };
   const editRow = p => '<div class="erow"' + (p.id ? ' data-id="' + esc(p.id) + '"' : '') + '>' +
     '<input type="text" maxlength="20" placeholder="やること" value="' + esc(p.name || '') + '" aria-label="やること">' +
-    '<input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="円" value="' + (p.yen === undefined ? '' : esc(p.yen)) + '" aria-label="金額（円）">' +
+    '<input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="公" value="' + (p.yen === undefined ? '' : esc(p.yen)) + '" aria-label="金額（ハムコイン）">' +
     '<button class="x" aria-label="この行を消す">×</button></div>';
   const openEdit = () => { editing = true; $('editRows').innerHTML = prices.map(editRow).join('') + editRow({}); $('redoYenIn').value = redoYen; $('vidYenIn').value = vidYen; $('tgYenIn').value = tgYen; $('cardYenIn').value = cardYen; $('cardMaxIn').value = cardMax; $('editBox').hidden = false; $('editBtn').hidden = true; };
   const closeEdit = () => { editing = false; $('editBox').hidden = true; $('editBtn').hidden = !ready(); };
@@ -2324,14 +2338,14 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     if (commit(next, ledger, ry, vy, ty, cy, cm)) closeEdit();
     renderMoney();
   };
-  const plus = text => { const el = document.createElement('div'); el.className = 'plus'; el.textContent = text; document.body.appendChild(el); setTimeout(() => el.remove(), 1150); };
+  const plus = text => { const el = document.createElement('div'); el.className = 'plus'; el.innerHTML = text; document.body.appendChild(el); setTimeout(() => el.remove(), 1150); };
   const addLedger = (name, y, kind, ref) => {
     if (!ready()) return null;
     const entry = { id: newId(), name: String(name).slice(0, 40), yen: Number(y) || 0, at: Date.now(), paidAt: null };
     if (kind) entry.k = kind;
     if (ref != null) entry.ref = String(ref);
     if (!commit(prices, [entry].concat(ledger))) return null;
-    snd('coin'); plus('+' + yen(entry.yen) + '円');
+    snd('coin'); plus('+' + ym(entry.yen));
     return entry.yen;
   };
   const addReward = (name, y, kind, ref) => (y > 0 ? addLedger(name, y, kind, ref) : 0);
@@ -2392,16 +2406,17 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   };
   const nextNo = () => xfers.reduce((m, x) => Math.max(m, Number(x.no) || 0), 0) + 1;
   const renderIntro = () => {
-    const on = !ui.wIntro && ready();
-    $('wIntro').hidden = !on;
-    if (on) $('wIntro').innerHTML = 'おこづかいが「ねこのおさいふ」になったよ。ほしいものがあるときは、「おうちの人に渡す」でおうちの人に渡してね。' +
-      (ledger.some(x => x.paidAt) ? 'これまでにもらったおこづかいは、きろくの「渡した」に「おこづかいをもらった」として入っているよ。' : '') + '<button class="link" id="wIntroOk">わかった</button>';
+    const on = !ui.wIntro && ready(), hn = !ui.hcIntro && ready();
+    $('wIntro').hidden = !(on || hn);
+    if (on || hn) $('wIntro').innerHTML = (hn ? '<span class="hcintro">お金の単位は「ハムコイン」。「' + HC + '」をたてに読むと、ハム！<i class="ym">（1ハムコイン＝1円）</i></span>' : '') +
+      (on ? 'おこづかいが「ねこのおさいふ」になったよ。ほしいものがあるときは、「おうちの人に渡す」でおうちの人に渡してね。' +
+      (ledger.some(x => x.paidAt) ? 'これまでにもらったおこづかいは、きろくの「渡した」に「おこづかいをもらった」として入っているよ。' : '') : '') + '<button class="link" id="wIntroOk">わかった</button>';
   };
-  const gm = t => { $('gMsg').textContent = t; };
+  const gm = t => { $('gMsg').innerHTML = t; };
   const renderChips = () => {
     const b = balance();
-    $('gChips').innerHTML = [100, 300, 500, 1000].filter(v => v < b).map(v => '<button data-v="' + v + '">' + yen(v) + '円</button>').join('') +
-      (b > 0 ? '<button data-v="' + b + '">ぜんぶ（' + yen(b) + '円）</button>' : '');
+    $('gChips').innerHTML = [100, 300, 500, 1000].filter(v => v < b).map(v => '<button data-v="' + v + '">' + ym(v) + '</button>').join('') +
+      (b > 0 ? '<button data-v="' + b + '">ぜんぶ（' + ym(b) + '）</button>' : '');
   };
   const openGive = () => {
     if (!ready() || giving || balance() <= 0) return;
@@ -2415,10 +2430,10 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const closeGive = () => { giveOpen = false; pend = null; $('giveBox').hidden = true; $('payDock').hidden = ui.tab !== 'money'; renderMoney(); };
   const giveNext = () => {
     if (!ready() || giving) return;
-    const b = balance(), s = String($('gYen').value).normalize('NFKC').replace(/[,円\s]/g, '');
+    const b = balance(), s = String($('gYen').value).normalize('NFKC').replace(/[,円公\s]/g, '');
     const v = /^\d{1,7}$/.test(s) ? Number(s) : NaN, memo = $('gMemo').value.normalize('NFKC').trim().replace(/\s+/g, '　').slice(0, 20);
     if (!(v > 0)) { gm('渡す金額を入れてね。'); $('gYen').focus(); return; }
-    if (v > b) { gm('おさいふには' + yen(b) + '円まで入っているよ。'); $('gYen').focus(); return; }
+    if (v > b) { gm('おさいふには' + ym(b) + 'まで入っているよ。'); $('gYen').focus(); return; }
     if (!memo) { gm('なにを買うためか、ひとこと書いてね。'); $('gMemo').focus(); return; }
     gm(''); pend = { yen: v, memo };
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -2450,9 +2465,9 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const openPay = () => {
     const b = balance();
     $('psNo').textContent = 'No.' + nextNo();
-    $('psYen').textContent = yen(pend.yen) + '円';
+    $('psYen').innerHTML = ym(pend.yen);
     $('psMemo').textContent = 'なにを買うため：' + pend.memo;
-    $('psLeft').textContent = '渡したあとの、のこり　' + yen(b - pend.yen) + '円';
+    $('psLeft').innerHTML = '渡したあとの、のこり　' + ym(b - pend.yen);
     $('psCat').innerHTML = catPic('happy', 0);
     $('psBc').classList.remove('hit');
     $('psScan').disabled = false;
@@ -2467,7 +2482,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const doGive = () => {
     if (giving || !pend || !ready()) return;
     const b = balance();
-    if (!(pend.yen > 0) || pend.yen > b) { closePay(); gm('おさいふには' + yen(b) + '円まで入っているよ。'); pend = null; return; }
+    if (!(pend.yen > 0) || pend.yen > b) { closePay(); gm('おさいふには' + ym(b) + 'まで入っているよ。'); pend = null; return; }
     giving = true; $('psScan').disabled = true;
     const x = { id: newId(), no: nextNo(), yen: pend.yen, memo: pend.memo, at: Date.now(), after: b - pend.yen };
     if (!commitX([x].concat(xfers))) { giving = false; closePay(); renderMoney(); return; }
@@ -2480,7 +2495,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   // ねこがお金を受けとって、おうちの人へとどけに走っていく
   const giveShow = (x, done) => {
     const s = Math.round(Math.min(190, innerWidth * .46)), l = layer('give', 2500);
-    const a = document.createElement('div'); a.className = 'gfly'; a.innerHTML = yen(x.yen) + '円<small>おうちの人へ</small>'; l.appendChild(a);
+    const a = document.createElement('div'); a.className = 'gfly'; a.innerHTML = ym(x.yen) + '<small>おうちの人へ</small>'; l.appendChild(a);
     if (!reduced()) for (let i = 0; i < 5; i++) {
       const g = document.createElement('div'); g.className = 'gcoin'; g.innerHTML = PAW;
       g.style.setProperty('--x', Math.round(rnd(-s * .22, s * .22)) + 'px');
@@ -2493,15 +2508,15 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     snd('give'); setTimeout(() => meow(2), 1250);
     setTimeout(done, reduced() ? 900 : 2300);
   };
-  const giveText = x => ['【ねこのおさいふ】No.' + x.no, 'おうちの人に' + yen(x.yen) + '円を渡しました。', 'なにを買うため：' + x.memo, wdt(x.at), 'おさいふののこり：' + yen(x.after) + '円'].join('\n');
+  const giveText = x => ['【ねこのおさいふ】No.' + x.no, 'おうちの人に' + yen(x.yen) + 'ハムコイン（1ハムコイン＝1円）を渡しました。', 'なにを買うため：' + x.memo, wdt(x.at), 'おさいふののこり：' + yen(x.after) + 'ハムコイン'].join('\n');
   const showReceipt = (id, fresh) => {
     const x = xfers.find(x => x.id === id); if (!x) return;
     const v = !!x.voidAt, lp = !v && !!x.lump;
     let h = '<h3>' + (fresh ? '渡したよ！' : v ? '取り消した記録' : '渡した記録') + '</h3>' +
-      '<div class="rcpt' + (v ? ' void' : '') + '"><div class="rh"><span>ねこのおさいふ</span><span>No.' + esc(x.no) + '</span></div><div class="rr"><b class="ry">' + yen(x.yen) + '円</b>' + (v ? '' : '<span class="stamp">' + PAW + 'おとどけ</span>') + '</div>' +
+      '<div class="rcpt' + (v ? ' void' : '') + '"><div class="rh"><span>ねこのおさいふ</span><span>No.' + esc(x.no) + '</span></div><div class="rr"><b class="ry">' + ym(x.yen) + '</b>' + (v ? '' : '<span class="stamp">' + PAW + 'おとどけ</span>') + '</div>' +
       '<dl><dt>なにを買うため</dt><dd>' + esc(x.memo) + '</dd><dt>渡した日</dt><dd>' + esc(wdt(x.at)) + '</dd>' +
-      (Number.isFinite(x.after) && !v ? '<dt>のこり</dt><dd>' + yen(x.after) + '円</dd>' : '') + (v ? '<dt>取り消し</dt><dd>' + esc(wdt(x.voidAt)) + '</dd>' : '') + '</dl>' +
-      (v ? '<p class="rback">' + yen(x.yen) + '円をおさいふにもどしました</p>' : lp ? '<p class="rback">あとの「おこづかいをもらった」にふくまれています</p>' : '') + '</div>';
+      (Number.isFinite(x.after) && !v ? '<dt>のこり</dt><dd>' + ym(x.after) + '</dd>' : '') + (v ? '<dt>取り消し</dt><dd>' + esc(wdt(x.voidAt)) + '</dd>' : '') + '</dl>' +
+      (v ? '<p class="rback">' + ym(x.yen) + 'をおさいふにもどしました</p>' : lp ? '<p class="rback">あとの「おこづかいをもらった」にふくまれています</p>' : '') + '</div>';
     if (!v) h += '<p class="repnote">メッセージを送ると、おうちの人にとどくよ。</p>';
     h += '<div class="row">' + (v ? '' : '<button class="btn main" data-wsms="' + esc(x.id) + '">' + (x.sentAt ? 'もう一度メッセージをひらく' : 'メッセージでおうちの人に送る') + '</button>') + '<button class="btn ghost" data-close="1">とじる</button></div>';
     if (!v && !lp) h += '<div class="ask-row" style="justify-content:center;margin-top:22px"><button class="link" data-wvoid="' + esc(x.id) + '">まちがえたときは（おうちの人）</button></div>';
@@ -2518,7 +2533,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const openPin = id => {
     const x = xfers.find(x => x.id === id); if (!x || x.voidAt || x.lump) return;
     pin = ''; pinFor = id;
-    openSheet('<h3>取り消す（おうちの人）</h3><p>' + esc(md(x.at)) + 'に渡した' + yen(x.yen) + '円（' + esc(x.memo) + '）を取り消して、おさいふにもどします。おうちの人が4けたの数字を入れてください。</p>' +
+    openSheet('<h3>取り消す（おうちの人）</h3><p>' + esc(md(x.at)) + 'に渡した' + ym(x.yen) + '（' + esc(x.memo) + '）を取り消して、おさいふにもどします。おうちの人が4けたの数字を入れてください。</p>' +
       '<div class="pindots" id="pinDots"></div><p class="msg" id="pinMsg" hidden></p><div class="pinpad" id="pinPad">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-pin="' + n + '">' + n + '</button>').join('') + '<span></span><button data-pin="0">0</button><button data-pin="del" aria-label="1文字けす">⌫</button></div>' +
       '<div class="row"><button class="btn ghost" data-close="1">やめる</button></div>');
@@ -2555,8 +2570,8 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     if (!x || x.voidAt || x.lump) { closeSheet(); return; }
     if (!commitX(xfers.map(y => y.id === id ? Object.assign({}, y, { voidAt: Date.now() }) : y))) { pinDraw('保存できませんでした。もう一度入れてください。'); return; }
     pinFor = null; closeSheet();
-    note = '取り消して、' + yen(x.yen) + '円をおさいふにもどしました。';
-    snd('coin'); meow(1); plus('+' + yen(x.yen) + '円');
+    note = '取り消して、' + ym(x.yen) + 'をおさいふにもどしました。';
+    snd('coin'); meow(1); plus('+' + ym(x.yen));
     renderMoney();
   };
   window.addEventListener('storage', e => { if (e.key === MKEY) { loadMoney(); if (!editing && ui.tab === 'money') renderMoney(); } });
@@ -2677,7 +2692,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   $('psCancel').addEventListener('click', () => { if (!giving) { closePay(); pend = null; } });
   $('wFilter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { wf = b.dataset.f; wn = 60; renderMoney(); } });
   $('wMore').addEventListener('click', () => { wn += 60; renderMoney(); });
-  $('wIntro').addEventListener('click', e => { if (e.target.closest('#wIntroOk')) { ui.wIntro = 1; saveUI(); renderMoney(); } });
+  $('wIntro').addEventListener('click', e => { if (e.target.closest('#wIntroOk')) { ui.wIntro = 1; ui.hcIntro = 1; saveUI(); renderMoney(); } });
   $('log').addEventListener('click', e => { const b = e.target.closest('[data-rc]'); if (b) showReceipt(b.dataset.rc); });
   $('sheet').addEventListener('click', e => {
     const s = e.target.closest('[data-wsms]');
