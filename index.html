@@ -903,6 +903,114 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 @media (prefers-reduced-motion:reduce){.nkg-pw{display:none}.nkg-pc,.nkg-party,.nkg-toast.nkg-tin{animation:none}}
 @media (max-height:700px){.nkg-cell{min-height:50px}.nkg-dn{width:28px;height:28px;font-size:16px}.nkg-pcat img{width:84px;height:84px;margin-top:-64px}.nkg-py{font-size:42px}}
 </style>
+<style id="progCss">
+/* ---------- どこまでやった？（progJs）：タブの上の帯と、全画面の1枚。ids と classes は "pg" で始める ---------- */
+.pgGo{display:flex;flex-direction:column;gap:7px;width:100%;margin:10px 0 0;padding:9px 12px 10px 14px;border-radius:16px;background:rgba(0,0,0,.16);color:#fff;text-align:left}
+.pgGo[hidden]{display:none!important}
+.pgGo:active{transform:translateY(2px)}
+.pgGoT{display:flex;align-items:center;gap:6px;width:100%}
+.pgGoT b{flex:1;font-weight:900;font-size:16px;line-height:1.2;white-space:nowrap}
+.pgGoD{font-size:12px;font-weight:900;white-space:nowrap;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.16)}
+.pgGoD.on{background:#fff;color:#c4321b}
+.pgGoT i{font-style:normal;font-size:22px;line-height:1;opacity:.85;flex:none}
+.pgGoM{display:flex;align-items:center;gap:8px;width:100%;font-size:13px;font-weight:700;white-space:nowrap}
+.pgGoB{flex:1;height:7px;border-radius:7px;background:rgba(255,255,255,.22);overflow:hidden}
+.pgGoB i{display:block;height:100%;min-width:7px;background:#ffe27a;border-radius:7px}
+.pgGoB i.z{min-width:0}
+.pgGoM em{font-style:normal;font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:359px){.pgGoT{gap:4px}.pgGoT b{font-size:14px}.pgGoD{font-size:11px;padding:3px 6px}}
+/* 全画面 */
+.pgV{position:fixed;inset:0;z-index:39;background:var(--bg);color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pgV[hidden]{display:none!important}
+.pgIn{max-width:560px;margin:0 auto;min-height:100%;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+.pgTop{display:flex;align-items:center;gap:12px;min-height:48px}
+.pgTop b{flex:1;font-weight:900;font-size:21px}
+.pgX{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;color:#fff}
+.pgBox{background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 16px;box-shadow:0 5px 0 var(--deep)}
+.pgBox h3{margin:0 0 10px;font-size:18px;font-weight:900;line-height:1.3;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.pgBox h3 small{margin-left:auto;font-size:13px;font-weight:700;color:var(--sub)}
+.pgHint{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--sub);line-height:1.6;text-wrap:pretty}
+/* 2月1日まで */
+.pgHero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px}
+.pgDays{font-weight:700;color:var(--sub);font-size:15px}
+.pgDays b{display:block;font-size:clamp(46px,14vw,64px);font-weight:900;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pgDays b small{font-size:.36em;margin:0 2px}
+.pgHero img.cat.photo{width:84px;height:84px;display:block}
+.pgStreak{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--sub)}
+.pgStreak .paw{width:22px;height:22px;fill:var(--pink);flex:none}
+/* きょう */
+.pgToday{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.pgT{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.3}
+.pgT i{width:50px;height:50px;border-radius:50%;border:2px dashed var(--sub);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:28px;line-height:1;color:var(--red)}
+.pgT.on i{border:3.5px solid var(--red)}
+.pgT b{color:var(--ink);font-size:14px;font-weight:900;white-space:nowrap}
+.pgT.goal b{color:var(--red)}
+/* 過去問のマス */
+.pgBig{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;font-weight:700;color:var(--sub);font-size:14px;margin:0 0 6px}
+.pgBig b{font-size:40px;font-weight:900;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pgBig em{font-style:normal;font-weight:900;font-variant-numeric:tabular-nums}
+.pgMeter{display:block;height:9px;border-radius:9px;background:var(--rule);overflow:hidden}
+.pgMeter i{display:block;height:100%;min-width:9px;background:var(--red);border-radius:9px}
+.pgMeter i.z{min-width:0}
+.pgMeter.v i{background:#e0a21a}
+.pgGrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,34px);gap:5px 6px;align-items:center;margin:12px 0 2px}
+.pgGrid .h{font-size:12px;font-weight:900;color:var(--sub);text-align:center}
+.pgGrid .r{font-size:13px;font-weight:700;color:var(--sub);line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pgC{width:34px;height:34px;border-radius:10px;background:var(--rule);color:var(--sub);display:grid;place-items:center;font-size:14px;font-weight:900;position:relative}
+.pgC.on{background:#ffe0d6;color:#8a3a2a}
+.pgC.on::after{content:"";position:absolute;inset:3px;border:3px solid #d83a22;border-radius:50%}
+.pgC.now::after{animation:pgStamp .55s cubic-bezier(.3,.7,.3,1.3) .25s both}
+@keyframes pgStamp{0%{opacity:0;transform:scale(2.4) rotate(-20deg)}60%{opacity:1;transform:scale(.88) rotate(4deg)}100%{opacity:1;transform:none}}
+.pgSc{display:block;width:100%;text-align:left;color:inherit;padding:10px 0 2px;margin-top:6px;border-top:1px solid var(--rule)}
+.pgScH{display:flex;align-items:baseline;gap:8px;font-weight:900;font-size:16px;margin-bottom:6px}
+.pgScH span{flex:1;min-width:0}
+.pgScH em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pgScH em small{font-size:12px;color:var(--sub);font-weight:700}
+.pgScH i{font-style:normal;color:var(--sub);transition:transform .2s}
+.pgSc[aria-expanded=true] .pgScH i{transform:rotate(90deg)}
+.pgSub{margin:14px 0 6px;font-size:13px;font-weight:900;color:var(--sub)}
+/* 解き直し */
+.pgPair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.pgPair span{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 4px;background:var(--soft);color:var(--softink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px}
+.pgPair b{font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+@media (max-width:359px){.pgPair span{padding:8px 9px;font-size:13px}.pgPair b{font-size:26px}}
+.pgLine{display:flex;align-items:baseline;gap:8px;margin:12px 0 6px;font-weight:900;font-size:15px}
+.pgLine span{flex:1}
+.pgLine em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pgLine em small{font-size:12px;color:var(--sub);font-weight:700}
+.pgList{list-style:none;margin:6px 0 0;padding:0}
+.pgList li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 0;border-top:1px solid var(--rule);font-weight:700;font-size:14px;line-height:1.35}
+.pgList li small{display:block;font-size:12px;color:var(--sub)}
+.pgList li em{font-style:normal;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pgList li .pgMeter{grid-column:1/-1;height:6px}
+/* カード */
+.pgStack{display:flex;height:16px;border-radius:8px;background:var(--rule);overflow:hidden;margin:4px 0 10px}
+.pgStack i{display:block;height:100%}
+.pgStack i.ok,.pgLeg i.ok{background:var(--red)}
+.pgStack i.ng,.pgLeg i.ng{background:#e0a21a}
+.pgLeg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:700;color:var(--sub)}
+.pgLeg span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.pgLeg i{width:12px;height:12px;border-radius:4px;background:var(--rule);flex:none}
+.pgLeg b{color:var(--ink);font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+/* この2週間 */
+.pgCal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.pgCal .w{font-size:12px;font-weight:900;color:var(--sub)}
+.pgD{position:relative;height:46px;border-radius:12px;background:var(--soft);color:var(--softink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:15px;line-height:1;font-variant-numeric:tabular-nums}
+.pgD small{font-size:10px;font-weight:700;margin-bottom:2px}
+.pgD.kk::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid var(--red);border-radius:50%}
+.pgD .paw{position:absolute;right:2px;bottom:2px;width:14px;height:14px;fill:var(--pink)}
+.pgD.td{outline:2.5px solid var(--ink);outline-offset:-2.5px}
+.pgD.fut{opacity:.4}
+.pgLeg2{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font-size:13px;font-weight:700;color:var(--sub)}
+.pgLeg2 span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.pgLeg2 .o{width:16px;height:16px;border:2.5px solid var(--red);border-radius:50%;flex:none}
+.pgLeg2 .paw{width:16px;height:16px;fill:var(--pink);flex:none}
+/* 送る */
+.pgSend{min-height:58px;border-radius:18px;background:#ffd54a;color:#18213a;font-weight:900;font-size:19px;box-shadow:0 4px 0 var(--deep);width:100%}
+.pgSend:active{transform:translateY(2px)}
+.pgNote{margin:-4px 0 6px;font-size:13px;opacity:.85;line-height:1.6;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.pgC.now::after{animation:none}.pgSc .pgScH i{transition:none}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -2235,6 +2343,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   };
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
+  // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
+  window.__nekoProg = () => ({ D, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -2284,6 +2394,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     L.push('■2月1日まであと' + daysLeft() + '日');
     if (sk >= 2) L.push('■' + sk + '日つづけている');
     L.push('');
+    { const pg = typeof window.__nekoProgText === 'function' ? window.__nekoProgText() : ''; if (pg) L.push(pg, ''); }
     L.push('これまでに終わったもの');
     const gs = (D && D.redo || []).map(g => ({ g, n: g.items.length, dn: g.items.filter(it => redoP[it.id] && redoP[it.id].d) })).filter(x => x.dn.length);
     if (gs.length) for (const x of gs) {
@@ -6013,6 +6124,265 @@ render(); loop(); tick(); wake();
   window.__nkgState = () => JSON.parse(JSON.stringify(S)); // 確かめる時に読むだけ（子どもの画面には出ない）
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+</script>
+<script id="progJs">
+{
+/* ---------- どこまでやった？：本人が「どこまでやったか」を見る1枚の画面と、タブの上の入口の帯 ----------
+   記録は読むだけ。本体の window.__nekoProg() が、記録（D・rec・redoP・logSt・calcSt・ui）と数え方の関数を返す。
+   数え方は、ほかの画面と同じにする：
+     過去問のマス＝過去問タブのうまったマス（点数・解いた日・この端末の「きょうやった」。solvedKeys と同じ）。温存の回は数えない
+     解き直し＝redoP の d（解説動画は w か d）、カード＝visDecks（解いた回のカードだけ）の rec
+   この部品は localStorage に何も書かない。おうちの人へは、今ある「おうちの人に送る」の文に数行を足す（window.__nekoProgText）。
+   学校名はデータから読む（データの最初の学校を、いちばん大きく出す）。ids と classes は "pg" で始める。 */
+const $p = id => document.getElementById(id);
+const escP = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SUBJ = ['国語', '算数', '理科', '社会'];
+const S1 = { '国語': '国', '算数': '算', '理科': '理', '社会': '社' };
+const WDP = '日月火水木金土';
+const PAWP = '<svg class="paw" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="16" rx="4" ry="5"/><ellipse cx="15.5" cy="9" rx="4" ry="5"/><ellipse cx="24.5" cy="9" rx="4" ry="5"/><ellipse cx="31.5" cy="16" rx="4" ry="5"/></svg>';
+const snap = () => { try { const s = typeof window.__nekoProg === 'function' ? window.__nekoProg() : null; return s && s.D ? s : null; } catch (e) { return null; } };
+const wpc = (a, b) => (b ? Math.min(100, Math.round(a / b * 1000) / 10) : 0);
+const meter = (a, b, cls) => '<span class="pgMeter' + (cls ? ' ' + cls : '') + '"><i' + (a ? '' : ' class="z"') + ' style="width:' + wpc(a, b) + '%"></i></span>';
+
+/* ---------- 数える ---------- */
+const examsOf = s => {
+  const { D, pkey, marks, solves, dayKey } = s, tk = dayKey(Date.now()), days = new Set();
+  let today = 0;
+  const schools = [];
+  for (const e of D.exams || []) {
+    let n = 0, dn = 0;
+    const rows = [];
+    for (const r of e.rounds || []) {
+      if (r.keep) continue;
+      const cells = (r.subjects || []).map(sb => {
+        const k = pkey(e.school, r, sb), sv = solves(sb, k);
+        const done = sb.score != null || !!sb.date || marks(k).length > 0;
+        let now = false;
+        for (const d of sv) { const dk = dayKey(d.t); days.add(dk); if (dk === tk) now = true; }
+        if (now) today++;
+        n++; if (done) dn++;
+        return { subj: sb.subj, done, now };
+      });
+      if (cells.length) rows.push({ year: r.year, round: r.round, cells });
+    }
+    if (n) schools.push({ school: e.school, short: e.short || e.school, n, dn, rows });
+  }
+  return { schools, n: schools.reduce((a, x) => a + x.n, 0), dn: schools.reduce((a, x) => a + x.dn, 0), today, days };
+};
+const redoOf = s => {
+  const { D, redoP, dayKey, examName } = s, tk = dayKey(Date.now());
+  const shortOf = sc => { const e = (D.exams || []).find(x => x.school === sc); return e && e.short || sc || ''; };
+  let n = 0, dn = 0, vn = 0, vdn = 0, today = 0, vtoday = 0;
+  const groups = (D.redo || []).map(g => {
+    let gn = 0, gd = 0;
+    for (const it of g.items || []) {
+      const p = redoP[it.id] || {};
+      gn++;
+      if (p.d) { gd++; if (dayKey(p.d) === tk) today++; }
+      if (it.vid) { vn++; if (p.w || p.d) vdn++; if (p.w && dayKey(p.w) === tk) vtoday++; }
+    }
+    n += gn; dn += gd;
+    return { name: examName(g), short: shortOf(g.school), n: gn, dn: gd };
+  });
+  return { groups, n, dn, vn, vdn, today, vtoday };
+};
+const cardsOf = s => {
+  const { rec, visDecks, lockedN } = s, seen = new Set();
+  let ok = 0, ng = 0;
+  for (const d of visDecks()) for (const c of d.cards) {
+    if (seen.has(c.id)) continue;
+    seen.add(c.id);
+    const r = rec[c.id];
+    if (r && r.r === 'ok') ok++; else if (r && r.r === 'miss') ng++;
+  }
+  return { n: seen.size, ok, ng, fresh: seen.size - ok - ng, locked: lockedN() };
+};
+// きょうまでの14日（右下がきょう）。過去問をやった日と、ほかの勉強をした日
+const calOf = (s, ex) => {
+  const { ui, logSt, calcSt, redoP, allItems, dayKey } = s;
+  const study = new Set();
+  for (const x of allItems()) { const p = redoP[x.it.id]; if (p && p.d) study.add(dayKey(p.d)); if (p && p.w) study.add(dayKey(p.w)); }
+  for (const [k, l] of Object.entries(logSt.d || {})) if (l && l.cards) study.add(k);
+  for (const [k, c] of Object.entries(calcSt.days || {})) if (c && c.sets) study.add(k);
+  for (const [k, n] of Object.entries(ui.stamps || {})) if (n) study.add(k);
+  const t0 = new Date(); t0.setHours(12, 0, 0, 0);
+  const out = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(t0); d.setDate(t0.getDate() - i);
+    const k = dayKey(d.getTime());
+    out.push({ d, k, today: i === 0, kk: ex.days.has(k), any: study.has(k) });
+  }
+  return out;
+};
+const todayOf = s => {
+  const k = s.dayKey(Date.now()), lg = (s.logSt.d || {})[k] || {}, cd = (s.calcSt.days || {})[k] || {};
+  return { cards: Number(lg.cards) || 0, calc: Number(cd.sets) || 0 };
+};
+
+/* ---------- タブの上の帯 ---------- */
+let bar = null;
+const makeBar = () => {
+  const head = document.querySelector('#main .head');
+  if (!head || $p('pgGo')) return;
+  bar = document.createElement('button');
+  bar.type = 'button'; bar.className = 'pgGo'; bar.id = 'pgGo'; bar.hidden = true;
+  head.insertAdjacentElement('afterend', bar);
+  bar.addEventListener('click', () => openPg());
+};
+const refreshBar = () => {
+  if (!bar) return;
+  const s = snap();
+  if (!s || !['redo', 'cards', 'log'].includes(s.ui.tab)) { bar.hidden = true; return; }
+  const ex = examsOf(s), top = ex.schools[0];
+  if (!top) { bar.hidden = true; return; }
+  bar.innerHTML = '<span class="pgGoT"><b>どこまでやった？</b><span class="pgGoD' + (ex.today ? ' on' : '') + '">きょうの過去問　' + (ex.today ? '○' : 'まだ') + '</span><i aria-hidden="true">›</i></span>' +
+    '<span class="pgGoM"><span class="pgGoB"><i' + (top.dn ? '' : ' class="z"') + ' style="width:' + wpc(top.dn, top.n) + '%"></i></span>' + escP(top.short) + '<em>' + top.dn + '／' + top.n + '</em></span>';
+  bar.setAttribute('aria-label', 'どこまでやった？　' + top.short + 'の過去問' + top.dn + '／' + top.n + 'マス。きょうの過去問は' + (ex.today ? 'やった' : 'まだ'));
+  bar.hidden = false;
+};
+let pend = 0;
+const later = () => { if (pend) return; pend = requestAnimationFrame(() => { pend = 0; refreshBar(); }); };
+
+/* ---------- 全画面 ---------- */
+let root = null, back = null;
+const openSc = { which: null };   // 開いているほかの学校（データの最初の学校は、いつも開いている）
+const build = () => {
+  root = document.createElement('div');
+  root.className = 'pgV'; root.id = 'pgV'; root.hidden = true;
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'どこまでやった？');
+  root.innerHTML = '<div class="pgIn" id="pgIn"></div>';
+  document.body.appendChild(root);
+  root.addEventListener('click', e => {
+    if (e.target.closest('#pgX')) { closePg(); return; }
+    const sc = e.target.closest('[data-pgsc]');
+    if (sc) { const i = sc.dataset.pgsc; openSc.which = openSc.which === i ? null : i; renderPg(); const b = root.querySelector('[data-pgsc="' + i + '"]'); if (b) b.focus({ preventScroll: true }); return; }
+    if (e.target.closest('#pgSend')) { const s = snap(); if (s && typeof s.openReport === 'function') s.openReport(); }
+  });
+};
+const gridH = (sc, nowOn) => {
+  const used = SUBJ.filter(x => sc.rows.some(r => r.cells.some(c => c.subj === x)));
+  const cols = used.length ? used : SUBJ;
+  let h = '<div class="pgGrid" style="grid-template-columns:minmax(0,1fr) repeat(' + cols.length + ',34px)"><span></span>' + cols.map(x => '<span class="h">' + escP(S1[x] || x) + '</span>').join('');
+  for (const r of sc.rows) {
+    h += '<span class="r">' + escP(r.year + '年' + r.round) + '</span>';
+    for (const x of cols) {
+      const c = r.cells.find(y => y.subj === x);
+      h += c ? '<span class="pgC' + (c.done ? ' on' : '') + (c.done && c.now && nowOn ? ' now' : '') + '" role="img" aria-label="' + escP(r.year + '年' + r.round + '　' + x + (c.done ? '　やった' : '　まだ')) + '">' + escP(S1[x] || x) + '</span>' : '<span></span>';
+    }
+  }
+  return h + '</div>';
+};
+const renderPg = (first) => {
+  const s = snap();
+  if (!s) { closePg(); return; }
+  const ex = examsOf(s), rd = redoOf(s), cd = cardsOf(s), cal = calOf(s, ex), td = todayOf(s);
+  const dl = s.daysLeft(), st = s.streakN();
+  const img = document.querySelector('#headCat img.photo');
+  let h = '<div class="pgTop"><button class="pgX" id="pgX" aria-label="とじる">×</button><b>どこまでやった？</b></div>';
+  // 2月1日まで
+  h += '<div class="pgBox pgHero"><span class="pgDays">' + (dl > 0 ? '2月1日まで<b>あと' + dl + '<small>日</small></b>' : dl === 0 ? 'きょうは<b>2月1日</b>' : 'いままで、よくがんばったね') + '</span>' +
+    (img ? '<img class="cat photo" src="' + escP(img.getAttribute('src')) + '" alt="" draggable="false">' : '') +
+    (st >= 2 ? '<span class="pgStreak">' + PAWP + st + '日つづけてるよ</span>' : '') + '</div>';
+  // きょう
+  const chip = (on, label, cap, goal) => '<span class="pgT' + (on ? ' on' : '') + (goal && !on ? ' goal' : '') + '"><i aria-hidden="true">' + (on ? '○' : '') + '</i><b>' + label + '</b>' + cap + '</span>';
+  const now = new Date();
+  h += '<div class="pgBox"><h3>きょう<small>' + (now.getMonth() + 1) + '月' + now.getDate() + '日（' + WDP[now.getDay()] + '）</small></h3><div class="pgToday">' +
+    chip(ex.today > 0, '過去問', ex.today ? ex.today + '教科' : '毎日1つ', true) +
+    chip(rd.today + rd.vtoday > 0, '解き直し', rd.today || rd.vtoday ? [rd.today ? rd.today + '問' : '', rd.vtoday ? '動画' + rd.vtoday + '本' : ''].filter(Boolean).join('<br>') : 'まだ') +
+    chip(td.cards > 0, 'カード', td.cards ? td.cards + 'セット' : 'まだ') +
+    chip(td.calc > 0, '計算', td.calc ? td.calc + '回' : 'まだ') + '</div></div>';
+  // 過去問のマス
+  if (ex.schools.length) {
+    const top = ex.schools[0];
+    h += '<div class="pgBox"><h3>' + escP(top.short) + 'の過去問</h3>' +
+      '<p class="pgBig">やったマス<b>' + top.dn + '</b><em>／' + top.n + '</em></p>' + meter(top.dn, top.n) + gridH(top, first);
+    const rest = ex.schools.slice(1);
+    if (rest.length) {
+      h += '<p class="pgSub">ほかの学校</p>';
+      rest.forEach((sc, i) => {
+        const id = String(i + 1), op = openSc.which === id;
+        h += '<button class="pgSc" data-pgsc="' + id + '" aria-expanded="' + op + '"><span class="pgScH"><span>' + escP(sc.short) + '</span><em>' + sc.dn + '<small>／' + sc.n + '</small></em><i aria-hidden="true">›</i></span>' + meter(sc.dn, sc.n) + '</button>';
+        if (op) h += gridH(sc, first);
+      });
+    }
+    h += '<p class="pgHint">赤い○のマスが、解いた教科。過去問のタブで「きょうやった」を押すと、ここに○がつくよ。温存中の回（塾の指示）は数えていないよ。</p></div>';
+  }
+  // 解き直し
+  h += '<div class="pgBox"><h3>解き直し</h3>';
+  if (rd.n) {
+    const left = rd.groups.filter(g => g.dn < g.n), fin = rd.groups.length - left.length;
+    h += '<div class="pgPair"><span>おわった<b>' + rd.dn + '</b>問</span><span>のこり<b>' + (rd.n - rd.dn) + '</b>問</span></div>' + meter(rd.dn, rd.n);
+    if (rd.vn) h += '<p class="pgLine"><span>解説動画を見た</span><em>' + rd.vdn + '<small>／' + rd.vn + '本</small></em></p>' + meter(rd.vdn, rd.vn, 'v');
+    if (left.length) h += '<ul class="pgList">' + left.map(g => '<li><span>' + escP(g.name) + '<small>' + escP(g.short) + '</small></span><em>' + g.dn + '／' + g.n + '</em>' + meter(g.dn, g.n) + '</li>').join('') + '</ul>';
+    if (fin) h += '<p class="pgHint">ぜんぶおわった回：' + fin + 'つ</p>';
+  } else h += '<p class="pgHint">過去問を解いて、まちがえた問題がここに入ると、解き直しがはじまるよ。</p>';
+  h += '</div>';
+  // カード
+  h += '<div class="pgBox"><h3>カード<small>ぜんぶで' + cd.n + '枚</small></h3>';
+  if (cd.n) {
+    h += '<div class="pgStack" role="img" aria-label="○になった' + cd.ok + '枚、苦手' + cd.ng + '枚、まだ' + cd.fresh + '枚"><i class="ok" style="width:' + wpc(cd.ok, cd.n) + '%"></i><i class="ng" style="width:' + wpc(cd.ng, cd.n) + '%"></i></div>' +
+      '<div class="pgLeg"><span><i class="ok"></i>○になった<b>' + cd.ok + '</b></span><span><i class="ng"></i>苦手<b>' + cd.ng + '</b></span><span><i></i>まだ<b>' + cd.fresh + '</b></span></div>';
+  }
+  if (cd.locked) h += '<p class="pgHint">過去問を解いて「きょうやった」を押すと、その回から作ったカードがふえるよ（あと' + cd.locked + '枚）。</p>';
+  h += '</div>';
+  // この2週間
+  const kkN = cal.filter(c => c.kk).length;
+  h += '<div class="pgBox"><h3>この2週間<small>過去問をやった日　' + kkN + '日</small></h3><div class="pgCal">' +
+    cal.slice(0, 7).map(c => '<span class="w">' + WDP[c.d.getDay()] + '</span>').join('') +
+    cal.map((c, i) => '<span class="pgD' + (c.kk ? ' kk' : '') + (c.today ? ' td' : '') + '" role="img" aria-label="' + (c.d.getMonth() + 1) + '月' + c.d.getDate() + '日' + (c.today ? '（きょう）' : '') + (c.kk ? '　過去問をやった' : '') + (c.any ? '　ほかの勉強をした' : '') + '">' +
+      (i === 0 || c.d.getDate() === 1 ? '<small>' + (c.d.getMonth() + 1) + '月</small>' : '') + c.d.getDate() + (c.any ? PAWP : '') + '</span>').join('') + '</div>' +
+    '<p class="pgLeg2"><span><i class="o"></i>過去問をやった日</span><span>' + PAWP + 'ほかの勉強をした日</span></p></div>';
+  // 送る
+  h += '<button class="pgSend" id="pgSend">おうちの人に送る</button><p class="pgNote">きょうやったことと、ここの数を、メッセージでおうちの人に送れるよ。数は、この端末の記録と、おうちの記録表から数えています。</p>';
+  const y = root.scrollTop;
+  $p('pgIn').innerHTML = h;
+  if (!first) root.scrollTop = y;
+};
+const openPg = () => {
+  if (!snap()) return;
+  if (!root) build();
+  back = document.activeElement;
+  openSc.which = null;
+  renderPg(true);
+  root.hidden = false; root.scrollTop = 0;
+  try { $p('pgX').focus({ preventScroll: true }); } catch (e) {}
+};
+const closePg = () => {
+  if (!root || root.hidden) return;
+  root.hidden = true;
+  refreshBar();
+  const to = back && back !== document.body && document.contains(back) ? back : $p('pgGo');
+  if (to && to.focus && !to.hidden) try { to.focus({ preventScroll: true }); } catch (e) {}
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && root && !root.hidden && (!$p('sheet') || $p('sheet').hidden)) closePg(); });
+
+/* ---------- おうちの人に送る文に足す数行（本体の reportText が「これまでに終わったもの」の前で読む） ---------- */
+window.__nekoProgText = () => {
+  const s = snap(); if (!s) return '';
+  const ex = examsOf(s), rd = redoOf(s), cd = cardsOf(s), cal = calOf(s, ex), L = ['どこまでやったか'];
+  if (ex.schools.length) {
+    const top = ex.schools[0], rest = ex.schools.slice(1).filter(x => x.dn);
+    L.push('■' + top.short + 'の過去問：' + top.dn + '／' + top.n + 'マス');
+    if (rest.length) L.push('■ほかの学校の過去問：' + rest.map(x => x.short + '　' + x.dn + '／' + x.n).join('、'));
+    L.push('■この2週間で過去問をやった日：' + cal.filter(c => c.kk).length + '日');
+  }
+  if (rd.n) L.push('■解き直し：' + rd.dn + '／' + rd.n + '問' + (rd.n > rd.dn ? '（のこり' + (rd.n - rd.dn) + '問）' : '（ぜんぶおわり）'));
+  if (rd.vn) L.push('■解説動画：' + rd.vdn + '／' + rd.vn + '本');
+  if (cd.n) L.push('■カード：○になった' + cd.ok + '枚・苦手' + cd.ng + '枚・まだ' + cd.fresh + '枚（ぜんぶで' + cd.n + '枚）');
+  return L.length > 1 ? L.join('\n') : '';
+};
+
+/* ---------- いつ描き直すか：パネルの書きかえ・タブの切りかえ・#main の表示 ---------- */
+makeBar();
+const mo = new MutationObserver(later);
+for (const id of ['pRedo', 'pCards', 'pLog', 'pLock', 'pLoading']) { const el = $p(id); if (el) mo.observe(el, { childList: true, attributes: true, attributeFilter: ['hidden'] }); }
+if ($p('main')) mo.observe($p('main'), { attributes: true, attributeFilter: ['hidden'] });
+const tabsEl = document.querySelector('#main .tabs');
+if (tabsEl) mo.observe(tabsEl, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); });
+refreshBar();
+window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
+}
 </script>
 </body>
 </html>
