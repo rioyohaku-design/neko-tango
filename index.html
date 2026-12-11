@@ -463,6 +463,34 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .nw{display:inline-flex;align-items:center;white-space:nowrap}
 .csteps p{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center}
 .csteps .cright{font-size:19px;font-weight:900}
+.r2box{background:rgba(255,255,255,.1);border-radius:16px;padding:2px 12px 12px;margin:0 0 6px}
+.r2box .sec{margin-top:12px}
+.r2lead{margin:0 0 10px;font-weight:700;font-size:14px;line-height:1.55}
+.r2lead:empty{display:none}
+.r2box .items+.r2lead{margin-top:10px}
+.item.r2 .st{background:#fff3c4;color:#8a3a00}
+.r2box .item .il{flex:1;white-space:normal}
+.r2box .item .il small{display:block;font-size:12.5px;font-weight:700;opacity:.8;margin-top:1px}
+.r2where{margin:0 0 6px;font-weight:900;font-size:14px;color:var(--sub)}
+.r2where small{margin-left:6px;font-weight:700}
+.r2q{margin:0;font-weight:700;font-size:18px;line-height:1.7}
+.r2sum{margin:8px 0 0;font-weight:700;font-size:15px;line-height:1.7;color:var(--sub)}
+.r2fig{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--sub)}
+.cans .unit{font-size:20px}
+.r2a{margin:0 0 2px;font-weight:900;font-size:13px;color:var(--sub)}
+.r2pts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.r2pts button{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;min-height:48px;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--softink);font-weight:700;font-size:16px;line-height:1.5}
+.r2pts button i{flex:none;width:1.5em;height:1.5em;border:2px solid currentColor;border-radius:7px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.9em}
+.r2pts button[aria-pressed="true"]{background:#fff3c4;color:#18213a}
+.r2pts button[aria-pressed="true"] i{background:#d83a22;border-color:#d83a22;color:#fff}
+.r2res{margin:12px 0 0;font-weight:900;font-size:24px;color:var(--red)}
+.r2got{margin:0;font-weight:900;font-size:34px;line-height:1.2;color:var(--red)}
+.r2got .hcu{font-size:.45em;margin-left:2px}
+.r2note{margin:6px 0 0;font-weight:700;font-size:15px;line-height:1.6}
+#r2Res .csteps{font-size:15px;line-height:1.7;margin-top:10px}
+#r2Vid{flex:1.6;font-size:16px;padding:0 6px}
+.r2cl{margin-top:10px;flex:none}
+.r2cl button{background:var(--soft);color:var(--softink);box-shadow:none}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .keys button{min-height:52px;border-radius:14px;background:var(--paper);color:var(--ink);font-weight:900;font-size:24px;box-shadow:0 3px 0 var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .keys button small{font-size:12.5px;font-weight:700;color:var(--sub)}
@@ -653,6 +681,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .tmLeft em{display:inline-block;width:.72em;text-align:center;font-style:normal}
 .tmEndAt{opacity:.85;font-variant-numeric:tabular-nums}
 .tmMsg{margin:0;text-align:center;font-weight:900;font-size:19px;line-height:1.5;min-height:1.5em;white-space:pre-line;text-wrap:balance}
+.tmMsg span{display:inline-block}
 .tmWake{margin:-6px 0 0;text-align:center;font-weight:700;font-size:13px;opacity:.8}
 .tmWake span{display:inline-block}
 /* アプリの音を消していると鐘も鳴らない。えらぶ画面とはかる画面に、そのことを出す */
@@ -1142,7 +1171,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
         <button class="link" id="addRow">＋行を足す</button>
         <div class="erow fixed"><span>単元ジャンル5つごと</span><input id="tgYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="単元ジャンル5つの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>解き直しの動画（カードまでおわったら入る）</span><input id="vidYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直しの動画1本の金額（ハムコイン）"><span></span></div>
-        <div class="erow fixed"><span>解き直し1問ごと（自動で入る）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>解き直し1問ごと（白紙の分もふくむ）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>そのうち、白紙でもう一度できたら</span><input id="redo2YenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="白紙でもう一度できたときの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カードは1日この金額まで</span><input id="cardMaxIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カードの1日の上限（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カードのセット数（ふだんの1日）</span><input id="capBaseIn" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="カードのセット数（ふだんの1日）"><span></span></div>
@@ -1262,6 +1292,31 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     <button data-key="0">0</button><button data-key=".">.<small>小数</small></button><button class="go" data-key="go">こたえる</button>
   </div></div>
   <div class="dock" id="cNextDock" hidden><button class="btn main" id="cNext">つぎへ</button></div>
+</section>
+
+<section class="view" id="r2v" hidden>
+  <div class="bar">
+    <button class="icon" id="r2Quit" aria-label="もどる">×</button>
+    <span class="vtitle" id="r2Title"></span>
+  </div>
+  <div class="scroll" id="r2Scroll">
+    <div class="cbox">
+      <p class="ctype">白紙でもう一度</p>
+      <div id="r2Q"></div>
+      <div class="cans" id="r2Ans" hidden></div>
+      <div id="r2Res"></div>
+    </div>
+  </div>
+  <div class="cheer"><span id="r2Cat"></span><span class="bubble" id="r2Bubble">紙に解いてから、答えを入れてね</span></div>
+  <div class="dock" id="r2KeysDock" hidden><div class="keys" id="r2Keys">
+    <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="del" aria-label="1文字けす">⌫</button>
+    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="/" aria-label="分の（分数）">分の<small>分数</small></button>
+    <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="と">と<small>帯分数</small></button>
+    <button data-key="0">0</button><button data-key=".">.<small>小数</small></button><button class="go" data-key="go">こたえる</button>
+  </div></div>
+  <div class="dock" id="r2SelfDock" hidden><button class="btn main" id="r2Show">紙に書けたので、答えを見る</button></div>
+  <div class="dock" id="r2JudgeDock" hidden><button class="btn ghost" id="r2No">書けなかった</button><button class="btn main" id="r2Yes" disabled>ぜんぶ書けた</button></div>
+  <div class="dock" id="r2EndDock" hidden><button class="btn ghost" id="r2Vid" hidden>動画をもう一度見る</button><button class="btn main" id="r2Back">もどる</button></div>
 </section>
 
 </div>
@@ -1553,7 +1608,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 
   /* ---------- screens ---------- */
   let view = 'main';
-  const show = v => { view = v; for (const id of ['main', 'vview', 'play', 'done', 'calc']) $(id).hidden = id !== v; };
+  const show = v => { view = v; for (const id of ['main', 'vview', 'play', 'done', 'calc', 'r2v']) $(id).hidden = id !== v; };
   const setTab = t => { ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0; };
 
   const renderMain = () => {
@@ -1583,10 +1638,11 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const renderRedo = () => {
     const groups = redoGroups();
     if (!groups.length) { $('pRedo').innerHTML = '<p class="msg">解き直しはまだありません。</p>'; return; }
-    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + ym(redoYen + vidYen) + '</b></p>';
+    const y2 = redo2Now();
+    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + ym(redoYen - y2 + vidYen) + '</b>' + (y2 ? '。つぎの日に白紙でもう一度できたら<b>+' + ym(y2) + '</b>' : '') + '</p>' + blankBoxH();
     const itemBtn = it => {
       const p = redoP[it.id] || {};
-      const st = p.d ? '○ できた' : p.w ? 'カードだけ' : it.vid && Number(p.pos) > 1 ? '動画とちゅう' : (it.vid ? '動画→カード' : 'カード');
+      const st = p.d && p.d2 ? '◎ 卒業' : r2Wait(p) ? '○ 白紙まち' : p.d ? '○ できた' : p.w ? 'カードだけ' : it.vid && Number(p.pos) > 1 ? '動画とちゅう' : (it.vid ? '動画→カード' : 'カード');
       return '<button class="item' + (p.d ? ' done' : '') + '" data-item="' + esc(it.id) + '"><span class="il">' + esc(it.label) + '</span><span class="it">' + esc(it.title || (it.card && it.card.q ? String(it.card.q).slice(0, 26) + '…' : '')) + '</span><span class="st">' + st + '</span></button>';
     };
     let fin = '', finN = 0, body = '';
@@ -1634,7 +1690,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     $('vGo').disabled = !ok;
     const cw = cur && cur.it.steps && cur.it.steps.length ? '式のカード' : 'カード';
     $('vGo').textContent = cw + 'へ';
-    const pp = cur ? redoP[cur.it.id] || {} : {}, yy = pp.d ? 0 : redoYen + (pp.vy ? 0 : vidYen);
+    const pp = cur ? redoP[cur.it.id] || {} : {}, yy = pp.d ? 0 : r1Yen(pp) + (pp.vy ? 0 : vidYen);
     $('vNote').innerHTML = ok ? cw + 'へ進めます。' + (yy ? cw + 'までおわると+' + ym(yy) + '。' : 'もう一度見てもいいよ。') : '最後まで見ると、' + cw + 'に進めます。早送りしたところは「見た」に入りません。';
   };
   // 見た範囲を、閉じても問題ごとに残す（早送りしたところは入らない）
@@ -1676,6 +1732,167 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     } else return;
     startSession({ kind: 'redo', cards, ordered: true });
   };
+
+  /* ---------- 白紙でもう一度（解き直しの2段階目） ---------- */
+  // 1段階目（動画→カード）がおわった日の次の日から、解き直しのタブの上に出す。動画もヒントもなしで、紙に解いてから答えを入れる。
+  // 正しければ卒業（redoP[id].d2・y2）。まちがえたら、その日はおわり（a2・n2）で、次の日にまた出す。1日に出すのは R2_DAY 問まで、古いものから。
+  // ごほうびは1問の合計を変えない：2段階目の分（redo2Yen）を1段階目のおわりに r2 として取っておき、卒業で入れる。
+  // r2 のない問題（この直しより前に1段階目がおわった問題）は、ごほうびがもう全部入っているので入れない。p.d の意味は変えない。
+  const R2_DAY = 3;
+  const dayStart = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };   // dayKey は「2026-12-9」の形なので、前後は日の始まりの時刻でくらべる
+  const redo2Now = () => Math.max(0, Math.min(redo2Yen, redoYen));
+  const r2Keep = p => (p && p.d2 ? Number(p.y2) || 0 : redo2Now());   // 1段階目のときに、白紙の分として取っておく額（卒業ずみなら、もう入った額）
+  const r1Yen = p => Math.max(0, redoYen - r2Keep(p));   // 1段階目に入る分（動画の分はべつ）
+  const r2Wait = p => !!(p && p.d && typeof p.r2 === 'number' && !p.d2);
+  const blankInfo = () => {
+    const t0 = dayStart(Date.now()), items = allItems();
+    const tried = items.filter(x => { const p = redoP[x.it.id]; return p && typeof p.r2 === 'number' && p.a2 && dayStart(p.a2) === t0; });
+    const wait = items.filter(x => r2Wait(redoP[x.it.id]));
+    const due = wait.filter(x => { const p = redoP[x.it.id]; return dayStart(p.d) < t0 && !(p.a2 && dayStart(p.a2) === t0); })
+      .sort((a, b) => redoP[a.it.id].d - redoP[b.it.id].d);
+    const room = Math.max(0, R2_DAY - tried.length);
+    return { wait, due, today: due.slice(0, room), tried, later: wait.filter(x => dayStart(redoP[x.it.id].d) >= t0).length };
+  };
+  const blankBoxH = () => {
+    const bi = blankInfo();
+    if (!bi.wait.length && !bi.tried.length) return '';
+    const btn = (x, st, attr) => '<button class="item' + (attr ? ' r2' : ' done') + '" ' + (attr || 'data-item="' + esc(x.it.id) + '"') + '><span class="il">' + esc(x.it.label) + '<small>' + esc(examName(x.g)) + '</small></span><span class="st">' + st + '</span></button>';
+    let h = '<div class="r2box"><p class="sec">白紙でもう一度<small>できたら卒業</small></p>';
+    if (bi.today.length) h += '<p class="r2lead">前の日までに解き直した問題を、動画もヒントもなしで、紙にはじめから解いてね。</p><div class="items">' + bi.today.map(x => btn(x, '白紙で', 'data-blank="' + esc(x.it.id) + '"')).join('') + '</div>';
+    const rest = bi.due.length - bi.today.length;
+    h += '<p class="r2lead">' + (rest > 0 ? (bi.today.length ? 'のこり' : 'きょうの白紙は、ここまで。のこり') + rest + '問は、またあした（1日' + R2_DAY + '問まで）。' : !bi.today.length ? (bi.tried.length ? 'きょうの白紙は、おわり。' : '') + (bi.later ? 'きょう解き直した' + bi.later + '問は、あしたからここに出るよ。' : '') : '') + '</p>';
+    if (bi.tried.length) h += '<div class="items">' + bi.tried.map(x => btn(x, redoP[x.it.id].d2 ? '◎ 卒業' : 'あしたまた')).join('') + '</div>';
+    return h + '</div>';
+  };
+  // 数字だけの答え（単位つきもふくむ）なら { v, unit }。「26通り」は 26 と「通り」。比・時こく・答えが2つ以上のものは null
+  const r2Num = a => {
+    const t = String(a == null ? '' : a).trim().replace(/[\s　]+/g, '');
+    const m = /^((?:\d+と)?\d+\/\d+|\d+(?:\.\d+)?)([^\d.\/と、，,・：:（）()]{0,5})$/.exec(t);
+    if (!m) return null;
+    const p = Calc.parse(m[1]);
+    if (!p || (p.d && p.w && p.n >= p.d)) return null;
+    return { v: p.v, unit: m[2] };
+  };
+  const r2Mode = it => it.card && Array.isArray(it.card.choices) && it.card.choices.length >= 2 && Number.isInteger(it.card.answer_index) && it.card.choices[it.card.answer_index] != null ? 'choice' : r2Num(it.answer) ? 'num' : 'self';
+  // 「答えの中の大事なところ」：データに pts（文字の配列）があればそれ。なければ答えの文を、句点と読点で短すぎない固まりに分ける（多くて5つ）。
+  // 「（例）」と、かっこの中の補足は入れない（答えには出す）。20字までの短い答えは、読点・中黒で分けた1つずつ（2つの数を答える問題など）
+  const r2Pts = it => {
+    const ex = it.pts || (it.card && it.card.pts);
+    if (Array.isArray(ex) && ex.length) return ex.map(String);
+    const a0 = String(it.answer == null ? '' : it.answer).replace(/[（(]例[）)]/g, '').replace(/…/g, '：').trim();
+    const a = a0.replace(/[（(][^（）()]*[）)]/g, '').trim() || a0;
+    if (!a) return [];
+    if (a.length <= 20 && !/。/.test(a) && a0 === String(it.answer).trim()) { const ps = a.split(/[、，,・]/).map(s => s.trim()).filter(Boolean); return ps.length ? ps : [a]; }
+    const out = [];
+    for (const sen of a.split('。')) {
+      let carry = '';
+      for (const c of sen.split(/[、，,]/)) {
+        const s = (carry ? carry + '、' : '') + c.trim(); carry = '';
+        if (!s) continue;
+        if (s.length < 5) carry = s; else out.push(s);
+      }
+      if (carry) { if (out.length && sen.indexOf(carry) > 0) out[out.length - 1] += '、' + carry; else out.push(carry); }
+    }
+    while (out.length > 5) { const b = out.pop(); out[out.length - 1] += '、' + b; }
+    out.long = true;   // 記述（ことばがちがっても、同じ意味ならOK）
+    return out;
+  };
+  let r2 = null;   // { g, it, mode, buf, num, pts, on, state: input|check|pass|fail, counted }
+  const r2Docks = which => { for (const id of ['r2KeysDock', 'r2SelfDock', 'r2JudgeDock', 'r2EndDock']) $(id).hidden = id !== which; };
+  const r2Say = (t, mood, bounce) => { $('r2Bubble').textContent = t; setCat('r2Cat', mood || 'norm', bounce); };
+  const r2AnsH = live => '<span class="lab">答え</span>' + inputH(r2.buf, live) + (r2.num.unit ? '<span class="unit">' + esc(r2.num.unit) + '</span>' : '');
+  const r2Count = () => { // その日に答えた（答えを見た）ことを残す。答えを見たあとで閉じても、その日はもう出ない
+    if (r2.counted) return;
+    const p = redoP[r2.it.id] || {};
+    p.a2 = Date.now(); p.n2 = (p.n2 || 0) + 1; redoP[r2.it.id] = p; saveRedo(); r2.counted = true;
+  };
+  const openBlank = id => {
+    const x = findItem(id); if (!x) return;
+    const p = redoP[id] || {}, t0 = dayStart(Date.now());
+    if (!r2Wait(p) || dayStart(p.d) >= t0 || (p.a2 && dayStart(p.a2) === t0)) { renderMain(); return; }
+    if (!ui.mute) ac();
+    const it = x.it, mode = r2Mode(it);
+    r2 = { g: x.g, it, mode, buf: '', num: mode === 'num' ? r2Num(it.answer) : null, pts: mode === 'self' ? r2Pts(it) : [], on: [], state: 'input', counted: false };
+    $('r2Title').textContent = x.g.subject + '　' + it.label;
+    let q = '<p class="r2where">' + esc(examName(x.g)) + '<small>' + esc(x.g.school) + '</small></p>';
+    q += '<p class="r2q">' + esc(it.card && it.card.q ? it.card.q : it.summary ? it.summary : '問題用紙の' + it.label) + '</p><p class="r2sum">白紙の紙に、はじめから解いてね。</p>';
+    if (it.figure) q += '<p class="r2fig">図は問題用紙で見てね</p>';
+    $('r2Q').innerHTML = q;
+    show('r2v'); r2Draw();
+    $('r2Scroll').scrollTop = 0;
+  };
+  const r2Draw = () => {
+    const { it, mode, state } = r2;
+    const ans = $('r2Ans'), res = $('r2Res');
+    ans.hidden = mode !== 'num'; ans.className = 'cans' + (state === 'pass' ? ' right' : state === 'fail' && mode === 'num' ? ' wrong' : '');
+    res.innerHTML = '';
+    if (mode === 'num') ans.innerHTML = state === 'pass' ? '<span class="lab">○</span>' + inputH(r2.buf) + (r2.num.unit ? '<span class="unit">' + esc(r2.num.unit) + '</span>' : '') : state === 'fail' ? r2AnsH(false) + '<span class="fix">' + Calc.valH(r2.num.v) + (r2.num.unit ? '<span class="unit">' + esc(r2.num.unit) + '</span>' : '') + '</span>' : r2AnsH(true);
+    if (mode === 'self' && state !== 'input') {
+      const one = r2.pts.length === 1 && r2.pts[0] === String(it.answer).trim(), calc = r2.g.subject === '算数' || r2.g.subject === '理科';
+      res.innerHTML = (one ? '' : '<div class="csteps"><p class="r2a">答え</p><p>' + esc(it.answer) + '</p></div>') +
+        (r2.pts.length ? '<p class="r2note">' + (one ? '答え。同じに書けていたら押してね。' : r2.pts.long ? '答えの中の大事なところ。書けていたら、1つずつ押してね（ことばがちがっても、同じ意味ならOK）。' : '答え。' + (calc ? '合っていたら' : '書けていたら') + '、1つずつ押してね。') + '</p><ul class="r2pts">' +
+          r2.pts.map((s, k) => '<li><button data-r2p="' + k + '" aria-pressed="' + !!r2.on[k] + '"' + (state === 'check' ? '' : ' disabled') + '><i aria-hidden="true">' + (r2.on[k] ? '✓' : '') + '</i><span>' + esc(s) + '</span></button></li>').join('') + '</ul>' : '');
+    }
+    if (mode === 'choice') {
+      const c = it.card;
+      const done = state !== 'input', two = c.choices.length === 2 || (c.choices.length === 4 && c.choices.every(t => String(t).length <= 8));
+      res.innerHTML = '<div class="choices r2cl' + (two ? ' two' : '') + '">' + c.choices.map((t, k) => '<button data-r2c="' + k + '"' + (done && k === c.answer_index ? ' class="right"' : done && k === r2.pick ? ' class="wrong"' : '') + (done ? ' disabled' : '') + '><b>' + 'アイウエオカ'[k] + '</b><span>' + esc(String(t).replace(/^[アイウエオカ][．.、。:：\s]+/, '')) + '</span></button>').join('') + '</div>';
+    }
+    if (state === 'pass' || state === 'fail') {
+      const p = redoP[it.id] || {};
+      res.innerHTML += state === 'pass'
+        ? '<p class="r2res">◎ 卒業！</p>' + (r2.got ? '<p class="r2got">+' + ym(r2.got) + '</p>' : '') + '<p class="r2note">' + (r2.got ? 'おこづかいに入れたよ。' : '') + 'この問題は、もう白紙でも解けるね。</p>'
+        : '<p class="r2res">きょうは、ここまで</p><p class="r2note">' + (r2.saveNg ? 'おこづかいの記録ができませんでした。もう一度やると入ります。' : 'あしたもう一度出すよ。' + (it.vid ? '動画で、とき方をもう一度見ておこう。' : 'カードで、とき方をおさらいしておこう。')) + '</p>';
+      $('r2Vid').hidden = state !== 'fail' || r2.saveNg;
+      $('r2Vid').textContent = it.vid ? '動画をもう一度見る' : 'カードでおさらい';
+      r2Docks('r2EndDock');
+      return;
+    }
+    if (mode === 'num') r2Docks('r2KeysDock');
+    else if (mode === 'choice') r2Docks('');
+    else if (state === 'check') { r2Docks('r2JudgeDock'); $('r2Yes').disabled = !r2.pts.every((_, k) => r2.on[k]); }
+    else r2Docks('r2SelfDock');
+    r2Say(mode === 'self' ? (state === 'check' ? '書けたところを押してね' : '紙に書いてから、答えを見てね') : mode === 'choice' ? '紙に解いてから、えらんでね' : '紙に解いてから、答えを入れてね');
+  };
+  const r2Key = k => {
+    if (!r2 || r2.mode !== 'num' || r2.state !== 'input') return;
+    if (k === 'go') { r2Submit(); return; }
+    const b = r2.buf, lastDigit = /\d$/.test(b), no = t => r2Say(t, 'think', true);
+    if (k === 'del') r2.buf = b.slice(0, -1);
+    else if (/^\d$/.test(k)) { if (b.length < 12) r2.buf = b + k; }
+    else if (k === '.') { if (!/[./と]/.test(b) && b.length < 10) r2.buf = (b || '0') + '.'; else no(/[/と]/.test(b) ? '分数の中に小数点は入れられないよ' : '小数点はもう入っているよ'); }
+    else if (k === '/') { if (lastDigit && !/[./]/.test(b)) { if (/(^|と)0+$/.test(b)) no('分母に0は入れられないよ'); else r2.buf = b + '/'; } else no(/\//.test(b) ? '「分の」はもう入っているよ' : /\./.test(b) ? '小数の中に「分の」は入れられないよ' : 'さきに分母の数字を入れてから「分の」だよ（4分の3なら、4→分の→3）'); }
+    else if (k === 'と') { if (lastDigit && !/[./と]/.test(b)) r2.buf = b + 'と'; else no(/と/.test(b) ? '「と」はもう入っているよ' : /[./]/.test(b) ? '「と」は分数の前に入れるよ（2と4分の3なら、2→と→4→分の→3）' : 'さきに整数の数字を入れてから「と」だよ'); }
+    $('r2Ans').innerHTML = r2AnsH(true);
+    $('r2Ans').scrollIntoView({ block: 'nearest' });   // 問題が長いと、入れた答えが下にかくれるので
+  };
+  const r2Submit = () => {
+    if (!r2.buf) { r2Say('答えを入れてから「こたえる」を押してね'); return; }
+    const canon = s => { const m = /^(?:(\d+)と)?(\d+)\/(\d+)$/.exec(s); return m ? (m[1] ? m[1] + 'と' : '') + m[3] + '/' + m[2] : s; }; // 入れた順（分母/分子）→ 読み取りの形（分子/分母）
+    const r = Calc.judge(canon(r2.buf), r2.num.v);
+    if (r === 'bad') { r2Say(/[/と]$|と\d+$/.test(r2.buf) ? '分数を最後まで入れてね（分母→分の→分子）' : '答えの形を見直してね（2と4分の3、4分の11、2.75 など）', 'think', true); return; }
+    if (r === 'reduce') { r2Say('あと少し！約分できるよ', 'think', true); return; }
+    if (r === 'mixed') { r2Say('帯分数の分数のところは、1より小さくしてね', 'think', true); return; }
+    r2Done(r === 'ok');   // 形が合っていてちがう数は、その日はおわり（計算と逆算のような2回目はなし）
+  };
+  const r2Done = ok => {
+    const { g, it } = r2, id = it.id;
+    r2Count();
+    const p = redoP[id] || {};
+    r2.got = 0; r2.saveNg = false;
+    if (ok) {
+      const got = p.r2 > 0 ? addReward('解き直し　白紙で　' + g.subject + it.label, p.r2, 'redo2', id) : 0;
+      if (got === null) { r2.saveNg = true; delete p.a2; p.n2 = Math.max(0, (p.n2 || 1) - 1); ok = false; }
+      else { p.d2 = Date.now(); p.y2 = got; r2.got = got; }
+      redoP[id] = p; saveRedo();
+    }
+    r2.state = ok ? 'pass' : 'fail';
+    r2Draw();
+    if (ok) { r2Say(pick(['卒業！すごいにゃ！', 'かんぺき！', 'てんさい！']), 'love', true); snd('done'); meow(3); catRain(36); }
+    else { snd('miss'); r2Say(r2.saveNg ? 'もう一度やってね' : 'だいじょうぶ。あしたもう一度！', 'think', true); }
+    $('r2Scroll').scrollTop = $('r2Scroll').scrollHeight;
+  };
+  const leaveBlank = () => { r2 = null; show('main'); renderMain(); };
 
   /* ---------- カード ---------- */
   const KANA1 = /^[アイウエオカキク]$/;
@@ -2020,11 +2237,13 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       const p = redoP[it.id] || {};
       let got = 0;
       const cap0 = capInfo().cap;
-      if (!p.d) { got = addReward('解き直し　' + g.subject + it.label, redoYen + (it.vid && !p.vy ? vidYen : 0), 'redo', it.id); if (got !== null) { p.d = Date.now(); p.y = got; redoP[it.id] = p; saveRedo(); } }
+      let just = false;
+      if (!p.d) { const w2 = r2Keep(p); got = addReward('解き直し　' + g.subject + it.label, Math.max(0, redoYen - w2) + (it.vid && !p.vy ? vidYen : 0), 'redo', it.id); if (got !== null) { p.d = Date.now(); p.y = got; if (!p.d2) { p.r2 = w2; delete p.a2; delete p.n2; } just = true; redoP[it.id] = p; saveRedo(); } }
       $('doneTitle').textContent = 'できた！';
       $('rewardBox').hidden = false;
       $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
-      $('rewardNote').textContent = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした。もう一度やると入ります' : (p.y ? 'この問題のおこづかいは、もう入っているよ' : 'よくがんばったね');
+      $('rewardNote').textContent = (got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした。もう一度やると入ります' : (p.y ? 'この問題のおこづかいは、もう入っているよ' : 'よくがんばったね')) +
+        (just && r2Wait(p) ? '\nあした白紙でもう一度できたら' + (p.r2 ? '+' + yen(p.r2) + 'ﾊﾑｺｲﾝ' : '卒業') : '');
       $('tallyBox').hidden = true;
       const ansT = it.card && KANA1.test(String(it.answer || '').trim()) ? backOf(Object.assign({}, it.card, { a: it.answer })) : it.answer;
       $('missList').innerHTML = it.answer ? '<li><b>' + esc(g.subject + '　' + it.label) + 'の答え</b>' + esc(ansT) + '</li>' : '';
@@ -2439,10 +2658,12 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const dayStats = k => {
     const lg = logSt.d[k] || {}, cd = calcSt.days[k] || null;
     const redo = allItems().filter(x => redoP[x.it.id] && redoP[x.it.id].d && dayKey(redoP[x.it.id].d) === k);
+    const b2 = allItems().filter(x => redoP[x.it.id] && redoP[x.it.id].d2 && dayKey(redoP[x.it.id].d2) === k);
+    const b2x = allItems().filter(x => { const p = redoP[x.it.id]; return p && p.a2 && dayKey(p.a2) === k && !(p.d2 && dayKey(p.d2) === k); });
     const kk = [];
     for (const key of Object.keys(pmark)) marks(key).forEach(r => { if (dayKey(r.t) === k) kk.push(kkName(key)); });
     const yenDay = ledger.filter(x => dayKey(x.at) === k).reduce((a, x) => a + (Number(x.yen) || 0), 0);
-    return { lg, cd, redo, kk, yenDay };
+    return { lg, cd, redo, kk, yenDay, b2, b2x };
   };
   const reportText = () => {
     const now = Date.now(), k = dayKey(now), st = dayStats(k), L = [];
@@ -2455,6 +2676,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       L.push('■解き直し：' + st.redo.length + '問');
       for (const [n, ls] of by) L.push('　' + n + '　' + ls.join('、'));
     } else L.push('■解き直し：なし');
+    if (st.b2.length || st.b2x.length) L.push('■白紙でもう一度：' + (st.b2.length ? 'できた' + st.b2.length + '問（' + st.b2.map(x => x.g.subject + x.it.label).join('、') + '）' : '') + (st.b2x.length ? (st.b2.length ? '・' : '') + 'あしたもう一度' + st.b2x.length + '問' : ''));
     L.push('■過去問：' + (st.kk.length ? st.kk.join('、') : 'なし'));
     L.push('■おさいふ（1ﾊﾑｺｲﾝ＝1円）：きょう+' + yen(st.yenDay) + 'ﾊﾑｺｲﾝ（いま' + yen(balance()) + 'ﾊﾑｺｲﾝ）');
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
@@ -2485,7 +2707,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     L.push('この1週間' + (logSt.since > now - 7 * 86400000 ? '（計算とカードの回数は' + dLabel(logSt.since) + 'から数えています）' : ''));
     for (let i = 6; i >= 0; i--) {
       const t = now - i * 86400000, x = dayStats(dayKey(t));
-      const it = [['計算', x.cd ? x.cd.sets : 0], ['カード', x.lg.cards || 0], ['解き直し', x.redo.length], ['過去問', x.kk.length]].filter(a => a[1] > 0);
+      const it = [['計算', x.cd ? x.cd.sets : 0], ['カード', x.lg.cards || 0], ['解き直し', x.redo.length], ['白紙', x.b2.length], ['過去問', x.kk.length]].filter(a => a[1] > 0);
       L.push(dLabel(t) + '　' + (it.length ? it.map(a => a[0] + a[1]).join('・') : 'なし'));
     }
     return L.join('\n');
@@ -2818,7 +3040,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     { id: 'mihiraki', name: '問題集見開き', yen: 100, order: 2 },
     { id: 'column', name: '今日のコラム＆日々計', yen: 50, order: 3 }
   ];
-  let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
+  let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, redo2Yen = 30, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
   const CARD_MIN = 5; // 5枚より少ないセットはおこづかいに数えない
   // カードの1日のセット数（ご家庭「カードはやらせたいけど偏りすぎないようにしたい」）：ふだん capBase セット、解き直しが1問おわるごとに +capRedo、
   // 過去問を「きょうやった」にした日は +capKako（1日1回）、いちばん多くて capMax。おうちの人が「金額を変える」で直せる
@@ -2830,7 +3052,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   // 残高＝paidAt のない記録の合計−取り消していない xfers の合計。前の「おこづかいをもらった」（paidAt）は残高に入らないので、移し替えはいらない
   const objsOf = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : [];
   const rowsOf = a => objsOf(a).map(x => Number.isFinite(x.yen) && Number.isFinite(x.at) ? x : Object.assign({}, x, { yen: Number(x.yen) || 0, at: Number(x.at) || 0 }));
-  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax });
+  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax });
   // 渡した記録は別のキーにも写しておく。古い版の画面が tangocho-money-v1 を書きかえて xfers を落としても、読み込みで合わせてもどす
   // （渡した記録は消さずに「取り消し」の印をつけるだけなので、両方を合わせても数がふえすぎることはない）
   const XKEY = MKEY + '-x';
@@ -2861,7 +3083,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
         if (xfers.length || mx) writeX();
         const capN = (v, d) => (Number.isInteger(v) && v >= 0 && v <= 999 ? v : d); // 前の版の記録には無いので、そのときは決めた数
         capBase = capN(o.capBase, 10); capRedo = capN(o.capRedo, 1); capKako = capN(o.capKako, 5); capMax = capN(o.capMax, 20);
-        redoYen = Number.isFinite(o.redoYen) ? o.redoYen : 50; vidYen = Number.isFinite(o.vidYen) ? o.vidYen : 10; tgN = Number.isInteger(o.tgN) && o.tgN >= 0 && o.tgN < TG_EVERY ? o.tgN : 0; tgYen = Number.isFinite(o.tgYen) ? o.tgYen : 100; cardYen = Number.isFinite(o.cardYen) ? o.cardYen : 10; cardMax = Number.isFinite(o.cardMax) ? o.cardMax : 100; return; }
+        redoYen = Number.isFinite(o.redoYen) ? o.redoYen : 50; redo2Yen = Number.isFinite(o.redo2Yen) ? Math.max(0, Math.min(o.redo2Yen, redoYen)) : Math.min(30, redoYen); vidYen = Number.isFinite(o.vidYen) ? o.vidYen : 10; tgN = Number.isInteger(o.tgN) && o.tgN >= 0 && o.tgN < TG_EVERY ? o.tgN : 0; tgYen = Number.isFinite(o.tgYen) ? o.tgYen : 100; cardYen = Number.isFinite(o.cardYen) ? o.cardYen : 10; cardMax = Number.isFinite(o.cardMax) ? o.cardMax : 100; return; }
       // 記録が読めないときは、写しも控えにまわして、まっさらから始める（写しだけ残ると残高がマイナスになるため）
       try { const rx = localStorage.getItem(XKEY); if (rx !== null) { if (!localStorage.getItem(XKEY + '-broken')) localStorage.setItem(XKEY + '-broken', rx); localStorage.removeItem(XKEY); } } catch (e) {}
       prices = DEFAULT_PRICES.map(p => Object.assign({}, p)); ledger = []; xfers = [];
@@ -2876,10 +3098,10 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     try { localStorage.setItem(MKEY, JSON.stringify(moneyObj())); } catch (e) { return false; }
     writeX(); return true;
   };
-  const commit = (nextPrices, nextLedger, nextRedo, nextVid, nextTg, nextCard, nextCardMax) => {
-    const bp = prices, bl = ledger, br = redoYen, bv = vidYen, bt = tgYen, bc = cardYen, bm = cardMax;
-    prices = nextPrices; ledger = nextLedger; if (nextRedo !== undefined) redoYen = nextRedo; if (nextVid !== undefined) vidYen = nextVid; if (nextTg !== undefined) tgYen = nextTg; if (nextCard !== undefined) cardYen = nextCard; if (nextCardMax !== undefined) cardMax = nextCardMax;
-    if (!saveMoney()) { prices = bp; ledger = bl; redoYen = br; vidYen = bv; tgYen = bt; cardYen = bc; cardMax = bm; note = '保存できませんでした。もう一度押してください。'; return false; }
+  const commit = (nextPrices, nextLedger, nextRedo, nextVid, nextTg, nextCard, nextCardMax, nextRedo2) => {
+    const b2y = redo2Yen, bp = prices, bl = ledger, br = redoYen, bv = vidYen, bt = tgYen, bc = cardYen, bm = cardMax;
+    prices = nextPrices; ledger = nextLedger; if (nextRedo2 !== undefined) redo2Yen = nextRedo2; if (nextRedo !== undefined) redoYen = nextRedo; if (nextVid !== undefined) vidYen = nextVid; if (nextTg !== undefined) tgYen = nextTg; if (nextCard !== undefined) cardYen = nextCard; if (nextCardMax !== undefined) cardMax = nextCardMax;
+    if (!saveMoney()) { redo2Yen = b2y; prices = bp; ledger = bl; redoYen = br; vidYen = bv; tgYen = bt; cardYen = bc; cardMax = bm; note = '保存できませんでした。もう一度押してください。'; return false; }
     note = ''; return true;
   };
   const commitX = next => {
@@ -2956,7 +3178,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     '<input type="text" maxlength="20" placeholder="やること" value="' + esc(p.name || '') + '" aria-label="やること">' +
     '<input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="ﾊﾑｺｲﾝ" value="' + (p.yen === undefined ? '' : esc(p.yen)) + '" aria-label="金額（ハムコイン）">' +
     '<button class="x" aria-label="この行を消す">×</button></div>';
-  const openEdit = () => { editing = true; $('editRows').innerHTML = prices.map(editRow).join('') + editRow({}); $('redoYenIn').value = redoYen; $('vidYenIn').value = vidYen; $('tgYenIn').value = tgYen; $('cardYenIn').value = cardYen; $('cardMaxIn').value = cardMax; $('editBox').hidden = false; $('editBtn').hidden = true; };
+  const openEdit = () => { editing = true; $('editRows').innerHTML = prices.map(editRow).join('') + editRow({}); $('redoYenIn').value = redoYen; $('redo2YenIn').value = redo2Yen; $('vidYenIn').value = vidYen; $('tgYenIn').value = tgYen; $('cardYenIn').value = cardYen; $('cardMaxIn').value = cardMax; $('editBox').hidden = false; $('editBtn').hidden = true; };
   const closeEdit = () => { editing = false; $('editBox').hidden = true; $('editBtn').hidden = !ready(); };
   const saveEdit = () => {
     if (!ready()) return;
@@ -2974,6 +3196,9 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if ($('vidYenIn').value.trim() === '' || !Number.isFinite(vy) || vy < 0 || vy > 100000) vy = vidYen;
     let ty = Math.round(Number($('tgYenIn').value));
     if ($('tgYenIn').value.trim() === '' || !Number.isFinite(ty) || ty < 0 || ty > 100000) ty = tgYen;
+    let r2y = Math.round(Number($('redo2YenIn').value));
+    if ($('redo2YenIn').value.trim() === '' || !Number.isFinite(r2y) || r2y < 0 || r2y > 100000) r2y = redo2Yen;
+    r2y = Math.min(r2y, ry);   // 白紙の分は、解き直し1問の金額の中から
     let cy = Math.round(Number($('cardYenIn').value));
     if ($('cardYenIn').value.trim() === '' || !Number.isFinite(cy) || cy < 0 || cy > 100000) cy = cardYen;
     let cm = Math.round(Number($('cardMaxIn').value));
@@ -2981,7 +3206,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const capIn = (id, d) => { const el = $(id), v = Math.round(Number(el.value)); return el.value.trim() === '' || !Number.isFinite(v) || v < 0 || v > 999 ? d : v; };
     const capB = [capBase, capRedo, capKako, capMax];
     capBase = capIn('capBaseIn', capBase); capRedo = capIn('capRedoIn', capRedo); capKako = capIn('capKakoIn', capKako); capMax = capIn('capMaxIn', capMax);
-    if (commit(next, ledger, ry, vy, ty, cy, cm)) closeEdit();
+    if (commit(next, ledger, ry, vy, ty, cy, cm, r2y)) closeEdit();
     if (editing) [capBase, capRedo, capKako, capMax] = capB; // 保存できなかったとき（closeEdit されていない）は、セット数ももとにもどす
     renderMoney();
   };
@@ -3039,7 +3264,9 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if (pm) savePmark();
     // 解き直し：その問題を「まだ」にもどす（見た動画の記録は残す）
     const rid = e.ref && e.k === 'redo' ? e.ref : !e.k && String(e.name).startsWith('解き直し　') ? (allItems().find(x => '解き直し　' + x.g.subject + x.it.label === e.name && redoP[x.it.id] && redoP[x.it.id].d) || { it: {} }).it.id : null;
-    if (rid && redoP[rid]) { delete redoP[rid].d; delete redoP[rid].y; saveRedo(); }
+    if (rid && redoP[rid]) { const q = redoP[rid]; delete q.d; delete q.y; delete q.r2; delete q.a2; delete q.n2; saveRedo(); }
+    // 白紙でもう一度：卒業の印を消して「白紙まち」にもどす（取っておいた分 r2 はそのまま）
+    if (e.k === 'redo2' && e.ref && redoP[e.ref]) { delete redoP[e.ref].d2; delete redoP[e.ref].y2; saveRedo(); }
     renderMoney();
   };
   /* ---------- ねこのおさいふ：おうちの人に渡す ---------- */
@@ -3591,7 +3818,16 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   $('phraseGo').addEventListener('click', () => { const p = $('phrase').value; if (normPhrase(p)) unlock(p); });
   $('phrase').addEventListener('keydown', e => { if (e.key === 'Enter') $('phraseGo').click(); });
   $('phrase').addEventListener('input', () => { const p = normPhrase($('phrase').value); if (/^[0-9]{4}$/.test(p) && !loading) unlock(p); });
-  $('pRedo').addEventListener('click', e => { const b = e.target.closest('[data-item]'); if (b) openItem(b.dataset.item); });
+  $('pRedo').addEventListener('click', e => { const bk = e.target.closest('[data-blank]'); if (bk) { openBlank(bk.dataset.blank); return; } const b = e.target.closest('[data-item]'); if (b) openItem(b.dataset.item); });
+  $('r2Keys').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) r2Key(b.dataset.key); });
+  $('r2Res').addEventListener('click', e => { const b = e.target.closest('[data-r2c]'); if (!b || !r2 || r2.mode !== 'choice' || r2.state !== 'input') return; r2.pick = +b.dataset.r2c; r2Done(r2.pick === r2.it.card.answer_index); });
+  $('r2Res').addEventListener('click', e => { const b = e.target.closest('[data-r2p]'); if (!b || !r2 || r2.state !== 'check') return; const k = +b.dataset.r2p; r2.on[k] = !r2.on[k]; r2Draw(); });
+  $('r2Show').addEventListener('click', () => { if (!r2 || r2.mode !== 'self' || r2.state !== 'input') return; r2Count(); r2.state = 'check'; r2Draw(); const sc = $('r2Scroll'); sc.scrollTop += $('r2Res').getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; });
+  $('r2Yes').addEventListener('click', () => { if (r2 && r2.state === 'check') r2Done(true); });
+  $('r2No').addEventListener('click', () => { if (r2 && r2.state === 'check') r2Done(false); });
+  $('r2Vid').addEventListener('click', () => { if (!r2) return; const id = r2.it.id; r2 = null; openItem(id); });
+  $('r2Back').addEventListener('click', leaveBlank);
+  $('r2Quit').addEventListener('click', leaveBlank);
   $('pCards').addEventListener('click', e => {
     if (e.target.closest('#mCalc')) { startCalc(); return; }
     if (e.target.closest('#mToday')) { startToday(); return; }
@@ -3720,6 +3956,14 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const k = e.target.closest('[data-pin]'); if (k) pinKey(k.dataset.pin);
   });
   document.addEventListener('keydown', e => {
+    if (view === 'r2v' && r2) {
+      if (r2.mode === 'num' && r2.state === 'input') {
+        if (/^[0-9]$/.test(e.key) || e.key === '.' || e.key === '/') r2Key(e.key);
+        else if (e.key === 'Backspace') { e.preventDefault(); r2Key('del'); }
+        else if (e.key === 'Enter') { e.preventDefault(); r2Key('go'); }
+      }
+      return;
+    }
     if (view === 'calc' && csess) {
       if (csess.state === 'result') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); calcNext(); } return; }
       if (/^[0-9]$/.test(e.key) || e.key === '.' || e.key === '/') calcKey(e.key);
@@ -5181,6 +5425,13 @@ const renderUp = () => {
   e.hidden = !on;
   if (on) { $t('tmUpS').textContent = runLabel(r); $t('tmUpT').textContent = hm(r.endAt) + 'に時間になったよ'; try { $t('tmUpOk').focus({ preventScroll: true }); } catch (x) {} }
 };
+// 知らせの文は、言葉の切れ目（|）と改行でだけ折る（幅320で「とこ／ろに」のように言葉の途中で折れないように）。
+// 同じ文のときは書き直さない（読み上げをくり返さない）
+const putMsg = s => {
+  const e = $t('tmMsg'); if (e.dataset.m === s) return;
+  e.dataset.m = s; e.textContent = '';
+  if (s) s.split('\n').forEach((ln, i) => { if (i) e.appendChild(document.createElement('br')); ln.split('|').forEach(w => { const sp = document.createElement('span'); sp.textContent = w; e.appendChild(sp); }); });
+};
 const renderSet = () => {
   $t('tmSLab').textContent = sel.label || (sel.subj ? sel.subj + 'の時間' : '時間をえらんでね');
   if (document.activeElement !== $t('tmIn')) $t('tmIn').value = String(sel.min);
@@ -5204,7 +5455,7 @@ const renderRun = () => {
   $t('tmPause').hidden = over;
   $t('tmPause').textContent = p ? 'つづける' : 'とめる';
   $t('tmQuit').hidden = !p;
-  $t('tmMsg').textContent = note && now() < noteT ? note : over ? 'いま解いているところに線を引こう。\n続けて解いてもいいよ' : '';
+  putMsg(note && now() < noteT ? note : over ? 'いま解いているところに|線を引こう。\n続けて|解いてもいいよ' : '');
   renderWake(); renderUp();
 };
 const renderDone = () => {
@@ -5304,7 +5555,7 @@ const tick = () => {
   renderGo();
 };
 const open = o => {
-  if (st.run) { if (o && o.min) { note = 'いま動いているタイマーがあります'; noteT = now() + 4000; } mode = 'run'; show(); return; }
+  if (st.run) { if (o && o.min) { note = 'いま動いているタイマーが|あります'; noteT = now() + 4000; } mode = 'run'; show(); return; }
   if (o && o.min) sel = { min: clampMin(o.min), subj: o.subj || '', label: o.label || '', key: o.key || '' };
   mode = 'set'; show();
 };
@@ -6457,19 +6708,20 @@ const examsOf = s => {
 const redoOf = s => {
   const { D, redoP, dayKey, examName } = s, tk = dayKey(Date.now());
   const shortOf = sc => { const e = (D.exams || []).find(x => x.school === sc); return e && e.short || sc || ''; };
-  let n = 0, dn = 0, vn = 0, vdn = 0, today = 0, vtoday = 0;
+  let n = 0, dn = 0, vn = 0, vdn = 0, today = 0, vtoday = 0, bdn = 0, bw = 0, btoday = 0;
   const groups = (s.redoGroups ? s.redoGroups() : D.redo || []).map(g => {
     let gn = 0, gd = 0;
     for (const it of g.items || []) {
       const p = redoP[it.id] || {};
       gn++;
       if (p.d) { gd++; if (dayKey(p.d) === tk) today++; }
+      if (p.d2) { bdn++; if (dayKey(p.d2) === tk) btoday++; } else if (p.d && typeof p.r2 === 'number') bw++;   // 白紙でもう一度（2段階目）
       if (it.vid) { vn++; if (p.w || p.d) vdn++; if (p.w && dayKey(p.w) === tk) vtoday++; }
     }
     n += gn; dn += gd;
     return { name: examName(g), short: shortOf(g.school), n: gn, dn: gd };
   });
-  return { groups, n, dn, vn, vdn, today, vtoday };
+  return { groups, n, dn, vn, vdn, today, vtoday, bdn, bw, btoday };
 };
 const cardsOf = s => {
   const { rec, visDecks, lockedN } = s, seen = new Set();
@@ -6712,7 +6964,7 @@ const renderPg = (first) => {
   // きょう
   // 4つの丸はボタン：押すと全画面を閉じて、そこへ飛ぶ（過去問・解き直し・カードはタブ、計算はそのまま始める）
   const chip = (jump, on, label, cap, aria, goal) => '<button type="button" class="pgT' + (on ? ' on' : '') + (goal && !on ? ' goal' : '') + '" data-pgjump="' + jump + '" aria-label="' + escP(aria) + '"><i aria-hidden="true">' + (on ? '○' : '') + '</i><b>' + label + '</b><span class="pgTc">' + cap + '<em aria-hidden="true">›</em></span></button>';
-  const rdT = [rd.today ? rd.today + '問' : '', rd.vtoday ? '動画' + rd.vtoday + '本' : ''].filter(Boolean), cN = s.CALC_N || 5;
+  const rdT = [rd.today ? rd.today + '問' : '', rd.btoday ? '白紙' + rd.btoday + '問' : '', rd.vtoday ? '動画' + rd.vtoday + '本' : ''].filter(Boolean), cN = s.CALC_N || 5;
   const now = new Date();
   h += '<div class="pgBox"><h3>きょう<small>' + (now.getMonth() + 1) + '月' + now.getDate() + '日（' + WDP[now.getDay()] + '）</small></h3><div class="pgToday">' +
     chip('kk', ex.today > 0, '過去問', ex.today ? ex.today + '教科' : '毎日1つ', '過去問のタブを開く。きょうの過去問は' + (ex.today ? ex.today + '教科やった' : 'まだ'), true) +
@@ -6742,6 +6994,7 @@ const renderPg = (first) => {
   if (rd.n) {
     const left = rd.groups.filter(g => g.dn < g.n), fin = rd.groups.length - left.length;
     h += '<div class="pgPair"><span>おわった<b>' + rd.dn + '</b>問</span><span>のこり<b>' + (rd.n - rd.dn) + '</b>問</span></div>' + meter(rd.dn, rd.n);
+    if (rd.bdn || rd.bw) h += '<p class="pgLine"><span>白紙でできた</span><em>' + rd.bdn + '<small>／' + (rd.bdn + rd.bw) + '問</small></em></p>' + meter(rd.bdn, rd.bdn + rd.bw);
     if (rd.vn) h += '<p class="pgLine"><span>解説動画を見た</span><em>' + rd.vdn + '<small>／' + rd.vn + '本</small></em></p>' + meter(rd.vdn, rd.vn, 'v');
     if (left.length) h += '<ul class="pgList">' + left.map(g => '<li><span>' + escP(g.name) + '<small>' + escP(g.short) + '</small></span><em>' + g.dn + '／' + g.n + '</em>' + meter(g.dn, g.n) + '</li>').join('') + '</ul>';
     if (fin) h += '<p class="pgHint">ぜんぶおわった回：' + fin + 'つ</p>';
@@ -6827,6 +7080,7 @@ window.__nekoProgText = () => {
     L.push('■この2週間で過去問をやった日：' + cal.filter(c => c.kk).length + '日');
   }
   if (rd.n) L.push('■解き直し：' + rd.dn + '／' + rd.n + '問' + (rd.n > rd.dn ? '（のこり' + (rd.n - rd.dn) + '問）' : '（ぜんぶおわり）'));
+  if (rd.bdn || rd.bw) L.push('■白紙でできた：' + rd.bdn + '問' + (rd.bw ? '（白紙まち' + rd.bw + '問）' : ''));
   if (rd.vn) L.push('■解説動画：' + rd.vdn + '／' + rd.vn + '本');
   if (cd.n) L.push('■カード：○になった' + cd.ok + '枚・苦手' + cd.ng + '枚・まだ' + cd.fresh + '枚（ぜんぶで' + cd.n + '枚）');
   return L.length > 1 ? use + '\n\n' + L.join('\n') : use;
