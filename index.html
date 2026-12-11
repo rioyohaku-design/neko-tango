@@ -654,8 +654,12 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .tmEndAt{opacity:.85;font-variant-numeric:tabular-nums}
 .tmMsg{margin:0;text-align:center;font-weight:900;font-size:19px;line-height:1.5;min-height:1.5em;white-space:pre-line;text-wrap:balance}
 .tmWake{margin:-6px 0 0;text-align:center;font-weight:700;font-size:13px;opacity:.8}
+.tmWake span{display:inline-block}
 /* アプリの音を消していると鐘も鳴らない。えらぶ画面とはかる画面に、そのことを出す */
 .tmMuteN{margin:-6px 0 0;text-align:center;font-weight:900;font-size:13px;color:#ffe27a;text-wrap:balance}
+/* iPhoneの横の消音スイッチのこと（アプリの音が出る設定のとき、同じ場所に1文）。折れるときは「消音だと、」のあとで折る */
+.tmSilN{margin:-6px 0 0;text-align:center;font-weight:700;font-size:13px;line-height:1.45;opacity:.85}
+.tmSilN span{display:inline-block}
 .tmBtns{display:flex;gap:12px;margin-top:auto}
 .tmQuit{align-self:center;min-height:44px;padding:0 10px;font-size:15px;text-decoration:underline;text-underline-offset:4px;opacity:.9}
 .tmQuit.arm{text-decoration:none;opacity:1;background:#ffe27a;color:#18213a;border-radius:12px;font-weight:900}
@@ -671,6 +675,16 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 @keyframes tmFlash{from{opacity:0}to{opacity:.9}}
 .tmCue{position:fixed;left:0;right:0;top:0;height:8px;z-index:1;background:#ffe27a;pointer-events:none;animation:tmCue 2.4s ease-out both}
 @keyframes tmCue{0%,60%{opacity:1}100%{opacity:0}}
+/* 時間になったときの「おわり！」：画面いっぱいの黄色と大きな字。「わかった」を押すまで出したまま。
+   出ているあいだは、タイマーをほかの重なり（猫の動画・大きく見る画面・お祝い）より上にする */
+.tmV.tmUpOn{z-index:80}
+.tmUp{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:#ffe27a;color:#18213a;text-align:center;animation:tmUpBg .5s ease-in-out 6 alternate}
+.tmUp[hidden]{display:none}
+.tmUpS{flex:none;margin:0;font-weight:900;font-size:18px;line-height:1.35}
+.tmUpH{flex:none;margin:0;font-weight:900;font-size:min(21vw,15vh,120px);line-height:1.1;white-space:nowrap}
+.tmUpT{flex:none;margin:0;font-weight:900;font-size:19px;line-height:1.4;font-variant-numeric:tabular-nums}
+.tmUpOk{flex:none;margin-top:22px;width:min(100%,340px);min-height:68px;border-radius:20px;background:#18213a;color:#fff;font-weight:900;font-size:24px;box-shadow:0 5px 0 rgba(24,33,58,.35)}
+@keyframes tmUpBg{from{background:#ffe27a}to{background:#fff7d1}}
 /* おわり */
 .tmDh{flex:none;font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.1;margin:6px 0 2px;text-align:center}
 .tmRes{background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 18px;box-shadow:0 6px 0 var(--deep);display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 14px;margin:0}
@@ -690,7 +704,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 /* 幅320pxの画面では、時計のボタンが入ったぶん「ねこの単語帳」が2行に折れる。猫の絵と字を少し小さくして1行にする。
    タイマーの「解き終わった」も「解き終わっ／た」と折れるので、ボタンの字を少し小さくする */
 @media (max-width:359px){#main .head{gap:6px}#main .head .cat{width:46px;height:46px}#main .head h1{font-size:22px}.tmV .tmBtns .btn{font-size:18px;padding-left:8px;padding-right:8px;white-space:nowrap}}
-@media (prefers-reduced-motion:reduce){.tmFlash{animation:none;opacity:0}.tmCue{animation:none;opacity:0}.tmPg{transition:none}}
+@media (prefers-reduced-motion:reduce){.tmFlash{animation:none;opacity:0}.tmCue{animation:none;opacity:0}.tmPg{transition:none}.tmUp{animation:none}}
 </style>
 <style id="nkgCss">
 /* ためる目標カレンダー（nkgJs）：おさいふのタブの中だけに出す。色と字体は本体の変数（--bg・--paper・--ink など）に合わせる */
@@ -5067,6 +5081,17 @@ const play = kind => {
 };
 const stopSound = () => { if (bus) { try { bus.disconnect(); } catch (e) {} bus = null; } };
 const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+// iPhoneの横のスイッチが消音でも鐘が鳴るように、使える端末では音の種類を playback にする（Audio Session API）。鳴るかどうかは実機でしか分からない。
+// アプリの音が出る設定で、タイマーが動いているか開いているあいだだけにする。それ以外は元の種類に戻す
+let aPrev = null;
+const syncSess = () => {
+  const s = navigator.audioSession; if (!s || typeof s.type !== 'string') return;
+  const want = !muted() && !!(st.run || !root.hidden);
+  try {
+    if (want && aPrev == null) { aPrev = s.type; if (s.type !== 'playback') s.type = 'playback'; }
+    else if (!want && aPrev != null) { const p = aPrev; aPrev = null; if (s.type !== p) s.type = p; }
+  } catch (e) {}
+};
 
 /* ---------- keep the screen on while it runs ---------- */
 let wl = null, wlAsk = false;
@@ -5093,6 +5118,7 @@ root.innerHTML =
   '<div class="tmIn">' +
   '<div class="tmTop"><button type="button" id="tmX" aria-label="とじる">×</button><b>タイマー</b><button type="button" id="tmMu"></button></div>' +
   '<p class="tmMuteN" id="tmMuteN" hidden>音が消えているので、時間の鐘は鳴りません</p>' +
+  '<p class="tmSilN" id="tmSilN" hidden><span>iPhoneの横のスイッチが消音だと、</span><span>ベルが鳴らないことがあるよ</span></p>' +
   '<div class="tmPane" id="tmSet">' +
   '<p class="tmLab" id="tmSLab"></p>' +
   '<label class="tmNum"><input id="tmIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="何分"><span>分</span></label>' +
@@ -5106,7 +5132,7 @@ root.innerHTML =
   '<div class="tmRing" id="tmRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tmTr" cx="50" cy="50" r="45"/><circle class="tmPg" id="tmPg" cx="50" cy="50" r="45" stroke-dasharray="' + CIRC.toFixed(2) + '"/></svg>' +
   '<div class="tmClock"><small class="tmKind" id="tmKind">のこり</small><span class="tmLeft" id="tmLeft" role="timer"></span><small class="tmEndAt" id="tmEndAt"></small></div></div>' +
   '<p class="tmMsg" id="tmMsg" aria-live="assertive"></p>' +
-  '<p class="tmWake" id="tmWake" hidden>画面が消えると音は鳴りません（時間は正しく数えます）</p>' +
+  '<p class="tmWake" id="tmWake" hidden><span>画面が消えると音は鳴りません</span><span>（時間は正しく数えます）</span></p>' +
   '<div class="tmBtns"><button type="button" class="btn ghost" id="tmPause">とめる</button><button type="button" class="btn main" id="tmFin">解き終わった</button></div>' +
   '<button type="button" class="tmQuit" id="tmQuit" hidden>やめる（記録しない）</button>' +
   '</div>' +
@@ -5118,13 +5144,25 @@ root.innerHTML =
   '<p class="tmHh" id="tmHh">これまでの記録</p><ul class="tmHist" id="tmHist"></ul>' +
   '<div class="tmBtns"><button type="button" class="btn ghost" id="tmAgain">もう一度</button><button type="button" class="btn main" id="tmClose">とじる</button></div>' +
   '</div>' +
-  '</div>';
+  '</div>' +
+  '<div class="tmUp" id="tmUp" role="alertdialog" aria-labelledby="tmUpH" aria-describedby="tmUpT" hidden><p class="tmUpS" id="tmUpS"></p><h2 class="tmUpH" id="tmUpH">おわり！</h2><p class="tmUpT" id="tmUpT"></p><button type="button" class="tmUpOk" id="tmUpOk">わかった</button></div>';
 document.body.appendChild(root);
 
 /* ---------- drawing ---------- */
-const renderMu = () => { const m = muted(); $t('tmMu').innerHTML = m ? SPK_OFF : SPK_ON; $t('tmMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); $t('tmMuteN').hidden = !m || mode === 'done'; };
+const renderMu = () => { const m = muted(); $t('tmMu').innerHTML = m ? SPK_OFF : SPK_ON; $t('tmMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); $t('tmMuteN').hidden = !m || mode === 'done'; $t('tmSilN').hidden = m || mode === 'done'; syncSess(); };
 const renderWake = () => { const w = $t('tmWake'); if (w) w.hidden = !(st.run && !paused(st.run) && !wl && mode === 'run' && remainOf(st.run, now()) > 0); };
 const runLabel = r => (r.label || r.subj || 'タイマー') + '　' + r.min + '分';
+// 時間になったら「おわり！」を画面いっぱいに出し、本人が「わかった」を押すまで消さない（音が鳴らなくても目で分かるように）。
+// 押したことはページを開いているあいだだけ覚える（保存の形は変えない）。開き直したとき時間をすぎていれば、もう一度出す
+let upAck = null;
+const renderUp = () => {
+  const e = $t('tmUp'), r = st.run;
+  const on = !!(r && mode === 'run' && !paused(r) && remainOf(r, now()) <= 0 && upAck !== r.startedAt);
+  root.classList.toggle('tmUpOn', on);
+  if (on === !e.hidden) return;   // 変わらないときは何もしない（毎回の描きなおしで、点滅や押す場所を始め直さない）
+  e.hidden = !on;
+  if (on) { $t('tmUpS').textContent = runLabel(r); $t('tmUpT').textContent = hm(r.endAt) + 'に時間になったよ'; try { $t('tmUpOk').focus({ preventScroll: true }); } catch (x) {} }
+};
 const renderSet = () => {
   $t('tmSLab').textContent = sel.label || (sel.subj ? sel.subj + 'の時間' : '時間をえらんでね');
   if (document.activeElement !== $t('tmIn')) $t('tmIn').value = String(sel.min);
@@ -5149,7 +5187,7 @@ const renderRun = () => {
   $t('tmPause').textContent = p ? 'つづける' : 'とめる';
   $t('tmQuit').hidden = !p;
   $t('tmMsg').textContent = note && now() < noteT ? note : over ? 'いま解いているところに線を引こう。\n続けて解いてもいいよ' : '';
-  renderWake();
+  renderWake(); renderUp();
 };
 const renderDone = () => {
   const x = doneRec; if (!x) return;
@@ -5184,7 +5222,7 @@ const render = () => {
   $t('tmSet').hidden = mode !== 'set'; $t('tmRun').hidden = mode !== 'run'; $t('tmDone').hidden = mode !== 'done';
   root.classList.toggle('tmOver', mode === 'run' && !!st.run && remainOf(st.run, now()) <= 0);
   if (mode === 'set') renderSet(); else if (mode === 'run') renderRun(); else renderDone();
-  renderMu(); renderGo();
+  renderMu(); renderGo(); renderUp();
 };
 const show = () => { root.hidden = false; render(); };
 const hide = () => { root.hidden = true; stopSound(); if (mode === 'done') { mode = 'set'; doneRec = null; } render(); };
@@ -5273,6 +5311,7 @@ const finTap = () => {
 };
 $t('tmFin').addEventListener('click', finTap);
 $t('tmQuit').addEventListener('click', quit);
+$t('tmUpOk').addEventListener('click', () => { if (st.run) upAck = st.run.startedAt; stopSound(); render(); });
 root.addEventListener('pointerdown', () => { if (bus && st.run && remainOf(st.run, now()) <= 0) stopSound(); });
 root.addEventListener('click', e => {
   const s = e.target.closest('[data-tmstep]');
