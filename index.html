@@ -1647,6 +1647,14 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       if (!cache || cache.file !== m.data || !D) { await loadData(m); renderMain(); }
     } catch (e) { /* offline: keep what we have */ }
   };
+  // 動画のファイルがない（公開で入れかわった）とき：データが新しくなっていれば読み直す。起動のときの bootData と同じ確かめ方
+  const reData = async () => {
+    try {
+      const k = readLS(KKEY), m = await getMeta();
+      let c = null; try { c = JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch (e) {}
+      if (aesKey && m.salt === k.salt && (!c || c.file !== m.data)) { await loadData(m); renderMain(); }
+    } catch (e) {}
+  };
 
   /* videos: fetched, opened on the device, played from memory */
   const vurl = {};
@@ -1656,7 +1664,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     const v = (D.videos && D.videos[vid]) || preVideo(vid);
     if (!v) throw new Error('novid');
     const r = await fetch(v.f);
-    if (!r.ok) throw new Error('vid');
+    if (!r.ok) throw new Error(r.status === 404 ? 'gone' : 'vid');
     let buf;
     if (r.body && r.body.getReader) {
       const rd = r.body.getReader(); const parts = []; let got = 0;
@@ -1746,7 +1754,10 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
         const q = redoP[it.id] || {};
         if (!q.w && q.pos > 2) v.addEventListener('loadedmetadata', () => { if (cur === x && q.pos < v.duration - 2) v.currentTime = q.pos; }, { once: true });
       })
-      .catch(() => { $('vLoad').textContent = '動画を読みこめませんでした。電波のあるところで開き直してください。'; });
+      .catch(e => {
+        if (e && e.message === 'gone') { $('vLoad').textContent = '動画が入れかわったところです。少しあとで、もどってもう一度ひらいてね。'; reData(); }
+        else $('vLoad').textContent = '動画を読みこめませんでした。電波のあるところで開き直してください。';
+      });
   };
   const setWatch = (f, ok) => {
     const pct = Math.min(100, Math.round(f * 100));
