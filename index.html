@@ -424,17 +424,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .menu.did .ck{color:#c4321b}
 .menu.did .ck small{color:#5d6884}
 .streak{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin:2px 0 0}
-/* カードの1日のセット数（ふだんの数＋解き直し・過去問でふえる分。いちばん多い数まで） */
-.cardcap{background:rgba(0,0,0,.16);border-radius:18px;padding:10px 12px 8px;margin:0 0 10px}
-.cardcap.end{background:rgba(0,0,0,.28)}
-.cardcap .ct{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:0;font-weight:900;font-size:18px;line-height:1.4}
-.cardcap .ct b{font-size:26px;color:#ffe27a;font-variant-numeric:tabular-nums;margin:0 2px}
-.cardcap .ct small{font-weight:700;font-size:13px;opacity:.85}
-.cardcap .cm{margin:4px 0 0;font-weight:700;font-size:15px;line-height:1.5;white-space:pre-line}
-.cardcap .cg{display:flex;flex-direction:column;align-items:flex-start}
-.cardcap .cg .link{text-align:left;font-weight:700}
 .deck:disabled,.menu:disabled,#weakAllBtn:disabled{opacity:.45;transform:none}
-.capnote{margin:-4px 0 14px;font-weight:900;text-align:center;white-space:pre-line}
 /* 計算と逆算の1日1回のおこづかい（おわりの画面の、かかった時間の下） */
 .calcpay{margin:-4px 0 16px;text-align:center;font-weight:900;line-height:1.45}
 .calcpay b{display:block;font-size:30px;line-height:1.2;color:#ffe27a}
@@ -1236,12 +1226,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
         <div class="erow fixed"><span>解き直し1問ごと（白紙の分もふくむ）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>そのうち、白紙でもう一度できたら</span><input id="redo2YenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="白紙でもう一度できたときの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（ハムコイン）"><span></span></div>
-        <div class="erow fixed"><span>カードは1日この金額まで</span><input id="cardMaxIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カードの1日の上限（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>計算と逆算（1日1回）</span><input id="calcYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算と逆算の1日1回の金額（ハムコイン）"><span></span></div>
-        <div class="erow fixed"><span>カードのセット数（ふだんの1日）</span><input id="capBaseIn" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="カードのセット数（ふだんの1日）"><span></span></div>
-        <div class="erow fixed"><span>解き直し1問おわるとふえるセット数</span><input id="capRedoIn" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="解き直し1問おわるとふえるカードのセット数"><span></span></div>
-        <div class="erow fixed"><span>過去問をといた日にふえるセット数</span><input id="capKakoIn" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="過去問をといた日にふえるカードのセット数"><span></span></div>
-        <div class="erow fixed"><span>カードのセット数は1日これまで</span><input id="capMaxIn" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="カードのセット数の1日のいちばん多い数"><span></span></div>
         <div class="acts"><button class="cancel" id="editCancel">やめる</button><button class="save" id="editSave">保存する</button></div>
       </div>
       <p class="sec">きろく</p>
@@ -2034,8 +2019,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const renderCards = () => {
     const decks = visDecks();
     let h = todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
-    const cp = capInfo(); h = capH(cp) + h;
-    if (ready() && cardYen > 0 && cardMax > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b><i class="ym">（きょう' + yen(Math.min(cardToday(), cardMax)) + '／' + ym(cardMax) + '）</i></p>';
+    if (ready() && cardYen > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>' + (cardToday() ? '<i class="ym">（きょう' + ym(cardToday()) + '）</i>' : '') + '</p>';
     const w = weakAll().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
     if (w) h += '<button class="btn main wide" id="weakAllBtn">苦手だけ（' + w + '枚' + (addN ? '＋おさらい' + addN + '枚' : '') + '）</button>';
@@ -2051,21 +2035,17 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if (lk) h += '<p class="note">過去問タブで、解いた教科に「きょうやった」を押すと、その回から作ったカードがここに出ます（あと' + lk + '枚）。</p>';
     h += '<p class="note">カードの記録は、この端末の中にだけ残ります。</p>';
     $('pCards').innerHTML = h;
-    if (!cp.left) for (const b of $('pCards').querySelectorAll('[data-deck],#weakAllBtn,#mToday')) b.disabled = true;
   };
   let lastDeck = null;
   const startDeck = id => {
-    if (capStop()) return;
     const d = visDecks().find(x => x.id === id); if (!d) return;
     lastDeck = id;
     const list = deckCards(d);
     const size = list.length <= 12 ? list.length : 10;
     const picked = shuffle(list.slice()).sort((a, b) => score(a) - score(b)).slice(0, size);
-    capUse(picked.length);
     startSession({ kind: 'deck', cards: shuffle(picked) });
   };
   const startWeak = () => {
-    if (capStop()) return;
     lastDeck = '*weak';
     let list = shuffle(weakAll()).slice(0, 10);
     if (!list.length) { leavePlay(); return; }
@@ -2075,7 +2055,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       for (const x of shuffle(p.due.slice()).concat(okLow)) { if (list.length >= CARD_MIN) break; if (!have.has(x.c.id)) { have.add(x.c.id); list.push(x.c); } }
     }
     if (!ui.mute) ac();
-    capUse(list.length);
     startSession({ kind: 'deck', cards: list });
   };
 
@@ -2335,7 +2314,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       const { g, it } = cur;
       const p = redoP[it.id] || {};
       let got = 0;
-      const cap0 = capInfo().cap;
       let just = false;
       if (!p.d) { const w2 = r2Keep(p); got = addReward('解き直し　' + g.subject + it.label, Math.max(0, redoYen - w2) + (it.vid && !p.vy ? vidYen : 0), 'redo', it.id); if (got !== null) { p.d = Date.now(); p.y = got; if (!p.d2) { p.r2 = w2; delete p.a2; delete p.n2; } just = true; redoP[it.id] = p; saveRedo(); } }
       $('doneTitle').textContent = 'できた！';
@@ -2351,21 +2329,18 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       $('againBtn').textContent = next ? 'つぎの問題へ' : '解き直しにもどる';
       $('againBtn').dataset.next = next ? next.id : '';
       $('againWeak').hidden = true;
-      const cap1 = capInfo(); // 解き直しが1問おわって、きょうのカードがふえたら知らせる
-      $('capNote').hidden = cap1.cap <= cap0; $('capNote').textContent = 'カードが＋' + (cap1.cap - cap0) + 'セットふえたよ（きょうのカード　あと' + cap1.left + 'セット）';
     } else {
       $('doneTitle').textContent = sess.total + '枚おわり';
       if (lastDeck === '*today') markDaily('cards');
-      let got = 0, capped = false;
+      let got = 0;
       const short = sess.total < CARD_MIN && cardYen > 0;
       if (sess.total >= CARD_MIN && cardYen > 0) {
-        const y = Math.min(cardYen, Math.max(0, cardMax - cardToday()));
         const d = lastDeck && lastDeck[0] === '*' ? null : visDecks().find(x => x.id === lastDeck);
-        if (y > 0) got = addReward('カード　' + (d ? d.title : lastDeck === '*today' ? 'きょうのカード' : '苦手だけ'), y, 'card'); else capped = true;
+        got = addReward('カード　' + (d ? d.title : lastDeck === '*today' ? 'きょうのカード' : '苦手だけ'), cardYen, 'card');
       }
-      $('rewardBox').hidden = !(got || got === null || capped || short);
+      $('rewardBox').hidden = !(got || got === null || short);
       $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
-      $('rewardNote').innerHTML = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした' : short ? CARD_MIN + '枚より少ないセットは、おこづかいなし' : 'きょうのカードのおこづかいは' + ym(cardMax) + 'までだよ';
+      $('rewardNote').innerHTML = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした' : short ? CARD_MIN + '枚より少ないセットは、おこづかいなし' : '';
       $('tallyBox').hidden = false;
       const byId = {}; for (const c of sess.q) byId[c.id] = c;
       $('missList').innerHTML = sess.missed.map(id => { const c = byId[id]; return '<li><b>' + esc(c.back) + '</b>' + esc(String(c.front).slice(0, 60)) + '</li>'; }).join('');
@@ -2374,9 +2349,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
       $('againBtn').dataset.next = '';
       $('againWeak').hidden = w === 0;
       $('againWeak').textContent = '苦手だけ（' + w + '枚）';
-      const cp = capInfo();
-      if (!cp.left) { $('againBtn').textContent = 'カードにもどる'; $('againWeak').hidden = true; }
-      $('capNote').hidden = false; $('capNote').textContent = cp.left ? 'きょうのカード　あと' + cp.left + 'セット' : cp.grow ? 'きょうのカードは、ここまで\n解き直しや過去問をやると、ふえるよ' :'きょうはここまで。またあしたね';
     }
     show('done');
     setCat('doneCat', 'love', true, Math.floor(Math.random() * COATS.length));
@@ -2845,7 +2817,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   };
   const TODAY_N = 10;
   const startToday = () => {
-    if (capStop()) return;
     const p = todayPool(), out = [], per = {};
     wTake(p.miss, 4, out, per, 3);
     wTake(p.due, 3, out, per, 3);
@@ -2855,7 +2826,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if (!out.length) { leavePlay(); return; }
     if (!ui.mute) ac();
     lastDeck = '*today';
-    capUse(out.length);
     startSession({ kind: 'deck', cards: shuffle(out.map(x => x.c)) });
   };
   const todayMenuH = () => {
@@ -3005,7 +2975,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     $('missList').innerHTML = c.missed.map(p => '<li><span class="cq">' + p.html + '</span><b>答え　' + Calc.valH(p.ans) + '</b><details class="mhow"><summary>とき方を見る</summary><div class="csteps">' + p.steps.map(x => '<p>' + x + '</p>').join('') + '</div></details></li>').join('');
     $('againBtn').textContent = 'もう' + CALC_N + '問'; $('againBtn').dataset.next = '';
     $('againWeak').hidden = true;
-    $('capNote').hidden = true; // カードのセット数の知らせは、計算の終わりには出さない
     // 計算と逆算のおこづかい：その日の最初の1回だけ。正解の数は問わない
     const paid0 = calcPaid(), cgot = calcYen > 0 && !paid0 ? addReward('計算と逆算', calcYen, 'calc') : 0;
     $('calcPay').hidden = !(cgot || cgot === null || (calcYen > 0 && paid0));
@@ -3190,7 +3159,9 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   let calcYen = 20; // 計算と逆算：その日の最初の1回を終えたら入る（ご家庭「つける」。30分で100円の目安、計算と逆算は5〜8分）
   let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, redo2Yen = 30, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
   const CARD_MIN = 5; // 5枚より少ないセットはおこづかいに数えない
-  // カードの1日のセット数（ご家庭「カードはやらせたいけど偏りすぎないようにしたい」）：ふだん capBase セット、解き直しが1問おわるごとに +capRedo、
+  // 2026-12-11 ご家庭「上限でﾊﾑｺｲﾝがもらえなくなるのはやめたい（モチベーションが下がる）。バランスは声掛けでとる」で、
+  // カードのセット数の上限と、カードのおこづかいの1日の上限をなくした。下の値（cardMax・capBase など）は、保存の形を変えないために残しているだけで使わない。
+  // もとの決まり：カードの1日のセット数（ご家庭「カードはやらせたいけど偏りすぎないようにしたい」）：ふだん capBase セット、解き直しが1問おわるごとに +capRedo、
   // 過去問を「きょうやった」にした日は +capKako（1日1回）、いちばん多くて capMax。おうちの人が「金額を変える」で直せる
   let capBase = 10, capRedo = 1, capKako = 5, capMax = 20;
   const TG_EVERY = 5; // 単元ジャンル5つごとに（ご家庭の約束）
@@ -3267,31 +3238,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   // 計算と逆算のおこづかいが、きょう入っているか。台帳のきょうの calc の記録で見る（取り消して消えたら、また入る）。日の区切りは cardToday と同じ
   const calcPaid = () => { const k = dayKey(Date.now()); return ledger.some(x => x.k === 'calc' && dayKey(x.at) === k); };
   const cardToday = () => { const k = dayKey(Date.now()); return ledger.filter(x => x.k === 'card' && dayKey(x.at) === k).reduce((s, x) => s + (Number(x.yen) || 0), 0); };
-  // きょうのカードのセット数。日の区切りは cardToday と同じ dayKey。おこづかいが0でも数えられるように、ごほうびの記録ではなく
-  // 解き直しのおわった印（p.d）・過去問の「きょうやった」（pmark）・カードのタブで始めた5枚以上のセットの数（ui.daily.cs）で数える
-  const capInfo = () => {
-    const k = dayKey(Date.now());
-    const redoN = Object.values(redoP).filter(p => p && p.d && dayKey(p.d) === k).length;
-    const kk = Object.keys(pmark).some(key => marks(key).some(r => dayKey(r.t) === k));
-    const cap = Math.min(capMax, capBase + capRedo * redoN + (kk ? capKako : 0)), used = dailyNow().cs || 0;
-    const room = cap < capMax;
-    const moreRedo = room && capRedo > 0 && allItems().some(x => !(redoP[x.it.id] && redoP[x.it.id].d));
-    const moreKk = room && capKako > 0 && !kk && !!(D && D.exams && D.exams.length);
-    return { cap, used, left: Math.max(0, cap - used), moreRedo, moreKk, grow: moreRedo || moreKk };
-  };
-  const capH = cp => {
-    const tips = (cp.moreRedo ? '<button class="link" data-captab="redo">解き直しを1問おわると＋' + capRedo + 'セット</button>' : '') +
-      (cp.moreKk ? '<button class="link" data-captab="log">過去問を1教科とくと＋' + capKako + 'セット</button>' : '');
-    let h = '<div class="cardcap' + (cp.left ? '' : ' end') + '"><p class="ct"><span>きょうのカード　あと<b>' + cp.left + '</b>セット</span><small>きょう' + cp.used + '／' + cp.cap + 'セット</small></p>';
-    if (!cp.left) h += '<p class="cm">' + (tips ? 'きょうのぶんは、おわり\nこれをやると、ふえるよ' : 'きょうはここまで。またあしたね') + '</p>';
-    return h + (tips ? '<div class="cg">' + tips + '</div>' : '') + '</div>';
-  };
-  // 上限に届いたら、カードのタブの新しいセットは始めない（やっている途中のセットは最後までできる）。タブにもどして、ふやし方を見せる
-  const capStop = () => { if (capInfo().left > 0) return false; leavePlay(); return true; };
-  // セットは始めたときに数える（途中でやめても1セット）。数えるのは、ごほうびと同じ5枚以上のセットだけ
-  const capUse = n => { if (n >= CARD_MIN) markDaily('cs'); };
-  // 終わりの画面で、ごほうびの下（正解の数の上）に「あと○セット」を出す所
-  $('tallyBox').insertAdjacentHTML('beforebegin', '<p class="capnote" id="capNote" hidden></p>');
   const todaySum = () => { const k = dayKey(Date.now()); return ledger.filter(x => dayKey(x.at) === k).reduce((s, x) => s + (Number(x.yen) || 0), 0); };
   const ready = () => !moneyOff;
   const renderMoney = () => {
@@ -3329,7 +3275,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     '<input type="text" maxlength="20" placeholder="やること" value="' + esc(p.name || '') + '" aria-label="やること">' +
     '<input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="ﾊﾑｺｲﾝ" value="' + (p.yen === undefined ? '' : esc(p.yen)) + '" aria-label="金額（ハムコイン）">' +
     '<button class="x" aria-label="この行を消す">×</button></div>';
-  const openEdit = () => { editing = true; $('editRows').innerHTML = prices.map(editRow).join('') + editRow({}); $('redoYenIn').value = redoYen; $('redo2YenIn').value = redo2Yen; $('vidYenIn').value = vidYen; $('tgYenIn').value = tgYen; $('cardYenIn').value = cardYen; $('cardMaxIn').value = cardMax; $('editBox').hidden = false; $('editBtn').hidden = true; };
+  const openEdit = () => { editing = true; $('editRows').innerHTML = prices.map(editRow).join('') + editRow({}); $('redoYenIn').value = redoYen; $('redo2YenIn').value = redo2Yen; $('vidYenIn').value = vidYen; $('tgYenIn').value = tgYen; $('cardYenIn').value = cardYen; $('editBox').hidden = false; $('editBtn').hidden = true; };
   const closeEdit = () => { editing = false; $('editBox').hidden = true; $('editBtn').hidden = !ready(); };
   const saveEdit = () => {
     if (!ready()) return;
@@ -3352,16 +3298,10 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     r2y = Math.min(r2y, ry);   // 白紙の分は、解き直し1問の金額の中から
     let cy = Math.round(Number($('cardYenIn').value));
     if ($('cardYenIn').value.trim() === '' || !Number.isFinite(cy) || cy < 0 || cy > 100000) cy = cardYen;
-    let cm = Math.round(Number($('cardMaxIn').value));
-    if ($('cardMaxIn').value.trim() === '' || !Number.isFinite(cm) || cm < 0 || cm > 100000) cm = cardMax;
-    const capIn = (id, d) => { const el = $(id), v = Math.round(Number(el.value)); return el.value.trim() === '' || !Number.isFinite(v) || v < 0 || v > 999 ? d : v; };
-    const capB = [capBase, capRedo, capKako, capMax];
-    capBase = capIn('capBaseIn', capBase); capRedo = capIn('capRedoIn', capRedo); capKako = capIn('capKakoIn', capKako); capMax = capIn('capMaxIn', capMax);
     const calcB = calcYen; let ccy = Math.round(Number($('calcYenIn').value));
     if ($('calcYenIn').value.trim() === '' || !Number.isFinite(ccy) || ccy < 0 || ccy > 100000) ccy = calcYen;
     calcYen = ccy;
-    if (commit(next, ledger, ry, vy, ty, cy, cm, r2y)) closeEdit();
-    if (editing) [capBase, capRedo, capKako, capMax] = capB; // 保存できなかったとき（closeEdit されていない）は、セット数ももとにもどす
+    if (commit(next, ledger, ry, vy, ty, cy, cardMax, r2y)) closeEdit();
     if (editing) calcYen = calcB; // 計算と逆算の金額も、もとにもどす
     renderMoney();
   };
@@ -3987,7 +3927,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if (e.target.closest('#mCalc')) { startCalc(); return; }
     if (e.target.closest('#mToday')) { startToday(); return; }
     if (e.target.closest('#mSend')) { openReport(); return; }
-    const ct = e.target.closest('[data-captab]'); if (ct) { setTab(ct.dataset.captab); return; }
     const b = e.target.closest('[data-deck]'); if (b) startDeck(b.dataset.deck); else if (e.target.closest('#weakAllBtn')) startWeak();
   });
   $('cKeys').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) calcKey(b.dataset.key); });
@@ -4079,7 +4018,6 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   $('onceAdd').addEventListener('click', addOnce);
   $('log').addEventListener('click', e => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo); });
   $('editBtn').addEventListener('click', openEdit);
-  $('editBtn').addEventListener('click', () => { $('capBaseIn').value = capBase; $('capRedoIn').value = capRedo; $('capKakoIn').value = capKako; $('capMaxIn').value = capMax; }); // カードのセット数の4つ
   $('editBtn').addEventListener('click', () => { $('calcYenIn').value = calcYen; }); // 計算と逆算（1日1回）の金額
   $('editCancel').addEventListener('click', () => { closeEdit(); renderMoney(); });
   $('editSave').addEventListener('click', saveEdit);
