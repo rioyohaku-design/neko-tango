@@ -1493,7 +1493,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const vorder = [];
   const loadVideo = async (vid, prog) => {
     if (vurl[vid]) return vurl[vid];
-    const v = D.videos && D.videos[vid];
+    const v = (D.videos && D.videos[vid]) || preVideo(vid);
     if (!v) throw new Error('novid');
     const r = await fetch(v.f);
     if (!r.ok) throw new Error('vid');
@@ -1516,6 +1516,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const setTab = t => { ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0; };
 
   const renderMain = () => {
+    preSync();
     for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === ui.tab));
     const needData = ui.tab !== 'money';
     $('pLoading').hidden = !(needData && !D && loading);
@@ -1536,10 +1537,10 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 
   /* ---------- 解き直し ---------- */
   const examName = g => g.subject + '　' + g.year + '年度' + g.round;
-  const allItems = () => (D && D.redo || []).flatMap(g => g.items.map(it => ({ g, it })));
+  const allItems = () => redoGroups().flatMap(g => g.items.map(it => ({ g, it })));
   const findItem = id => allItems().find(x => x.it.id === id);
   const renderRedo = () => {
-    const groups = D.redo || [];
+    const groups = redoGroups();
     if (!groups.length) { $('pRedo').innerHTML = '<p class="msg">解き直しはまだありません。</p>'; return; }
     let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + ym(redoYen + vidYen) + '</b></p>';
     const itemBtn = it => {
@@ -1670,9 +1671,9 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   };
   const visDecks = () => {
     const done = solvedKeys();
-    return (D && D.decks || []).map(d => d.cards.some(c => c.ex) ? Object.assign({}, d, { cards: d.cards.filter(c => !c.ex || done.has(c.ex)) }) : d).filter(d => d.cards.length);
+    return deckList().map(d => d.cards.some(c => c.ex) ? Object.assign({}, d, { cards: d.cards.filter(c => !c.ex || done.has(c.ex)) }) : d).filter(d => d.cards.length);
   };
-  const lockedN = () => { const done = solvedKeys(); return (D && D.decks || []).reduce((n, d) => n + d.cards.filter(c => c.ex && !done.has(c.ex)).length, 0); };
+  const lockedN = () => { const done = solvedKeys(); return (D && D.decks || []).reduce((n, d) => n + d.cards.filter(c => c.ex && !done.has(c.ex)).length, 0) + preLockedN(); };
   const weakAll = () => visDecks().flatMap(d => deckCards(d).filter(c => rec[c.id] && rec[c.id].r === 'miss'));
   const renderCards = () => {
     const decks = visDecks();
@@ -2379,7 +2380,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
   // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
-  window.__nekoProg = () => ({ D, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N });
+  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -2431,7 +2432,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     L.push('');
     { const pg = typeof window.__nekoProgText === 'function' ? window.__nekoProgText() : ''; if (pg) L.push(pg, ''); }
     L.push('これまでに終わったもの');
-    const gs = (D && D.redo || []).map(g => ({ g, n: g.items.length, dn: g.items.filter(it => redoP[it.id] && redoP[it.id].d) })).filter(x => x.dn.length);
+    const gs = redoGroups().map(g => ({ g, n: g.items.length, dn: g.items.filter(it => redoP[it.id] && redoP[it.id].d) })).filter(x => x.dn.length);
     if (gs.length) for (const x of gs) {
       const left = x.g.items.filter(it => !(redoP[it.id] && redoP[it.id].d));
       L.push('解き直し　' + examName(x.g) + '　' + x.dn.length + '／' + x.n + '問' + (left.length && left.length <= 4 ? '（のこり' + left.map(it => it.label).join('、') + '）' : ''));
@@ -2460,7 +2461,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const DUE_GAP = [0, 1, 3, 7, 14, 30];
   const isDue = (r, now) => !!r && (r.r === 'miss' || now - (r.t || 0) >= DUE_GAP[Math.min(r.s || 1, 5)] * 86400000 - 4 * 3600000);
   // 入試でよく出て、本人が落としている単元を多めに（親用の出題と弱点の分析から）
-  const PRIO = [[/間違えた|誤答|テスト/, 3], [/憲法|数字の穴埋め/, 2.5], [/近現代|明治|大正|昭和|江戸|年号/, 2.5], [/地層|流水|火山|地震|大地|岩石/, 2.5], [/電気|回路|電流|電熱|電磁/, 2.5], [/水溶液|中和|溶解/, 2], [/漢字/, 2], [/歴史/, 2], [/言葉|慣用句|四字熟語|ことわざ/, 1.5]];
+  // 3は本人がテストでまちがえた問題の束だけ（「テスト」だけでは重くしない。国語の一般の言葉の束が42%出ていたため、2026-12-11）
+  const PRIO = [[/間違えた|まちがい|誤答/, 3], [/憲法|数字の穴埋め/, 2.5], [/近現代|明治|大正|昭和|江戸|年号/, 2.5], [/地層|流水|火山|地震|大地|岩石/, 2.5], [/電気|回路|電流|電熱|電磁/, 2.5], [/水溶液|中和|溶解/, 2], [/歴史/, 2]];
   const deckW = d => { const s = [d.group, d.title, d.sub].join(' '); let w = 1; for (const [re, x] of PRIO) if (re.test(s)) w = Math.max(w, x); return w; };
   const todayPool = () => {
     const now = Date.now();
@@ -2756,7 +2758,8 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if (line != null) h += '<p class="hnote"><b>合格最低点の目安とは</b>合格最低点は' + r.subjects.length + '教科の合計です。どの教科も同じ割合でとると、' + esc(s.subj) + 'は' + f1(line) + '点。これが目安で、ほかの教科でとりかえすこともできます。</p>';
     if (s.note) h += '<p class="hnote"><b>おうちの記録のメモ</b>' + esc(s.note) + '</p>';
     h += saiPart(k, r, s);
-    const g = (D.redo || []).find(g => g.school === e.school && g.year === r.year && g.round === r.round && g.subject === s.subj);
+    h += prePart(k, r, s);
+    const g = redoGroups().find(g => g.school === e.school && g.year === r.year && g.round === r.round && g.subject === s.subj);
     h += '<div class="row">';
     // タイマー（別の部品、ない版では出さない）：その教科の時間で出す。データに min があればそれを使う。
     // ないときは、国語・算数50分、算数1教科60分、理科・社会はデータの最初の学校が40分、ほかの学校は30分（2027年度の要項と本の見出しで確かめた）
@@ -3231,6 +3234,125 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
     if (!saiCanOpen(k)) return h + '<p class="hnote">「きょうやった」を押すと、答えを見て丸つけできるよ。</p>';
     const n = Object.keys(saiMarks(k)).length, t = saiTot(k, s);
     return h + '<div class="row"><button class="btn main" data-sai="' + esc(k) + '">' + (t != null ? '丸つけを見る（' + f1(t) + '点）' : n ? '丸つけのつづき（' + n + '／' + s.ans.n + '問）' : '答えを見て丸つけ') + '</button></div>';
+  };
+  /* ---------- 先に入れておいた過去問（解いた教科だけ開く） ---------- */
+  // ご家庭「過去問をまず解く→解いた後はそれがカードになるイメージですよね」（2026-12-11）。
+  // 用意できた回・教科は、まだ解いていなくても、回・教科ごとの暗号ファイル（教科のマスの pre.f）にして先に入れてある。
+  // 開くのは、その教科を解いたあとだけ。条件は丸つけの答えと同じ saiCanOpen（記録表の日付・点数、この端末の「きょうやった」、
+  // タイマーの「解き終わった」、答えを開いたこと）。開いた中身はメモリと tangocho-pre-v1（解いた教科のうち新しいものだけ）に置く。
+  //   知識カード：解いたらすぐ「カード」に出る。
+  //   解き直し：丸つけをぜんぶつけたあと、×・△の設問（lk でつながる設問のどれかが配点より低い）につながる問題だけ「解き直し」に出る。
+  const PREKEY = 'tangocho-pre-v1';
+  const preBox = {}, preBusy = {}, preErr = {};
+  let preStore = readLS(PREKEY);
+  const preCells = () => {
+    const out = [];
+    for (const e of (D && D.exams || [])) for (const r of e.rounds) for (const s of r.subjects) if (s.pre && !r.keep) out.push({ k: pkey(e.school, r, s), e, r, s });
+    return out;
+  };
+  const preDone = k => saiCanOpen(k);
+  const preGet = x => { const b = preBox[x.k]; return b && b.f === x.s.pre.f ? b.d : null; };
+  // 知識カードの ex は外す（開くかどうかは preDone で決めてあるので、カードの束の ex の絞り込みに二重にかけない）
+  const preParse = txt => {
+    const d = JSON.parse(txt);
+    if (!d || !d.redo || !Array.isArray(d.decks)) throw new Error('pre');
+    d.decks = d.decks.map(dk => Object.assign({}, dk, { cards: dk.cards.map(c => { const o = Object.assign({}, c); delete o.ex; return o; }) }));
+    return d;
+  };
+  const preWait = new Set();
+  let preT = 0;
+  const preRefresh = k => {
+    preWait.add(k); clearTimeout(preT);
+    preT = setTimeout(() => {
+      const ks = new Set(preWait); preWait.clear();
+      if (!$('sheet').hidden) { const el = $('sheetIn').querySelector('[data-pre]'); if (el && ks.has(el.dataset.pre)) showExam(el.dataset.pre); }
+      if (view === 'main' && (ui.tab === 'redo' || ui.tab === 'cards')) renderMain();
+    }, 60);
+  };
+  // 数字を入れ直す（forgetKey）と、開いた中身も消す。鍵（tangocho-key-v1）が残っていれば起動のとちゅうなので消さない
+  const preForget = () => { for (const k of Object.keys(preBox)) delete preBox[k]; preStore = {}; try { localStorage.removeItem(PREKEY); } catch (e) {} };
+  // 端末に残す中身は、解いた教科のうち新しいものから PRE_CAP 文字まで。おこづかい・丸つけの記録の場所を取りすぎないように、
+  // ほかの記録と合わせて多すぎるときは残さない（メモリだけ。次に開くときにファイルを読み直す）
+  const PRE_CAP = 300000;
+  const preKeep = (f, txt) => {
+    const live = new Set(preCells().filter(y => preDone(y.k)).map(y => y.s.pre.f)), next = {};
+    for (const ff of Object.keys(preStore)) if (ff !== f && live.has(ff) && typeof preStore[ff] === 'string') next[ff] = preStore[ff];
+    next[f] = txt;
+    let ks = Object.keys(next), n = ks.reduce((a, ff) => a + next[ff].length, 0);
+    while (n > PRE_CAP && ks.length > 1) { n -= next[ks[0]].length; delete next[ks[0]]; ks = ks.slice(1); }
+    preStore = next;
+    let used = 0;
+    try { for (let i = 0; i < localStorage.length; i++) { const kk = localStorage.key(i); if (kk !== PREKEY) used += (localStorage.getItem(kk) || '').length; } } catch (e) {}
+    try { if (n <= PRE_CAP && used + n < 1500000) localStorage.setItem(PREKEY, JSON.stringify(next)); else localStorage.removeItem(PREKEY); }
+    catch (e) { try { localStorage.removeItem(PREKEY); } catch (e2) {} }
+  };
+  const preSync = () => {
+    if (!aesKey) { if (!readLS(KKEY).k) preForget(); return; }
+    if (!D) return;
+    for (const x of preCells()) {
+      const f = x.s.pre.f;
+      if (!preDone(x.k) || preGet(x) || preBusy[f]) continue;
+      if (typeof preStore[f] === 'string') { try { preBox[x.k] = { f, d: preParse(preStore[f]) }; continue; } catch (e) { /* 読み直す */ } }
+      preBusy[f] = 1;
+      fetch(f).then(r => { if (!r.ok) throw new Error('pre'); return r.arrayBuffer(); })
+        .then(buf => openBox(buf))
+        .then(u => {
+          const txt = new TextDecoder().decode(u), d = preParse(txt);
+          if (d.key !== x.k) throw new Error('pre');
+          preBox[x.k] = { f, d }; delete preErr[f];
+          preKeep(f, txt);   // 今のデータで解いた教科のファイルのぶんだけ残す（古い版・解いていない教科のものは残さない）
+          preRefresh(x.k);
+        })
+        .catch(() => { preErr[f] = 1; })
+        .finally(() => { delete preBusy[f]; });
+    }
+  };
+  const preVideo = vid => { for (const k of Object.keys(preBox)) { const v = preBox[k].d.videos && preBox[k].d.videos[vid]; if (v) return v; } return null; };
+  const preShown = (x, d) => {
+    if (!d.lk || !x.s.ans || saiTot(x.k, x.s) == null) return [];   // 丸つけをぜんぶつけてから
+    const g = saiMarks(x.k);
+    return d.redo.items.filter(it => (d.lk[it.id] || []).some(([id, p]) => typeof g[id] === 'number' && g[id] < p));
+  };
+  const SUBJ_N = s => ['国語', '算数', '理科', '社会'].indexOf(s) + 1 || 9;
+  // 解き直しの組：データの redo（src/ に移した回）に、解いて丸つけした先入れの回の×・△の問題を足す。並びは build.py と同じ
+  const redoGroups = () => {
+    const base = D && D.redo || [], add = [];
+    for (const x of preCells()) {
+      const d = preGet(x); if (!d || !preDone(x.k)) continue;
+      const items = preShown(x, d);
+      if (items.length) add.push(Object.assign({}, d.redo, { items }));
+    }
+    if (!add.length) return base;
+    return base.concat(add).map((g, i) => ({ g, i }))
+      .sort((a, b) => (b.g.year - a.g.year) || (a.g.round < b.g.round ? -1 : a.g.round > b.g.round ? 1 : 0) || (SUBJ_N(a.g.subject) - SUBJ_N(b.g.subject)) || (a.i - b.i))
+      .map(y => y.g);
+  };
+  // カードの束：データの束に、解いた先入れの回の知識カードの束を、同じ見出し（group）の最後の束のうしろに足す
+  const deckList = () => {
+    const out = (D && D.decks || []).slice();
+    for (const x of preCells()) {
+      const d = preGet(x); if (!d || !preDone(x.k)) continue;
+      for (const dk of d.decks) {
+        let at = -1; for (let i = out.length - 1; i >= 0; i--) if (out[i].group === dk.group) { at = i; break; }
+        if (at < 0) out.push(dk); else out.splice(at + 1, 0, dk);
+      }
+    }
+    return out;
+  };
+  const preLockedN = () => preCells().filter(x => !preDone(x.k)).reduce((n, x) => n + (Number(x.s.pre.c) || 0), 0);
+  // 過去問のシートの1行：解いたあとにだけ出す（解く前は丸つけの1行のヒントだけ）
+  const prePart = (k, r, s) => {
+    if (!s.pre || r.keep || !preDone(k)) return '';
+    const x = preCells().find(y => y.k === k); if (!x) return '';
+    const d = preGet(x);
+    if (!d) { preSync(); return '<p class="hnote" data-pre="' + esc(k) + '">' + (preErr[x.s.pre.f] ? '電波のあるところで開くと、この教科のカードと解き直しが出るよ。' : 'この教科のカードを用意しています…') + '</p>'; }
+    const nc = d.decks.reduce((n, dk) => n + dk.cards.length, 0);
+    let t = nc ? 'この教科のカード' + nc + '枚が「カード」に出たよ。' : '';
+    if (d.lk && s.ans && d.redo.items.length) {
+      if (saiTot(k, x.s) == null) t += '丸つけをぜんぶつけると、×と△の問題が「解き直し」に出るよ。';
+      else { const n = preShown(x, d).length; t += n ? '×と△の' + n + '問が「解き直し」に出ているよ。' : '「解き直し」に出る問題はなかったよ。'; }
+    }
+    return t ? '<p class="hnote" data-pre="' + esc(k) + '">' + t + '</p>' : '';
   };
   const saiName = x => esc(x.e.school) + '<br>' + x.r.year + '年度' + esc(x.r.round) + '　' + esc(x.s.subj);
   const saiAsk = k => {
@@ -6249,7 +6371,7 @@ const redoOf = s => {
   const { D, redoP, dayKey, examName } = s, tk = dayKey(Date.now());
   const shortOf = sc => { const e = (D.exams || []).find(x => x.school === sc); return e && e.short || sc || ''; };
   let n = 0, dn = 0, vn = 0, vdn = 0, today = 0, vtoday = 0;
-  const groups = (D.redo || []).map(g => {
+  const groups = (s.redoGroups ? s.redoGroups() : D.redo || []).map(g => {
     let gn = 0, gd = 0;
     for (const it of g.items || []) {
       const p = redoP[it.id] || {};
