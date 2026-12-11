@@ -2951,19 +2951,61 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const leaveCalc = () => { clearInterval(cTimer); if (csess) { calcSt.lastSid = csess.t0; saveCalc(); } csess = null; show('main'); renderMain(); };
 
   /* reward cat video (plain files in cats/) */
+  // 見た動画の記録：{動画の名前: 見た日時} だけ。見てから30日たった動画は、また「まだ見ていない」にもどる
+  // cats は「まだ見ていない動画」の一覧。おわりの画面は cats.length でボタンを出す（0本なら出さない）
+  const CATSEEN = 'tangocho-catseen-v1', CAT_AGAIN = 30 * 864e5, CAT_DROP = 120 * 864e5;
+  let catAll = [], catSeen = readLS(CATSEEN), catListAt = 0;
+  const catSeenAt = f => { const t = catSeen[f]; return typeof t === 'number' && t <= Date.now() + 864e5 ? t : 0; }; // 先の日時（時計の狂い）は記録なし
+  const catRefresh = () => {
+    const now = Date.now();
+    catSeen = readLS(CATSEEN); // ほかのタブで見た分も入れる
+    cats = catAll.filter(f => !(catSeenAt(f) > now - CAT_AGAIN));
+    const b = $('catVidBtn'), n = '（あと' + cats.length + '本）';
+    if (b.textContent !== 'ごほうびのねこ動画' + n) { // 幅320で折れるときは「（あと○本）」を1かたまりで次の行へ
+      const w = document.createElement('span'), s = document.createElement('span'); // .btn は flex なので、字はひとつの span に入れる
+      s.style.whiteSpace = 'nowrap';
+      s.textContent = n;
+      w.append('ごほうびのねこ動画', s);
+      b.textContent = '';
+      b.append(w);
+    }
+    if (!cats.length && !b.hidden) b.hidden = true;
+  };
+  const catMark = f => {
+    const now = Date.now();
+    catSeen = readLS(CATSEEN);
+    for (const k of Object.keys(catSeen)) if (!(catSeen[k] > now - CAT_DROP)) delete catSeen[k];
+    catSeen[f] = now;
+    writeLS(CATSEEN, catSeen);
+  };
   const playCatVideo = () => {
+    catRefresh();
     if (!cats.length) return;
+    const fresh = cats.filter(f => !catSeenAt(f)); // 一度も見ていない動画（あとで足した動画も）から先に
+    const f = pick(fresh.length ? fresh : cats);
     const box = document.createElement('div');
     box.className = 'catvid';
     box.innerHTML = '<video playsinline autoplay controls></video><button class="btn main">とじる</button>';
     const v = box.querySelector('video');
-    v.src = pick(cats);
+    let marked = false;
+    const mark = () => { if (!marked) { marked = true; catMark(f); } };
+    v.addEventListener('playing', mark); // 流れはじめたら「見た」。読みこめなかったときは数えない
+    v.src = f;
     v.muted = !!ui.mute;
-    box.querySelector('button').addEventListener('click', () => { v.pause(); box.remove(); });
+    box.querySelector('button').addEventListener('click', () => { if (v.currentTime > 0) mark(); v.pause(); box.remove(); catRefresh(); });
     document.body.appendChild(box);
     v.play().catch(() => {});
   };
-  fetch('cats/list.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(a => { cats = Array.isArray(a) ? a : []; }).catch(() => {});
+  const catLoad = () => {
+    catListAt = Date.now();
+    fetch('cats/list.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(a => {
+      if (Array.isArray(a)) catAll = a.filter(u => typeof u === 'string');
+      catRefresh();
+    }).catch(() => {});
+  };
+  catLoad();
+  // 開いたままのホーム画面のアプリでも、あとで足した動画と30日たった動画が出るように、もどったときに見直す
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Date.now() - catListAt > 6e4) catLoad(); else catRefresh(); });
   fetch('cats/photos.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(a => {
     PH = Array.isArray(a) ? a.filter(u => typeof u === 'string') : [];
     for (const u of PH) { const im = new Image(); im.src = u; }
