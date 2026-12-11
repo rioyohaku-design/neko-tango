@@ -550,7 +550,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .cutSol button[aria-pressed=true]{background:#fff;color:var(--btn)}
 .cutStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.17),rgba(255,255,255,.05) 62%,rgba(0,0,0,.06))}
 .cutStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
-.cutRule{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(10,18,54,.62);color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:5px 14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.cutRule{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);text-align:center;background:rgba(10,18,54,.62);color:#fff;font-weight:900;font-size:15px;line-height:1.35;border-radius:18px;padding:5px 14px;pointer-events:none;opacity:0;transition:opacity .12s}
 .cutRule.on{opacity:1}
 .cutRule i{font-style:normal;color:#ffe27a;margin-right:4px}
 .cutOdai{position:absolute;left:10px;top:10px;background:#fff;color:var(--btn);font-weight:900;font-size:14px;border-radius:12px;padding:4px 10px;pointer-events:none;box-shadow:0 3px 0 var(--deep)}
@@ -560,6 +560,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .cutCat em{position:absolute;left:96px;top:6px;background:#fff;color:var(--btn);font-style:normal;font-weight:900;font-size:15px;border-radius:12px;padding:4px 10px;white-space:nowrap}
 .cutCat.on{transform:translateY(-142px)}
 .cutInfo{height:64px;flex:none;display:flex;align-items:center;gap:8px;padding:4px 2px 0;overflow:hidden}
+.cutInfo.tall{height:86px}   /* drawing the lines: room for a hint under the words */
 .cutMsg{flex:1;font-weight:700;font-size:15px;line-height:1.4;text-wrap:pretty}
 .cutMsg b{font-size:22px;line-height:1.25;font-weight:900;color:#ffe27a;margin-right:6px;white-space:nowrap}
 .cutMsg .cutNew{display:inline-block;background:#ff9db0;color:#5a1020;font-size:13px;font-weight:900;border-radius:8px;padding:1px 7px;margin-right:6px;vertical-align:3px}
@@ -632,6 +633,17 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 @media (prefers-color-scheme:dark){.cutDone{background:#4a3f1c;color:#f3f0e6}.cutDone>b{color:#ffcf3f}.cutDone small{color:#e6dcc0}}
 @media (prefers-reduced-motion:reduce){.cutConf{display:none}.cutPartyIn{animation:none}}
 @media (max-width:359px){.cutBar{gap:4px}.cutTitle{font-size:14px}.cutZk{padding:0 9px;gap:3px;font-size:14px}.cutZk small{font-size:12px}.cutQzG button{padding:0 6px;gap:5px;font-size:14px}.cutQzG svg{width:26px;height:23px}.cutQzG .cutLong{font-size:12px}}   /* 320 wide: the title fits whole next to the book button */
+/* the line practice in the book (lap 3 draws the lines; the practice can be done in any lap) */
+.cutPr{margin:12px 0 0;background:var(--rule);border-radius:14px;padding:10px 12px}
+.cutPr>b{display:block;font-size:16px;font-weight:900}
+.cutPr>small{display:block;font-size:13px;font-weight:700;color:var(--sub);line-height:1.5;margin:1px 0 8px}
+.cutPrB{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cutPrB button{position:relative;min-height:48px;border-radius:12px;background:var(--paper);color:var(--ink);font-weight:900;font-size:14px;line-height:1.25;display:flex;align-items:center;gap:6px;padding:4px 22px 4px 8px;text-align:left;box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.cutPrB button:active{transform:translateY(2px)}
+.cutPrB i{font-style:normal;font-size:19px;color:#e0406a;flex:none}
+.cutPrB .ok::after{content:"\2713";position:absolute;right:5px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:#2fa866;color:#fff;font-size:11px;line-height:16px;text-align:center}
+@media (prefers-color-scheme:dark){.cutPrB i{color:#ffb3c4}}
+@media (max-width:359px){.cutPrB button{font-size:13px;gap:4px;padding-left:6px}}
 </style>
 <style id="timerCss">
 /* ---------- timer (タイマー): its own full-screen layer and a small button in the header. ids and classes start with "tm" ---------- */
@@ -4231,17 +4243,88 @@ const CUTCORE = (() => {
        ext  — stretch a drawn line and an edge outside the face; the crossing point is on the next face
        free — nothing applies (none of the picked points share a face): just draw it
      Returns strokes in drawing order: { kind, face, a, b, ref?, X?, from? } with a→b the drawn segment. */
-  const construct = (S, pl, cap, picks) => {
+  // the cut edge lying on each face (a cut edge that runs along an edge of the solid sits on both faces)
+  const segsOf = (S, cap) => {
     const tol = S.size * 1e-6;
     const onFace = (p, fi) => Math.abs(dot(S.F[fi].n, p) - S.F[fi].d) < tol;
-    // the cut edge lying on each face
     const segOf = new Map();
     for (let i = 0; i < cap.length; i++) {
       const a = cap[i], b = cap[(i + 1) % cap.length];
-      for (let fi = 0; fi < S.F.length; fi++) if (onFace(a, fi) && onFace(b, fi) && !segOf.has(fi)) segOf.set(fi, [a, b]);   // along an edge of the solid: both faces
+      for (let fi = 0; fi < S.F.length; fi++) if (onFace(a, fi) && onFace(b, fi) && !segOf.has(fi)) segOf.set(fi, [a, b]);
     }
-    // a cut edge that runs along an edge of the solid sits on two faces; count it once
-    const todo = new Set(segOf.keys());
+    return segOf;
+  };
+  const parallelFaces = (S, f1, f2) => len(cross(S.F[f1].n, S.F[f2].n)) < 1e-6;
+  // the crossings made by stretching the drawn line sg (on face gj) and the edges of that face: each lands on the face across that edge
+  const crossings = (S, gj, sg) => {
+    const out = [];
+    const u = sub(sg[1], sg[0]);
+    const fv = S.F[gj].v;
+    for (let i = 0; i < fv.length; i++) {
+      const e1 = S.V[fv[i]], e2 = S.V[fv[(i + 1) % fv.length]], w = sub(e2, e1);
+      const den = cross(u, w), dd = dot(den, den);
+      if (dd < 1e-12 * dot(u, u) * dot(w, w)) continue;
+      const t = dot(cross(sub(e1, sg[0]), w), den) / dd; // position on the drawn line
+      const X = add(sg[0], mul(u, t));
+      const te = dot(sub(X, e1), w) / dot(w, w);       // position on the edge
+      if (te > -1e-6 && te < 1 + 1e-6) continue;       // crossing inside the edge: already a corner of the cut
+      const ek = fv[i] < fv[(i + 1) % fv.length] ? [fv[i], fv[(i + 1) % fv.length]] : [fv[(i + 1) % fv.length], fv[i]];
+      const edge = S.E.find(e => e.a === ek[0] && e.b === ek[1]);
+      if (!edge) continue;
+      const hj = edge.f.find(f => f !== gj);
+      if (hj === undefined) continue;
+      out.push({ hj, X, t, te, far: Math.min(Math.abs(te), Math.abs(te - 1)), lineFrom: t < .5 ? sg[0] : sg[1], edgeFrom: te < 0 ? e1 : e2, edge: [e1, e2] });
+    }
+    return out;
+  };
+  /* one step of the textbook order. known: points on the surface already fixed; done: Map face -> [a,b] of the lines drawn so far.
+     maxX (optional): leave out crossings farther than this from the middle of the solid. Returns { face, kind, ... } or null when all is drawn. */
+  const nextStroke = (S, segOf, known, done, maxX) => {
+    const tol = S.size * 1e-6;
+    const onFace = (p, fi) => Math.abs(dot(S.F[fi].n, p) - S.F[fi].d) < tol;
+    const same = (p, q) => len(sub(p, q)) < tol * 10;
+    const knownOn = fi => known.filter(p => onFace(p, fi));
+    const todo = [...segOf.keys()].filter(fi => !done.has(fi));
+    if (!todo.length) return null;
+    // 1) two known points on the same face
+    let hit = todo.find(fi => knownOn(fi).length >= 2);
+    if (hit !== undefined) return { face: hit, kind: 'same' };
+    // 2) parallel to a drawn face, through a known point
+    for (const fi of todo) {
+      if (!knownOn(fi).length) continue;
+      for (const [gj, sg] of done) if (parallelFaces(S, fi, gj)) return { face: fi, kind: 'par', ref: sg, refFace: gj };
+    }
+    // 3) stretch a drawn line and an edge of that face until they cross; the crossing is on the neighbour face
+    let best = null;
+    for (const [gj, sg] of done) {
+      for (const c of crossings(S, gj, sg)) {
+        if (!todo.includes(c.hj)) continue;
+        if (maxX && len(sub(c.X, S.C)) > maxX) continue;
+        const kk = knownOn(c.hj).filter(p => !same(p, c.X));
+        if (!kk.length) continue;
+        if (!best || c.far < best.far) best = Object.assign({ gj, sg, via: kk[0] }, c);
+      }
+    }
+    if (best) return { face: best.hj, kind: 'ext', X: best.X, lineFrom: best.lineFrom, edgeFrom: best.edgeFrom, via: best.via, lineFace: best.gj, line: best.sg, edge: best.edge };
+    // 4) a face with an edge parallel to a drawn line (a 四角すい base edge, a 三角柱 side edge): draw it parallel to that line
+    for (const fi of todo) {
+      if (!knownOn(fi).length) continue;
+      for (const [gj, sg] of done) {
+        const d = unit(sub(sg[1], sg[0])), fv = S.F[fi].v;
+        const m = fv.findIndex((v, k) => len(cross(d, unit(sub(S.V[fv[(k + 1) % fv.length]], S.V[v])))) < 1e-6);
+        if (m >= 0) return { face: fi, kind: 'par2', ref: sg, refFace: gj, edge: [S.V[fv[m]], S.V[fv[(m + 1) % fv.length]]] };
+      }
+    }
+    // 5) nothing applies: draw the cut edge on a face that holds a picked point
+    hit = todo.find(fi => knownOn(fi).length);
+    if (hit === undefined) hit = todo[0];
+    return { face: hit, kind: 'free' };
+  };
+
+  const construct = (S, pl, cap, picks) => {
+    const tol = S.size * 1e-6;
+    const onFace = (p, fi) => Math.abs(dot(S.F[fi].n, p) - S.F[fi].d) < tol;
+    const segOf = segsOf(S, cap);
     const known = picks.map(p => p.slice());   // points on the surface that are already fixed
     const same = (p, q) => len(sub(p, q)) < tol * 10;
     const addKnown = p => { if (!known.some(q => same(p, q))) known.push(p); };
@@ -4255,70 +4338,42 @@ const CUTCORE = (() => {
       let a = p, b = q;
       if (!k.some(x => same(x, p)) && k.some(x => same(x, q))) { a = q; b = p; }
       strokes.push(Object.assign({ kind, face: fi, a, b }, extra || {}));
-      done.set(fi, [a, b]); todo.delete(fi);
+      done.set(fi, [a, b]);
       // a cut edge that lies along an edge of the solid also finishes the face on the other side
-      for (const fj of [...todo]) { const s2 = segOf.get(fj); if ((same(s2[0], p) && same(s2[1], q)) || (same(s2[0], q) && same(s2[1], p))) { done.set(fj, [a, b]); todo.delete(fj); } }
+      for (const fj of segOf.keys()) { if (done.has(fj)) continue; const s2 = segOf.get(fj); if ((same(s2[0], p) && same(s2[1], q)) || (same(s2[0], q) && same(s2[1], p))) done.set(fj, [a, b]); }
       addKnown(p); addKnown(q);
     };
-    const parallelFaces = (f1, f2) => len(cross(S.F[f1].n, S.F[f2].n)) < 1e-6;
     let guard = 0;
-    while (todo.size && guard++ < 50) {
-      // 1) two known points on the same face
-      let hit = [...todo].find(fi => { const k = knownOn(fi); return k.length >= 2; });
-      if (hit !== undefined) { finish(hit, 'same'); continue; }
-      // 2) parallel to a drawn face, through a known point
-      hit = undefined; let ref = null;
-      for (const fi of todo) {
-        if (!knownOn(fi).length) continue;
-        for (const [gj, sg] of done) if (parallelFaces(fi, gj)) { hit = fi; ref = sg; break; }
-        if (hit !== undefined) break;
-      }
-      if (hit !== undefined) { finish(hit, 'par', { ref }); continue; }
-      // 3) stretch a drawn line and an edge of that face until they cross; the crossing is on the neighbour face
-      let best = null;
-      for (const [gj, sg] of done) {
-        const u = sub(sg[1], sg[0]);
-        const fv = S.F[gj].v;
-        for (let i = 0; i < fv.length; i++) {
-          const e1 = S.V[fv[i]], e2 = S.V[fv[(i + 1) % fv.length]], w = sub(e2, e1);
-          const den = cross(u, w), dd = dot(den, den);
-          if (dd < 1e-12 * dot(u, u) * dot(w, w)) continue;
-          const t = dot(cross(sub(e1, sg[0]), w), den) / dd; // position on the drawn line
-          const X = add(sg[0], mul(u, t));
-          const te = dot(sub(X, e1), w) / dot(w, w);       // position on the edge
-          if (te > -1e-6 && te < 1 + 1e-6) continue;       // crossing inside the edge: already a corner of the cut
-          const ek = fv[i] < fv[(i + 1) % fv.length] ? [fv[i], fv[(i + 1) % fv.length]] : [fv[(i + 1) % fv.length], fv[i]];
-          const edge = S.E.find(e => e.a === ek[0] && e.b === ek[1]);
-          if (!edge) continue;
-          const hj = edge.f.find(f => f !== gj);
-          if (hj === undefined || !todo.has(hj)) continue;
-          const kk = knownOn(hj).filter(p => !same(p, X));
-          if (!kk.length) continue;
-          const far = Math.min(Math.abs(te), Math.abs(te - 1));
-          if (!best || far < best.far) best = { hj, X, far, lineFrom: t < .5 ? sg[0] : sg[1], edgeFrom: te < 0 ? e1 : e2, via: kk[0] };
-        }
-      }
-      if (best) {
-        finish(best.hj, 'ext', { X: best.X, lineFrom: best.lineFrom, edgeFrom: best.edgeFrom, via: best.via });
-        continue;
-      }
-      // 4) a face with an edge parallel to a drawn line (a 四角すい base edge, a 三角柱 side edge): draw it parallel to that line
-      hit = undefined; ref = null;
-      for (const fi of todo) {
-        if (!knownOn(fi).length) continue;
-        for (const [, sg] of done) { const d = unit(sub(sg[1], sg[0])), fv = S.F[fi].v; if (fv.some((v, m) => len(cross(d, unit(sub(S.V[fv[(m + 1) % fv.length]], S.V[v])))) < 1e-6)) { hit = fi; ref = sg; break; } }
-        if (hit !== undefined) break;
-      }
-      if (hit !== undefined) { finish(hit, 'par2', { ref }); continue; }
-      // 5) nothing applies: draw the cut edge on a face that holds a picked point
-      hit = [...todo].find(fi => knownOn(fi).length);
-      if (hit === undefined) hit = [...todo][0];
-      finish(hit, 'free');
+    for (let s; (s = nextStroke(S, segOf, known, done)) && guard++ < 50;) {
+      if (s.kind === 'same' || s.kind === 'free') finish(s.face, s.kind);
+      else if (s.kind === 'par' || s.kind === 'par2') finish(s.face, s.kind, { ref: s.ref });
+      else finish(s.face, 'ext', { X: s.X, lineFrom: s.lineFrom, edgeFrom: s.edgeFrom, via: s.via });
     }
     return strokes;
   };
 
-  return { sub, add, mul, dot, cross, len, unit, lerp, build, make, points, facesAt, planeOf, cut, volume, classify, construct, hullOnPlane, SOLIDS };
+  /* can a child draw this cut with the rules alone (① same face, ② parallel, ④ crossing not farther than maxX)?
+     The rules only ever add points and lines, so the order does not matter: follow them until nothing more applies.
+     Returns '' (yes), 'start' (no two picked points share a face) or 'stuck' (some line is left). */
+  const drawable = (S, cap, picks, maxX) => {
+    const tol = S.size * 1e-6;
+    const onFace = (p, fi) => Math.abs(dot(S.F[fi].n, p) - S.F[fi].d) < tol;
+    const segOf = segsOf(S, cap);
+    if (!S.F.some((f, fi) => picks.filter(p => onFace(p, fi)).length >= 2)) return 'start';
+    const known = picks.map(p => p.slice()), done = new Map();
+    const same = (p, q) => len(sub(p, q)) < tol * 10;
+    for (let guard = 0; guard < 60; guard++) {
+      const s = nextStroke(S, segOf, known, done, maxX);
+      if (!s) return '';
+      if (s.kind === 'free') return 'stuck';
+      const [p, q] = segOf.get(s.face);
+      for (const fj of segOf.keys()) { const s2 = segOf.get(fj); if (!done.has(fj) && ((same(s2[0], p) && same(s2[1], q)) || (same(s2[0], q) && same(s2[1], p)))) done.set(fj, [p, q]); }
+      for (const x of [p, q]) if (!known.some(k => same(k, x))) known.push(x);
+    }
+    return 'stuck';
+  };
+
+  return { sub, add, mul, dot, cross, len, unit, lerp, build, make, points, facesAt, planeOf, cut, volume, classify, construct, hullOnPlane, SOLIDS, segsOf, crossings, nextStroke, drawable, parallelFaces };
 })();
 /* ---------- cut corner UI: pick 3 points, watch the cut lines run, the solid splits ---------- */
 {
@@ -4327,6 +4382,7 @@ const CUTCORE = (() => {
   const SKEY = 'tangocho-cut-v1';   // the only storage key this corner uses (shapes found so far, last solid)
   const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
   // got: shapes found in this lap of the book / lap: which lap (1 = first) / all: shapes found in earlier laps / done: laps completed, with the day
+  // pr: the line practice lessons done (bit 1 = lesson 1 … bit 8 = lesson 4)
   // (older records have only got: they become lap 1, nothing is dropped)
   const st = Object.assign({ v: 1, got: {}, solid: 'cube' }, loadSt());
   const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
@@ -4334,6 +4390,7 @@ const CUTCORE = (() => {
   if (!K.SOLIDS[st.solid]) st.solid = 'cube';
   if (!(Number.isInteger(st.lap) && st.lap >= 1)) st.lap = 1;
   if (!isObj(st.all)) st.all = {};
+  if (!(Number.isInteger(st.pr) && st.pr >= 0 && st.pr <= 15)) st.pr = 0;
   if (!Array.isArray(st.done)) st.done = [];
   st.done = st.done.filter(d => isObj(d) && Number.isInteger(d.lap) && d.lap >= 1 && d.lap <= st.lap);
   const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
@@ -4357,13 +4414,28 @@ const CUTCORE = (() => {
   const HINT = {"長方形":["cube",[[0,0,6],[6,0,6],[0,6,0]]],"正三角形":["cube",[[0,0,6],[6,0,0],[0,6,0]]],"等脚台形":["cube",[[0,0,6],[6,0,0],[3,6,6]]],"二等辺三角形":["cube",[[0,0,6],[6,0,0],[0,3,0]]],"平行四辺形":["cube",[[0,0,6],[6,6,0],[4,0,0]]],"ひし形":["cube",[[0,0,6],[6,6,0],[3,0,0]]],"五角形":["cube",[[0,0,6],[3,0,0],[6,6,3]]],"台形":["cube",[[0,0,6],[3,0,0],[0,6,3]]],"三角形":["cube",[[0,0,6],[4,0,0],[0,3,0]]],"六角形":["cube",[[4,0,0],[6,0,3],[3,6,6]]],"正方形":["cube",[[3,0,0],[3,0,6],[3,6,6]]],"正六角形":["cube",[[3,0,0],[6,0,3],[3,6,6]]],"直角三角形":["tri",[[3,0,5.196152],[0,6,0],[3,0,0]]],"四角形":["tri",[[3,0,5.196152],[4.5,6,2.598076],[0,3,0]]],"直角二等辺三角形":["pyr",[[0,0,6],[6,0,0],[3,4.242641,3]]]};
   // the demo shows a classic cut of the solid on screen, a different one each time
   const DEMO = { cube: ['正六角形', 'ひし形', '等脚台形', '正三角形', '五角形', '長方形'], box: [], tri: ['直角三角形', '四角形'], pyr: ['直角二等辺三角形'] };
-  const RULE = { same: ['①', '同じ面の2点をむすぶ'], par: ['②', '向かい合う面は平行に'], ext: ['③', '面の外へのばして交わる点'], par2: ['②', '平行な辺がある面も平行に'] };
-  // laps of the book: when all shapes are found, the book starts again and a little help is taken away each lap (from lap 4 on, the rules stay the same)
+  // the rules, numbered the same way everywhere: ① two points on one face ② parallel faces ③ the next face joins on the shared edge ④ stretch and cross
+  // same…ext: the slow replay (the order of construct); d…: the lines a child draws in lap 3 and in the practice
+  const RULE = {
+    same: ['①', '同じ面の2点をむすぶ'], cont: ['③', 'となりの面と、辺の上でつながる'], par: ['②', '向かい合う面は平行に'], par2: ['②', '平行な辺がある面も平行に'], ext: ['④', '面の外へのばして交わる点'],
+    dsame: ['①', '同じ面の2点を、まっすぐむすぶ'], dcont: ['③', 'となりの面と、辺の上でつながる'], dpar: ['②', '平行な面だから、平行な線'], dpar2: ['②', '平行な辺がある面も、平行な線'],
+    dext: ['④', 'のばすと、交わる点ができる'], dext2: ['④', 'のばしてできた点からむすぶ'], dfree: ['', 'よく見つけたね']
+  };
+  // laps of the book: when all shapes are found, the book starts again and a little help is taken away each lap (from lap 5 on, the rules stay the same)
   const LV = n => n <= 1 ? { hint: true, demo: true, mode: '', tag: 'ふつう', rule: 'ヒントとお手本が使えるよ' }
     : n === 2 ? { hint: false, demo: true, mode: '', tag: 'ヒントなし', rule: 'お題をえらんでも、ヒントの光は出ないよ。お手本は見られるよ' }
-    : n === 3 ? { hint: false, demo: false, mode: 'yoso', tag: 'よそうして切る', rule: 'ヒントとお手本なし。切る前に切り口の形をよそうして、当たったらずかんに入るよ' }
+    : n === 3 ? { hint: false, demo: false, mode: 'sen', tag: '線を引いて切る', rule: 'ヒントとお手本なし。点をえらんだら、切り口の線を自分で引くよ。はじめは「線を引く練習」から' }
+    : n === 4 ? { hint: false, demo: false, mode: 'yoso', tag: 'よそうして切る', rule: 'ヒントとお手本なし。切る前に切り口の形をよそうして、当たったらずかんに入るよ' }
     : { hint: false, demo: false, mode: 'nerau', tag: 'ねらって切る', rule: 'ヒントとお手本なし。お題にした形を作れたら、ずかんに入るよ' };
   const lv = () => LV(st.lap);
+  // the line practice: one rule at a time, on the cube as it first appears (the first lines sit on the faces in front)
+  const PRAC = [
+    { t: '①同じ面の2点', pk: [[6, 0, 6], [6, 6, 0], [0, 6, 6]] },
+    { t: '②平行な面', pk: [[0, 6, 6], [6, 6, 0], [3, 0, 6]] },
+    { t: '③となりの面', pk: [[0, 6, 6], [3, 6, 0], [6, 0, 3]] },
+    { t: '④のばして交わる点', pk: [[3, 6, 0], [6, 6, 3], [3, 0, 6]] }
+  ];
+  const MAXX = 2.2;   // crossing points farther than this (times the size of the solid) are not used: they would fall off the screen
   // the shapes grouped by corners, for the choices when guessing
   const GROUP = [['正三角形', '二等辺三角形', '直角二等辺三角形', '直角三角形', '三角形'], ['正方形', '長方形', 'ひし形', '平行四辺形', '等脚台形', '台形', '四角形'], ['五角形', '六角形', '正六角形']];
   const medal = n => '<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M10 1h8l5 15h-8z" fill="#ff8fa8"/><path d="M30 1h-8l-5 15h8z" fill="#7cc0ff"/><circle cx="20" cy="29" r="15" fill="#ffcf3f" stroke="#d99a00" stroke-width="2.5"/><circle cx="20" cy="29" r="10.5" fill="none" stroke="#fff3b8" stroke-width="1.5"/><text x="20" y="34.5" text-anchor="middle" font-size="15" font-weight="900" fill="#6b4100">' + n + '</text></svg>';
@@ -4477,7 +4549,11 @@ const CUTCORE = (() => {
   let last = null;                       // the last cut, for the slow replay
   let result = null;                     // { name, isNew, clear }
   let odai = null;                       // the shape asked for in the book
-  let quiz = null;                       // lap 3: { pl, name, ch } while the child guesses the shape before the cut
+  let quiz = null;                       // lap 4: { pl, name, ch } while the child guesses the shape before the cut
+  let D = null;                          // lap 3 and the line practice: the child draws the cut lines (see "drawing the lines")
+  let drawTimer = 0, ruleTimer = 0;
+  let pracEnd = 0;                       // the practice lesson just finished (for the words and the buttons after its cut)
+  let pracAll = false;                   // that lesson was the last one not done yet
   let sparks = [], confetti = [];
   let press = -1;                        // point under the finger
   let open = false, raf = 0;
@@ -4634,15 +4710,19 @@ const CUTCORE = (() => {
 
   /* ---------- the cut animation ---------- */
   const DUR = { same: 120, par: 190, par2: 190, ext: 330, free: 120 };
-  const startCut = (pl, slow, auto) => {
+  // opt: { drawn: the child drew the lines already (go straight to the split), prac: the practice lesson, solo: no hint was used }
+  const startCut = (pl, slow, auto, opt) => {
     const P = main, S = P.S;
     const r = K.cut(S, pl);
     if (!r) { showBad('face', picks.slice()); return; }
     const pickP = picks.map(i => pts[i].p);
     const strokes = K.construct(S, pl, r.cap, pickP);
+    const isPick = p => pickP.some(q => len(sub(p, q)) < S.size * 1e-5);
+    for (const s of strokes) s.rule = s.kind === 'same' && !(isPick(s.a) && isPick(s.b)) ? 'cont' : s.kind;   // ③: one end came from the line on the next face
+    const drawn = !!(opt && opt.drawn);
     const k = slow ? 5 : 1;
     let t = slow ? 250 : 0;
-    const seq = strokes.map(s => { const d = DUR[s.kind] * k; const o = { s, t0: t, d }; t += d + (slow ? 260 : 0); return o; });
+    const seq = drawn ? [] : strokes.map(s => { const d = DUR[s.kind] * k; const o = { s, t0: t, d }; t += d + (slow ? 260 : 0); return o; });
     if (!slow && t > 760) { const f = 760 / t; for (const o of seq) { o.t0 *= f; o.d *= f; } t = 760; }
     if (reducedMo() && !slow) { for (const o of seq) { o.t0 = 0; o.d = 1; } t = 1; }
     const vP = K.volume(r.pos), vN = K.volume(r.neg);
@@ -4661,8 +4741,9 @@ const CUTCORE = (() => {
     const sl = slow ? 1.7 : 1;
     const T = { trace: t, split: t + 430 * sl, moveA: t + 300 * sl, end: t + 300 * sl + 520 * sl };
     last = { S, caps: P.caps.slice(), pl, picks: picks.slice(), yaw, pitch };
-    A = { t0: performance.now(), seq, T, r, pl, pos, neg, stay, name: K.classify(r.cap), S, P0: P, o0: P.o.slice(), s0: P.s, wt, oldTray: tray, slow, auto: !!auto, snapped: false, landed: false, ticked: -1 };
-    tray = null; hintPts = null; msgOver = null; result = null;
+    A = { t0: performance.now(), seq, T, r, pl, pos, neg, stay, name: K.classify(r.cap), S, P0: P, o0: P.o.slice(), s0: P.s, wt, oldTray: tray, slow, auto: !!auto, snapped: false, landed: false, ticked: -1,
+      prac: opt && opt.prac || 0, solo: !!(opt && opt.solo), drawn };
+    tray = null; hintPts = null; msgOver = null; result = null; D = null; pracEnd = 0; clearTimeout(drawTimer); clearTimeout(ruleTimer);
     vyaw = vpitch = 0;
     pristine = false;
     setRule(null);
@@ -4682,7 +4763,7 @@ const CUTCORE = (() => {
     // rule caption follows the stroke being drawn
     if (t < T.trace + (A.slow ? 700 : 320)) {
       let k = null;
-      for (const o of A.seq) if (t >= o.t0) k = RULE[o.s.kind] ? o.s.kind : null;
+      for (const o of A.seq) if (t >= o.t0) k = RULE[o.s.rule] ? o.s.rule : null;
       setRule(A.slow ? k : null);
       if (t < T.trace) A.seq.forEach((o, i) => { if (t >= o.t0 && A.ticked < i) { A.ticked = i; sfx('tick'); } });
     } else setRule(null);
@@ -4698,11 +4779,12 @@ const CUTCORE = (() => {
     if (!A) return;
     if (!A.snapped) { A.snapped = true; sfx('slice'); onResult(A.name, A.auto, A.guess); }
     const keep = A.stay === 'pos' ? A.pos : A.neg, other = A.stay === 'pos' ? A.neg : A.pos;
-    const A0landed = A.landed;
+    const A0landed = A.landed, A0prac = A.prac;
     if (!A.c0) A.cam1 = camFor(A.wt, yaw);
     yaw = A.cam1.yaw; pitch = A.cam1.pitch;
     main = keep; tray = other; main.tilt = 0; tray.tilt = 0; main.fade = tray.fade = 1;
     A = null; setRule(null);
+    if (A0prac) { const was = (st.pr & 15) === 15; st.pr |= 1 << (A0prac - 1); saveSt(); pracEnd = A0prac; pracAll = !was && (st.pr & 15) === 15; }
     setPts(); place(); dim = true; updUI(); kick();
     if (A0landed) sfx('soft');
     laterParty(1300);   // all shapes found: the party comes after the cut has settled
@@ -4827,7 +4909,7 @@ const CUTCORE = (() => {
     if (counts) { st.got[name] = (st.got[name] || 0) + 1; saveSt(); }
     const clear = counts && !!odai && odai === name;
     const hit = counts && mode === 'yoso';
-    result = { name, isNew, clear, hit, miss, guess, od: odai };
+    result = { name, isNew, clear, hit, miss, guess, od: odai, solo: !!(A && A.drawn && A.solo && !auto) };
     if (clear) odai = null;
     if (isNew || clear) { setTimeout(() => { sfx('new'); makeConfetti(performance.now(), clear ? 70 : 40); catPop(clear ? 'お題クリア！' : 'はじめて！'); kick(); }, 380); }
     else if (hit) { setTimeout(() => { sfx('hit'); makeConfetti(performance.now(), 24); kick(); }, 380); }
@@ -4850,7 +4932,14 @@ const CUTCORE = (() => {
   const nameSpan = nm => '<span' + (nm.length > 6 ? ' class="cutLong"' : '') + '>' + nm + '</span>';
   const lapDone = () => st.done.some(d => d.lap === st.lap);
   const complete = () => zukanCount() === ZUKAN.length;
-  const nextWords = n => n >= 5 ? ['<b>' + n + '周目も「' + LV(n).tag + '」</b>', '同じルールで、メダルをふやそう'] : ['<b>' + n + '周目は「' + LV(n).tag + '」</b>', LV(n).rule];
+  const nextWords = n => n >= 6 ? ['<b>' + n + '周目も「' + LV(n).tag + '」</b>', '同じルールで、メダルをふやそう'] : ['<b>' + n + '周目は「' + LV(n).tag + '」</b>', LV(n).rule];
+  const pracNext = () => { for (let i = 0; i < PRAC.length; i++) if (!(st.pr & 1 << i)) return i + 1; return 1; };
+  // after lesson pe: the next lesson not done yet (in order, from pe), or when all are done the next one in order; 0 = none (all done, last lesson)
+  const pracAfter = pe => {
+    if ((st.pr & 15) === 15) return pe < PRAC.length ? pe + 1 : 0;
+    for (let k = 1; k <= PRAC.length; k++) { const n = (pe + k - 1) % PRAC.length + 1; if (!(st.pr & 1 << (n - 1))) return n; }
+    return 0;
+  };
   const openBook = () => {
     const L = lv();
     const extra = Object.keys(st.got).filter(n => !ZUKAN.includes(n));
@@ -4860,14 +4949,18 @@ const CUTCORE = (() => {
       '<div class="cutShTop"><b>切り口ずかん　' + zukanCount() + '／' + ZUKAN.length + '</b><button class="cutIc" id="cutShX" aria-label="とじる">×</button></div>' +
       (st.lap > 1 || st.done.length ? '<div class="cutLapL"><em>' + st.lap + '周目</em><span>' + L.tag + '</span><div class="cutMedals" aria-label="コンプリートした回数：' + st.done.length + '">' + st.done.map(d => medal(d.lap)).join('') + '</div></div>' : '') +
       (complete() ? '<div class="cutDone"><b>コンプリート！</b>' + nx[0] + '<small>' + nx[1] + '</small><button class="cutB main" id="cutNext">' + (st.lap + 1) + '周目をはじめる</button></div>' : '') +
-      '<p class="cutShNote">' + (L.mode === 'nerau' ? '形をタップしてお題にしよう。お題の形を作れたら、ずかんに入るよ。' : L.mode === 'yoso' ? 'まだの形をタップすると、お題になるよ。切る前に形をよそうして、当たったらずかんに入るよ。' : 'まだの形をタップすると、お題になるよ。') + '</p>' +
+      '<p class="cutShNote">' + (L.mode === 'nerau' ? '形をタップしてお題にしよう。お題の形を作れたら、ずかんに入るよ。' : L.mode === 'yoso' ? 'まだの形をタップすると、お題になるよ。切る前に形をよそうして、当たったらずかんに入るよ。'
+        : L.mode === 'sen' ? 'まだの形をタップすると、お題になるよ。点をえらんだら、切り口の線を自分で引こう。線がつながったら切れるよ。'
+        : st.lap === 2 ? 'まだの形をタップすると、お題になるよ。下の「線を引く練習」で、3周目のじゅんびもできるよ。' : 'まだの形をタップすると、お題になるよ。') + '</p>' +
       '<div class="cutGrid">' + ZUKAN.map(tile).join('') + extra.map(nm => '<button class="cutTile got" data-nm="' + nm + '" disabled><span>' + nm + '</span><small>' + st.got[nm] + '回</small></button>').join('') + '</div>' +
+      '<div class="cutPr"><b>線を引く練習</b><small>決まりを使って、切り口の線を1本ずつ引いてみよう</small><div class="cutPrB">' +
+        PRAC.map((p, i) => '<button data-pr="' + (i + 1) + '"' + (st.pr & 1 << i ? ' class="ok" aria-label="' + p.t + '、できた"' : '') + '><i>' + p.t.slice(0, 1) + '</i><span>' + p.t.slice(1) + '</span></button>').join('') + '</div></div>' +
       '<p class="cutFact">立方体を切っても、直角三角形と正五角形はできないよ。直角三角形なら、三角柱や四角すいでさがしてみよう。</p>';
     $c('cutSh').hidden = false;
   };
   const closeBook = () => { $c('cutSh').hidden = true; };
 
-  /* ---------- lap 3: guess the shape before the cut ---------- */
+  /* ---------- lap 4: guess the shape before the cut ---------- */
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const choicesFor = name => {
     const gi = GROUP.findIndex(gr => gr.includes(name));
@@ -4893,6 +4986,363 @@ const CUTCORE = (() => {
     if (A) A.guess = nm;
   };
 
+  /* ---------- drawing the lines (lap 3 and the line practice) ----------
+     The child draws the cut lines one by one: tap a red point, then a red point on the same face or a spot on an edge.
+     Any right line is taken, in any order, and the rule named is the one the child used:
+       ① two fixed points on one face  ② from a fixed point, parallel to the line on the parallel face (or to an edge of this face)
+       ③ one end is where a line on the next face ended (on the shared edge)  ④ a crossing made by stretching a line and an edge (tap the line)
+     A wrong line gets a hint first (which rule, lit on the solid); the second time, the right line is shown.
+     When the lines close, the cut runs as usual (lines already drawn, so it goes straight to the split). */
+  const TAPR = 26, SPOTR = 28;
+  const sameP = (p, q) => len(sub(p, q)) < D.S.size * 1e-5;
+  const onPlane = (p, fi) => Math.abs(dot(D.S.F[fi].n, p) - D.S.F[fi].d) < D.S.size * 1e-6;
+  const facesOfK = k => D.S.F.map((f, fi) => fi).filter(fi => onPlane(k.p, fi));   // a crossing point outside: the faces whose plane it is on
+  const knownOn = fi => D.known.filter(k => k.src !== 'ext' && onPlane(k.p, fi));
+  const lineLeft = () => D.lines.filter(L => !L.drawn).length;
+  const onSeg = (p, a, b) => { const ab = sub(b, a), t = clamp(dot(sub(p, a), ab) / dot(ab, ab), 0, 1); return len(sub(p, add(a, mul(ab, t)))) < D.S.size * 1e-5; };
+  // the edge of the solid through point k (made by the line k.line) that face fi shares with that line's face
+  const sharedEdge = (k, fi) => {
+    const S = D.S, L = k.line >= 0 ? D.lines[k.line] : null;
+    const e = S.E.find(e => e.f.includes(fi) && (!L || e.f.some(f => f !== fi && L.faces.includes(f))) && onSeg(k.p, S.V[e.a], S.V[e.b]));
+    return e ? [S.V[e.a], S.V[e.b]] : null;
+  };
+  const par2For = fi => {
+    const S = D.S, fv = S.F[fi].v;
+    for (const [, sg] of D.done) {
+      const d = unit(sub(sg[1], sg[0]));
+      const m = fv.findIndex((v, k) => len(cross(d, unit(sub(S.V[fv[(k + 1) % fv.length]], S.V[v])))) < 1e-6);
+      if (m >= 0) return { ref: sg, edge: [S.V[fv[m]], S.V[fv[(m + 1) % fv.length]]] };
+    }
+    return null;
+  };
+  const startDraw = (pl, r, prac) => {
+    const S = main.S, segOf = K.segsOf(S, r.cap), lines = [], faceLine = new Map();
+    const eq = (p, q) => len(sub(p, q)) < S.size * 1e-5;
+    for (const [fi, sg] of segOf) {
+      let li = lines.findIndex(L => (eq(L.a, sg[0]) && eq(L.b, sg[1])) || (eq(L.a, sg[1]) && eq(L.b, sg[0])));
+      if (li < 0) { li = lines.length; lines.push({ a: sg[0], b: sg[1], faces: [], drawn: 0, t: 0, from: 'a' }); }
+      lines[li].faces.push(fi); faceLine.set(fi, li);
+    }
+    D = { S, pl, r, segOf, lines, faceLine, done: new Map(), known: picks.map(i => ({ p: pts[i].p, src: 'pick', line: -1 })), ext: [], hist: [],
+      sel: -1, miss: 0, help: 0, solo: true, say: '', prac: prac || 0, closed: false, vis: null, fx: null, guide: null };
+    hintPts = null; msgOver = null; result = null; pracEnd = 0; setRule(null);
+    if (D.prac) D.guide = nextHint();
+    updUI(); kick();
+  };
+  // the next line by the textbook order, said the way a child would do it
+  const nextHint = () => {
+    const S = D.S;
+    const s = K.nextStroke(S, D.segOf, D.known.filter(k => k.src !== 'ext').map(k => k.p), D.done, MAXX * S.R);
+    if (!s) return null;
+    if (s.kind !== 'same' && s.kind !== 'par') {   // a crossing the child made already: join it
+      for (const e of D.ext) {
+        const li = D.faceLine.get(e.hj);
+        if (li === undefined || D.lines[li].drawn) continue;
+        const v = knownOn(e.hj).find(k => !sameP(k.p, e.X));
+        if (v) return { kind: 'ext2', face: e.hj, X: e.X, via: v.p };
+      }
+    }
+    if (s.kind === 'same') {
+      const ks = knownOn(s.face), pk = ks.filter(k => k.src === 'pick');
+      if (pk.length >= 2) return { kind: 'same', face: s.face, pts: pk.map(k => k.p) };
+      const dk = ks.find(k => k.src === 'line'), other = ks.find(k => k !== dk);
+      return { kind: 'cont', face: s.face, pts: [dk.p, other.p], edge: sharedEdge(dk, s.face), side: D.lines[dk.line].faces.find(f => f !== s.face) };
+    }
+    if (s.kind === 'par' || s.kind === 'par2') return Object.assign({ at: knownOn(s.face).map(k => k.p) }, s);
+    return s;
+  };
+  const hintVis = h => !h ? null
+    : h.kind === 'same' ? { faces: [h.face], rings: h.pts }
+    : h.kind === 'cont' ? { faces: [h.face].concat(h.side !== undefined ? [h.side] : []), edges: h.edge ? [h.edge] : [], rings: [h.pts[0]] }
+    : h.kind === 'par' ? { faces: [h.face, h.refFace], refs: [h.ref], rings: h.at }
+    : h.kind === 'par2' ? { faces: [h.face], refs: [h.ref], edges: [h.edge], rings: h.at }
+    : h.kind === 'ext' ? { faces: [h.lineFace], refs: [h.line], edges: [h.edge] }
+    : h.kind === 'ext2' ? { faces: [h.face], rings: [h.X, h.via] } : {};
+  const HTXT = {   // [what to do, for the practice / the hint after a miss]
+    same: ['同じ面にある赤い点を、2つじゅんにタップ', '①赤い点が2つある面をさがそう'],
+    cont: ['線のはしの点から、同じ面の赤い点へ', '③線のはしは、となりの面の点でもあるよ'],
+    par: ['赤い点から、光る線と平行に辺まで', '②向かいの面の線と、平行に引こう'],
+    par2: ['赤い点から、光る辺と平行に辺まで', '②光る辺と、平行に引こう'],
+    ext: ['光る線をタップして、のばしてみよう', '④光る線をタップして、のばそう'],
+    ext2: ['できた点と、同じ面の赤い点をむすぼう', '④のばしてできた点からむすぼう'],
+    free: ['', '']
+  };
+  const showCaption = key => { clearTimeout(ruleTimer); setRule(key); ruleTimer = setTimeout(() => setRule(null), 2400); };
+  // a right line: li is the cut edge, A the point it starts from, B the other end (a fixed point, or a new spot), how 1 = drawn, 2 = shown
+  const putLine = (li, A, B, how, key0, vis0) => {
+    const L = D.lines[li], S = D.S, now = performance.now();
+    const fa = facesOfK(A), f0 = L.faces.find(f => fa.includes(f)), face = f0 === undefined ? L.faces[0] : f0;
+    let key = key0, vis = vis0 || { faces: [face] };
+    if (!key) {
+      if (A.src === 'ext' || B && B.src === 'ext') key = 'dext2';
+      else if (B && B.src === 'new') {
+        const pf = [...D.done.keys()].find(gj => K.parallelFaces(S, face, gj));
+        const p2 = pf === undefined && par2For(face);
+        if (pf !== undefined) { key = 'dpar'; vis = { faces: [face, pf], refs: [D.done.get(pf)] }; }
+        else if (p2) { key = 'dpar2'; vis = { faces: [face], refs: [p2.ref], edges: [p2.edge] }; }
+        else key = 'dfree';
+      } else if (A.src === 'line' || B && B.src === 'line') {
+        const dk = A.src === 'line' ? A : B, e = sharedEdge(dk, face);
+        key = 'dcont'; vis = { faces: [face].concat(D.lines[dk.line].faces.filter(f => f !== face).slice(0, 1)), edges: e ? [e] : [] };
+      } else key = 'dsame';
+    }
+    L.from = sameP(L.b, A.p) ? 'b' : sameP(L.a, A.p) ? 'a' : len(sub(L.a, A.p)) <= len(sub(L.b, A.p)) ? 'a' : 'b';
+    L.drawn = how; L.t = now;
+    const sg = L.from === 'a' ? [L.a, L.b] : [L.b, L.a];
+    for (const f of [face].concat(L.faces.filter(f => f !== face))) D.done.set(f, sg);
+    const added = [];
+    for (const p of [L.a, L.b]) if (!D.known.some(k => sameP(k.p, p))) { D.known.push({ p, src: 'line', line: li }); added.push(p); }
+    D.hist.push({ li, added: added.length });
+    vis.rings = (vis.rings || []).concat(added); vis.t0 = now; vis.keep = false;
+    D.vis = vis; D.sel = -1; D.miss = 0; D.help = 0; D.say = '';
+    if (how === 2) D.solo = false;
+    showCaption(key);
+    sfx(how === 2 ? 'pop' : 'p3');
+    if (!lineLeft()) closeDraw();
+    else if (D.prac) D.guide = nextHint();
+  };
+  const MISS = { noface: '同じ面の上にない2点だよ', noline: 'その面には、切り口は通らないよ', spot: 'そこには、線は通らないよ', outside: '外の点どうしは、むすばないよ' };
+  const miss = (why, a, b, at) => {
+    D.sel = -1; D.miss++;
+    D.fx = { t0: performance.now(), a, b, at };
+    sfx('bad');
+    if (D.miss >= 2) showAnswer(MISS[why]);
+    else giveHint(MISS[why]);
+  };
+  const giveHint = lead => {
+    const h = nextHint(); if (!h) return;
+    if (h.kind === 'free') { showAnswer(lead); return; }
+    D.solo = false;
+    D.vis = Object.assign(hintVis(h), { t0: performance.now(), keep: true });
+    D.say = (lead || 'ヒント') + '<small>' + (lead ? 'ヒント：' : '') + HTXT[h.kind][1] + '</small>';
+    setRule(null);
+  };
+  const addCrossing = (X, hj, lineFrom, edgeFrom) => {
+    D.ext.push({ X, hj, lineFrom, edgeFrom, t: performance.now() });
+    D.known.push({ p: X, src: 'ext', line: -1 });
+  };
+  const showAnswer = lead => {
+    const h = nextHint(); if (!h) return;
+    const li = D.faceLine.get(h.face);
+    let A;
+    if (h.kind === 'ext' || h.kind === 'ext2') {
+      A = D.known.find(k => k.src === 'ext' && sameP(k.p, h.X));
+      if (!A) { addCrossing(h.X, h.face, h.lineFrom, h.edgeFrom); D.hist.push({ ext: 1 }); A = D.known[D.known.length - 1]; }
+    } else A = knownOn(h.face)[0];
+    if (!A) A = { p: D.lines[li].a, src: 'pick', line: -1 };
+    const key = { same: 'dsame', cont: 'dcont', par: 'dpar', par2: 'dpar2', ext: 'dext', ext2: 'dext2', free: 'dfree' }[h.kind];
+    const vis = h.kind === 'ext' ? { faces: [h.face, h.lineFace], refs: [h.line], edges: [h.edge], rings: [h.X] } : hintVis(h);
+    putLine(li, A, null, 2, key, vis);
+    if (!D.closed) D.say = (lead || 'この線だよ') + '<small>こう引くよ：' + RULE[key][0] + RULE[key][1] + '</small>';
+  };
+  const drawHint = () => {
+    if (!D || D.closed) return;
+    D.sel = -1;
+    if (D.help >= 1 || D.miss >= 1) showAnswer('');
+    else { D.help = 1; giveHint(''); }
+    updUI(); kick();
+  };
+  // tap a drawn line: stretch it and the edges of its face; crossings that land on a face still to draw become points to use (④)
+  const stretch = li => {
+    const L = D.lines[li], S = D.S, made = [];
+    for (const gj of L.faces) for (const c of K.crossings(S, gj, [L.a, L.b])) {
+      if (len(sub(c.X, S.C)) > MAXX * S.R) continue;
+      const lj = D.faceLine.get(c.hj);
+      if (lj === undefined || D.lines[lj].drawn) continue;
+      if (!knownOn(c.hj).some(k => !sameP(k.p, c.X))) continue;
+      if (D.known.some(k => sameP(k.p, c.X)) || made.some(m => sameP(m.X, c.X))) continue;
+      made.push(c);
+    }
+    if (!made.length) { D.say = 'この線をのばしても、使える点はできないよ<small>ほかの決まりをさがそう</small>'; sfx('un'); return; }
+    for (const c of made) addCrossing(c.X, c.hj, c.lineFrom, c.edgeFrom);
+    D.hist.push({ ext: made.length });
+    D.vis = { t0: performance.now(), faces: made.map(c => c.hj), rings: made.map(c => c.X), refs: [[L.a, L.b]], edges: made.map(c => c.edge) };
+    D.say = '線と辺が、外で交わったよ<small>その点と、同じ面の赤い点をむすぼう</small>';
+    D.miss = 0;
+    showCaption('dext'); sfx('swish');
+    if (D.prac) D.guide = nextHint();
+  };
+  const tryLine = (ai, bi, spot) => {
+    const A = D.known[ai];
+    if (spot) { putLine(spot.li, A, { p: spot.E, src: 'new' }, 1); return; }
+    const B = D.known[bi];
+    if (A.src === 'ext' && B.src === 'ext') { miss('outside', A.p, B.p); return; }
+    const fb = facesOfK(B), common = facesOfK(A).filter(f => fb.includes(f));
+    if (!common.length) { miss('noface', A.p, B.p); return; }
+    const open = common.filter(f => D.faceLine.has(f) && !D.lines[D.faceLine.get(f)].drawn);
+    if (!open.length) {
+      if (common.some(f => D.faceLine.has(f))) { D.sel = -1; D.say = 'その線は、もう引いてあるよ'; sfx('un'); return; }
+      miss('noline', A.p, B.p); return;
+    }
+    putLine(D.faceLine.get(open[0]), A, B, 1);   // two points on the cut and on one face: that face's cut line
+  };
+  // where the finger is, on the screen
+  const segDist = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1, t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / l2, 0, 1); return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y); };
+  const drawTap = (x, y) => {
+    if (!D || D.closed) return;
+    const R = camR(yaw, pitch), S = D.S, pr = p => proj(R, main, p, 0);
+    const front = S.F.map(f => R(f.n)[2] > 1e-9);
+    // a fixed point under the finger
+    let ki = -1, dk = Infinity;
+    D.known.forEach((k, i) => { const q = pr(k.p), vis = k.src === 'ext' || facesOfK(k).some(fi => front[fi]); const d = Math.hypot(q[0] - x, q[1] - y) + (vis ? 0 : 8); if (d < dk && d < TAPR) { dk = d; ki = i; } });
+    // from the chosen point: the far end of a cut line on one of its faces
+    let spot = null, ds = Infinity;
+    if (D.sel >= 0) {
+      const A = D.known[D.sel];
+      for (const fi of facesOfK(A)) {
+        const li = D.faceLine.get(fi);
+        if (li === undefined || D.lines[li].drawn) continue;
+        for (const E of [D.lines[li].a, D.lines[li].b]) {
+          if (D.known.some(k => sameP(k.p, E))) continue;   // a fixed point is tapped as a point (①③), not as a spot
+          const q = pr(E), d = Math.hypot(q[0] - x, q[1] - y);
+          if (d < SPOTR && d < ds) { ds = d; spot = { li, E }; }
+        }
+      }
+    }
+    if (spot && ds < dk) { tryLine(D.sel, -1, spot); updUI(); kick(); return; }
+    // a drawn line under the finger (stretch it, ④): with no point chosen, right on the line wins over a point a little way off (short lines on small screens)
+    let li = -1, dl = 14;
+    D.lines.forEach((L, i) => { if (!L.drawn) return; const d = segDist(x, y, pr(L.a), pr(L.b)); if (d < dl) { dl = d; li = i; } });
+    if (D.sel < 0 && li >= 0 && dl <= 10 && dk > 13) { stretch(li); updUI(); kick(); return; }
+    if (ki >= 0) {
+      if (D.sel < 0) { D.sel = ki; sfx('p1'); if (!(D.vis && D.vis.keep)) D.say = ''; }
+      else if (D.sel === ki) { D.sel = -1; sfx('un'); }
+      else tryLine(D.sel, ki, null);
+      updUI(); kick(); return;
+    }
+    if (li >= 0) { D.sel = -1; stretch(li); updUI(); kick(); return; }
+    // near an edge of the chosen point's faces, but not where the line goes
+    if (D.sel >= 0) {
+      const A = D.known[D.sel];
+      const near = facesOfK(A).some(fi => { const fv = S.F[fi].v; return fv.some((v, m) => segDist(x, y, pr(S.V[v]), pr(S.V[fv[(m + 1) % fv.length]])) < 30); });
+      if (near) miss('spot', A.p, null, [x, y]);
+      else { D.sel = -1; sfx('un'); }
+    } else D.say = '線は、赤い点から引きはじめよう<small>赤い点をタップしてね</small>';
+    updUI(); kick();
+  };
+  const drawUndo = () => {
+    if (!D || D.closed) return;
+    if (D.sel >= 0) { D.sel = -1; sfx('un'); updUI(); kick(); return; }
+    const h = D.hist.pop();
+    if (!h) { if (D.prac) return; D = null; setRule(null); picks.pop(); const t = mainTarget(); main.o = t.o; main.s = t.s; sfx('un'); updUI(); kick(); return; }   // back to choosing the third point
+    if (h.ext) { D.ext.splice(D.ext.length - h.ext, h.ext); D.known.splice(D.known.length - h.ext, h.ext); }
+    else { const L = D.lines[h.li]; L.drawn = 0; for (const f of L.faces) D.done.delete(f); D.known.splice(D.known.length - h.added, h.added); }
+    D.vis = null; D.say = ''; D.miss = 0; D.help = 0;
+    if (D.prac) D.guide = nextHint();
+    setRule(null); sfx('un'); updUI(); kick();
+  };
+  const closeDraw = () => {
+    D.closed = true; D.sel = -1; D.say = ''; D.guide = null;
+    clearTimeout(drawTimer); drawTimer = setTimeout(finishDraw, reducedMo() ? 350 : 950);
+  };
+  const finishDraw = () => {
+    clearTimeout(drawTimer);
+    if (!D || !D.closed) return;
+    const d = D;
+    startCut(d.pl, false, !!d.prac, { drawn: true, prac: d.prac, solo: d.solo });
+  };
+  const startPrac = n => {
+    n = clamp(n | 0, 1, PRAC.length);
+    if (A) finishCut();
+    closeBook(); dropQuiz();
+    setSolid('cube');
+    const idx = findPts(PRAC[n - 1].pk);
+    if (idx.includes(-1)) return;
+    picks = idx; const now = performance.now(); idx.forEach(i => { popT[i] = now; }); pristine = false;
+    const [a, b, c] = idx.map(i => pts[i].p);
+    const pl = K.planeOf(main.S, a, b, c), r = !pl.err && K.cut(main.S, pl);
+    if (!r) return;
+    startDraw(pl, r, n);
+  };
+  const drawMsg = () => {
+    if (D.closed) return '<b>切り口がとじた！</b>';
+    if (D.say) return D.say;
+    if (D.prac) return PRAC[D.prac - 1].t + '<small>' + (D.sel >= 0 ? 'つなぐ先をタップしてね' : D.guide ? HTXT[D.guide.kind][0] : '') + '</small>';
+    if (D.sel >= 0) return 'どこまで引く？<small>同じ面の赤い点か、辺の上をタップ</small>';
+    return '切り口の線を引こう<small>のこり' + lineLeft() + '本。赤い点からはじめてね</small>';
+  };
+  // zoom out a little while a crossing point outside the solid is in use, so it stays on the screen
+  const fitDraw = () => {
+    const t = mainTarget(), R = camR(yaw, pitch);
+    let s = t.s;
+    for (const e of D.ext) {
+      const q = R(sub(e.X, main.S.C));
+      const mx = Math.max(Math.abs(q[0]) / Math.max(40, W / 2 - 26), Math.abs(q[1]) / Math.max(40, H / 2 - 26));
+      if (mx * s > 1) s = 1 / mx;
+    }
+    main.o = t.o;
+    if (Math.abs(s - main.s) < .005) { main.s = s; return false; }
+    main.s += (s - main.s) * .22;
+    return true;
+  };
+  const cutLine = (a, b, hid) => {
+    g.lineCap = 'round';
+    if (hid) { g.setLineDash([7, 5]); g.strokeStyle = COL.capLine; g.globalAlpha = .85; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; return; }
+    g.strokeStyle = '#fff'; g.lineWidth = 6.5; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    g.strokeStyle = COL.capLine; g.lineWidth = 3.8; g.stroke();
+  };
+  const drawVis = (pr, v, va, now, front) => {
+    const S = D.S;
+    g.globalAlpha = va;
+    for (const fi of v.faces || []) {
+      if (fi === undefined) continue;
+      path(S.F[fi].v.map(i => pr(S.V[i])));
+      if (front[fi]) { g.fillStyle = 'rgba(255,226,122,.3)'; g.fill(); g.strokeStyle = 'rgba(255,226,122,.95)'; g.lineWidth = 3; g.stroke(); }
+      else { g.fillStyle = 'rgba(255,226,122,.1)'; g.fill(); g.setLineDash([8, 5]); g.strokeStyle = 'rgba(255,226,122,.95)'; g.lineWidth = 3; g.stroke(); g.setLineDash([]); }   // a face at the back: its outline shows through
+    }
+    for (const s of v.refs || []) glowLine(pr(s[0]), pr(s[1]), 1.1);
+    for (const s of v.edges || []) if (s) glowLine(pr(s[0]), pr(s[1]), .75);
+    const ph = (now - v.t0) / 380;
+    for (const p of v.rings || []) ring(pr(p), 13 + 3 * Math.abs(Math.sin(ph)), 'rgba(255,226,122,.95)', 3.2);
+    g.globalAlpha = 1;
+  };
+  const drawDraw = (R, now) => {
+    const S = D.S, pr = p => proj(R, main, p, 0);
+    const front = S.F.map(f => R(f.n)[2] > 1e-9);
+    let more = false;
+    // light: the rule just used (fades), the hint (stays), or the practice guide (stays)
+    let v = D.vis, va = 1;
+    if (v && !v.keep) { const u = (now - v.t0) / 2200; if (u >= 1) { D.vis = v = null; } else { va = u < .7 ? 1 : 1 - (u - .7) / .3; more = true; } }
+    if (!v && D.prac && D.guide && !D.closed) { if (!D.guide.vis) D.guide.vis = Object.assign(hintVis(D.guide), { t0: now }); v = D.guide.vis; }
+    if (v) { drawVis(pr, v, va, now, front); if (v.rings && v.rings.length) more = true; }
+    // helper lines of the crossings
+    for (const e of D.ext) { const X = pr(e.X); dashLine(pr(e.lineFrom), X, .85); dashLine(pr(e.edgeFrom), X, .85); }
+    // the cut lines drawn so far (dashed when they are on faces at the back)
+    for (const L of D.lines) {
+      if (!L.drawn) continue;
+      const a = pr(L.from === 'b' ? L.b : L.a), b = pr(L.from === 'b' ? L.a : L.b);
+      const u = clamp((now - L.t) / 260, 0, 1); if (u < 1) more = true;
+      cutLine(a, lerp2(a, b, easeOut(u)), !L.faces.some(f => front[f]));
+    }
+    if (D.closed) { g.globalAlpha = .55 + .45 * Math.sin(now / 90); for (const L of D.lines) glowLine(pr(L.a), pr(L.b), .7); g.globalAlpha = 1; more = true; }
+    // a wrong try, for a moment
+    if (D.fx) {
+      const u = (now - D.fx.t0) / 900;
+      if (u >= 1) D.fx = null;
+      else {
+        const a = pr(D.fx.a), b = D.fx.b ? pr(D.fx.b) : D.fx.at;
+        if (b) { g.globalAlpha = 1 - u; g.setLineDash([7, 6]); g.strokeStyle = '#ff7a63'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+        more = true;
+      }
+    }
+    // the fixed points: the three picked ones numbered, ends of lines smaller, crossings as rings
+    let n = 0;
+    D.known.forEach((k, i) => {
+      const p = pr(k.p), vis = k.src === 'ext' || facesOfK(k).some(fi => front[fi]);
+      g.globalAlpha = vis ? 1 : .6;
+      if (i === D.sel) { ring(p, 16 + 2.5 * Math.sin(now / 160), '#fff', 3.5); more = true; }
+      if (k.src === 'pick') {
+        n++;
+        disc(p, 11, '#fff'); disc(p, 8.6, COL.red);
+        g.fillStyle = '#fff'; g.font = '900 12px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(String(n), p[0], p[1] + .5);
+      } else if (k.src === 'ext') { disc(p, 9.5, 'rgba(255,255,255,.95)'); disc(p, 6.5, '#ffe27a'); disc(p, 3.6, COL.red); }
+      else { disc(p, 8, '#fff'); disc(p, 5.8, COL.red); }
+      g.globalAlpha = 1;
+    });
+    return more;
+  };
+
   /* ---------- all shapes found: the party, then the next lap ---------- */
   let partyTimer = 0;
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -4900,7 +5350,7 @@ const CUTCORE = (() => {
   const laterParty = ms => { clearTimeout(partyTimer); partyTimer = setTimeout(maybeParty, ms); };
   const maybeParty = () => {
     if (!open || partyOpen() || !complete() || lapDone()) return;
-    if (A || demo || quiz || SW && SW.kind === 'swap' || !$c('cutSh').hidden) { laterParty(1200); return; }   // busy (e.g. the book is open): try again a little later
+    if (A || demo || quiz || D || SW && SW.kind === 'swap' || !$c('cutSh').hidden) { laterParty(1200); return; }   // busy (e.g. the book is open): try again a little later
     st.done.push({ lap: st.lap, d: today() }); saveSt();
     showParty();
   };
@@ -4938,7 +5388,7 @@ const CUTCORE = (() => {
   const setRule = kind => {
     if (kind === ruleNow) return;
     ruleNow = kind;
-    if (kind && RULE[kind]) { RULE_EL.innerHTML = '<i>' + RULE[kind][0] + '</i>' + RULE[kind][1]; RULE_EL.classList.add('on'); }
+    if (kind && RULE[kind]) { RULE_EL.innerHTML = (RULE[kind][0] ? '<i>' + RULE[kind][0] + '</i>' : '') + RULE[kind][1]; RULE_EL.classList.add('on'); }
     else RULE_EL.classList.remove('on');
   };
   let msgOver = null;   // a short message that replaces the usual one (e.g. a cut that cannot be made)
@@ -4952,26 +5402,37 @@ const CUTCORE = (() => {
     od.hidden = !odai; if (odai) od.textContent = 'お題：' + odai;
     let m;
     if (msgOver) m = msgOver;
+    else if (D) m = drawMsg();
     else if (A || (result && !picks.length)) {
       const r = result;
-      const tag = !r ? '' : r.clear ? 'お題クリア' : r.hit ? 'あたり' : r.isNew ? 'はじめて' : r.miss === 'yoso' || r.miss && r.od ? 'ざんねん' : '';   // a free cut in lap 4 is not a failure
-      const sub = !r ? '' : r.miss === 'yoso' ? 'よそうは' + r.guess + 'だったね' : r.miss === 'nerau' ? (odai ? 'お題は' + odai + '。もう1回' : 'お題にしてから作ろう') : descOf(r.name);
-      m = r ? (tag ? '<span class="cutNew' + (tag === 'ざんねん' ? ' cutMiss' : r.hit && !r.clear ? ' cutHit' : '') + '">' + tag + '</span>' : '') + '<b>' + r.name + '</b><small>' + sub + '</small>' : '';
+      const pe = !A && pracEnd;   // a practice lesson just done: say what comes next
+      const tag = !r ? '' : pe ? 'できた' : r.clear ? 'お題クリア' : r.hit ? 'あたり' : r.isNew ? 'はじめて' : r.miss === 'yoso' || r.miss && r.od ? 'ざんねん' : '';   // a free cut in lap 5 is not a failure
+      const nx = pe && pracAfter(pe);
+      const sub = !r ? '' : pe ? (nx && !pracAll ? 'れんしゅう' + pe + 'できた。つぎは「' + PRAC[nx - 1].t + '」' : '線を引く練習は、ぜんぶできたよ')
+        : r.miss === 'yoso' ? 'よそうは' + r.guess + 'だったね' : r.miss === 'nerau' ? (odai ? 'お題は' + odai + '。もう1回' : 'お題にしてから作ろう') : r.solo ? '線をぜんぶ自分で引けたね' : descOf(r.name);
+      m = r ? (tag ? '<span class="cutNew' + (tag === 'ざんねん' ? ' cutMiss' : r.hit && !r.clear || pe ? ' cutHit' : '') + '">' + tag + '</span>' : '') + '<b>' + r.name + '</b><small>' + sub + '</small>' : '';
     } else if (demo) m = 'お手本：点を3つえらぶと…';
     else if (picks.length === 0) m = odai ? '3つの点をえらんで<small>' + odai + 'を作ってみよう</small>'
       : tray ? '続けて切れるよ<small>右下の切れはしをタップで入れかえ</small>'
       : LVn.mode === 'nerau' ? 'ずかんでお題をえらんでね<small>' + st.lap + '周目：お題の形を作るとずかんに入るよ</small>'
-      : '切りたい点を3つタップしてね<small>' + (st.lap === 1 ? '指でなぞると回るよ' : LVn.mode === 'yoso' ? st.lap + '周目：切る前に形をよそうするよ' : st.lap + '周目：' + LVn.tag) + '</small>';
+      : '切りたい点を3つタップしてね<small>' + (st.lap === 1 ? '指でなぞると回るよ' : LVn.mode === 'yoso' ? st.lap + '周目：切る前に形をよそうするよ' : LVn.mode === 'sen' ? st.lap + '周目：そのあと線を自分で引くよ' : st.lap + '周目：' + LVn.tag) + '</small>';
     else if (picks.length === 1) m = 'あと2つ';
-    else m = 'あと1つ<small>3つめで切れるよ</small>';
+    else m = 'あと1つ<small>' + (LVn.mode === 'sen' ? '3つめのあと、線を引くよ' : '3つめで切れるよ') + '</small>';
     $c('cutMsg').innerHTML = m;
-    $c('cutHintB').hidden = !(odai && !A && !demo && LVn.hint);
+    $c('cutMsg').parentNode.classList.toggle('tall', !!D || LVn.mode === 'sen');   // lap 3: room for two lines of help (also for the "can't draw these points" words)
+    $c('cutHintB').hidden = D ? D.closed : !(odai && !A && !demo && LVn.hint);
     const L = $c('cutL'), Rb = $c('cutR');
-    if (picks.length && !A && !demo) { L.textContent = '1つもどす'; L.dataset.act = 'undo'; L.disabled = false; }
+    if (D) { L.textContent = '1つもどす'; L.dataset.act = 'dundo'; L.disabled = D.closed || (D.prac > 0 && !D.hist.length && D.sel < 0); }
+    else if (picks.length && !A && !demo) { L.textContent = '1つもどす'; L.dataset.act = 'undo'; L.disabled = false; }
     else if (last && !pristine) { L.textContent = 'ゆっくり見る'; L.dataset.act = 'slow'; L.disabled = !!(A || demo); }
     else if (LVn.demo) { L.textContent = 'お手本'; L.dataset.act = 'demo'; L.disabled = !!(A || demo); }
+    else if (LVn.mode === 'sen' && (st.pr & 15) !== 15) { L.textContent = '線の練習'; L.dataset.act = 'prac'; L.disabled = !!A; }
     else { L.textContent = 'お題をえらぶ'; L.dataset.act = 'book'; L.disabled = !!A; }
-    Rb.disabled = pristine && !picks.length && !A;
+    // the right button: start over, or (practice) the same lesson again / the next lesson
+    if (D && D.prac) { Rb.textContent = 'はじめから'; Rb.dataset.act = 'prac'; Rb.dataset.n = D.prac; }
+    else if (pracEnd && !A && !pracAll && pracAfter(pracEnd)) { Rb.textContent = 'つぎのれんしゅう'; Rb.dataset.act = 'prac'; Rb.dataset.n = pracAfter(pracEnd); }
+    else { Rb.textContent = 'もう1回'; Rb.dataset.act = ''; }
+    Rb.disabled = pristine && !picks.length && !A && !D;
     renderMute();
   };
 
@@ -4979,6 +5440,7 @@ const CUTCORE = (() => {
   const setSolid = (key, keepCam) => {
     solidKey = key; st.solid = key; saveSt();
     main = mkPiece(K.make(key)); tray = null; A = null; demo = null; bad = null; last = null; result = null; msgOver = null; hintPts = null; dropQuiz();
+    D = null; pracEnd = 0; clearTimeout(drawTimer); clearTimeout(ruleTimer);
     if (!keepCam) { yaw = -.62; pitch = .44; }
     setPts(); place(); pristine = true; setRule(null);
     SW = { t0: performance.now(), kind: 'pop' };
@@ -4988,7 +5450,15 @@ const CUTCORE = (() => {
     const [a, b, c] = picks.map(i => pts[i].p);
     const pl = K.planeOf(main.S, a, b, c);
     if (pl.err) { showBad(pl.err, picks.slice()); return; }
-    if (lv().mode === 'yoso') {   // lap 3: guess the shape first
+    if (lv().mode === 'sen') {    // lap 3: the child draws the lines (only cuts the rules can draw)
+      const r = K.cut(main.S, pl);
+      if (!r) { showBad('face', picks.slice()); return; }
+      const why = K.drawable(main.S, r.cap, [a, b, c], MAXX * main.S.R);
+      if (why) { showBad(why, picks.slice()); return; }
+      startDraw(pl, r, 0);
+      return;
+    }
+    if (lv().mode === 'yoso') {   // lap 4: guess the shape first
       const r = K.cut(main.S, pl);
       if (!r) { showBad('face', picks.slice()); return; }
       openQuiz(pl, K.classify(r.cap));
@@ -5000,7 +5470,10 @@ const CUTCORE = (() => {
     bad = { t0: performance.now(), kind, pts: which.map(i => pts[i].p), face: kind === 'face' ? pts[which[0]].faces.find(f => pts[which[1]].faces.includes(f) && pts[which[2]].faces.includes(f)) : -1 };
     sfx('bad');
     picks.pop();
-    msgOver = kind === 'line' ? '3つの点が一直線だと、切る面が決まらないよ<small>3つめをちがう点にしてね</small>' : '3つとも同じ面の上だと、切れないよ<small>ほかの面の点もえらんでね</small>';
+    msgOver = kind === 'line' ? '3つの点が一直線だと、切る面が決まらないよ<small>3つめをちがう点にしてね</small>'
+      : kind === 'start' ? 'どの2つの点も、同じ面にないよ<small>同じ面に2つの点があると、線を引きはじめられるよ</small>'
+      : kind === 'stuck' ? 'この3つの点だと、決まりだけでは線を引ききれないよ<small>ほかの点をえらんでね</small>'
+      : '3つとも同じ面の上だと、切れないよ<small>ほかの面の点もえらんでね</small>';
     updUI(); kick();
   };
   const drawBad = (R, now) => {
@@ -5023,7 +5496,7 @@ const CUTCORE = (() => {
     if (picks.includes(i)) { picks.splice(picks.indexOf(i), 1); sfx('un'); msgOver = null; updUI(); kick(); return; }
     if (picks.length >= 3) return;
     picks.push(i); popT[i] = performance.now(); pristine = false; msgOver = null;
-    if (picks.length === 1) result = null;
+    if (picks.length === 1) { result = null; pracEnd = 0; }
     sfx('p' + picks.length);
     if (picks.length === 3) tryCut();
     updUI(); kick();
@@ -5038,7 +5511,7 @@ const CUTCORE = (() => {
   };
   const findPts = coords => coords.map(c => pts.findIndex(p => Math.abs(p.p[0] - c[0]) < 1e-3 && Math.abs(p.p[1] - c[1]) < 1e-3 && Math.abs(p.p[2] - c[2]) < 1e-3));
   const startDemo = () => {
-    if (A || demo || quiz || !lv().demo) return;
+    if (A || demo || quiz || D || !lv().demo) return;
     const list = DEMO[solidKey] && DEMO[solidKey].length ? DEMO[solidKey] : Object.keys(HINT).filter(n => HINT[n][0] === solidKey);
     let idx = [];
     if (list.length) {
@@ -5127,11 +5600,13 @@ const CUTCORE = (() => {
     if (shakeT && now - shakeT < 170 && !reducedMo()) { const k = 1 - (now - shakeT) / 170; g.translate((Math.random() - .5) * 7 * k, (Math.random() - .5) * 7 * k); more = true; }
     if (A) { drawCut(now); more = true; }
     else if (main) {
+      if (D && !SW && fitDraw()) more = true;
       const R = camR(yaw, pitch);
       drawTrayBack();
       drawPiece(R, main);
       if (tray) drawPiece(R, tray);
-      if (!SW || SW.kind === 'pop') drawPoints(R, now);
+      if (D) { if (drawDraw(R, now)) more = true; }
+      else if (!SW || SW.kind === 'pop') drawPoints(R, now);
       if (bad && drawBad(R, now)) more = true;
       if (hintPts && now - hintT < 4200) more = true;
       if (picks.some(i => now - (popT[i] || 0) < 300)) more = true;
@@ -5179,7 +5654,7 @@ const CUTCORE = (() => {
     down = { id: e.pointerId, x: p[0], y: p[1], lx: p[0], ly: p[1], lt: performance.now(), t0: performance.now() };
     dragging = false; vyaw = vpitch = 0; dim = false;
     ac();
-    if (!A && !demo && !quiz) { press = nearest(p[0], p[1]); kick(); }
+    if (!A && !demo && !quiz && !D) { press = nearest(p[0], p[1]); kick(); }
   });
   cv.addEventListener('pointermove', e => {
     if (!down || e.pointerId !== down.id) return;
@@ -5206,6 +5681,7 @@ const CUTCORE = (() => {
       if (A) { A.t0 -= 1e6; kick(); return; }               // a tap finishes the animation at once
       if (demo) { demo.t0 -= 1e6; kick(); return; }
       if (quiz) { kick(); return; }                          // while guessing, the stage only turns
+      if (D) { drawTap(p[0], p[1]); kick(); return; }        // drawing the lines: taps join points (no swap, no picking)
       if (tray && Math.hypot(p[0] - trayC()[0], p[1] - trayC()[1]) < trayR() + 8) { swap(); return; }
       const i = pr >= 0 ? pr : nearest(p[0], p[1]);
       if (i >= 0) pick(i);
@@ -5220,22 +5696,23 @@ const CUTCORE = (() => {
   $c('cutX').addEventListener('click', () => closeCut());
   $c('cutMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
   $c('cutSol').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b || A) return; if (b.dataset.s === solidKey && pristine) return; setSolid(b.dataset.s); });
-  $c('cutR').addEventListener('click', () => { if (A) finishCut(); setSolid(solidKey, true); sfx('pop'); });
-  $c('cutL').addEventListener('click', () => { const a = $c('cutL').dataset.act; if (a === 'undo') undo(); else if (a === 'slow') slowReplay(); else if (a === 'demo') startDemo(); else if (a === 'book' && !A) openBook(); });
+  $c('cutR').addEventListener('click', () => { const b = $c('cutR'); if (b.dataset.act === 'prac') { startPrac(+b.dataset.n); sfx('pop'); return; } if (A) finishCut(); setSolid(solidKey, true); sfx('pop'); });
+  $c('cutL').addEventListener('click', () => { const a = $c('cutL').dataset.act; if (a === 'dundo') drawUndo(); else if (a === 'undo') undo(); else if (a === 'slow') slowReplay(); else if (a === 'demo') startDemo(); else if (a === 'prac' && !A) { startPrac(pracNext()); sfx('pop'); } else if (a === 'book' && !A) openBook(); });
   $c('cutZk').addEventListener('click', () => { if (A) return; if (quiz) cancelQuiz(); openBook(); });
   $c('cutQz').addEventListener('click', e => { if (e.target.closest('#cutQzBack')) { cancelQuiz(); return; } const b = e.target.closest('button[data-nm]'); if (b) answerQuiz(b.dataset.nm); });
   $c('cutParty').addEventListener('click', e => { if (e.target.closest('#cutPartyGo')) nextLap(); else if (e.target.closest('#cutPartyLater')) { closeParty(); sfx('un'); } });
-  $c('cutHintB').addEventListener('click', showHint);
+  $c('cutHintB').addEventListener('click', () => { if (D) drawHint(); else showHint(); });
   $c('cutSh').addEventListener('click', e => {
     if (e.target.id === 'cutSh' || e.target.closest('#cutShX')) { closeBook(); return; }
     if (e.target.closest('#cutNext')) { if (lapDone()) nextLap(); else { closeBook(); maybeParty(); } return; }   // the party is never skipped
+    const pb = e.target.closest('button[data-pr]'); if (pb) { if (!A) { startPrac(+pb.dataset.pr); sfx('pop'); } return; }
     const tb = e.target.closest('.cutTile'); if (!tb || tb.disabled) return;
     const nm = tb.dataset.nm;
     odai = odai === nm ? null : nm; closeBook();
-    if (odai) { const h = HINT[odai]; if (h && h[0] !== solidKey) setSolid(h[0]); else if (main.caps.length || tray) setSolid(solidKey, true); }
+    if (odai) { const h = HINT[odai]; if (h && h[0] !== solidKey) setSolid(h[0]); else if (main.caps.length || tray || D) setSolid(solidKey, true); }   // a new odai while drawing lines: start again
     result = null; msgOver = null; hintPts = null; updUI(); kick();
   });
-  document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (partyOpen()) closeParty(); else if (!$c('cutSh').hidden) closeBook(); else if (quiz) cancelQuiz(); else closeCut(); } });
+  document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (partyOpen()) closeParty(); else if (!$c('cutSh').hidden) closeBook(); else if (quiz) cancelQuiz(); else if (D && D.sel >= 0) { D.sel = -1; updUI(); kick(); } else closeCut(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; lastT = 0; } else if (!document.hidden) kick(); });
   if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => { readColors(); kick(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener && mq.addListener(f); }
 
@@ -5247,6 +5724,7 @@ const CUTCORE = (() => {
     laterParty(600);   // e.g. a book that was already full before laps existed
   };
   const closeCut = () => {
+    if (D && D.closed) finishDraw();   // the lines were done: make the cut now (the drawing in progress is kept for later)
     if (A) finishCut();
     open = false; root.hidden = true; closeBook(); closeParty(); clearTimeout(partyTimer);
     if (raf) { cancelAnimationFrame(raf); raf = 0; } lastT = 0;
@@ -5259,6 +5737,15 @@ const CUTCORE = (() => {
       const R = camR(yaw, pitch), front = main.S.F.map(f => R(f.n)[2] > 1e-9), r = cv.getBoundingClientRect();
       o.at = pts.map((pt, i) => { const p = proj(R, main, pt.p, 0); return { i, x: Math.round(r.left + p[0]), y: Math.round(r.top + p[1]), vis: pt.faces.some(fi => front[fi]), faces: pt.faces.slice(), p: pt.p.map(v => +v.toFixed(4)) }; });
       o.capFace = main.S.F.map((f, i) => isCap(main, f) >= 0 ? i : -1).filter(i => i >= 0);
+    }
+    o.pr = st.pr; o.pracEnd = pracEnd;
+    if (D) {   // drawing the lines: where things are on the screen (for checking only)
+      const R = camR(yaw, pitch), r = cv.getBoundingClientRect(), sp = p => { const q = proj(R, main, p, 0); return [Math.round(r.left + q[0]), Math.round(r.top + q[1])]; };
+      const h = nextHint();
+      o.draw = { prac: D.prac, sel: D.sel, closed: D.closed, miss: D.miss, help: D.help, solo: D.solo, left: lineLeft(), ext: D.ext.length, s: +main.s.toFixed(2),
+        known: D.known.map(k => ({ src: k.src, at: sp(k.p), p: k.p.map(v => +v.toFixed(3)) })),
+        lines: D.lines.map(L => ({ drawn: L.drawn, faces: L.faces.slice(), a: sp(L.a), b: sp(L.b), mid: sp(lerp(L.a, L.b, .5)), pa: L.a.map(v => +v.toFixed(3)), pb: L.b.map(v => +v.toFixed(3)) })),
+        next: h && { kind: h.kind, face: h.face, X: h.X && sp(h.X), line: h.line && sp(lerp(h.line[0], h.line[1], .5)) }, rule: ruleNow, msg: $c('cutMsg').textContent };
     }
     return o;
   };
