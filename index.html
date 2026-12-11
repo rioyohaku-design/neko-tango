@@ -704,6 +704,8 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .nkg-root .nkgk-ot{--kc:var(--nkg-ot);--km:var(--nkg-otm)}
 /* メンバーカラー・グループカラー（--pc）。白や黄色でも見えるように、印にはふちをつける。字の色には使わない */
 .nkg-root{--nkg-edge:rgba(24,33,58,.45);--nkg-nc:#a7aec0}
+/* 行の折れ方：小さい字（ァ・ッ）や「ー」を行の頭にしない。最後の行が1字だけにならないようにする（pretty は使えるブラウザだけ。数と単位は部品の中で1つのかたまりにしてある） */
+.nkg-root{line-break:strict;text-wrap:pretty}
 @media (prefers-color-scheme:dark){.nkg-root{--nkg-edge:rgba(255,255,255,.55);--nkg-nc:#5f6782}}
 /* ハムコインの単位（おさいふと同じ書き方。おさいふ側の直しを当てる前でも後でも、ここでは同じに見える） */
 .nkg-root .ym,.nkg-root .hcu{font-style:normal;white-space:nowrap}
@@ -762,7 +764,9 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .nkg-date b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .nkg-date small{font-size:13px;font-weight:900;color:var(--sub)}
 .nkg-rt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.nkg-rt b{font-weight:900;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.nkg-rt b{font-weight:900;font-size:16px;line-height:1.35;overflow-wrap:anywhere;text-wrap:balance}
+/* 近い順の行で、とても長い名前（21字から）は、せまい画面だけ字を小さくする（7行になると、行をそろえる働きがきかず「グ」だけ落ちるため） */
+@media (max-width:359px){.nkg-rt b.nkg-long{font-size:14px}}
 .nkg-rt small{font-size:13px;font-weight:700;color:var(--sub);line-height:1.35}
 .nkg-tag{font-size:12px;font-weight:900;border-radius:7px;padding:1px 8px;color:#18213a;background:var(--kc);white-space:nowrap}
 .nkg-left{flex:none;font-weight:900;font-size:15px;color:var(--red);white-space:nowrap;text-align:right;line-height:1.25}
@@ -829,7 +833,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 /* 下から出る紙 */
 .nkg-sh{position:fixed;inset:0;z-index:43;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
 .nkg-shIn{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom));max-height:90%;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.nkg-shIn h3{margin:0 0 8px;font-size:21px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.nkg-shIn h3{margin:0 0 8px;font-size:21px;font-weight:900;line-height:1.35;overflow-wrap:anywhere;text-wrap:balance}
 .nkg-shIn p{margin:0 0 10px;line-height:1.65}
 .nkg-shIn dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 12px}
 .nkg-shIn dt{color:var(--sub);font-weight:700}
@@ -2502,7 +2506,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   };
   const todayMenuH = () => {
     const dl = daysLeft(), st = streakN(), dy = dailyNow(), p = todayPool();
-    let h = '<div class="today"><p class="sec">きょうのメニュー' + (dl > 0 ? '<small>2月1日まで、あと' + dl + '日</small>' : '') + '</p>';
+    let h = '<div class="today"><p class="sec">きょうのメニュー' + (dl > 0 ? '<small>2月1日まで、<span style="white-space:nowrap">あと' + dl + '日</span></small>' : '') + '</p>';
     h += '<button class="menu' + (dy.calc ? ' did' : '') + '" id="mCalc"><span><b>計算と逆算　' + CALC_N + '問</b><small>入試で毎回出る形。長い式も2問。紙に書いてから答えを入れる</small></span><span class="ck">' + (dy.calc ? '○' + dy.calc + '回' : '') + (calcSt.bestL ? '<small>ベスト' + fmtSec(calcSt.bestL) + '</small>' : '') + '</span></button>';
     const parts = (p.miss.length ? ['苦手' + p.miss.length + '枚'] : []).concat(p.due.length ? ['そろそろ復習' + p.due.length + '枚'] : []);
     const sub = parts.length ? parts.join('と、') + 'から先に出るよ' : '入試によく出る単元から多めに出るよ';
@@ -5440,6 +5444,11 @@ render(); loop(); tick(); wake();
   // 書き方はおさいふ（本体）と同じ：<i class="ym">550<i class="hcu">ﾊﾑｺｲﾝ</i></i>。読み上げは字のまま（role="img" はつけない）
   const COIN = '<i class="hcu">ﾊﾑｺｲﾝ</i>';
   const ym = n => '<i class="ym">' + (n < 0 ? '−' : '') + num(Math.abs(n)) + COIN + '</i>';
+  // 「あと3日」「のこり3日」のような、数とその単位は1つのかたまりにする（幅320で「日」だけ次の行に落ちないように）
+  const nw = t => '<span class="nkg-nw">' + t + '</span>';
+  // 文の終わりの3字も1つのかたまりにする（「よ。」「う」だけ次の行に落ちないように。text-wrap:pretty が使えない iPhone のため）
+  const tl = h => h.replace(/([^<>&;\s]{3})$/, (m, a) => nw(a));
+  const glue = h => h.replace(/([^<>&;\s]{3})(<\/(?:p|dd|small)>)/g, (m, a, z) => nw(a) + z);
   // 肉球は本体と同じ形
   const PAW = '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="16" rx="4" ry="5"/><ellipse cx="15.5" cy="9" rx="4" ry="5"/><ellipse cx="24.5" cy="9" rx="4" ry="5"/><ellipse cx="31.5" cy="16" rx="4" ry="5"/></svg>';
 
@@ -5655,7 +5664,7 @@ render(); loop(); tick(); wake();
   const dueLabel = x => (x && (x.k === 'gd' || (Array.isArray(x.its) && x.its.length)) ? '申込期限' : 'いつまでに');
   // 予定ごとの目標の予定と申込期限
   const evDue = g => { const x = g.ref && !g.ref.includes('#') ? findItem(g.ref) : null; return x && (x.p || (Array.isArray(x.its) && x.its.length)) ? { x, d: dueOf(nextOcc(x)) } : null; };
-  const gdLine = g => { const e = evDue(g); return (e && e.d === g.d && dueLabel(e.x) === '申込期限' ? '申込期限は' + jd(g.d) : jd(g.d) + 'までに') + (g.ls ? '・<span class="nkg-nw">しなもの' + lcnt(g) + 'こ</span>' : ''); }; // 「しなもの○こ」は1つのかたまり（「こ」だけ次の行に落ちないように）
+  const gdLine = g => { const e = evDue(g); return (e && e.d === g.d && dueLabel(e.x) === '申込期限' ? '申込期限は' + nw(jd(g.d)) : nw(jd(g.d) + 'までに')) + (g.ls ? '・<span class="nkg-nw">しなもの' + lcnt(g) + 'こ</span>' : ''); }; // 「しなもの○こ」は1つのかたまり（「こ」だけ次の行に落ちないように）
   const wantLabel = x => (x.k === 'ev' ? '行きたい！' : 'ほしい！');
   // 目標の名前（20字まで）。はじめからの予定で名前が長いものは、短い名前（gt）を持っている
   const gTitle = x => clean(x.gt || titleOf(x), 20);
@@ -5698,15 +5707,15 @@ render(); loop(); tick(); wake();
     let l1 = '', l2 = '', l2c = '';
     if (g.doneAt) { l1 = g.gn ? 'おうちの人に渡したよ（No.' + esc(g.gn) + '）' : 'おわった目標'; }
     else if (b == null) { l1 = 'おさいふが読めないので、くらべられません'; }
-    else if (s.hit) { l1 = '達成！' + (b > g.y ? '　' + ym(b - g.y) + 'あまる' : ''); l2 = s.days > 0 ? 'あと' + s.days + '日あるのに、もうたまったよ' : s.days === 0 ? 'きょうがその日。まにあったね' : ''; }
+    else if (s.hit) { l1 = '達成！' + (b > g.y ? '　' + ym(b - g.y) + 'あまる' : ''); l2 = s.days > 0 ? nw('あと' + s.days + '日') + 'あるのに、もうたまったよ' : s.days === 0 ? 'きょうがその日。まにあったね' : ''; }
     else if (s.days < 0) { l1 = 'あと' + ym(s.diff); l2 = jd(g.d) + 'はすぎたよ。日にちを変えるか、おわりにしよう'; l2c = ' nkg-late'; }
     else if (s.days === 0) { l1 = 'あと' + ym(s.diff) + '・きょうがその日'; }
-    else { l1 = 'あと' + ym(s.diff) + '・のこり' + s.days + '日'; l2 = '1日' + ym(s.per) + 'ずつで間に合う'; }
+    else { l1 = 'あと' + ym(s.diff) + '・' + nw('のこり' + s.days + '日'); l2 = '1日' + ym(s.per) + 'ずつで' + nw('間に合う'); }
     return '<button class="nkg-goal' + (s.hit && !g.doneAt ? ' nkg-hit' : '') + (g.doneAt ? ' nkg-done' : '') + '" data-goal="' + esc(g.id) + '">' +
       '<span class="nkg-gh"><b class="nkg-gt">' + esc(gName(g)) + '</b><b class="nkg-gy">' + ym(g.y) + '</b></span>' +
       '<span class="nkg-gd">' + gdLine(g) + '</span>' +
       (g.doneAt ? '' : '<span class="nkg-bar"><span class="nkg-track"><span class="nkg-fill" style="width:' + pc + '%"></span></span><span class="nkg-pct">' + pc + '%</span></span>') +
-      '<span class="nkg-gs">' + l1 + '</span>' + (l2 ? '<span class="nkg-gp' + l2c + '">' + l2 + '</span>' : '') +
+      '<span class="nkg-gs">' + tl(l1) + '</span>' + (l2 ? '<span class="nkg-gp' + l2c + '">' + tl(l2) + '</span>' : '') +
       (s.hit && !g.doneAt ? '<span class="nkg-stamp" aria-hidden="true">' + PAW + '達成</span>' : '') + '</button>';
   };
   const sumHTML = b => {
@@ -5729,8 +5738,8 @@ render(); loop(); tick(); wake();
     const pr = its ? Math.min(...x.its.map(i => i.p)) : x.p;
     return '<div class="nkg-row nkgk-' + x.k + '"' + pcs(x) + '><button class="nkg-rm" data-item="' + esc(x.id) + '" data-on="' + o.d + '">' +
       '<span class="nkg-date"><b>' + sd(on ? o.e : o.d) + '</b><small>' + (on ? 'まで' : wdOf(o.d)) + '</small></span>' +
-      '<span class="nkg-rt"><span class="nkg-tag">' + tag + (has ? '・目標あり' : '') + '</span><b>' + esc(titleOf(x)) + '</b>' +
-      '<small>' + esc(whoLine(x)) + (o.e ? (whoLine(x) ? '　' : '') + sd(o.d) + '〜' + sd(o.e) : '') + (o.more ? (whoLine(x) ? '　' : '') + '全部で' + x.ds.length + '日' : '') + (pr ? '　' + ym(pr) + (its ? 'から' : 'くらい') : '') + '</small></span></button>' +
+      '<span class="nkg-rt"><span class="nkg-tag">' + tag + (has ? '・目標あり' : '') + '</span><b' + (titleOf(x).length > 20 ? ' class="nkg-long"' : '') + '>' + esc(titleOf(x)) + '</b>' +
+      '<small>' + esc(whoLine(x)) + (o.e ? (whoLine(x) ? '　' : '') + sd(o.d) + '〜' + sd(o.e) : '') + (o.more ? (whoLine(x) ? '　' : '') + nw('全部で' + x.ds.length + '日') : '') + (pr ? '　' + nw(ym(pr) + (its ? 'から' : 'くらい')) : '') + '</small></span></button>' +
       '<span class="nkg-rr"><span class="nkg-left">' + when + '</span>' + wb + '</span></div>';
   };
 
@@ -5743,13 +5752,13 @@ render(); loop(); tick(); wake();
     if (note) h += '<p class="nkg-note">' + esc(note) + '</p>';
     if (ag.length) {
       h += ag.slice(0, 2).map(g => goalHTML(g, b)).join('');
-      if (ag.length > 2) h += '<button class="nkg-more" data-open="goal">ほかの目標も見る（あと' + (ag.length - 2) + 'こ）</button>';
+      if (ag.length > 2) h += '<button class="nkg-more" data-open="goal">ほかの目標も見る' + nw('（あと' + (ag.length - 2) + 'こ）') + '</button>';
     } else {
       h += '<p class="nkg-empty">カレンダーの予定から、「この日までに○' + COIN + 'ためたい」を作れるよ。</p>';
       const nx = upcoming().slice(0, 2);
       if (nx.length) h += '<p class="nkg-next">つぎの予定</p><div class="nkg-rows">' + nx.map(rowHTML).join('') + '</div>';
     }
-    box.innerHTML = h + '</div>';
+    box.innerHTML = glue(h + '</div>');
   };
 
   /* ---------- 全画面のカレンダー ---------- */
@@ -5793,7 +5802,7 @@ render(); loop(); tick(); wake();
     if (S.tab === 'cal') h += calHTML();
     else if (S.tab === 'list') h += listHTML();
     else h += goalTabHTML(b);
-    body.innerHTML = h;
+    body.innerHTML = glue(h);
   };
   const toolsHTML = () => {
     const off = groupsPresent().filter(g => S.off[g]).length;
@@ -5803,7 +5812,7 @@ render(); loop(); tick(); wake();
     const first = calY + '-' + pad(calM) + '-01', nd = new Date(calY, calM, 0).getDate(), last = calY + '-' + pad(calM) + '-' + pad(nd);
     const os = range(first, last, true), gs = active(), t = today();
     if (!selD || selD.slice(0, 7) !== first.slice(0, 7)) selD = t.slice(0, 7) === first.slice(0, 7) ? t : first;
-    let h = toolsHTML() + '<div class="nkg-calp"><div class="nkg-mh"><button class="nkg-nav" data-mv="-1" aria-label="前の月">‹</button><b>' + calY + '年' + calM + '月</b>' +
+    let h = toolsHTML() + '<div class="nkg-calp"><div class="nkg-mh"><button class="nkg-nav" data-mv="-1" aria-label="前の月">‹</button><b>' + nw(calY + '年') + nw(calM + '月') + '</b>' +
       (t.slice(0, 7) !== first.slice(0, 7) ? '<button class="nkg-tdy" data-mv="0">きょう</button>' : '') + '<button class="nkg-nav" data-mv="1" aria-label="つぎの月">›</button></div>' +
       '<div class="nkg-lg"><span><i class="nkg-m nkg-lgm"></i>誕生日</span><span><i class="nkg-m nkgk-ev nkg-lgm"></i>イベント</span><span><i class="nkg-bn nkgk-gd"></i>販売の期間</span><span><i class="nkg-ring"></i>目標の日</span></div>' +
       (Object.keys(COLORS.m).length || Object.keys(COLORS.g).length ? '<p class="nkg-lgc">色は、メンバーカラーとグループカラー。公式の色がわからないものは、はい色</p>' : '') +
@@ -5867,9 +5876,9 @@ render(); loop(); tick(); wake();
 
   /* ---------- 下から出る紙 ---------- */
   let shFocus = null;
-  const openSheet = html => { shFocus = document.activeElement; sheetIn.innerHTML = html; sheet.hidden = false; sheetIn.scrollTop = 0; const f = sheetIn.querySelector('h3'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } };
+  const openSheet = html => { shFocus = document.activeElement; sheetIn.innerHTML = glue(html); sheet.hidden = false; sheetIn.scrollTop = 0; const f = sheetIn.querySelector('h3'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } };
   const closeSheet = () => { if (!sheet || sheet.hidden) return; sheet.hidden = true; sheetIn.innerHTML = ''; if (shFocus && document.contains(shFocus)) shFocus.focus({ preventScroll: true }); };
-  const fm = (t, ok) => { const m = $('nkgFm'); if (m) { m.innerHTML = t; m.classList.toggle('nkg-ok', !!ok); } };
+  const fm = (t, ok) => { const m = $('nkgFm'); if (m) { m.innerHTML = tl(t); m.classList.toggle('nkg-ok', !!ok); } };
 
   // 予定の紙
   const itemSheet = (id, on) => {
@@ -5880,7 +5889,7 @@ render(); loop(); tick(); wake();
     let h = '<h3>' + dotOf(x) + esc(titleOf(x)) + '</h3><span class="nkgk-' + x.k + '"><span class="nkg-tag">' + KINDS[x.k] + '</span></span>' +
       '<dl><dt>日にち</dt><dd class="nkg-big">' + jd(o.d) + (o.e ? '〜<br>' + jd(o.e) : '') + '</dd>' +
       (x.ds && x.ds.length > 1 ? '<dt>' + (x.k === 'ev' ? '公演の日' : 'ある日') + '</dt><dd>' + x.ds.map(s => sd(s) + '（' + wdOf(s) + '）').join('・') + '</dd>' : '') +
-      '<dt>あと</dt><dd>' + (going ? (x.k === 'gd' ? 'いま販売中。' : 'いまやっているよ。') + 'おわりまであと' + leftDays(o.e) + '日' : L === 0 ? 'きょう！' : L > 0 ? L + '日' : 'おわったよ') + '</dd>' +
+      '<dt>あと</dt><dd>' + (going ? (x.k === 'gd' ? 'いま販売中。' : 'いまやっているよ。') + 'おわりまで' + nw('あと' + leftDays(o.e) + '日') : L === 0 ? 'きょう！' : L > 0 ? L + '日' : 'おわったよ') + '</dd>' +
       ((its.length || x.p) && dueLabel(x) === '申込期限' ? '<dt>申込期限</dt><dd>' + jd(due) + 'まで</dd>' : '') +
       (whoLine(x) ? '<dt>だれ</dt><dd>' + esc(whoLine(x)) + '</dd>' : '') +
       (x.p ? '<dt>ねだん</dt><dd>' + ym(x.p) + 'くらい</dd>' : '') +
@@ -5908,7 +5917,7 @@ render(); loop(); tick(); wake();
         (x.k === 'gd' && o.d > t ? '<p class="nkg-hint">はじまりは' + jd(o.d) + '。売り切れることもあるから、早めにためると安心だよ。</p>' : ''));
     }
     if (g) h += '<button class="nkg-b nkg-yel" data-goal="' + esc(g.id) + '"><span>この予定の目標を見る<span class="nkg-nw">（' + ym(g.y) + '）</span></span></button>';
-    else if (!late && x.p && !its.length && x.k !== 'bd') h += '<button class="nkg-b nkg-yel" data-want="' + esc(x.id) + '" data-on="' + o.d + '"><span>' + wantLabel(x) + '（' + ym(x.p) + 'を目標にする）</span></button>' +
+    else if (!late && x.p && !its.length && x.k !== 'bd') h += '<button class="nkg-b nkg-yel" data-want="' + esc(x.id) + '" data-on="' + o.d + '"><span>' + wantLabel(x) + '（' + ym(x.p) + nw('を目標にする）') + '</span></button>' +
       '<button class="nkg-link" data-mkgoal="' + esc(x.id) + '" data-on="' + o.d + '">金額や日にちをえらんで目標にする</button>';
     else h += '<button class="nkg-b nkg-main" data-mkgoal="' + esc(x.id) + '" data-on="' + o.d + '">' + (its.length ? 'じぶんで金額を決めて目標にする' : 'この日までにためる目標にする') + '</button>';
     h += '<div class="nkg-acts"><button class="nkg-b nkg-ghost" data-edit="' + esc(x.id) + '">直す</button>' +
@@ -6020,9 +6029,9 @@ render(); loop(); tick(); wake();
     if (!f.y || !isYMD(f.d)) { fm(''); return; }
     const L = leftDays(f.d);
     if (L < 0) { fm('その日はもうすぎているよ。'); return; }
-    if (b == null) { fm(jd(f.d) + 'まで、あと' + L + '日。', true); return; }
+    if (b == null) { fm(jd(f.d) + 'まで、' + nw('あと' + L + '日。'), true); return; }
     if (b >= f.y) { fm('いまのおさいふで、もうたりているよ！', true); return; }
-    fm(L === 0 ? 'きょうまでだと、あと' + ym(f.y - b) + 'たりないよ。' : 'あと' + ym(f.y - b) + '。のこり' + L + '日なので、<br>1日' + ym(Math.ceil((f.y - b) / L)) + 'ずつで間に合うよ。', L > 0);
+    fm(L === 0 ? 'きょうまでだと、あと' + ym(f.y - b) + 'たりないよ。' : 'あと' + ym(f.y - b) + '。' + nw('のこり' + L + '日') + 'なので、<br>1日' + ym(Math.ceil((f.y - b) / L)) + 'ずつで' + nw('間に合うよ。'), L > 0);
   };
   const saveGoal = () => {
     const f = readGoalForm(), b = bal(), old = gEdit ? S.goals.find(q => q.id === gEdit) : null;
@@ -6154,7 +6163,7 @@ render(); loop(); tick(); wake();
   const toast = html => {
     let t = document.querySelector('.nkg-toast');
     if (!t) { t = document.createElement('div'); t.className = 'nkg-toast nkg-root'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
-    t.innerHTML = html; t.hidden = false; t.classList.remove('nkg-tin'); void t.offsetWidth; t.classList.add('nkg-tin');
+    t.innerHTML = tl(html); t.hidden = false; t.classList.remove('nkg-tin'); void t.offsetWidth; t.classList.add('nkg-tin');
     clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3600);
   };
   let delArm = '';
@@ -6296,7 +6305,7 @@ render(); loop(); tick(); wake();
     const im = document.querySelector('#headCat img.photo'), L = leftDays(g.d);
     l.innerHTML = paws + '<div class="nkg-pc">' + (im && im.getAttribute('src') ? '<span class="nkg-pcat"><img src="' + esc(im.getAttribute('src')) + '" alt=""></span>' : '') +
       '<b class="nkg-pt">やったね！</b><span class="nkg-pn">「' + esc(gName(g)) + '」の目標</span><b class="nkg-py">' + ym(g.y) + '</b><b class="nkg-pn">を達成したよ！</b>' +
-      (L > 0 ? '<span class="nkg-pd">' + jd(g.d) + 'まで、まだ' + L + '日もあるのに！</span>' : L === 0 ? '<span class="nkg-pd">ちょうど、まにあったね！</span>' : '') +
+      (L > 0 ? '<span class="nkg-pd">' + tl(jd(g.d) + 'まで、' + nw('まだ' + L + '日') + 'もあるのに！') + '</span>' : L === 0 ? '<span class="nkg-pd">ちょうど、まにあったね！</span>' : '') +
       (more > 1 ? '<span class="nkg-pd">ほかにも' + (more - 1) + 'この目標を達成したよ</span>' : '') +
       '<button class="nkg-b nkg-main" data-pok="1">やったー！</button></div>';
     document.body.appendChild(l);
