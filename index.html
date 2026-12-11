@@ -2912,7 +2912,14 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     const v = Object.values(saiMarks(k)).filter(x => typeof x === 'number' && isFinite(x));
     return v.length >= s.ans.n ? v.reduce((a, b) => a + b, 0) : null;
   };
-  const saiCanOpen = k => !!(sai.open && sai.open[k]) || solvedKeys().has(k);
+  const saiCanOpen = k => !!(sai.open && sai.open[k]) || !!(sai.done && sai.done[k]) || solvedKeys().has(k);
+  // タイマーで「解き終わった」を押した教科も、答えを見て丸つけできるようにする（印は tangocho-saiten-v1 の done にだけ付ける）
+  document.addEventListener('neko-timer-done', ev => {
+    const k = ev && ev.detail && ev.detail.key;
+    if (typeof k !== 'string' || k.split('|').length !== 4) return;
+    saiObj('done')[k] = Date.now(); saiSave();
+    if (!$('sheet').hidden && [...$('sheetIn').querySelectorAll('[data-timer-key]')].some(b => b.dataset.timerKey === k)) showExam(k);
+  });
   // 記録の点数がない教科に、自分の丸つけ（全部つけ終わったもの）の点を重ねた写し。D は書きかえない
   const saiView = x => {
     const { e, r } = x;
@@ -3007,6 +3014,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     if (a.items.some(it => it.w)) h += '<p class="hnote">記述は、おうちの人に見てもらってもいいよ。△を押すと、部分点を1点ずつえらべます。</p>';
     else if (a.items.some(it => it.part)) h += '<p class="hnote">△を押すと、部分点を1点ずつえらべます。</p>';
     if (a.items.some(it => (it.t || []).includes('式・考え方も'))) h += '<p class="hnote">「式・考え方も」の問題は、式や考え方が書けているかも見てね。</p>';
+    if (a.items.some(it => (it.t || []).includes('目安'))) h += '<p class="hnote">「目安」の印は、学校の決まりではなく、丸つけのめやすです。迷ったら、おうちの人に聞いてもいいよ。</p>';
     if (a.tips && a.tips.length) h += '<details class="saitip"><summary>丸つけのめやす</summary><ul>' + a.tips.map(t => '<li' + (t[0] === '\u3000' ? ' class="sub"' : '') + '>' + esc(t.trim()) + '</li>').join('') + '</ul></details>';
     let g = null;
     for (const it of a.items) {
