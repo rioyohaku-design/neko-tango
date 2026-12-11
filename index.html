@@ -184,6 +184,8 @@ h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;marg
 .hc::before,.hc::after{position:absolute;left:50%;font-size:.6em;line-height:1;white-space:nowrap}
 .hc::before{content:"ハ";top:-.03em;transform:translateX(-50%) scaleX(1.36)}
 .hc::after{content:"ム";bottom:.02em;transform:translateX(-50%) scaleX(1.22)}
+/* 記号は0.6倍の字で組むので、まわりの太字より線が細くなる。線を少し足して太さをそろえる */
+.hc::before,.hc::after{-webkit-text-stroke:.05em currentColor}
 /* 取り消した金額の横線は、記号の上にも引く（記号は inline-block なので、数字の line-through が届かない） */
 .log li.void .y .hc,.rcpt.void .ry .hc{background:linear-gradient(currentColor,currentColor) no-repeat 0 50.5%/100% .065em}
 .hcintro{display:block;margin-bottom:6px}
@@ -1146,7 +1148,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const renderCards = () => {
     const decks = visDecks();
     let h = todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
-    if (ready() && cardYen > 0 && cardMax > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>（きょう' + yen(Math.min(cardToday(), cardMax)) + '／' + ym(cardMax) + '）</p>';
+    if (ready() && cardYen > 0 && cardMax > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b><i class="ym">（きょう' + yen(Math.min(cardToday(), cardMax)) + '／' + ym(cardMax) + '）</i></p>';
     const w = weakAll().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
     if (w) h += '<button class="btn main wide" id="weakAllBtn">苦手だけ（' + w + '枚' + (addN ? '＋おさらい' + addN + '枚' : '') + '）</button>';
@@ -2520,7 +2522,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     snd('give'); setTimeout(() => meow(2), 1250);
     setTimeout(done, reduced() ? 900 : 2300);
   };
-  const giveText = x => ['【ねこのおさいふ】No.' + x.no, 'おうちの人に' + yen(x.yen) + 'ハムコイン（1ハムコイン＝1円）を渡しました。', 'なにを買うため：' + x.memo, wdt(x.at), 'おさいふののこり：' + yen(x.after) + 'ハムコイン'].join('\n');
+  const giveText = x => ['【ねこのおさいふ】No.' + x.no, 'おうちの人に' + yen(x.yen) + 'ハムコイン（' + yen(x.yen) + '円）を渡しました。', 'なにを買うため：' + x.memo, wdt(x.at), 'おさいふののこり：' + yen(x.after) + 'ハムコイン'].join('\n');
   const showReceipt = (id, fresh) => {
     const x = xfers.find(x => x.id === id); if (!x) return;
     const v = !!x.voidAt, lp = !v && !!x.lump;
