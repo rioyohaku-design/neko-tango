@@ -123,6 +123,47 @@ h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;marg
 .sheetIn .hnote{font-size:13px;color:var(--sub);margin:6px 0 4px}
 .sheetIn .hnote b{display:block;font-size:12px}
 .sheetIn .locked{font-weight:700;font-size:15px;margin:4px 0}
+/* 過去問の丸つけ */
+.sheetIn:has(.saiw){max-height:94%}
+.saibar{position:sticky;top:-18px;z-index:2;margin:-18px -18px 12px;padding:12px 18px 10px;background:var(--paper);border-bottom:2px solid var(--rule);display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.saibar b{font-size:36px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.saibar b small{font-size:16px;margin-left:2px}
+.saibar span{font-weight:700;color:var(--sub);font-size:14px}
+.saibar span.fin{color:#1f8a4c}
+.saiw h3{margin:0 0 8px}
+.saiw .hnote{font-size:14px;line-height:1.6;margin:0 0 8px}
+.saitip{margin:4px 0 8px;font-size:14px;color:var(--sub)}
+.saitip summary{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:900;cursor:pointer;list-style:none}
+.saitip summary::-webkit-details-marker{display:none}
+.saitip summary::before{content:'▶';font-size:12px}
+.saitip[open] summary::before{content:'▼'}
+.saitip li{margin:0 0 6px;line-height:1.6}
+.saitip li.sub{list-style:none;margin-left:1em}
+.saig{display:flex;justify-content:space-between;gap:8px;margin:18px 0 0;padding:0 0 4px;border-bottom:2px solid var(--rule);font-weight:900;font-size:15px;color:var(--sub)}
+.saiq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.saiqh{grid-column:1;font-weight:900;font-size:15px;line-height:1.4}
+.saiqh small{font-weight:700;color:var(--sub);font-size:13px;margin-left:6px;white-space:nowrap}
+.saiqt{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--sub);color:var(--sub);border-radius:999px;padding:0 7px;margin:2px 4px 0 0;line-height:1.5;white-space:nowrap}
+.saiqa{grid-column:1;font-size:19px;font-weight:900;line-height:1.45;overflow-wrap:anywhere}
+.saiq.long .saiqa{grid-column:1/-1;font-size:16px;font-weight:700;line-height:1.75;background:var(--soft);color:var(--softink);border-radius:12px;padding:8px 12px}
+.saiqm{grid-column:1/-1;font-size:13px;color:var(--sub);line-height:1.6}
+.saiqb{grid-column:2;grid-row:1/3;display:flex;gap:6px}
+.saiq.long .saiqb{grid-row:1}
+.saiqb button{width:52px;height:52px;border-radius:14px;border:2.5px solid var(--rule);color:var(--sub);font-size:26px;font-weight:900;line-height:1}
+.saiqb button[aria-pressed=true]{border-color:currentColor}
+.saiqb button.o[aria-pressed=true]{background:#ffe0d6;color:#c2321a}
+.saiqb button.h[aria-pressed=true]{background:#ffeccc;color:#b85600}
+.saiqb button.x[aria-pressed=true]{background:#e3e8f4;color:#18213a}
+.saiqs{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-weight:900}
+.saiqs b{min-width:64px;text-align:center;font-size:18px}
+.saiqs button{width:56px;height:48px;border-radius:12px;background:var(--soft);color:var(--softink);font-size:26px;font-weight:900}
+.saiqs button:disabled{opacity:.35}
+.saiend{margin:18px 0 0}
+.saiend .saisum{font-size:20px;font-weight:900;margin:0 0 6px}
+.saiask .sainame{font-size:22px;font-weight:900;line-height:1.4;margin:0 0 10px}
+.saiask .row{margin-top:18px}
+.sheetIn .saiw .link,.sheetIn .saiask .link{color:var(--sub);opacity:1}
+@media (prefers-color-scheme:dark){.saiqb button.o[aria-pressed=true]{background:#5a2418;color:#ffb3a3}.saiqb button.h[aria-pressed=true]{background:#5a3a10;color:#ffcf8a}.saiqb button.x[aria-pressed=true]{background:#3a4566;color:#f3f0e6}.saibar span.fin{color:#72dca0}}
 /* money */
 .sum{background:var(--paper);color:var(--ink);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;box-shadow:0 6px 0 var(--deep);margin-bottom:18px}
 .sum .k{font-weight:700;color:var(--sub);grid-column:1/-1}
@@ -2269,14 +2310,14 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   const closeSheet = () => { $('sheet').hidden = true; };
   const showExam = k => {
     const x = findExam(k); if (!x) return;
-    const { e, r, s } = x;
+    const { e, r, s } = saiView(x);
     const sv = solves(s, k), todayRec = marks(k).find(x => dayKey(x.t) === dayKey(Date.now()));
     const todayPaid = todayRec && todayRec.lid && ledger.find(l => l.id === todayRec.lid && !canUndo(l));
     let h = '<h3>' + esc(e.school) + '<br>' + r.year + '年度' + esc(r.round) + '　' + esc(s.subj) + '</h3><dl>';
     h += '<dt>やった日</dt><dd>' + (sv.length ? sv.map((x, i) => (sv.length > 1 ? CIRC[Math.min(i + 1, 9) - 1] : '') + esc(md(x.t)) + (x.rec ? '' : '（この端末）')).join('　') : (r.keep ? 'まだ（温存中）' : 'まだ')) + '</dd>';
     const tot = roundMax(r), one = r.subjects.length === 1, has = s.score != null;
     const line = r.minScore && tot && !one && s.max ? r.minScore * s.max / tot : null;
-    if (has) h += '<dt>点数</dt><dd>' + esc(s.score) + (s.max ? '／' + s.max : '') + '</dd>';
+    if (has) h += '<dt>' + (s.sai ? '自分の丸つけ' : '点数') + '</dt><dd>' + esc(s.score) + (s.max ? '／' + s.max : '') + '</dd>';
     if (line != null) h += '<dt>合格最低点の目安</dt><dd>' + f1(line) + '／' + s.max + (has ? (Math.abs(s.score - line) < 0.05 ? '<small class="ok">目安と同じ</small>' : s.score > line ? '<small class="ok">目安より' + f1(s.score - line) + '点上</small>' : '<small>目安まであと' + f1(line - s.score) + '点</small>') : '') + '</dd>';
     if (s.avg != null) h += '<dt>受験者平均</dt><dd>' + esc(s.avg) + (s.max ? '／' + s.max : '') + (has ? (s.score >= s.avg ? '<small class="ok">' + (s.score > s.avg ? '平均より' + f1(s.score - s.avg) + '点上' : '平均と同じ') + '</small>' : '<small>平均まであと' + f1(s.avg - s.score) + '点</small>') : '') + '</dd>';
     if (r.minScore) h += '<dt>合格最低点</dt><dd>' + esc(r.minScore) + (tot ? '／' + tot : r.kind === '4科' ? '／320' : r.kind === '算数1教科' ? '／100' : '') + (one ? (has ? passT(s.score - r.minScore, r.yugu) : '') : '（' + r.subjects.length + '教科の合計）') + '</dd>';
@@ -2291,6 +2332,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     h += '</dl>';
     if (line != null) h += '<p class="hnote"><b>合格最低点の目安とは</b>合格最低点は' + r.subjects.length + '教科の合計です。どの教科も同じ割合でとると、' + esc(s.subj) + 'は' + f1(line) + '点。これが目安で、ほかの教科でとりかえすこともできます。</p>';
     if (s.note) h += '<p class="hnote"><b>おうちの記録のメモ</b>' + esc(s.note) + '</p>';
+    h += saiPart(k, r, s);
     const g = (D.redo || []).find(g => g.school === e.school && g.year === r.year && g.round === r.round && g.subject === s.subj);
     h += '<div class="row">';
     // タイマー（別の部品、ない版では出さない）：その教科の時間で出す。データに min があればそれを使う。
@@ -2678,6 +2720,215 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
     renderMoney();
   };
   window.addEventListener('storage', e => { if (e.key === MKEY) { loadMoney(); if (!editing && ui.tab === 'money') renderMoney(); } });
+
+  /* ---------- 過去問の丸つけ（答えと配点予想） ---------- */
+  // 答えは、回・教科ごとの暗号ファイル（教科のマスの ans.f）を開いたときに読む。開けるのは、その回・教科を解いたあと
+  // （記録表の日付・点数か、この端末の「きょうやった」。カードの ex と同じ solvedKeys）。端末の「きょうやった」だけのときは、
+  // 「答えを見ると本番の練習に使えない」を1回たしかめる。温存の回にはボタンを出さない。
+  // この端末に書くのは tangocho-saiten-v1 だけ：open＝答えを開いた時刻、g＝設問ごとの点（満点＝○、0＝×、そのあいだ＝△）、sent＝送った時刻
+  const SAIKEY = 'tangocho-saiten-v1';
+  const sai = readLS(SAIKEY);
+  const saiSave = () => writeLS(SAIKEY, sai);
+  const saiObj = n => (sai[n] && typeof sai[n] === 'object') ? sai[n] : (sai[n] = {});
+  let saiCur = null, saiRst = 0;
+  const saiBox = {};
+  const saiMarks = k => (sai.g && sai.g[k] && typeof sai.g[k] === 'object') ? sai.g[k] : {};
+  const saiTot = (k, s) => {
+    if (!s || !s.ans) return null;
+    const v = Object.values(saiMarks(k)).filter(x => typeof x === 'number' && isFinite(x));
+    return v.length >= s.ans.n ? v.reduce((a, b) => a + b, 0) : null;
+  };
+  const saiCanOpen = k => !!(sai.open && sai.open[k]) || solvedKeys().has(k);
+  // 記録の点数がない教科に、自分の丸つけ（全部つけ終わったもの）の点を重ねた写し。D は書きかえない
+  const saiView = x => {
+    const { e, r } = x;
+    if (!r.subjects.some(sb => sb.ans && sb.score == null)) return x;
+    const subs = r.subjects.map(sb => {
+      if (sb.score != null || !sb.ans) return sb;
+      const t = saiTot(pkey(e.school, r, sb), sb);
+      return t == null ? sb : Object.assign({}, sb, { score: t, max: sb.max || sb.ans.full, sai: 1 });
+    });
+    return { e, r: Object.assign({}, r, { subjects: subs }), s: subs[r.subjects.indexOf(x.s)] };
+  };
+  const saiPart = (k, r, s) => {
+    let h = '';
+    const own = r.subjects.filter(x => x.sai);
+    if (own.length) h += '<p class="hnote">' + own.map(x => esc(x.subj)).join('・') + 'は、自分の丸つけの点です' + (own.some(x => x.ans.est) ? '（配点は予想）' : '') + '。</p>';
+    if (!s.ans || r.keep) return h;
+    if (!saiCanOpen(k)) return h + '<p class="hnote">「きょうやった」を押すと、答えを見て丸つけできるよ。</p>';
+    const n = Object.keys(saiMarks(k)).length, t = saiTot(k, s);
+    return h + '<div class="row"><button class="btn main" data-sai="' + esc(k) + '">' + (t != null ? '丸つけを見る（' + f1(t) + '点）' : n ? '丸つけのつづき（' + n + '／' + s.ans.n + '問）' : '答えを見て丸つけ') + '</button></div>';
+  };
+  const saiName = x => esc(x.e.school) + '<br>' + x.r.year + '年度' + esc(x.r.round) + '　' + esc(x.s.subj);
+  const saiAsk = k => {
+    const x = findExam(k); if (!x) return;
+    openSheet('<div class="saiask"><h3>答えを見る前に</h3><p class="sainame">' + saiName(x) + '</p>' +
+      '<p>答えを見ると、この回はもう本番の練習には使えないよ。<br>この回・この教科を、ほんとうに解き終わった？</p>' +
+      '<div class="row"><button class="btn ghost" data-close="1">まだ。やめる</button><button class="btn main" data-saiok="' + esc(k) + '" disabled>解き終わった。答えを見る</button></div></div>');
+    setTimeout(() => { const b = $('sheetIn').querySelector('[data-saiok]'); if (b) b.disabled = false; }, 1000);
+  };
+  const saiLoad = async f => {
+    if (saiBox[f]) return saiBox[f];
+    const r = await fetch(f);
+    if (!r.ok) throw new Error('ans');
+    const a = JSON.parse(new TextDecoder().decode(await openBox(await r.arrayBuffer())));
+    if (!a || !Array.isArray(a.items)) throw new Error('ans');
+    return (saiBox[f] = a);
+  };
+  const saiOpen = async (k, ok) => {
+    const x = findExam(k); if (!x || !x.s.ans || x.r.keep) return;
+    if (!saiCanOpen(k)) { showExam(k); return; }
+    const rec = x.s.score != null || !!x.s.date;
+    if (!rec && !(sai.open && sai.open[k]) && !ok) { saiAsk(k); return; }
+    if (!(sai.open && sai.open[k])) { saiObj('open')[k] = Date.now(); saiSave(); }
+    const tok = {};
+    saiCur = { k, a: null, tok };
+    openSheet('<div class="saiw"><h3>' + saiName(x) + '</h3><p>答えを読みこんでいます…</p></div>');
+    let a = null;
+    try { a = await saiLoad(x.s.ans.f); } catch (err) { a = null; }
+    if (!saiCur || saiCur.tok !== tok || $('sheet').hidden) return;
+    if (!a) {
+      openSheet('<div class="saiw"><h3>' + saiName(x) + '</h3><p>答えが読みこめませんでした。電波のあるところで、もう一度押してね。</p><div class="row"><button class="btn main" data-sai="' + esc(k) + '">もう一度</button><button class="btn ghost" data-close="1">とじる</button></div></div>');
+      return;
+    }
+    // データが新しくなったときのために、ない設問の印を消し、配点より大きい点はそろえる
+    const m = saiMarks(k), ids = new Map(a.items.map(it => [it.id, it]));
+    let ch = false;
+    for (const id of Object.keys(m)) {
+      const it = ids.get(id);
+      if (!it || typeof m[id] !== 'number' || !isFinite(m[id])) { delete m[id]; ch = true; }
+      else if (m[id] > it.p || m[id] < 0) { m[id] = Math.min(it.p, Math.max(0, m[id])); ch = true; }
+    }
+    if (ch) saiSave();
+    saiCur = { k, a, x };
+    saiRst = 0;
+    saiDraw(false);
+  };
+  const saiState = (v, it) => typeof v !== 'number' ? '' : v >= it.p ? 'o' : v <= 0 ? 'x' : 'h';
+  const saiSum = (a, m) => {
+    let got = 0, n = 0;
+    for (const it of a.items) if (typeof m[it.id] === 'number') { got += m[it.id]; n++; }
+    return { got, n, left: a.items.length - n };
+  };
+  const saiRow = (it, v) => {
+    const st = saiState(v, it), long = !!it.w || String(it.a).length > 14;
+    const tags = (it.t || []).map(t => '<span class="saiqt">' + esc(t) + '</span>').join('') + (it.w ? '<span class="saiqt">記述</span>' : '');
+    const btn = (c, label, aria) => '<button class="' + c + '" data-sv="' + c + '" aria-pressed="' + (st === c) + '" aria-label="' + aria + '">' + label + '</button>';
+    let h = '<div class="saiq' + (long ? ' long' : '') + '" data-q="' + esc(it.id) + '">' +
+      '<div class="saiqh">' + esc(it.q) + '<small>' + it.p + '点</small>' + (tags ? '<br>' + tags : '') + '</div>' +
+      '<div class="saiqb">' + btn('o', '○', 'まる') + (it.part || st === 'h' ? btn('h', '△', 'さんかく（部分点）') : '') + btn('x', '×', 'ばつ') + '</div>' +
+      '<div class="saiqa">' + esc(it.a).replace(/\n/g, '<br>') + '</div>';
+    if (it.m) h += '<div class="saiqm">' + esc(it.m) + '</div>';
+    if (st === 'h') h += '<div class="saiqs"><span>△の点</span><button data-sv="-" aria-label="1点へらす"' + (v <= 1 ? ' disabled' : '') + '>－</button><b>' + v + '点</b><button data-sv="+" aria-label="1点ふやす"' + (v >= it.p - 1 ? ' disabled' : '') + '>＋</button></div>';
+    return h + '</div>';
+  };
+  const saiDraw = keep => {
+    const c = saiCur; if (!c || !c.a) return;
+    const { k, a, x } = c, m = saiMarks(k), sm = saiSum(a, m);
+    let h = '<div class="saiw"><div class="saibar"><b>' + f1(sm.got) + '<small>点</small></b><span>／' + a.full + '点' + (a.est ? '（配点は予想）' : '') + '</span>' +
+      (sm.left ? '<span>のこり' + sm.left + '問</span>' : '<span class="fin">ぜんぶつけた！</span>') + '</div>';
+    h += '<h3>' + saiName(x) + '</h3>';
+    h += '<p class="hnote">紙の答えと見くらべて、○か×を押してね。合計はすぐ出るよ。もう一度押すと消せます。' +
+      (a.est ? '配点は予想です（学校は配点を出していないので、本の予想の配点で数えています）。' : '配点は学校の解答のとおりです。') + '</p>';
+    if (a.items.some(it => it.w)) h += '<p class="hnote">記述は、おうちの人に見てもらってもいいよ。△を押すと、部分点を1点ずつえらべます。</p>';
+    else if (a.items.some(it => it.part)) h += '<p class="hnote">△を押すと、部分点を1点ずつえらべます。</p>';
+    if (a.items.some(it => (it.t || []).includes('式・考え方も'))) h += '<p class="hnote">「式・考え方も」の問題は、式や考え方が書けているかも見てね。</p>';
+    if (a.tips && a.tips.length) h += '<details class="saitip"><summary>丸つけのめやす</summary><ul>' + a.tips.map(t => '<li' + (t[0] === '\u3000' ? ' class="sub"' : '') + '>' + esc(t.trim()) + '</li>').join('') + '</ul></details>';
+    let g = null;
+    for (const it of a.items) {
+      if ((it.g || '') !== g) {
+        g = it.g || '';
+        if (g) {
+          const grp = a.items.filter(y => (y.g || '') === g), tot = grp.reduce((n, y) => n + y.p, 0), got = grp.reduce((n, y) => n + (typeof m[y.id] === 'number' ? m[y.id] : 0), 0);
+          h += '<div class="saig"><span>' + esc(g) + '</span><span>' + f1(got) + '／' + tot + '点</span></div>';
+        }
+      }
+      h += saiRow(it, m[it.id]);
+    }
+    h += '<div class="saiend">';
+    if (!sm.left) h += '<p class="saisum">合計　' + f1(sm.got) + '点／' + a.full + '点</p>';
+    h += '<div class="row">' + (!sm.left ? '<button class="btn main" data-saicmp="' + esc(k) + '">合格最低点や平均とくらべる</button>' : '') +
+      '<button class="btn main send" data-saisend="' + esc(k) + '">おうちの人に送る</button><button class="btn ghost" data-close="1">とじる</button></div>' +
+      '<div class="ask-row" style="justify-content:center;margin-top:18px"><button class="link" data-sairst="' + esc(k) + '">' + (saiRst > Date.now() ? 'もう一度押すと、○と×がぜんぶ消えるよ' : '最初からつけなおす') + '</button></div></div></div>';
+    const el = $('sheetIn'), top = el.scrollTop;
+    el.innerHTML = h; $('sheet').hidden = false;
+    if (keep) el.scrollTop = top;
+  };
+  const saiMark = (id, v) => {
+    const c = saiCur; if (!c || !c.a) return;
+    const it = c.a.items.find(y => y.id === id); if (!it) return;
+    const g = saiObj('g'), m = (g[c.k] && typeof g[c.k] === 'object') ? g[c.k] : (g[c.k] = {});
+    const was = m[id], st = saiState(was, it), before = saiSum(c.a, m).left;
+    if (v === 'o') { if (st === 'o') delete m[id]; else m[id] = it.p; }
+    else if (v === 'x') { if (st === 'x') delete m[id]; else m[id] = 0; }
+    else if (v === 'h') { if (st === 'h') delete m[id]; else m[id] = Math.min(it.p - 1, Math.max(1, it.pv || Math.floor(it.p / 2))); }
+    else if (v === '-' || v === '+') { if (st !== 'h') return; m[id] = Math.min(it.p - 1, Math.max(1, was + (v === '+' ? 1 : -1))); }
+    else return;
+    if (it.p < 2 && v === 'h') delete m[id];
+    if (!saiSave()) { if (was === undefined) delete m[id]; else m[id] = was; return; }
+    const after = saiSum(c.a, m).left;
+    if (before > 0 && after === 0) { snd('done'); meow(2); catBurst(8); } else snd('flip');
+    saiDraw(true);
+  };
+  const saiText = k => {
+    const c = saiCur && saiCur.k === k && saiCur.a ? saiCur : null, x = findExam(k);
+    if (!c || !x) return '';
+    const m = saiMarks(k), sm = saiSum(c.a, m), a = c.a;
+    const ng = a.items.filter(it => saiState(m[it.id], it) === 'x').map(it => it.q);
+    const half = a.items.filter(it => saiState(m[it.id], it) === 'h').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
+    const kij = a.items.filter(it => it.w && typeof m[it.id] === 'number').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
+    const L = ['過去問の丸つけ（自分で採点）', x.e.school + '　' + x.r.year + '年度' + x.r.round + '　' + x.s.subj,
+      f1(sm.got) + '点／' + a.full + '点' + (a.est ? '（配点は予想）' : '') + (sm.left ? '　まだつけていない問題：' + sm.left + '問' : '')];
+    if (ng.length) L.push('×：' + ng.join('、'));
+    if (half.length) L.push('△：' + half.join('、'));
+    if (kij.length) L.push('記述（見てほしい）：' + kij.join('、'));
+    if (sai.open && sai.open[k]) L.push('答えを開いた日：' + md(sai.open[k]));
+    L.push('（ねこの単語帳から）');
+    return L.join('\n');
+  };
+  const saiSend = k => {
+    const t = saiText(k); if (!t) return;
+    openSheet('<div class="saiw"><h3>おうちの人に送る</h3><p class="repnote">「メッセージで送る」を押して、おうちの人をえらんで送ってね。</p><pre class="rep" id="saiRep">' + esc(t) + '</pre>' +
+      '<div class="row"><button class="btn main send" data-saisms="' + esc(k) + '">メッセージで送る</button>' + (navigator.share ? '<button class="btn ghost half" data-saishare="' + esc(k) + '">ほかの方法で</button>' : '') +
+      '<button class="btn ghost half" data-saicopy="' + esc(k) + '">コピーする</button><button class="btn ghost" data-sai="' + esc(k) + '">丸つけにもどる</button></div></div>');
+  };
+  const saiSent = k => { saiObj('sent')[k] = Date.now(); saiSave(); };
+  $('sheet').addEventListener('click', e => {
+    const b = e.target.closest('[data-sai],[data-saiok],[data-sv],[data-saicmp],[data-saisend],[data-saisms],[data-saishare],[data-saicopy],[data-sairst]');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.sai != null) { saiOpen(d.sai); return; }
+    if (d.saiok != null) { if (!b.disabled) saiOpen(d.saiok, true); return; }
+    if (d.sv != null) { const q = b.closest('[data-q]'); if (q) saiMark(q.dataset.q, d.sv); return; }
+    if (d.saicmp != null) { showExam(d.saicmp); return; }
+    if (d.saisend != null) { saiSend(d.saisend); return; }
+    if (d.saisms != null) {
+      const a = document.createElement('a'); a.href = 'sms:&body=' + encodeURIComponent(saiText(d.saisms)); document.body.appendChild(a); a.click(); a.remove();
+      saiSent(d.saisms); return;
+    }
+    if (d.saishare != null) { const k = d.saishare; navigator.share({ text: saiText(k) }).then(() => saiSent(k)).catch(() => {}); return; }
+    if (d.saicopy != null) {
+      const k = d.saicopy, t = saiText(k);
+      const done = () => { b.textContent = 'コピーしたよ'; saiSent(k); };
+      const pick = () => { const el = $('saiRep'); if (el) { const r = document.createRange(); r.selectNodeContents(el); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); } b.textContent = '文をえらんだよ。長押しでコピーしてね'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(pick); else pick();
+      return;
+    }
+    if (d.sairst != null) {
+      if (saiRst > Date.now()) { if (sai.g) delete sai.g[d.sairst]; saiSave(); saiRst = 0; }
+      else {
+        saiRst = Date.now() + 4000;
+        const rk = d.sairst;
+        setTimeout(() => {
+          if (!saiRst || saiRst > Date.now()) return;
+          saiRst = 0;
+          const rb = $('sheetIn').querySelector('[data-sairst]');
+          if (rb && !$('sheet').hidden && saiCur && saiCur.k === rk) rb.textContent = '最初からつけなおす';
+        }, 4100);
+      }
+      saiDraw(true);
+    }
+  });
 
   /* ---------- events ---------- */
   for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => setTab(b.dataset.tab));
