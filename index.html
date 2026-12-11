@@ -1052,6 +1052,24 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .pgSend:active{transform:translateY(2px)}
 .pgNote{margin:-4px 0 6px;font-size:13px;opacity:.85;line-height:1.6;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.pgC.now::after,.pgT.pop i{animation:none}.pgSc .pgScH i{transition:none}}
+/* きょう使った時間 */
+.pgBig b.lt{font-size:26px}
+.pgUseL{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px 10px;margin:4px 0 0}
+.pgUseN{font-size:14px;font-weight:900;white-space:nowrap}
+.pgUseB{display:block;height:12px;border-radius:6px;background:var(--rule);overflow:hidden}
+.pgUseB i{display:block;height:100%;min-width:12px;border-radius:6px}
+.pgUseB i.z{min-width:0}
+.pgUseB i.s,.pgLeg2 .us{background:var(--red)}
+.pgUseB i.p,.pgLeg2 .up{background:var(--sub)}
+.pgUseL em{font-style:normal;font-size:14px;font-weight:900;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pgUseL em.z{color:var(--sub);font-weight:700}
+.pgUseSep{grid-column:1/-1;height:0;border-top:1.5px dashed var(--sub);opacity:.45;margin:1px 0}
+.pgLeg2 .us,.pgLeg2 .up{width:14px;height:10px;border-radius:4px;flex:none}
+.pgUseCat{display:flex;align-items:center;gap:10px;margin:12px 0 0}
+.pgUseCat img.cat.photo{width:44px;height:44px;display:block;flex:none}
+.pgUseCat span,.pgKeep{word-break:keep-all;overflow-wrap:anywhere}
+.pgUseCat span{position:relative;flex:1;background:var(--soft);color:var(--softink);border-radius:14px;padding:9px 12px;font-size:14px;font-weight:900;line-height:1.5}
+.pgUseCat span::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:var(--soft)}
 </style>
 </head>
 <body>
@@ -2403,7 +2421,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
   // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
-  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N });
+  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -6398,7 +6416,8 @@ render(); loop(); tick(); wake();
    数え方は、ほかの画面と同じにする：
      過去問のマス＝過去問タブのうまったマス（点数・解いた日・この端末の「きょうやった」。solvedKeys と同じ）。温存の回は数えない
      解き直し＝redoP の d（解説動画は w か d）、カード＝visDecks（解いた回のカードだけ）の rec
-   この部品は localStorage に何も書かない。おうちの人へは、今ある「おうちの人に送る」の文に数行を足す（window.__nekoProgText）。
+   localStorage に書くのは tangocho-use-v1（きょう使った時間）だけ。ほかの記録は読むだけ。
+   おうちの人へは、今ある「おうちの人に送る」の文に数行を足す（window.__nekoProgText）。
    学校名はデータから読む（データの最初の学校を、いちばん大きく出す）。ids と classes は "pg" で始める。 */
 const $p = id => document.getElementById(id);
 const escP = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -6485,6 +6504,145 @@ const todayOf = s => {
   return { cards: Number(lg.cards) || 0, calc: Number(cd.sets) || 0 };
 };
 
+/* ---------- きょう使った時間：どの機能を何秒使ったかを、日ごとに数える ----------
+   数えるのは、画面が前に出ていて、さわっているあいだ（最後にさわってから2分まで）。どの機能かは、いちばん上に見えている画面で決める。
+   動画が流れているあいだは、さわらなくても数える。
+   タイマー（過去問の時間を計るもの）で時間が進んでいるあいだは、さわっていなくても、裏に回っていても、ほかの画面を見ていても、
+   過去問として数える（紙で解いているあいだなので。2重には数えない）。止めているとき・時間切れのあとは、ふつうの数え方（2分）にもどる。
+   タイマーは window.__nekoTimer.state() を読むだけ（run.endAt が数なら進んでいる。止めているときは null）。
+   iPhone は裏に回るとこの部品も止まるので、もどったとき・開き直したときに、止まっていたあいだのタイマーの分をまとめて足す
+   （どこまで数えたかの時刻を tk に残す）。
+   鍵を開ける前から数える（おさいふと立体を切ろうは鍵なしで使える）。
+   書くのは tangocho-use-v1 だけ：{ v: 1, tk: 数えおわった時刻, d: { 'YYYY-MM-DD': { kk, redo, cards, calc, cut, money, other（秒） } } }。14日分だけ残す。
+   こわれていたら捨てて0から。 */
+const UKEY = 'tangocho-use-v1', UCATS = ['kk', 'redo', 'cards', 'calc', 'cut', 'money', 'other'];
+const UNAME = { kk: '過去問', redo: '解き直し', cards: 'カード', calc: '計算と逆算', cut: '立体を切ろう', money: 'おさいふ', other: 'そのほか' };
+const USTUDY = { kk: 1, redo: 1, cards: 1, calc: 1 };
+const UIDLE = 120000, UTICK = 1000, UCUT = 1200;   // 2分さわらないと止める／1秒ごと／立体を切ろうが20分をこえたら、ねこが一言
+const pad2 = n => (n < 10 ? '0' : '') + n;
+const ukey = t => { const d = new Date(t); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+const useFresh = () => ({ v: 1, d: {} });
+const useRead = () => {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(UKEY) || 'null'); } catch (e) { return useFresh(); }
+  if (!o || typeof o !== 'object' || o.v !== 1 || !o.d || typeof o.d !== 'object' || Array.isArray(o.d)) return useFresh();
+  if (o.tk != null && (typeof o.tk !== 'number' || !isFinite(o.tk))) return useFresh();
+  for (const [k, x] of Object.entries(o.d)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !x || typeof x !== 'object' || Array.isArray(x)) return useFresh();
+    for (const [c, n] of Object.entries(x)) if (!UCATS.includes(c) || typeof n !== 'number' || !isFinite(n) || n < 0 || n > 86400) return useFresh();
+  }
+  return o;
+};
+let upend = {}, uLastT = Date.now(), uAct = Date.now(), uFlushT = Date.now(), uWork = 'cards';   // upend：まだ書いていない分（ミリ秒）
+const useFlush = () => {
+  uFlushT = Date.now();
+  if (!Object.keys(upend).length && !useRun()) return;
+  const o = useRead(), keep = {};
+  for (const [dk, p] of Object.entries(upend)) for (const [c, ms] of Object.entries(p)) {
+    const sec = Math.floor(ms / 1000);
+    if (sec > 0) { const x = o.d[dk] || (o.d[dk] = {}); x[c] = Math.min(86400, (x[c] || 0) + sec); }
+    if (ms - sec * 1000 > 0) (keep[dk] || (keep[dk] = {}))[c] = ms - sec * 1000;
+  }
+  const c0 = new Date(); c0.setDate(c0.getDate() - 13);
+  const old = ukey(c0.getTime());
+  for (const k of Object.keys(o.d)) if (k < old) delete o.d[k];
+  o.tk = uLastT;   // ここまで数えた
+  try { localStorage.setItem(UKEY, JSON.stringify(o)); upend = keep; } catch (e) { /* 書けないときは、たまった分を持ったまま次に書く */ }
+};
+const vis = el => !!el && !el.hidden && el.getClientRects().length > 0;
+const tabNow = () => { const t = document.querySelector('#main .tabs [aria-selected="true"]'); return t ? t.dataset.tab : ''; };
+// いちばん上に見えている画面から、どの機能かを決める（重なりの上から順に見る）
+const useWhich = () => {
+  if (vis($p('tmV'))) return 'kk';                       // タイマー
+  if (vis($p('cutView'))) return 'cut';                  // 立体を切ろう
+  if (vis($p('paySc')) || vis($p('nkgSh')) || vis($p('nkgSc'))) return 'money';   // おさいふ・ためる目標カレンダー
+  const sh = $p('sheet');
+  if (vis(sh)) {
+    if (sh.querySelector('.saiw,.saiask')) return 'kk';  // 丸つけ
+    if (sh.querySelector('#repText')) return 'other';    // おうちの人に送る
+  }
+  if (vis(root)) return 'other';                         // どこまでやった？
+  if (vis($p('calc'))) return (uWork = 'calc');
+  if (vis($p('vview'))) return (uWork = 'redo');         // 解説動画
+  if (vis($p('play'))) {
+    let k = null;
+    try { const s = window.__nekoProg(); k = s && s.sess && s.sess.kind; } catch (e) {}
+    return (uWork = k === 'redo' ? 'redo' : k === 'deck' ? 'cards' : tabNow() === 'redo' ? 'redo' : 'cards');
+  }
+  if (vis($p('done'))) return uWork;                     // おわりの画面・ごほうびの動画は、その前の機能
+  const t = tabNow();
+  if (t === 'money') return 'money';
+  if (vis($p('pLock')) || vis($p('pLoading'))) return 'other';
+  return t === 'redo' ? 'redo' : t === 'cards' ? 'cards' : t === 'log' ? 'kk' : 'other';
+};
+// さわらなくても「使っている」：動画が流れている
+const useBusy = () => {
+  for (const v of document.querySelectorAll('video')) if (!v.paused && !v.ended && vis(v)) return true;
+  return false;
+};
+// タイマーで時間が進んでいるか（読むだけ）。進んでいれば run（endAt＝おわる時刻、startedAt＝始めた時刻）
+const useRun = () => {
+  try { const m = window.__nekoTimer && window.__nekoTimer.state(); return m && m.run && typeof m.run.endAt === 'number' ? m.run : null; } catch (e) { return null; }
+};
+// a〜b（時刻、ミリ秒）を c に足す。日をまたいだら、それぞれの日に分ける
+const useAdd = (c, a, b) => {
+  while (b > a) {
+    const d = new Date(a); d.setHours(24, 0, 0, 0);
+    const e = Math.min(b, d.getTime()), dk = ukey(a), p = upend[dk] || (upend[dk] = {});
+    p[c] = (p[c] || 0) + (e - a);
+    a = e;
+  }
+};
+const useTick = () => {
+  const t = Date.now(), a = Math.min(uLastT, t), r = useRun();
+  uLastT = t;
+  let a2 = a;
+  // タイマーで時間が進んでいるあいだ：さわっていなくても、裏に回っていても、止まっていても、ほかの画面を見ていても、過去問
+  if (r) { const e = Math.min(t, r.endAt); useAdd('kk', Math.max(a, Number(r.startedAt) || 0), e); a2 = Math.max(a, e); }
+  // それ以外：画面が前に出ていて、さわって2分以内（か動画が流れている）なら、見えている画面の機能に足す（1回に2秒まで。止まっていたあいだの分は足さない）
+  if (a2 < t && document.visibilityState === 'visible' && (t - uAct <= UIDLE || useBusy())) useAdd(useWhich(), Math.max(a2, t - 2 * UTICK), t);
+  if (t - uFlushT > 15000) useFlush();
+};
+const useTouch = () => { uAct = Date.now(); };
+for (const ev of ['pointerdown', 'touchstart', 'keydown', 'click', 'wheel']) document.addEventListener(ev, useTouch, { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { useTick(); if (document.visibilityState !== 'visible') useFlush(); else uAct = Date.now(); });
+window.addEventListener('pagehide', () => { useTick(); useFlush(); });
+// 開き直したとき：タイマーが進んでいれば、前に数えおわった時刻（tk）から数える
+{ const o0 = useRead(), t0 = Date.now(); if (useRun() && typeof o0.tk === 'number' && o0.tk < t0) uLastT = o0.tk; }
+setInterval(useTick, UTICK);
+// きょうの秒数と、見せる分。分は合計に合うように配る（いちばん大きい端数から1分ずつ）
+const useToday = () => {
+  const dk = ukey(Date.now()), x = useRead().d[dk] || {}, p = upend[dk] || {}, sec = {};
+  let tot = 0;
+  for (const c of UCATS) { sec[c] = (x[c] || 0) + (p[c] || 0) / 1000; tot += sec[c]; }
+  const T = Math.round(tot / 60), m = {};
+  let sum = 0;
+  for (const c of UCATS) { m[c] = Math.floor(sec[c] / 60); sum += m[c]; }
+  const ord = UCATS.filter(c => sec[c] / 60 - m[c] > 0).sort((a, b) => (sec[b] / 60 - m[b]) - (sec[a] / 60 - m[a]));
+  for (let i = 0; i < T - sum && i < ord.length; i++) m[ord[i]]++;
+  const fm = n => (n >= 60 ? Math.floor(n / 60) + '時間' + (n % 60 ? n % 60 + '分' : '') : n + '分');
+  const lab = c => (m[c] ? fm(m[c]) : sec[c] > 0 ? '1分未満' : '0分');
+  return { sec, m, T, tot, fm, lab, totL: T ? fm(T) : tot > 0 ? '1分未満' : '0分' };
+};
+const useLine = () => {
+  const u = useToday(), parts = UCATS.filter(c => u.sec[c] > 0).map(c => UNAME[c] + u.lab(c));
+  return '■きょう使った時間：合計' + u.totL + (parts.length ? '（' + parts.join('・') + '）' : '');
+};
+const useBoxH = img => {
+  const u = useToday(), mx = Math.max(1, ...UCATS.map(c => u.sec[c]));
+  const big = u.T >= 60 ? '<b>' + Math.floor(u.T / 60) + '</b>時間' + (u.T % 60 ? '<b>' + (u.T % 60) + '</b>分' : '') : u.T ? '<b>' + u.T + '</b>分' : '<b class="lt">' + u.totL + '</b>';
+  let h = '<div class="pgBox pgUse"><h3>きょう使った時間</h3><p class="pgBig">合計' + big + '</p><div class="pgUseL">';
+  UCATS.forEach(c => {
+    if (c === 'cut') h += '<span class="pgUseSep" aria-hidden="true"></span>';   // ここから下は、遊び・そのほか
+    h += '<span class="pgUseN">' + UNAME[c] + '</span>' +
+      '<span class="pgUseB" aria-hidden="true"><i class="' + (USTUDY[c] ? 's' : 'p') + (u.sec[c] > 0 ? '' : ' z') + '" style="width:' + wpc(u.sec[c], mx) + '%"></i></span>' +
+      '<em' + (u.sec[c] > 0 ? '' : ' class="z"') + '>' + u.lab(c) + '</em>';
+  });
+  h += '</div><p class="pgLeg2"><span><i class="us"></i>勉強</span><span><i class="up"></i>遊び・そのほか</span></p>';
+  if (u.sec.cut > UCUT) h += '<p class="pgUseCat">' + (img ? '<img class="cat photo" src="' + escP(img.getAttribute('src')) + '" alt="" draggable="false">' : '') + '<span>きょうは<wbr>切断が<wbr>たくさん。<wbr>つぎは<wbr>過去問か<wbr>解き直しに<wbr>しよう</span></p>';
+  return h + '<p class="pgHint pgKeep">この端末で、<wbr>さわっている<wbr>あいだだけ<wbr>数えるよ。<wbr>2分<wbr>さわらないと<wbr>止まるよ。<wbr>動画が<wbr>流れている<wbr>あいだも<wbr>数えるよ。<wbr>タイマーが<wbr>動いている<wbr>あいだは、<wbr>過去問として<wbr>数えるよ。</p></div>';
+};
+
 /* ---------- タブの上の帯 ---------- */
 let bar = null;
 const makeBar = () => {
@@ -6561,6 +6719,8 @@ const renderPg = (first) => {
     chip('redo', rdT.length > 0, '解き直し', rdT.length ? rdT.join('<br>') : 'まだ', '解き直しのタブを開く。きょうは' + (rdT.length ? rdT.join('と') : 'まだ')) +
     chip('cards', td.cards > 0, 'カード', td.cards ? td.cards + 'セット' : 'まだ', 'カードのタブを開く。きょうは' + (td.cards ? td.cards + 'セットやった' : 'まだ')) +
     chip('calc', td.calc > 0, '計算', td.calc ? td.calc + '回' : '逆算' + cN + '問', '計算と逆算を始める（' + cN + '問）。きょうは' + (td.calc ? td.calc + '回やった' : 'まだ')) + '</div></div>';
+  // きょう使った時間
+  h += useBoxH(img);
   // 過去問のマス
   if (ex.schools.length) {
     const top = ex.schools[0];
@@ -6658,6 +6818,7 @@ const backFromCalc = () => {
 window.__nekoProgText = () => {
   const s = snap(); if (!s) return '';
   const ex = examsOf(s), rd = redoOf(s), cd = cardsOf(s), cal = calOf(s, ex), L = ['どこまでやったか'];
+  const use = useLine();   // きょう使った時間は、きょうの記録のすぐ下に1行
   if (ex.schools.length) {
     const top = ex.schools[0], rest = ex.schools.slice(1).filter(x => x.dn);
     const dv = top.rows.reduce((a, r) => a + r.cells.filter(c => c.done && c.dev).length, 0);
@@ -6668,7 +6829,7 @@ window.__nekoProgText = () => {
   if (rd.n) L.push('■解き直し：' + rd.dn + '／' + rd.n + '問' + (rd.n > rd.dn ? '（のこり' + (rd.n - rd.dn) + '問）' : '（ぜんぶおわり）'));
   if (rd.vn) L.push('■解説動画：' + rd.vdn + '／' + rd.vn + '本');
   if (cd.n) L.push('■カード：○になった' + cd.ok + '枚・苦手' + cd.ng + '枚・まだ' + cd.fresh + '枚（ぜんぶで' + cd.n + '枚）');
-  return L.length > 1 ? L.join('\n') : '';
+  return L.length > 1 ? use + '\n\n' + L.join('\n') : use;
 };
 
 /* ---------- いつ描き直すか：パネルの書きかえ・タブの切りかえ・#main の表示 ---------- */
