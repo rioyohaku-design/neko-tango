@@ -493,7 +493,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .cutIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
 .cutIc svg{width:24px;height:24px}
 .cutTitle{flex:1;font-weight:900;font-size:20px;white-space:nowrap;overflow:hidden}
-.cutZk{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:15px;padding:0 14px;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--deep);flex:none}
+.cutZk{position:relative;min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:15px;padding:0 14px;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--deep);flex:none}
 .cutZk small{font-size:13px;font-weight:700;color:#5d6884}
 .cutZk:active,.cutB:active{transform:translateY(2px)}
 .cutSol{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(0,0,0,.16);border-radius:16px;padding:5px;margin:8px 0 8px}
@@ -514,6 +514,8 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .cutMsg{flex:1;font-weight:700;font-size:15px;line-height:1.4;text-wrap:pretty}
 .cutMsg b{font-size:22px;line-height:1.25;font-weight:900;color:#ffe27a;margin-right:6px;white-space:nowrap}
 .cutMsg .cutNew{display:inline-block;background:#ff9db0;color:#5a1020;font-size:13px;font-weight:900;border-radius:8px;padding:1px 7px;margin-right:6px;vertical-align:3px}
+.cutMsg .cutHit{background:#ffe27a;color:#5a3a00}
+.cutMsg .cutMiss{background:#d9deea;color:#3a4256}
 .cutMsg small{display:block;font-size:14px;opacity:.92}
 .cutHintB{flex:none;min-height:44px;border-radius:14px;border:2px solid rgba(255,255,255,.75);color:#fff;font-weight:900;font-size:15px;padding:0 12px}
 .cutDock{display:flex;gap:12px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
@@ -540,6 +542,47 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 @media (prefers-color-scheme:dark){.cutTile.got{background:#5b3443;color:#f3f0e6}.cutTile.got small{color:#ffc9d6}.cutZk small{color:#5d6884}}
 .cutGo{display:flex;align-items:center;justify-content:center;gap:2px;min-height:46px;border-radius:12px;background:#ffe27a;color:#1d3cb4;font-weight:900;font-size:clamp(13px,3.9vw,16px);white-space:nowrap;padding:0 2px}
 .cutGo svg{width:22px;height:22px;flex:none}
+/* laps of the book: the lap number on the book button, the guess panel (lap 3), the party when the book is full */
+.cutLapB{position:absolute;right:-6px;top:-8px;min-width:22px;height:22px;border-radius:11px;background:#ffcf3f;color:#6b4100;font-style:normal;font-size:12.5px;font-weight:900;line-height:22px;padding:0 5px;box-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none}
+.cutLapB[hidden]{display:none}
+.cutQz{position:absolute;left:-16px;right:-16px;bottom:0;z-index:4;background:var(--bg);border-radius:20px 20px 0 0;padding:10px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:0 -6px 18px rgba(0,0,0,.22)}
+.cutQz[hidden]{display:none!important}
+.cutQzTop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cutQzTop b{flex:1;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden}
+.cutQzBack{flex:none;min-height:40px;border-radius:12px;border:2px solid rgba(255,255,255,.75);color:#fff;font-weight:900;font-size:13px;padding:0 10px}
+.cutQzG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cutQzG button{min-height:54px;border-radius:14px;background:#fff;color:var(--btn);font-weight:900;font-size:15px;display:flex;align-items:center;gap:6px;padding:0 8px;box-shadow:0 3px 0 var(--deep);text-align:left}
+.cutQzG button:active{transform:translateY(2px)}
+.cutQzG svg{width:32px;height:28px;flex:none}
+.cutQzG span{white-space:nowrap}
+.cutQzG .cutLong{font-size:12.5px;letter-spacing:-.04em;white-space:nowrap}
+.cutLapL{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px;font-weight:900;font-size:15px}
+.cutLapL em{font-style:normal;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:1px 8px}
+.cutLapL .cutMedals{margin-left:auto}
+.cutMedals{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.cutMedals svg{width:30px;height:35px}
+.cutDone{background:#fff4c2;color:#18213a;border-radius:14px;padding:10px 12px;margin:0 0 10px;text-align:center;font-size:15px}
+.cutDone>b{display:block;font-size:19px;font-weight:900;color:#c2410c}
+.cutDone small{display:block;font-size:13px;font-weight:700;line-height:1.5;margin:2px 0 8px;color:#4a4f63}
+.cutDone .cutB,.cutPartyIn .cutB.main{width:100%;flex:none;min-height:54px;font-size:18px;font-weight:900;background:#2f55e4;color:#fff;box-shadow:0 4px 0 #1a35a0}
+.cutParty{position:absolute;left:-16px;right:-16px;top:-10px;bottom:0;z-index:6;background:rgba(10,18,54,.62);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
+.cutParty[hidden]{display:none!important}
+.cutConf{position:absolute;inset:0;pointer-events:none}
+.cutConf i{position:absolute;top:-24px;width:10px;height:15px;border-radius:2px;animation:cutFall 2.6s linear 2 both}
+@keyframes cutFall{from{transform:translateY(0) rotate(0)}to{transform:translateY(calc(100vh + 40px)) rotate(600deg)}}
+.cutPartyIn{position:relative;width:100%;max-width:400px;max-height:100%;overflow-y:auto;background:var(--paper);color:var(--ink);border-radius:24px;padding:18px 16px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;animation:cutPop .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes cutPop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.cutPartyCat{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:4px solid #ffcf3f;display:block}
+.cutPartyT{font-size:24px;font-weight:900;color:var(--red);line-height:1.3}
+.cutPartyIn p{margin:0;font-weight:700;font-size:15px;line-height:1.5;text-wrap:balance}
+.cutPartyIn .cutMedals svg{width:36px;height:42px}
+.cutNextBox{width:100%;background:var(--rule);border-radius:14px;padding:10px 12px;font-size:16px}
+.cutNextBox b{display:block;font-weight:900}
+.cutNextBox small{text-wrap:pretty;display:block;font-size:13.5px;font-weight:700;color:var(--sub);line-height:1.5;margin-top:2px}
+.cutPartyIn .cutB.ghost{width:100%;flex:none;min-height:48px;font-size:16px;border-color:var(--sub);color:var(--ink)}
+@media (prefers-color-scheme:dark){.cutDone{background:#4a3f1c;color:#f3f0e6}.cutDone>b{color:#ffcf3f}.cutDone small{color:#e6dcc0}}
+@media (prefers-reduced-motion:reduce){.cutConf{display:none}.cutPartyIn{animation:none}}
+@media (max-width:359px){.cutBar{gap:4px}.cutTitle{font-size:14px}.cutZk{padding:0 9px;gap:3px;font-size:14px}.cutZk small{font-size:12px}.cutQzG button{padding:0 6px;gap:5px;font-size:14px}.cutQzG svg{width:26px;height:23px}.cutQzG .cutLong{font-size:12px}}   /* 320 wide: the title fits whole next to the book button */
 </style>
 <style id="timerCss">
 /* ---------- timer (タイマー): its own full-screen layer and a small button in the header. ids and classes start with "tm" ---------- */
@@ -3651,10 +3694,17 @@ const CUTCORE = (() => {
   const K = CUTCORE;
   const { sub, add, mul, dot, cross, len, unit, lerp } = K;
   const SKEY = 'tangocho-cut-v1';   // the only storage key this corner uses (shapes found so far, last solid)
-  const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+  const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+  // got: shapes found in this lap of the book / lap: which lap (1 = first) / all: shapes found in earlier laps / done: laps completed, with the day
+  // (older records have only got: they become lap 1, nothing is dropped)
   const st = Object.assign({ v: 1, got: {}, solid: 'cube' }, loadSt());
-  if (!st.got || typeof st.got !== 'object') st.got = {};
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  if (!isObj(st.got)) st.got = {};
   if (!K.SOLIDS[st.solid]) st.solid = 'cube';
+  if (!(Number.isInteger(st.lap) && st.lap >= 1)) st.lap = 1;
+  if (!isObj(st.all)) st.all = {};
+  if (!Array.isArray(st.done)) st.done = [];
+  st.done = st.done.filter(d => isObj(d) && Number.isInteger(d.lap) && d.lap >= 1 && d.lap <= st.lap);
   const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
   const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -3677,6 +3727,15 @@ const CUTCORE = (() => {
   // the demo shows a classic cut of the solid on screen, a different one each time
   const DEMO = { cube: ['正六角形', 'ひし形', '等脚台形', '正三角形', '五角形', '長方形'], box: [], tri: ['直角三角形', '四角形'], pyr: ['直角二等辺三角形'] };
   const RULE = { same: ['①', '同じ面の2点をむすぶ'], par: ['②', '向かい合う面は平行に'], ext: ['③', '面の外へのばして交わる点'], par2: ['②', '平行な辺がある面も平行に'] };
+  // laps of the book: when all shapes are found, the book starts again and a little help is taken away each lap (from lap 4 on, the rules stay the same)
+  const LV = n => n <= 1 ? { hint: true, demo: true, mode: '', tag: 'ふつう', rule: 'ヒントとお手本が使えるよ' }
+    : n === 2 ? { hint: false, demo: true, mode: '', tag: 'ヒントなし', rule: 'お題をえらんでも、ヒントの光は出ないよ。お手本は見られるよ' }
+    : n === 3 ? { hint: false, demo: false, mode: 'yoso', tag: 'よそうして切る', rule: 'ヒントとお手本なし。切る前に切り口の形をよそうして、当たったらずかんに入るよ' }
+    : { hint: false, demo: false, mode: 'nerau', tag: 'ねらって切る', rule: 'ヒントとお手本なし。お題にした形を作れたら、ずかんに入るよ' };
+  const lv = () => LV(st.lap);
+  // the shapes grouped by corners, for the choices when guessing
+  const GROUP = [['正三角形', '二等辺三角形', '直角二等辺三角形', '直角三角形', '三角形'], ['正方形', '長方形', 'ひし形', '平行四辺形', '等脚台形', '台形', '四角形'], ['五角形', '六角形', '正六角形']];
+  const medal = n => '<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M10 1h8l5 15h-8z" fill="#ff8fa8"/><path d="M30 1h-8l-5 15h8z" fill="#7cc0ff"/><circle cx="20" cy="29" r="15" fill="#ffcf3f" stroke="#d99a00" stroke-width="2.5"/><circle cx="20" cy="29" r="10.5" fill="none" stroke="#fff3b8" stroke-width="1.5"/><text x="20" y="34.5" text-anchor="middle" font-size="15" font-weight="900" fill="#6b4100">' + n + '</text></svg>';
   // little pictures for the shape book (x,y in a 46x40 box)
   const ICON = {
     '正三角形': [[23, 4], [43, 37], [3, 37]], '二等辺三角形': [[23, 3], [36, 37], [10, 37]], '直角二等辺三角形': [[6, 4], [40, 37], [6, 37]],
@@ -3697,14 +3756,16 @@ const CUTCORE = (() => {
   root.innerHTML =
     '<div class="cutIn">' +
       '<div class="cutBar"><button class="cutIc" id="cutX" aria-label="もどる">×</button><b class="cutTitle">立体を切ろう</b>' +
-        '<button class="cutZk" id="cutZk">ずかん<small id="cutZkN"></small></button><button class="cutIc" id="cutMu"></button></div>' +
+        '<button class="cutZk" id="cutZk">ずかん<small id="cutZkN"></small><i class="cutLapB" id="cutLapB" hidden></i></button><button class="cutIc" id="cutMu"></button></div>' +
       '<div class="cutSol" id="cutSol" role="group" aria-label="立体をえらぶ">' +
         Object.keys(K.SOLIDS).map(k => '<button data-s="' + k + '" aria-pressed="false">' + K.SOLIDS[k].name + '</button>').join('') + '</div>' +
       '<div class="cutStage" id="cutStage"><canvas id="cutCv"></canvas><div class="cutRule" id="cutRule"></div><div class="cutOdai" id="cutOdai" hidden></div>' +
         '<div class="cutCat" id="cutCat" aria-hidden="true"></div></div>' +
       '<div class="cutInfo"><p class="cutMsg" id="cutMsg" role="status" aria-live="polite"></p><button class="cutHintB" id="cutHintB" hidden>ヒント</button></div>' +
       '<div class="cutDock"><button class="cutB ghost" id="cutL"></button><button class="cutB main" id="cutR">もう1回</button></div>' +
+      '<div class="cutQz" id="cutQz" hidden></div>' +
       '<div class="cutSh" id="cutSh" hidden><div class="cutShIn" id="cutShIn"></div></div>' +
+      '<div class="cutParty" id="cutParty" hidden></div>' +
     '</div>';
   document.body.appendChild(root);
   const $c = id => document.getElementById(id);
@@ -3751,6 +3812,8 @@ const CUTCORE = (() => {
       else if (kind === 'swish') noise(a, t, .22, 2400, 600, .14, .9);
       else if (kind === 'new') [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(a, t + i * .09, f, i === 3 ? .4 : .14, 'triangle', .13));
       else if (kind === 'pop') tone(a, t, 520, .12, 'sine', .12, 880);
+      else if (kind === 'hit') { tone(a, t, 880, .12, 'triangle', .13); tone(a, t + .1, 1318.5, .24, 'triangle', .13); }
+      else if (kind === 'party') { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(a, t + i * .1, f, .16, 'triangle', .13)); [1046.5, 1318.5, 1568].forEach(f => tone(a, t + .56, f, 1, 'triangle', .08)); }
     } catch (e) {}
   };
   const renderMute = () => { const m = muted(); $c('cutMu').innerHTML = m ? SPK_OFF : SPK_ON; $c('cutMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
@@ -3783,6 +3846,7 @@ const CUTCORE = (() => {
   let last = null;                       // the last cut, for the slow replay
   let result = null;                     // { name, isNew, clear }
   let odai = null;                       // the shape asked for in the book
+  let quiz = null;                       // lap 3: { pl, name, ch } while the child guesses the shape before the cut
   let sparks = [], confetti = [];
   let press = -1;                        // point under the finger
   let open = false, raf = 0;
@@ -3994,14 +4058,14 @@ const CUTCORE = (() => {
     if (t >= T.end) { finishCut(); return false; }
     if (!A.snapped && t >= T.trace) {
       A.snapped = true; sfx('slice'); shakeT = now; makeSparks(now);
-      onResult(A.name, A.auto);
+      onResult(A.name, A.auto, A.guess);
     }
     if (!A.landed && t >= T.trace + 170 * (A.slow ? 1.7 : 1)) { A.landed = true; sfx('thud'); }
     return true;
   };
   const finishCut = () => {
     if (!A) return;
-    if (!A.snapped) { A.snapped = true; sfx('slice'); onResult(A.name, A.auto); }
+    if (!A.snapped) { A.snapped = true; sfx('slice'); onResult(A.name, A.auto, A.guess); }
     const keep = A.stay === 'pos' ? A.pos : A.neg, other = A.stay === 'pos' ? A.neg : A.pos;
     const A0landed = A.landed;
     if (!A.c0) A.cam1 = camFor(A.wt, yaw);
@@ -4010,6 +4074,7 @@ const CUTCORE = (() => {
     A = null; setRule(null);
     setPts(); place(); dim = true; updUI(); kick();
     if (A0landed) sfx('soft');
+    laterParty(1300);   // all shapes found: the party comes after the cut has settled
   };
   const drawCut = now => {
     const t = now - A.t0, T = A.T;
@@ -4122,13 +4187,19 @@ const CUTCORE = (() => {
 
   /* ---------- results, the shape book, the request ---------- */
   const zukanCount = () => ZUKAN.filter(n => st.got[n]).length;
-  const onResult = (name, auto) => {
-    const isNew = !auto && !st.got[name];
-    if (!auto) { st.got[name] = (st.got[name] || 0) + 1; saveSt(); }
-    const clear = !auto && odai && odai === name;
-    result = { name, isNew, clear };
+  const onResult = (name, auto, guess) => {
+    const mode = lv().mode;
+    // which cuts go into the book: lap 3 only a right guess, lap 4 on only the shape asked for
+    const miss = auto ? '' : mode === 'yoso' && guess !== name ? 'yoso' : mode === 'nerau' && odai !== name ? 'nerau' : '';
+    const counts = !auto && !miss;
+    const isNew = counts && !st.got[name];
+    if (counts) { st.got[name] = (st.got[name] || 0) + 1; saveSt(); }
+    const clear = counts && !!odai && odai === name;
+    const hit = counts && mode === 'yoso';
+    result = { name, isNew, clear, hit, miss, guess, od: odai };
     if (clear) odai = null;
     if (isNew || clear) { setTimeout(() => { sfx('new'); makeConfetti(performance.now(), clear ? 70 : 40); catPop(clear ? 'お題クリア！' : 'はじめて！'); kick(); }, 380); }
+    else if (hit) { setTimeout(() => { sfx('hit'); makeConfetti(performance.now(), 24); kick(); }, 380); }
     updUI();
   };
   let catTimer = 0;
@@ -4140,21 +4211,95 @@ const CUTCORE = (() => {
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
     clearTimeout(catTimer); catTimer = setTimeout(() => el.classList.remove('on'), 1700);
   };
-  const svgIcon = (nm, on) => {
+  const svgIcon = (nm, on, plain) => {
     const P = ICON[nm]; if (!P) return '';
-    return '<svg viewBox="0 0 46 40" aria-hidden="true"><path d="M' + P.map(p => p.join(' ')).join('L') + 'z" fill="' + (on ? '#ff8fa8' : 'none') + '" stroke="' + (on ? '#e0406a' : 'currentColor') + '" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="' + (on ? '' : '4 3') + '" opacity="' + (on ? 1 : .55) + '"/></svg>';
+    const fill = on ? '#ff8fa8' : 'none', stroke = on ? '#e0406a' : 'currentColor', dash = on || plain ? '' : '4 3', op = on || plain ? 1 : .55;
+    return '<svg viewBox="0 0 46 40" aria-hidden="true"><path d="M' + P.map(p => p.join(' ')).join('L') + 'z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="' + dash + '" opacity="' + op + '"/></svg>';
   };
+  const nameSpan = nm => '<span' + (nm.length > 6 ? ' class="cutLong"' : '') + '>' + nm + '</span>';
+  const lapDone = () => st.done.some(d => d.lap === st.lap);
+  const complete = () => zukanCount() === ZUKAN.length;
+  const nextWords = n => n >= 5 ? ['<b>' + n + '周目も「' + LV(n).tag + '」</b>', '同じルールで、メダルをふやそう'] : ['<b>' + n + '周目は「' + LV(n).tag + '」</b>', LV(n).rule];
   const openBook = () => {
+    const L = lv();
     const extra = Object.keys(st.got).filter(n => !ZUKAN.includes(n));
-    const tile = nm => { const c = st.got[nm] || 0; return '<button class="cutTile' + (c ? ' got' : '') + (odai === nm ? ' odai' : '') + '" data-nm="' + nm + '">' + svgIcon(nm, c > 0) + '<span' + (nm.length > 6 ? ' class="cutLong"' : '') + '>' + nm + '</span><small>' + (c ? c + '回' : 'まだ') + '</small></button>'; };
+    const tile = nm => { const c = st.got[nm] || 0; return '<button class="cutTile' + (c ? ' got' : '') + (odai === nm ? ' odai' : '') + '" data-nm="' + nm + '">' + svgIcon(nm, c > 0) + nameSpan(nm) + '<small>' + (c ? c + '回' : 'まだ') + '</small></button>'; };
+    const nx = nextWords(st.lap + 1);
     $c('cutShIn').innerHTML =
       '<div class="cutShTop"><b>切り口ずかん　' + zukanCount() + '／' + ZUKAN.length + '</b><button class="cutIc" id="cutShX" aria-label="とじる">×</button></div>' +
-      '<p class="cutShNote">まだの形をタップすると、お題になるよ。</p>' +
+      (st.lap > 1 || st.done.length ? '<div class="cutLapL"><em>' + st.lap + '周目</em><span>' + L.tag + '</span><div class="cutMedals" aria-label="コンプリートした回数：' + st.done.length + '">' + st.done.map(d => medal(d.lap)).join('') + '</div></div>' : '') +
+      (complete() ? '<div class="cutDone"><b>コンプリート！</b>' + nx[0] + '<small>' + nx[1] + '</small><button class="cutB main" id="cutNext">' + (st.lap + 1) + '周目をはじめる</button></div>' : '') +
+      '<p class="cutShNote">' + (L.mode === 'nerau' ? '形をタップしてお題にしよう。お題の形を作れたら、ずかんに入るよ。' : L.mode === 'yoso' ? 'まだの形をタップすると、お題になるよ。切る前に形をよそうして、当たったらずかんに入るよ。' : 'まだの形をタップすると、お題になるよ。') + '</p>' +
       '<div class="cutGrid">' + ZUKAN.map(tile).join('') + extra.map(nm => '<button class="cutTile got" data-nm="' + nm + '" disabled><span>' + nm + '</span><small>' + st.got[nm] + '回</small></button>').join('') + '</div>' +
       '<p class="cutFact">立方体を切っても、直角三角形と正五角形はできないよ。直角三角形なら、三角柱や四角すいでさがしてみよう。</p>';
     $c('cutSh').hidden = false;
   };
   const closeBook = () => { $c('cutSh').hidden = true; };
+
+  /* ---------- lap 3: guess the shape before the cut ---------- */
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const choicesFor = name => {
+    const gi = GROUP.findIndex(gr => gr.includes(name));
+    const same = gi >= 0 ? GROUP[gi].filter(n => n !== name) : [];
+    const near = (gi >= 0 ? GROUP[Math.min(2, gi + 1)].concat(GROUP[Math.max(0, gi - 1)]) : GROUP[2].concat(GROUP[1])).filter(n => n !== name && !same.includes(n));   // 七角形 etc.: the many-cornered ones
+    const take = shuffle(same).slice(0, 3);
+    return shuffle([name].concat(take, shuffle(near).slice(0, 3 - take.length)));
+  };
+  const openQuiz = (pl, name) => {
+    quiz = { pl, name, ch: choicesFor(name) };
+    const q = $c('cutQz');
+    q.innerHTML = '<div class="cutQzTop"><b>切り口は、どんな形かな？</b><button class="cutQzBack" id="cutQzBack">1つもどす</button></div>' +
+      '<div class="cutQzG">' + quiz.ch.map(n => '<button data-nm="' + n + '">' + svgIcon(n, false, true) + nameSpan(n) + '</button>').join('') + '</div>';
+    q.hidden = false;
+    updUI(); kick();
+  };
+  const dropQuiz = () => { quiz = null; $c('cutQz').hidden = true; };
+  const cancelQuiz = () => { if (!quiz) return; dropQuiz(); picks.pop(); sfx('un'); updUI(); kick(); };
+  const answerQuiz = nm => {
+    if (!quiz) return;
+    const q = quiz; dropQuiz(); sfx('pop');
+    startCut(q.pl, false);
+    if (A) A.guess = nm;
+  };
+
+  /* ---------- all shapes found: the party, then the next lap ---------- */
+  let partyTimer = 0;
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const partyOpen = () => !$c('cutParty').hidden;
+  const laterParty = ms => { clearTimeout(partyTimer); partyTimer = setTimeout(maybeParty, ms); };
+  const maybeParty = () => {
+    if (!open || partyOpen() || !complete() || lapDone()) return;
+    if (A || demo || quiz || SW && SW.kind === 'swap' || !$c('cutSh').hidden) { laterParty(1200); return; }   // busy (e.g. the book is open): try again a little later
+    st.done.push({ lap: st.lap, d: today() }); saveSt();
+    showParty();
+  };
+  const showParty = () => {
+    const n = st.lap, nx = nextWords(n + 1);
+    const img = document.querySelector('#headCat img.photo');
+    const cols = ['#ff8fa8', '#ffe27a', '#9fd4ff', '#ffb15c', '#b6f0a0'];
+    const conf = reducedMo() ? '' : Array.from({ length: 30 }, (_, i) => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + cols[i % cols.length] + ';animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;animation-duration:' + (2.2 + Math.random() * 1.4).toFixed(2) + 's"></i>').join('');
+    $c('cutParty').innerHTML = '<div class="cutConf" aria-hidden="true">' + conf + '</div>' +
+      '<div class="cutPartyIn" role="dialog" aria-label="ずかんコンプリート">' +
+        (img ? '<img class="cutPartyCat" src="' + img.getAttribute('src') + '" alt="">' : '') +
+        '<b class="cutPartyT">ずかんコンプリート！</b>' +
+        '<p>' + n + '周目の' + ZUKAN.length + 'しゅるい、ぜんぶ見つけたよ。</p>' +
+        '<div class="cutMedals">' + st.done.map(d => medal(d.lap)).join('') + '</div>' +
+        '<div class="cutNextBox">' + nx[0] + '<small>' + nx[1] + '</small></div>' +
+        '<button class="cutB main" id="cutPartyGo">' + (n + 1) + '周目をはじめる</button>' +
+        '<button class="cutB ghost" id="cutPartyLater">あとで</button>' +
+      '</div>';
+    $c('cutParty').hidden = false;
+    sfx('party');
+  };
+  const closeParty = () => { $c('cutParty').hidden = true; $c('cutParty').innerHTML = ''; };
+  const nextLap = () => {
+    if (!complete()) return;
+    if (!lapDone()) st.done.push({ lap: st.lap, d: today() });
+    for (const k of Object.keys(st.got)) st.all[k] = (st.all[k] || 0) + st.got[k];   // what was found stays counted
+    st.got = {}; st.lap += 1; saveSt();
+    closeParty(); closeBook(); odai = null;
+    setSolid(solidKey, true); sfx('pop');
+  };
 
   /* ---------- words under the stage and the buttons ---------- */
   const RULE_EL = $c('cutRule');
@@ -4169,23 +4314,32 @@ const CUTCORE = (() => {
   const updUI = () => {
     for (const b of $c('cutSol').children) b.setAttribute('aria-pressed', String(b.dataset.s === solidKey));
     $c('cutZkN').textContent = zukanCount() + '／' + ZUKAN.length;
+    const lb = $c('cutLapB'), LVn = lv();
+    lb.hidden = st.lap < 2; lb.textContent = st.lap;
+    $c('cutZk').setAttribute('aria-label', 'ずかん' + (st.lap > 1 ? '、' + st.lap + '周目' : '') + '、' + zukanCount() + '／' + ZUKAN.length);
     const od = $c('cutOdai');
     od.hidden = !odai; if (odai) od.textContent = 'お題：' + odai;
     let m;
     if (msgOver) m = msgOver;
     else if (A || (result && !picks.length)) {
       const r = result;
-      m = r ? (r.clear ? '<span class="cutNew">お題クリア</span>' : r.isNew ? '<span class="cutNew">はじめて</span>' : '') + '<b>' + r.name + '</b><small>' + descOf(r.name) + '</small>' : '';
+      const tag = !r ? '' : r.clear ? 'お題クリア' : r.hit ? 'あたり' : r.isNew ? 'はじめて' : r.miss === 'yoso' || r.miss && r.od ? 'ざんねん' : '';   // a free cut in lap 4 is not a failure
+      const sub = !r ? '' : r.miss === 'yoso' ? 'よそうは' + r.guess + 'だったね' : r.miss === 'nerau' ? (odai ? 'お題は' + odai + '。もう1回' : 'お題にしてから作ろう') : descOf(r.name);
+      m = r ? (tag ? '<span class="cutNew' + (tag === 'ざんねん' ? ' cutMiss' : r.hit && !r.clear ? ' cutHit' : '') + '">' + tag + '</span>' : '') + '<b>' + r.name + '</b><small>' + sub + '</small>' : '';
     } else if (demo) m = 'お手本：点を3つえらぶと…';
-    else if (picks.length === 0) m = odai ? '3つの点をえらんで<small>' + odai + 'を作ってみよう</small>' : (tray ? '続けて切れるよ<small>右下の切れはしをタップで入れかえ</small>' : '切りたい点を3つタップしてね<small>指でなぞると回るよ</small>');
+    else if (picks.length === 0) m = odai ? '3つの点をえらんで<small>' + odai + 'を作ってみよう</small>'
+      : tray ? '続けて切れるよ<small>右下の切れはしをタップで入れかえ</small>'
+      : LVn.mode === 'nerau' ? 'ずかんでお題をえらんでね<small>' + st.lap + '周目：お題の形を作るとずかんに入るよ</small>'
+      : '切りたい点を3つタップしてね<small>' + (st.lap === 1 ? '指でなぞると回るよ' : LVn.mode === 'yoso' ? st.lap + '周目：切る前に形をよそうするよ' : st.lap + '周目：' + LVn.tag) + '</small>';
     else if (picks.length === 1) m = 'あと2つ';
     else m = 'あと1つ<small>3つめで切れるよ</small>';
     $c('cutMsg').innerHTML = m;
-    $c('cutHintB').hidden = !(odai && !A && !demo);
+    $c('cutHintB').hidden = !(odai && !A && !demo && LVn.hint);
     const L = $c('cutL'), Rb = $c('cutR');
     if (picks.length && !A && !demo) { L.textContent = '1つもどす'; L.dataset.act = 'undo'; L.disabled = false; }
     else if (last && !pristine) { L.textContent = 'ゆっくり見る'; L.dataset.act = 'slow'; L.disabled = !!(A || demo); }
-    else { L.textContent = 'お手本'; L.dataset.act = 'demo'; L.disabled = !!(A || demo); }
+    else if (LVn.demo) { L.textContent = 'お手本'; L.dataset.act = 'demo'; L.disabled = !!(A || demo); }
+    else { L.textContent = 'お題をえらぶ'; L.dataset.act = 'book'; L.disabled = !!A; }
     Rb.disabled = pristine && !picks.length && !A;
     renderMute();
   };
@@ -4193,7 +4347,7 @@ const CUTCORE = (() => {
   /* ---------- actions ---------- */
   const setSolid = (key, keepCam) => {
     solidKey = key; st.solid = key; saveSt();
-    main = mkPiece(K.make(key)); tray = null; A = null; demo = null; bad = null; last = null; result = null; msgOver = null; hintPts = null;
+    main = mkPiece(K.make(key)); tray = null; A = null; demo = null; bad = null; last = null; result = null; msgOver = null; hintPts = null; dropQuiz();
     if (!keepCam) { yaw = -.62; pitch = .44; }
     setPts(); place(); pristine = true; setRule(null);
     SW = { t0: performance.now(), kind: 'pop' };
@@ -4203,6 +4357,12 @@ const CUTCORE = (() => {
     const [a, b, c] = picks.map(i => pts[i].p);
     const pl = K.planeOf(main.S, a, b, c);
     if (pl.err) { showBad(pl.err, picks.slice()); return; }
+    if (lv().mode === 'yoso') {   // lap 3: guess the shape first
+      const r = K.cut(main.S, pl);
+      if (!r) { showBad('face', picks.slice()); return; }
+      openQuiz(pl, K.classify(r.cap));
+      return;
+    }
     startCut(pl, false);
   };
   const showBad = (kind, which) => {
@@ -4247,7 +4407,7 @@ const CUTCORE = (() => {
   };
   const findPts = coords => coords.map(c => pts.findIndex(p => Math.abs(p.p[0] - c[0]) < 1e-3 && Math.abs(p.p[1] - c[1]) < 1e-3 && Math.abs(p.p[2] - c[2]) < 1e-3));
   const startDemo = () => {
-    if (A || demo) return;
+    if (A || demo || quiz || !lv().demo) return;
     const list = DEMO[solidKey] && DEMO[solidKey].length ? DEMO[solidKey] : Object.keys(HINT).filter(n => HINT[n][0] === solidKey);
     let idx = [];
     if (list.length) {
@@ -4281,7 +4441,7 @@ const CUTCORE = (() => {
     return true;
   };
   const showHint = () => {
-    if (!odai || !HINT[odai]) return;
+    if (!odai || !HINT[odai] || !lv().hint) return;
     const [key, coords] = HINT[odai];
     if (key !== solidKey || main.S !== null && (main.caps.length || tray)) setSolid(key, true);
     picks = [];
@@ -4388,7 +4548,7 @@ const CUTCORE = (() => {
     down = { id: e.pointerId, x: p[0], y: p[1], lx: p[0], ly: p[1], lt: performance.now(), t0: performance.now() };
     dragging = false; vyaw = vpitch = 0; dim = false;
     ac();
-    if (!A && !demo) { press = nearest(p[0], p[1]); kick(); }
+    if (!A && !demo && !quiz) { press = nearest(p[0], p[1]); kick(); }
   });
   cv.addEventListener('pointermove', e => {
     if (!down || e.pointerId !== down.id) return;
@@ -4414,6 +4574,7 @@ const CUTCORE = (() => {
     if (!wasDrag) {
       if (A) { A.t0 -= 1e6; kick(); return; }               // a tap finishes the animation at once
       if (demo) { demo.t0 -= 1e6; kick(); return; }
+      if (quiz) { kick(); return; }                          // while guessing, the stage only turns
       if (tray && Math.hypot(p[0] - trayC()[0], p[1] - trayC()[1]) < trayR() + 8) { swap(); return; }
       const i = pr >= 0 ? pr : nearest(p[0], p[1]);
       if (i >= 0) pick(i);
@@ -4429,18 +4590,21 @@ const CUTCORE = (() => {
   $c('cutMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
   $c('cutSol').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b || A) return; if (b.dataset.s === solidKey && pristine) return; setSolid(b.dataset.s); });
   $c('cutR').addEventListener('click', () => { if (A) finishCut(); setSolid(solidKey, true); sfx('pop'); });
-  $c('cutL').addEventListener('click', () => { const a = $c('cutL').dataset.act; if (a === 'undo') undo(); else if (a === 'slow') slowReplay(); else if (a === 'demo') startDemo(); });
-  $c('cutZk').addEventListener('click', () => { if (A) return; openBook(); });
+  $c('cutL').addEventListener('click', () => { const a = $c('cutL').dataset.act; if (a === 'undo') undo(); else if (a === 'slow') slowReplay(); else if (a === 'demo') startDemo(); else if (a === 'book' && !A) openBook(); });
+  $c('cutZk').addEventListener('click', () => { if (A) return; if (quiz) cancelQuiz(); openBook(); });
+  $c('cutQz').addEventListener('click', e => { if (e.target.closest('#cutQzBack')) { cancelQuiz(); return; } const b = e.target.closest('button[data-nm]'); if (b) answerQuiz(b.dataset.nm); });
+  $c('cutParty').addEventListener('click', e => { if (e.target.closest('#cutPartyGo')) nextLap(); else if (e.target.closest('#cutPartyLater')) { closeParty(); sfx('un'); } });
   $c('cutHintB').addEventListener('click', showHint);
   $c('cutSh').addEventListener('click', e => {
     if (e.target.id === 'cutSh' || e.target.closest('#cutShX')) { closeBook(); return; }
+    if (e.target.closest('#cutNext')) { if (lapDone()) nextLap(); else { closeBook(); maybeParty(); } return; }   // the party is never skipped
     const tb = e.target.closest('.cutTile'); if (!tb || tb.disabled) return;
     const nm = tb.dataset.nm;
     odai = odai === nm ? null : nm; closeBook();
     if (odai) { const h = HINT[odai]; if (h && h[0] !== solidKey) setSolid(h[0]); else if (main.caps.length || tray) setSolid(solidKey, true); }
     result = null; msgOver = null; hintPts = null; updUI(); kick();
   });
-  document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (!$c('cutSh').hidden) closeBook(); else closeCut(); } });
+  document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (partyOpen()) closeParty(); else if (!$c('cutSh').hidden) closeBook(); else if (quiz) cancelQuiz(); else closeCut(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; lastT = 0; } else if (!document.hidden) kick(); });
   if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => { readColors(); kick(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener && mq.addListener(f); }
 
@@ -4449,21 +4613,23 @@ const CUTCORE = (() => {
     open = true; root.hidden = false; readColors();
     if (!main) setSolid(solidKey);
     resize(); updUI(); kick();
+    laterParty(600);   // e.g. a book that was already full before laps existed
   };
   const closeCut = () => {
     if (A) finishCut();
-    open = false; root.hidden = true; closeBook();
+    open = false; root.hidden = true; closeBook(); closeParty(); clearTimeout(partyTimer);
     if (raf) { cancelAnimationFrame(raf); raf = 0; } lastT = 0;
   };
   window.__cutOpen = openCut;   // for the test page and for checking
   window.__cutState = withPts => {
-    const st = { open, solid: solidKey, picks: picks.slice(), pts: pts.length, anim: !!A, sw: SW && SW.kind, demo: !!demo, down: !!down, tray: !!tray, yaw: +yaw.toFixed(3), pitch: +pitch.toFixed(3), W, H, result: result && result.name };
+    const o = { open, solid: solidKey, picks: picks.slice(), pts: pts.length, anim: !!A, sw: SW && SW.kind, demo: !!demo, down: !!down, tray: !!tray, yaw: +yaw.toFixed(3), pitch: +pitch.toFixed(3), W, H, result: result && result.name,
+      lap: st.lap, got: zukanCount(), done: st.done.length, odai, quiz: quiz && quiz.ch.slice(), party: partyOpen(), book: !$c('cutSh').hidden, res: result && Object.assign({}, result) };
     if (withPts && main) {   // where each point is on the screen (for checking only)
       const R = camR(yaw, pitch), front = main.S.F.map(f => R(f.n)[2] > 1e-9), r = cv.getBoundingClientRect();
-      st.at = pts.map((pt, i) => { const p = proj(R, main, pt.p, 0); return { i, x: Math.round(r.left + p[0]), y: Math.round(r.top + p[1]), vis: pt.faces.some(fi => front[fi]), faces: pt.faces.slice() }; });
-      st.capFace = main.S.F.map((f, i) => isCap(main, f) >= 0 ? i : -1).filter(i => i >= 0);
+      o.at = pts.map((pt, i) => { const p = proj(R, main, pt.p, 0); return { i, x: Math.round(r.left + p[0]), y: Math.round(r.top + p[1]), vis: pt.faces.some(fi => front[fi]), faces: pt.faces.slice(), p: pt.p.map(v => +v.toFixed(4)) }; });
+      o.capFace = main.S.F.map((f, i) => isCap(main, f) >= 0 ? i : -1).filter(i => i >= 0);
     }
-    return st;
+    return o;
   };
 
   /* ---------- the way in: a button at the end of the tab row (made after the tabs were wired up) ---------- */
