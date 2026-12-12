@@ -2849,6 +2849,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
         <div class="erow fixed"><span>解き直し1問ごと（白紙の分もふくむ）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>そのうち、白紙でもう一度できたら</span><input id="redo2YenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="白紙でもう一度できたときの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>あそぶ<span class="playNw">（段階クリア1つ）</span></span><input id="playYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="あそぶの段階クリア1つの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>計算と逆算（1日1回）</span><input id="calcYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算と逆算の1日1回の金額（ハムコイン）"><span></span></div>
         <div class="acts"><button class="cancel" id="editCancel">やめる</button><button class="save" id="editSave">保存する</button></div>
       </div>
@@ -4808,6 +4809,10 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     { id: 'mihiraki', name: '問題集見開き', yen: 100, order: 2 },
     { id: 'column', name: '今日のコラム＆日々計', yen: 50, order: 3 }
   ];
+  // あそぶ（2026-12-12、ご家庭「子どもが「あそぶ」も結構勉強になるから、少しお小遣いが欲しい」）：ゲームの段階をはじめてクリアしたら、1段階につき1回だけ playYen。
+  // playPaid：{ 'ゲームのid:段階': 時刻 }。払った段階は＋の時刻、金額が0のときにクリアしていた段階は払わずに−の時刻（あとで金額をもどしても、その分は入らない）。'*'＝はじめて見た時刻
+  let playYen = 10, playPaid = {};
+  const PLAY_K = /^[a-z][a-z0-9]{0,15}:[A-Za-z0-9_-]{1,24}$/; // 'ゲームのid:段階'
   let calcYen = 20; // 計算と逆算：その日の最初の1回を終えたら入る（ご家庭「つける」。30分で100円の目安、計算と逆算は5〜8分）
   let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, redo2Yen = 30, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
   const CARD_MIN = 5; // 5枚より少ないセットはおこづかいに数えない
@@ -4823,7 +4828,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   // 残高＝paidAt のない記録の合計−取り消していない xfers の合計。前の「おこづかいをもらった」（paidAt）は残高に入らないので、移し替えはいらない
   const objsOf = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : [];
   const rowsOf = a => objsOf(a).map(x => Number.isFinite(x.yen) && Number.isFinite(x.at) ? x : Object.assign({}, x, { yen: Number(x.yen) || 0, at: Number(x.at) || 0 }));
-  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen });
+  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen, playYen, playPaid });
   // 渡した記録は別のキーにも写しておく。古い版の画面が tangocho-money-v1 を書きかえて xfers を落としても、読み込みで合わせてもどす
   // （渡した記録は消さずに「取り消し」の印をつけるだけなので、両方を合わせても数がふえすぎることはない）
   const XKEY = MKEY + '-x';
@@ -4854,6 +4859,12 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
         if (xfers.length || mx) writeX();
         const capN = (v, d) => (Number.isInteger(v) && v >= 0 && v <= 999 ? v : d); // 前の版の記録には無いので、そのときは決めた数
         capBase = capN(o.capBase, 10); capRedo = capN(o.capRedo, 1); capKako = capN(o.capKako, 5); capMax = capN(o.capMax, 20);
+        playYen = Number.isFinite(o.playYen) && o.playYen >= 0 ? Math.round(o.playYen) : 10; // あそぶ（段階クリア1つ）。前の版の記録には無いので、そのときは10
+        playPaid = {}; if (o.playPaid && typeof o.playPaid === 'object' && !Array.isArray(o.playPaid)) for (const [pk, pv] of Object.entries(o.playPaid).slice(0, 3000)) if ((pk === '*' || PLAY_K.test(pk)) && Number.isFinite(pv)) playPaid[pk] = pv;
+        { const mp = readP(); if (mp) { // 古い版の画面が落としたときは、写し（PLAYKEY）から合わせる
+          if (!Number.isFinite(o.playYen) && Number.isFinite(mp.playYen) && mp.playYen >= 0) playYen = Math.round(mp.playYen);
+          if (mp.playPaid && typeof mp.playPaid === 'object' && !Array.isArray(mp.playPaid)) for (const [pk, pv] of Object.entries(mp.playPaid).slice(0, 3000)) if (!Object.prototype.hasOwnProperty.call(playPaid, pk) && (pk === '*' || PLAY_K.test(pk)) && Number.isFinite(pv)) playPaid[pk] = pv;
+        } }
         calcYen = Number.isFinite(o.calcYen) && o.calcYen >= 0 ? Math.round(o.calcYen) : 20; // 前の版の記録には無いので、そのときは20
         redoYen = Number.isFinite(o.redoYen) ? o.redoYen : 50; redo2Yen = Number.isFinite(o.redo2Yen) ? Math.max(0, Math.min(o.redo2Yen, redoYen)) : Math.min(30, redoYen); vidYen = Number.isFinite(o.vidYen) ? o.vidYen : 10; tgN = Number.isInteger(o.tgN) && o.tgN >= 0 && o.tgN < TG_EVERY ? o.tgN : 0; tgYen = Number.isFinite(o.tgYen) ? o.tgYen : 100; cardYen = Number.isFinite(o.cardYen) ? o.cardYen : 10; cardMax = Number.isFinite(o.cardMax) ? o.cardMax : 100; return; }
       // 記録が読めないときは、写しも控えにまわして、まっさらから始める（写しだけ残ると残高がマイナスになるため）
@@ -4868,7 +4879,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   const saveMoney = () => {
     if (ledger.length > 500) { const room = 500 - ledger.filter(x => !x.paidAt).length; let n = 0; ledger = ledger.filter(x => !x.paidAt || ++n <= room); }
     try { localStorage.setItem(MKEY, JSON.stringify(moneyObj())); } catch (e) { return false; }
-    writeX(); return true;
+    writeX(); writeP(); return true;
   };
   const commit = (nextPrices, nextLedger, nextRedo, nextVid, nextTg, nextCard, nextCardMax, nextRedo2) => {
     const b2y = redo2Yen, bp = prices, bl = ledger, br = redoYen, bv = vidYen, bt = tgYen, bc = cardYen, bm = cardMax;
@@ -4952,8 +4963,12 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     if ($('cardYenIn').value.trim() === '' || !Number.isFinite(cy) || cy < 0 || cy > 100000) cy = cardYen;
     const calcB = calcYen; let ccy = Math.round(Number($('calcYenIn').value));
     if ($('calcYenIn').value.trim() === '' || !Number.isFinite(ccy) || ccy < 0 || ccy > 100000) ccy = calcYen;
+    const playB = playYen; let pyy = Math.round(Number($('playYenIn').value));
+    if ($('playYenIn').value.trim() === '' || !Number.isFinite(pyy) || pyy < 0 || pyy > 100000) pyy = playYen;
+    playYen = pyy;
     calcYen = ccy;
     if (commit(next, ledger, ry, vy, ty, cy, cardMax, r2y)) closeEdit();
+    if (editing) playYen = playB; // あそぶの金額も、もとにもどす
     if (editing) calcYen = calcB; // 計算と逆算の金額も、もとにもどす
     renderMoney();
   };
@@ -4968,6 +4983,43 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     return entry.yen;
   };
   const addReward = (name, y, kind, ref) => (y > 0 ? addLedger(name, y, kind, ref) : 0);
+  // あそぶの払い：あそぶの払いの部品（playPayJs）が、いまクリアしている段階を 'ゲームのid:段階' の形で渡す（names はゲームのidと名前）。
+  // まだ払っていない段階だけ、1段階 playYen で1行にして入れる。払ったかどうかは playPaid と、あそぶの行の ref（払った段階を「,」でつないだもの）の両方で見る
+  // （古い版の画面が記録を書きかえて playPaid を落としても、行の ref が残るので、二重に払わない）。ゲームの記録が消えても、払い直さない。
+  // はじめての1回は、それまでにクリアしていた段階をまとめて「あそぶ：これまでのクリア○段階」の1行にする（0段階でも、はじめて見た印は残す）。
+  // 金額が0のときは入れない。そのときクリアしていた段階には払わずに印だけつける（あとで金額をもどしても、その分は入らない）。
+  // 取り消した行の段階も、もう一度は払わない。返すもの：{ yen, n, first }（入れたﾊﾑｺｲﾝ・新しくクリアした段階の数・はじめての1回か）、保存できないときは null
+  // 古い版の画面がおさいふの記録を書きかえると、playYen・playPaid が落ちる（渡した記録を XKEY に写すのと同じわけ）。
+  // 古い版の画面がさわらない別のキー（PLAYKEY）にも写しておき、読み込みで合わせる（金額0の間の段階・取り消した段階を、あとで払わないため）
+  const PLAYKEY = MKEY + '-p';
+  const readP = () => { try { const o = JSON.parse(localStorage.getItem(PLAYKEY) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; } };
+  const writeP = () => { try { localStorage.setItem(PLAYKEY, JSON.stringify({ at: Date.now(), playYen, playPaid })); } catch (e) {} };
+  const playSeen = () => {
+    const s = new Set(Object.keys(playPaid));
+    for (const x of ledger) if (x.k === 'play' && x.ref) for (const pk of String(x.ref).split(',')) if (PLAY_K.test(pk)) s.add(pk);
+    return s;
+  };
+  window.__nekoPlayPay = (keys, names) => {
+    if (!ready() || !Array.isArray(keys)) return null;
+    const seen = playSeen(), first = !seen.has('*') && !ledger.some(x => x.k === 'play');
+    const fresh = [...new Set(keys.map(String))].filter(pk => PLAY_K.test(pk) && !seen.has(pk)).slice(0, 300);
+    if (!fresh.length && !first) return { yen: 0, n: 0, first: false };
+    const now = Date.now(), y = playYen, n = fresh.length, bp = playPaid, next = Object.assign({}, playPaid);
+    if (first) next['*'] = now;
+    for (const pk of fresh) next[pk] = y > 0 ? now : -now;
+    playPaid = next;
+    if (!n || y <= 0) { if (!saveMoney()) { playPaid = bp; return null; } return { yen: 0, n, first }; }
+    const ids = [...new Set(fresh.map(pk => pk.split(':')[0]))];
+    const title = id => { const t = names && typeof names[id] === 'string' ? names[id].replace(/\s+/g, '').slice(0, 14) : ''; return t || 'ゲーム'; };
+    const name = first ? 'あそぶ：これまでのクリア' + n + '段階'
+      : ids.length === 1 ? 'あそぶ：' + title(ids[0]) + '　' + (n === 1 ? '段階クリア' : n < 10 ? '段階' + n + 'つクリア' : n + '段階クリア')
+      : 'あそぶ：' + (n < 10 ? '段階' + n + 'つクリア' : n + '段階クリア');
+    const got = addLedger(name, y * n, 'play', fresh.join(','));
+    if (got === null) { playPaid = bp; return null; }
+    if (ui.tab === 'money' && !editing) renderMoney();
+    return { yen: got, n, first };
+  };
+  window.__nekoPlayYen = () => playYen; // 確かめるときだけ使う
   // 同じ宿題を10秒のうちにもう一度押したときだけ「もう一度入れる？」と聞く（押しまちがいで2回入らないように。金額の決まりは変えない）
   const DUP_MS = 10000;
   let dupArm = null, dupT = null, lastTask = null;
@@ -5683,7 +5735,8 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   $('onceAdd').addEventListener('click', addOnce);
   $('log').addEventListener('click', e => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo); });
   $('editBtn').addEventListener('click', openEdit);
-  $('editBtn').addEventListener('click', () => { $('calcYenIn').value = calcYen; }); // 計算と逆算（1日1回）の金額
+  $('editBtn').addEventListener('click', () => { $('calcYenIn').value = calcYen; });
+  $('editBtn').addEventListener('click', () => { $('playYenIn').value = playYen; }); // あそぶ（段階クリア1つ）の金額 // 計算と逆算（1日1回）の金額
   $('editCancel').addEventListener('click', () => { closeEdit(); renderMoney(); });
   $('editSave').addEventListener('click', saveEdit);
   $('addRow').addEventListener('click', () => $('editRows').insertAdjacentHTML('beforeend', editRow({})));
@@ -5787,6 +5840,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   { id: 22, d: '12/12', t: 'あそぶ：鏡でピカッがふえた', s: '懐中電灯と鏡を指で動かして、光を的に当てよう。入射角と反射角は、鏡に垂直な線から測るよ。力だめしと5つの段階。' },
   { id: 23, d: '12/12', t: 'ためる目標にAMPTAKの1月のグッズ', s: '池袋のお店で1月に売る、AMPTAKxCOLORSの「カラフル・ポップシティ」のグッズを入れたよ。おさいふの「ためる目標」で「ほしい！」を押すと、目標にできるよ。' },
   { id: 24, d: '12/12', t: 'ねこ銭湯：ためしてみようと新しい段階', s: '「ねこ銭湯」が、まず電熱線をさわって「ためしてみよう」から始まるようになったよ。注文は温度計のブロックで「あと何℃」が見える。電熱線を1本ずつ入れかえる段階と、直列でくらべる段階もふえた。' },
+  { id: 25, d: '12/12', t: 'あそぶ：段階をクリアするとﾊﾑｺｲﾝ', s: '「あそぶ」のゲームで、はじめて段階をクリアすると、ﾊﾑｺｲﾝが入るようになったよ（1段階10ﾊﾑｺｲﾝ）。これまでにクリアした分も、まとめて入るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -15172,6 +15226,179 @@ if (old) {
   old.replaceWith(go);
 }
 window.__playOpen = openMenu;   // for the test page and for checking
+}
+</script>
+<style id="playPayCss">
+.playIn .playPay{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#fff4c2;color:#1d3cb4;font-size:16px;font-weight:900;line-height:1.4;text-wrap:balance}
+.playIn .playPay .ym{white-space:nowrap}
+.erow .playNw{display:inline-block}
+</style>
+<script id="playPayJs">
+{
+/* ---------- あそぶの払い（2026-12-12） ----------
+   ご家庭「子どもが「あそぶ」も結構勉強になるから、少しお小遣いが欲しい」。統合役が決めた形：
+   - ゲームの段階をはじめてクリアしたとき、その段階につき1回だけ（金額はおうちの人の設定「あそぶ（段階クリア1つ）」、はじめは10ﾊﾑｺｲﾝ、0で止まる）。
+     クリアの基準は、そのゲームで次の段階がひらく条件（最後の段階も同じ基準）。同じ段階をくり返しても増えない。1日の上限はない。
+   - 払うのは本体のおさいふ（window.__nekoPlayPay）。この部品は、どの段階をクリアしているかを、ゲームの記録（localStorage）を読んで渡すだけ。
+     ゲームの記録には書かない。ゲームの画面には手を入れない。
+   - どの段階をクリアしているか：window.NekoPlay の登録に cleared() があれば、そちらを使う。なければ下の表（TABLE）で、ゲームの記録を読んで決める。
+     cleared() の決まり：クリアした段階の id の配列を返す（文字か数字。英数字・「_」「-」で24字まで。1つのゲームで100こまで）。
+     クリアしていなければ []。読めないときは null か例外（そのときは払わない）。id は、あとで変えない（変えると、別の段階として払われる）。
+   - 見るのは：あそぶの一覧を出したとき・ゲームを閉じたとき・おさいふを開いたとき。ゲームが前に出ている間は払わない。
+   - 入った分は、つぎにあそぶの一覧を出したときに「+30ﾊﾑｺｲﾝ（段階3つクリア）」（10段階からは「+100ﾊﾑｺｲﾝ（10段階クリア）」）の形で1回だけ出す（どこで入った分も）。 */
+const read = k => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+/* ゲームごとの「クリアした段階」の読み方（各ゲームの記録を読むだけ。2026-12-12の本体の各ゲームのコードで確かめた）。
+   ids：そのゲームの段階の id（記録の中の書き方のまま）。ここにない id は払わない。cleared(o)：記録 o から、クリアした段階の id の配列。
+   クリアの基準は、そのゲームで次の段階がひらく条件。最後の段階も、段階ごとの記録で同じ条件を見る（ひらいた所まで（lv・open）は、最後の段階を見分けられないので使わない）。 */
+const s123 = v => v === 1 || v === 2 || v === 3;
+const TABLE = {
+  // 立体を切ろう：段階はどれも最初からえらべる（ひらく条件がない）。ゲームが「クリア」と出すメダルで数える：
+  // 1〜5は図鑑をぜんぶ見つけた記録（done、s がない古い記録は周の番号で段階を決める）、6〜11は体積のもんだいをぜんぶ当てた回数（vol[段階].c）
+  cut: { key: 'tangocho-cut-v1', ids: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'], cleared: o => {
+    const lap = Number.isInteger(o.lap) && o.lap >= 1 ? o.lap : 1, got = new Set();
+    for (const d of Array.isArray(o.done) ? o.done : []) {
+      if (!isObj(d) || !Number.isInteger(d.lap) || d.lap < 1 || d.lap > lap) continue;
+      got.add(Number.isInteger(d.s) && d.s >= 1 && d.s <= 5 ? d.s : d.lap <= 2 ? d.lap : d.lap === 3 ? 4 : 5);
+    }
+    const vol = isObj(o.vol) ? o.vol : {};
+    for (let n = 6; n <= 11; n++) { const v = vol[String(n)]; if (isObj(v) && Number.isInteger(v.c) && v.c >= 1 && v.c <= 9999) got.add(n); }
+    return [...got].map(String);
+  } },
+  // 心臓ドクドク：まちがい2回まで（star 2・3。best はそのときだけ書かれる）で次がひらく
+  heart: { key: 'tangocho-heart-v1', ids: ['1', '2', '3', '4', '5'], cleared: o => {
+    const star = isObj(o.star) ? o.star : {}, best = isObj(o.best) ? o.best : {};
+    return ['1', '2', '3', '4', '5'].filter(k => star[k] === 2 || star[k] === 3 || (Number.isFinite(best[k]) && best[k] > 0));
+  } },
+  // 地層ストン：星1つ以上（まちがい2つまで）で次がひらく。star・clr は0始まりの配列（id '0' が段階1）
+  chiso: { key: 'tangocho-chiso-v1', ids: ['0', '1', '2', '3', '4', '5', '6', '7'], cleared: o => {
+    const star = Array.isArray(o.star) ? o.star : [], clr = Array.isArray(o.clr) ? o.clr : [], out = [];
+    for (let i = 0; i < 8; i++) if ((Number.isInteger(star[i]) && star[i] >= 1 && star[i] <= 3) || (Number.isInteger(clr[i]) && clr[i] >= 1)) out.push(String(i));
+    return out;
+  } },
+  // ねこのお店：星2つ以上（まちがい2つまで）で次がひらく（best があるだけではクリアではない）
+  baibai: { key: 'tangocho-baibai-v1', ids: ['1', '2', '3', '4', '5', '6'], cleared: o => {
+    const best = isObj(o.best) ? o.best : {};
+    return ['1', '2', '3', '4', '5', '6'].filter(k => { const b = best[k]; return isObj(b) && Number.isInteger(b.s) && b.s >= 2 && b.s <= 3; });
+  } },
+  // ねこ探偵：事件の証拠をぜんぶ見つけておわれば次がひらく（best[i].s が1〜3）。0始まり（id '0' が事件1）
+  tantei: { key: 'tangocho-tantei-v1', ids: ['0', '1', '2', '3', '4'], cleared: o => {
+    const best = isObj(o.best) ? o.best : {};
+    return ['0', '1', '2', '3', '4'].filter(k => isObj(best[k]) && s123(best[k].s));
+  } },
+  // ねこのタイムトラベル：まちがい3回までで次がひらく（best[n].s が2以上。クリアできなかった回も s:1 で書かれる）
+  jidai: { key: 'tangocho-jidai-v1', ids: ['1', '2', '3', '4', '5'], cleared: o => {
+    const best = isObj(o.best) ? o.best : {};
+    return ['1', '2', '3', '4', '5'].filter(k => isObj(best[k]) && Math.min(3, Math.max(0, Math.floor(+best[k].s || 0))) >= 2);
+  } },
+  // ねこ写真館：段階を最後までとれば次がひらく（star[n] が1〜3）
+  shashin: { key: 'tangocho-shashin-v1', ids: ['1', '2', '3', '4', '5', '6', '7'], cleared: o => {
+    const star = isObj(o.star) ? o.star : {};
+    return ['1', '2', '3', '4', '5', '6', '7'].filter(k => s123(star[k]));
+  } },
+  // ねこの川くだり：最後のコースまでくだれば次がひらく（best[n].s が1〜3）
+  kawa: { key: 'tangocho-kawa-v1', ids: ['1', '2', '3', '4', '5'], cleared: o => {
+    const best = o.best && typeof o.best === 'object' ? o.best : {};
+    return ['1', '2', '3', '4', '5'].filter(k => { const b = best[k]; return !!b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3; });
+  } },
+  // ねこ銭湯：星2つ以上か、うでだめしで○（pass）で次がひらく。段階の id は記録のまま（画面の順は 1・2・3・4・6・7・5）
+  sento: { key: 'tangocho-sento-v1', ids: ['1', '2', '3', '4', '5', '6', '7'], cleared: o => {
+    const star = isObj(o.star) ? o.star : {}, pass = isObj(o.pass) ? o.pass : {};
+    return ['1', '2', '3', '4', '6', '7', '5'].filter(k => star[k] === 2 || star[k] === 3 || pass[k] === 1);
+  } },
+  // ねこのおうち工房：星2つ以上（まちがい2つまで）で次がひらく
+  ouchi: { key: 'tangocho-ouchi-v1', ids: ['1', '2', '3', '4', '5'], cleared: o => {
+    const best = isObj(o.best) ? o.best : {};
+    return ['1', '2', '3', '4', '5'].filter(k => { const b = best[k]; return isObj(b) && Number.isInteger(b.s) && b.s >= 2 && b.s <= 3; });
+  } },
+  // びよーん実験室：まちがい2回まで（star 2・3）で次がひらく
+  biyon: { key: 'tangocho-biyon-v1', ids: ['1', '2', '3', '4', '5'], cleared: o => {
+    const star = isObj(o.star) ? o.star : {}, best = isObj(o.best) ? o.best : {};
+    return ['1', '2', '3', '4', '5'].filter(k => star[k] === 2 || star[k] === 3 || (Number.isFinite(best[k]) && best[k] > 0));
+  } },
+  // 鏡でピカッ：段階はどれも最初からえらべる（ひらく条件がない）。段階を最後までやると、結果の画面が「クリア！」と出し、「段階（つぎ）へ」のボタンが出る。
+  // それで数える（star 1〜3）。段階の一覧は、まちがい3回からは「まだクリアしていない」と出すが、子どもがクリアした時に見るのは結果の画面のほう
+  kagami: { key: 'tangocho-kagami-v1', ids: ['1', '2', '3', '4', '5'], cleared: o => {
+    const star = isObj(o.star) ? o.star : {}, best = isObj(o.best) ? o.best : {};
+    return ['1', '2', '3', '4', '5'].filter(k => s123(star[k]) || (Number.isFinite(best[k]) && best[k] > 0));
+  } }
+};
+const SID = /^[A-Za-z0-9_-]{1,24}$/, GID = /^[a-z][a-z0-9]{0,15}$/;
+const reg = () => { try { return Array.isArray(window.NekoPlay) ? window.NekoPlay.filter(g => g && typeof g.id === 'string' && GID.test(g.id)) : []; } catch (e) { return []; } };
+const collect = () => {
+  const keys = [], names = { cut: '立体を切ろう' }, by = new Map();
+  for (const g of reg()) { if (!by.has(g.id)) by.set(g.id, g); if (typeof g.title === 'string' && g.title) names[g.id] = g.title; }
+  for (const id of new Set(Object.keys(TABLE).concat([...by.keys()]))) {
+    const g = by.get(id); let st = null;
+    try {
+      if (g && typeof g.cleared === 'function') st = g.cleared();
+      else if (TABLE[id]) { const t = TABLE[id], o = read(t.key); st = o == null ? [] : t.cleared(o).filter(s => t.ids.includes(String(s))); }
+    } catch (e) { st = null; }
+    if (!Array.isArray(st)) continue;
+    for (const s of st.slice(0, 100)) { const v = String(s); if (SID.test(v)) keys.push(id + ':' + v); }
+  }
+  return { keys, names };
+};
+/* ゲームが前に出ているか（きょう使った時間の数え方と同じ見分け方：data-neko-play の印・前からの4つの画面・一覧で押したあとに前に出た画面いっぱいの層） */
+const vis = el => !!el && !el.hidden && el.getClientRects().length > 0;
+const OLD = ['cutView', 'hrtView', 'chisoView', 'baibaiView'];
+let lastEl = null;
+const gameOn = () => {
+  for (const el of document.querySelectorAll('[data-neko-play]')) if (vis(el)) return true;
+  for (const id of OLD) if (vis(document.getElementById(id))) return true;
+  return !!(lastEl && lastEl.isConnected && vis(lastEl));
+};
+const yenS = n => Number(n || 0).toLocaleString('ja-JP');
+let pend = { yen: 0, n: 0 };
+const note = () => {
+  const m = document.getElementById('playMenu');
+  if (!pend.yen || !m || !vis(m)) return;
+  const inn = m.querySelector('.playIn'); if (!inn) return;
+  let p = inn.querySelector('.playPay');
+  if (!p) { p = document.createElement('p'); p.className = 'playPay'; p.setAttribute('role', 'status'); const sub = inn.querySelector('.playSub'); if (sub) sub.after(p); else inn.prepend(p); }
+  p.innerHTML = '<span class="ym">+' + yenS(pend.yen) + '<i class="hcu">ﾊﾑｺｲﾝ</i></span>（' + (pend.n < 10 ? '段階' + pend.n + 'つ' : pend.n + '段階') + 'クリア）';
+  pend = { yen: 0, n: 0 };
+};
+// 入った分は、どこで入っても（おさいふを開いたときも）ためておき、つぎにあそぶの一覧を出したときに1回だけ見せる
+const check = () => {
+  if (gameOn() || typeof window.__nekoPlayPay !== 'function') return null;
+  let r = null;
+  try { const c = collect(); r = window.__nekoPlayPay(c.keys, c.names); } catch (e) { r = null; }
+  if (r && r.yen > 0) { pend.yen += r.yen; pend.n += r.n; }
+  note();
+  return r;
+};
+/* あそぶの一覧を出したとき：一覧（#playMenu）は、はじめて開くときに作られ、開くたびに中身を作り直して hidden を外す */
+let menuObs = null;
+const hook = m => {
+  if (menuObs || !m) return;
+  menuObs = new MutationObserver(() => { if (vis(m)) check(); });
+  menuObs.observe(m, { attributes: true, attributeFilter: ['hidden'], childList: true });
+  if (vis(m)) check();
+};
+const bodyObs = new MutationObserver(() => { const m = document.getElementById('playMenu'); if (m) { hook(m); bodyObs.disconnect(); } });
+if (document.getElementById('playMenu')) hook(document.getElementById('playMenu')); else bodyObs.observe(document.body, { childList: true });
+/* ゲームを閉じたとき：一覧でゲームを押したら、ゲームが前に出て、また見えなくなるまで見る */
+let watchT = null;
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest && e.target.closest('#playMenu [data-play]');
+  if (!b) return;
+  const before = new Set(Array.from(document.body.children).filter(x => x.id !== 'playMenu' && vis(x))), t0 = Date.now();
+  let seen = false;
+  clearInterval(watchT);
+  watchT = setInterval(() => {
+    if (!lastEl || !lastEl.isConnected) {
+      const el = Array.from(document.body.children).find(x => x.id !== 'playMenu' && !before.has(x) && vis(x) && getComputedStyle(x).position === 'fixed' && x.getBoundingClientRect().width >= innerWidth * 0.8 && x.getBoundingClientRect().height >= innerHeight * 0.8);
+      if (el) lastEl = el;
+    }
+    if (gameOn()) { seen = true; return; }
+    if (seen || Date.now() - t0 > 8000) { clearInterval(watchT); watchT = null; check(); }
+  }, 600);
+}, true);
+/* おさいふを開いたとき（タブを押したとき・おさいふのタブで開いたとき） */
+document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('.tabs button[data-tab="money"]')) setTimeout(check, 0); });
+setTimeout(() => { if (vis(document.getElementById('pMoney'))) check(); }, 800);
+window.__playPay = { collect, check, gameOn };   // 確かめるときだけ使う
 }
 </script>
 <script id="tanteiJs">
