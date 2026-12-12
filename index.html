@@ -1897,9 +1897,11 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .jtrGo:disabled{opacity:.55;box-shadow:none}
 .jtrGo.jtrNext{background:#fff;color:#1d3cb4;box-shadow:0 4px 0 var(--deep)}
 .jtrGo:active,.jtrStep:active,.jtrCh button:active,.jtrDan:active,.jtrB:active{transform:translateY(2px)}
-.jtrCh{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jtrCh{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .jtrCh button{min-height:56px;border-radius:12px;background:#fffdf7;color:#18213a;border:3px solid #18213a;font-weight:900;font-size:17px;line-height:1.15;padding:0 2px;touch-action:none;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .jtrCh button small{display:block;font-size:11px;font-weight:700;color:#5d6884}
+.jtrCh button.jtrLong{font-size:14px;letter-spacing:-.03em}
+.jtrQi{width:34px;height:34px;border-radius:50%;background:#ffcf3f;color:#18213a;display:grid;place-items:center;font-size:21px;font-weight:900;line-height:1}
 .jtrCh button:disabled{opacity:.35}
 .jtrCh button.jtrNo{animation:jtrShake .35s}
 .jtrGhost{position:fixed;z-index:60;pointer-events:none;min-width:84px;min-height:50px;border-radius:12px;background:#fffdf7;color:#18213a;border:3px solid #18213a;font-weight:900;font-size:17px;display:grid;place-items:center;padding:0 8px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:translate(-50%,-60%) rotate(-4deg)}
@@ -1945,15 +1947,34 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .jtrIt small{display:block;color:var(--sub);font-size:12px}
 .jtrIt.jtrNot{opacity:.6}
 .jtrIt.jtrNew{border-color:#ffcf3f}
+/* 初めての人への手助け：めあての吹き出し・札を落とす所・触るまで光る札・指の見本 */
+.jtrAim{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:1;width:max-content;max-width:calc(100% - 120px);background:#ffcf3f;color:#3a2a00;font-weight:900;font-size:14px;line-height:1.35;text-align:center;border-radius:14px;padding:4px 10px 5px;box-shadow:0 3px 0 rgba(0,0,0,.25);pointer-events:none}
+.jtrAim::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#ffcf3f}
+.jtrAim[hidden]{display:none!important}
+.jtrAim span{display:inline-block}
+@media (max-width:359px){.jtrAim{font-size:13px;padding:3px 8px 4px}.jtrCh button{font-size:16px}.jtrCh button.jtrLong{font-size:13px}}
+.jtrStage.jtrDrop::after{content:'';position:absolute;inset:0;border:4px dashed #ffcf3f;border-radius:18px;pointer-events:none}
+.jtrCh.jtrGlow button:not(:disabled){animation:jtrGlow 1.1s ease-in-out infinite alternate}
+.jtrHint{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.jtrHint[hidden]{display:none!important}
+.jtrHt{position:absolute;transform:translateX(-50%);background:rgba(10,20,60,.8);color:#fff;font-size:14px;font-weight:900;line-height:1.4;border-radius:14px;padding:4px 12px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.jtrHf{position:absolute;left:0;top:0;font-style:normal;font-size:38px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));opacity:0;will-change:transform}
+.jtrHc{position:absolute;left:0;top:0;width:84px;height:50px;border-radius:12px;background:rgba(255,253,247,.85);color:#18213a;border:3px solid #18213a;font-weight:900;font-size:17px;display:grid;place-content:center;line-height:1.1;opacity:0;text-align:center}
+.jtrHc small{display:block;font-size:11px;font-weight:700;color:#5d6884}
+.jtrHa{position:absolute;display:block}
+.jtrHa svg{width:100%;height:100%;display:block}
+.jtrSheet.jtrShort .jtrBox{padding:16px 16px 14px}
+.jtrB.jtrBig{min-height:64px;font-size:21px}
 @keyframes jtrPop{from{transform:scale(.4)}to{transform:none}}
 @keyframes jtrTick{from{transform:translateX(-50%) scale(1.12)}to{transform:translateX(-50%)}}
 @keyframes jtrBeat{from{transform:translateY(-50%) scale(1)}to{transform:translateY(-50%) scale(1.12)}}
 @keyframes jtrShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes jtrSlide{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 @keyframes jtrStar{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@keyframes jtrGlow{from{box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 3px rgba(255,207,63,.55)}to{box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 6px rgba(255,207,63,.95)}}
 @media (max-height:620px){.jtrCard{min-height:52px;padding:5px 10px;margin:6px 0 6px}.jtrCard b{font-size:16px}.jtrCard small{font-size:12px}.jtrGo,.jtrStep,.jtrCh button{min-height:50px}.jtrMap{height:22px;margin:2px 0 5px}.jtrBar{min-height:46px}}
 @media (prefers-color-scheme:dark){.jtrStage{background:#0e1846}.jtrCard.jtrOk{background:#1f4a33;color:#e8f7ec}.jtrCard.jtrOk small{color:#bfe8cc}.jtrCard.jtrNg{background:#4a3f1c;color:#f3f0e6}.jtrCard.jtrNg small{color:#e6dcc0}.jtrLearn{background:#4a3f1c;color:#f3f0e6}.jtrLearn b{color:#ffcf3f}.jtrStars s{color:#5d6884}}
-@media (prefers-reduced-motion:reduce){.jtrCombo.jtrPopped,.jtrSign.jtrTick,.jtrCh button.jtrNo,.jtrCard.jtrIn2,.jtrStars i{animation:none}.jtrRew .jtrFx,.jtrFfw .jtrFx{animation:none}.jtrPop{transition:none}}
+@media (prefers-reduced-motion:reduce){.jtrCombo.jtrPopped,.jtrSign.jtrTick,.jtrCh button.jtrNo,.jtrCard.jtrIn2,.jtrStars i{animation:none}.jtrRew .jtrFx,.jtrFfw .jtrFx{animation:none}.jtrPop{transition:none}.jtrCh.jtrGlow button:not(:disabled){animation:none;box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 5px rgba(255,207,63,.95)}}
 </style>
 <style id="shashinCss">
 /* ---------- ねこ写真館 (場合の数): its own full-screen layer, ids and classes start with "shk" ---------- */
@@ -5841,6 +5862,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   { id: 23, d: '12/12', t: 'ためる目標にAMPTAKの1月のグッズ', s: '池袋のお店で1月に売る、AMPTAKxCOLORSの「カラフル・ポップシティ」のグッズを入れたよ。おさいふの「ためる目標」で「ほしい！」を押すと、目標にできるよ。' },
   { id: 24, d: '12/12', t: 'ねこ銭湯：ためしてみようと新しい段階', s: '「ねこ銭湯」が、まず電熱線をさわって「ためしてみよう」から始まるようになったよ。注文は温度計のブロックで「あと何℃」が見える。電熱線を1本ずつ入れかえる段階と、直列でくらべる段階もふえた。' },
   { id: 25, d: '12/12', t: 'あそぶ：段階をクリアするとﾊﾑｺｲﾝ', s: '「あそぶ」のゲームで、はじめて段階をクリアすると、ﾊﾑｺｲﾝが入るようになったよ（1段階10ﾊﾑｺｲﾝ）。これまでにクリアした分も、まとめて入るよ。' },
+  { id: 26, d: '12/12', t: 'タイムトラベルが手ごたえアップ', s: '段階1の札が4枚になって、となりの時代でまようようにしたよ。まだ行っていない時代は霧の中。1回まちがえると霧が少し晴れて、ヒントが見えるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -16264,6 +16286,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiState =
    段階：1 駅の並び → 2 時代の決め手 → 3 中国の王朝 → 4 近現代の年 → 5 ごちゃまぜ。
    記録は tangocho-jidai-v1 だけ（段階のベスト・ひらいた段階・スタンプ帳）。音はアプリの消音ボタン（#mute）に従う。通信はしない。
    猫は、アプリの見出しの実写の写真（#headCat img.photo）を借りる。ないときは肉球（描いた猫は出さない）。
+   初めての人へ（12-12の2版）：動かす物（段階1は札、ほかは列車）が、触るまで光る。めあてを線路の画面の上にも出す（吹き出し）。
+   初めてのときだけ、半透明の指で動かし方を約3秒見せる（動きを減らす設定では矢印と一言）。「初めて」は今の記録から決める（記録には何も足さない）。
+   悩ませる（12-12の3版）：段階1の札は4枚、全部となりの時代から。まだつないでいない時代の景色は霧で隠し、まちがえたら次の時代だけ晴らす。
+   景色にも同じ絵がある乗客は、答えるまで絵を伏せる。中国の線の「そのころ日本は」は、もう一度乗ってきたときの手助けにする。
    ids, classes and keyframes start with "jtr". */
 /* 時代の駅（日本）。y0・y1 は、中国の線をならべるためだけに使う（画面には出さない）。
    区切りの年に説が分かれるもの（鎌倉の始まりなど）は、画面に年を出さない。 */
@@ -16447,7 +16473,7 @@ const STAGES = [
   { n: '近現代の年', d: '年の線で、できごとの年ぴったりにとめよう', mode: 'yr', learn: '1941年は太平洋戦争の始まり、1945年は終わり。1923年は関東大震災、1936年は二・二六事件' },
   { n: 'ごちゃまぜ', d: '時代・中国の線・年の線が、まざって出るよ', mode: 'mix', learn: '時代の順番、決め手、中国の国、年を、つなげて考えられたね' }
 ];
-const CLEAR_MISS = 3;   // まちがい3回までならクリア（0回で★3）
+const clearMiss = n => n === 1 ? 5 : 3;   // まちがいこの回数までならクリア（0回で★3）。段階1は札が4枚で1問に3回まちがえることもあるので5回
 const Y0 = 1850, Y1 = 2020;   // 年の線のはじめと終わり
 
 const $ = id => document.getElementById(id);
@@ -16624,12 +16650,17 @@ const iconCanvas = ic => {
     const key = ic.slice(4);
     if (PERSON[key]) fig(c, 24, 46, 0.95, FIG[PERSON[key]]);
     else if (ICONP[key]) ICONP[key](c);
-  } else P.emo(c, ic, 24, 39, 34);
+  } else if (ic === 'q:') { P.circ(c, 24, 24, 18, '#ffcf3f'); c.font = '900 26px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#18213a'; c.fillText('？', 24, 26); }
+  else P.emo(c, ic, 24, 39, 34);
   let url = '';
   try { url = cv.toDataURL('image/png'); } catch (e) {}
   return (iconCache[ic] = { cv, url });
 };
 const iconHTML = ic => ic.startsWith('svg:') ? '<img alt="" src="' + iconCanvas(ic).url + '">' : esc(ic);
+// 景色にも同じ絵がある乗客（時代の服の人、景色に建っている建物、景色の🐘・🐚）は、答えるまで絵を伏せる（絵合わせで答えが分からないように）
+const SCENE_IC = new Set(['🐘', '🐚', 'svg:kura', 'svg:yagura', 'svg:kofun', 'svg:pagoda', 'svg:hall', 'svg:kinkaku', 'svg:castle']);
+const hideIc = it => SCENE_IC.has(it.ic) || it.ic.startsWith('svg:p_');
+const QI = '<span class="jtrQi" aria-hidden="true">？</span>';
 
 /* ---------- the world: three lines over one camera ---------- */
 let root = null, cv = null, cx = null, mcv = null, mcx = null, stageEl = null;
@@ -16753,6 +16784,21 @@ const drawTiles = c => {
   for (let i = Math.max(0, i0); i <= Math.min(ERAS.length - 1, i1); i++) c.drawImage(getTile(i), Math.round(i * W - cam + half), 0, W, th);
 };
 let hideFrom = 99;   // 段階1：まだつないでいない駅の札は「？」
+let fogX = null, fogLift = false;   // 段階1：まだつないでいない時代の景色は霧で隠す。まちがえたら、次の時代だけ晴らす
+const drawFog = (c, dk, dt) => {
+  if (mode !== 'jp' || hideFrom >= ERAS.length) { fogX = null; return; }
+  const to = (hideFrom + (fogLift ? 1 : 0)) * W;
+  fogX = fogX == null || reduced() ? to : fogX + (to - fogX) * Math.min(1, dt * 5);
+  if (fogX >= ERAS.length * W - 1) return;
+  const x = Math.round(fogX - cam + vw / 2), h = trackY - 2;
+  if (x > vw + 30) return;
+  const col = dk ? '30,38,76' : '236,240,248';
+  const g = c.createLinearGradient(x - 26, 0, x + 22, 0);
+  g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(1, 'rgba(' + col + ',.97)');
+  c.fillStyle = g; c.fillRect(x - 26, 0, 48, h);
+  c.fillStyle = 'rgba(' + col + ',.97)'; c.fillRect(x + 22, 0, Math.max(0, vw - x - 22), h);
+  for (const [dy, r] of [[0.22, 26], [0.5, 32], [0.78, 24]]) P.circ(c, x + 4, h * dy, r, 'rgba(' + col + ',.55)');
+};
 const drawTrack = (c, dk) => {
   const half = vw / 2;
   P.rect(c, 0, trackY - 2, vw, 10, dk ? '#2b2f3a' : '#8a7f72');
@@ -16788,12 +16834,21 @@ const drawBand = (c, dk) => {
       }
     }
   };
-  const jpSegs = ERAS.map((E, i) => ({ x0: i * W, x1: (i + 1) * W, c: E.c, n: (mode === 'jp' && i >= hideFrom) ? '？' : E.n }));
+  const jpSegs = ERAS.map((E, i) => ({ x0: i * W, x1: (i + 1) * W, c: (mode === 'jp' && i >= hideFrom) ? 'rgba(255,255,255,.18)' : E.c, n: (mode === 'jp' && i >= hideFrom) ? '？' : E.n }));
   if (mode === 'jp') strip(top + 4, H - 8, jpSegs);
   else if (mode === 'cn') {
     const h2 = (H - 10) / 2;
     strip(top + 3, h2, CN.map(x => ({ x0: timeX(x.a), x1: timeX(Math.min(x.b, 2031)), c: x.c, n: x.n })), true);
     strip(top + 6 + h2, h2, jpSegs, true);
+    // めあてを図の上にも：段階3では、問いに出ている日本の時代を、下の段で囲む（中国の国は自分で読む）
+    const jr = jhRange();
+    if (jr) {
+      const x0 = jr[0] * W - cam + half, x1 = (jr[1] + 1) * W - cam + half;
+      if (x1 > -4 && x0 < vw + 4) { P.rect(c, x0, top + 6 + h2, x1 - x0 - 1, h2, 'rgba(255,224,102,.35)'); c.strokeStyle = '#ffcf3f'; c.lineWidth = 3; c.strokeRect(x0 + 1.5, top + 6 + h2 - 1, x1 - x0 - 4, h2 + 2); }
+      const ym = top + 6 + h2 * 1.5;   // 画面の外なら、その向きに黄色の三角
+      if (x0 >= vw - 4) P.poly(c, [vw - 3, ym, vw - 17, ym - 8, vw - 17, ym + 8], '#ffcf3f');
+      else if (x1 <= 4) P.poly(c, [33, ym, 47, ym - 8, 47, ym + 8], '#ffcf3f');
+    }
     for (const [txt, y] of [['中国', top + 3 + h2 / 2], ['日本', top + 6 + h2 * 1.5]]) { P.rect(c, 2, y - 8, 28, 16, 'rgba(0,0,0,.55)'); c.font = '900 10px ' + FONT; c.fillStyle = '#fff'; c.fillText(txt, 16, y + 0.5); }
   } else {
     const segs = [[1850, 1868, 10, '江戸'], [1868, 1912, 11, '明治'], [1912, 1926, 12, '大正'], [1926, 1989, 13, '昭和'], [1989, 2019, 14, '平成'], [2019, 2026, 15, '令和']];
@@ -16806,6 +16861,7 @@ const drawBand = (c, dk) => {
       if (y === 1901 || y === 2001) { P.rect(c, x - 1, top + 2, 2, H - 20, '#ff9db0'); c.font = '900 10px ' + FONT; c.fillStyle = '#ff9db0'; c.textAlign = 'left'; c.fillText((y === 1901 ? 20 : 21) + '世紀→', x + 3, top + 8); c.textAlign = 'center'; }
     }
     for (const f of yrFlags) {
+      if (phase === 'play' && cur && cur.m === 'yr' && f.y === cur.it.y) continue;   // もう一度乗ってきた乗客の年の旗は、答えるまで出さない
       const x = yrX(f.y) - cam + half; if (x < -20 || x > vw + 20) continue;
       P.rect(c, x - 0.8, trackY - 34, 1.6, 26, '#fff'); P.poly(c, [x, trackY - 34, x + 14, trackY - 30, x, trackY - 26], f.ok ? '#3fbf6f' : '#ffcf3f');
     }
@@ -16814,6 +16870,12 @@ const drawBand = (c, dk) => {
 const drawTrain = (c, dk, t) => {
   const s = clamp(vw / 380, 0.78, 1.05), x0 = vw / 2, ty = trackY;
   const bob = (travel || drag) ? Math.sin(t / 40) * 0.8 : 0;
+  // 触るまで光る：列車を動かす段階で、その段階でまだ一度も列車を動かしていないとき
+  if (untouched && phase === 'play' && stage !== 1) {
+    const a = reduced() ? 0.42 : 0.3 + 0.22 * Math.sin(t / 260);
+    P.ell(c, x0 + 56 * s, ty - 30 * s, 126 * s, 50 * s, 'rgba(255,214,64,' + (a * 0.55).toFixed(3) + ')');
+    P.ell(c, x0 + 56 * s, ty - 30 * s, 112 * s, 42 * s, 'rgba(255,230,120,' + a.toFixed(3) + ')');
+  }
   // car (the passenger rides here; it stops at the platform)
   const cw = 92 * s, ch = 40 * s, ctop = ty - 10 * s - ch + bob;
   P.rect(c, x0 - cw / 2, ctop, cw, ch, dk ? '#e8dcc0' : '#fff3d6');
@@ -16877,10 +16939,10 @@ let curIcon = null;
 const draw = (t, dt) => {
   const c = cx, dk = darkMode();
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawSky(c, dk); drawHills(c, dk); drawTiles(c); drawSpeed(c, t); drawTrack(c, dk); drawBand(c, dk);
+  drawSky(c, dk); drawHills(c, dk); drawTiles(c); drawFog(c, dk, dt); drawSpeed(c, t); drawTrack(c, dk); drawBand(c, dk);
   trainGeo = drawTrain(c, dk, t);
   drawParts(c, dt);
-  placeCab();
+  placeCab(); placeAim();
 };
 const drawMap = () => {
   if (!mcx) return;
@@ -16894,7 +16956,11 @@ const drawMap = () => {
   if (mode === 'yr') {
     for (const [a, b, i] of [[1850, 1868, 10], [1868, 1912, 11], [1912, 1926, 12], [1926, 1989, 13], [1989, 2019, 14], [2019, 2021, 15]]) P.rect(c, px(yrX(a) - YW / 2), 6, px(yrX(b) - YW / 2) - px(yrX(a) - YW / 2) - 1, h - 12, ERAS[i].c);
     for (const y of [1901, 2001]) P.rect(c, px(yrX(y)) - 1, 3, 2, h - 6, '#ff9db0');
-  } else for (let i = 0; i < ERAS.length; i++) P.rect(c, px(i * W), 6, px((i + 1) * W) - px(i * W) - 1, h - 12, mode === 'jp' && i >= hideFrom ? 'rgba(255,255,255,.25)' : ERAS[i].c);
+  } else {
+    for (let i = 0; i < ERAS.length; i++) P.rect(c, px(i * W), 6, px((i + 1) * W) - px(i * W) - 1, h - 12, mode === 'jp' && i >= hideFrom ? 'rgba(255,255,255,.25)' : ERAS[i].c);
+    const jr = mode === 'cn' ? jhRange() : null;   // 段階3：問いに出ている日本の時代を、上の地図でも囲む
+    if (jr) { c.strokeStyle = '#ffcf3f'; c.lineWidth = 2.5; c.strokeRect(px(jr[0] * W) - 1, 4, px((jr[1] + 1) * W) - px(jr[0] * W) + 1, h - 8); }
+  }
   const mx = px(cam);
   P.poly(c, [mx - 6, 0, mx + 6, 0, mx, 7], '#fff'); P.rect(c, mx - 1.5, 4, 3, h - 6, '#fff');
 };
@@ -16917,7 +16983,8 @@ const layout = () => {
   if (oldW !== W && mode !== 'yr') cam = cam / oldW * W;
   if (oldYW !== YW && mode === 'yr') cam = cam / oldYW * YW;
   stList = stations();
-  if (!travel && !drag) cam = clamp(cam, camMin(), camMax());
+  if (!travel && !drag && !hint) cam = clamp(cam, camMin(), camMax());
+  aimDirty = true;
 };
 const placeCab = () => {
   if (!cabEl || !trainGeo) return;
@@ -16941,6 +17008,120 @@ const catPop = word => {
   clearTimeout(popTimer); popTimer = setTimeout(() => el.classList.remove('jtrOn'), 1700);
 };
 
+/* ---------- 初めての人への手助け：指の見本・めあての吹き出し（記録・判定・時間には触らない） ---------- */
+const HINT_MS = 3000;
+const hintSeen = { ch: false, tr: false };   // このページを開いているあいだに、もう見せたか（記録には書かない）
+let hint = null, hintTimer = 0, aimText = '', aimDirty = true;
+const firstCh = () => !st.best[1] && st.open <= 1;   // 段階1を一度も終えていない
+const firstTr = () => gotCount() === 0;              // 正しい駅で、乗客をまだ一人もおろしていない
+const ARW_LR = '<svg viewBox="0 0 124 44" aria-hidden="true"><path d="M10 22h104M10 22l17-15M10 22l17 15M114 22l-17-15M114 22l-17 15" fill="none" stroke="rgba(10,20,60,.6)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 22h104M10 22l17-15M10 22l17 15M114 22l-17-15M114 22l-17 15" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARW_UP = '<svg viewBox="0 0 44 96" aria-hidden="true"><path d="M22 88V10M22 10L7 27M22 10l15 17" fill="none" stroke="rgba(10,20,60,.6)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 88V10M22 10L7 27M22 10l15 17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const maybeHint = kind => {
+  if (hintSeen[kind] || !(kind === 'ch' ? firstCh() : firstTr())) return;
+  hintSeen[kind] = true;
+  showHint(kind);
+};
+const hintPts = kind => {
+  const r = stageEl.getBoundingClientRect(), signB = signEl ? signEl.offsetTop + signEl.offsetHeight : 40;
+  const p = { lx: r.left + vw / 2, ly: r.top + signB + 8 };
+  if (kind === 'ch') {
+    const bs = [...$('jtrCh').querySelectorAll('button')], b = bs[1] || bs[0], br = b.getBoundingClientRect();
+    p.ax = br.left + br.width / 2; p.ay = br.top + br.height / 2; p.bx = r.left + vw / 2; p.by = r.top + trackY - 34 * sc; p.sb = r.bottom;
+  } else { p.ax = r.left + vw / 2 + 56 * sc; p.ay = r.top + trackY - 30 * sc; }
+  return p;
+};
+const showHint = kind => {
+  const el = $('jtrHint'); if (!el || !stageEl) return;
+  stopHint();
+  const still = reduced(), p = hintPts(kind);
+  el.dataset.kind = kind; el.className = 'jtrHint' + (still ? ' jtrStill' : ''); el.hidden = false;
+  const lab = $('jtrHt'), fin = $('jtrHf'), card = $('jtrHc'), arw = $('jtrHa');
+  lab.textContent = kind === 'ch' ? '札を線路へ引っぱろう' : '列車を指で左右に動かそう';
+  lab.style.left = Math.round(p.lx) + 'px'; lab.style.top = Math.round(p.ly) + 'px';
+  card.style.opacity = '0';
+  if (still) {   // 動きを減らす設定：矢印と一言だけ（動かさない）
+    fin.style.opacity = '0';
+    arw.innerHTML = kind === 'ch' ? ARW_UP : ARW_LR;
+    if (kind === 'ch') { arw.style.width = '30px'; arw.style.height = '66px'; arw.style.left = Math.round(p.ax - 15) + 'px'; arw.style.top = Math.round(p.sb - 72) + 'px'; }
+    else { arw.style.width = '112px'; arw.style.height = '40px'; arw.style.left = Math.round(p.ax - 56) + 'px'; arw.style.top = Math.round(p.ay - 20) + 'px'; }
+    hint = { kind, still: true };
+    hintTimer = setTimeout(endHint, HINT_MS);
+    return;
+  }
+  arw.innerHTML = '';
+  // 指を左へ動かすと、先の時代へ進む（cam = cam0 - 指の動き）。先がないときは逆向き
+  const A = Math.min(vw * 0.42, 160), d = cam + A <= camMax() ? 1 : -1;
+  hint = { kind, t0: performance.now(), p, base: cam, A, d };
+  kick();
+};
+const updateHint = t => {
+  if (!hint || hint.still) return;
+  if (root.hidden || sheetOpen() || (phase !== 'play' && phase !== 'choose')) { stopHint(); return; }
+  const ms = t - hint.t0, p = hint.p, fin = $('jtrHf'), card = $('jtrHc');
+  if (ms >= HINT_MS) { endHint(); return; }
+  let x, y, op = 1, press = false;
+  if (hint.kind === 'tr') {
+    let g = 0;
+    if (ms < 250) op = ms / 250;
+    else if (ms < 1250) { g = easeIO((ms - 250) / 1000); press = true; }
+    else if (ms < 1450) { g = 1; op = 0.5; }
+    else if (ms < 2450) { g = 1 - easeIO((ms - 1450) / 1000); press = true; }
+    else op = 1 - (ms - 2450) / 550;
+    x = p.ax - hint.d * hint.A * g; y = p.ay;
+    if (!travel && !drag) cam = hint.base + hint.d * hint.A * g;
+  } else {
+    let g = 0;
+    if (ms < 250) op = ms / 250;
+    else if (ms < 1450) { g = easeIO((ms - 250) / 1200); press = true; }
+    else if (ms < 1900) { g = 1; press = ms < 1700; }
+    else { g = 1; op = 1 - (ms - 1900) / 1100; }
+    x = p.ax + (p.bx - p.ax) * g; y = p.ay + (p.by - p.ay) * g;
+    card.style.opacity = ms > 300 && ms < 1700 ? '1' : '0';
+    card.style.transform = 'translate(' + Math.round(x - 42) + 'px,' + Math.round(y - 58) + 'px) rotate(-4deg)';
+  }
+  fin.style.opacity = (clamp(op, 0, 1) * 0.82).toFixed(2);
+  fin.style.transform = 'translate(' + Math.round(x - 19) + 'px,' + Math.round(y - 4) + 'px)' + (press ? ' scale(.9)' : '');
+};
+const endHint = () => {
+  clearTimeout(hintTimer);
+  if (hint && hint.kind === 'tr' && !hint.still && !travel && !drag) cam = hint.base;
+  hint = null; aimDirty = true;
+  const el = $('jtrHint'); if (el) el.hidden = true;
+};
+const stopHint = () => {   // 子どもが触ったら、すぐやめる。列車はいま見えている駅に止める
+  if (!hint) { clearTimeout(hintTimer); return; }
+  const h = hint;
+  endHint();
+  if (h.kind === 'tr' && !h.still && !drag && stList.length) {
+    cam = clamp(cam, camMin(), camMax());
+    if (Math.abs(cam - h.base) > 1) travelTo(nearest(cam).x, { dur: 160 });
+    else cam = h.base;
+  }
+};
+// 線路の画面の上の「めあて」（吹き出し）
+const setAim = (...parts) => {   // 区切りごとに改行できるように、かたまり（span）で入れる
+  const s = parts.join('');
+  if (s === aimText) return;
+  aimText = s; aimDirty = true;
+  const el = $('jtrAim'); if (el) el.innerHTML = parts.filter(Boolean).map(x => '<span>' + esc(x) + '</span>').join('');
+};
+const noParen = s => String(s || '').replace(/（[^）]*）/g, '');
+const placeAim = () => {
+  const el = $('jtrAim'); if (!el) return;
+  const show = !!aimText && (phase === 'play' || phase === 'choose') && !hint && !sheetOpen();
+  if (el.hidden === show) { el.hidden = !show; aimDirty = true; }
+  if (!show || !aimDirty) return;
+  aimDirty = false;
+  const signB = signEl ? signEl.offsetTop + signEl.offsetHeight : 0;
+  el.style.top = Math.round(Math.max(signB + 6, trackY - 56 * sc - el.offsetHeight - 12)) + 'px';
+};
+let helpOn = false;   // 中国の線の手助け（そのころの日本の時代）を出すか：もう一度乗ってきたときと、まちがえたあとの説明だけ
+const jhRange = () => {   // 問いの日本の時代（「飛鳥〜平安のはじめ」なら飛鳥から平安まで）
+  if (!helpOn || (phase !== 'play' && phase !== 'explain') || !cur || cur.m !== 'cn' || !cur.it.jh) return null;
+  const idx = ERAS.map((E, i) => cur.it.jh.includes(E.n) ? i : -1).filter(i => i >= 0);
+  return idx.length ? [Math.min(...idx), Math.max(...idx)] : null;
+};
+
 /* ---------- the loop ---------- */
 let raf = 0, lastT = 0, idleSteam = 0;
 const kick = () => { if (!raf && root && !root.hidden && !document.hidden) raf = requestAnimationFrame(frame); };
@@ -16958,6 +17139,7 @@ const frame = t => {
     if (f >= 1) { const tr = travel; travel = null; cam = tr.to; stageEl.classList.remove('jtrRew', 'jtrFfw'); if (tr.done) tr.done(); }
   }
   if (drag) dir = Math.sign(drag.v || 0) * -1;
+  if (hint) updateHint(t);
   const near = nearest(cam);
   if (near && lastNear !== near.key) {
     if (lastNear != null) sfx(mode === 'yr' ? 'yr' : 'tick');
@@ -17004,7 +17186,7 @@ const travelTo = (x, opt) => {
 const onDown = e => {
   if (phase !== 'play' || drag || stage === 1) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
-  travel = null;
+  travel = null; untouched = false;
   drag = { id: e.pointerId, x0: e.clientX, cam0: cam, samples: [[performance.now(), e.clientX]], v: 0 };
   try { stageEl.setPointerCapture(e.pointerId); } catch (err) {}
   ac();
@@ -17030,6 +17212,7 @@ const onUp = e => {
 };
 const stepBy = d => {
   if (phase !== 'play') return;
+  untouched = false;
   const s = nearest(travel ? travel.to : cam), i = stList.indexOf(s), j = clamp(i + d, 0, stList.length - 1);
   travelTo(stList[j].x, { dur: 260 });
 };
@@ -17037,6 +17220,7 @@ const stepBy = d => {
 /* ---------- a game ---------- */
 let stage = 1, phase = 'idle', queue = [], cur = null, total = 0, done = 0, misses = 0, combo = 0, maxCombo = 0;
 let t0 = 0, paused = 0, hiddenAt = 0, requeued = new Set(), newGot = [], explainTimer = 0, yrFlags = [], tries = 0;
+let untouched = false;   // この段階で、まだ動かす物（札・列車）に触っていない（光らせる）
 const elapsed = () => (performance.now() - t0 - paused - (hiddenAt ? performance.now() - hiddenAt : 0)) / 1000;
 const pickR = (pool, n, must) => {
   const out = []; const seen = new Set();
@@ -17110,8 +17294,9 @@ const renderDan = () => { $('jtrDan').innerHTML = '段階' + stage + '<small>' +
 
 const start = n => {
   stage = clamp(n, 1, Math.min(st.open, STAGES.length));
-  phase = 'idle'; clearTimeout(explainTimer); travel = null;
+  phase = 'idle'; clearTimeout(explainTimer); travel = null; stopHint(); setAim('');
   closeSheet();
+  untouched = true; fogX = null; fogLift = false;
   misses = 0; combo = 0; maxCombo = 0; done = 0; requeued = new Set(); newGot = []; yrFlags = []; parts.length = 0;
   t0 = performance.now(); paused = 0; hiddenAt = 0;
   renderDan(); renderCombo();
@@ -17125,6 +17310,9 @@ const start = n => {
   const first = queue[0].m;
   setMode(first); stList = stations();
   cam = first === 'yr' ? yrX(1900) : first === 'cn' ? timeX(cnMid(cnById.kan)) : eraX(0);
+  // 始めの駅が1人目の答えの駅（やそのとなり）にならないように（動かさずに押すだけで正解にならないように）
+  const si = stList.indexOf(nearest(cam)), ti = stList.indexOf(nearest(target(queue[0]).x));
+  if (Math.abs(si - ti) < 2) { const js = [-4, -3, -2, 2, 3, 4].map(d => ti + d).filter(j => j >= 0 && j < stList.length); cam = stList[js[rnd(js.length)]].x; }
   lastNear = null;
   nextPassenger(true);
   kick();
@@ -17135,17 +17323,22 @@ const nextPassenger = first => {
   cur = queue.shift();
   tries = 0;
   const go = () => {
-    curIcon = iconCanvas(cur.it.ic);
+    const it = cur.it, hid = hideIc(it), again = requeued.has(it.id);   // again：まちがえて、もう一度乗ってきた
+    curIcon = iconCanvas(hid ? 'q:' : it.ic);
     phase = 'play';
-    const it = cur.it;
+    helpOn = again && cur.m === 'cn' && !!it.jh;
     let title = it.n, sub = '';
-    if (cur.m === 'jp') sub = 'どの時代の駅でおろす？';
-    else if (cur.m === 'cn') sub = 'そのころの中国の国（王朝）は？' + (stage === 3 ? '（日本は' + it.jh + '）' : '');
-    else { title = it.q; sub = '何年？年の線で、ぴったりにとめよう'; }
-    setCard(iconHTML(it.ic), title, sub, reduced() ? '' : 'jtrIn2');
-    msg(cur.m === 'jp' ? '列車を指で左右に動かして、時代の駅でとめよう。' : cur.m === 'cn' ? '上の段が中国の国、下の段が日本の時代。列車は中国の線を走るよ。' : '年の線は1年ずつ。◀▶でも1年ずつ動くよ。');
+    if (cur.m === 'jp') sub = '列車を左右に動かして、その時代の駅へ';
+    else if (cur.m === 'cn') sub = 'そのころの中国の国へ、列車を動かそう';
+    else { title = it.q; sub = 'その年ぴったりに、列車をとめよう'; }
+    setCard(hid ? QI : iconHTML(it.ic), title, sub, reduced() ? '' : 'jtrIn2');
+    msg(cur.m === 'jp' ? '' : cur.m === 'cn' ? (helpOn ? 'ヒント：そのころ日本は' + noParen(it.jh) + '。黄色のところの上を見よう。' : '上の段が中国の国、下の段が日本の時代。') : '◀▶で1年ずつ動くよ。');
+    if (cur.m === 'jp') setAim('「' + noParen(it.n) + '」は', '何時代？');
+    else if (cur.m === 'cn') { if (helpOn) setAim('日本は', noParen(it.jh) + '。', '中国は？'); else setAim('「' + noParen(it.n) + '」の', 'ころ、中国は？'); }
+    else setAim(noParen(it.q) + 'のは', '何年？');
     renderGo();
     if (!first) sfx('whistle');
+    if (first) maybeHint('tr');
   };
   if (cur.m !== mode) {
     const was = mode;
@@ -17194,6 +17387,7 @@ const miss = s => {
       const pre = mode === 'yr' ? s.y + '年より' + diff + '年' + (back ? '前' : 'あと') + '。' : '';
       setCard(iconHTML(it.ic), (near ? 'おしい！' : '') + 'こたえは' + tg.label, pre + it.n + '：' + it.k, 'jtrNg');
       if (cur.m === 'yr') yrFlags.push({ y: it.y, ok: false });
+      if (cur.m === 'cn' && it.jh) helpOn = true;   // 説明として、そのころの日本の時代を黄色で見せる
       msg('この乗客は、あとでもう一度乗ってくるよ。');
       renderGo();
     }
@@ -17207,6 +17401,7 @@ const onGo = () => {
   if (travel) { travel = null; cam = s.x; }
   else cam = s.x;
   const tg = target(cur);
+  curIcon = iconCanvas(cur.it.ic);   // 伏せていた絵は、答えたときに見せる（答え合わせ）
   if (s.key === tg.key) correct(); else miss(s);
 };
 
@@ -17216,24 +17411,29 @@ const askNext = () => {
   if (placed >= ERAS.length) { finish(); return; }
   phase = 'choose';
   const ans = placed;
-  const cand = new Set([ans]);
-  const near = [ans + 1, ans + 2, ans - 1].filter(i => i >= 0 && i < ERAS.length && i !== ans);
-  cand.add(near[rnd(Math.min(2, near.length))]);
-  while (cand.size < 3) { const i = rnd(ERAS.length); if (i !== ans) cand.add(i); }
-  const list = shuffle([...cand]);
-  $('jtrCh').innerHTML = list.map(i => '<button type="button" data-era="' + i + '">' + esc(ERAS[i].n) + '<small>時代</small></button>').join('');
-  setCard('🚉', 'つぎの駅は？', 'いまは' + ERAS[ans - 1].n + '時代の駅。つぎの時代の札をえらんで、線路へ引っぱろう（タップでもいいよ）。', reduced() ? '' : 'jtrIn2');
-  msg('景色もヒントになるよ。右のほうに、つぎの時代が見えている。');
+  // 札は4枚：つぎの時代（正解）・いまの時代・その次・2つ先。はしでは内側に寄せる（全時代からの無作為はやめた）。
+  // 縄文・弥生・古墳、飛鳥・奈良・平安、鎌倉・室町・安土桃山、明治・大正・昭和のような、まぎらわしいとなりどうしが入る
+  const cand = [ans];
+  for (const i of [ans - 1, ans + 1, ans + 2, ans - 2, ans + 3, ans - 3]) if (cand.length < 4 && i >= 0 && i < ERAS.length) cand.push(i);
+  const list = shuffle(cand);
+  fogLift = false;
+  $('jtrCh').innerHTML = list.map(i => '<button type="button" data-era="' + i + '"' + (ERAS[i].n.length > 3 ? ' class="jtrLong"' : '') + '>' + esc(ERAS[i].n) + '<small>時代</small></button>').join('');
+  setCard('🚉', 'つぎの駅は？', 'つぎの時代の札を、線路へ引っぱろう', reduced() ? '' : 'jtrIn2');
+  msg('タップでもいいよ。');
+  setAim('つぎの駅は？', '→');
+  $('jtrCh').classList.toggle('jtrGlow', untouched);
+  if (placed === 1) maybeHint('ch');
 };
 const choose = (i, btn) => {
   if (phase !== 'choose') return;
   ac();
+  untouched = false; $('jtrCh').classList.remove('jtrGlow');
   const ans = placed;
   if (i === ans) {
     phase = 'travel'; tries = 0;
     if (!btn || !btn.dataset.tried) { combo++; maxCombo = Math.max(maxCombo, combo); }
     renderCombo();
-    hideFrom = ans + 1; placed = ans + 1;
+    hideFrom = ans + 1; placed = ans + 1; fogLift = false;   // 晴らした霧は、次の時代の景色が見えないように戻す
     sfx('whistle');
     lastNear = null;
     travelTo(eraX(ans), {
@@ -17252,36 +17452,40 @@ const choose = (i, btn) => {
     if (btn) { btn.disabled = true; btn.classList.remove('jtrNo'); void btn.offsetWidth; btn.classList.add('jtrNo'); }
     $('jtrCh').querySelectorAll('button').forEach(b => { b.dataset.tried = '1'; });
     const later = i > ans;
-    setCard('🚉', (later ? '⏩' : '⏪') + ERAS[i].n + '時代は、' + (later ? 'もっと先の駅' : 'もう通りすぎた駅'), 'いまは' + ERAS[ans - 1].n + '時代。そのすぐ次の時代は？', 'jtrNg');
+    if (i === ans - 1) setCard('🚉', '⏪' + ERAS[i].n + '時代は、いまいる駅', 'そのすぐ次の時代は？', 'jtrNg');
+    else setCard('🚉', (later ? '⏩' : '⏪') + ERAS[i].n + '時代は、' + (later ? 'もっと先の駅' : 'もう通りすぎた駅'), 'いまは' + ERAS[ans - 1].n + '時代。そのすぐ次の時代は？', 'jtrNg');
+    if (!fogLift) { fogLift = true; msg('霧が少し晴れたよ。右の景色が、つぎの時代のヒント。'); }
   }
 };
 const chDown = e => {
   const b = e.target.closest('button[data-era]'); if (!b || b.disabled || phase !== 'choose') return;
+  untouched = false; $('jtrCh').classList.remove('jtrGlow');
   chDrag = { b, id: e.pointerId, x0: e.clientX, y0: e.clientY, ghost: null };
   try { b.setPointerCapture(e.pointerId); } catch (err) {}
 };
 const chMove = e => {
   if (!chDrag || e.pointerId !== chDrag.id) return;
   const dx = e.clientX - chDrag.x0, dy = e.clientY - chDrag.y0;
-  if (!chDrag.ghost && Math.hypot(dx, dy) > 8) { const g = document.createElement('div'); g.className = 'jtrGhost'; g.textContent = chDrag.b.firstChild.textContent; document.body.appendChild(g); chDrag.ghost = g; }
+  if (!chDrag.ghost && Math.hypot(dx, dy) > 8) { const g = document.createElement('div'); g.className = 'jtrGhost'; g.textContent = chDrag.b.firstChild.textContent; document.body.appendChild(g); chDrag.ghost = g; stageEl.classList.add('jtrDrop'); }
   if (chDrag.ghost) { chDrag.ghost.style.left = e.clientX + 'px'; chDrag.ghost.style.top = e.clientY + 'px'; }
 };
 const chUp = e => {
   if (!chDrag || e.pointerId !== chDrag.id) return;
   const d = chDrag; chDrag = null;
+  stageEl.classList.remove('jtrDrop');
   if (d.ghost) {
     d.ghost.remove();
     const r = stageEl.getBoundingClientRect();
     if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom + 30) choose(+d.b.dataset.era, d.b);
   } else choose(+d.b.dataset.era, d.b);
 };
-const chCancel = () => { if (chDrag && chDrag.ghost) chDrag.ghost.remove(); chDrag = null; };
+const chCancel = () => { if (chDrag && chDrag.ghost) chDrag.ghost.remove(); chDrag = null; if (stageEl) stageEl.classList.remove('jtrDrop'); };
 
 /* ---------- the end of a game ---------- */
 const finish = () => {
   phase = 'done'; clearTimeout(explainTimer);
   const t = Math.round(elapsed() * 10) / 10;
-  const clear = misses <= CLEAR_MISS, stars = misses === 0 ? 3 : clear ? 2 : 1;
+  const lim = clearMiss(stage), clear = misses <= lim, stars = misses === 0 ? 3 : clear ? 2 : 1;
   const prev = st.best[stage];
   let rec = false;
   if (!prev || stars > prev.s || (stars === prev.s && clear && (!prev.t || t < prev.t))) { st.best[stage] = { s: stars, t: clear ? t : (prev ? prev.t : 0) }; rec = true; }
@@ -17298,7 +17502,7 @@ const finish = () => {
     '<div class="jtrStat"><span><b>' + t.toFixed(1) + '秒</b>かかった時間</span><span><b>' + misses + '回</b>まちがい</span><span><b>' + maxCombo + '</b>さいだいれんぞく</span></div>' +
     '<p class="jtrLearn"><b>おぼえたこと</b><br>' + esc(S.learn) + '</p>' +
     (opened ? '<p class="jtrLead">段階' + (stage + 1) + '「' + esc(STAGES[stage].n) + '」がひらいたよ！</p>' : '') +
-    (!clear ? '<p>まちがい' + CLEAR_MISS + '回まででクリア。もう一度やると、まちがえた乗客がまた乗ってくるよ。</p>' : '') +
+    (!clear ? '<p>まちがい' + lim + '回まででクリア。もう一度やると、まちがえた乗客がまた乗ってくるよ。</p>' : '') +
     (gotList.length ? '<p>スタンプ帳に' + gotList.length + 'こ入ったよ：' + gotList.slice(0, 6).map(x => esc(x.n)).join('・') + (gotList.length > 6 ? 'など' : '') + '</p>' : '') +
     (rec && clear ? '<p>この段階の、いちばんよい記録になったよ。</p>' : '') +
     '<div class="jtrBtns"><button type="button" class="jtrB jtrSub" data-act="again">もう1回</button>' +
@@ -17309,7 +17513,7 @@ const finish = () => {
 
 /* ---------- sheets: start / stages / stamp book ---------- */
 const sheetOpen = () => !$('jtrSheet').hidden;
-const showSheet = html => { $('jtrBox').innerHTML = html; $('jtrSheet').hidden = false; $('jtrBox').scrollTop = 0; };
+const showSheet = html => { $('jtrSheet').classList.remove('jtrShort'); $('jtrBox').innerHTML = html; $('jtrSheet').hidden = false; $('jtrBox').scrollTop = 0; };
 const closeSheet = () => { $('jtrSheet').hidden = true; if (phase === 'arrived') askNext(); };
 const stageRows = () => STAGES.map((S, i) => {
   const n = i + 1, lock = n > st.open, b = st.best[n];
@@ -17317,12 +17521,21 @@ const stageRows = () => STAGES.map((S, i) => {
   return '<button type="button" class="jtrRow' + (n === stage ? ' jtrCur' : '') + '" data-stage="' + n + '"' + (lock ? ' disabled' : '') + '><b>' + n + '</b><span><b>' + esc(S.n) + '</b><small>' + esc(lock ? '前の段階をクリアするとひらくよ' : S.d) + '</small></span><em>' + right + '</em></button>';
 }).join('');
 const gotCount = () => ITEMS.filter(x => st.got[x.id]).length;
+const firstTime = () => st.open <= 1 && !Object.keys(st.best).length && !gotCount();
 const showStart = () => {
   phase = 'idle';
+  if (firstTime()) {   // 初めての人：使うもの（スタート）だけ。段階の一覧・スタンプ帳は上のボタンから
+    showSheet('<h3><em aria-hidden="true">🚂</em>ねこのタイムトラベル</h3>' +
+      '<p class="jtrLead">時代の駅を、古い順につなげよう。</p>' +
+      '<div class="jtrBtns"><button type="button" class="jtrB jtrBig" data-act="go">スタート</button></div>');
+    $('jtrSheet').classList.add('jtrShort');
+    return;
+  }
+  $('jtrSheet').classList.remove('jtrShort');
   showSheet('<h3><em aria-hidden="true">🚂</em>ねこのタイムトラベル</h3>' +
-    '<p class="jtrLead">列車を指で動かして、時代の駅へ。乗客（人物・できごと・遺物）を、正しい駅でおろそう。ちがう駅だと、列車が正しい駅まで巻きもどるよ。</p>' +
+    '<p class="jtrLead">乗客を、正しい時代の駅でおろそう。ちがう駅だと、列車が正しい駅まで巻きもどるよ。</p>' +
     stageRows() +
-    '<p>まちがい' + CLEAR_MISS + '回まででクリア。クリアすると次の段階がひらくよ。</p>' +
+    '<p>まちがい3回まで（段階1は5回まで）でクリア。クリアすると次の段階がひらくよ。</p>' +
     '<div class="jtrBtns"><button type="button" class="jtrB jtrSub" data-act="book">スタンプ帳（' + gotCount() + '/' + ITEMS.length + '）</button><button type="button" class="jtrB" data-act="go">スタート</button></div>');
 };
 const showList = () => {
@@ -17379,16 +17592,19 @@ const build = () => {
     '<div class="jtrMap" id="jtrMap"><canvas id="jtrMc" aria-hidden="true"></canvas></div>' +
     '<div class="jtrStage" id="jtrStage"><canvas id="jtrCv" role="img" aria-label="時代の線路と列車"></canvas>' +
     '<div class="jtrSign" id="jtrSign" aria-live="polite"></div><span class="jtrCombo" id="jtrCombo" hidden></span><div class="jtrCab" id="jtrCab" aria-hidden="true"></div>' +
+    '<div class="jtrAim" id="jtrAim" hidden></div>' +
     '<div class="jtrFx" id="jtrFx" aria-hidden="true"></div><div class="jtrPop" id="jtrPop" aria-hidden="true"></div></div>' +
     '<div class="jtrCard" id="jtrCard"><i id="jtrCi" aria-hidden="true"></i><span><b id="jtrCn"></b><small id="jtrCs"></small></span><em id="jtrCc"></em></div>' +
     '<div class="jtrAct" id="jtrAct"><button type="button" class="jtrStep" id="jtrPv" aria-label="ひとつ前へ">◀</button><button type="button" class="jtrGo" id="jtrGo"></button><button type="button" class="jtrStep" id="jtrNx" aria-label="ひとつ先へ">▶</button></div>' +
     '<div class="jtrCh" id="jtrCh" hidden></div>' +
     '<p class="jtrMsg" id="jtrMsg" role="status" aria-live="polite"></p>' +
     '<div class="jtrSheet" id="jtrSheet" hidden><div class="jtrBox" id="jtrBox" role="dialog" aria-label="メニュー"></div></div>' +
-    '</div>';
+    '</div>' +
+    '<div class="jtrHint" id="jtrHint" hidden aria-hidden="true"><b class="jtrHt" id="jtrHt"></b><span class="jtrHc" id="jtrHc">？<small>時代</small></span><i class="jtrHf" id="jtrHf">👆</i><em class="jtrHa" id="jtrHa"></em></div>';
   document.body.appendChild(root);
   cv = $('jtrCv'); cx = cv.getContext('2d'); mcv = $('jtrMc'); mcx = mcv.getContext('2d');
   stageEl = $('jtrStage'); cabEl = $('jtrCab'); signEl = $('jtrSign');
+  root.addEventListener('pointerdown', stopHint, true);   // どこかに触ったら、指の見本はすぐやめる
   $('jtrX').addEventListener('click', closeGame);
   $('jtrMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pick'); });
   $('jtrDan').addEventListener('click', () => { sfx('pick'); showList(); });
@@ -17407,6 +17623,7 @@ const build = () => {
   ch.addEventListener('click', e => { if (e.detail === 0) { const b = e.target.closest('button[data-era]'); if (b && !b.disabled) choose(+b.dataset.era, b); } });   // keyboard
   $('jtrMap').addEventListener('pointerdown', e => {
     if (phase !== 'play') return;
+    untouched = false;
     const r = $('jtrMap').getBoundingClientRect(), f = clamp((e.clientX - r.left - 2) / (r.width - 4), 0, 1);
     const total = mode === 'yr' ? yrX(Y1) + YW : ERAS.length * W;
     travelTo(nearest(f * total).x);
@@ -17415,6 +17632,7 @@ const build = () => {
   else window.addEventListener('resize', () => { if (!root.hidden) { layout(); kick(); } });
   document.addEventListener('keydown', e => {
     if (!root || root.hidden) return;
+    stopHint();
     if (e.key === 'Escape') { if (sheetOpen() && phase !== 'idle' && phase !== 'done') closeSheet(); else closeGame(); }
     else if (!sheetOpen() && phase === 'play' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { stepBy(e.key === 'ArrowLeft' ? -1 : 1); e.preventDefault(); }
   });
@@ -17434,14 +17652,14 @@ const openGame = () => {
   layout(); stList = stations(); cam = eraX(0); lastNear = null; curIcon = null;
   $('jtrAct').hidden = false; $('jtrCh').hidden = true;
   setCard('🚂', 'ねこのタイムトラベル', '段階をえらんで、スタート！'); $('jtrCc').textContent = '';
-  phase = 'idle'; renderGo(); msg('');
+  phase = 'idle'; renderGo(); msg(''); setAim(''); untouched = false;
   showStart();
   kick();
 };
 const closeGame = () => {
   if (!root) return;
   clearTimeout(explainTimer); clearTimeout(popTimer);
-  travel = null; drag = null; chCancel();
+  stopHint(); travel = null; drag = null; chCancel();
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
   lastT = 0; phase = 'idle';
   stageEl.classList.remove('jtrRew', 'jtrFfw');
@@ -17455,7 +17673,10 @@ window.__jidaiState = () => ({
   item: cur && cur.it.id, target: cur && target(cur).label, left: queue.length, misses, combo, placed,
   choices: stage === 1 && root ? [...$('jtrCh').querySelectorAll('button')].map(b => ({ i: +b.dataset.era, n: ERAS[+b.dataset.era].n, disabled: b.disabled })) : [],
   W, YW, vw, vh, trackY, sheet: !!root && sheetOpen(), got: gotCount(),
-  idx: stList.indexOf(nearest(travel ? travel.to : cam)), tidx: cur ? stList.findIndex(s => s.key === target(cur).key) : -1, travel: !!travel, drag: !!drag
+  idx: stList.indexOf(nearest(travel ? travel.to : cam)), tidx: cur ? stList.findIndex(s => s.key === target(cur).key) : -1, travel: !!travel, drag: !!drag,
+  hint: hint ? hint.kind + (hint.still ? '／矢印' : '／指') : null, glow: untouched, aim: !!root && !$('jtrAim').hidden ? aimText : '',
+  fog: fogX == null ? null : hideFrom + (fogLift ? 1 : 0), qi: !!root && !!$('jtrCi').querySelector('.jtrQi'), ic: cur ? cur.it.ic : null, help: helpOn,
+  again: !!cur && requeued.has(cur.it.id), flagHid: phase === 'play' && !!cur && cur.m === 'yr' && yrFlags.some(f => f.y === cur.it.y), lim: clearMiss(stage)
 });
 window.__jidaiTarget = () => cur ? target(cur).x : null;
 (window.NekoPlay = window.NekoPlay || []).push({ id: 'jidai', title: 'ねこのタイムトラベル', sub: '時代の駅で乗客をおろそう', icon: '🚂', open: () => openGame() });
