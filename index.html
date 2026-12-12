@@ -2993,6 +2993,247 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (max-width:359px){.kjnTip{font-size:15px;padding:4px 10px}}
 @media (max-height:620px){.kjnPanel.low .kjnCard h3,.kjnPanel.low .kjnNote,.kjnPanel.low .kjnBest.kjnRule{display:none}}
 </style>
+<style id="hitoCss">
+/* ---------- ひとつずつ図で解く（hitoCss）：解き直しのタブから開く全画面の層 #hitoView。名前はどれも hito で始める ----------
+   見た目は承認見本（ご家庭「これでいい」）のまま。図の字の幅が変わらないよう、字体は見本と同じものにし、暗い画面でも明るい紙のまま。 */
+.hitoGo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff1c2;color:#4a3200;border-radius:14px;padding:10px 14px;min-height:60px;box-shadow:0 3px 0 var(--deep);margin:0 0 10px}
+.hitoGo:active{transform:translateY(2px)}
+.hitoGo b{display:block;font-weight:900;font-size:17px;line-height:1.3}
+.hitoGo small{display:block;font-weight:700;font-size:13px;line-height:1.4;color:#6b4a00}
+.hitoGo small span{display:inline-block}
+.hitoGoI{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#2045bc}
+.hitoGoI svg{width:24px;height:24px}
+.hitoV{--hInk:#14294b;--hC:#2045bc;--hGreen:#036e5b;--hAmber:#ffdc69;--hPaper:#fffdf8;--hLite:#edf2ff;position:fixed;inset:0;z-index:46;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#2446bd;color:var(--hInk);font:600 16px/1.55 'Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif;color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hitoV[hidden]{display:none!important}
+.hitoV [hidden]{display:none!important}
+.hitoV *{box-sizing:border-box}
+.hitoV p,.hitoV h2,.hitoV h3{margin:0}
+.hitoV h2,.hitoV h3{flex:none;letter-spacing:normal}
+.hitoV button{border:none;background:var(--hLite);border-radius:14px;font:inherit;font-weight:750;color:#1c3993;cursor:pointer;min-height:44px;padding:9px 13px;touch-action:manipulation;transition:transform .1s}
+.hitoV button:active{transform:translateY(1px)}
+.hitoV button:disabled{opacity:.5;cursor:default}
+.hitoV button:focus-visible{outline:3px solid #d3620b;outline-offset:2px}
+.hitoApp{width:min(1020px,100%);margin:auto;padding:max(26px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+.hitoHead,.hitoNav,.hitoTitle,.hitoAction,.hitoTool,.hitoPrev,.hitoStep,.hitoTip,.hitoProg,.hitoEntry{display:flex;align-items:center}
+.hitoHead{gap:12px;color:#fff;margin-bottom:21px}
+.hitoV .hitoX{width:46px;height:46px;min-height:0;border-radius:50%;padding:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;flex:none;display:grid;place-items:center}
+.hitoV .hitoH{font-size:24px;line-height:1.3;font-weight:800;white-space:nowrap;color:#fff}
+.hitoV .hitoH:focus{outline:none}
+.hitoNav{gap:6px;margin-left:auto;background:#18399e;padding:5px;border-radius:18px}
+.hitoV .hitoNav button{background:transparent;color:#fff;min-height:40px;padding:7px 20px}
+.hitoV .hitoNav [aria-current=true]{background:var(--hAmber);color:#182b50}
+.hitoMain{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.hitoBoard,.hitoWork{border-radius:23px;background:var(--hPaper);box-shadow:0 5px 0 #163793;padding:20px;min-width:0}
+.hitoBoard{display:flex;flex-direction:column}
+.hitoTitle{justify-content:space-between;gap:8px}
+.hitoTitle b,.hitoStep{font-size:14px;color:#3054a9}
+.hitoV .hitoTitle button,.hitoV .hitoTool button{font-size:14px;padding:6px 12px;min-height:38px}
+.hitoV .hitoGoal{font-size:21px;line-height:1.45;font-weight:700;margin:7px 0 0}
+.hitoGiven{font-size:15px;color:#3e5481;margin-top:4px;text-wrap:pretty}
+.hitoFig{margin:auto 0;display:flex;align-items:center;min-height:0;justify-content:center}
+#hitoDraw{width:100%}
+.hitoV svg{display:block;width:100%;height:auto;overflow:hidden;-webkit-text-size-adjust:none;text-size-adjust:none}
+.hitoV svg text{font-family:'Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif;font-weight:700;letter-spacing:normal;word-spacing:normal}
+.hitoV svg .hitoPt,.hitoV svg .hitoMs{font-family:Arial,'Yu Gothic',sans-serif;font-weight:700;stroke:none;letter-spacing:0}
+.hitoV.isGeo .hitoFig{margin:5px 0}
+.hitoV.isGeo #hitoDraw{cursor:zoom-in}
+.hitoReading{display:flex;align-items:center;gap:6px}
+.hitoV #hitoZoom{color:#fff;background:#2445bd}
+.hitoZNav{display:flex;gap:8px;margin-bottom:8px}
+.hitoV .hitoZNav button{flex:auto;padding:7px 6px;font-size:15px}
+.hitoV .hitoZNav [aria-pressed=true]{background:#2149bc;color:#fff}
+.hitoSq{max-height:55dvh;width:100%;margin:auto}
+.hitoPrev{border-radius:12px;gap:8px;background:#e0f6ed;color:#07624e;padding:10px 12px;font-size:15px;line-height:1.4;min-height:46px}
+.hitoPrev.isFirst{background:#eaf0ff;color:#294995}
+.hitoWork{display:flex;flex-direction:column;padding:24px}
+.hitoStep{gap:12px;justify-content:space-between}
+.hitoProg{gap:4px;flex:1;max-width:52%}
+.hitoProg i{flex:1;border-radius:8px;height:7px;background:#dae4ff}
+.hitoProg .isOk{background:#0b947a}
+.hitoProg .isNow{background:#e78c27}
+.hitoV .hitoPrompt{font-size:21px;font-weight:700;margin:20px 0 14px;line-height:1.55;text-wrap:pretty}
+.hitoEntry{font-size:23px;justify-content:center;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.hitoV .hitoSlot{font-size:24px;border:2px solid #e09d20;background:#fff5d6;border-radius:11px;min-width:76px;text-align:center;padding:4px 9px;color:#663d00;line-height:1.45}
+.hitoPad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.hitoV .hitoPad button{padding:6px;font-size:22px;min-height:51px;box-shadow:inset 0 -2px 0 #d6e1ff}
+.hitoAction{gap:8px;margin-top:9px}
+.hitoV .hitoAction button{flex:1}
+.hitoV .hitoAction .hitoSubmit{flex:2.2}
+.hitoV .hitoSubmit{color:#fff;background:var(--hC)}
+.hitoChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 9px}
+.hitoV .hitoChoices button{font-size:19px;min-height:62px;padding:8px 2px}
+.hitoChoices.isWide{grid-template-columns:1fr}
+.hitoV .hitoChoices.isWide button{min-height:46px}
+.hitoTool{justify-content:space-between;gap:6px;margin-top:auto;padding-top:16px}
+.hitoV .hitoTool button{flex:1}
+.hitoV .hitoTool .hitoHintB{background:#fff0c5;color:#794506}
+.hitoTip{color:#93430d;font-size:15px;line-height:1.5;gap:8px;background:#fff2db;border-radius:12px;margin-top:10px;padding:10px 12px}
+.hitoTip:empty{display:none}
+.hitoV .hitoTip button{background:#fff;color:#72450d;flex:none;font-size:14px;padding:6px 9px}
+.hitoV .hitoDoneT{color:#046455;font-size:23px;font-weight:700;line-height:1.45;margin:14px 0 10px}
+.hitoReview{border-radius:14px;padding:12px 14px;background:#edf2ff;line-height:1.7;font-size:16px}
+.hitoReview div+div{margin-top:5px}
+.hitoV .hitoNext{width:100%;margin:16px 0 0}
+.hitoFoot{color:#fff;margin:16px 4px 0;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hitoFoot span{background:#18399e;border-radius:10px;padding:2px 10px}
+.hitoFoot span.hitoFootN{background:none;border-radius:0;padding:0}
+.hitoPop{position:fixed;inset:0;z-index:47;background:#081c55a8;display:flex;align-items:center;justify-content:center;padding:12px}
+.hitoPop[hidden]{display:none!important}
+.hitoPopIn{background:var(--hPaper);color:var(--hInk);padding:22px;border-radius:20px;width:min(calc(100% - 24px),470px);max-height:90svh;max-height:90dvh;overflow:auto}
+.hitoPopIn.isZoom{width:min(calc(100% - 16px),575px);padding:15px}
+.hitoV .hitoCap{font-size:21px;line-height:1.45;font-weight:700;margin:0 0 9px}
+.hitoPopIn p{margin:8px 0 16px;white-space:pre-line}
+.hitoPopIn li{margin-bottom:6px}
+.hitoPopIn ol{padding-left:23px}
+.hitoV .hitoPopIn .hitoClose{width:100%;position:sticky;bottom:0}
+@media(prefers-reduced-motion:no-preference){.hitoV .hitoAnim{animation:hitoPopK .36s ease-out;transform-origin:center;transform-box:fill-box}@keyframes hitoPopK{0%{transform:scale(.88);opacity:.65}65%{transform:scale(1.06)}100%{transform:scale(1)}}}
+@media(max-width:410px){.hitoV .hitoTitle .hitoReading button{font-size:12px;padding-inline:7px}.hitoReading{gap:4px}.hitoV.isGeo .hitoTitle b{font-size:12px;white-space:nowrap}}
+@media(max-height:670px) and (max-width:795px){.hitoV.isGeo .hitoFig{margin:1px 0}}
+@media(max-width:795px){
+.hitoApp{max-width:535px;padding:max(9px,env(safe-area-inset-top)) max(11px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(11px,env(safe-area-inset-left))}
+.hitoHead{gap:6px;margin:0 1px 9px}.hitoV .hitoX{width:38px;height:38px;font-size:23px}.hitoV .hitoH{font-size:16px}
+.hitoNav{gap:2px;padding:3px;border-radius:14px}.hitoV .hitoNav button{font-size:14px;min-height:36px;padding:5px 10px;border-radius:11px}
+/* 題材が4つ以上でも、題材の名前を1字ずつ折り返さない。見出しの横に入らないときは、題材の列だけ次の行へ（3つまでは今までどおり1行） */
+.hitoHead{flex-wrap:wrap;row-gap:6px}.hitoV .hitoNav button{white-space:nowrap}
+.hitoMain{display:flex;flex-direction:column;gap:10px}.hitoBoard,.hitoWork{border-radius:17px;padding:11px 13px;box-shadow:0 3px 0 #173694}
+.hitoV .hitoTitle button{font-size:13px;min-height:32px;padding:5px 10px}.hitoTitle b,.hitoStep{font-size:13px}.hitoV .hitoGoal{font-size:18px;margin:0}.hitoV .hitoCap{font-size:18px}
+.hitoGiven{font-size:14px;margin-top:1px}.hitoPrev{font-size:14px;min-height:34px;padding:7px 9px}#hitoDraw{max-width:380px;margin:1px auto}
+.hitoV .hitoPrompt{font-size:18px;margin:6px 0 9px;line-height:1.45}.hitoEntry{font-size:19px;gap:4px;margin-bottom:9px}.hitoV .hitoSlot{font-size:21px;min-width:58px;padding:2px 8px}
+.hitoPad{gap:6px}.hitoV .hitoPad button{font-size:20px;min-height:43px;padding:4px 1px}.hitoAction{margin-top:7px}.hitoV .hitoAction button,.hitoV .hitoTool button{padding:6px 3px}
+.hitoTool{padding-top:9px}.hitoV .hitoTool button{font-size:13px;min-height:37px}.hitoV .hitoChoices button{font-size:17px;min-height:51px}.hitoChoices{gap:6px;margin:3px 0}
+.hitoV .hitoDoneT{font-size:20px;margin:5px 0 8px}.hitoReview{font-size:15px;padding:10px 13px}.hitoV .hitoNext{margin:11px 0 0}.hitoFoot{font-size:12px;margin:11px 0 0;gap:4px}
+.hitoTip{font-size:14px;padding:7px 9px;margin-top:7px}}
+@media(max-width:360px){.hitoApp{padding:max(6px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))}.hitoV .hitoNav button{padding:5px 7px}.hitoV .hitoX{width:34px;height:34px;font-size:21px}.hitoV .hitoH{font-size:13px}.hitoV .hitoPrompt{font-size:16.5px}.hitoBoard,.hitoWork{padding:9px 10px}.hitoEntry{font-size:17px}.hitoV .hitoChoices button{font-size:16px}.hitoGiven{font-size:13px}.hitoPrev{font-size:13px}}
+@media(max-width:795px) and (max-height:735px){.hitoHead{margin-bottom:6px}.hitoBoard,.hitoWork{padding-block:7px}#hitoDraw{max-width:322px}.hitoV .hitoPrompt{margin:4px 0 6px}.hitoEntry{margin-bottom:5px}.hitoPad{gap:5px}.hitoV .hitoPad button{min-height:39px}.hitoV .hitoAction button{min-height:39px}.hitoTool{padding-top:6px}.hitoPrev{min-height:28px;padding:4px 8px}.hitoStep{font-size:12px}}
+@media(max-width:795px) and (max-height:630px){.hitoHead{margin-bottom:4px}.hitoApp{padding-top:max(4px,env(safe-area-inset-top))}.hitoMain{gap:6px}.hitoBoard,.hitoWork{padding-block:5px}#hitoDraw{max-width:284px}.hitoV .hitoTitle button{min-height:28px}.hitoV .hitoGoal{font-size:16px}.hitoStep{display:none}.hitoGiven{line-height:1.35}.hitoV .hitoPrompt{line-height:1.3}.hitoEntry{line-height:1.2}.hitoV .hitoPad button{min-height:36px}.hitoAction{margin-top:5px}.hitoV .hitoTool button{min-height:31px}.hitoPrev{font-size:12.5px}}
+@media(max-width:795px) and (max-height:750px){.hitoV.isBars .hitoGiven{display:none}.hitoV.isBars .hitoStep{display:none}.hitoV.isBars .hitoPrompt{font-size:16.5px;line-height:1.4}}
+@media(max-width:795px) and (max-height:630px){.hitoBoard .hitoGiven{font-size:12px}.hitoV.isBars #hitoDraw{max-width:267px}.hitoV .hitoDoneT{font-size:17px}.hitoReview{line-height:1.5}.hitoEntry .hitoSlot{font-size:19px}.hitoV .hitoTitle button{padding-block:3px}}
+/* 補助輪の共通部品（第4版で足した所）：いっしょに解けたね・少し助けて・自分でやってみるの答え・説明の確かめ */
+.hitoBadge{display:inline-block;margin:10px 0 0;background:#e0f6ed;color:#07624e;border-radius:10px;padding:3px 12px;font-size:15px;font-weight:800}
+.hitoLead{display:block;font-size:14px;font-weight:700;color:#3e5481;margin-bottom:2px}
+.hitoHelpQ{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.hitoV .hitoHelpQ button{width:100%;min-height:48px}
+.hitoAskP{margin:0 0 10px;font-size:15px;color:#3e5481;line-height:1.5}
+.hitoV .hitoSlot.isOn{border-color:#2045bc;background:#fff;box-shadow:0 0 0 3px #b9cbff}
+.hitoV .hitoSlot[data-hslot]{cursor:pointer}
+.hitoPad.isDot{grid-template-columns:repeat(6,minmax(0,1fr))}
+.hitoChecks{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:7px}
+.hitoV .hitoChecks button{width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;background:#edf2ff;color:var(--hInk);font-size:15px;line-height:1.5;padding:9px 12px}
+.hitoChecks i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #2045bc;background:#fff;display:grid;place-items:center;font-style:normal;color:#036e5b;font-weight:900}
+.hitoV .hitoChecks [aria-pressed=true]{background:#e0f6ed}
+.hitoRefQ{font-size:14px;color:#3e5481}
+.hitoSay label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#3e5481}
+.hitoSay input{font:inherit;font-size:17px;border:2px solid #c9d6ff;border-radius:11px;padding:8px 10px;background:#fff;color:var(--hInk)}
+.hitoV.isBlank .hitoGoal{font-size:19px}
+.hitoV.isBlank .hitoGiven{white-space:pre-line}
+@media(max-width:795px){.hitoV .hitoHelpQ button{min-height:42px}.hitoBadge{font-size:14px;margin-top:4px}.hitoV.isBlank .hitoGoal{font-size:17px}.hitoV .hitoChecks button{font-size:14px;padding:7px 10px}}
+/* 自力でもう一度（本体の画面）に足す無印の図と「少し助けて」。図は暗い画面でも明るい紙のまま */
+.hitoR2Ref{display:block;font-size:.86em;opacity:.85;margin-top:6px}
+.hitoR2Fig{display:block;margin:10px auto 2px;max-width:330px;background:#fffdf8;border-radius:14px;padding:6px 8px;color-scheme:light}
+.hitoR2Fig svg{display:block;width:100%;height:auto;overflow:hidden}
+.hitoR2Fig svg text{font-family:'Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif;font-weight:700;letter-spacing:normal}
+.hitoR2Fig svg .hitoPt,.hitoR2Fig svg .hitoMs{font-family:Arial,'Yu Gothic',sans-serif;font-weight:700;letter-spacing:0}
+/* 少し助けては、問題のカードが見えているあいだ、見えている所の下の端にとどまる（せまい画面でも、開いたときに見える。場所の流れは変えないので、メモの線はずれない） */
+.hitoR2Help{margin:12px 0 2px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;position:sticky;bottom:6px;z-index:2}
+.hitoR2Help{pointer-events:none}.hitoR2Help button,.hitoR2Help.isAsk{pointer-events:auto}
+.hitoR2Help.isAsk{position:static;background:var(--paper);border-radius:14px;padding:10px 10px 8px;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.hitoR2Help.isAsk div{flex-wrap:nowrap;width:100%}.hitoR2Help.isAsk button{flex:1 1 auto;padding:8px 10px}
+.hitoR2Help[hidden]{display:none!important}
+/* 計算のメモ（自力でもう一度の nmemo）を開いているあいだは、メモの下になって押せないので見せない（場所は残す） */
+.nmemo-open .hitoR2Help{visibility:hidden}
+.hitoR2Help p{margin:0;font-size:14px;line-height:1.5;text-align:left;width:100%}
+.hitoR2Help div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.hitoR2Help button{border:none;border-radius:12px;background:#fff0c5;color:#794506;font:inherit;font-size:15px;font-weight:800;min-height:42px;padding:8px 16px;cursor:pointer}
+.hitoR2Help button.isGo{background:#2045bc;color:#fff}
+/* 自分でやってみるの答え（□が2つ以上）：せまい画面では、式の名前を1行目、□を2行目にする */
+@media(max-width:795px){.hitoEntry.isMulti>span:first-child{flex-basis:100%;text-align:center}.hitoV .hitoEntry.isMulti .hitoSlot{min-width:50px}.hitoV.isBlank #hitoDraw{max-width:270px}}
+@media(max-width:795px) and (max-height:735px){.hitoV.isBlank #hitoDraw{max-width:230px}}
+.hitoV .hitoAction.isCol{flex-direction:column;align-items:stretch}.hitoV .hitoAction.isCol button{width:100%;flex:none}
+/* 第3版：いくつか選ぶ（押すと色がつく）・まちがえた選択肢の印（押せない）・自分でやってみるの欄 */
+.hitoV .hitoChoices button[aria-pressed=true]{background:#2045bc;color:#fff;box-shadow:0 0 0 3px #b9cbff}
+.hitoV .hitoChoices button.isNo{background:#f0f0f0;color:#7d7d7d;text-decoration:line-through;opacity:1}
+.hitoV .hitoChoices button.isNo::before{content:'×';display:inline-block;margin-right:4px;color:#b3261e;text-decoration:none}
+.hitoField{margin:0 0 10px}
+.hitoFieldL{margin:0 0 2px;font-size:15px;color:#3e5481;line-height:1.45}
+.hitoFieldL small{font-size:13px;margin-left:2px}
+.hitoField .hitoChoices{margin:4px 0 0}
+.hitoField .hitoEntry{margin-bottom:4px}
+.hitoV .hitoSlot[data-hfs]{cursor:pointer}
+@media(max-width:795px){.hitoField{margin-bottom:7px}.hitoFieldL{font-size:14px}}
+/* 計算スペース（本体の NekoMemo の紙を、問いのすぐ下に流れの中で出す。数のキーやボタンにはかぶせない）。方眼は紙の背景なので、けしゴムでは消えない */
+.hitoV .hitoTool .hitoMemoB{background:#fff;color:#1c3993;box-shadow:inset 0 0 0 2px #b9c8f2}
+.hitoV .hitoTool .hitoMemoB[aria-pressed=true]{background:#2045bc;color:#fff;box-shadow:none}
+.hitoMemo{margin:8px 0 0}
+.hitoMemo[hidden]{display:none!important}
+.hitoMemoBar{display:flex;align-items:stretch;gap:5px;margin-top:5px}
+.hitoV .hitoMemoBar .nmemo-tools{display:flex;flex:1;gap:5px;margin:0;min-width:0}
+.hitoV .hitoMemoBar .nmemo-tl{flex:1;min-width:0;min-height:42px;padding:2px 1px;border-radius:11px;background:#edf2ff;color:#1c3993;font-size:11px;font-weight:800;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap;box-shadow:none}
+.hitoV .hitoMemoBar .nmemo-tl svg{width:18px;height:18px;flex:none}
+.hitoV .hitoMemoBar .nmemo-tl[aria-pressed=true]{background:#2045bc;color:#fff}
+.hitoV .hitoMemoBar .nmemo-tl:disabled{opacity:.4}
+.hitoV .hitoMemoBar .hitoMemoX{flex:none;min-height:42px;padding:2px 12px;border-radius:11px;font-size:13px;font-weight:800;line-height:1.15;text-align:center;color:#fff;background:var(--hGreen);box-shadow:none}
+.hitoMemoPaper{position:relative;height:clamp(180px,40vh,340px);border-radius:12px;border:2px solid #c3d0f4;background-color:#fff;background-image:linear-gradient(rgba(32,69,188,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(32,69,188,.12) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px}
+.hitoV .hitoMemoPaper .nmemo-cv{--nmemo-ink:#1f4fd8}
+.hitoV .hitoMemoPaper.nmemo-on{outline:none}
+@media(max-width:360px){.hitoV .hitoMemoBar .nmemo-tl{font-size:10px;min-height:40px}.hitoV .hitoMemoBar .nmemo-tl svg{width:16px;height:16px}.hitoV .hitoMemoBar .hitoMemoX{padding:2px 8px;min-height:40px;font-size:12px}}
+/* 下の道具の列のボタンは、字を途中で折らない。4つが1行に入らない幅（PCの右の列・幅340前後など）では、入らないボタン（ふつうは計算スペース）だけ次の行へ */
+.hitoTool{flex-wrap:wrap;row-gap:6px}
+.hitoV .hitoTool button{white-space:nowrap;min-width:max-content}
+/* 幅340未満は、計算スペースのボタンだけ次の行へ（ほかの3つの文字を2行に折らない） */
+@media(max-width:339px){.hitoV .hitoTool .hitoMemoB{flex:1 0 100%}}
+</style>
+<style id="gyakuCss">
+/* ---------- 一歩ずつ逆算（gyakuCss）：補助輪の共通部品の画面（#hitoView）の中の、逆算の式と答える所。と、計算の画面の「一歩ずつ」ボタン #gyGo。名前はどれも gy で始める ---------- */
+/* 計算の画面：問題の右上。手書きメモ（z-index 1）を開いても押せるように、その上に置く */
+.gyGo{position:absolute;z-index:3;top:6px;right:6px;min-height:40px;padding:4px 14px;border-radius:999px;background:#fff1c2;color:#4a3200;font-weight:900;font-size:15px;line-height:1.2;box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.gyGo.gyRe{background:#ffd34d;color:#3d2600;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.gyGo:active{transform:translateY(1px)}
+#calc .cbox{position:relative}
+#calc .cbox:has(>.gyGo:not([hidden]))>#cType{padding-right:104px;min-height:30px}
+/* 共通部品の画面の中（共通部品は明るい色だけで描くので、本体の暗い色の変数は使わない） */
+#hitoView{--gyMk:#ffe17e;--gyMkInk:#5c3906;--gyFr:#ccf5e4;--gyFrInk:#006955;--gyLine:#d8e3ff;--gySub:#4d5f86;--gyTip:#fff2bf;--gyTipInk:#684617;--gyErr:#ffeadb;--gyErrInk:#963c15;--gyRed:#d2462d}
+#hitoView .gyBd{width:100%;cursor:auto}
+#hitoView .gyLab{font-size:13px;font-weight:800;color:var(--gySub);margin:0 0 2px;text-align:left}
+#hitoView .gyEq{font-weight:700;line-height:1.9;text-align:center;font-variant-numeric:tabular-nums;color:var(--hInk)}
+#hitoView .gyEq .op{font-weight:700;margin:0 .1em}
+#hitoView .gyEq .nm,#hitoView .gyEq .op,#hitoView .gyEq .pa{vertical-align:middle}
+#hitoView .gyNw{display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle}
+#hitoView .gyMain{font-size:clamp(20px,6.2vw,27px);background:var(--hLite);border-radius:14px;padding:6px 8px;line-height:2;margin:0 0 6px}
+#hitoView .gySubEq{font-size:clamp(17px,5vw,21px)}
+#hitoView .gyMk{background:var(--gyMk);color:var(--gyMkInk);border-radius:7px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#hitoView .gyFr{display:inline-flex;align-items:center;background:var(--gyFr);color:var(--gyFrInk);border-radius:7px;padding:0 4px}
+#hitoView .gyHz{opacity:.6;font-size:.8em}
+#hitoView .sq{width:1.2em;height:1.2em;border-color:var(--gyRed)}
+#hitoView .gyNote{font-size:14px;font-weight:700;color:var(--gySub);line-height:1.6;margin:0 0 8px}
+#hitoView .gyOpts button{display:flex;align-items:center;gap:10px;min-height:56px;border:2px solid var(--gyLine);color:var(--hInk);font-size:20px;padding:4px 12px;text-align:left}
+#hitoView .gyOpts .gyEq{flex:1;line-height:1.6;font-size:20px}
+#hitoView .gyK{flex:none;width:28px;height:28px;border-radius:50%;background:var(--hPaper);color:var(--hC);font-size:14px;font-weight:900;display:grid;place-items:center}
+#hitoView .gyTip,#hitoView .gyMsg{border-radius:12px;padding:8px 12px;font-size:15px;font-weight:700;line-height:1.55;margin:0 0 8px}
+#hitoView .gyTip{background:var(--gyTip);color:var(--gyTipInk)}
+#hitoView .gyMsg{background:var(--gyErr);color:var(--gyErrInk)}
+#hitoView .gyMsg[hidden]{display:none}
+#hitoView .gyMini{background:var(--hLite);border-radius:12px;padding:6px 8px;margin:0 0 8px;font-size:16px;text-align:center}
+#hitoView .gyMini .gyEq{line-height:1.7}
+#hitoView .gyConv{margin-left:.2em}
+#hitoView .gyDone{font-size:15px;font-weight:700;color:var(--gyFrInk);line-height:1.7;margin-top:2px}
+#hitoView .gySep{margin:0 .2em}
+#hitoView .gyEntry{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:2px 0 6px}
+#hitoView .gyEntry .gyEq{line-height:1.6;font-size:clamp(19px,5.6vw,24px)}
+#hitoView .gyInBox{min-width:96px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:2px 10px;border:2.5px solid var(--hC);border-radius:12px;background:#fff;font-weight:900;font-size:23px;color:var(--hInk)}
+#hitoView .gyQm{color:var(--gySub);font-size:.8em}
+#hitoView .gyBx{display:inline-block;width:.8em;height:.9em;border:2px dashed var(--gySub);border-radius:4px;vertical-align:middle}
+#hitoView .gyCur{background:rgba(255,196,0,.38);border-radius:4px}
+#hitoView .gyBx.gyCur{border-style:solid;border-color:var(--gyRed)}
+#hitoView .gyRow{display:flex;justify-content:flex-end;margin:0 0 6px}
+#hitoView .gySoft{background:#dff5ed;color:#006955;min-height:40px;padding:4px 14px;font-size:15px}
+#hitoView .gyKeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#hitoView .gyKeys button{min-height:46px;font-size:22px;padding:4px 1px;line-height:1.1;box-shadow:inset 0 -2px 0 #d6e1ff}
+#hitoView .gyKeys button small{display:block;font-size:11px;font-weight:700}
+#hitoView .gyKeys [data-hp="kdel"]{grid-column:span 2}
+#hitoView .gyKeys .gyGoK{grid-column:1/-1;min-height:50px;font-size:18px;box-shadow:none}
+@media (max-width:374px){#hitoView .gyMain{font-size:20px}#hitoView .gyOpts button{font-size:18px;min-height:50px}#hitoView .gyKeys button{min-height:42px;font-size:20px}#hitoView .gyInBox{font-size:20px;min-height:44px}}
+@media (max-height:620px){#hitoView .gyKeys{gap:4px}#hitoView .gyKeys button{min-height:38px;font-size:19px}#hitoView .gyKeys .gyGoK{min-height:42px}#hitoView .gyInBox{min-height:42px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -3215,6 +3456,1588 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 <div class="zoomv" id="zoomv" hidden role="dialog" aria-label="絵を大きく見る"><img id="zImg" alt="" draggable="false"><button class="zx" id="zClose" aria-label="とじる">×</button><p class="zcap" id="zCap"></p></div>
 <div class="sheet" id="sheet" hidden><div class="sheetIn" id="sheetIn"></div></div>
 
+<script id="hitoJs">
+{
+/* ---------- 補助輪の共通部品（ひとつずつ図で解く。2026-12-12、仕様書第4版） ----------
+   ご家庭「まだ自分で途中式やメモを残すことが難しいので、最初の解き直しでは、一つずつ考え方を問い、本人が求めた数字を図や式にその都度反映してください」
+   「最終目標は補助輪を外して、まっさらな問題から自力で解けるようになること」。
+   - 部品（この中）：段の進め方・確定した値・ヒント→お手本・1つもどる・ここまで・問題を読む・拡大・連問・テーマ切替・入口・記録・
+     少し助けて→ここから自分で・計算スペース（本体の NekoMemo の紙。助けに数えない）。外側の画面は #hitoView の1つだけ（どの教科も）。教科の図・表は「さしこむ部分」（NekoHojo.register）が描く。
+     算数の5問の図（sansu-frames）は、この下で登録している。使い方は共有メモ「補助輪の共通部品_API.md」。
+   - 問題の文・図・答えは、暗号化した主データの D.hito（v2）だけにある。いま解き直しに出ている問題だけを出す（温存の年度・まだ開いていない回・古いデータでは出さない）。
+   - 最初の1回「いっしょに解こう」：見本の細かさで最後まで。最後まで進んだら「いっしょに解けたね」。
+   - 後日の「自分でやってみる」は、本体の「自力でもう一度」（白紙でもう一度）の画面をそのまま使う（別の宿題を作らない）。
+     この部品は、そこに元の問題文と無印の図と「少し助けて」を足すだけ。正解・卒業・ﾊﾑｺｲﾝは本体の今の仕組みのまま。
+     助けを使った日は、その問題（と後ろの連問）を自力に出さない（本体の blankInfo と openBlank が NekoHojo.heldToday を見る）。
+   - 記録：書くのは tangocho-hojo-v1 だけ。{ v:1, d:{ 問題ID:{ f:いっしょに解こうを最後まで進めた最初の日, h:最後に助けを使った日 } } }（日付は端末の日付）。
+     途中の入力・本人の文は保存しない。本体の答えの記録・卒業・ﾊﾑｺｲﾝ・おさいふ・学習記録の関数は呼ばない（パッチが確かめる）。
+   - 第3版（hito-v3）：カードにひも付く問題（理科など。cards）をカードから開く口、いくつか選ぶ段（picks）、自分でやってみるの選ぶ答え（pick・picks・fields）、
+     まちがえた選択肢に印（さしこむ部分が lockWrong:true のとき）、閉じたときの結果（onClose(result)）、さしこむ部分の undo・trail・hint と ctx.state（逆算）、
+     入口の文をさしこむ部分ごとに（entry）、下の一言を開く口ごとに（open の foot）、その場の問題は鍵を開ける前でも開ける（items）。
+     部品がまだ描けない形の問題（社会の ask・checks など）は、入口にも can にも出さない（fitItem の1か所で決める）。 */
+const $h = id => document.getElementById(id);
+const hesc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const prog = () => { try { return typeof window.__nekoProg === 'function' ? window.__nekoProg() : null; } catch (e) { return null; } };
+const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5l15 15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 16.5v-3.2l3.2 3.2z" fill="currentColor"/></svg>';
+
+/* ---------- 記録（この部品が書くのは HKEY だけ） ---------- */
+const HKEY = 'tangocho-hojo-v1';
+// 端末の日付（本体の dayStart と同じ、真夜中で区切る）。toISOString（世界時）は使わない：朝9時より前が前の日になるため
+const dayOf = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const today = () => dayOf(Date.now());
+let rec = null;
+const R = () => {
+  if (rec) return rec;
+  try { const o = JSON.parse(localStorage.getItem(HKEY) || 'null'); rec = o && o.v === 1 && o.d && typeof o.d === 'object' && !Array.isArray(o.d) ? o : { v: 1, d: {} }; }
+  catch (e) { rec = { v: 1, d: {} }; }
+  return rec;
+};
+const saveRec = () => { try { localStorage.setItem(HKEY, JSON.stringify(R())); return true; } catch (e) { return false; } };
+window.addEventListener('storage', e => { if (e.key === HKEY) rec = null; });
+const slot = id => { const d = R().d; return d[id] && typeof d[id] === 'object' ? d[id] : (d[id] = {}); };
+const markHelp = ids => { const t = today(); let ch = false; for (const id of ids) { if (!id) continue; const r = slot(id); if (r.h !== t) { r.h = t; ch = true; } } if (ch) saveRec(); };
+const markDone = id => { const r = slot(id); if (!r.f) { r.f = today(); saveRec(); } };
+const helpOn = (id, d) => { const r = R().d[id]; return !!(r && r.h === (d || today())); };
+const heldToday = id => helpOn(id);
+const record = id => { const r = R().d[id] || {}; return { state: r.f ? 'practiced' : 'none', f: r.f || null, h: r.h || null }; };
+// 助けを使ったとき、その日はいっしょに練習扱いにする問題。データに link（問題IDの配列）があればそれ（算数は同じ大問の問い：
+// 前の問いの答えが手順の図に見え、後ろの問いはその答えを使う）。ないときは、同じまとまりで後ろにある問い
+const chainIds = ent => {
+  if (Array.isArray(ent.item.link)) return [ent.item.id].concat(ent.item.link.filter(x => typeof x === 'string'));
+  // 連問にしないファイル（社会は1問ずつ独立。chain:false）・カードの問題は、その問題だけ
+  if (ent.file.chain === false || ent.item.cards) return [ent.item.id];
+  const ids = [ent.item.id], gid = ent.item.group; let on = false;
+  for (const y of ent.file.items || []) { if (y.id === ent.item.id) { on = true; continue; } if (on && y.group === gid) ids.push(y.id); }
+  return ids;
+};
+
+/* ---------- さしこむ部分 ---------- */
+const plugs = {};
+let root = null;
+const register = p => {
+  if (!p || typeof p.name !== 'string' || typeof p.board !== 'function') return false;
+  plugs[p.name] = p;
+  if (root && !root.hidden) render();
+  return true;
+};
+
+/* ---------- 手順データ（D.hito v2）と、いま解き直しに出ている問題 ---------- */
+const okFile = f => !!(f && typeof f.plug === 'string' && Array.isArray(f.items) && Array.isArray(f.groups));
+const dataFiles = D => { const h = D && D.hito; return h && h.v === 2 && Array.isArray(h.files) ? h.files.filter(okFile) : []; };
+const liveGroups = p => { try { return (p && typeof p.redoGroups === 'function' ? p.redoGroups() : []).filter(g => Number(g.year) < 2026); } catch (e) { return []; } };
+const okItem = it => !!(it && it.id && Array.isArray(it.steps) && it.steps.length && it.fin && Array.isArray(it.fin.lines));
+// この部品で最後まで開けるか（段と答えの形を全部受けられるときだけ true）。入口・開く・can・少し助けての行は、どれもこの1か所で決める
+const isChoice = (o, many) => !!o && Array.isArray(o.choices) && o.choices.length > 0 &&
+  (many ? Array.isArray(o.ok) && o.ok.length > 0 && o.ok.every(k => Number.isInteger(k) && k >= 0 && k < o.choices.length) : Number.isInteger(o.ok) && o.ok >= 0 && o.ok < o.choices.length);
+const isNum = o => !!o && typeof o.a === 'string' && typeof o.eq === 'string' && o.eq.split('□').length === 2;
+const fitStep = (s, pl) => !!s && (s.kind === 'pick' ? isChoice(s, false) : s.kind === 'picks' ? isChoice(s, true) : s.kind === 'num' ? isNum(s)
+  : s.kind === 'say' ? true
+  : s.kind === 'custom' ? !!pl && typeof pl.work === 'function' && typeof pl.judge === 'function' : false);
+const fitAsk = a => !!a && (a.kind === 'num' ? isNum(a)
+  : a.kind === 'nums' ? typeof a.eq === 'string' && Array.isArray(a.a) && a.a.length > 0 && a.eq.split('□').length === a.a.length + 1
+  : a.kind === 'pick' || a.kind === 'picks' ? isChoice(a, a.kind === 'picks')
+  : a.kind === 'fields' ? Array.isArray(a.fields) && a.fields.length > 0 && a.fields.every(f => !!f && typeof f.key === 'string' && typeof f.label === 'string' && (f.kind === 'num' ? isNum(f) : (f.kind === 'pick' || f.kind === 'picks') && isChoice(f, f.kind === 'picks')))
+  : false);
+const fitBlank = (b, n) => !b || (Array.isArray(b.q) && b.q.length > 0 && fitAsk(b.ask) &&
+  (b.help == null || (Array.isArray(b.help) && b.help.every(h => !!h && Number.isInteger(h.from) && Number.isInteger(h.to) && h.from >= 0 && h.from <= h.to && h.to < n))));
+const fitItem = (it, pl) => okItem(it) && !it.ask && !it.topicReplace && !it.topics && it.steps.every(s => fitStep(s, pl)) && fitBlank(it.blank, it.steps.length);
+const plugFile = (pl, items) => ({ subject: pl.subject || '', plug: pl.name, shared: pl.shared || {}, groups: pl.groups || [{ id: pl.name, name: pl.subject || pl.name }], items });
+// 出せる問題の一覧：[{ item, file, plug, g（解き直しの回） }]。データの順（連問は問題番号の順に並んでいる）。
+// いま解き直しに出ている問題だけ。カードの問題（cards）は入れない。loose のときは形を問わない（自力でもう一度の問題文と図だけに使う）
+const entries = (p, onlyG, loose) => {
+  const D = p && p.D, gs = onlyG ? [onlyG] : liveGroups(p), at = new Map(), out = [], fit = loose ? it => !!(it && it.id) : fitItem;
+  for (const g of gs) for (const it of g.items || []) at.set(it.id, g);
+  for (const f of dataFiles(D)) {
+    const pl = plugs[f.plug]; if (!pl) continue;
+    for (const item of f.items) if (item && !item.cards && at.has(item.id) && fit(item, pl)) out.push({ item, file: f, plug: pl, g: at.get(item.id) });
+  }
+  // データにない問題を、さしこむ部分がその場で作るもの（逆算など）
+  for (const pl of Object.values(plugs)) {
+    if (typeof pl.items !== 'function') continue;
+    const file = plugFile(pl, []);
+    for (const g of gs) {
+      let made = []; try { made = pl.items(g, D) || []; } catch (e) { made = []; }
+      for (const item of made) if (item && !item.cards && at.has(item.id) && fit(item, pl) && !out.some(x => x.item.id === item.id)) { file.items.push(item); out.push({ item, file, plug: pl, g }); }
+    }
+  }
+  return out;
+};
+// カードにひも付く問題（build で、出してよいテスト・束にあるカード・学校の過去問でないことを確かめてある）。
+// ひも付くカードのどれかが、いま見えている束にあるときだけ（見えない束・鍵のかかったカードからは開かない）
+const cardLive = (p, item) => {
+  try { if (!p || typeof p.visDecks !== 'function') return false; const ids = new Set(item.cards); return p.visDecks().some(d => (d.cards || []).some(c => ids.has(c.id))); }
+  catch (e) { return false; }
+};
+const cardEntries = (p, id) => {
+  const out = [];
+  for (const f of dataFiles(p && p.D)) {
+    const pl = plugs[f.plug]; if (!pl) continue;
+    for (const item of f.items) if (item && (!id || item.id === id) && Array.isArray(item.cards) && item.cards.length && fitItem(item, pl) && cardLive(p, item)) out.push({ item, file: f, plug: pl, g: null });
+  }
+  return out;
+};
+// テーマ（groups）ごとに、問題の段と結果の画面を順にならべる
+const makeBooks = all => {
+  const bs = [];
+  for (const x of all) {
+    const gid = x.item.group;
+    let b = bs.find(y => y.file === x.file && y.gid === gid);
+    if (!b) { const t = x.file.groups.find(t => t.id === gid) || { id: gid, name: gid }; b = { file: x.file, gid, t, items: [] }; bs.push(b); }
+    x.item.steps.forEach((s, i) => b.items.push({ x, e: x.item, s, i }));
+    b.items.push({ x, e: x.item, fin: x.item.fin, i: x.item.steps.length });
+  }
+  const gi = b => b.file.groups.findIndex(t => t.id === b.gid);
+  return bs.sort((a, b) => a.file === b.file ? gi(a) - gi(b) : 0);
+};
+
+/* ---------- 画面の状態（メモリだけ） ---------- */
+let books = [], topic = 0, states = [], sig = '', day = '', back = null, popKind = '', popBack = null, mode = 'guided', bk = null, onClose = null, recOn = true, adhoc = null;
+// route：どこから開いたか（redo＝解き直しの回／card＝カードの問題／items＝さしこむ部分がその場で渡した問題）。run：閉じたときに onClose へ渡す結果
+let route = 'redo', from = '', run = { done: false, wrong: false, hint: false, model: false, help: false };
+// sel・no：いま答えている段で、選んでいる選択肢・まちがえて印を付けた選択肢。ps：さしこむ部分の問題ごとの途中（ctx.state）。model：さしこむ部分のお手本
+const fresh = () => ({ n: 0, buf: '', fail: false, hint: 0, help: new Set(), used: new Set(), sel: new Set(), no: new Set(), ps: {}, model: null });
+const NOST = { n: 0, buf: '', fail: false, hint: 0, help: new Set(), used: new Set(), sel: new Set(), no: new Set(), ps: {}, model: null, items: [] };
+// 段をかえたとき（進む・もどる・もう一度）に、その段の答えかけを消す
+const clr = s => Object.assign(s, { buf: '', fail: false, hint: 0, sel: new Set(), no: new Set(), model: null });
+const st = () => mode === 'guided' ? states[topic] : bk.run || NOST;
+const list = () => mode === 'guided' ? books[topic].items : (bk.run || NOST).items;
+const cur = () => list()[st().n];
+const keyOf = it => it.e.id + '|' + (it.s ? it.s.id : 'fin');
+const secStart = n => { const a = list(), e = a[n].e; let k = n; while (k > 0 && a[k - 1].e === e) k--; return k; };
+const secEnd = n => { const a = list(); let k = n; while (k < a.length - 1 && !a[k].fin && !a[k].resume) k++; return k; };
+// 確定した値：いまの段より前の段で、正しく入れた値（1つもどると、その段から後ろは消える）
+// 段の正しい値。いくつか選ぶ段（picks）は、正しい選択肢を選択肢の順に「・」でつなぐ
+const pickText = s => s.ok.slice().sort((a, b) => a - b).map(k => s.choices[k]).join('・');
+const stepVal = (s, said) => s.set && typeof s.set === 'object' ? s.set
+  : { [s.id]: s.kind === 'pick' && s.choices ? s.choices[s.ok] : s.kind === 'picks' && s.choices ? pickText(s) : s.kind === 'say' ? said || '' : s.a };
+const valsOf = () => {
+  const v = mode === 'guided' ? {} : Object.assign({}, bk.vals), a = list(), n = st().n;
+  for (let k = 0; k < n && k < a.length; k++) {
+    const y = a[k]; if (!y.s) continue;
+    Object.assign(v, stepVal(y.s, y.said));
+  }
+  return v;
+};
+const ctxOf = (it, view) => {
+  const s = st(), vals = valsOf(), step = it && it.s ? it.s : null, has = k => Object.prototype.hasOwnProperty.call(vals, k);
+  const live = step ? { key: step.id, text: s.buf, wrong: s.fail } : { key: '', text: '', wrong: false };
+  const val = (k, blank = '？') => has(k) ? hesc(vals[k]) : live.key === k && live.text && !live.wrong ? hesc(live.text) : blank;
+  return {
+    item: it ? it.e : null, step, fin: it && it.fin ? it.fin : null, n: it ? it.i : 0, view: view || 'main',
+    mode: mode === 'guided' ? 'guided' : bk.phase === 'step' ? 'help' : 'blank', vals, live, val,
+    fill: str => String(str == null ? '' : str).replace(/⟦([^⟧|]+)(\|-)?⟧/g, (m, k, dash) => dash ? (has(k) ? hesc(vals[k]) : '') : val(k)),
+    shared: it && it.x ? it.x.file.shared || {} : {}, assisted: mode !== 'guided', esc: hesc,
+    redraw: () => render(), answer: v => accept(v),
+    blank: mode === 'guided' ? (it && it.e && it.e.blank) || null : bk.e.item.blank,
+    // さしこむ部分の、問題ごとの途中（メモリだけ。その問題の進みと同じあいだ保つ。保存しない）
+    state: it && it.e && (mode === 'guided' || (bk && bk.run)) ? s.ps[it.e.id] || (s.ps[it.e.id] = {}) : {}
+  };
+};
+const plugOf = it => it && it.x ? it.x.plug : null;
+const callPlug = (it, fn, ...a) => { const pl = plugOf(it); if (!pl || typeof pl[fn] !== 'function') return null; try { return pl[fn](...a); } catch (e) { return null; } };
+
+/* ---------- 描く ---------- */
+const draw = () => {
+  const it = cur(), board = bk && mode !== 'guided' && bk.phase !== 'step' ? boardItem() : it && it.resume ? it.look : it;
+  const h = board ? callPlug(board, 'board', ctxOf(board, board.bare ? 'bare' : 'main')) : '';
+  $h('hitoDraw').innerHTML = h || '';
+  $h('hitoDraw').parentNode.hidden = !h;
+};
+const nextLabel = () => {
+  const s = st(), a = list();
+  if (s.n < a.length - 1) return a[s.n + 1].e.enter || '次の問題に進む';
+  if (books.length < 2) return '';
+  const j = (topic + 1) % books.length;
+  return j > topic ? books[j].t.go || books[j].t.name : books[j].t.back || books[j].t.name;
+};
+const navH = () => books.map((b, i) => '<button type="button" data-hgo="' + i + '" aria-current="' + (i === topic) + '">' + hesc(b.t.name) + '</button>').join('');
+const progH = (at, total) => '<span class="hitoProg" aria-hidden="true">' + Array.from({ length: total }, (_, i) => '<i class="' + (i < at ? 'isOk' : i === at ? 'isNow' : '') + '"></i>').join('') + '</span>';
+const padH = dot => '<div class="hitoPad' + (dot ? ' isDot' : '') + '">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(k => '<button type="button" data-hkey="' + k + '">' + k + '</button>').join('') + (dot ? '<button type="button" data-hkey="." aria-label="小数点">.</button>' : '') + '</div>';
+// 選択肢。at＝押したときの印（hopt：1つ選ぶ段／hpk：いくつか選ぶ段／hfc：自分でやってみるの欄）。sel＝選んでいる番号（いくつか選ぶとき）。
+// no＝まちがえて印を付けた番号（押せない）。印のない1つ選ぶ段は、承認された見本と同じ書き方のまま
+const choicesH = (cs, at, sel, no, pre) => '<div class="hitoChoices' + (cs.some(c => c.length >= 6) ? ' isWide' : '') + (sel ? ' isPicks' : '') + '">' +
+  cs.map((c, i) => '<button type="button" data-' + at + '="' + (pre || '') + i + '"' + (sel ? ' aria-pressed="' + sel.has(i) + '"' : '') +
+    (no && no.has(i) ? ' class="isNo" disabled aria-label="' + hesc(c) + '（ちがう）"' : '') + '>' + hesc(c) + '</button>').join('') + '</div>';
+// 答える所（選ぶ・いくつか選ぶ・数を入れる・さしこむ部分の custom・言えたら進む say）
+const taskH = (it, ctx) => {
+  const s = st(), x = it.s;
+  const h = '<h3 class="hitoPrompt">' + (x.lead ? '<small class="hitoLead">' + hesc(x.lead) + '</small>' : '') + hesc(x.q) + '</h3>';
+  if (x.kind === 'custom') return h + (callPlug(it, 'work', ctx) || '');
+  if (x.kind === 'say') return h + '<div class="hitoSay"><label><span>思いついたことば（書かなくてもいいよ。保存しない）</span><input type="text" id="hitoSayIn" maxlength="70" autocomplete="off" value="' + hesc(s.buf) + '"></label></div>' +
+    '<div class="hitoAction"><button type="button" id="hitoCheck" class="hitoSubmit">言えた・決めた</button></div>';
+  if (x.kind === 'picks') return h + choicesH(x.choices, 'hpk', s.sel, s.no) + '<div class="hitoAction"><button type="button" id="hitoPicked" class="hitoSubmit">これで決める</button></div>';
+  if (x.choices) return h + choicesH(x.choices, 'hopt', null, s.no);
+  const at = x.eq.indexOf('□'), l = x.eq.slice(0, at), r = x.eq.slice(at + 1);
+  return h + '<div class="hitoEntry">' + (l ? '<span>' + hesc(l) + '</span>' : '') + '<output class="hitoSlot" id="hitoSlot" aria-label="いまの答え">' + hesc(s.buf || '？') + '</output>' + (r ? '<span>' + hesc(r) + '</span>' : '') + '</div>' +
+    padH(/\./.test(x.a || '')) + '<div class="hitoAction"><button type="button" id="hitoDel" aria-label="1文字消す">⌫　消す</button><button type="button" id="hitoCheck" class="hitoSubmit">図に書きこむ</button></div>';
+};
+// 計算スペースを開いているときの、いまの段の見分け（同じ段の描きなおしでは画面を動かさないため）
+let fitKey = '';
+const stepKey = () => mode + '|' + memoKey + '|' + $h('hitoStep').textContent;
+const fitCtl = () => {
+  if (memoW && !memoW.hidden) {
+    // できたね・答えが合った画面では、紙を閉じる（線は残す。もう一度「計算スペース」で同じ線のまま開く）
+    if ($h('hitoTask').querySelector('.hitoDoneT')) memoSet(false);
+    else {
+      // 段が変わったときだけ、紙と「いまの式」が見える所へ（答えの欄へは「答えを入れる」で）。まちがい・ヒントなど同じ段の描きなおしでは動かさない
+      const k = stepKey(); if (k === fitKey) return;
+      fitKey = k; root.scrollTop = 0; memoFit(); return;
+    }
+  }
+  root.scrollTop = 0;
+  // せまい画面では、答えるボタンが見える所まで（見本と同じ）。上は「最後に求めるもの」まで
+  const ctl = $h('hitoTask').querySelector('.hitoAction,.hitoChoices,.hitoHelpQ');
+  if (ctl && innerWidth <= 795) {
+    const d = ctl.getBoundingClientRect().bottom - innerHeight + 6;
+    if (d > 0) root.scrollTop = Math.min(d, Math.max(0, $h('hitoGoal').getBoundingClientRect().top - 3));
+  }
+};
+const noteOf = y => y.s.kind === 'say' && y.said ? y.s.note + '「' + y.said + '」' : y.s.note;
+// いまの段が custom のとき、そのさしこむ部分（undo・trail・hint を持つか見る）
+const customPlug = it => it && it.s && it.s.kind === 'custom' ? plugOf(it) : null;
+// 見出しと、閉じるボタンの名前（さしこむ部分の entry.title があればそれ。算数は「ひとつずつ図で解く」のまま）
+// 下の一言（開く口ごと）。open({ foot }) で渡す：文字列（どの場面も同じ）か { guided, self, help }（場面ごと。ないものは今の文）。80字まで
+let foot = null;
+const footOf = (k, d) => { const f = foot, t = typeof f === 'string' ? f : f && typeof f === 'object' && typeof f[k] === 'string' ? f[k] : ''; return t ? t.slice(0, 80) : d; };
+const backLabel = () => route === 'redo' ? '解き直しにもどる' : from === 'card' ? 'カードにもどる' : 'もとの画面にもどる';
+const heading = it => {
+  // 解き直しで題材が2つ以上のときは、最初の題材の見出しのまま（題材を切りかえても上の段がずれない。逆算のセッションの頼み）
+  if (mode === 'guided' && route === 'redo' && books.length > 1 && books[0].items[0]) it = books[0].items[0];
+  const pl = it && it.x ? it.x.plug : null, t = pl && pl.entry && pl.entry.title ? String(pl.entry.title) : 'ひとつずつ図で解く';
+  if ($h('hitoHd').textContent !== t) { $h('hitoHd').textContent = t; root.setAttribute('aria-label', t); }
+  $h('hitoX').setAttribute('aria-label', backLabel());
+};
+/* ---------- 計算スペース（ご家庭「計算spaceがあると良い」。統合役の決定） ----------
+   本体の NekoMemo（ペン・けしゴム・もどす・ぜんぶけす）を、方眼の紙に付けて使う（同じものを2つ作らない）。
+   - 紙は上の板の「いまの式」（#hitoLast）のすぐ下に開く。どの幅でも、紙を開いたまま式が全部見える。教科の側が描きなおす所（#hitoTask）の外。
+   - 道具の列は紙の下（紙の上にはかぶせない）。列の右はしの「答えを入れる」で紙を閉じ（書いた線は残す）、答えの欄（数のキー・選ぶボタン）まで動かす。
+     もう一度「計算スペース」を押すと、同じ線のまま開く。
+   - 紙の地と線の色は、端末が暗い画面でも明るい色のまま（補助輪の画面は明るい色で描くので）。
+   - 助けに数えない（run・bk の印にさわらない）。書いたものは、その問題を閉じる（×・別の問題に移る）まで残す。段が進んでも、1つもどっても消さない。
+   - 端末には保存しない（NekoMemo は、この画面を開いているあいだだけ持つ）。NekoMemo がない本体では、ボタンを出さない。 */
+let memoW = null, memoB = null, memo = null, memoKey = '';   // memoW・memoB は、画面を作ったあとに入れる
+const memoApi = () => {
+  if (memo) return memo;
+  const NM = window.NekoMemo; if (!NM || typeof NM.attach !== 'function') return null;
+  // ボタンは補助輪の側で持つ（NekoMemo のボタンの文字は「メモ」なので、画面に入れないボタンを渡し、open・close で動かす）。道具は紙の下の列（#hitoMemoBar）へ
+  try { memo = NM.attach({ card: memoW.querySelector('.hitoMemoPaper'), button: document.createElement('button'), toolsIn: memoW.querySelector('.hitoMemoBar'), view: root }); } catch (e) { memo = null; }
+  if (memo) { const x = $h('hitoMemoX'); x.parentNode.appendChild(x); }   // 「答えを入れる」は道具の列の右はし
+  return memo;
+};
+// 紙が全部見える所まで動かす。上は図（逆算では「いまの式」の枠）の頭まで。紙の下が切れるときは、紙を低くして収める（180pxまで）。
+// 図が高くて、それでも収まらないときは、図の上のほうを画面の外へ出す（「いまの式」の下の一言＝#hitoLast は隠さない）
+const memoFit = () => {
+  const pp = memoW.querySelector('.hitoMemoPaper'); pp.style.height = '';
+  if (memoW.hidden) return;
+  const l = $h('hitoLast'), low = l.hidden ? memoW : l, f0 = root.querySelector('.hitoFig'), fg = f0 && f0.getBoundingClientRect().height > 0 ? f0 : low, lim = innerHeight - 8;
+  const top = el => el.getBoundingClientRect().top, bot = () => memoW.getBoundingClientRect().bottom;
+  const shrink = () => { const over = bot() - lim, ph = pp.getBoundingClientRect().height; if (over > 0) pp.style.height = Math.round(Math.max(180, ph - over)) + 'px'; };
+  if (top(fg) >= 3 && bot() <= lim) return;
+  root.scrollTop += Math.min(bot() - lim, top(fg) - 3);
+  shrink();
+  if (bot() > lim) root.scrollTop += Math.min(bot() - lim, top(low) - 3);
+};
+const memoSet = on => {
+  const m = on ? memoApi() : memo; if (!m) return;
+  memoW.hidden = !on;
+  if (on) m.open(); else m.close();
+  memoB.setAttribute('aria-pressed', String(on));
+  memoB.setAttribute('aria-label', on ? '計算スペースをとじる' : '計算スペース。指で書ける紙を出す');
+  memoFit(); fitKey = on ? stepKey() : '';
+};
+// 「答えを入れる」：紙を閉じて（線は残す）、答えの欄が見える所まで。段が変わったときと同じに動かし、
+// それでも答えの欄（数のキー・選ぶボタン）の下が切れるとき（上の図が高いとき）は、問いの頭が上に着くまで、さらに下げる
+const memoToAns = () => {
+  memoSet(false); fitCtl();
+  const t = $h('hitoTask'), c = t.querySelector('.hitoAction,.hitoChoices,.hitoHelpQ'); if (!c) return;
+  const d = c.getBoundingClientRect().bottom - innerHeight + 6, a = t.querySelector('.hitoPrompt') || c;
+  if (d > 0) root.scrollTop += Math.min(d, Math.max(0, a.getBoundingClientRect().top - 3));
+};
+// 別の問題に移ったら、白にもどす（紙は出したまま）
+const memoKeep = k => { if (k === memoKey) return; memoKey = k; if (memo) memo.clear(); };
+const memoReset = () => { memoKey = ''; if (memo) { memo.clear(); memo.close(); } memoW.hidden = true; memoW.querySelector('.hitoMemoPaper').style.height = ''; memoB.setAttribute('aria-pressed', 'false'); memoB.setAttribute('aria-label', '計算スペース。指で書ける紙を出す'); };
+const render = () => { if (mode === 'guided') { if (books.length) renderGuided(); } else if (bk) renderBlank(); };
+const renderGuided = () => {
+  const s = st(), a = list(), it = a[s.n], e = it.e, x = it.fin || it.s;
+  memoKeep('g' + topic + ':' + e.id);
+  const zc = callPlug(it, 'zoomOf', ctxOf(it));
+  root.classList.remove('isBlank');
+  heading(it);
+  // カード・その場の問題で、まとまりが1つだけのときは、上のまとまりのボタンを出さない（せまい画面で名前がつぶれるため）
+  $h('hitoNav').hidden = route !== 'redo' && books.length < 2; $h('hitoNav').innerHTML = navH();
+  root.classList.toggle('isGeo', !!zc);
+  $h('hitoZoom').hidden = !zc;
+  $h('hitoRef').textContent = e.ref; $h('hitoGoal').textContent = e.goal; $h('hitoGiven').textContent = e.given;
+  draw();
+  const start = secStart(s.n), total = secEnd(s.n) - start, at = s.n - start;
+  const prev = a[s.n - 1], note = prev && prev.s ? noteOf(prev) : '';
+  $h('hitoLast').textContent = (note ? '✓　' : '') + (note || e.start || '');
+  $h('hitoLast').className = 'hitoPrev' + (note ? ' hitoAnim' : ' isFirst'); $h('hitoLast').hidden = false;
+  $h('hitoStep').innerHTML = '<span>' + (it.fin ? 'ここまでできたね' : (at + 1) + '／' + total + 'ステップ') + '</span>' + progH(at, total);
+  $h('hitoTip').innerHTML = '';
+  const cu = customPlug(it);
+  $h('hitoBack').hidden = false; $h('hitoBack').disabled = s.n === 0 && !(cu && typeof cu.undo === 'function');
+  $h('hitoTrail').disabled = s.n === 0 && !(cu && typeof cu.trail === 'function');
+  $h('hitoHint').disabled = false; $h('hitoHint').textContent = it.fin ? 'もう一度' : 'ヒント';
+  let h;
+  if (it.fin) {
+    run.done = true;
+    if (recOn) markDone(e.id);
+    const nx = nextLabel();
+    h = '<p class="hitoBadge">いっしょに解けたね</p><h3 class="hitoDoneT">' + hesc(x.title) + '</h3><div class="hitoReview">' + x.lines.map(l => '<div>' + hesc(l) + '</div>').join('') + '</div>' +
+      (nx ? '<button type="button" class="hitoSubmit hitoNext" id="hitoNext">' + hesc(nx) + '　›</button>' : '<button type="button" class="hitoSubmit hitoNext" id="hitoBye">' + backLabel() + '</button>');
+  } else h = taskH(it, ctxOf(it));
+  $h('hitoTask').innerHTML = h;
+  $h('hitoFootT').textContent = 'いっしょに解こう';
+  $h('hitoFootN').textContent = footOf('guided', recOn && route === 'redo' ? '練習だよ。卒業とﾊﾑｺｲﾝは、自力でもう一度で。' : '練習だよ。記録とﾊﾑｺｲﾝは変わらないよ。');
+  root.classList.toggle('isBars', !!x.tall);
+  fitCtl();
+};
+
+/* ---------- 少し助けて（自力でもう一度から来たとき） ----------
+   bk = { e（問題）, phase: helpq（短い問い）| step（その部分を見本の細かさで。終わりに「ここから自分で」）| ask（答えを入れる）| checks（説明の確かめ）| done,
+          hi（いまの短い問いの番号）, run（step のときの段の並び）, buf・bufs・slot（答え）, fail, learned（わかったこと）, vals, last（最後に見た図） } */
+const boardItem = () => bk.last || { x: bk.e, e: bk.e.item, s: null, fin: null, i: 0, bare: true };
+const askOf = () => bk.e.item.blank.ask;
+// 自分でやってみるの答えを、欄の並びにする（選ぶ形・選ぶと数がまざる形）。数1つ・数いくつか（num・nums）は今までの形のまま（null）
+const askFields = a => a.kind === 'fields' ? a.fields : a.kind === 'pick' || a.kind === 'picks' ? [a] : null;
+const startBlank = (ent, phase) => {
+  const a = ent.item.blank.ask, fs = askFields(a);
+  bk = { e: ent, phase, hi: 0, run: null, buf: '', bufs: a.kind === 'nums' ? a.a.map(() => '') : null, slot: fs ? Math.max(0, fs.findIndex(f => f.kind === 'num')) : 0, fail: false, learned: [], vals: {}, last: null, checked: [], doneTitle: '',
+    fs, fv: fs ? fs.map(() => ({ buf: '', sel: new Set(), bad: false })) : null, helped: false };
+};
+// 欄（fields）の答える所：数の欄は式の□、選ぶ欄は選択肢（いくつか選ぶ欄は何度でも押しなおせる）
+const fieldsH = () => {
+  let h = '';
+  bk.fs.forEach((f, i) => {
+    const v = bk.fv[i];
+    if (f.kind === 'num') {
+      const at = f.eq.indexOf('□'), l = f.eq.slice(0, at), r = f.eq.slice(at + 1);
+      h += '<div class="hitoField"><div class="hitoEntry">' + (l ? '<span>' + hesc(l) + '</span>' : '') + '<output class="hitoSlot' + (bk.fs.length > 1 && bk.slot === i ? ' isOn' : '') + '" data-hfs="' + i + '" role="button" tabindex="0" aria-label="' + hesc(f.label || '答え') + '">' + hesc(v.buf || '？') + '</output>' + (r ? '<span>' + hesc(r) + '</span>' : '') + '</div></div>';
+    } else h += '<div class="hitoField">' + (f.label ? '<p class="hitoFieldL">' + hesc(f.label) + (f.kind === 'picks' ? '<small>（あてはまるものを全部）</small>' : '') + '</p>' : '') + choicesH(f.choices, 'hfc', v.sel, null, i + '-') + '</div>';
+  });
+  return h + (bk.fs.some(f => f.kind === 'num') ? padH(bk.fs.some(f => f.kind === 'num' && /\./.test(f.a))) : '');
+};
+const fieldOk = (f, v) => f.kind === 'num' ? sameNum(v.buf, f.a) : f.kind === 'pick' ? v.sel.size === 1 && v.sel.has(f.ok) : v.sel.size === f.ok.length && f.ok.every(k => v.sel.has(k));
+const hasHelp = () => !!(bk && Array.isArray(bk.e.item.blank.help) && bk.e.item.blank.help.length);
+// 少し助けてを使った印（その問題と、後ろの連問）。少し助けてから開いたときは、開いたときに付けてある
+const useHelp = () => { run.help = true; if (!bk.helped) { bk.helped = true; if (recOn) markHelp(chainIds(bk.e)); } };
+const helpRun = h => {
+  const ent = bk.e, items = [];
+  for (let i = h.from; i <= h.to; i++) items.push({ x: ent, e: ent.item, s: ent.item.steps[i], i });
+  const nx = ent.item.steps[h.to + 1];
+  items.push({ x: ent, e: ent.item, s: null, resume: true, i: h.to + 1, look: nx ? { x: ent, e: ent.item, s: nx, i: h.to + 1 } : { x: ent, e: ent.item, fin: ent.item.fin, i: ent.item.steps.length } });
+  return Object.assign(fresh(), { items });
+};
+const askH = a => {
+  const parts = a.eq.split('□');
+  let h = '<div class="hitoEntry' + (a.kind === 'nums' ? ' isMulti' : '') + '">';
+  parts.forEach((p, i) => {
+    if (p) h += '<span>' + hesc(p) + '</span>';
+    if (i < parts.length - 1) {
+      const v = a.kind === 'nums' ? bk.bufs[i] : bk.buf, on = a.kind === 'nums' && bk.slot === i;
+      h += '<output class="hitoSlot' + (on ? ' isOn' : '') + '" ' + (a.kind === 'nums' ? 'data-hslot="' + i + '" role="button" tabindex="0" ' : 'id="hitoSlot" ') + 'aria-label="答えの' + (i + 1) + 'つ目">' + hesc(v || '？') + '</output>';
+    }
+  });
+  return h + '</div>' + padH(/\./.test([].concat(a.a).join('')));
+};
+const renderBlank = () => {
+  const e = bk.e.item, b = e.blank, a = b.ask, inStep = bk.phase === 'step', it = inStep ? cur() : null;
+  root.classList.add('isBlank'); root.classList.remove('isGeo', 'isBars');
+  memoKeep('b' + e.id);
+  $h('hitoNav').hidden = true; heading(bk.e ? { x: bk.e } : null);
+  $h('hitoRef').textContent = e.ref;
+  // 問題文：共通の条件は上の小さい字、いまの問いは大きい字（「最後に求めるもの」の所）
+  $h('hitoGoal').textContent = b.q[b.q.length - 1]; $h('hitoGiven').textContent = b.q.slice(0, -1).join('\n');
+  const zc = inStep && it && it.s ? callPlug(it, 'zoomOf', ctxOf(it)) : null;
+  $h('hitoZoom').hidden = !zc; root.classList.toggle('isGeo', !!zc);
+  if (inStep && it.resume) bk.last = it.look;
+  draw();
+  const cu = inStep ? customPlug(it) : null;
+  $h('hitoBack').hidden = !inStep; $h('hitoBack').disabled = !inStep || (st().n === 0 && !(cu && typeof cu.undo === 'function'));
+  $h('hitoTrail').disabled = !bk.learned.length;
+  $h('hitoHint').textContent = inStep && it && it.s ? 'ヒント' : '少し助けて';
+  $h('hitoHint').disabled = bk.phase === 'done' || bk.phase === 'checks' || bk.phase === 'helpq' || (bk.phase === 'ask' && !hasHelp());
+  $h('hitoTip').innerHTML = '';
+  if (route === 'redo') { $h('hitoFootT').textContent = '少し助けて'; $h('hitoFootN').textContent = footOf('help', '助けを使った回は練習。卒業は、あした以降の自力でもう一度で。'); }
+  else { $h('hitoFootT').textContent = bk.helped ? '少し助けて' : '自分でやってみる'; $h('hitoFootN').textContent = bk.helped ? footOf('help', '助けを使った回は練習だよ。記録とﾊﾑｺｲﾝは変わらないよ。') : footOf('self', '自分でやってみよう。記録とﾊﾑｺｲﾝは変わらないよ。'); }
+  const lastNote = bk.learned[bk.learned.length - 1];
+  let h = '', stepH = '';
+  if (bk.phase === 'helpq') {
+    const more = bk.hi < b.help.length - 1;
+    stepH = '<span>少し助けて</span>';
+    h = '<h3 class="hitoPrompt">' + hesc(b.help[bk.hi].q) + '</h3><div class="hitoHelpQ">' +
+      '<button type="button" id="hitoSelf" class="hitoSubmit">わかった。自分で続ける</button><button type="button" id="hitoMore">この所をくわしく</button>' +
+      (more ? '<button type="button" id="hitoOther">ほかの所で困っている</button>' : '') + '</div>';
+  } else if (inStep) {
+    const s = st(), total = s.items.length - 1;
+    if (it.resume) {
+      stepH = '<span>少し助けて</span>' + progH(total, total);
+      h = '<h3 class="hitoDoneT">ここまでできたね</h3><p class="hitoAskP">ここから先は、自分で続けよう。</p><button type="button" class="hitoSubmit hitoNext" id="hitoResume">ここから自分で　›</button>';
+    } else {
+      stepH = '<span>少し助けて　' + (s.n + 1) + '／' + total + '</span>' + progH(s.n, total);
+      h = taskH(it, ctxOf(it));
+    }
+  } else if (bk.phase === 'ask') {
+    stepH = '<span>自分でやってみる</span>';
+    const pr = '<h3 class="hitoPrompt">' + (bk.learned.length ? '続きを自分で考えて、答えを入れよう' : '自分で考えて、答えを入れよう') + '</h3>';
+    if (bk.fs) h = pr + fieldsH() + '<div class="hitoAction">' + (bk.fs.some(f => f.kind === 'num') ? '<button type="button" id="hitoDel" aria-label="1文字消す">⌫　消す</button>' : '') + '<button type="button" id="hitoCheck" class="hitoSubmit">答える</button></div>';
+    else h = pr + askH(a) +
+      '<div class="hitoAction"><button type="button" id="hitoDel" aria-label="1文字消す">' + (a.kind === 'nums' ? '⌫' : '⌫　消す') + '</button>' + (a.kind === 'nums' ? '<button type="button" id="hitoSlotNext">つぎの□へ</button>' : '') + '<button type="button" id="hitoCheck" class="hitoSubmit">答える</button></div>';
+  } else if (bk.phase === 'checks') {
+    stepH = '<span>説明の確かめ</span>';
+    const all = b.checks.every((_, k) => bk.checked[k]);
+    h = '<h3 class="hitoDoneT">答えは合っているよ</h3><p class="hitoAskP">説明に書けたところを押してね（ことばがちがっても、同じ意味ならOK）。</p><ul class="hitoChecks">' +
+      b.checks.map((c, k) => '<li><button type="button" data-hchk="' + k + '" aria-pressed="' + !!bk.checked[k] + '"><i aria-hidden="true">' + (bk.checked[k] ? '✓' : '') + '</i><span>' + hesc(c) + '</span></button></li>').join('') + '</ul>' +
+      '<div class="hitoAction isCol"><button type="button" id="hitoChecked" class="hitoSubmit"' + (all ? '' : ' disabled') + '>自分で確かめた</button><button type="button" id="hitoAsk">迷ったら、おうちの人と確かめる</button></div>';
+  } else {
+    stepH = '<span>できたね</span>';
+    if (route === 'redo') h = '<p class="hitoBadge">自分で続きを解けたね</p><h3 class="hitoDoneT">' + hesc(bk.doneTitle || '答えまでたどれたね') + '</h3><div class="hitoReview"><div>助けを使ったので、きょうは練習だよ。</div><div>あした、自力でもう一度やってみよう。</div></div>' +
+      '<button type="button" class="hitoSubmit hitoNext" id="hitoBye">解き直しにもどる</button>';
+    // カード・その場の問題：助けなしで答えまで来たら「自分で解けたね」
+    else h = '<p class="hitoBadge">' + (bk.helped ? '自分で続きを解けたね' : '自分で解けたね') + '</p><h3 class="hitoDoneT">' + hesc(bk.doneTitle || '答えまでたどれたね') + '</h3><div class="hitoReview">' +
+      (bk.helped ? '<div>助けを使ったので、きょうは練習だよ。</div><div>またこんど、自分だけでやってみよう。</div>' : '<div>答えまで、自分でたどれたね。</div>') + '</div>' +
+      '<button type="button" class="hitoSubmit hitoNext" id="hitoBye">' + backLabel() + '</button>';
+  }
+  $h('hitoStep').innerHTML = stepH;
+  $h('hitoLast').textContent = lastNote ? '✓　' + lastNote : bk.phase === 'helpq' ? '短い問いを1つ。考えてみよう。' : bk.phase === 'checks' ? '書いた説明を、自分で見なおそう。' : bk.phase === 'done' ? 'よくがんばったね。' : hasHelp() ? '自分で考えてみよう。困ったら「少し助けて」。' : '自分で考えてみよう。';
+  $h('hitoLast').className = 'hitoPrev' + (lastNote ? '' : ' isFirst');
+  // 答えを入れる所で、まだ何も教わっていないときは、上の声かけ（下の問いと同じ意味）を出さない。せまい画面で答えるボタンが下に隠れないように
+  $h('hitoLast').hidden = !lastNote && bk.phase === 'ask';
+  $h('hitoTask').innerHTML = h;
+  fitCtl();
+};
+
+/* ---------- 操作 ---------- */
+const modal = (title, html, kind) => {
+  if ($h('hitoPop').hidden) popBack = document.activeElement;
+  popKind = kind;
+  $h('hitoCap').textContent = title; $h('hitoInfo').innerHTML = html;
+  $h('hitoPopIn').classList.toggle('isZoom', html.indexOf('<svg') >= 0);
+  $h('hitoPop').hidden = false; $h('hitoPopIn').scrollTop = 0;
+  try { ($h('hitoInfo').querySelector('button[aria-pressed="true"]') || $h('hitoClose')).focus({ preventScroll: true }); } catch (e) {}
+};
+const closePop = () => {
+  if ($h('hitoPop').hidden) return;
+  $h('hitoPop').hidden = true; popKind = '';
+  try { if (popBack && root.contains(popBack) && !popBack.disabled) popBack.focus({ preventScroll: true }); } catch (e) {}
+};
+// 助けを使った印：いっしょに解こうで答えたりヒントを見たりしたとき（後ろの連問にも）。少し助けては開いたときに付けてある
+const helpUsed = it => {
+  if (!recOn || !it || mode !== 'guided') return;
+  const s = st(); if (s.used.has(it.e.id)) return; s.used.add(it.e.id);
+  markHelp(chainIds(it.x));
+};
+const hint = msg => {
+  const s = st(), it = cur(); if (!it || !it.s) return;
+  helpUsed(it);
+  s.help.add(keyOf(it)); s.hint++;
+  $h('hitoTip').innerHTML = '<span>' + hesc(msg) + '</span>' + (s.hint >= 2 ? '<button type="button" id="hitoLearn">お手本</button>' : '');
+  $h('hitoTip').scrollIntoView({ block: 'nearest' });
+};
+// さしこむ部分のヒント（custom の段だけ。plug.hint(ctx, n) が { hint, model } を返せばそれ。n はその段で押した回数）
+const hintFor = it => {
+  const s = st(), x = it.s;
+  if (x.kind === 'custom') {
+    const r = callPlug(it, 'hint', ctxOf(it), s.hint + 1);
+    if (r && (r.hint || r.model)) { s.model = r.model ? String(r.model) : null; hint(String(r.hint || x.h || '')); return; }
+  }
+  hint(x.h);
+};
+const sameNum = (v, a) => /^\d+(\.\d+)?$/.test(v || '') && /^\d+(\.\d+)?$/.test(a || '') && Number(v) === Number(a);
+// 選択肢のまちがいの一言：wrong は選択肢の文で引く
+const wrongOf = (x, i) => (x.wrong && typeof x.wrong === 'object' && x.wrong[x.choices[i]]) || x.h;
+// 選んでいる印・まちがえた印を、いまのボタンに付けなおす（描きなおさない。せまい画面で位置が動かないように）
+const markChoices = () => {
+  const s = st();
+  $h('hitoTask').querySelectorAll('[data-hpk],[data-hopt]').forEach(b => {
+    const pk = b.dataset.hpk != null, i = Number(pk ? b.dataset.hpk : b.dataset.hopt);
+    if (pk) b.setAttribute('aria-pressed', String(s.sel.has(i)));
+    if (s.no.has(i) && !b.disabled) { b.classList.add('isNo'); b.disabled = true; b.setAttribute('aria-label', b.textContent + '（ちがう）'); }
+  });
+};
+// 正しければ一段進む。ちがえばその段にとどまり、直す所を1つ伝える（図には書きこまない）
+const accept = v => {
+  const s = st(), it = cur(); if (!it || !it.s) return;
+  const x = it.s, miss = msg => { s.fail = true; run.wrong = true; draw(); if (x.choices) markChoices(); hint(msg); };
+  helpUsed(it);
+  if (x.kind === 'custom') {
+    const r = callPlug(it, 'judge', ctxOf(it), v) || { ok: v === x.a };
+    if (!r.ok) { miss(r.say || x.h); return; }
+  } else if (x.kind === 'say') { it.said = String(v || '').slice(0, 70); }
+  else if (x.kind === 'picks') {
+    // いくつか選ぶ：合っていた選択は残し、まちがえた選択は外して印を付ける（もう押せない）
+    const okSet = new Set(x.ok), sel = [...s.sel].sort((a, b) => a - b), bad = sel.filter(i => !okSet.has(i)), good = sel.filter(i => okSet.has(i));
+    if (bad.length || good.length < okSet.size) {
+      bad.forEach(i => { s.sel.delete(i); s.no.add(i); });
+      const kept = good.length ? good.map(i => '「' + x.choices[i] + '」').join('と') + 'は合っているよ。そこは残したよ。' : '';
+      miss(kept + (bad.length ? wrongOf(x, bad[0]) : 'ほかにもあるよ。'));
+      return;
+    }
+  }
+  else if (x.choices) {
+    // 1つ選ぶ：さしこむ部分が lockWrong のときだけ、まちがえた選択肢に印を付けて押せなくする（算数の見本は押せるまま）
+    if (v !== x.ok) { const pl = plugOf(it); if (pl && pl.lockWrong === true && Number.isInteger(v)) s.no.add(v); miss(wrongOf(x, v)); return; }
+  }
+  else {
+    if (!v) { $h('hitoTip').textContent = '下の数字を押してみよう。'; return; }
+    if (v !== x.a && !sameNum(v, x.a)) { miss((x.wrong && x.wrong[v]) || x.h); return; }
+  }
+  if (mode !== 'guided') bk.learned.push(noteOf(it));
+  s.n++; clr(s); render();
+};
+const keyIn = k => {
+  if (mode !== 'guided' && bk.phase === 'ask') { askKey(k); return; }
+  const s = st(), it = cur(); if (!it || !it.s || it.s.choices || it.s.kind === 'say' || it.s.kind === 'custom') return;
+  if (k === 'enter') { accept(s.buf); return; }
+  if (k === 'del') s.buf = s.buf.slice(0, -1);
+  else if (/^[\d.]$/.test(k)) {
+    if (s.fail || s.buf === '0') s.buf = '';
+    if (k === '.' && (/\./.test(s.buf) || !s.buf)) return;
+    if (s.buf.length >= (it.s.a || '').length) { $h('hitoTip').textContent = 'わくがいっぱいだよ。「消す」で数字を直せるよ。'; return; }
+    s.buf += k;
+  }
+  s.fail = false;
+  const sl = $h('hitoSlot'); if (sl) sl.textContent = s.buf || '？';
+  $h('hitoTip').innerHTML = ''; draw();
+};
+// 自分でやってみるの答え（数・比）。わくの大きさで、けた数が分からないようにする
+const askKey = k => {
+  const a = askOf(), multi = a.kind === 'nums';
+  if (k === 'enter') { askSubmit(); return; }
+  if (bk.fs) {
+    // 欄の形：数字は、いま選んでいる数の欄へ。まちがえた欄に入れなおすときは、その欄だけ空にしてから
+    const i = bk.slot, f = bk.fs[i], fv = bk.fv[i]; if (!f || f.kind !== 'num' || k === 'next') return;
+    let v = fv.buf;
+    if (k === 'del') v = v.slice(0, -1);
+    else if (/^[\d.]$/.test(k)) {
+      if (fv.bad) { v = ''; fv.bad = false; }
+      if (v === '0') v = '';
+      if ((k === '.' && (/\./.test(v) || !v)) || v.length >= 6) return;
+      v += k;
+    } else return;
+    fv.buf = v; bk.fail = false;
+    const sl = $h('hitoTask').querySelector('[data-hfs="' + i + '"]'); if (sl) sl.textContent = v || '？';
+    $h('hitoTip').innerHTML = '';
+    return;
+  }
+  if (k === 'next') { if (multi) bk.slot = (bk.slot + 1) % a.a.length; renderBlank(); return; }
+  let v = multi ? bk.bufs[bk.slot] : bk.buf, all = false;
+  if (k === 'del') v = v.slice(0, -1);
+  else if (/^[\d.]$/.test(k)) {
+    // ちがったあとに数字を押したら、ぜんぶの□を空にして、はじめの□から入れなおす
+    if (bk.fail) { if (multi) { bk.bufs = bk.bufs.map(() => ''); bk.slot = 0; } else bk.buf = ''; v = ''; bk.fail = false; all = true; }
+    if (v === '0') v = '';
+    if ((k === '.' && (/\./.test(v) || !v)) || v.length >= 6) { if (all) renderBlank(); return; }
+    v += k;
+  }
+  if (multi) bk.bufs[bk.slot] = v; else bk.buf = v;
+  bk.fail = false;
+  if (all) { renderBlank(); return; }
+  const sl = multi ? $h('hitoTask').querySelector('[data-hslot="' + bk.slot + '"]') : $h('hitoSlot');
+  if (sl) sl.textContent = v || '？';
+  $h('hitoTip').innerHTML = '';
+};
+const askSubmit = () => {
+  const a = askOf(), tip = t => { $h('hitoTip').innerHTML = '<span>' + hesc(t) + '</span>'; };
+  const more = hasHelp() ? '困ったら「少し助けて」を押してね。' : '';
+  if (bk.fs) {
+    // 空の欄があれば、正誤は出さずに、その欄を入れるように言う。ちがう欄があれば、どの欄かを伝える（答えは言わない）
+    const lab = (f, i) => f.label || '答えの' + (i + 1) + 'つ目';
+    const e = bk.fs.findIndex((f, i) => f.kind === 'num' ? !bk.fv[i].buf : !bk.fv[i].sel.size);
+    if (e >= 0) { tip(lab(bk.fs[e], e) + 'の答えを入れてね。'); return; }
+    const bad = bk.fs.map((f, i) => fieldOk(f, bk.fv[i]) ? -1 : i).filter(i => i >= 0);
+    if (!bad.length) { solved(); return; }
+    bad.forEach(i => { bk.fv[i].bad = true; });
+    bk.fail = true; run.wrong = true;
+    tip((bk.fs.length > 1 ? bad.map(i => '「' + lab(bk.fs[i], i) + '」').join('と') + 'を、' : '') + 'もう一度考えてみよう。' + more);
+    return;
+  }
+  if (a.kind === 'nums') {
+    if (bk.bufs.some(v => !v)) { tip('□をぜんぶうめてから「答える」を押してね。□を押すと、入れる所をえらべるよ。'); return; }
+    const got = bk.bufs.map(Number), want = a.a.map(Number);
+    if (got.every((v, i) => v === want[i])) { solved(); return; }
+    const k = got[0] / want[0];
+    if (a.ratio && k > 0 && got.every((v, i) => Math.abs(v - want[i] * k) < 1e-9)) { tip('比はあっているよ。もっとも簡単な整数の比にしよう。'); return; }
+  } else {
+    if (!bk.buf) { tip('下の数字で答えを入れてから「答える」を押してね。'); return; }
+    if (sameNum(bk.buf, a.a)) { solved(); return; }
+  }
+  bk.fail = true; run.wrong = true;
+  tip('もう一度考えてみよう。' + more);
+};
+const solved = () => {
+  const e = bk.e.item, b = e.blank;
+  run.done = true;
+  bk.doneTitle = e.fin ? e.fin.title : '';
+  // 正解したら、図は結果の画面の絵にする（自分で求めた答えまで入った図）
+  if (b.board || bk.last) bk.last = { x: bk.e, e, s: null, fin: e.fin, i: e.steps.length };
+  bk.phase = b.checks && b.checks.length ? 'checks' : 'done';
+  renderBlank();
+};
+// 1つもどる：ひとつ前の段を、もう一度自分で入れる（その段から先の数は図に残らない）
+// custom の段では、先にさしこむ部分の undo（小さな1手をもどす）を聞く。もどせたら描きなおすだけで、段はもどさない
+const goBack = () => {
+  const s = st(), it = cur(), cu = customPlug(it);
+  if (cu && typeof cu.undo === 'function') { let r = false; try { r = !!cu.undo(ctxOf(it)); } catch (e) {} if (r) { render(); return; } }
+  if (!s.n) return;
+  if (mode !== 'guided') bk.learned.pop();
+  clr(s); s.n--; render();
+};
+// もう一度：いまの小問の1段目から（さしこむ部分の途中も消す）
+const restart = () => {
+  const s = st(), a = list(), from = secStart(s.n);
+  a.slice(from).forEach(it => { if (it.s) s.help.delete(keyOf(it)); delete s.ps[it.e.id]; });
+  clr(s); s.n = from; render();
+};
+const zoom = detail => {
+  const it = mode === 'guided' || bk.phase === 'step' ? cur() : null; if (!it || !it.s && !it.fin) return;
+  const z = callPlug(it, 'zoom', ctxOf(it, 'zoom'), detail); if (!z) return;
+  if (!$h('hitoPop').hidden && popKind === 'zoom') { $h('hitoInfo').innerHTML = z.html; $h('hitoPopIn').scrollTop = 0; try { $h(detail ? 'hitoNear' : 'hitoWhole').focus({ preventScroll: true }); } catch (e) {} }
+  else modal(z.title || '図を大きく見る', z.html, 'zoom');
+};
+const showQ = () => {
+  if (mode === 'guided') {
+    const it = cur(), fig = callPlug(it, 'question', ctxOf(it, 'question')) || '';
+    modal(it.e.ref, '<p>' + hesc(it.e.q) + '</p>' + fig + '<p>ここでは一つずつ考えよう。わかったことは「ここまでの式」で見返せるよ。</p>', 'q');
+    return;
+  }
+  const e = bk.e.item, b = e.blank, bare = { x: bk.e, e, s: null, fin: null, i: 0, bare: true };
+  const fig = b.board ? callPlug(bare, 'board', ctxOf(bare, 'bare')) : '';
+  modal(e.ref, '<p>' + b.q.map(hesc).join('\n') + '</p>' + (b.refs.length ? '<p class="hitoRefQ">前の問い：' + b.refs.map(hesc).join('　') + '</p>' : '') + (fig ? '<div class="hitoFig">' + fig + '</div>' : ''), 'q');
+};
+const trail = () => {
+  // custom の段：さしこむ部分の trail(ctx) が HTML を返せば、それ（逆算の式の履歴など）
+  const it = mode === 'guided' || (bk && bk.phase === 'step') ? cur() : null, cu = customPlug(it);
+  if (cu && typeof cu.trail === 'function') { const h = callPlug(it, 'trail', ctxOf(it)); if (h != null) { modal(mode === 'guided' ? 'ここまでの式' : 'わかったこと', String(h), 'trail'); return; } }
+  if (mode === 'guided') { const s = st(); modal('ここまでの式', '<ol>' + list().slice(0, s.n).filter(y => y.s).map(y => '<li>' + hesc(noteOf(y)) + (s.help.has(keyOf(y)) ? '<small>（ヒントあり）</small>' : '') + '</li>').join('') + '</ol>', 'trail'); return; }
+  modal('わかったこと', '<ol>' + bk.learned.map(t => '<li>' + hesc(t) + '</li>').join('') + '</ol>', 'trail');
+};
+const nextHelp = () => { bk.hi = Math.min(bk.hi + 1, bk.e.item.blank.help.length - 1); };
+const onClick = ev => {
+  if (ev.target === $h('hitoPop')) { closePop(); return; }
+  const it = mode === 'guided' || (bk && bk.phase === 'step') ? cur() : null, x = it ? it.fin || it.s : null;
+  if (it && ev.target.closest('#hitoDraw') && !$h('hitoZoom').hidden) { zoom(it.i >= (it.e.tapNear || 0)); return; }
+  const hp = ev.target.closest('[data-hp]');
+  if (hp && root.contains(hp) && it) { callPlug(it, 'click', ctxOf(it), hp); return; }
+  const sl = ev.target.closest('[data-hslot]');
+  if (sl && bk && bk.phase === 'ask') { bk.slot = Number(sl.dataset.hslot) || 0; renderBlank(); return; }
+  // 欄の形：数の欄を押したら、そこへ入れる（描きなおさず、印だけ動かす）
+  const fsl = ev.target.closest('[data-hfs]');
+  if (fsl && bk && bk.fs && bk.phase === 'ask') {
+    bk.slot = Number(fsl.dataset.hfs) || 0;
+    $h('hitoTask').querySelectorAll('[data-hfs]').forEach(o => o.classList.toggle('isOn', bk.fs.length > 1 && Number(o.dataset.hfs) === bk.slot));
+    return;
+  }
+  const b = ev.target.closest('button'); if (!b || !root.contains(b)) return;
+  if (b.dataset.hgo != null) { topic = Number(b.dataset.hgo) || 0; if (!books[topic]) topic = 0; render(); return; }
+  if (b.dataset.hopt != null) { accept(Number(b.dataset.hopt)); return; }
+  // いくつか選ぶ段：押すたびに選ぶ・外す（描きなおさない。図も変えない）
+  if (b.dataset.hpk != null) {
+    const s = st(), i = Number(b.dataset.hpk); if (s.no.has(i)) return;
+    if (s.sel.has(i)) s.sel.delete(i); else s.sel.add(i);
+    b.setAttribute('aria-pressed', String(s.sel.has(i))); s.fail = false; $h('hitoTip').innerHTML = '';
+    return;
+  }
+  // 自分でやってみるの選ぶ欄：1つ選ぶ欄は選びなおし、いくつか選ぶ欄は押すたびに選ぶ・外す
+  if (b.dataset.hfc != null && bk && bk.fs && bk.phase === 'ask') {
+    const [fi, ci] = b.dataset.hfc.split('-').map(Number), f = bk.fs[fi], fv = bk.fv[fi]; if (!f) return;
+    if (f.kind === 'pick') fv.sel = new Set([ci]); else if (fv.sel.has(ci)) fv.sel.delete(ci); else fv.sel.add(ci);
+    fv.bad = false; bk.fail = false;
+    b.parentNode.querySelectorAll('[data-hfc]').forEach(o => o.setAttribute('aria-pressed', String(fv.sel.has(Number(o.dataset.hfc.split('-')[1])))));
+    $h('hitoTip').innerHTML = '';
+    return;
+  }
+  if (b.dataset.hkey != null) { keyIn(b.dataset.hkey); return; }
+  if (b.dataset.hchk != null && bk) { const k = Number(b.dataset.hchk); bk.checked[k] = !bk.checked[k]; renderBlank(); return; }
+  switch (b.id) {
+    case 'hitoX': close(); break;
+    case 'hitoZoom': case 'hitoWhole': zoom(false); break;
+    case 'hitoNear': zoom(true); break;
+    case 'hitoHint':
+      if (mode === 'guided') { if (it.fin) restart(); else { run.hint = true; hintFor(it); } }
+      else if (it && it.s) { run.hint = true; hintFor(it); }
+      else if (bk.phase === 'ask' || (it && it.resume)) { if (!hasHelp()) break; if (it && it.resume) nextHelp(); useHelp(); bk.phase = 'helpq'; renderBlank(); }
+      break;
+    case 'hitoLearn': if (x) { run.model = true; modal('この一歩のお手本', '<p>' + hesc(st().model || x.model || x.h) + '</p><div class="hitoReview">' + hesc(x.note) + '</div><p>とじたら、同じところを自分で入れてみよう。</p>', 'learn'); } break;
+    case 'hitoBack': goBack(); break;
+    case 'hitoNext':
+      if (mode !== 'guided') break;
+      { const s = st(); if (s.n < list().length - 1) { s.n++; clr(s); } else if (books.length > 1) topic = (topic + 1) % books.length; }
+      render(); break;
+    case 'hitoPicked':
+      if (!st().sel.size) { $h('hitoTip').innerHTML = '<span>えらんでから「これで決める」を押してね。</span>'; break; }
+      accept(null); break;
+    case 'hitoQ': showQ(); break;
+    case 'hitoTrail': trail(); break;
+    case 'hitoDel': keyIn('del'); break;
+    case 'hitoSlotNext': askKey('next'); break;
+    case 'hitoCheck':
+      if (it && it.s && it.s.kind === 'say') { const inp = $h('hitoSayIn'); accept(inp ? inp.value : ''); }
+      else keyIn('enter');
+      break;
+    case 'hitoClose': closePop(); break;
+    // 少し助けて：短い問い→（この所をくわしく）その部分だけ見本の細かさ→ここから自分で
+    case 'hitoSelf': nextHelp(); bk.phase = 'ask'; renderBlank(); break;
+    case 'hitoOther': nextHelp(); renderBlank(); break;
+    // この所をくわしく：その部分より前の段の正しい値を先に入れてから（図や表に、前の値が出るように）
+    case 'hitoMore': {
+      const hh = bk.e.item.blank.help[bk.hi], ss = bk.e.item.steps;
+      for (let i = 0; i < hh.from && i < ss.length; i++) for (const [k, v] of Object.entries(stepVal(ss[i]))) if (!(k in bk.vals)) bk.vals[k] = v;
+      bk.run = helpRun(hh); bk.phase = 'step'; renderBlank(); break;
+    }
+    // ここから自分で：教わった段で確かめた値は残す（表や図に値を書くさしこむ部分のため。ctx.vals）
+    case 'hitoResume': Object.assign(bk.vals, valsOf()); nextHelp(); bk.phase = 'ask'; bk.run = null; renderBlank(); break;
+    case 'hitoChecked': case 'hitoAsk': bk.phase = 'done'; renderBlank(); break;
+    case 'hitoBye': close(); break;
+    case 'hitoMemoB': memoSet(memoW.hidden); break;
+    case 'hitoMemoX': memoToAns(); break;
+  }
+};
+
+root = document.createElement('section');
+root.className = 'hitoV'; root.id = 'hitoView'; root.hidden = true;
+root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'ひとつずつ図で解く');
+root.innerHTML =
+  '<div class="hitoApp">' +
+    '<div class="hitoHead"><button type="button" class="hitoX" id="hitoX" aria-label="解き直しにもどる">×</button><h2 class="hitoH" id="hitoHd" tabindex="-1">ひとつずつ図で解く</h2><div class="hitoNav" id="hitoNav" role="group" aria-label="問題をえらぶ"></div></div>' +
+    '<div class="hitoMain">' +
+      '<section class="hitoBoard"><div class="hitoTitle"><b id="hitoRef"></b><div class="hitoReading"><button type="button" id="hitoZoom">図を拡大</button><button type="button" id="hitoQ">問題を読む</button></div></div>' +
+        '<h3 class="hitoGoal" id="hitoGoal"></h3><p class="hitoGiven" id="hitoGiven"></p><div class="hitoFig"><div id="hitoDraw"></div></div><div id="hitoLast" class="hitoPrev" aria-live="polite"></div><div class="hitoMemo" id="hitoMemo" hidden><div class="hitoMemoPaper" id="hitoMemoPaper"></div><div class="hitoMemoBar" id="hitoMemoBar"><button type="button" id="hitoMemoX" class="hitoMemoX" aria-label="計算スペースをとじて、答えを入れる">答えを<wbr>入れる</button></div></div></section>' +
+      '<section class="hitoWork"><div id="hitoStep" class="hitoStep"></div><div id="hitoTask" aria-live="polite"></div><div id="hitoTip" class="hitoTip" role="status"></div>' +
+        '<div class="hitoTool"><button type="button" id="hitoBack">１つもどる</button><button type="button" id="hitoTrail">ここまでの式</button><button type="button" id="hitoHint" class="hitoHintB">ヒント</button>' +
+          '<button type="button" id="hitoMemoB" class="hitoMemoB" hidden aria-pressed="false" aria-label="計算スペース。指で書ける紙を出す">計算<wbr>スペース</button></div>' +
+        '</section>' +
+    '</div>' +
+    '<div class="hitoFoot"><span id="hitoFootT">いっしょに解こう</span><span class="hitoFootN" id="hitoFootN"></span></div>' +
+  '</div>' +
+  '<div class="hitoPop" id="hitoPop" hidden role="dialog" aria-modal="true" aria-labelledby="hitoCap"><div class="hitoPopIn" id="hitoPopIn"><h3 class="hitoCap" id="hitoCap"></h3><div id="hitoInfo"></div><button type="button" class="hitoSubmit hitoClose" id="hitoClose">とじる</button></div></div>';
+document.body.appendChild(root);
+memoW = $h('hitoMemo'); memoB = $h('hitoMemoB');
+root.addEventListener('click', onClick);
+
+// 開く。opts = { id, mode: 'guided'|'help'|'self', from, onClose(result), items, plug, record }
+//   解き直しの回：open() / open({ id }) / open({ id, mode:'help' })（自力でもう一度の少し助けてから）。自分でやってみる（self）は本体の自力でもう一度なので false
+//   カードの問題：open({ id, from:'card', onClose })。mode がなければ、f（最後まで進めた日）より後の日は self、ほかは guided
+//   その場の問題：open({ items, plug, mode, record:true|false, onClose })。記録は record:true のときだけ（既定は書かない）
+// 開けないとき（ない id・描けない形・モードがちがう）は、何も変えずに false
+const selfDay = id => { const r = R().d[id]; return !!(r && r.f && r.f < today()); };
+const open = (opts = {}) => {
+  // その場の問題（items）は主データがなくても開ける（鍵を開ける前の計算の画面）。解き直し・カードは主データが要る
+  const p = prog(); if (!opts.items && (!p || !p.D)) return false;
+  // record を見るのは、その場の問題（items）のときだけ。解き直し・カードの問題はいつも書く（h を書かないと、その日の自力で卒業できてしまうため）
+  let rt = 'redo', ents = null, all = null, rc = true;
+  if (opts.items) {
+    const pl = plugs[opts.plug]; if (!pl || !Array.isArray(opts.items)) return false;
+    const file = plugFile(pl, opts.items);
+    ents = opts.items.filter(it => fitItem(it, pl)).map(item => ({ item, file, plug: pl, g: null }));
+    rt = 'items'; rc = opts.record === true;
+  } else {
+    all = entries(p);
+    if (opts.id && !all.some(x => x.item.id === opts.id)) { ents = cardEntries(p, opts.id); rt = 'card'; }
+    else if (!all.length) return false;
+  }
+  if (ents && !ents.length) return false;
+  const tgt = opts.id ? (ents || all).find(x => x.item.id === opts.id) || null : ents ? ents[0] : null;
+  if (opts.id && !tgt) return false;
+  let md = opts.mode || (rt === 'card' && tgt && tgt.item.blank && selfDay(tgt.item.id) ? 'self' : 'guided');
+  if (md === 'help' || md === 'self') {
+    const b = tgt && tgt.item.blank;
+    if (!b || (md === 'self' && rt === 'redo') || (md === 'help' && !(Array.isArray(b.help) && b.help.length))) return false;
+  } else if (md !== 'guided') return false;
+  // ここから先は、開くと決まったときだけ状態を変える
+  onClose = typeof opts.onClose === 'function' ? opts.onClose : null; recOn = rc; route = rt; from = String(opts.from || '');
+  foot = typeof opts.foot === 'string' || (opts.foot && typeof opts.foot === 'object') ? opts.foot : null;
+  run = { done: false, wrong: false, hint: false, model: false, help: false };
+  if (ents) {
+    // カード・その場の問題は、解き直しの回の進みとは別に持つ（閉じたら解き直しの回の進みにもどす）
+    if (!adhoc) adhoc = { books, states, topic, sig };
+    books = makeBooks(ents); states = books.map(fresh); topic = 0;
+  } else {
+    if (adhoc) { ({ books, states, topic, sig } = adhoc); adhoc = null; }
+    const t = today(), now = all.map(x => x.item.id).join(',');
+    // 主データ・出ている問題・日付が変わったら、作り直して最初から（途中はメモリだけなので、記録は変わらない）
+    if (now !== sig || t !== day) { sig = now; day = t; books = makeBooks(all); states = books.map(fresh); topic = 0; }
+  }
+  if (md === 'help' || md === 'self') {
+    mode = 'blank'; startBlank(tgt, md === 'help' ? 'helpq' : 'ask');
+    if (md === 'help') { bk.helped = true; run.help = true; if (recOn) markHelp(chainIds(tgt)); }
+  } else {
+    mode = 'guided'; bk = null;
+    // 入口から：その回の問題のまとまりへ（いまのまとまりがその回なら、そのまま。進みは消さない）
+    if (!opts.id && opts.group) {
+      const inG = bb => !!bb && bb.items.some(y => y.x.g && gkey(y.x.g) === opts.group), gj = books.findIndex(inG);
+      if (gj >= 0 && !inG(books[topic])) topic = gj;
+    }
+    const j = opts.id ? books.findIndex(bb => bb.items.some(y => y.e.id === opts.id)) : -1;
+    if (j >= 0) {
+      topic = j;
+      const s = states[j], at = books[j].items.findIndex(y => y.e.id === opts.id);
+      if (books[j].items[s.n].e.id !== opts.id) { clr(s); s.n = at; }
+    }
+  }
+  back = document.activeElement;
+  memoReset(); memoB.hidden = !(window.NekoMemo && typeof window.NekoMemo.attach === 'function');
+  root.hidden = false; render();
+  // 見出しに置く（×に置くと、キーボードの Enter で×が押されて閉じてしまう）
+  try { $h('hitoHd').focus({ preventScroll: true }); } catch (e) {}
+  return true;
+};
+const close = () => {
+  if (root.hidden) return;
+  closePop(); memoReset(); root.hidden = true;
+  if (adhoc) { ({ books, states, topic, sig } = adhoc); adhoc = null; }
+  mode = 'guided'; bk = null; recOn = true; route = 'redo'; foot = null;
+  // 開いた側へ結果を渡す：{ done（最後まで進んだ・答えが合った）, wrong（どこかで誤答）, hint（ヒント）, model（お手本）, help（少し助けて） }
+  const cb = onClose, res = Object.assign({}, run); onClose = null;
+  if (cb) { try { cb(res); } catch (e) {} return; }
+  const b = document.querySelector('#pRedo [data-hito]') || back;
+  try { if (b && document.contains(b)) b.focus({ preventScroll: true }); } catch (e) {}
+};
+// この問題を、いまの部品で最後まで開けるか（解き直しに出ている問題か、見えているカードの問題で、段と答えの形を全部受けられるときだけ true）。
+// ボタンを出す前に教科の側が聞く。形の判断は fitItem の1か所
+const can = id => {
+  try {
+    const p = prog(); if (!p || !p.D || !id) return false;
+    return entries(p).some(x => x.item.id === id) || cardEntries(p, id).length > 0;
+  } catch (e) { return false; }
+};
+// 解き直しの回の見分け（入口から開くとき、その回の問題の所へ）
+const gkey = g => [g.school, g.subject, g.year, g.round].join('|');
+// 解き直しのタブの入口（renderRedo が回の見出しのすぐ下に入れる）。手順データのない回・古いデータ・温存の年度・まだ描けない形だけの回では空。
+// 文は、さしこむ部分の entry（{ title, note }）があればそれ。なければ算数の文
+const entry = (g, D) => {
+  try {
+    if (!g || !D || !(Number(g.year) < 2026)) return '';
+    const p = prog(); if (!p) return '';
+    const found = entries(Object.assign({}, p, { D }), g); if (!found.length) return '';
+    const names = [];
+    for (const x of found) { const t = x.file.groups.find(t => t.id === x.item.group); const nm = t ? t.name : x.item.group; if (!names.includes(nm)) names.push(nm); }
+    const en = found[0].plug.entry || {}, title = en.title ? String(en.title) : 'ひとつずつ図で解く', note = en.note ? String(en.note) : '考えた数を図に書きこむ練習';
+    return '<button type="button" class="hitoGo" data-hito="1" data-hitog="' + hesc(gkey(g)) + '"><span class="hitoGoI">' + ICON + '</span><span><b>' + hesc(title) + '</b><small><span>' + hesc(names.join('・')) + '</span>　<span>' + hesc(note) + '</span></small></span></button>';
+  } catch (e) { return ''; }
+};
+{ const pr = $h('pRedo'); if (pr) pr.addEventListener('click', ev => { const b = ev.target.closest('[data-hito]'); if (b) open({ group: b.dataset.hitog || '' }); }); }
+// キー：この画面が出ているときだけ（数字・小数点・Backspace・Enter・Escape）
+// 開いているあいだは、うしろの画面にキーを渡さない（カードの1〜4・Esc などがうしろで動かないように）。Ctrl・⌘・Alt つきは渡す
+document.addEventListener('keydown', ev => {
+  if (root.hidden) return;
+  hitoKey(ev);
+  if (!(ev.ctrlKey || ev.metaKey || ev.altKey)) ev.stopImmediatePropagation();
+});
+const hitoKey = ev => {
+  if (!$h('hitoPop').hidden) { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopImmediatePropagation(); closePop(); } return; }
+  if (ev.key === 'Escape') { ev.preventDefault(); ev.stopImmediatePropagation(); close(); return; }
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (document.activeElement && document.activeElement.id === 'hitoSayIn') return;
+  const it = mode === 'guided' || (bk && bk.phase === 'step') ? cur() : null;
+  if (it && it.s && it.s.kind === 'custom') {
+    const pl = plugOf(it); let used = false;
+    if (pl && typeof pl.key === 'function') { try { used = !!pl.key(ctxOf(it), ev.key); } catch (e) {} }
+    if (used) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+    return;
+  }
+  const asking = !!(bk && mode !== 'guided' && bk.phase === 'ask');
+  if (!asking && (!it || !it.s || it.s.choices || it.s.kind === 'say')) return;
+  if (ev.key === 'Enter' && document.activeElement && root.contains(document.activeElement) && document.activeElement.matches('button:not([data-hkey]):not(#hitoCheck)')) return;
+  const k = ev.key === 'Enter' ? 'enter' : ev.key === 'Backspace' ? 'del' : ev.key;
+  if (/^[\d.]$/.test(k) || k === 'enter' || k === 'del') { ev.preventDefault(); ev.stopImmediatePropagation(); keyIn(k); }
+};
+
+/* ---------- 自力でもう一度（本体の r2v）へのつなぎ ----------
+   本体の openBlank が呼ぶ：r2(it) で答え方を変える（説明の確かめがある問題は、数だけで卒業しない）、r2Q(it, el) で問題文・無印の図・少し助けてを足す。
+   本体の blankInfo と openBlank は heldToday(id) を見て、助けを使った日はその問題を自力に出さない。正解・卒業・ﾊﾑｺｲﾝは本体のまま。 */
+// 自力でもう一度の問題文と図は、形を問わず（社会の blank.q も）。少し助けての行と開くのは、部品で最後まで開ける問題（fitItem）だけ
+const findLive = (id, loose) => { const p = prog(); if (!p || !p.D) return null; return entries(p, null, loose).find(x => x.item.id === id) || null; };
+const r2 = it => {
+  try {
+    const ent = it && findLive(it.id, true), b = ent && ent.item.blank; if (!b || !Array.isArray(b.r2pts) || !b.r2pts.length) return null;
+    const pts = b.r2pts.map(String); pts.long = true;
+    return { mode: 'self', pts };
+  } catch (e) { return null; }
+};
+let r2Id = '';
+const r2Q = (it, el) => {
+  r2Id = '';
+  try {
+    const ent = it && el && findLive(it.id, true), b = ent && ent.item.blank; if (!b || !Array.isArray(b.q) || !b.q.length) return;
+    r2Id = it.id;
+    const qp = el.querySelector('.r2q');
+    let h = b.q.map(hesc).join('<br>');
+    if ((b.refs || []).length) h += '<span class="hitoR2Ref">前の問い：' + b.refs.map(hesc).join('　') + '</span>';
+    if (b.board) {
+      const bare = { x: ent, e: ent.item, s: null, fin: null, i: 0, bare: true };
+      const c = { item: ent.item, step: null, fin: null, n: 0, view: 'bare', mode: 'blank', vals: {}, live: { key: '', text: '', wrong: false }, val: () => '？', fill: s => String(s == null ? '' : s), shared: ent.file.shared || {}, assisted: false, esc: hesc, blank: b, state: {} };
+      const fig = callPlug(bare, 'board', c);
+      if (fig) { h += '<span class="hitoR2Fig">' + fig + '</span>'; const fn = el.querySelector('.r2fig'); if (fn) fn.remove(); }
+    }
+    if (qp) qp.innerHTML = h;
+    if (Array.isArray(b.help) && b.help.length && fitItem(ent.item, ent.plug)) {
+      const row = document.createElement('div');
+      row.className = 'hitoR2Help'; row.id = 'hitoR2Help';
+      row.innerHTML = '<button type="button" data-hr2="ask">少し助けて</button>';
+      // 問題文と図のすぐ後ろ（本体の「メモか紙に…」の行の前）。下に送ると、見えている所の下の端で、その行に重なるため
+      const qa = el.querySelector('.r2q');
+      if (qa && qa.parentNode === el) el.insertBefore(row, qa.nextSibling); else el.appendChild(row);
+    }
+  } catch (e) {}
+};
+const r2Input = () => { const e = $h('r2EndDock'), j = $h('r2JudgeDock'); return !!(e && e.hidden && j && j.hidden); };
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('#hitoR2Help button'), row = $h('hitoR2Help'); if (!b || !row) return;
+  if (!r2Input() || !r2Id) { row.hidden = true; return; }
+  if (b.dataset.hr2 === 'ask') { row.classList.add('isAsk'); row.innerHTML = '<p>助けを使うと、きょうは練習になるよ（卒業は、あした以降の自力で）。</p><div><button type="button" data-hr2="no">自分で続ける</button><button type="button" data-hr2="go" class="isGo">少し助けて</button></div>'; if (row.scrollIntoView) row.scrollIntoView({ block: 'nearest' }); return; }
+  if (b.dataset.hr2 === 'no') { row.classList.remove('isAsk'); row.innerHTML = '<button type="button" data-hr2="ask">少し助けて</button>'; return; }
+  if (b.dataset.hr2 === 'go') {
+    const id = r2Id, ent = findLive(id); if (!ent) return;
+    // 先に印を付ける（閉じても読みなおしても、その日は自力に出ない）。本体の答えの記録は呼ばない
+    markHelp(chainIds(ent));
+    const q = $h('r2Quit'); if (q) q.click();
+    open({ id, mode: 'help', from: 'r2v' });
+  }
+});
+// 答えたあと（答え合わせ・おわり）は、少し助けてをしまう
+{ const v = $h('r2v'); if (v && typeof MutationObserver === 'function') new MutationObserver(() => { const row = $h('hitoR2Help'); if (row && !row.hidden && !r2Input()) row.hidden = true; }).observe(v, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); }
+
+window.NekoHojo = { can, register, open, close, entry, record, heldToday, helpUsedOn: helpOn, r2, r2Q, version: 3 };
+// さしこむ部分が先に読みこまれていたとき（待ち行列）
+{ const q = window.NekoHojoQ; window.NekoHojoQ = { push: p => register(p) }; if (Array.isArray(q)) q.forEach(register); }
+// 確かめるときだけ（手元のサーバーのとき）
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = () => {
+  const s = books.length || bk ? st() : null, it = s ? cur() : null;
+  return { open: !root.hidden, route, from, run: Object.assign({}, run), sel: s ? [...s.sel] : [], no: s ? [...s.no] : [], fv: bk && bk.fv ? bk.fv.map(v => v.buf || [...v.sel].join('+')) : null, helped: bk ? bk.helped : null, mode, phase: bk ? bk.phase : null, hi: bk ? bk.hi : null, topics: books.map(b => b.gid), topic, n: s ? s.n : null,
+    step: it ? (it.fin ? 'fin' : it.resume ? 'resume' : it.s.id) : null, ex: it ? it.e.id : bk ? bk.e.item.id : null,
+    buf: bk && mode !== 'guided' && bk.phase === 'ask' ? (bk.bufs ? bk.bufs.join(':') : bk.buf) : s ? s.buf : '', fail: s ? s.fail : false, hint: s ? s.hint : 0, pop: popKind, learned: bk ? bk.learned.length : 0 };
+};
+
+/* ---------- 算数のさしこむ部分（sansu-frames）：承認見本から作った図のかけらをつなぐ ----------
+   図は段ごとに前もって作ってある（その段までの正しい答えが入った絵）。いま入れている数の所（\u0001）だけ、入れた数か「？」にする。 */
+{
+  const frame = (fr, idx, live) => { let o = ''; for (const i of idx || []) o += fr[i] || ''; return o.replace(/\u0001/g, live); };
+  const liveOf = c => c.live && c.live.text && !c.live.wrong ? hesc(c.live.text) : '？';
+  const zcOf = c => { const z = c.shared && c.shared.zoom; return z && c.item ? z[c.item.group] || null : null; };
+  register({
+    name: 'sansu-frames', subject: '算数',
+    board(c) {
+      const fr = c.shared.frags || [], e = c.item;
+      if (c.view === 'bare') { const b = c.blank && c.blank.board; return b ? '<svg role="img" aria-label="' + hesc(b.label) + '" viewBox="' + hesc(b.vb) + '" preserveAspectRatio="xMidYMid meet">' + frame(fr, b.f, '？') + '</svg>' : ''; }
+      const x = c.fin || c.step; if (!x) return '';
+      return '<svg role="img" aria-label="' + hesc(e.label) + '" viewBox="' + hesc(x.tall && e.vbTall ? e.vbTall : e.vb) + '" preserveAspectRatio="xMidYMid meet">' + frame(fr, x.f, liveOf(c)) + '</svg>';
+    },
+    zoomOf(c) { const zc = zcOf(c), x = c.fin || c.step; return zc && x && x.zw ? zc : null; },
+    zoom(c, detail) {
+      const zc = zcOf(c), x = c.fin || c.step; if (!zc || !x || !x.zw) return null;
+      const fr = c.shared.frags || [];
+      return { title: '図を大きく見る', html: '<div class="hitoZNav"><button type="button" id="hitoWhole" aria-pressed="' + !detail + '">' + hesc(zc.whole) + '</button><button type="button" id="hitoNear" aria-pressed="' + detail + '">' + hesc(zc.near) + '</button></div>' +
+        '<svg class="hitoSq" role="img" aria-label="' + hesc(detail ? zc.nearLabel : zc.wholeLabel) + '" viewBox="' + hesc(detail ? zc.vbNear : zc.vbWhole) + '">' + frame(fr, detail ? x.zn : x.zw, liveOf(c)) + '</svg><p>' + hesc(detail ? zc.nearCap : zc.wholeCap) + '</p>' };
+    },
+    question(c) {
+      const zc = zcOf(c), x = c.fin || c.step; if (!zc || !x || !x.zw) return '';
+      return '<div class="hitoFig"><svg class="hitoSq" role="img" aria-label="' + hesc(zc.wholeLabel) + '" viewBox="' + hesc(zc.vbWhole) + '">' + frame(c.shared.frags || [], x.zw, liveOf(c)) + '</svg></div>';
+    }
+  });
+}
+}
+</script>
+<script id="gyakuJs">
+// ---------- 一歩ずつ逆算（gyakuJs）：逆算の式を、本人が一つ計算するたびに書き換える。補助輪の共通部品（NekoHojo）にさしこむ部分 ----------
+// ・外側の画面・ヒント→お手本・1つもどる・ここまで・キーの受け取り・練習の記録は、共通部品がする。ここは式と答える所と判定だけ。
+// ・計算は本体の Calc（本体の1行 window.__nekoGy が渡す）を使う。ここには問題を作る機能も、別の計算機能も置かない。
+// ・式は、計算の画面では問題の p.text（エンジンの検査用の文字列）から、解き直しでは要約の「…＝…」から組み立てる。
+//   どちらも、組み立てた式を最後まで解いて、元の答えと同じになるときだけ「一歩ずつ」を出す（古いデータに別の手順を当てない）。
+// ・数は分数のまま正確に持ち、見せるときだけ小数・帯分数にする。本人が入れた形（小数・分数）で式に残す。
+// ・端末への保存・通信・ﾊﾑｺｲﾝは扱わない。計算の画面では、本人が一歩目に答えたら、その問題を1回目の正解に数えない（csess.tries を1にする）。
+(() => {
+  'use strict';
+  const hook = () => (window.__nekoGy && window.__nekoGy.Calc ? window.__nekoGy : null);
+  let C = null;
+  const $g = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---- 式の木：{k:'num', v:{n,d}, show:'int'|'dec'|'frac'|'mixed'|'imp', txt} / {k:'hole'} / {k:'op', op, a, b} ----
+  const N = (op, a, b) => ({ k: 'op', op, a, b });
+  const leaf = (v, show, txt) => ({ k: 'num', v, show, txt });
+  const holeIn = t => t.k === 'hole' || (t.k === 'op' && (holeIn(t.a) || holeIn(t.b)));
+  const holes = t => (t.k === 'hole' ? 1 : t.k === 'op' ? holes(t.a) + holes(t.b) : 0);
+  const ops = t => (t.k === 'op' ? 1 + ops(t.a) + ops(t.b) : 0);
+  const PREC = { '+': 1, '-': 1, '*': 2, '/': 2 };
+  const SYM = { '+': '＋', '-': '−', '*': '×', '/': '÷' };
+  const INV = { '+': '-', '-': '+', '*': '/', '/': '*' };
+  const par = (t, p, right) => t.k === 'op' && (PREC[t.op] < PREC[p] || (right && PREC[t.op] === PREC[p] && (p === '-' || p === '/')));
+  const isTerm = v => { let d = v.d; while (d % 2 === 0) d /= 2; while (d % 5 === 0) d /= 5; return d === 1; };
+  const decS = v => { // 有限小数の文字列
+    let k = 0; while (k < 12 && Math.pow(10, k) % v.d !== 0) k++;
+    const s = String(v.n * (Math.pow(10, k) / v.d)).padStart(k + 1, '0');
+    return k ? (s.slice(0, s.length - k) + '.' + s.slice(s.length - k)).replace(/\.?0+$/, '') : s;
+  };
+  const pow10 = k => Math.pow(10, k);
+  const run = (a, c, b) => { const r = ({ '+': C.add, '-': C.sub, '*': C.mul, '/': C.div })[c](a.v, b.v); return r && r.n > 0 ? r : null; };
+
+  // ---- 読み取り ----
+  const parse = s => {
+    let i = 0;
+    const num = () => {
+      const r = s.slice(i);
+      let m = /^\[(?:(\d+),)?(\d+)\|(\d+)\]/.exec(r);
+      if (m) {
+        i += m[0].length;
+        const d = +m[3], n = +m[2];
+        if (!d) throw 0;
+        if (m[1] != null) { if (n >= d || !n) throw 0; return leaf(C.add(C.F(+m[1]), C.F(n, d)), 'mixed'); }
+        const v = C.F(n, d);
+        return leaf(v, v.d === 1 ? 'int' : n > d ? 'imp' : 'frac');
+      }
+      m = /^\d+(?:\.\d+)?/.exec(r);
+      if (!m) throw 0;
+      i += m[0].length;
+      return m[0].includes('.') ? leaf(C.decF(m[0]), 'dec', m[0]) : leaf(C.F(+m[0]), 'int');
+    };
+    const factor = () => {
+      if (s[i] === '(') { i++; const e = expr(); if (s[i] !== ')') throw 0; i++; return e; }
+      if (s[i] === 'X') { i++; return { k: 'hole' }; }
+      return num();
+    };
+    const term = () => { let a = factor(); while (s[i] === '*' || s[i] === '/') { const o = s[i++]; a = N(o, a, factor()); } return a; };
+    const expr = () => { let a = term(); while (s[i] === '+' || s[i] === '-') { const o = s[i++]; a = N(o, a, term()); } return a; };
+    const t = expr();
+    if (i !== s.length) throw 0;
+    return t;
+  };
+  const tryParse = s => { try { return parse(s); } catch (e) { return null; } };
+  // 要約の文（全角の記号・□・「4分の3」「2と4分の3」）を、読み取りの形にする
+  const normText = s => String(s || '')
+    .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[．]/g, '.').replace(/[\s　]+/g, '')
+    .replace(/(\d+)と(\d+)分の(\d+)/g, '[$1,$3|$2]').replace(/(\d+)分の(\d+)/g, '[$2|$1]').replace(/(\d+)と(\d+)[\/／](\d+)/g, '[$1,$2|$3]').replace(/(\d+)[\/／](\d+)/g, '[$1|$2]')
+    .replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[□☐]/g, 'X').replace(/[×✕]/g, '*').replace(/÷/g, '/').replace(/[＋]/g, '+').replace(/[－−‐]/g, '-').replace(/[＝]/g, '=');
+
+  // ---- 書き換えの決まり（□を含むまとまり A、わかっている数 K、右の数 V）----
+  // A−K＝V なら A＝V＋K、K−A＝V なら A＝K−V。A÷K＝V なら A＝V×K、K÷A＝V なら A＝K÷V。たし算・かけ算は V−K・V÷K
+  const ready = t => (t.k !== 'op' ? [] : t.a.k === 'num' && t.b.k === 'num' ? [t] : ready(t.a).concat(ready(t.b)));
+  const replace = (t, n, w) => (t === n ? w : t.k === 'op' ? N(t.op, replace(t.a, n, w), replace(t.b, n, w)) : t);
+  const getPath = t => (t.k !== 'op' ? [] : [t].concat(getPath(holeIn(t.a) ? t.a : t.b)));
+  const invert = (t, rhs) => {
+    const left = holeIn(t.a), K = left ? t.b : t.a, c = t.op;
+    if (c === '+' || c === '*') return [rhs, INV[c], K];
+    if (!left) return [K, c, rhs];
+    return [rhs, INV[c], K];
+  };
+  const calcOf = (z, t) => { const known = !holeIn(t), [a, c, b] = known ? [t.a, t.op, t.b] : invert(t, z.rhs); return { a, c, b, v: run(a, c, b), known }; };
+  const applyStep = (z, t, out) => (holeIn(t) ? { tree: holeIn(t.a) ? t.a : t.b, rhs: out } : { tree: replace(z.tree, t, out), rhs: z.rhs });
+  // 計算した値の見せ方（本人が入れる前の、お手本・検算用）：小数どうしは小数、分数がまじれば分数
+  const autoNode = (v, a, b) => {
+    if (v.d === 1) return leaf(v, 'int');
+    const fr = [a, b].some(t => t && t.show !== 'dec' && t.show !== 'int');
+    if (!fr && [a, b].some(t => t && t.show === 'dec') && isTerm(v)) return leaf(v, 'dec', decS(v));
+    return leaf(v, 'frac');
+  };
+  // 本人が入れた形で残す（raw は読み取りの形：「2と3/4」「11/4」「2.75」）
+  const inputNode = (raw, v) => {
+    if (v.d === 1) return leaf(v, 'int');
+    if (/^\d*\.\d+$/.test(raw)) return leaf(v, 'dec', decS(v));
+    if (/と/.test(raw)) return leaf(v, 'mixed');
+    return leaf(v, v.n > v.d ? 'imp' : 'frac');
+  };
+  // 式として使えるかを、最後まで解いて確かめる。□の答え（分数）か null
+  const solveAll = (tree, rhs) => {
+    let z = { tree, rhs }, g = 0;
+    while (z.tree.k === 'op' && g++ < 40) {
+      const t = ready(z.tree)[0] || z.tree, c = calcOf(z, t);
+      if (!c.v || c.v.d > 100000) return null;
+      z = applyStep(z, t, autoNode(c.v, c.a, c.b));
+    }
+    return z.tree.k === 'hole' ? z.rhs.v : null;
+  };
+  const makeProblem = (tree, rhs, ans) => {
+    if (!tree || !rhs || rhs.k !== 'num' || holes(tree) !== 1 || tree.k !== 'op' || ops(tree) > 12) return null;
+    const x = solveAll(tree, rhs);
+    if (!x || (ans && !C.same(x, ans))) return null;
+    return { tree, rhs, ans: x, total: ops(tree) };
+  };
+  const probCache = new WeakMap();
+  // 計算の画面の問題（Calc.genGyakusan が作った p）
+  const probOfCalc = p => {
+    if (!p || typeof p !== 'object' || p.kind !== 'gyaku' || typeof p.text !== 'string' || !p.ans) return null;
+    if (probCache.has(p)) return probCache.get(p);
+    const h = hook(); if (!h) return null; C = h.Calc;
+    const k = p.text.indexOf('='), P = k > 0 ? makeProblem(tryParse(p.text.slice(0, k)), tryParse(p.text.slice(k + 1)), p.ans) : null;
+    probCache.set(p, P);
+    return P;
+  };
+  // 解き直しの問題（要約に「…＝…」があり、答えが数のもの）
+  const probOfItem = it => {
+    if (!it || typeof it !== 'object') return null;
+    if (probCache.has(it)) return probCache.get(it);
+    const h = hook(); if (!h) return null; C = h.Calc;
+    let P = null;
+    const ans = C.parse(String(it.answer == null ? '' : it.answer).trim());
+    const t = normText(it.summary || (it.card && it.card.q) || '');
+    for (let k = t.indexOf('='); ans && k > 0 && !P; k = t.indexOf('=', k + 1)) {
+      const L = /[0-9X().+\-*\/\[\]|,]+$/.exec(t.slice(0, k)), R = /^[0-9.\[\]|,]+/.exec(t.slice(k + 1));
+      if (L && R && L[0].includes('X')) P = makeProblem(tryParse(L[0].replace(/^[)+\-*\/]+/, '')), tryParse(R[0]), ans.v);
+    }
+    probCache.set(it, P);
+    return P;
+  };
+
+  // ---- 見せ方（HTML）----
+  const nmH = x => '<span class="nm">' + x + '</span>';
+  const opH = c => '<b class="op">' + (SYM[c] || c) + '</b>';
+  const EQ = '<b class="op">＝</b>';
+  const SQ = '<span class="sq" role="img" aria-label="しかく">□</span>';
+  const leafH = t => {
+    if (t.k === 'hole') return SQ;
+    const v = t.v;
+    if (t.show === 'dec') return nmH(t.txt);
+    if (v.d === 1) return nmH(v.n);
+    if (t.show === 'imp') return nmH(C.frH(v.n, v.d));
+    return C.valH(v);
+  };
+  const valT = v => { if (v.d === 1) return String(v.n); const w = Math.floor(v.n / v.d), r = v.n - w * v.d; return (w ? w + 'と' : '') + v.d + '分の' + r; };
+  const leafT = t => (t.k === 'hole' ? '□' : t.show === 'dec' ? t.txt : t.show === 'imp' ? t.v.d + '分の' + t.v.n : valT(t.v));
+  const PAO = '<span class="pa">(</span>', PAC = '<span class="pa">)</span>';
+  // focus：黄色にするところ（□があるときは、もどす計算の記号と数だけ）。fresh：いま書きこんだ数（緑）
+  const fH = (t, focus, fresh) => {
+    const walk = (u, l, r) => {
+      if (u.k !== 'op') { let h = leafH(u); if (fresh && u === fresh) h = '<span class="gyFr">' + h + '</span>'; return l || r ? '<span class="gyNw">' + l + h + r + '</span>' : h; }
+      // 外側のかっこ（L・R）は、いちばん左・右の数にくっつけて折り返さない。ただし黄色の印の所では、印の外に出す（印の中は、その計算と自分のかっこだけ）
+      const kid = (c, L, R, own) => {
+        if (focus && c === focus && c.k === 'op' && (L || R)) return '<span class="gyNw">' + L + walk(c, own ? PAO : '', own ? PAC : '') + R + '</span>';
+        return walk(c, L + (own ? PAO : ''), (own ? PAC : '') + R);
+      };
+      const a = kid(u.a, l, '', par(u.a, u.op, false));
+      const b = kid(u.b, '', r, par(u.b, u.op, true));
+      const s = opH(u.op), glue = PREC[u.op] === 2 && u.a.k !== 'op' && u.b.k !== 'op';   // 3.75×2.4 のような数どうしのかけ算・わり算は、途中で折り返さない
+      if (focus && u === focus) {
+        if (!holeIn(u)) return '<mark class="gyMk' + (glue ? ' gyNw' : '') + '">' + a + s + b + '</mark>';
+        return holeIn(u.a) ? a + '<mark class="gyMk' + (u.b.k !== 'op' ? ' gyNw' : '') + '">' + s + b + '</mark>' : '<mark class="gyMk' + (u.a.k !== 'op' ? ' gyNw' : '') + '">' + a + s + '</mark>' + b;
+      }
+      if (glue) return '<span class="gyNw">' + a + s + b + '</span>';
+      return u.b.k !== 'op' ? a + '<span class="gyNw">' + s + b + '</span>' : a + s + b;   // 記号と、すぐ右の数のあいだでは折り返さない（行の終わりに「＋」だけ残さない）
+    };
+    return walk(t, '', '');
+  };
+  const fT = t => { const w = (u, l, r) => { if (u.k !== 'op') return l + leafT(u) + r; const a = par(u.a, u.op, false) ? w(u.a, l + '(', ')') : w(u.a, l, ''), b = par(u.b, u.op, true) ? w(u.b, '(', ')' + r) : w(u.b, '', r); return a + SYM[u.op] + b; }; return w(t, '', ''); };
+  const eqH = (t, rhs, focus, fresh) => fH(t, focus, fresh) + '<span class="gyNw">' + EQ + (fresh && rhs === fresh ? '<span class="gyFr">' + leafH(rhs) + '</span>' : leafH(rhs)) + '</span>';
+  const eqT = (t, rhs) => fT(t) + '＝' + leafT(rhs);
+  const mathH = h => '<div class="gyEq">' + h + '</div>';
+  const mH = (x, c, y) => '<span class="gyNw">' + nmH(x) + opH(c) + nmH(y) + '</span>';
+  const fracH = v => (v.d === 1 ? nmH(v.n) : nmH(C.frH(v.n, v.d)));
+  const ansH = (v, dec) => (v.d === 1 ? nmH(v.n) : dec && isTerm(v) ? nmH(decS(v)) : C.valH(v));
+  const phraseH = t => (holeIn(t.a) ? opH(t.op) + leafH(t.b) : leafH(t.a) + opH(t.op) + '<span class="gyHz">（　）</span>');
+  const phraseT = t => (holeIn(t.a) ? SYM[t.op] + leafT(t.b) : leafT(t.a) + SYM[t.op] + '（　）');
+
+  // ---- 小さく分ける：いまの計算の中だけを、短い問いにする ----
+  const places = t => (t.show === 'dec' ? (String(t.txt).split('.')[1] || '').length : 0);
+  const decLike = t => t.show === 'dec' || t.show === 'int';
+  const unitS = k => (k === 0 ? '1' : '0.' + '0'.repeat(k - 1) + '1');
+  const tS = t => (t.show === 'dec' ? t.txt : String(t.v.n));
+  const vS = v => (v.d === 1 ? String(v.n) : decS(v));
+  const intOf = (v, k) => v.n * pow10(k) / v.d;
+  const cntHint = (t, k) => { const p = places(t); if (p < k) return tS(t) + 'は' + (p ? t.txt + '0'.repeat(k - p) : t.v.n + '.' + '0'.repeat(k)) + 'とも書けるよ。'; return ['', '0.1が10こで1だよ。', '0.01が10こで0.1だよ。', '0.001が10こで0.01だよ。'][k] || '小数点をとって数えよう。'; };
+  const ptHint = (a, b) => { const pa = places(a), pb = places(b); if (pa && pb) return pa === pb ? tS(a) + 'も' + tS(b) + 'も、小数点の右に' + pa + 'けたずつあるよ。' : tS(a) + 'は小数点の右に' + pa + 'けた、' + tS(b) + 'は' + pb + 'けたあるよ。'; const t = pa ? a : b; return tS(t) + 'は、小数点の右に' + (pa || pb) + 'けたあるよ。'; };
+  const P = (q, ans, hint, o) => Object.assign({ q, ans, hint }, o || {});   // o.d：答えたあとに残す形、o.fr：分数で答える問い
+  const mulParts = (x, y) => { // 整数どうしのかけ算を、位ごとに分ける（41×12 → 41×10、41×2、たす）
+    const terms = n => String(n).split('').map((ch, i, s) => +ch * pow10(s.length - 1 - i)).filter(Boolean);
+    if (terms(y).length < 2 && terms(x).length >= 2) [x, y] = [y, x];
+    const ts = terms(y);
+    if (ts.length < 2) return [P(mH(x, '*', y), C.F(x * y), x >= 10 && y >= 10 ? '筆算のように、位ごとに考えよう。' : x + 'の' + y + '倍だよ。')];
+    const out = ts.map(t => { const z = String(t), dg = +z[0], zeros = z.length - 1; return P(mH(x, '*', t), C.F(x * t), zeros ? (dg === 1 ? x + 'を' + pow10(zeros) + '倍しよう。' : x + '×' + dg + 'を' + pow10(zeros) + '倍しよう。') : dg === 1 ? x + 'の1倍は、そのままだよ。' : x + 'を' + dg + 'つたそう。'); });
+    out.push(P('<span class="gyNw">' + ts.map(t => nmH(x * t)).join(opH('+')) + '</span>', C.F(x * y), x + '×' + y + 'は、' + ts.map(t => x + '×' + t).join('と') + 'をたすよ。'));
+    return out;
+  };
+  const decParts = ({ a, c, b, v }) => {
+    const pa = places(a), pb = places(b);
+    if (c === '+' || c === '-') {
+      const k = Math.max(pa, pb); if (!k) return null;
+      const u = unitS(k), X = intOf(a.v, k), Y = intOf(b.v, k), R = c === '+' ? X + Y : X - Y;
+      return { parts: [P(tS(a) + 'は' + u + 'が何こ？', C.F(X), cntHint(a, k), { d: tS(a) + 'は' + u + 'が' + X + 'こ' }), P(tS(b) + 'は' + u + 'が何こ？', C.F(Y), cntHint(b, k), { d: tS(b) + 'は' + u + 'が' + Y + 'こ' }),
+        P(mH(X, c, Y), C.F(R), c === '+' ? X + 'と' + Y + 'をたそう。' : X + 'から' + Y + 'をひこう。')], end: u + 'が' + R + 'こだね。' };
+    }
+    if (c === '*') {
+      const k = pa + pb, ia = intOf(a.v, pa), ib = intOf(b.v, pb);
+      const iS = pa === 0 ? a : pb === 0 ? b : null, dS = iS === a ? b : a;
+      if (iS && k > 0 && iS.v.n >= 2 && iS.v.n < 10) { // 小数×1けたの整数：整数のところと小数のところに分ける（5.6×3 → 5×3 と 0.6×3）
+        const K = iS.v.n, w = Math.floor(dS.v.n / dS.v.d), f = C.sub(dS.v, C.F(w));
+        if (w > 0 && f.n > 0) {
+          const fs = decS(f), pf = fs.split('.')[1].length, fk = C.mul(f, C.F(K));
+          return { parts: [P(mH(w, '*', K), C.F(w * K), w + 'を' + K + 'つたそう。'), P(mH(fs, '*', K), fk, unitS(pf) + 'が' + intOf(f, pf) + 'こ。それが' + K + '組だね。')], end: (w * K) + 'と' + vS(fk) + 'を合わせよう。' };
+        }
+      }
+      if (k === 0 && (ia < 10 || ib < 10)) return null;
+      const parts = mulParts(ia, ib);
+      if (k > 0) parts.push(P('小数点を左に何けたもどす？', C.F(k), ptHint(a, b), { d: '小数点を左へ' + k + 'けた' }));
+      return { parts, end: k > 0 ? (ia * ib) + 'の小数点を左へ' + k + 'けた。' : null };
+    }
+    // わり算：わる数が小数なら両方を同じだけ大きくする。わられる数が小数なら、0.1・0.01がいくつかで数える
+    const parts = [];
+    let A = a.v, B = b.v;
+    if (pb > 0) {
+      const s = pow10(pb);
+      parts.push(P('わる数を整数にするには、両方を何倍する？', C.F(s), tS(b) + 'の小数点を右へ' + pb + 'けた動かすと、整数になるよ。', { d: '両方を' + s + '倍' }));
+      A = C.mul(A, C.F(s)); B = C.mul(B, C.F(s));
+    }
+    if (B.d !== 1 || !isTerm(A)) return null;
+    const pA = A.d === 1 ? 0 : decS(A).split('.')[1].length;
+    let m = pA; while (m <= pA + 3 && intOf(A, m) % B.n !== 0) m++;
+    if (m > pA + 3) return null;
+    const AA = intOf(A, m), R = AA / B.n;
+    if (m === 0) { if (!pb) return null; parts.push(P(mH(vS(A), '/', B.n), C.F(R), vS(A) + 'を' + B.n + 'でわろう。')); return { parts, end: 'わる数とわられる数を同じだけ大きくしても、答えは同じだよ。' }; }
+    parts.push(P(vS(A) + 'は' + unitS(m) + 'が何こ？', C.F(AA), cntHint(A.d === 1 ? leaf(A, 'int') : leaf(A, 'dec', decS(A)), m), { d: vS(A) + 'は' + unitS(m) + 'が' + AA + 'こ' }));
+    parts.push(P(mH(AA, '/', B.n), C.F(R), unitS(m) + 'が' + AA + 'こあるね。' + B.n + '人で分けよう。'));
+    return { parts, end: unitS(m) + 'が' + R + 'こだね。' };
+  };
+  const fracParts = ({ a, c, b }) => {
+    const parts = [], A = a.v, B = b.v;
+    for (const t of [a, b]) {
+      if (t.show === 'dec' && t.v.d !== 1) { const k = places(t); parts.push(P(t.txt + 'を分数にすると？', t.v, t.txt + 'は' + pow10(k) + '分の' + intOf(t.v, k) + '。約分しよう。', { fr: true, d: '<span class="gyNw">' + nmH(t.txt) + EQ + fracH(t.v) + '</span>' })); }
+      else if (t.show === 'mixed') { const w = Math.floor(t.v.n / t.v.d), r = t.v.n - w * t.v.d; parts.push(P('<span class="gyNw">' + leafH(t) + EQ + nmH(C.frH('？', t.v.d)) + '</span>', C.F(t.v.n), w + '×' + t.v.d + '＋' + r + 'で、分子を出そう。', { d: '<span class="gyNw">' + leafH(t) + EQ + nmH(C.frH(t.v.n, t.v.d)) + '</span>' })); }
+    }
+    const at = parts.length;   // 分数に直す問いが終わるまで、直した形（79/6 など）を上の行に出さない
+    if (c === '+' || c === '-') {
+      const d = A.d / C.gcd(A.d, B.d) * B.d, x = A.n * d / A.d, y = B.n * d / B.d, r = c === '+' ? x + y : x - y;
+      if (A.d !== B.d) parts.push(P('いちばん小さい共通の分母は？', C.F(d), '分母の' + A.d + 'と' + B.d + 'の最小公倍数を探そう。', { d: '共通の分母は' + d }));
+      if (A.d !== d) parts.push(P('<span class="gyNw">' + fracH(A) + EQ + nmH(C.frH('？', d)) + '</span>', C.F(x), '分母を' + (d / A.d) + '倍したね。分子も同じだけかけよう。', { d: '<span class="gyNw">' + fracH(A) + EQ + nmH(C.frH(x, d)) + '</span>' }));
+      if (B.d !== d) parts.push(P('<span class="gyNw">' + fracH(B) + EQ + nmH(C.frH('？', d)) + '</span>', C.F(y), '分母を' + (d / B.d) + '倍したね。分子も同じだけかけよう。', { d: '<span class="gyNw">' + fracH(B) + EQ + nmH(C.frH(y, d)) + '</span>' }));
+      parts.push(P('分子は' + mH(x, c, y), C.F(r), '分母は' + d + 'のままで、分子だけ計算しよう。'));
+      return { parts, at, start: '<span class="gyNw">' + fracH(A) + opH(c) + fracH(B) + '</span>', end: '分母は' + d + '、分子は' + r + '。約分できたら約分しよう。' };
+    }
+    let R = B;
+    if (c === '/') {
+      parts.push(P('わる数をひっくり返したときの分母は？', C.F(B.n), '分子の数が、新しい分母になるよ。', { d: '分母は' + B.n }));
+      parts.push(P('ひっくり返したときの分子は？', C.F(B.d), '分母の数が、新しい分子になるよ。', { d: '分子は' + B.d }));
+      R = C.F(B.d, B.n);
+    }
+    const p = A.d * R.d, q = A.n * R.n;
+    parts.push(P('分母は' + mH(A.d, '*', R.d), C.F(p), 'まず分母どうしをかけてみよう。'));
+    parts.push(P('分子は' + mH(A.n, '*', R.n), C.F(q), '分子どうしをかけてみよう。'));
+    return { parts, at, start: '<span class="gyNw">' + fracH(A) + opH(c) + fracH(B) + '</span>', product: c === '/' ? '<span class="gyNw">' + fracH(A) + opH('*') + fracH(R) + '</span>' : '', end: '分母は' + p + '、分子は' + q + '。約分できたら約分しよう。' };
+  };
+  const smallOf = cl => { if (!cl || !cl.v) return null; const fr = [cl.a, cl.b].some(t => !decLike(t)) || !isTerm(cl.v); const z = fr ? fracParts(cl) : decParts(cl); return z && z.parts.length ? z : null; };
+
+  // ---- 共通部品（補助輪の共通部品 NekoHojo）にさしこむ部分 ----
+  // 外側の画面は共通部品の #hitoView だけ。ここは「式（board）」「答える所（work）」「判定（judge）」と段の文を返す。
+  // 段の並びは問題で決まる：数だけの計算1つにつき「どこ→計算」の2段、□までの計算1つにつき「最後の計算→もどす式→計算」の3段。
+  // 先に計算できるところが2つ以上あるときは、本人が選んだ順で式を作り直す（段の数は変わらない）。
+  // 段の文（q・h・model・note）は、共通部品が読むたびにその場で作る（本人の選び方で変わるため）。
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const errs = [];   // 試験用：さしこむ部分の中で起きたエラー（共通部品は飲みこむので、ここに残す）
+  const guard = (name, f, dflt) => { try { return f(); } catch (e) { if (LOCAL) errs.push(name + '：' + (e && e.message)); return dflt; } };
+  const gs = new WeakMap();   // 問題（共通部品に渡す item）→ この問題の進み具合
+  const kindsOf = Pb => { const nU = getPath(Pb.tree).length, nW = Pb.total - nU, k = []; for (let i = 0; i < nW; i++) k.push('where', 'calc'); for (let i = 0; i < nU; i++) k.push('last', 'inv', 'calc'); return k; };
+  // n 段目に入る前の式（0 から本人の選びと入れた形で作り直す。1つもどると n が減るので、そのまま合う）
+  const stateAt = (G, n) => {
+    let z = { tree: G.P.tree, rhs: G.P.rhs, focus: null, fresh: null, trail: [] };
+    for (let k = 0; k < n && k < G.kinds.length; k++) {
+      const kd = G.kinds[k];
+      if (kd === 'where') { const rs = ready(z.tree); z = Object.assign({}, z, { focus: rs[G.acts[k] || 0] || rs[0], fresh: null }); }
+      else if (kd === 'last') z = Object.assign({}, z, { focus: z.tree, fresh: null });
+      else if (kd === 'calc') {
+        const cl = calcOf(z, z.focus), raw = G.raw[k], out = raw ? inputNode(raw, cl.v) : autoNode(cl.v, cl.a, cl.b), w = applyStep(z, z.focus, out);
+        z = { tree: w.tree, rhs: w.rhs, focus: null, fresh: out, trail: z.trail.concat({ calc: N(cl.c, cl.a, cl.b), out, known: cl.known, focus: z.focus, tree: w.tree, rhs: w.rhs }) };
+      }
+    }
+    return z;
+  };
+  const optionsAt = (z, kd) => {
+    const out = [], push = (h, ok, act) => { if (!out.find(o => o.h === h)) out.push({ h, ok, act }); };
+    if (kd === 'where') {
+      const list = ready(z.tree);
+      list.forEach((u, i) => push(fH(u), true, i));
+      const path = getPath(z.tree), inner = path[path.length - 1];
+      push(fH(inner), false, null);
+      for (let i = path.length - 2; i >= 0 && out.length < 3; i--) { const t = path[i]; if (t.b.k === 'num' && holeIn(t.a) && fT(t).length <= 15) push(fH(t), false, null); }
+    } else if (kd === 'last') {
+      const ps = getPath(z.tree);
+      for (const t of (ps.length > 3 ? [ps[0], ps[1], ps[ps.length - 1]] : ps)) push(phraseH(t), t === z.tree, null);
+      if (out.length === 1) { const t = z.tree, k = holeIn(t.a) ? t.b : t.a; push(opH(INV[t.op]) + leafH(k), false, null); }
+    } else {
+      const [a, c, b] = invert(z.focus, z.rhs), rev = INV[c];
+      push(fH(N(c, a, b)), true, null);
+      push(fH(N(rev, a, b)), false, null);
+      push(c === '-' || c === '/' ? fH(N(c, b, a)) : fH(N(rev, b, a)), false, null);
+    }
+    let seed = Array.from(fT(z.tree) + kd).reduce((x, ch) => (x * 31 + ch.codePointAt(0)) % 997, 17);
+    for (let i = out.length - 1; i > 0; i--) { const j = seed % (i + 1); [out[i], out[j]] = [out[j], out[i]]; seed = Math.floor(seed / (i + 1)) + 17; }
+    return out;
+  };
+  const fillHole = (t, x) => (t.k === 'hole' ? x : t.k === 'op' ? N(t.op, fillHole(t.a, x), fillHole(t.b, x)) : t);
+  const why = t => {
+    if (!holeIn(t)) return 'ここは、□の数がわからなくても計算できるね。';
+    if (t.op === '-' && !holeIn(t.a)) return 'たとえば、10からいくつかひいて6になったら、ひいた数は10−6でわかるよ。';
+    if (t.op === '/' && !holeIn(t.a)) return 'たとえば、12をいくつかでわって3になったら、わった数は12÷3でわかるよ。';
+    return { '+': 'たした分をひけば、もとの数にもどるね。', '-': 'ひいた分をたすと、もとの数にもどるね。', '*': 'かけた数でわると、もとの数にもどるね。', '/': 'わった数をかけると、もとの数にもどるね。' }[t.op];
+  };
+  const calcHint = cl => {
+    const A = cl.a.v, B = cl.b.v, more = smallOf(cl) ? '　むずかしいときは「小さく分ける」を使ってね。' : '';
+    if (![cl.a, cl.b].every(decLike)) {
+      const d = A.d / C.gcd(A.d, B.d) * B.d;
+      return (cl.c === '+' || cl.c === '-' ? '分母を' + d + 'にそろえてから、分子を計算しよう。' : cl.c === '/' ? 'わる数をひっくり返してかけよう。' : 'かける前に約分できるかな？') + more;
+    }
+    return (cl.c === '+' || cl.c === '-' ? '小数点の位置をそろえて計算してみよう。' : cl.c === '*' ? '小数点をとってかけたら、合わせたけた数だけ小数点をもどそう。' : 'わる数が小数なら、わられる数も同じだけ10倍して、わる数を整数にしよう。わり切れないときは、分数で入れてもいいよ。') + more;
+  };
+  const isLast = (G, k) => k === G.kinds.length - 1;
+  // 段の文（共通部品が読むたびに作る）
+  const textOf = (G, k, what) => {
+    const kd = G.kinds[k], z = stateAt(G, k);
+    if (what === 'q') {
+      if (kd === 'where') return '□がわからなくても、先に計算できるのはどこ？';
+      if (kd === 'last') return z.tree.a.k === 'hole' || z.tree.b.k === 'hole' ? '□といっしょに計算しているのはどれ？' : '最後にする計算はどれ？';
+      if (kd === 'inv') return '黄色のところをもどす式はどれ？';
+      return isLast(G, k) ? 'あと一歩。□はいくつ？' : '計算すると、いくつ？';
+    }
+    if (what === 'h') {
+      if (kd === 'where') return 'かっこの中や、かけ算・わり算で、数だけの組をさがそう。';
+      if (kd === 'last') return !holeIn(z.tree.a) ? '□の入った部分をひとまとめにして、式の左はしを見よう。' : '□に数を入れて順番に計算したら、いちばん最後にすることは何かな？';
+      if (kd === 'inv') return why(z.focus);
+      if (G.small && G.small.n === k) return G.small.z.parts[G.small.i].hint;
+      return calcHint(calcOf(z, z.focus));
+    }
+    if (what === 'model') {
+      if (G.small && G.small.n === k) { const p = G.small.z.parts[G.small.i], v = p.ans; return 'この小さな問いの答えは' + (v.d === 1 ? String(v.n) : !p.fr && isTerm(v) ? decS(v) : valT(v)) + '。' + p.hint; }   // 小さく分けている途中は、その問いの分だけ見せる
+      if (kd === 'where') { const rs = ready(z.tree); return '先に計算できるのは「' + fT(rs[0]) + '」' + (rs.length > 1 ? 'や「' + fT(rs[1]) + '」' : '') + '。数字だけで計算できるね。'; }
+      if (kd === 'last') return '□に数を入れて計算すると、最後にするのは「' + phraseT(z.tree) + '」だよ。';
+      if (kd === 'inv') { const [a, c, b] = invert(z.focus, z.rhs); return '「' + phraseT(z.focus) + '」をもどすには、' + fT(N(c, a, b)) + '。' + why(z.focus); }
+      const cl = calcOf(z, z.focus); return fT(N(cl.c, cl.a, cl.b)) + '＝' + leafT(autoNode(cl.v, cl.a, cl.b)) + '。' + calcHint(cl).replace(/　.*$/, '');
+    }
+    // note：正しく入れたあと「ここまで」に残す1行（書き換えたあとの式は、すぐ上の式に出ているので、計算だけ）
+    if (G.small && G.small.n === k) return '';   // 小さく分けている途中のお手本では、もとの計算の答えを出さない
+    const y = stateAt(G, k + 1);
+    if (kd === 'where') return '先に計算するところ：' + fT(y.focus);
+    if (kd === 'last') return '最後の計算：' + phraseT(y.focus);
+    if (kd === 'inv') { const [a, c, b] = invert(y.focus, y.rhs); return '「' + phraseT(y.focus) + '」をもどす：' + fT(N(c, a, b)); }
+    const t = y.trail[y.trail.length - 1];
+    return t ? (t.known ? '' : '右の数：') + eqT(t.calc, t.out) : '';
+  };
+  const stepOf = (G, k) => {
+    const s = { id: 'g' + k, kind: 'custom', set: {} };
+    // ヒント（h）とお手本（model）は、共通部品が見せるときにだけ読む。読んだら「助けを使った」にする
+    for (const w of ['q', 'h', 'model', 'note']) Object.defineProperty(s, w, { enumerable: true, get: () => guard('text', () => { if (w === 'h' || w === 'model') helpOnce(G); return textOf(G, k, w); }, '') });
+    return s;
+  };
+  const proofOf = (G, x) => {
+    const pv = t => { if (t.k !== 'op') return t.k === 'hole' ? x : t; const a = pv(t.a), b = pv(t.b); if (!a || !b) return null; const v = run(a, t.op, b); return v ? autoNode(v, a, b) : null; };
+    const r = pv(G.P.tree), ok = !!r && C.same(r.v, G.P.rhs.v);
+    return ok ? '□に' + leafT(x) + 'を入れて計算すると、最後は' + leafT(r) + '。' + (leafT(r) !== leafT(G.P.rhs) ? leafT(G.P.rhs) + 'と同じだから、' : '') + '右の数とぴったりだね。' : '□に入れて計算すると、右の数と合わないね。';
+  };
+  const finOf = (G, o) => {
+    const f = {};
+    Object.defineProperty(f, 'title', { enumerable: true, get: () => guard('fin', () => '□＝' + leafT(stateAt(G, G.kinds.length).rhs), '') });
+    Object.defineProperty(f, 'lines', { enumerable: true, get: () => guard('fin', () => {
+      const x = stateAt(G, G.kinds.length).rhs, v = x.v, L = [proofOf(G, x)];
+      if (o.calc) { L.push('もどったら、見つけた□を答えに入れてね。'); if (v.d !== 1 && isTerm(v)) L.push('答えは、小数でも分数でも入れられるよ（' + decS(v) + '＝' + valT(v) + '）。'); }
+      return L;
+    }, ['']) });
+    return f;
+  };
+  const makeItem = (Pb, o) => {
+    const G = { P: Pb, kinds: kindsOf(Pb), acts: [], raw: [], buf: null, small: null, split: {}, tip: null, o };
+    const item = { id: o.id, group: 'gyaku', ref: o.ref, goal: '□にあてはまる数を求めよう', given: '', q: '□にあてはまる数を求めましょう。', start: o.start, link: [], steps: G.kinds.map((kd, k) => stepOf(G, k)), fin: finOf(G, o) };
+    gs.set(item, G);
+    return item;
+  };
+
+  // ---- 答える所：選ぶ段（where・last・inv）と、数を入れる段（calc）----
+  // 共通部品の数字キーと同じ並び（1〜5、6〜0）。その下に小数点・分の・と・消す
+  const KEYS = [['1'], ['2'], ['3'], ['4'], ['5'], ['6'], ['7'], ['8'], ['9'], ['0'], ['.', '.<small>小数</small>', '小数点'], ['/', '分の<small>分数</small>', '分の（分数）'], ['と', 'と<small>帯分数</small>', 'と（帯分数）'], ['del', '⌫', '1文字けす']];
+  const inH = b => { // 入れている数（分数は、分母→分の→分子の順に入る）
+    if (!b) return '<span class="gyQm">？</span>';
+    let w = '', den = b, num = null, fr = false;
+    if (b.includes('/')) { fr = true; [den, num] = b.split('/'); }
+    if (den.includes('と')) { fr = true; [w, den] = den.split('と'); }
+    if (!fr) return nmH(esc(b));
+    const bx = (x, on) => (x ? (on ? '<span class="gyCur">' + esc(x) + '</span>' : esc(x)) : '<span class="gyBx' + (on ? ' gyCur' : '') + '"></span>');
+    return nmH(esc(w) + C.frH(bx(num, num !== null), bx(den, num === null)));
+  };
+  const doneH = p => '<span class="gyNw">' + (p.d || p.q + EQ + ansH(p.ans, !p.fr)) + '</span>';
+  // 段が変わったら（進んだ・1つもどった）、入れかけの数・小さく分けた途中・一言を消す。もどった段から後ろは「小さく分ける」をまた出す
+  const bufOf = (G, k) => {
+    if (!G.buf || G.buf.n !== k) { G.buf = { n: k, text: '' }; for (const j of Object.keys(G.split)) if (+j >= k) delete G.split[j]; }
+    if (G.small && G.small.n !== k) G.small = null;
+    if (G.tip && G.tip.n !== k) G.tip = null;
+    return G.buf;
+  };
+  const workIn = (G, ctx) => {
+    const k = ctx.n, kd = G.kinds[k], z = stateAt(G, k), b = bufOf(G, k);
+    if (kd !== 'calc') {
+      return (kd === 'inv' && !holeIn(z.focus.a) ? '<p class="gyNote">□の入った部分を、ひとまとめにしてみよう。</p>' : '') +
+        '<div class="hitoChoices isWide gyOpts" role="group">' + optionsAt(z, kd).map((o, i) => '<button type="button" data-hp="o' + i + '"><span class="gyK">' + 'アイウエオ'[i] + '</span><span class="gyEq">' + o.h + '</span></button>').join('') + '</div>';
+    }
+    const cl = calcOf(z, z.focus), mini = G.small;
+    let pre = '';
+    if (mini) {
+      const at = mini.z.at || 0, conv = mini.i < at ? '' : mini.z.product && mini.i >= at + 2 ? mini.z.product : mini.z.start || '';
+      const done = mini.z.parts.slice(0, mini.i).map(doneH).join('<span class="gySep">、</span>');
+      pre = '<p class="gyLab">小さく分けてみよう</p><div class="gyMini"><span class="gyEq">' + fH(N(cl.c, cl.a, cl.b)) + '</span>' + (conv ? '<span class="gyEq gyConv">' + EQ + conv + '</span>' : '') + (done ? '<div class="gyDone">' + done + '</div>' : '') + '</div>';
+    }
+    const q = mini ? mini.z.parts[mini.i].q : fH(N(cl.c, cl.a, cl.b)), qq = /？/.test(q) && mini ? q : q + EQ;
+    const canSplit = !mini && !G.split[k] && smallOf(cl);
+    return pre + (G.tip ? '<div class="gyTip">' + esc(G.tip.t) + '</div>' : '') +
+      '<div class="gyEntry"><span class="gyEq">' + qq + '</span><output id="gyIn" class="gyInBox" aria-live="polite">' + inH(b.text) + '</output></div>' +
+      '<div class="gyMsg" id="gyMsg" role="status" hidden></div>' +
+      (canSplit ? '<div class="gyRow"><button type="button" class="gySoft" data-hp="split">小さく分ける</button></div>' : '') +
+      '<div class="hitoAction gyKeys">' + KEYS.map(x => '<button type="button" data-hp="k' + x[0] + '"' + (x[2] ? ' aria-label="' + x[2] + '"' : '') + '>' + (x[1] || x[0]) + '</button>').join('') +
+      '<button type="button" class="hitoSubmit gyGoK" data-hp="kgo">' + (mini ? 'ここを確かめる' : '式に書きこむ') + '</button></div>';
+  };
+  // 数を入れているあいだは、共通部品の描きなおし（ヒントが消える）を呼ばず、自分の所だけ書きかえる
+  const paint = (G, ctx) => { const w = $g('gyW'); if (w) w.innerHTML = workIn(G, ctx); };
+  const say = t => { const m = $g('gyMsg'); if (m) { m.textContent = t || ''; m.hidden = !t; } };
+  const canon = s => { const m = /^(?:(\d+)と)?(\d+)\/(\d+)$/.exec(s); return m ? (m[1] ? m[1] + 'と' : '') + m[3] + '/' + m[2] : s; }; // 入れた順（分母/分子）→ 読み取りの形
+  const helpOnce = G => { if (G.helped) return; G.helped = true; if (G.o.onHelp) { try { G.o.onHelp(); } catch (e) {} } };
+  const submit = (G, ctx) => {
+    const k = ctx.n, z = stateAt(G, k), cl = calcOf(z, z.focus), b = bufOf(G, k), raw = canon(b.text);
+    if (!b.text) { say('数を入れてから、押してね。'); return; }
+    if (G.small) {   // 小さく分けた中の問い：ここだけで確かめる（段は進めない）
+      helpOnce(G);
+      const p = G.small.z.parts[G.small.i], r = C.judge(raw, p.ans);
+      if (r !== 'ok') { say(r === 'bad' ? '数を最後まで入れてね（分数は、分母→分の→分子）。' : r === 'reduce' ? '値は合っているよ。もう少し約分できるね。' : 'この小さな計算だけ、もう一度確かめよう。'); return; }
+      b.text = '';
+      if (G.small.i + 1 < G.small.z.parts.length) G.small.i++;
+      else { G.tip = { n: k, t: (G.small.z.end ? G.small.z.end + '　' : '') + 'もとの計算に答えよう。' }; G.small = null; G.split[k] = true; }
+      paint(G, ctx); return;
+    }
+    const r = C.judge(raw, cl.v);
+    if (r === 'bad') { say('数を最後まで入れてね（分数は、分母→分の→分子）。'); return; }
+    if (r === 'mixed') { say('帯分数の分数のところは、1より小さくしよう。'); return; }
+    if (r === 'reduce') { say('値は合っているよ。もう少し約分できるね。'); return; }
+    say(''); ctx.answer(raw);   // 判定は judge（ちがうときは、共通部品がその場にとどめて一言を出す）
+  };
+  const keyIn = (G, ctx, key) => {
+    const k = ctx.n, b = bufOf(G, k), s = b.text, lastDigit = /\d$/.test(s);
+    if (key === 'go') { submit(G, ctx); return; }
+    let msg = '';
+    if (key === 'del') b.text = s.slice(0, -1);
+    else if (/^\d$/.test(key)) { if (s.length < 12) b.text = s + key; }
+    else if (key === '.') { if (!/[./と]/.test(s) && s.length < 10) b.text = (s || '0') + '.'; else msg = /[/と]/.test(s) ? '分数の中に小数点は入れられないよ' : '小数点はもう入っているよ'; }
+    else if (key === '/') { if (lastDigit && !/[./]/.test(s)) { if (/(^|と)0+$/.test(s)) msg = '分母に0は入れられないよ'; else b.text = s + '/'; } else msg = /\//.test(s) ? '「分の」はもう入っているよ' : /\./.test(s) ? '小数の中に「分の」は入れられないよ' : 'さきに分母の数字を入れてから「分の」だよ（4分の3なら、4→分の→3）'; }
+    else if (key === 'と') { if (lastDigit && !/[./と]/.test(s)) b.text = s + 'と'; else msg = /と/.test(s) ? '「と」はもう入っているよ' : /[./]/.test(s) ? '「と」は分数の前に入れるよ' : 'さきに整数の数字を入れてから「と」だよ'; }
+    const el = $g('gyIn'); if (el) el.innerHTML = inH(b.text);
+    say(msg);
+  };
+  const judgeOf = (G, ctx, v) => {
+    const k = ctx.n, kd = G.kinds[k], z = stateAt(G, k);
+    helpOnce(G);
+    // この段で決めたら、後ろの段の選びと入れた形は消す（1つもどって選び直したとき、式を作り直すため）
+    const clear = () => { G.acts.length = k + 1; G.raw.length = k + 1; for (const j of Object.keys(G.split)) if (+j > k) delete G.split[j]; };
+    if (kd !== 'calc') {
+      const o = optionsAt(z, kd)[Number(v)];
+      if (!o || !o.ok) return { ok: false, say: kd === 'inv' ? why(z.focus) : kd === 'where' ? 'そこにはまだ□があるね。数字だけで計算できるところを見つけよう。' : 'そこはもう少しあとで見よう。□に数を入れたとき、いちばん最後の計算をさがそう。' };
+      clear(); G.acts[k] = kd === 'where' ? o.act : undefined;
+      return { ok: true };
+    }
+    const cl = calcOf(z, z.focus), raw = String(v || ''), r = C.judge(raw, cl.v);
+    if (r !== 'ok') {
+      const digits = s => s.replace('.', '').replace(/^0+/, '');
+      const dm = r === 'no' && /^\d*\.?\d+$/.test(raw) && isTerm(cl.v) && digits(raw) === digits(vS(cl.v));
+      return { ok: false, say: dm ? (cl.c === '*' ? 'かけ算の数字はいいね。小数点は合わせて何けたかな？' : '数字の並びはいいね。小数点の位置を見直そう。') : 'ここまでの式は残してあるよ。いまの計算だけ確かめよう。' };
+    }
+    clear(); G.raw[k] = raw; G.buf = null; G.small = null; G.tip = null;
+    if (isLast(G, k)) G.done = true;
+    return { ok: true };
+  };
+  let lastG = null;
+  const gOf = it => { const G = it && gs.get(it); if (G) lastG = G; return G; };
+  const PLUG = {
+    name: 'gyaku', subject: '算数',
+    // go・back：となりの題材のおわりの画面のボタンの文（共通部品の第3版）。entry：見出しと、逆算だけの回の入口の文（第2版では使われない）
+    groups: [{ id: 'gyaku', name: '逆算', go: '逆算の問題に進む', back: '逆算の問題に戻る' }],
+    entry: { title: '一歩ずつ逆算', note: '計算するたびに式が書き換わる練習' },
+    board: ctx => guard('board', () => {
+      const G = gOf(ctx.item); if (!G) return '';
+      if (ctx.fin) { const x = stateAt(G, G.kinds.length).rhs; return '<div class="gyBd"><p class="gyLab">見つけた答え</p><div class="gyEq gyMain">' + SQ + EQ + '<span class="gyFr">' + leafH(x) + '</span></div><p class="gyLab">元の式に入れると</p><div class="gyEq gySubEq">' + eqH(fillHole(G.P.tree, x), G.P.rhs, null, x) + '</div></div>'; }
+      const n = ctx.n, kd = G.kinds[n], z = stateAt(G, n), focus = kd === 'inv' || kd === 'calc' ? z.focus : null;
+      return '<div class="gyBd"><p class="gyLab">' + (n === 0 ? '問題の式' : 'いまの式') + '</p><div class="gyEq gyMain" aria-label="' + esc(eqT(z.tree, z.rhs)) + '">' + eqH(z.tree, z.rhs, focus, z.fresh) + '</div></div>';
+    }, ''),
+    question: ctx => guard('question', () => { const G = gOf(ctx.item); return G ? '<div class="gyEq gyMain">' + eqH(G.P.tree, G.P.rhs) + '</div>' : ''; }, ''),
+    work: ctx => guard('work', () => { const G = gOf(ctx.item); return G && ctx.step ? '<div id="gyW" class="gyW">' + workIn(G, ctx) + '</div>' : ''; }, '<p class="gyNote">うまく出せなかったよ。×でもどって、もう一度開いてね。</p>'),
+    judge: (ctx, v) => guard('judge', () => { const G = gOf(ctx.item); return G ? judgeOf(G, ctx, v) : { ok: false, say: 'もう一度、確かめてみよう。' }; }, { ok: false, say: 'もう一度、確かめてみよう。' }),
+    click: (ctx, el) => guard('click', () => {
+      const G = gOf(ctx.item), hp = el && el.dataset ? el.dataset.hp || '' : ''; if (!G || !ctx.step) return;
+      if (hp[0] === 'o') { ctx.answer(+hp.slice(1)); return; }
+      if (hp[0] === 'k') { keyIn(G, ctx, hp.slice(1)); return; }
+      if (hp === 'split') { const z = stateAt(G, ctx.n), sm = smallOf(calcOf(z, z.focus)); if (sm) { helpOnce(G); bufOf(G, ctx.n).text = ''; G.small = { n: ctx.n, z: sm, i: 0 }; G.tip = null; paint(G, ctx); } }
+    }),
+    key: (ctx, key) => guard('key', () => {
+      const G = gOf(ctx.item); if (!G || !ctx.step) return false;
+      if (G.kinds[ctx.n] !== 'calc') { if (/^[1-5]$/.test(key) && +key <= optionsAt(stateAt(G, ctx.n), G.kinds[ctx.n]).length) { ctx.answer(+key - 1); return true; } return false; }
+      const k = key === 'Enter' ? 'go' : key === 'Backspace' ? 'del' : /^[0-9./]$/.test(key) ? key : null;
+      if (!k) return false;
+      if (k === 'go' && document.activeElement && document.activeElement.tagName === 'BUTTON' && !(document.activeElement.dataset.hp || '').startsWith('k')) return false;
+      keyIn(G, ctx, k); return true;
+    }, false)
+  };
+  const hojo = () => (window.NekoHojo && Number(window.NekoHojo.version) >= 2 && typeof window.NekoHojo.open === 'function' ? window.NekoHojo : null);
+  {
+    // 解き直しの問題（要約に「…＝…」があり、最後まで解いて答えと合うもの）を、その場で作って共通部品の入口に出す
+    PLUG.items = (g, D) => guard('items', () => {
+      if (!g || !Array.isArray(g.items) || !hook()) return [];
+      const out = [];
+      for (const it of g.items) { const Pb = probOfItem(it); if (Pb) out.push(makeItem(Pb, { id: it.id, ref: ('算数　' + (it.label || '') + (it.title ? '　' + it.title : '')).trim(), start: '計算するたびに、式が短くなっていくよ。' })); }
+      return out;
+    }, []);
+    const h = hojo();
+    if (h && typeof h.register === 'function') h.register(PLUG); else (window.NekoHojoQ = window.NekoHojoQ || []).push(PLUG);
+  }
+
+  // ---- 計算の画面（計算と逆算）につなぐ：逆算の問題に「一歩ずつ」を出す ----
+  // 共通部品で開く（open({ items, plug })。記録は書かない）。本人が一歩目に答えたら、その問題を1回目の正解に数えない。
+  // 鍵を開ける前（主データがないとき）も、共通部品の第3版は items で開ける。開けなかった部品なら、鍵を開けるまでボタンを出さない
+  let lockedNo = false;
+  const unlocked = () => { try { const p = typeof window.__nekoProg === 'function' ? window.__nekoProg() : null; return !!(p && p.D); } catch (e) { return false; } };
+  const canOpen = () => { const h = hojo(); if (!h) return false; return unlocked() || (Number(h.version) >= 3 && !lockedNo); };
+  const calcInit = () => {
+    const calc = $g('calc'), box = calc && calc.querySelector('.cbox'), type = $g('cType'), q = $g('cQ');
+    if (!box || !type || !q || $g('gyGo')) return;
+    const go = document.createElement('button');
+    go.type = 'button'; go.id = 'gyGo'; go.className = 'gyGo'; go.hidden = true; go.textContent = '一歩ずつ';
+    box.insertBefore(go, type);
+    const now = () => { const h = hook(); const c = h && typeof h.now === 'function' ? h.now() : null; const p = c && c.list ? c.list[c.i] : null; return c && p && typeof p === 'object' ? { c, p } : null; };
+    const upd = () => {
+      const x = now(), Pb = x && x.c.state !== undefined && canOpen() ? probOfCalc(x.p) : null;
+      go.hidden = !Pb;
+      if (!Pb) return;
+      const wrong = x.c.state === 'result' && $g('cAns') && $g('cAns').classList.contains('wrong');
+      go.classList.toggle('gyRe', !!wrong);
+      go.setAttribute('aria-label', wrong ? '一歩ずつ解き直す' : x.c.state === 'result' ? '一歩ずつ、もう一度解く' : '一歩ずつ、いっしょに解く');
+    };
+    const mo = new MutationObserver(upd);
+    mo.observe(q, { childList: true, subtree: true, characterData: true });
+    for (const id of ['cKeysDock', 'cNextDock']) { const el = $g(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden'] }); }
+    const ans = $g('cAns'); if (ans) mo.observe(ans, { attributes: true, attributeFilter: ['class'] });
+    mo.observe(calc, { attributes: true, attributeFilter: ['hidden'] });
+    go.addEventListener('click', () => {
+      const x = now(), Pb = x && probOfCalc(x.p), h = hojo(); if (!Pb || !h || !canOpen()) return;
+      const c = x.c, p = x.p;
+      const item = makeItem(Pb, {
+        id: 'gyaku-calc', calc: true, ref: '計算と逆算　' + (p.label || '逆算'), start: '計算するたびに、式が短くなっていくよ。',
+        onHelp: () => { if (c.state === 'input' && c.list[c.i] === p) c.tries = Math.max(1, Number(c.tries) || 0); }
+      });
+      const G = gs.get(item);
+      // from：閉じるボタンが「もとの画面にもどる」になる。foot：下の一言（統合役の決めた文）。どちらも共通部品の第3版
+      const ok = h.open({ items: [item], plug: 'gyaku', from: 'calc', foot: 'いっしょに解いた問題は、1回目の正解には数えないよ。', onClose: () => {
+        upd();
+        const bub = $g('cBubble');
+        if (bub && c.state === 'input' && c.list[c.i] === p && G.done) bub.textContent = '一歩ずつで見つけた□を、答えに入れてね';
+        try { go.focus({ preventScroll: true }); } catch (e) {}
+      } });
+      if (!ok) { if (!unlocked()) { lockedNo = true; go.hidden = true; } return; }   // 開けなかったときは、数え方を何も変えない
+    });
+    upd();
+    // 共通部品や鍵を開けたあとのデータがあとから来たときにも、ボタンを出しなおす
+    document.addEventListener('visibilitychange', upd);
+    window.addEventListener('focus', upd);
+  };
+
+  if (LOCAL) window.__gyState = () => {
+    const G = lastG; if (!G) return null;
+    const st = typeof window.__hitoState === 'function' ? window.__hitoState() : null, sid = st && st.step ? String(st.step) : '', n = sid === 'fin' ? G.kinds.length : /^g\d+$/.test(sid) ? +sid.slice(1) : 0, kd = G.kinds[n] || null, z = stateAt(G, Math.min(n, G.kinds.length));
+    let want = null, opts = null;
+    if (kd === 'calc') { const cl = calcOf(z, z.focus); want = G.small ? G.small.z.parts[G.small.i].ans : cl.v; }
+    else if (kd) opts = optionsAt(z, kd).map(o => o.ok);
+    return { n, total: G.kinds.length, kind: kd, eq: eqT(z.tree, z.rhs), want, opts, small: G.small ? (G.small.i + '/' + G.small.z.parts.length) : null, done: !!G.done, errs: errs.slice(), trail: z.trail.map(t => eqT(t.calc, t.out) + ' → ' + eqT(t.tree, t.rhs)) };
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', calcInit); else calcInit();
+})();
+</script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -3549,6 +5372,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     for (const g of groups) {
       const n = g.items.length, done = g.items.filter(it => redoP[it.id] && redoP[it.id].d), dn = done.length;
       body += '<p class="sec" id="g-' + esc(g.school + g.subject + g.year + g.round) + '">' + esc(examName(g)) + '<small>' + esc(g.school) + '　<span class="k">' + dn + '／' + n + '</span></small></p>';
+      body += (window.NekoHojo && window.NekoHojo.entry(g, D)) || '';   // ひとつずつ図で解く（hitoJs）の入口。手順データのない回では空
       const left = g.items.filter(it => !(redoP[it.id] && redoP[it.id].d));
       body += left.length ? '<div class="items">' + left.map(itemBtn).join('') + '</div>' : '<p class="alldone">' + (g.items.some(it => bp[it.id]) ? '動画とカードは、' : '') + 'ぜんぶおわった！</p>';
       if (dn) { fin += '<p class="sec">' + esc(examName(g)) + '</p><div class="items">' + done.map(itemBtn).join('') + '</div>'; finN += dn; }
@@ -3651,7 +5475,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     const t0 = dayStart(Date.now()), items = allItems();
     const tried = items.filter(x => { const p = redoP[x.it.id]; return p && typeof p.r2 === 'number' && p.a2 && dayStart(p.a2) === t0; });
     const wait = items.filter(x => r2Wait(redoP[x.it.id]));
-    const due = wait.filter(x => { const p = redoP[x.it.id]; return dayStart(p.d) < t0 && !(p.a2 && dayStart(p.a2) === t0); })
+    const due = wait.filter(x => { const p = redoP[x.it.id]; return dayStart(p.d) < t0 && !(p.a2 && dayStart(p.a2) === t0) && !(window.NekoHojo && window.NekoHojo.heldToday(x.it.id)); })
       .sort((a, b) => redoP[a.it.id].d - redoP[b.it.id].d);
     const room = Math.max(0, R2_DAY - tried.length);
     // いつ白紙で出すか。now＝きょう出ている、tmr＝あした出る、seq＝1日3問のじゅんばんで、あしたより先かもしれない。
@@ -3734,15 +5558,16 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   const openBlank = id => {
     const x = findItem(id); if (!x) return;
     const p = redoP[id] || {}, t0 = dayStart(Date.now());
-    if (!r2Wait(p) || dayStart(p.d) >= t0 || (p.a2 && dayStart(p.a2) === t0)) { renderMain(); return; }
+    if (!r2Wait(p) || dayStart(p.d) >= t0 || (p.a2 && dayStart(p.a2) === t0) || (window.NekoHojo && window.NekoHojo.heldToday(id))) { renderMain(); return; }
     if (!ui.mute) ac();
-    const it = x.it, mode = r2Mode(it);
-    r2 = { g: x.g, it, mode, buf: '', num: mode === 'num' ? r2Num(it.answer) : null, pts: mode === 'self' ? r2Pts(it) : [], on: [], state: 'input', counted: false };
+    const it = x.it, hj = (window.NekoHojo && window.NekoHojo.r2(it)) || null, mode = (hj && hj.mode) || r2Mode(it);
+    r2 = { g: x.g, it, mode, buf: '', num: mode === 'num' ? r2Num(it.answer) : null, pts: mode === 'self' ? ((hj && hj.pts) || r2Pts(it)) : [], on: [], state: 'input', counted: false };
     $('r2Title').textContent = x.g.subject + '　' + it.label;
     let q = '<p class="r2where">' + esc(examName(x.g)) + '<small>' + esc(x.g.school) + '</small></p>';
     q += '<p class="r2q">' + esc(it.card && it.card.q ? it.card.q : it.summary ? it.summary : '問題用紙の' + it.label) + '</p><p class="r2sum">白紙の紙に、はじめから解いてね。</p>';
     if (it.figure) q += '<p class="r2fig">図は問題用紙で見てね</p>';
     $('r2Q').innerHTML = q;
+    if (window.NekoHojo) window.NekoHojo.r2Q(it, $('r2Q'));   // 補助輪：元の問題文・無印の図・少し助けて（手順データのある問題だけ）
     show('r2v'); r2Draw();
     $('r2Scroll').scrollTop = 0;
   };
@@ -4829,6 +6654,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     snd('done'); meow(3); catRain(perfect ? 60 : 30);
   };
   const leaveCalc = () => { clearInterval(cTimer); if (csess) { calcSt.lastSid = csess.t0; saveCalc(); } csess = null; show('main'); renderMain(); };
+  window.__nekoGy = { Calc, now: () => csess };   // 一歩ずつ逆算（gyakuJs）が読むだけ：計算エンジンと、計算の画面のいまの問題（助けを使ったら tries を1にする）
 
   /* reward cat video (plain files in cats/) */
   // 見た動画の記録：{動画の名前: 見た日時} だけ。見てから30日たった動画は、また「まだ見ていない」にもどる
@@ -6067,6 +7893,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   { id: 31, d: '12/12', t: '鏡でピカッ：鏡を指で動かして猫を見つけよう', s: '鏡のはしを指でつかんで回したり、ます目に運んだりできるよ。光が猫に当たると、暗い部屋にかくれた猫がぱっと明るくなるよ。' },
   { id: 32, d: '12/12', t: 'タイムトラベル：まちがえても最後まで行けばクリア', s: 'まちがいが少ないと★がふえるよ。同じ段階を2回やると、つぎの段階もひらくよ。まちがえたあとは、画面のどこをタップしても次へ進むよ。' },
   { id: 33, d: '12/12', t: '地層ストン：まちがえても最後まで行けるよ', s: 'どの問いにもヒントボタンがついたよ。海の深さ・できる順番・かぎ層・断層も、指で動かして答えるよ。' },
+  { id: 34, d: '12/12', t: '逆算：くくりを1つずつ計算できるよ', s: '計算と逆算で「一歩ずつ」を押すと、くくりを1つずつ計算できるよ。答えが式に入って、式がどんどん短くなるよ。指で書ける計算スペースもあるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
