@@ -2796,6 +2796,132 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (max-height:620px){.kagamiTest li{padding:3px 2px;font-size:13px}.kagamiTest{margin-bottom:4px}.kagamiRes h3{margin-bottom:0}.kagamiRes .kagamiTime{font-size:27px}.kagamiRes .kagamiStars svg{width:24px;height:24px}.kagamiRow{margin:2px 0 4px}.kagamiNew{margin:0 0 2px}.kagamiMemo{padding:6px 9px;margin-bottom:0}.kagamiMemo span{line-height:1.5}}
 .kagamiNw{white-space:nowrap}
 </style>
+<style id="kanjinCss">
+/* ---------- kidney and liver game (かんじん工場): its own full-screen layer, ids and classes start with "kjn" ---------- */
+.kjnV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.kjnV[hidden]{display:none!important}
+.kjnIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.kjnBar{display:flex;align-items:center;gap:8px;min-height:48px}
+.kjnIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
+.kjnIc svg{width:24px;height:24px}
+.kjnTitle{flex:1;font-weight:900;font-size:20px;white-space:nowrap;overflow:hidden}
+.kjnLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:15px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none}
+.kjnLv svg{width:14px;height:14px}
+.kjnLv:active,.kjnB:active,.kjnName button:active{transform:translateY(2px)}
+.kjnStat{display:flex;align-items:center;gap:8px;min-height:32px;margin:6px 0 6px;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden}
+.kjnStat i{font-style:normal;font-weight:700;opacity:.85;margin-left:4px}
+.kjnStat .kjnCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px;font-size:15px}
+.kjnStat .kjnCb.pop{animation:kjnPop .3s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes kjnPop{from{transform:scale(1.45)}to{transform:none}}
+.kjnStat .kjnTm{margin-left:auto;font-variant-numeric:tabular-nums}
+.kjnStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:var(--paper)}
+.kjnStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.kjnStage.shake{animation:kjnShake .32s}
+@keyframes kjnShake{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.kjnInfo{position:relative;height:70px;flex:none;display:flex;align-items:center;padding:4px 2px 0;overflow:hidden}
+.kjnMsg{flex:1;margin:0;font-weight:700;font-size:15px;line-height:1.4;text-wrap:pretty}
+.kjnMsg b{display:block;font-size:19px;line-height:1.3;font-weight:900;color:#ffe27a}
+.kjnMsg b.no{color:#ffb3a3}
+.kjnMsg small{display:block;font-size:14px;line-height:1.4;opacity:.95}
+.kjnTmr{position:absolute;left:2px;right:2px;bottom:0;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.kjnTmr[hidden]{display:none}
+.kjnTmr i{position:absolute;left:0;top:0;bottom:0;width:100%;background:#ffe27a;border-radius:3px;transform-origin:left center}
+.kjnDock{display:flex;gap:12px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+.kjnB{flex:1;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 8px;transition:transform .08s}
+.kjnB small{font-size:13px;font-weight:700}
+.kjnB.main{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900}
+.kjnB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
+.kjnB.liv{background:#b4472f;color:#fff;box-shadow:0 4px 0 #6e2615;font-weight:900;font-size:21px}
+.kjnB.kid{background:#8e3b78;color:#fff;box-shadow:0 4px 0 #561f47;font-weight:900;font-size:21px}
+.kjnB:disabled{opacity:.45}
+/* the name cards (stage 3): one row over the bottom of the picture (two rows for what ammonia becomes) */
+.kjnName{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kjnName[hidden]{display:none}
+.kjnName.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kjnName button{min-height:50px;border-radius:14px;background:var(--btn);color:#fff;font-weight:900;font-size:15px;white-space:nowrap;padding:0 2px;box-shadow:0 3px 0 var(--deep);overflow:hidden}
+.kjnName button:disabled{opacity:.35}
+.kjnName button.no{animation:kjnShake .32s}
+@media (prefers-color-scheme:dark){.kjnName button{background:#fff;color:#101b4d;box-shadow:0 3px 0 rgba(0,0,0,.4)}}
+/* the card before and after a round (over the picture) */
+.kjnPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
+.kjnPanel[hidden]{display:none!important}
+.kjnCard{position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:kjnIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes kjnIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.kjnCard h3{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.35;color:var(--ink)}
+.kjnCard h3 em{font-style:normal;display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:15px;vertical-align:2px}
+.kjnCard p{margin:0 0 8px;font-weight:700;font-size:15px;line-height:1.55}
+.kjnLeg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font-weight:900;font-size:14px}
+.kjnLeg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.kjnLeg i{width:22px;height:10px;border-radius:5px;display:inline-block;flex:none}
+.kjnNote{margin:0 0 8px;font-weight:700;font-size:13px;line-height:1.55;color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
+.kjnBest{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-weight:900;font-size:15px}
+.kjnBest .kjnStars{margin-left:auto}
+.kjnStars{display:inline-flex;gap:1px;vertical-align:-3px}
+.kjnStars svg{width:20px;height:20px}
+.kjnRes{text-align:center}
+.kjnRes h3{font-size:24px;color:var(--red);margin-bottom:2px}
+.kjnRes .kjnTime{font-size:34px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.kjnRes .kjnTime small{font-size:16px;margin-left:2px}
+.kjnRes .kjnStars svg{width:30px;height:30px}
+.kjnTop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.kjnRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:15px}
+.kjnRow span{white-space:nowrap}
+.kjnNew{display:inline-block;background:#ff9db0;color:#5a1020;font-size:14px;font-weight:900;border-radius:8px;padding:1px 8px;margin:2px 0 4px}
+.kjnMemo{text-align:left;background:var(--rule);border-radius:12px;padding:8px 10px;margin:0 0 6px}
+.kjnMemo b{display:block;font-size:14px;font-weight:900;color:var(--red)}
+.kjnMemo span{display:block;font-weight:700;font-size:14px;line-height:1.6}
+.kjnOpen{margin:0 0 6px;font-weight:900;font-size:15px;color:var(--ink)}
+/* the list of stages */
+.kjnSh{position:absolute;left:-16px;right:-16px;top:-10px;bottom:0;z-index:6;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
+.kjnSh[hidden]{display:none!important}
+.kjnShIn{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.kjnShTop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.kjnShTop b{flex:1;font-size:20px;font-weight:900}
+.kjnShTop .kjnIc{background:var(--rule);color:var(--ink)}
+.kjnList{display:flex;flex-direction:column;gap:8px}
+.kjnList button{display:flex;align-items:center;gap:10px;min-height:58px;border-radius:14px;background:var(--rule);color:var(--ink);padding:6px 12px;text-align:left;font-weight:900;font-size:16px;line-height:1.3}
+.kjnList button:active{transform:translateY(2px)}
+.kjnList button[aria-current=true]{outline:3px solid var(--red);outline-offset:-3px}
+.kjnList button:disabled{opacity:.5}
+.kjnList .kjnNo{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:17px}
+.kjnList .kjnTx{flex:1}
+.kjnList small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.kjnList .kjnStars svg{width:18px;height:18px}
+@media (prefers-color-scheme:dark){.kjnList .kjnNo{background:#fff;color:#101b4d}.kjnCard h3 em{background:#ffcf3f}}
+.kjnStage.fever{box-shadow:0 0 0 3px #ffcf3f,inset 0 0 22px 3px rgba(255,207,63,.5);animation:kjnFev .55s ease-in-out infinite alternate}
+@keyframes kjnFev{from{box-shadow:0 0 0 3px #ffcf3f,inset 0 0 16px 2px rgba(255,207,63,.35)}to{box-shadow:0 0 0 5px #ffe27a,inset 0 0 30px 6px rgba(255,207,63,.65)}}
+.kjnStage.bonus{box-shadow:0 0 0 3px #fff3a8,inset 0 0 24px 4px rgba(255,214,90,.55)}
+.kjnGo{background:var(--rule);border-radius:14px;padding:8px 12px;margin:0 0 10px}
+.kjnGo b{display:block;font-size:17px;font-weight:900;color:var(--red)}
+.kjnGo small{display:block;font-size:13px;font-weight:700;color:var(--sub);word-break:keep-all}
+@media (prefers-reduced-motion:reduce){.kjnCard{animation:none}.kjnStage.shake{animation:none}.kjnStat .kjnCb.pop{animation:none}.kjnStage.fever{animation:none}}
+@media (max-width:359px){.kjnRes h3{font-size:21px}.kjnRes .kjnTime{font-size:29px}.kjnRes .kjnStars svg{width:26px;height:26px}.kjnMemo span{font-size:13.5px}.kjnCard{padding:12px 12px 10px}.kjnBar{gap:6px}.kjnTitle{font-size:17px}.kjnLv{padding:0 10px;font-size:14px}.kjnStat{font-size:14px;gap:6px}.kjnMsg b{font-size:17px}.kjnMsg small{font-size:13px}.kjnB{font-size:17px}.kjnB.liv,.kjnB.kid{font-size:19px}.kjnName{gap:4px;left:6px;right:6px}.kjnName button{font-size:14px}.kjnCard p{font-size:14px}}
+.kjnStat span[hidden]{display:none}
+@media (max-height:620px){.kjnRes h3{margin-bottom:0}.kjnRes .kjnTime{font-size:27px}.kjnRes .kjnStars svg{width:24px;height:24px}.kjnRow{margin:2px 0 4px}.kjnNew{margin:0 0 2px}.kjnOpen{font-size:14px;margin-bottom:4px}.kjnMemo{padding:6px 9px;margin-bottom:0}.kjnMemo span{line-height:1.5}}
+
+/* the round gold stamp on a record (drawn with css: no picture files) */
+.kjnStamp{position:absolute;right:6px;top:6px;z-index:4;width:76px;height:76px;border-radius:50%;background:#ffcf3f;color:#5a3a00;border:4px solid #fff;box-shadow:0 4px 0 var(--deep);display:grid;place-items:center;text-align:center;font-weight:900;font-size:14px;line-height:1.15;padding:4px;white-space:nowrap;pointer-events:none;transform:scale(0) rotate(-20deg);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.35),opacity .2s}
+.kjnStamp.on{transform:scale(1) rotate(-8deg);opacity:1}
+@media (prefers-reduced-motion:reduce){.kjnStamp{display:none}}
+@media (max-width:359px){.kjnStamp{width:60px;height:60px;border-width:3px;font-size:12.5px;padding:2px}.kjnOt{display:none}}
+@media (max-height:620px){.kjnCard{padding:10px 12px 8px}.kjnCard h3{margin-bottom:4px}.kjnCard p{line-height:1.45;margin-bottom:6px}.kjnLeg{font-size:13px;gap:2px 10px;margin-bottom:6px}.kjnNote{font-size:12.5px;line-height:1.45;padding:5px 9px;margin-bottom:6px}.kjnRes h3{font-size:19px;margin-bottom:0}.kjnRes .kjnTime{font-size:25px}.kjnRes .kjnStars svg{width:22px;height:22px}.kjnRow{font-size:14px;gap:0 10px}.kjnMemo{font-size:13px;line-height:1.45}.kjnMemo b{display:inline;font-size:13px;margin-right:.5em}.kjnMemo span{display:inline;font-size:13px;line-height:1.45}}
+
+/* the first screen: a small card at the bottom, so the picture (the glowing thing and the goal box) shows above it */
+.kjnPanel.low{align-items:flex-end;background:none;pointer-events:none}
+.kjnPanel.low .kjnCard{pointer-events:auto;box-shadow:0 6px 18px rgba(10,18,54,.34)}
+/* the finger lesson: a see-through finger drawn with shapes, a ring where it presses, and its words */
+.kjnHand{position:absolute;left:0;top:0;z-index:5;width:46px;height:58px;pointer-events:none;transform-origin:18px 4px;will-change:transform,opacity}
+.kjnHand svg{display:block;width:46px;height:58px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.kjnRip{position:absolute;left:-4px;top:-18px;width:44px;height:44px;border-radius:50%;border:4px solid #ffb000;opacity:0}
+.kjnTip{position:absolute;left:0;top:0;z-index:5;pointer-events:none;max-width:calc(100% - 12px);background:#fffdf7;color:#18213a;border:3px solid #ffb000;border-radius:14px;padding:5px 12px;font-weight:900;font-size:16px;line-height:1.3;white-space:nowrap;box-shadow:0 3px 0 rgba(10,18,54,.3)}
+.kjnTip::after{content:'';position:absolute;left:var(--ax,50%);margin-left:-9px;border:9px solid transparent}
+.kjnTip[data-side=up]::after{top:100%;border-top-color:#ffb000}
+.kjnTip[data-side=down]::after{bottom:100%;border-bottom-color:#ffb000}
+.kjnHand[hidden],.kjnTip[hidden]{display:none!important}
+.kjnB.kjnLook{outline:4px solid #ffb000;outline-offset:3px}
+@media (max-width:359px){.kjnTip{font-size:15px;padding:4px 10px}}
+@media (max-height:620px){.kjnPanel.low .kjnCard h3,.kjnPanel.low .kjnNote,.kjnPanel.low .kjnBest.kjnRule{display:none}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -5863,6 +5989,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   { id: 24, d: '12/12', t: 'ねこ銭湯：ためしてみようと新しい段階', s: '「ねこ銭湯」が、まず電熱線をさわって「ためしてみよう」から始まるようになったよ。注文は温度計のブロックで「あと何℃」が見える。電熱線を1本ずつ入れかえる段階と、直列でくらべる段階もふえた。' },
   { id: 25, d: '12/12', t: 'あそぶ：段階をクリアするとﾊﾑｺｲﾝ', s: '「あそぶ」のゲームで、はじめて段階をクリアすると、ﾊﾑｺｲﾝが入るようになったよ（1段階10ﾊﾑｺｲﾝ）。これまでにクリアした分も、まとめて入るよ。' },
   { id: 26, d: '12/12', t: 'タイムトラベルが手ごたえアップ', s: '段階1の札が4枚になって、となりの時代でまようようにしたよ。まだ行っていない時代は霧の中。1回まちがえると霧が少し晴れて、ヒントが見えるよ。' },
+  { id: 27, d: '12/12', t: 'あそぶ：かんじん工場がふえた', s: '「かんじん工場」で、肝臓とじん臓のしごとを指でつないで運ぼう。はじめは指のお手本が出るよ。5段階でだんだんむずかしくなるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -26438,6 +26565,1476 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__kagamiState =
   return o;
 };
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__kagamiPlan = (x, y) => { const r = cv.getBoundingClientRect(); return [Math.round(r.left + X(x)), Math.round(r.top + Y(y))]; };
+readColors();
+}
+</script>
+<script id="kanjinJs">
+{
+/* ---------- kidney and liver game (かんじん工場): carry things the right way, with a finger on the picture.
+   Food from the small intestine to the liver, bile to the gall bladder, urea from the liver to the kidney, urine to the bladder and out.
+   Its own full-screen layer (ids and classes start with "kjn"; the top element has data-neko-play="kanjin"). The only storage key is tangocho-kanjin-v1.
+   The way in is the app's play menu (window.NekoPlay). Pictures are drawn on a canvas (no image files); sounds are made in the page and follow the app's mute switch. ---------- */
+const SKEY = 'tangocho-kanjin-v1';
+const NST = 5;   // stages
+const TUTS = ['link', 'name', 'organ', 'tap'];   // the finger lessons (each shown once)
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return isObj(o) ? o : {}; } catch (e) { return {}; } };
+// lv: the highest stage open (1…5) / sel: the stage on screen / best: { stage: seconds } (rounds with 2 misses or fewer only)
+// star: { stage: 1…3 } (3 = no miss, 2 = 2 misses or fewer, 1 = played to the end) / n: rounds played to the end / kira: sparkly deliveries and bonus questions caught
+// tut: { link, name, organ, tap: 1 } the finger lessons already seen (a record without it shows them)
+const st = Object.assign({ v: 1 }, loadSt());
+if (!(Number.isInteger(st.lv) && st.lv >= 1 && st.lv <= NST)) st.lv = 1;
+if (!(Number.isInteger(st.sel) && st.sel >= 1 && st.sel <= st.lv)) st.sel = st.lv;
+if (!isObj(st.best)) st.best = {};
+if (!isObj(st.star)) st.star = {};
+if (!(Number.isInteger(st.n) && st.n >= 0)) st.n = 0;
+if (!(Number.isInteger(st.kira) && st.kira >= 0)) st.kira = 0;
+if (!isObj(st.tut)) st.tut = {};
+for (const k of Object.keys(st.tut)) if (!TUTS.includes(k) || st.tut[k] !== 1) delete st.tut[k];
+for (const k of Object.keys(st.best)) if (!(+k >= 1 && +k <= NST && Number.isFinite(st.best[k]) && st.best[k] > 0)) delete st.best[k];
+for (const k of Object.keys(st.star)) if (!(+k >= 1 && +k <= NST && [1, 2, 3].includes(st.star[k]))) delete st.star[k];
+const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- the science (the words follow the app's science cards: 尿素, じん臓, 肝臓, たん汁, たんのう) ---------- */
+const NAME = { ht: '心臓', lv: '肝臓', gb: 'たんのう', du: '十二指腸', si: '小腸', kd: 'じん臓', bl: 'ぼうこう', ex: '体の外',
+  vc: '大静脈', ao: '大動脈', hv: '肝静脈', pv: '門脈', ra: 'じん動脈', rv: 'じん静脈', ur: '輸尿管', ue: '', bd: '', cd: '' };
+const PLACES = ['ht', 'lv', 'gb', 'du', 'si', 'kd', 'bl', 'ex'];
+const VESSELS = ['vc', 'ao', 'hv', 'pv', 'ra', 'rv', 'ur', 'ue', 'bd', 'cd'];
+const TRUNK = ['vc', 'ao'];                     // always drawn (the blood to and from the whole body)
+const NAMED = ['pv', 'hv', 'ra', 'rv', 'ur'];   // the vessels whose names are asked (stage 3) and tapped (stage 5)
+// r = 動脈血, b = 静脈血 (門脈・肝静脈・じん静脈 are 静脈血 too), y = 尿, g = たん汁
+const VCOL = { vc: 'b', ao: 'r', hv: 'b', pv: 'b', ra: 'r', rv: 'b', ur: 'y', ue: 'y', bd: 'g', cd: 'g' };
+// the things carried: n = the word on the tag, c = the colour
+const TOK = {
+  bu: { n: '血液', c: 'r', dots: true },   // blood with 尿素 and extra water (the yellow and pale blue dots), 動脈血
+  bc: { n: '血液', c: 'b' },               // blood after the kidney: least 尿素 (静脈血)
+  un: { n: '尿', c: 'y' },
+  fd: { n: '養分', c: 'o' },
+  tx: { n: '有害なもの', c: 'p' },
+  bi: { n: 'たん汁', c: 'g' },
+  nh: { n: 'アンモニア', c: 'p' },
+  uz: { n: '尿素', c: 'u' }
+};
+// one leg: the thing, from, to, the tube it goes by, what happens on arrival
+const L = (tok, from, to, via, on) => ({ tok, from, to, via, on: on || '' });
+const TRIP = {
+  K: [L('bu', 'ht', 'kd', 'ra', 'filter'), L('un', 'kd', 'bl', 'ur', 'fill'), L('un', 'bl', 'ex', 'ue', 'out'), L('bc', 'kd', 'ht', 'rv', 'back')],   // the kidney makes urine
+  F: [L('fd', 'si', 'lv', 'pv', 'store')],                                    // food: stored as glycogen
+  T: [L('tx', 'si', 'lv', 'pv', 'detox')],                                    // something harmful: made harmless
+  B: [L('bi', 'lv', 'gb', 'bd', 'keep'), L('bi', 'gb', 'du', 'cd', 'fat')],   // bile: made in the liver, kept in the gall bladder
+  A: [L('uz', 'lv', 'ht', 'hv', 'toheart')],                                  // ammonia → urea (stage 2: the liver changes it by itself)
+  R: [L('uz', 'lv', 'ht', 'hv'), L('uz', 'ht', 'kd', 'ra', 'filter2'), L('un', 'kd', 'bl', 'ur', 'fill'), L('un', 'bl', 'ex', 'ue', 'out')]   // the relay: liver to kidney
+};
+const PRE = { A: 'auto', R: 'ask' };   // these start as ammonia in the liver
+const legKey = l => l.tok + '@' + l.from;
+// a wrong move: the right next step, as a sentence ([title …, the rest])
+const WHY = {
+  'bu@ht': ['尿素の多い血液は…', '大動脈から、じん動脈を通って、じん臓へ行くよ'],
+  'un@kd': ['尿は…', '輸尿管を通って、ぼうこうへ行くよ'],
+  'un@bl': ['ぼうこうの尿は…', '体の外へ出されるよ'],
+  'bc@kd': ['じん臓を出た血液は…', 'じん静脈から大静脈を通って、心臓へもどるよ'],
+  'fd@si': ['小腸で吸収した養分は…', '門脈を通って、心臓より先に肝臓へ行くよ'],
+  'tx@si': ['小腸から来た有害なものは…', '門脈を通って、まず肝臓へ行くよ'],
+  'bi@lv': ['肝臓でつくったたん汁は…', 'まず、たんのうにためられるよ'],
+  'bi@gb': ['たんのうのたん汁は…', '十二指腸に出されるよ'],
+  'uz@lv': ['肝臓でできた尿素は…', '肝静脈から大静脈を通って、心臓へ行くよ'],
+  'uz@ht': ['心臓に来た尿素は…', '大動脈から、じん動脈を通って、じん臓へ行くよ']
+};
+// a right move: [title, why] (stage 1 says the why; later stages only the title)
+const GOOD = {
+  'bu@ht': ['じん動脈→じん臓', '尿素などの不要物と余分な水をふくむ血液が、じん臓へ'],
+  'un@kd': ['輸尿管→ぼうこう', '尿は、ぼうこうに一時たくわえられる'],
+  'un@bl': ['体の外へ', 'ぼうこうにためた尿を、体の外へ出す'],
+  'bc@kd': ['じん静脈→心臓', 'じん静脈の血液は、尿素などが最も少ない'],
+  'fd@si': ['門脈→肝臓', '食後、門脈の血液は養分を最も多くふくむ'],
+  'tx@si': ['門脈→肝臓', '小腸から来た血液は、心臓より先に肝臓へ'],
+  'bi@lv': ['たんのうへ', 'たん汁は肝臓でつくられ、たんのうにためられる'],
+  'bi@gb': ['十二指腸へ', 'たんのうのたん汁は、十二指腸に出される'],
+  'uz@lv': ['肝静脈→心臓', '尿素は、血液で運ばれる'],
+  'uz@ht': ['じん動脈→じん臓', '尿素は、じん臓でこし出される']
+};
+// what happens on arrival: [title, why] under the picture, and a short word on the picture
+const JOB = {
+  filter: ['こし出した！', 'じん臓が、尿素などと余分な水をこし出して、尿をつくった'],
+  back: ['尿素の少ない血液', 'じん臓を出た血液は、尿素などが最も少ない'],
+  store: ['たくわえた！', 'ブドウ糖の一部を、グリコーゲンにしてたくわえる'],
+  detox: ['無害にした！', '肝臓は、有害なものを無害なものに変える'],
+  keep: ['ためた！', 'たんのうは、肝臓の下にある小さな袋'],
+  fat: ['脂肪を細かく！', 'たん汁は消化酵素をふくまないが、脂肪を細かくする'],
+  toheart: ['心臓へ！', '尿素は、このあと血液でじん臓へ運ばれる'],
+  filter2: ['こし出した！', 'じん臓が尿素をこし出した。血液はじん静脈から心臓へ'],
+  out: ['すっきり！', 'ぼうこうにためた尿を、体の外へ出した']
+};
+const POPW = { filter: 'こしこし！', fill: 'ためる', out: 'すっきり！', back: '尿素が少ない', store: 'たくわえた！', detox: '無害に！', keep: 'ためた！', fat: '脂肪を細かく', toheart: 'じん臓へ行くよ', filter2: 'こしこし！' };
+// the start of a trip: the word on the picture
+const START = { F: '養分！', T: '有害なもの！', B: 'たん汁をつくった！', A: 'アンモニア！', R: 'アンモニア！' };
+const CHG = { q: 'アンモニアは、何に変わる？', s: '肝臓が、毒性の低いものに変えるよ', cards: ['尿素', 'グリコーゲン', 'たん汁', 'ブドウ糖'], a: '尿素', why: '肝臓は、有害なアンモニアを毒性の低い尿素に変える' };
+const VWHY = {
+  pv: '小腸と肝臓をつなぐ血管は門脈。食後、養分を最も多くふくむ',
+  hv: '肝臓から出る血管は肝静脈。大静脈に合流して心臓へ',
+  ra: '大動脈から分かれて、じん臓へ入る血管がじん動脈',
+  rv: 'じん臓から出る血管がじん静脈。尿素などが最も少ない',
+  ur: 'じん臓でつくられた尿を、ぼうこうへ運ぶ管が輸尿管'
+};
+/* ---------- the fun: jokes instead of scolding (the reason always stays underneath), combo words, titles to collect ---------- */
+const FUN = { rare: .18, bonusQ: .6, fever: 10 };   // a set with a sparkly delivery / a round of stage 4 or 5 with a bonus question / the combo that starts the fever
+const JOKE_MISS = ['そっちは工事中〜', 'おっとっと、Uターン', '行き先ちがい〜', '寄り道禁止〜', '通行止めでーす', 'あれれ？'];
+const JOKE_NAME = ['おしい！名札ちがい', 'その名前はおとなり', 'ニアミス！'];
+const JOKE_ORG = ['担当ちがい〜', 'それはおとなりの仕事', 'おしい！反対'];
+const JOKE_TIME = ['時間切れ〜', 'のんびりさん！'];
+const JOKE_RES = { 3: ['工場はフル回転！', 'かんぺきな運び屋！', 'パーフェクト！'], 2: ['いい流れ！', 'あと少しでパーフェクト！'], 1: ['もう1回いこう！', '工場はいつでもあいてるよ'] };
+const COMBO_WORD = { 5: 'ノリノリ！', 10: 'フィーバー！', 15: '絶好調！', 20: '工場長！' };   // 6 letters at most
+const TITLES = [[0, '工場みならい'], [3, '運び屋さん'], [6, 'こし出し名人'], [9, 'たくわえ名人'], [12, 'かんじんはかせ'], [15, 'かんじん工場長']];   // by all the stars (5 stages × 3)
+const starSum = () => Object.values(st.star).reduce((a, v) => a + v, 0);
+const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
+// a wrong move, as shown: [title (may joke), the reason (the science)]
+const missText = (tok, from, to) => {
+  const w = WHY[tok + '@' + from], rest = w[0].replace('…', '、') + w[1];
+  if (tok === 'un' && (to === 'ht' || to === 'lv')) return ['逆もどり禁止〜', '尿は血液にもどらないよ。' + w[1]];
+  if (to === 'ex' && tok === 'un' && from !== 'bl') return ['まだ早い〜！', '尿は、ぼうこうに一時たくわえられてから、体の外へ出るよ'];   // only urine goes out later
+  if (tok === 'uz' && from === 'lv' && to === 'kd') return ['近道はないよ〜', '肝臓とじん臓は、じかにはつながっていない。心臓を通るよ'];
+  if (tok === 'bi' && from === 'lv' && to === 'du') return ['たんのうをとばした！', 'たん汁は、まずたんのうにためられるよ'];
+  if ((tok === 'fd' || tok === 'tx') && from === 'si' && to === 'ht') return ['まず肝臓！', '小腸から来た血液は、心臓より先に肝臓へ行くよ'];
+  return [pick(JOKE_MISS), rest];
+};
+// stage 4: 肝臓 or じん臓 (the words of the job are short: one line)
+const ORGQ = [
+  { s: 'たん汁をつくる', a: 'lv', w: 'たん汁は肝臓でつくられ、たんのうにためられる' },
+  { s: 'グリコーゲンをたくわえる', a: 'lv', w: 'ブドウ糖の一部を、グリコーゲンとしてたくわえる' },
+  { s: 'アンモニアを尿素に変える', a: 'lv', w: 'タンパク質の分解でできた有害なアンモニアを、尿素に変える' },
+  { s: '有害なものを無害にする', a: 'lv', w: '小腸から来た血液の毒を、肝臓が消す' },
+  { s: '熱を出して体温を保つ', a: 'lv', w: '肝臓は、熱を出して体温を保つ' },
+  { s: '門脈から血液が流れこむ', a: 'lv', w: '小腸で吸収した養分は、門脈を通って肝臓へ' },
+  { s: '下にたんのうがある', a: 'lv', w: 'たんのうは、肝臓の下にある小さな袋' },
+  { s: '空腹のとき、糖を送り出す', a: 'lv', w: 'たくわえたグリコーゲンを糖にもどし、肝静脈で送り出す' },
+  { s: '尿素をこし出す', a: 'kd', w: 'じん臓は、血液から尿素などの不要物をこし出す' },
+  { s: '余分な水をこし出す', a: 'kd', w: 'じん臓は、余分な水もこし出して尿にする' },
+  { s: '尿をつくる', a: 'kd', w: 'こし出した尿素や水が、尿になる' },
+  { s: 'そら豆のような形', a: 'kd', w: 'じん臓は、そら豆のような形をしている' },
+  { s: 'こしの高さに左右1つずつ', a: 'kd', w: 'じん臓は、背中側のこしの高さに左右1つずつある' },
+  { s: '輸尿管でぼうこうとつながる', a: 'kd', w: '尿は輸尿管を通って、ぼうこうにたくわえられる' },
+  { s: 'じん静脈で血液が出ていく', a: 'kd', w: 'じん静脈の血液は、尿素などが最も少ない' },
+  { s: '塩分もこし出す', a: 'kd', w: '尿の約95％は水で、尿素や塩分をふくむ' }
+];
+// stage 5: tap the answer in the picture (names are hidden)
+const TAPQ = [
+  { q: '尿素などをこし出して、尿をつくる所は？', a: ['kd'], s: 'じん臓は、尿素や余分な水をこし出して尿をつくる' },
+  { q: '尿を一時たくわえておく所は？', a: ['bl'], s: '尿はぼうこうにたくわえられてから、体の外へ出される' },
+  { q: 'じん臓でつくられた尿を、ぼうこうへ運ぶ管は？', a: ['ur'], s: '尿は、輸尿管を通ってぼうこうへ' },
+  { q: '尿素などが最も少ない血液が流れる血管は？', a: ['rv'], s: 'じん臓で不要物をこし取ったあとの血液が、じん静脈を流れる' },
+  { q: '小腸と肝臓をつなぐ血管は？', a: ['pv'], s: '門脈は、小腸で吸収した養分を肝臓へ運ぶ' },
+  { q: '食後しばらくして、養分を最も多くふくむ血液が流れる血管は？', a: ['pv'], s: '小腸で吸収したブドウ糖やアミノ酸は、門脈を通って肝臓へ' },
+  { q: '空腹のとき、養分を多くふくむ血液が流れる血管は？', a: ['hv'], s: '肝臓はグリコーゲンを糖にもどし、肝静脈で送り出す' },
+  { q: 'たん汁をつくる所は？', a: ['lv'], s: 'つくるのは肝臓、ためておくのはたんのう' },
+  { q: 'たん汁をためておく所は？', a: ['gb'], s: 'たんのうは、肝臓の下にある小さな袋' },
+  { q: 'たん汁が出される、小腸のはじめの部分は？', a: ['du'], s: 'たんのうのたん汁は、十二指腸に出される' },
+  { q: 'アンモニアを尿素に変える所は？', a: ['lv'], s: '肝臓は、有害なアンモニアを毒性の低い尿素に変える' },
+  { q: 'ブドウ糖をグリコーゲンに変えて、たくわえる所は？', a: ['lv'], s: '肝臓は、ブドウ糖の一部をグリコーゲンとしてたくわえる' },
+  { q: '消化された養分の大部分を吸収する所は？', a: ['si'], s: '小腸のじゅう毛から吸収される。大腸は、おもに水分' },
+  { q: 'じん臓へ血液を運びこむ血管は？', a: ['ra'], s: '大動脈から分かれたじん動脈で、じん臓へ' },
+  { q: '小腸を通った血液が、心臓より先に向かう所は？', a: ['lv'], s: '門脈で肝臓へ。養分をたくわえたり、毒を消したりする' }
+];
+const STAGES = [
+  { n: 1, kind: 'link', t: '尿ができるまで', guide: true, laps: 2, trips: () => ['K'],
+    p: '光るつぶを、光る場所まで指でつなごう。',
+    memo: ['じん臓のしごと', 'じん臓は、血液から尿素などの不要物と余分な水をこし出して、尿をつくる。尿は輸尿管→ぼうこう→体の外。'] },
+  { n: 2, kind: 'link', t: '肝臓のしごと', guide: false, laps: 2, trips: () => shuffle(['F', 'T', 'B', 'A']),
+    p: 'つぶを、次の場所までつなごう。ここからは光らないよ。',
+    memo: ['肝臓のしごと', 'ブドウ糖をグリコーゲンにしてたくわえる。たん汁をつくる。有害なものを無害にする。アンモニアを尿素に変える。'] },
+  { n: 3, kind: 'link', t: '肝臓からじん臓へ', guide: false, names: true, laps: 2, trips: () => ['F', 'R'],
+    p: 'とちゅうで止まったら、名前のふだをえらぼう。',
+    memo: ['肝臓からじん臓へ', '肝臓でアンモニアを尿素に変え、血液でじん臓へ運び、じん臓でこし出す。小腸と肝臓をつなぐのは門脈。'] },
+  { n: 4, kind: 'organ', t: '肝臓？じん臓？', q: 16,
+    p: 'しごとを読んで、肝臓かじん臓をタップしよう。',
+    memo: ['肝臓とじん臓', '肝臓は、たん汁・グリコーゲン・毒を消す・尿素・体温。じん臓は、尿素や余分な水をこし出して尿をつくる。'] },
+  { n: 5, kind: 'tap', t: 'しくみクイズ', q: 10,
+    p: '答えの場所を、図の中でタップしよう。',
+    memo: ['血管と血液', '門脈は食後に養分が最も多い。空腹のときは肝静脈。じん静脈は尿素などが最も少ない。'] }
+];
+
+/* ---------- the picture: a 300 × 400 plan (a simple picture seen from the front; the liver is on the left of the picture) ---------- */
+const LW = 300, LH = 400;
+const PR = { ht: [130, 14, 54, 54], lv: [6, 78, 116, 76], gb: [79, 161, 24, 28], du: [100, 200, 38, 38], si: [6, 250, 126, 88], kd: [212, 84, 66, 100], bl: [210, 286, 60, 50], ex: [212, 356, 70, 38] };   // x, y, w, h
+const CEN = { ht: [157, 44], lv: [84, 118], gb: [91, 175], du: [119, 219], si: [72, 306], kd: [248, 146], bl: [240, 316], ex: [247, 370] };   // where the thing sits
+// where the words about a place pop up (out of the way of the names)
+const POPAT = { ht: [236, 58], lv: [64, 68], gb: [120, 176], du: [72, 300], si: [86, 284], kd: [250, 72], bl: [262, 276], ex: [172, 378] };
+const LBL = { ht: [188, 30, 'l'], lv: [40, 98, 'c'], gb: [76, 175, 'r'], du: [98, 230, 'r'], si: [30, 266, 'l'], kd: [250, 108, 'c'], bl: [240, 298, 'c'], ex: [247, 386, 'c'] };
+const VPTS = {
+  vc: [[146, 326], [146, 62]],
+  ao: [[168, 62], [168, 326]],
+  hv: [[120, 102], [146, 102]],
+  pv: [[14, 250], [14, 152]],
+  ra: [[168, 124], [220, 124]],
+  rv: [[220, 154], [146, 154]],
+  ur: [[226, 182], [228, 200], [228, 286]],
+  ue: [[240, 336], [240, 356]],
+  bd: [[91, 152], [91, 162]],
+  cd: [[91, 188], [91, 204], [104, 212]]
+};
+const VLAB = { vc: [150, 340, 'r'], ao: [164, 340, 'l'], hv: [118, 90, 'r'], pv: [20, 206, 'l'], ra: [174, 110, 'l'], rv: [174, 168, 'l'], ur: [234, 238, 'l'] };   // the name pill: x, y, which side x is on
+const STOP = { pv: [14, 196], hv: [134, 102], ra: [194, 124], rv: [196, 154], ur: [228, 240] };   // where the thing waits for the name of the tube (stage 3)
+const LEGP = {
+  'ht>kd': [CEN.ht, [168, 64], ...VPTS.ra, CEN.kd],
+  'kd>ht': [CEN.kd, ...VPTS.rv, [146, 64], CEN.ht],
+  'lv>ht': [CEN.lv, ...VPTS.hv, [146, 64], CEN.ht],
+  'si>lv': [CEN.si, ...VPTS.pv, CEN.lv],
+  'kd>bl': [CEN.kd, ...VPTS.ur, CEN.bl],
+  'bl>ex': [CEN.bl, ...VPTS.ue, CEN.ex],
+  'lv>gb': [CEN.lv, ...VPTS.bd, CEN.gb],
+  'gb>du': [CEN.gb, ...VPTS.cd, CEN.du]
+};
+const LEGTRUNK = { 'ht>kd': 'ao', 'kd>ht': 'vc', 'lv>ht': 'vc' };   // the part of the big vessel a leg runs along
+const USED = {};
+const usedOf = S => {   // the tubes a stage carries things through (stage 1 draws only these, and the legend shows only their colours)
+  if (!USED[S.n]) { const u = new Set(); for (const t of new Set(S.trips())) for (const l of TRIP[t]) { u.add(l.via); const tr = LEGTRUNK[l.from + '>' + l.to]; if (tr) u.add(tr); } USED[S.n] = u; }
+  return USED[S.n];
+};
+const lapLen = S => S.trips().reduce((a, t) => a + TRIP[t].length, 0);
+const polyLen = P => { let s = 0; for (let i = 1; i < P.length; i++) s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return s; };
+const polyAt = (P, d) => {
+  for (let i = 1; i < P.length; i++) {
+    const a = P[i - 1], b = P[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (d <= l || i === P.length - 1) { const u = l ? clamp(d / l, 0, 1) : 0; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
+    d -= l;
+  }
+  return P[P.length - 1];
+};
+const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy; const u = l2 ? clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2, 0, 1) : 0; return Math.hypot(p[0] - a[0] - dx * u, p[1] - a[1] - dy * u); };
+const polyDist = (p, P) => { let d = Infinity; for (let i = 1; i < P.length; i++) d = Math.min(d, segDist(p, P[i - 1], P[i])); return d; };
+const LEGLEN = {}, VOFF = {};
+for (const k of Object.keys(LEGP)) LEGLEN[k] = polyLen(LEGP[k]);
+// how far along a leg its tube starts (to fill the tube behind the thing)
+const voff = (k, v) => { const key = k + v; if (VOFF[key] == null) { const P = LEGP[k], q = VPTS[v][0]; let i = P.findIndex(p => p[0] === q[0] && p[1] === q[1]); VOFF[key] = i < 0 ? 0 : polyLen(P.slice(0, i + 1)); } return VOFF[key]; };
+// the place at a point of the plan (for joining) / the part at a point (for the tap quiz)
+const inRect = (p, r, m) => p[0] >= r[0] - m && p[0] <= r[0] + r[2] + m && p[1] >= r[1] - m && p[1] <= r[1] + r[3] + m;
+const placeAt = (p, m) => {
+  let best = null, bd = Infinity;
+  for (const k of PLACES) {
+    const r = PR[k];
+    if (!inRect(p, r, m)) continue;
+    const d = Math.hypot(p[0] - (r[0] + r[2] / 2), p[1] - (r[1] + r[3] / 2)) - (inRect(p, r, 0) ? 1000 : 0);
+    if (d < bd) { bd = d; best = k; }
+  }
+  return best;
+};
+const partAt = p => {
+  const inside = PLACES.some(k => inRect(p, PR[k], 0));
+  if (!inside) { let bv = null, bd = 11; for (const v of NAMED.concat(TRUNK)) { const d = polyDist(p, VPTS[v]); if (d < bd) { bd = d; bv = v; } } if (bv) return bv; }
+  return placeAt(p, 4);
+};
+
+/* ---------- words: Japanese breaks only between phrases (same rule as the other games) ---------- */
+const JW_NEXT = /[一-龯々〆ヶァ-ヺー0-9A-Za-z０-９①-⑳○「『（]/, JW_H = /[ぁ-ゖ]/, JW_P = 'をはがにでとへもやねよ', JW_STOP = '、。！？：→', JW_CLOSE = '」』）、。！？：';
+const jwText = t => {
+  const keep = new Uint8Array(t.length + 1);   // 1 = no break before this letter (inside a short 「」)
+  t.replace(/「([^」]{1,9})」/g, (m, inner, at) => { for (let k = at + 2; k < at + 1 + inner.length; k++) keep[k] = 1; return m; });
+  let out = t[0] || '', run = JW_H.test(t[0] || '') ? 1 : 0;
+  for (let i = 1; i < t.length; i++) {
+    const a = t[i - 1], b = t[i];
+    if (!keep[i] && ((JW_STOP.includes(a) && !JW_CLOSE.includes(b)) || (run && JW_NEXT.test(b) && (JW_P.includes(a) || (run >= 3 && a !== 'の'))))) out += '<wbr>';
+    out += b; run = JW_H.test(b) ? run + 1 : 0;
+  }
+  return out;
+};
+const jw = html => String(html).split(/(<[^>]*>)/).map(x => x[0] === '<' ? x : jwText(x)).join('');
+
+/* ---------- the layer ---------- */
+const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const DOWN = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const starSvg = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="' + (on ? '#ffcf3f' : 'none') + '" stroke="' + (on ? '#d18a00' : 'currentColor') + '" stroke-width="1.6" stroke-linejoin="round" opacity="' + (on ? 1 : .45) + '"/></svg>';
+const stars = n => '<span class="kjnStars" role="img" aria-label="星' + n + 'つ">' + [1, 2, 3].map(i => starSvg(i <= n)).join('') + '</span>';
+const HAND = '<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M13 9a5 5 0 0 1 10 0V24h2a4.5 4.5 0 0 1 8 1.5a4.5 4.5 0 0 1 8 2.5V44q0 12-13 12h-6q-8 0-12-7L4 38a4 4 0 0 1 6.5-4.5L13 40Z" fill="#fff" stroke="#18213a" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 25v6M33 26v5" fill="none" stroke="#18213a" stroke-width="1.8" stroke-linecap="round"/></svg>';   // a see-through finger: its tip at (18, 4)
+const root = document.createElement('section');
+root.className = 'kjnV'; root.id = 'kjnView'; root.hidden = true;
+root.setAttribute('data-neko-play', 'kanjin');   // the app's 「きょう使った時間」 counts this as the game
+root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'かんじん工場');
+root.innerHTML =
+  '<div class="kjnIn">' +
+    '<div class="kjnBar"><button class="kjnIc" id="kjnX" aria-label="もどる">×</button><b class="kjnTitle">かんじん工場</b>' +
+      '<button class="kjnLv" id="kjnLv" aria-label="段階をえらぶ"></button><button class="kjnIc" id="kjnMu"></button></div>' +
+    '<div class="kjnStat" id="kjnStat"><span id="kjnSA"></span><span class="kjnCb" id="kjnSC" hidden></span><span class="kjnTm" id="kjnST"></span></div>' +
+    '<div class="kjnStage" id="kjnStage"><canvas id="kjnCv" role="img" aria-label="肝臓とじん臓のしくみの図（前から見たかんたんな図）"></canvas>' +
+      '<div class="kjnName" id="kjnName" hidden role="group" aria-label="名前のふだ"></div>' +
+      '<div class="kjnStamp" id="kjnStamp" aria-hidden="true"></div>' +
+      '<div class="kjnPanel" id="kjnPanel" hidden></div></div>' +
+    '<div class="kjnInfo"><p class="kjnMsg" id="kjnMsg" role="status" aria-live="polite"></p><div class="kjnTmr" id="kjnTmr" hidden><i id="kjnTmrI"></i></div></div>' +
+    '<div class="kjnDock" id="kjnDock"></div>' +
+    '<div class="kjnTip" id="kjnTip" hidden aria-hidden="true"></div><div class="kjnHand" id="kjnHand" hidden aria-hidden="true"><i class="kjnRip" id="kjnRip"></i>' + HAND + '</div>' +
+    '<div class="kjnSh" id="kjnSh" hidden><div class="kjnShIn" id="kjnShIn"></div></div>' +
+  '</div>';
+document.body.appendChild(root);
+const $k = id => document.getElementById(id);
+const cv = $k('kjnCv'), stage = $k('kjnStage');
+const g = cv.getContext('2d');
+
+/* ---------- sound: made in the page, follows the app's mute switch ---------- */
+let lmute = false;   // only used when the page has no mute switch (a test page)
+const muted = () => { const m = document.getElementById('mute'); return m ? m.getAttribute('aria-pressed') === 'false' : lmute; };
+let actx = null, noiseBuf = null;
+const ac = () => {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } }
+  if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+  return actx;
+};
+const tone = (a, t, f, d, type, vol, f2) => {
+  const o = a.createOscillator(), gn = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .008); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + d + .03);
+};
+const noise = (a, t, d, f1, f2, vol, q) => {
+  if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate * .5, a.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+  const s = a.createBufferSource(), bp = a.createBiquadFilter(), gn = a.createGain();
+  s.buffer = noiseBuf; bp.type = 'bandpass'; bp.Q.value = q || 1.2;
+  bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .012); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+  s.connect(bp); bp.connect(gn); gn.connect(a.destination); s.start(t); s.stop(t + d + .02);
+};
+const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31];   // the notes of a combo go up a five-note scale
+const sfx = (kind, n) => {
+  if (muted()) return;
+  try {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime + .005;
+    if (kind === 'beat') { const v = (n || 1) * .7; tone(a, t, 92, .16, 'sine', .36 * v, 52); tone(a, t, 210, .1, 'triangle', .16 * v, 120); tone(a, t + .17, 104, .12, 'sine', .24 * v, 60); }
+    else if (kind === 'ok') { const f = 523.25 * Math.pow(2, PENTA[Math.min(PENTA.length - 1, Math.max(0, (n || 1) - 1))] / 12); tone(a, t, f, .16, 'triangle', .15); tone(a, t + .05, f * 2, .12, 'sine', .05); }
+    else if (kind === 'flow') { noise(a, t, .32, 500, 2400, .12, 1); }
+    else if (kind === 'filter') { for (let i = 0; i < 5; i++) { noise(a, t + i * .07, .06, 2400 - i * 250, 1200, .1, 3); tone(a, t + i * .07, 900 + i * 120, .05, 'sine', .04); } }
+    else if (kind === 'store') { [784, 1046.5].forEach((f, i) => tone(a, t + i * .07, f, .1, 'square', .04)); tone(a, t + .14, 1568, .14, 'triangle', .07); }
+    else if (kind === 'change') [660, 880, 1175, 1568].forEach((f, i) => tone(a, t + i * .06, f, .12, 'triangle', .08));
+    else if (kind === 'flush') { noise(a, t, .55, 2600, 300, .14, .8); tone(a, t + .05, 700, .4, 'sine', .05, 200); }
+    else if (kind === 'bad') { tone(a, t, 440, .16, 'sine', .13, 400); tone(a, t + .15, 330, .26, 'sine', .13, 300); }
+    else if (kind === 'pop') tone(a, t, 520, .12, 'sine', .12, 880);
+    else if (kind === 'lap') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(a, t + i * .08, f, .16, 'triangle', .12)); noise(a, t, .6, 400, 3000, .1, .8); }
+    else if (kind === 'rare') { [1568, 1976, 2349, 3136, 2349, 3136].forEach((f, i) => tone(a, t + i * .055, f, .14, 'triangle', .07)); }
+    else if (kind === 'fever') { tone(a, t, 330, .42, 'sawtooth', .05, 990); [659.25, 830.6, 987.8, 1318.5].forEach((f, i) => tone(a, t + .3 + i * .07, f, .22, 'triangle', .11)); }
+    else if (kind === 'party') { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(a, t + i * .1, f, .16, 'triangle', .13)); [1046.5, 1318.5, 1568].forEach(f => tone(a, t + .56, f, 1, 'triangle', .08)); }
+  } catch (e) {}
+};
+const renderMute = () => { const m = muted(); $k('kjnMu').innerHTML = m ? SPK_OFF : SPK_ON; $k('kjnMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
+
+/* ---------- colours (light and dark) ---------- */
+let COL = {};
+const readColors = () => {
+  const cs = getComputedStyle(document.documentElement);
+  const v = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
+  const dark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  COL = dark ? {
+    dark, ink: v('--ink', '#f3f0e6'), sub: v('--sub', '#b3bbd2'), paper: v('--paper', '#252c44'),
+    r: '#ff4d63', rL: '#ffc2ca', b: '#4f86ff', bL: '#c3d5ff', y: '#ffd43b', yL: '#fff0a8', g: '#5fd06a', gL: '#c6f5cb', o: '#ffa94d', p: '#c08bff', u: '#fff3bf',
+    rPill: '#d9344a', bPill: '#3566dc', yPill: '#b08900', gPill: '#2f8f3a',
+    heart: '#d9445a', heartL: '#ff9aa8', liver: '#8a4a3c', liverL: '#d98c74', kid: '#7a3d5c', kidL: '#d58fb1', gbF: '#35603a', gbL: '#7ccf84',
+    si: '#5a3f45', siL: '#c58f98', bl: '#4f4630', blL: '#d9c27a', faint: 'rgba(243,240,230,.17)', gold: '#ffd54a', hl: '#ffd54a', ok: '#5fd39a', no: '#ff7a63', tag: 'rgba(16,22,44,.86)', tagInk: '#fff'
+  } : {
+    dark, ink: v('--ink', '#18213a'), sub: v('--sub', '#5d6884'), paper: v('--paper', '#fffdf7'),
+    r: '#e0283f', rL: '#8f1022', b: '#2563eb', bL: '#173f9e', y: '#e8b100', yL: '#8a6400', g: '#2f9e44', gL: '#1b6b2c', o: '#f08c00', p: '#7b3fb5', u: '#ffe066',
+    rPill: '#d42038', bPill: '#2259d6', yPill: '#9a6b00', gPill: '#237a35',
+    heart: '#f27a8a', heartL: '#c4304a', liver: '#f0a58f', liverL: '#b4472f', kid: '#e8a6c2', kidL: '#a3405f', gbF: '#c6ecb6', gbL: '#2f9e44',
+    si: '#ffe0d6', siL: '#dd8f7e', bl: '#fff6d6', blL: '#d9a400', faint: 'rgba(24,33,58,.13)', gold: '#c98a00', hl: '#ffb000', ok: '#1f9d61', no: '#d83a22', tag: 'rgba(255,255,255,.94)', tagInk: '#18213a'
+  };
+  COL.font = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif';
+};
+const colOf = c => COL[c] || COL.r;
+const pillOf = c => c === 'r' ? COL.rPill : c === 'b' ? COL.bPill : c === 'y' ? COL.yPill : COL.gPill;
+
+/* ---------- state ---------- */
+let W = 300, H = 400, DPR = 1, sx = 1, sy = 1, ox = 0, oy = 0, sc = 1;
+let open = false, raf = 0;
+let R = null;        // the round on screen (null = before a round)
+let A = null;        // the thing running from one place to the next
+let finger = null;   // a finger joining: { id, x, y, over }
+let PV = null;       // the first screen of a stage (before スタート): { S, trips, leg, tok, at }
+let goalR = null;    // where the goal box was drawn (for checking)
+let fx = [];         // pops of words, bubbles, rings, confetti, the blood going back by itself
+let beatAt = 0, beatTimer = 0, bpm = 72;
+let timers = [];     // timeouts of this round (cleared when the round stops)
+let shakeT = 0, hidAt = 0;
+const later = (f, ms) => { const r = R; const id = setTimeout(() => { timers = timers.filter(x => x !== id); if (R === r && open) f(); }, ms); timers.push(id); };
+
+/* ---------- size ---------- */
+const fit = () => {   // the plan keeps its shape within a little: x and y may stretch a bit to fill the stage
+  let ax = (W - 8) / LW, ay = (H - 8) / LH;
+  if (ay > ax * 1.3) ay = ax * 1.3;
+  if (ax > ay * 1.15) ax = ay * 1.15;
+  sx = ax; sy = ay; sc = Math.min(ax, ay); ox = (W - LW * sx) / 2; oy = (H - LH * sy) / 2;
+};
+const X = x => ox + x * sx, Y = y => oy + y * sy;
+const toPlan = (px, py) => [(px - ox) / sx, (py - oy) / sy];
+const resize = () => {
+  const r = stage.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  fit(); kick();
+};
+if (window.ResizeObserver) new ResizeObserver(() => { if (open) resize(); }).observe(stage);
+window.addEventListener('resize', () => { if (open) resize(); });
+
+/* ---------- drawing ---------- */
+const fz = k => Math.round(clamp(13 * sc * (k || 1), 12, 17 * (k || 1)));
+const font = (px, w) => (w || 900) + ' ' + px + 'px ' + COL.font;
+const rr = (x, y, w, h, r) => {   // r: one radius or [tl, tr, br, bl]
+  const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r];
+  g.beginPath(); g.moveTo(x + a, y); g.lineTo(x + w - b, y); g.arcTo(x + w, y, x + w, y + b, b); g.lineTo(x + w, y + h - c); g.arcTo(x + w, y + h, x + w - c, y + h, c);
+  g.lineTo(x + d, y + h); g.arcTo(x, y + h, x, y + h - d, d); g.lineTo(x, y + a); g.arcTo(x, y, x + a, y, a); g.closePath();
+};
+const rectOf = (q, inset) => { const i = inset || 0; return [X(q[0]) + i, Y(q[1]) + i, q[2] * sx - 2 * i, q[3] * sy - 2 * i]; };
+const tracePoly = (P, r) => {
+  g.beginPath(); g.moveTo(X(P[0][0]), Y(P[0][1]));
+  for (let i = 1; i < P.length - 1; i++) g.arcTo(X(P[i][0]), Y(P[i][1]), X(P[i + 1][0]), Y(P[i + 1][1]), r);
+  g.lineTo(X(P[P.length - 1][0]), Y(P[P.length - 1][1]));
+};
+const pxLen = P => { let s = 0; for (let i = 1; i < P.length; i++) s += Math.hypot((P[i][0] - P[i - 1][0]) * sx, (P[i][1] - P[i - 1][1]) * sy); return s; };
+const tw = id => id === 'vc' || id === 'ao' ? Math.max(6, 8 * sc) : id === 'bd' || id === 'cd' || id === 'ue' ? Math.max(4, 5 * sc) : Math.max(5, 6.5 * sc);
+const pulse = now => {   // the heart: lub and dub
+  if (!beatAt) return 0;
+  const d = now - beatAt;
+  return d < 0 ? 0 : Math.max(Math.exp(-d / 110), d > 170 ? .6 * Math.exp(-(d - 170) / 100) : 0) * (d < 900 ? 1 : 0);
+};
+const idle = () => !R || R.phase === 'end';
+const curLeg = () => R && R.legs ? R.legs[R.li] : null;
+// how each tube looks now: 'hide' | 'faint' | 'on' | 'run' (filling behind the thing) | 'ghost' (the next one, stage 1 and hints)
+// the first screen of a stage: the picture as the round will start, with the first thing in its place
+const pvLook = id => {
+  const S = PV.S;
+  if (S.kind === 'link') {
+    if (S.guide && PV.leg.via === id) return 'ghost';
+    if (TRUNK.includes(id)) return 'faint';
+    return S.guide && usedOf(S).has(id) ? 'faint' : 'hide';
+  }
+  return S.kind === 'tap' ? 'faint' : 'on';
+};
+const lookOf = id => {
+  if (!R && PV) return pvLook(id);
+  if (idle()) return 'on';
+  const S = R.S;
+  if (S.kind === 'link') {
+    if (R.on.has(id)) return 'on';
+    if (A && A.via === id) return 'run';
+    if (A && LEGTRUNK[A.k] === id) return 'on';
+    if (R.phase === 'lapfx') return 'on';
+    const l = curLeg();
+    if (l && (S.guide || R.hintT) && l.via === id && !A) return 'ghost';
+    if (TRUNK.includes(id)) return 'faint';
+    return S.guide && usedOf(S).has(id) ? 'faint' : 'hide';   // stage 1: only the tubes it uses
+  }
+  if (S.kind === 'tap') return R.show && R.show.includes(id) ? 'on' : 'faint';
+  return 'on';
+};
+const showLabel = id => {
+  if (!R && PV) { const S = PV.S; if (S.kind === 'tap') return false; if (S.kind === 'link' && NAMED.includes(id)) return !S.names && !!S.guide && PV.leg.via === id; return true; }
+  if (idle()) return true;
+  const S = R.S;
+  if (S.kind === 'tap') return !!(R.show && R.show.includes(id));
+  if (S.kind === 'link' && NAMED.includes(id)) {
+    const l = curLeg();
+    if (S.names) return R.named.has(id);
+    return R.on.has(id) || (A && A.via === id) || ((S.guide || R.hintT) && l && l.via === id && !A);
+  }
+  return true;
+};
+const hlOf = id => {   // a glowing outline: the next place (stage 1 and hints), the place under the finger, the answer (stage 5)
+  if (!R) return PV && PV.S.guide && PV.leg && PV.leg.to === id ? 'g' : null;
+  if (R.tut && R.tut.hl === id) return 'a';   // the lesson presses here
+  if (R.tut && R.tut.over === id) return 'f';
+  if (R.S.kind === 'link' && R.phase === 'play' && !A) {
+    if (finger && finger.over === id) return 'f';
+    const l = curLeg();
+    if (l && (R.S.guide || R.hintT) && l.to === id) return 'g';
+  }
+  if (R.S.kind === 'organ' && R.paint && R.paint[id]) return 'a';
+  if (R.S.kind === 'tap' && R.show && R.show.includes(id)) return 'a';
+  if (R.bad && R.bad.id === id && performance.now() - R.bad.t < 700) return 'x';
+  return null;
+};
+const drawGlow = (kind, now, pathFn, lw) => {
+  const col = kind === 'x' ? COL.no : kind === 'a' ? COL.ok : COL.hl;
+  const k = kind === 'g' ? .55 + .45 * Math.sin(now / 180) : 1;
+  g.save(); g.globalAlpha = k; g.strokeStyle = col; g.lineWidth = lw; pathFn(); g.stroke(); g.restore();
+};
+const LBLDX = {};   // how far a name was moved right when drawn (canvas px): the words of a lesson keep clear of where it really is
+const label = (id, x, y, al, col) => {   // the name of a place (hidden in stage 5: a ？)
+  const sh = showLabel(id);
+  g.font = font(fz(id === 'gb' || id === 'du' || id === 'ex' ? .95 : 1.05)); g.textAlign = al === 'r' ? 'right' : al === 'l' ? 'left' : 'center'; g.textBaseline = 'middle';
+  let px = X(x);
+  if (id === 'kd' && sh) {   // on a narrow screen the name of じん臓 moves right, clear of the じん動脈 tag
+    const hw = g.measureText(NAME[id]).width / 2; g.save(); g.font = font(fz(.85)); const pr = X(VLAB.ra[0]) + g.measureText(NAME.ra).width + 10; g.restore();
+    px = Math.min(W - 4 - hw, Math.max(px, pr + 4 + hw));
+  }
+  LBLDX[id] = px - X(x);
+  if (sh) { g.fillStyle = col || COL.ink; g.fillText(NAME[id], px, Y(y)); }
+  else if ((R ? R.S : PV ? PV.S : {}).kind === 'tap') { g.fillStyle = COL.sub; g.globalAlpha = .65; g.fillText('？', X(x), Y(y)); g.globalAlpha = 1; }
+};
+const placeGlow = (id, now, pathFn) => { const hk = hlOf(id); if (hk) drawGlow(hk, now, pathFn, 3.5); };
+const heartPath = (k) => {   // a heart shape around CEN.ht, k = size
+  const [cx, cy] = [157, 42], s = 27 * k;
+  g.beginPath(); g.moveTo(X(cx), Y(cy + s * .95));
+  g.bezierCurveTo(X(cx - s * 1.25), Y(cy + s * .1), X(cx - s * .9), Y(cy - s * 1.05), X(cx), Y(cy - s * .45));
+  g.bezierCurveTo(X(cx + s * .9), Y(cy - s * 1.05), X(cx + s * 1.25), Y(cy + s * .1), X(cx), Y(cy + s * .95));
+  g.closePath();
+};
+const drawHeart = now => {
+  const k = 1 + .05 * (reducedMo() ? 0 : pulse(now)) * (R && R.fever ? 1.6 : 1), cx = X(157), cy = Y(42);
+  g.save(); g.translate(cx, cy); g.scale(k, k); g.translate(-cx, -cy);
+  heartPath(1); g.fillStyle = COL.heart; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.heartL; g.stroke();
+  placeGlow('ht', now, () => heartPath(1.12));
+  g.restore();
+  label('ht', ...LBL.ht);
+};
+const drawLiver = now => {
+  const [x, y, w, h] = rectOf(PR.lv), rad = [34 * sc, 16 * sc, 30 * sc, 40 * sc];
+  rr(x, y, w, h, rad); g.fillStyle = COL.liver; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.liverL; g.stroke();
+  // the glycogen kept (stage 2 and 3): little hexagons
+  const n = R && R.gly ? Math.min(R.gly, 6) : 0;
+  for (let i = 0; i < n; i++) {
+    const hx = X(20 + (i % 3) * 11 + (i >= 3 ? 5 : 0)), hy = Y(122 + (i >= 3 ? 11 : 0)), r = 4.6 * sc;
+    g.beginPath(); for (let j = 0; j < 6; j++) { const a = Math.PI / 6 + j * Math.PI / 3; g.lineTo(hx + r * Math.cos(a), hy + r * Math.sin(a)); } g.closePath();
+    g.fillStyle = COL.o; g.fill(); g.lineWidth = 1; g.strokeStyle = COL.liverL; g.stroke();
+  }
+  placeGlow('lv', now, () => rr(x - 2, y - 2, w + 4, h + 4, rad.map(q => q + 2)));
+  label('lv', ...LBL.lv);
+};
+const drawGb = now => {
+  const [cx, cy] = [91, 175];
+  const path = k => { g.beginPath(); g.ellipse(X(cx), Y(cy + 1), 10 * sx * k, 13.5 * sy * k, 0, 0, 7); };
+  path(1); g.fillStyle = COL.gbF; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.gbL; g.stroke();
+  placeGlow('gb', now, () => path(1.35));
+  label('gb', ...LBL.gb);
+};
+const drawGut = now => {
+  // the small intestine: a box with a coiled tube in it
+  const [x, y, w, h] = rectOf(PR.si);
+  rr(x, y, w, h, 24 * sc); g.fillStyle = COL.si; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.siL; g.stroke();
+  g.save(); rr(x, y, w, h, 24 * sc); g.clip();
+  g.strokeStyle = COL.siL; g.globalAlpha = .55; g.lineWidth = Math.max(2.5, 4 * sc); g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath();
+  for (let row = 0; row < 3; row++) {
+    const yy = 262 + row * 26, dir = row % 2 ? -1 : 1;
+    for (let i = 0; i <= 40; i++) { const u = i / 40, px = dir > 0 ? 18 + u * 102 : 120 - u * 102, py = yy + Math.sin(u * Math.PI * 5) * 5; (row === 0 && i === 0) ? g.moveTo(X(px), Y(py)) : g.lineTo(X(px), Y(py)); }
+  }
+  g.stroke(); g.restore();
+  placeGlow('si', now, () => rr(x - 2, y - 2, w + 4, h + 4, 26 * sc));
+  label('si', ...LBL.si);
+  // the duodenum: a C-shaped bit of tube, going down into the small intestine
+  g.save(); g.lineCap = 'round';
+  const du = () => { g.beginPath(); g.moveTo(X(136), Y(204)); g.bezierCurveTo(X(100), Y(198), X(100), Y(240), X(126), Y(236)); g.lineTo(X(126), Y(252)); };
+  du(); g.strokeStyle = COL.siL; g.lineWidth = Math.max(9, 12 * sc); g.stroke();
+  du(); g.strokeStyle = COL.si; g.lineWidth = Math.max(6, 8.5 * sc); g.stroke();
+  g.restore();
+  placeGlow('du', now, () => { g.beginPath(); g.arc(X(119), Y(219), 21 * sc, 0, 7); });
+  label('du', ...LBL.du);
+};
+const kidPath = k => {   // a bean: a round shape with a dent on the left (where the tubes go in and out)
+  const cx = 248, cy = 134, rx = 30 * k, ry = 46 * k;
+  g.beginPath();
+  g.moveTo(X(cx - rx * .55), Y(cy - ry * .2));
+  g.bezierCurveTo(X(cx - rx * 1.05), Y(cy - ry * .55), X(cx - rx * .6), Y(cy - ry * 1.05), X(cx), Y(cy - ry));
+  g.bezierCurveTo(X(cx + rx * 1.3), Y(cy - ry * .95), X(cx + rx * 1.3), Y(cy + ry * .95), X(cx), Y(cy + ry));
+  g.bezierCurveTo(X(cx - rx * .6), Y(cy + ry * 1.05), X(cx - rx * 1.05), Y(cy + ry * .55), X(cx - rx * .55), Y(cy + ry * .2));
+  g.quadraticCurveTo(X(cx - rx * .3), Y(cy), X(cx - rx * .55), Y(cy - ry * .2));
+  g.closePath();
+};
+const drawKidney = now => {
+  kidPath(1); g.fillStyle = COL.kid; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.kidL; g.stroke();
+  placeGlow('kd', now, () => kidPath(1.1));
+  label('kd', ...LBL.kd);
+};
+const drawBladder = now => {
+  const [x, y, w, h] = rectOf(PR.bl), rad = [18 * sc, 18 * sc, 24 * sc, 24 * sc];
+  rr(x, y, w, h, rad); g.fillStyle = COL.bl; g.fill();
+  const f = R ? clamp(R.fillShow == null ? R.fill : R.fillShow, 0, 1) : .35;
+  if (f > 0) { g.save(); rr(x, y, w, h, rad); g.clip(); g.fillStyle = COL.y; g.globalAlpha = .55; g.fillRect(x, y + h * (1 - .8 * f), w, h); g.restore(); }
+  rr(x, y, w, h, rad); g.lineWidth = 2; g.strokeStyle = COL.blL; g.stroke();
+  placeGlow('bl', now, () => rr(x - 2, y - 2, w + 4, h + 4, rad.map(q => q + 2)));
+  label('bl', ...LBL.bl);
+};
+const drawOut = now => {
+  const [x, y, w, h] = rectOf(PR.ex);
+  g.save(); rr(x, y, w, h, 12 * sc); g.setLineDash([5, 4]); g.lineWidth = 2; g.strokeStyle = COL.sub; g.stroke(); g.restore();
+  placeGlow('ex', now, () => rr(x - 2, y - 2, w + 4, h + 4, 14 * sc));
+  label('ex', ...LBL.ex);
+};
+const drawVessel = (id, now) => {
+  const L0 = lookOf(id); if (L0 === 'hide') return;
+  const P = VPTS[id], w = tw(id), rad = 10 * sc, c = VCOL[id];
+  const hk = hlOf(id); if (hk) drawGlow(hk, now, () => tracePoly(P, rad), w + 9);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  if (L0 === 'faint' || L0 === 'ghost') {
+    tracePoly(P, rad); g.strokeStyle = COL.faint; g.lineWidth = w; g.stroke();
+    if (L0 === 'ghost') { tracePoly(P, rad); g.setLineDash([2, w * 1.3]); g.lineDashOffset = -now / 25; g.strokeStyle = COL.hl; g.lineWidth = w * .55; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0; }
+  } else {
+    let u = 1;
+    if (L0 === 'run' && A) {   // filling up behind the thing
+      const dd = A.u * LEGLEN[A.k] - voff(A.k, id);
+      u = clamp(dd / polyLen(P), 0, 1);
+      tracePoly(P, rad); g.strokeStyle = COL.faint; g.lineWidth = w; g.stroke();
+      if (u <= 0) return;
+      g.lineDashOffset = 0; g.setLineDash([pxLen(P) * u, 1e5]);
+    }
+    tracePoly(P, rad); g.strokeStyle = COL[c + 'L']; g.lineWidth = w + 3; g.stroke();
+    tracePoly(P, rad); g.strokeStyle = colOf(c); g.lineWidth = w; g.stroke();
+    g.setLineDash([]);
+    if (u >= 1 && !idle()) {   // light dashes going along
+      const fast = R.phase === 'lapfx' ? 3 : 1 + Math.min(1.5, R.combo * .12);
+      tracePoly(P, rad); g.setLineDash([w * .5, w * 1.5]); g.lineDashOffset = -now / 22 * fast * sc;
+      g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = w * .36; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+    }
+  }
+  if (VLAB[id] && showLabel(id) && (L0 !== 'faint' || TRUNK.includes(id))) {
+    const [lx, ly, al] = VLAB[id], f = fz(.85), txt = NAME[id];
+    g.font = font(f); const w2 = g.measureText(txt).width + 10, th = f + 7;
+    const x = al === 'l' ? X(lx) : X(lx) - w2, y = Y(ly) - th / 2;
+    rr(x, y, w2, th, th / 2);
+    const pale = L0 === 'ghost' || L0 === 'faint';
+    g.fillStyle = pale ? (COL.dark ? 'rgba(255,255,255,.14)' : 'rgba(24,33,58,.08)') : pillOf(c); g.fill();
+    g.fillStyle = pale ? COL.ink : '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, x + w2 / 2, y + th / 2 + .5);
+  }
+};
+const drawGap = () => {   // じん静脈 goes over 大動脈: a gap in 大動脈 (only when じん静脈 is drawn)
+  if (lookOf('rv') === 'hide' || lookOf('ao') === 'hide') return;
+  g.strokeStyle = COL.paper; g.lineWidth = tw('rv') + 5; g.lineCap = 'butt';
+  g.beginPath(); g.moveTo(X(168), Y(147)); g.lineTo(X(168), Y(161)); g.stroke();
+};
+// the thing being carried
+const thingNow = () => {
+  if (!R && PV && PV.tok) return { p: CEN[PV.at], tok: PV.tok };
+  if (A) return { p: polyAt(LEGP[A.k], A.u * LEGLEN[A.k]), tok: A.tok };
+  if (R && R.S.kind === 'link' && R.tok && R.cur && R.phase !== 'end' && !R.gone) return { p: CEN[R.cur], tok: R.tok };
+  return null;
+};
+const star4 = (x, y, s) => { g.beginPath(); g.moveTo(x, y - s); g.quadraticCurveTo(x, y, x + s, y); g.quadraticCurveTo(x, y, x, y + s); g.quadraticCurveTo(x, y, x - s, y); g.quadraticCurveTo(x, y, x, y - s); g.fill(); };
+const drawSparkle = (x, y, r, now) => {   // flat (wide, not tall)
+  const t = reducedMo() ? 0 : now / 600;
+  g.save(); g.shadowColor = 'transparent';
+  g.lineWidth = 3; g.strokeStyle = COL.gold; g.setLineDash([4, 5]); g.lineDashOffset = -t * 20;
+  g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+  g.fillStyle = COL.gold;
+  for (let i = 0; i < 3; i++) { const a = t + i * 2.094; star4(x + Math.cos(a) * r * 2, y + Math.sin(a) * r * .9, (3.5 + 1.5 * Math.sin(t * 3 + i)) * Math.max(1, sc)); }
+  g.restore();
+};
+const tokR = () => Math.max(11, 12 * sc);   // the thing to move: big enough to see and to touch
+const drawHalo = (x, y, r, now) => {   // a slow glow round the thing to move (still, when motion is reduced)
+  g.save(); g.strokeStyle = COL.hl; g.fillStyle = COL.hl;
+  if (reducedMo()) { g.globalAlpha = .3; g.beginPath(); g.arc(x, y, r + 6, 0, 7); g.fill(); g.globalAlpha = .9; g.lineWidth = 3; g.beginPath(); g.arc(x, y, r + 8, 0, 7); g.stroke(); }
+  else {
+    const u = (now % 1600) / 1600;
+    g.globalAlpha = .22 + .16 * Math.sin(now / 255); g.beginPath(); g.arc(x, y, r + 7, 0, 7); g.fill();
+    g.globalAlpha = .9 * (1 - u); g.lineWidth = 3.5; g.beginPath(); g.arc(x, y, r + 4 + 16 * u, 0, 7); g.stroke();
+  }
+  g.restore();
+};
+const drawTok = (tok, px, py, now, small, noTag) => {
+  const T = TOK[tok], x = X(px), y = Y(py), r = tokR() * (small ? .8 : 1) * (!A && !small && !reducedMo() ? 1 + .08 * Math.sin(now / 160) : 1);
+  g.save();
+  g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = colOf(T.c); g.fill();
+  g.shadowColor = 'transparent'; g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke();
+  if (T.dots) {   // 尿素 (yellow) and extra water (pale blue) in the blood
+    for (let i = 0; i < 4; i++) { const a = i * 1.57 + .5; g.beginPath(); g.arc(x + Math.cos(a) * r * .5, y + Math.sin(a) * r * .5, r * .2, 0, 7); g.fillStyle = i % 2 ? '#bfe3ff' : '#ffe066'; g.fill(); }
+  } else { g.beginPath(); g.arc(x - r * .32, y - r * .34, r * .28, 0, 7); g.fillStyle = 'rgba(255,255,255,.75)'; g.fill(); }
+  if (!noTag) {   // the name of the thing, under it
+    const f = Math.max(12, Math.round(11.5 * sc)); g.font = font(f);
+    const w2 = g.measureText(T.n).width + 10, th = f + 6, tx = clamp(x - w2 / 2, 2, W - w2 - 2), ty = y + r + 3;
+    rr(tx, ty, w2, th, th / 2); g.fillStyle = COL.tag; g.fill(); g.lineWidth = 1.5; g.strokeStyle = colOf(T.c); g.stroke();
+    g.fillStyle = COL.tagInk; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(T.n, tx + w2 / 2, ty + th / 2 + .5);
+  }
+  g.restore();
+  return r;
+};
+const drawThing = now => {
+  if (R && R.park) drawTok(R.park.tok, CEN[R.park.at][0] + 16, CEN[R.park.at][1] - 22, now, true, true);
+  const D = thingNow(); if (!D) return;
+  if (!R || (R.S.kind === 'link' && R.phase === 'play' && !A && !finger && !R.touched)) drawHalo(X(D.p[0]), Y(D.p[1]), tokR(), now);   // glows until it is touched
+  const r = drawTok(D.tok, D.p[0], D.p[1], now);
+  const x = X(D.p[0]), y = Y(D.p[1]);
+  if (R && R.rare && R.S.kind === 'link') drawSparkle(x, y, r, now);
+  if (R && R.phase === 'name' && R.ask) {   // waiting for a name
+    g.save(); g.font = font(fz(1.2)); g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tx = x + (D.p[0] > 150 ? -1 : 1) * (r + 13 * sc + 5);
+    g.fillStyle = COL.hl; g.beginPath(); g.arc(tx, y, 13 * sc, 0, 7); g.fill();
+    g.fillStyle = '#5a3a00'; g.fillText('？', tx, y + 1); g.restore();
+  }
+};
+const drawFinger = () => {
+  if (!finger || !R || R.S.kind !== 'link' || R.phase !== 'play') return;
+  const D = thingNow(); if (!D) return;
+  const x0 = X(D.p[0]), y0 = Y(D.p[1]);
+  g.save(); g.setLineDash([3, 7]); g.lineCap = 'round'; g.lineWidth = 5; g.strokeStyle = colOf(TOK[D.tok].c);
+  g.globalAlpha = .7; g.beginPath(); g.moveTo(x0, y0); g.lineTo(finger.x, finger.y); g.stroke(); g.setLineDash([]);
+  g.globalAlpha = 1; g.beginPath(); g.arc(finger.x, finger.y, 10, 0, 7); g.lineWidth = 3; g.strokeStyle = COL.hl; g.stroke();
+  g.restore();
+};
+const drawFx = now => {
+  fx = fx.filter(f => now - f.t0 < f.dur);
+  for (const f of fx) {
+    const u = (now - f.t0) / f.dur;
+    if (u < 0) continue;
+    if (f.k === 'txt') {
+      g.save(); g.globalAlpha = u < .75 ? 1 : 1 - (u - .75) / .25;
+      let s = f.big ? fz(1.7) : fz(f.sz || 1.05); g.font = font(s);
+      const tw0 = g.measureText(f.txt).width, lim = W - 16;
+      if (tw0 > lim) { s = Math.max(12, s * lim / tw0); g.font = font(s); }
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      const w2 = g.measureText(f.txt).width, y = Y(f.y) - (f.big ? 0 : u * 18 * sc), x = clamp(X(f.x), w2 / 2 + 6, W - w2 / 2 - 6);
+      g.lineWidth = 5; g.strokeStyle = COL.paper; g.strokeText(f.txt, x, y);
+      g.fillStyle = f.col; g.fillText(f.txt, x, y); g.restore();
+    } else if (f.k === 'bub') {
+      const e = ease(clamp(u, 0, 1)), x = X(f.x + (f.tx - f.x) * e), y = Y(f.y + (f.ty - f.y) * e);
+      g.save(); g.globalAlpha = u < .8 ? 1 : (1 - u) / .2; g.beginPath(); g.arc(x, y, 3.4 * sc, 0, 7);
+      g.fillStyle = f.col; g.fill(); g.lineWidth = 1.2; g.strokeStyle = COL.dark ? 'rgba(255,255,255,.6)' : 'rgba(24,33,58,.35)'; g.stroke(); g.restore();
+    } else if (f.k === 'ring') {
+      g.save(); g.globalAlpha = 1 - u; g.lineWidth = 4 * (1 - u) + 1; g.strokeStyle = f.col;
+      g.beginPath(); g.arc(X(f.x), Y(f.y), (10 + 40 * u) * sc, 0, 7); g.stroke(); g.restore();
+    } else if (f.k === 'mover') {   // the blood going back to the heart by itself (stage 3)
+      const p = polyAt(LEGP[f.leg], clamp(u, 0, 1) * LEGLEN[f.leg]);
+      g.save(); g.globalAlpha = u < .85 ? 1 : (1 - u) / .15; drawTok(f.tok, p[0], p[1], now, true, true); g.restore();
+    } else if (f.k === 'conf') {
+      const t = (now - f.t0) / 1000, x = f.x + f.vx * t, y = f.y + f.vy * t + 420 * t * t;
+      g.save(); g.translate(x, y); g.rotate(f.r + f.vr * t); g.globalAlpha = u < .8 ? 1 : (1 - u) / .2; g.fillStyle = f.col;
+      if (f.s) { g.beginPath(); g.arc(0, 0, 5, 0, 7); g.fill(); } else g.fillRect(-4, -6, 8, 12);
+      g.restore();
+    }
+  }
+};
+const draw = now => {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.clearRect(0, 0, W, H);
+  const sh = now - shakeT < 300 && !reducedMo() ? Math.sin((now - shakeT) / 18) * 4 * (1 - (now - shakeT) / 300) : 0;
+  if (sh) g.translate(sh, 0);
+  drawLiver(now); drawGb(now); drawGut(now); drawKidney(now); drawBladder(now); drawOut(now);
+  drawVessel('vc', now); drawVessel('ao', now); drawGap();
+  for (const v of ['rv', 'ra', 'hv', 'pv', 'ur', 'ue', 'bd', 'cd']) drawVessel(v, now);
+  drawHeart(now);
+  drawThing(now); drawFinger(); drawTutCv(now); drawGoal(); drawFx(now);
+  if (R || !PV) { g.font = font(Math.max(11, Math.round(11 * sc)), 700); g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillStyle = COL.sub; g.fillText('前から見たかんたんな図', 6, H - 5); }   // not under the first card
+};
+const tick = now => {
+  raf = 0;
+  if (!open || document.hidden) return;
+  if (R && R.tut) updateTut(now);
+  if (A) stepFlow(now);
+  if (R && R.S.kind === 'organ' && R.q && !R.q.done && R.phase === 'play') {
+    const left = 1 - (now - R.q.t0) / R.q.lim;
+    $k('kjnTmrI').style.transform = 'scaleX(' + clamp(left, 0, 1).toFixed(3) + ')';
+    if (left <= 0) answerOrgan(null);
+  }
+  if (R && R.fillShow != null && R.fillShow !== R.fill) R.fillShow += clamp(R.fill - R.fillShow, -.03, .03);
+  drawStat(now);
+  draw(now);
+  raf = requestAnimationFrame(tick);
+};
+const kick = () => { if (!raf && open && !document.hidden) raf = requestAnimationFrame(tick); };
+
+/* ---------- the heartbeat (the heart sends the blood): faster with every right move ---------- */
+const setBpm = () => { bpm = R ? Math.min(140, 72 + 5 * R.combo) : 72; };
+const beatLoop = () => {
+  beatTimer = 0;
+  if (!open || !R || R.phase === 'end' || document.hidden) return;
+  beatAt = performance.now();
+  sfx('beat', .8 + Math.min(.3, R.combo * .03));
+  beatTimer = setTimeout(beatLoop, 60000 / bpm);
+};
+const startBeat = () => { stopBeat(); beatTimer = setTimeout(beatLoop, 250); };
+const stopBeat = () => { if (beatTimer) clearTimeout(beatTimer); beatTimer = 0; };
+
+/* ---------- words under the picture, and the numbers above it ---------- */
+let msgKey = '';
+const setMsg = (b, s, no) => {
+  const h = (b ? '<b' + (no ? ' class="no"' : '') + '>' + jw(b) + '</b>' : '') + (s ? '<small>' + jw(s) + '</small>' : '');
+  if (h !== msgKey) { $k('kjnMsg').innerHTML = h; msgKey = h; }
+};
+let lastCombo = 0;
+const statSet = (id, h) => { const el = $k(id); if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; el.hidden = !h; } };
+const secs = now => R ? Math.max(0, ((R.tutAt || Math.min(now, R.tEnd || now)) - R.t0) / 1000 + R.pen - R.bonus) : 0;   // stands still during a finger lesson
+const drawStat = now => {
+  stage.classList.toggle('fever', !!(R && R.fever && R.phase !== 'end'));
+  stage.classList.toggle('bonus', !!(R && R.q && R.q.bonus && !R.q.done && R.phase !== 'end'));
+  if (R && R.phase !== 'end') {
+    const S = R.S;
+    statSet('kjnSA', '');   // how much is left: in the goal box on the picture
+    statSet('kjnSC', R.combo >= 2 ? R.combo + 'コンボ' : '');
+    statSet('kjnST', secs(now).toFixed(1) + '秒');
+    if (R.combo !== lastCombo) { lastCombo = R.combo; const c = $k('kjnSC'); c.classList.remove('pop'); if (R.combo >= 2 && !reducedMo()) { void c.offsetWidth; c.classList.add('pop'); } }
+  } else {
+    const n = st.sel, b = st.best[n];
+    statSet('kjnSA', '段階' + n + '「' + STAGES[n - 1].t + '」');
+    statSet('kjnSC', '');
+    statSet('kjnST', b ? 'ベスト' + b.toFixed(1) + '秒' : '');
+  }
+};
+const lvButton = () => { $k('kjnLv').innerHTML = '段階' + st.sel + DOWN; };
+const setDock = kind => {
+  const d = $k('kjnDock');
+  const b = (a, cls, txt, sub) => '<button class="kjnB ' + cls + '" data-a="' + a + '">' + txt + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+  if (kind === 'intro') d.innerHTML = b('sheet', 'ghost', '段階をえらぶ') + b('start', 'main', 'スタート');
+  else if (kind === 'result') d.innerHTML = (R && R.openNext ? b('next', 'ghost', '段階' + (st.sel + 1) + 'へ') : b('sheet', 'ghost', '段階をえらぶ')) + b('start', 'main', 'もう1回');
+  else if (kind === 'link') d.innerHTML = b('restart', 'ghost', 'はじめから') + b('hint', 'ghost', 'ヒント', R && R.S.guide ? '' : '＋3秒');
+  else if (kind === 'organ') d.innerHTML = b('lv', 'liv', '肝臓') + b('kd', 'kid', 'じん臓');
+  else if (kind === 'tap') d.innerHTML = b('restart', 'ghost', 'はじめから') + b('pass', 'ghost', 'わからない');
+};
+
+/* ---------- panels: before a round, after a round, the list of stages ---------- */
+const LEG = [['r', '動脈血'], ['b', '静脈血'], ['y', '尿の通り道'], ['g', 'たん汁の通り道']];
+const legend = S => { const u = [...usedOf(S)]; return '<div class="kjnLeg">' + LEG.filter(c => u.some(v => VCOL[v] === c[0])).map(c => '<span><i style="background:' + COL[c[0]] + '"></i>' + c[1] + '</span>').join('') + '</div>'; };
+const NOTE = {
+  1: 'じん臓は本当は左右に1つずつ。図では1つだけかいたよ。血液の黄色のつぶは尿素など、水色は余分な水。',
+  3: '心臓に来た血液は、肺をまわってから全身へ送り出される。図では肺をとばしているよ。'
+};
+const showIntro = () => {
+  stopRound(); R = null;
+  const S = STAGES[st.sel - 1], b = st.best[S.n];
+  PV = { S };
+  if (S.kind === 'link') { const tr = S.trips(), l = TRIP[tr[0]][0]; Object.assign(PV, { trips: tr, leg: l, tok: PRE[tr[0]] ? 'nh' : l.tok, at: l.from }); }
+  const p = $k('kjnPanel');
+  p.innerHTML = '<div class="kjnCard"><h3><em>段階' + S.n + '</em>' + jw(S.t) + '</h3><p>' + jw(S.p) + '</p>' + (S.kind === 'link' ? legend(S) : '') +
+    (NOTE[S.n] ? '<p class="kjnNote">' + jw(NOTE[S.n]) + '</p>' : '') +
+    '<div class="kjnBest' + (b ? '' : ' kjnRule') + '">' + (b ? 'ベスト' + b.toFixed(1) + '秒' : (S.n < NST && st.lv <= S.n ? jw('ミス2回までで、次の段階がひらくよ') : '')) + (st.star[S.n] ? stars(st.star[S.n]) : '') + '</div></div>';   // kjnRule: hidden on short screens (the goal box shows the misses)
+  p.hidden = false; p.classList.add('low'); lvButton();
+  setDock('intro'); $k('kjnTmr').hidden = true;
+  const n = starSum(), nx = TITLES.find(t => t[0] > n);
+  if (!n && S.kind === 'link') setMsg('光るつぶをさわると、はじまるよ', '');   // the very first time: one thing to do
+  else setMsg('称号「' + titleOf(n) + '」', '★' + n + '/' + NST * 3 + (nx ? '　あと★' + (nx[0] - n) + 'で「' + nx[1] + '」' : '　いちばん上の称号！'));
+  kick();
+};
+const showResult = res => {
+  const S = R.S, p = $k('kjnPanel');
+  p.innerHTML = '<div class="kjnCard kjnRes"><h3>' + (res.clear ? 'クリア！' : 'ゴール！') + '</h3>' +
+    '<div class="kjnTop"><span class="kjnTime">' + res.time.toFixed(1) + '<small>秒</small></span>' + stars(res.star) + '</div>' +
+    (res.best ? '<div class="kjnNew">ベスト更新！</div>' : res.first ? '<div class="kjnNew">はじめてのクリア！</div>' : '') +
+    '<div class="kjnRow"><span>ミス' + res.miss + '回</span><span>さいだい' + res.maxC + 'コンボ</span>' + (res.pen ? '<span>ヒント＋' + res.pen + '秒</span>' : '') + '</div>' +
+    (res.opened ? '<p class="kjnOpen">' + jw('段階' + (S.n + 1) + '<span class="kjnOt">「' + STAGES[S.n].t + '」</span>がひらいたよ！') + '</p>' : (!res.clear && S.n < NST && st.lv <= S.n ? '<p class="kjnOpen">' + jw('ミス2回までで、次の段階がひらくよ') + '</p>' : '')) +
+    '<div class="kjnMemo"><b>' + S.memo[0] + '</b><span>' + jw(S.memo[1]) + '</span></div>' +
+    '</div>';
+  p.hidden = false; p.classList.remove('low'); setDock('result'); setMsg('', '');
+};
+const openSheet = () => {
+  const el = $k('kjnShIn');
+  const n = starSum(), nx = TITLES.find(t => t[0] > n);
+  el.innerHTML = '<div class="kjnShTop"><b>段階をえらぶ</b><button class="kjnIc" id="kjnShX" aria-label="とじる">×</button></div>' +
+    '<div class="kjnGo"><b>称号「' + titleOf(n) + '」</b><small>★' + n + '/' + NST * 3 + '　キラキラ便×' + st.kira + '</small>' + (nx ? '<small>あと★' + (nx[0] - n) + 'で「' + nx[1] + '」</small>' : '<small>いちばん上の称号！</small>') + '</div><div class="kjnList">' +
+    STAGES.map(S => {
+      const lock = S.n > st.lv, b = st.best[S.n];
+      return '<button data-n="' + S.n + '"' + (lock ? ' disabled' : '') + (S.n === st.sel ? ' aria-current="true"' : '') + '><span class="kjnNo">' + S.n + '</span><span class="kjnTx">' + S.t +
+        '<small>' + (lock ? '前の段階をクリアするとひらくよ' : b ? 'ベスト' + b.toFixed(1) + '秒' : 'まだクリアしていない') + '</small></span>' + (st.star[S.n] ? stars(st.star[S.n]) : '') + '</button>';
+    }).join('') + '</div>';
+  $k('kjnSh').hidden = false;
+};
+const closeSheet = () => { $k('kjnSh').hidden = true; };
+let stampTimer = 0;
+const stampPop = word => {   // a round gold stamp (no picture files)
+  const el = $k('kjnStamp');
+  if (reducedMo()) return;
+  el.innerHTML = word;   // one of the fixed words above
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(stampTimer); stampTimer = setTimeout(() => el.classList.remove('on'), 1700);
+};
+const confetti = n => {
+  if (reducedMo()) return;
+  const now = performance.now(), cols = [COL.r, COL.y, '#ffcf3f', COL.g, COL.o];
+  for (let i = 0; i < n; i++) fx.push({ k: 'conf', t0: now + Math.random() * 300, dur: 2200, x: Math.random() * W, y: -10 - Math.random() * 60, vx: (Math.random() - .5) * 80, vy: 40 + Math.random() * 90, r: Math.random() * 6, vr: (Math.random() - .5) * 8, col: cols[i % cols.length], s: i % 3 === 0 });
+};
+const popTxt = (txt, x, y, col, big, sz) => {
+  fx = fx.filter(f => !(f.k === 'txt' && Math.abs(f.y - y) < 24 && Math.abs(f.x - x) < 80));   // the same place: the newest word only
+  fx.push({ k: 'txt', txt, x, y, col: col || COL.ink, big, sz, t0: performance.now(), dur: big ? 1100 : 1200 });
+};
+const BAND = [100, 372];   // the free band in the picture for big words (under the small intestine)
+const popBig = (txt, col, sz) => popTxt(txt, BAND[0], BAND[1], col || COL.hl, !sz, sz);
+
+/* ---------- a round ---------- */
+const stopRound = () => {
+  timers.forEach(clearTimeout); timers = [];
+  stopBeat(); A = null; finger = null; hideTut();
+  if (R && R.phase !== 'end') R = null;
+  $k('kjnName').hidden = true;
+};
+const startRound = () => {
+  const pv = PV;
+  stopRound(); closeSheet(); PV = null;
+  ac();   // the sound starts inside the tap (iPhone)
+  const S = STAGES[st.sel - 1], now = performance.now();
+  R = { S, t0: now, pen: 0, bonus: 0, kiraGot: 0, fever: false, rare: false, miss: 0, combo: 0, maxC: 0, phase: 'play', k: 0, lap: 1, hintT: 0, gly: 0, fill: 0, fillShow: 0, touched: false, tut: null, tutAt: 0, preTrips: pv && pv.S === S && pv.trips ? pv.trips : null };
+  lastCombo = 0;
+  $k('kjnPanel').hidden = true; $k('kjnPanel').classList.remove('low'); fx = [];
+  if (S.kind === 'link') {
+    newLap();
+    setDock('link');
+    if (!st.tut.link) startTut('link');
+  } else {
+    if (S.kind === 'organ') R.qs = shuffle(ORGQ).slice(0, S.q);
+    else R.qs = shuffle(TAPQ).slice(0, S.q);
+    R.qi = -1; R.paint = {}; R.show = null;
+    R.bonusQ = Math.random() < FUN.bonusQ ? 2 + Math.floor(Math.random() * (R.qs.length - 2)) : -1;
+    if (R.bonusQ === 8 && S.kind === 'organ') R.bonusQ = 9;   // not with 「スピードアップ！」
+    setDock(S.kind);
+    if (!st.tut[S.kind]) startTut(S.kind); else nextQ();   // the first time: the lesson first, then the questions
+  }
+  setBpm(); startBeat(); sfx('pop'); kick();
+};
+const newLap = () => {
+  R.trips = R.preTrips || R.S.trips(); R.preTrips = null; R.ti = -1; R.kl = 0;   // the first set is the one on the first screen
+  R.lapLegs = R.trips.reduce((s, t) => s + TRIP[t].length, 0);
+  R.on = new Set(); R.named = new Set(); R.park = null;
+  R.rare = Math.random() < FUN.rare;
+  if (R.rare) { popTxt('キラキラ便！', BAND[0], BAND[1] - 4, COL.gold, false, 1.15); sfx('rare'); }
+  nextTrip(true);
+};
+// the next thing to carry (first = the first of a set: say where it starts)
+const nextTrip = first => {
+  R.ti++;
+  if (R.ti >= R.trips.length) { lapDone(); return; }
+  const key = R.trips[R.ti];
+  R.trip = key; R.legs = TRIP[key]; R.li = 0; R.gone = false;
+  const l = R.legs[0];
+  R.cur = l.from; R.tok = l.tok; R.phase = 'play'; R.hintT = 0; R.ask = null; R.touched = false;
+  if (START[key]) popTxt(START[key], ...POPAT[l.from], COL.ink, false, 1.05);
+  fx.push({ k: 'ring', t0: performance.now(), dur: 500, x: CEN[l.from][0], y: CEN[l.from][1], col: COL.hl });
+  if (PRE[key]) {   // ammonia in the liver: it becomes urea first
+    R.tok = 'nh';
+    if (PRE[key] === 'auto') {
+      R.phase = 'change';
+      setMsg('アンモニアが来た', 'タンパク質の分解でできた、有害なもの');
+      later(() => { R.tok = 'uz'; R.phase = 'play'; sfx('change'); popTxt('尿素に変身！', ...POPAT.lv, COL.ok, false, 1.1); setMsg('アンモニア→尿素', CHG.why); }, 900);
+    } else openAsk('chg');
+    return;
+  }
+  if (first) setMsg(R.lap + '回目', NAME[l.from] + 'から始まるよ');
+};
+const lapDone = () => {
+  R.phase = 'lapfx'; sfx('lap'); R.gone = true;
+  if (R.rare && R.lapMiss0 !== false) { R.rare = false; gotKira(); setMsg('キラキラ！−1秒', 'キラキラ便を、ミスなしで運びきった'); }
+  R.rare = false; R.lapMiss0 = true;
+  popBig(R.lap >= R.S.laps ? 'ゴール！' : '半分クリア！');
+  later(() => {
+    if (R.lap >= R.S.laps) { endRound(); return; }
+    R.lap++;
+    newLap();
+  }, 1100);
+};
+const good = () => {
+  R.combo++; R.maxC = Math.max(R.maxC, R.combo); setBpm();
+  sfx('ok', R.combo);
+  if (R.combo > 0 && R.combo % 5 === 0) popBig(COMBO_WORD[R.combo] || R.combo + 'コンボ！');
+  if (R.combo === FUN.fever && !R.fever) { R.fever = true; sfx('fever'); }
+};
+const comboEnd = () => { R.combo = 0; setBpm(); R.fever = false; };
+const missed = () => {
+  R.miss++; comboEnd(); sfx('bad'); shakeT = performance.now(); R.lapMiss0 = false;
+  if (R.rare) { R.rare = false; const now = performance.now(), d = thingNow(); if (d) fx.push({ k: 'ring', t0: now, dur: 520, x: d.p[0], y: d.p[1], col: COL.gold }); }
+};
+const gotKira = () => { R.bonus++; R.kiraGot++; st.kira++; saveSt(); sfx('rare'); };
+
+/* ---------- the finger lesson: once for each new way of playing (a see-through finger; a still arrow and words when motion is reduced) ---------- */
+const TUT = {
+  link: { anim: 3000, text: S => S.guide ? '光る所まで、指でなぞろう' : '次の場所まで、指でなぞろう' },
+  name: { anim: 3000, text: () => '名前のふだを、1まいタップ' },
+  organ: { anim: 2300, total: 2700, text: () => '肝臓か、じん臓をタップ' },
+  tap: { anim: 2100, total: 2500, text: () => '答えの場所を、図でタップ' }
+};
+const boxIn = () => root.firstChild.getBoundingClientRect();
+const relOf = el => { const a = el.getBoundingClientRect(), b = boxIn(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+const cvPt = p => { const a = cv.getBoundingClientRect(), b = boxIn(); return [a.left - b.left + X(p[0]), a.top - b.top + Y(p[1])]; };
+const dockBtn = a => $k('kjnDock').querySelector('[data-a="' + a + '"]');
+const mix = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+const polyPart = (P, a, b) => {   // the points of P between the lengths a and b
+  const out = [polyAt(P, a)]; let d = 0;
+  for (let i = 1; i < P.length; i++) { d += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d > a && d < b) out.push(P[i]); }
+  out.push(polyAt(P, b)); return out;
+};
+const cvRect = r => { const a = cv.getBoundingClientRect(), b = boxIn(); return { x: a.left - b.left + X(r[0]), y: a.top - b.top + Y(r[1]), w: r[2] * sx, h: r[3] * sy }; };
+const tipSpot = (anchor, avoid, ah = 0) => {   // ah: half the height of the thing pointed at   // where the words cover the least of what the child must see, near the thing they point at
+  const t = $k('kjnTip'), b = boxIn(), c = cv.getBoundingClientRect(), x0 = c.left - b.left, y0 = c.top - b.top, w = t.offsetWidth, h = t.offsetHeight;
+  let best = null;
+  for (let yy = y0 + 4; yy + h <= y0 + c.height - 4; yy += 5) for (let xx = Math.max(6, x0 + 4); xx + w <= Math.min(b.width - 6, x0 + c.width - 4) + .5; xx += 5) {
+    let cost = 0;
+    for (const r of avoid) { const ux = Math.min(xx + w, r.x + r.w) - Math.max(xx, r.x), uy = Math.min(yy + h, r.y + r.h) - Math.max(yy, r.y); if (ux > 0 && uy > 0) cost += ux * uy * (r.k || 1); }
+    const dx = anchor[0] < xx ? xx - anchor[0] : anchor[0] > xx + w ? anchor[0] - xx - w : 0, dy = anchor[1] < yy ? yy - anchor[1] : anchor[1] > yy + h ? anchor[1] - yy - h : 0;
+    cost += 4 * Math.hypot(dx, dy);
+    if (!best || cost < best.cost) best = { x: xx, y: yy, cost };
+  }
+  if (!best) best = { x: clamp(anchor[0] - w / 2, 6, b.width - w - 6), y: clamp(anchor[1] + 20, 4, b.height - h - 4) };
+  const side = anchor[1] <= best.y ? 'down' : anchor[1] >= best.y + h ? 'up' : 'none', gap = (side === 'down' ? best.y - anchor[1] : side === 'up' ? anchor[1] - best.y - h : 0) - ah;
+  return { x: best.x, y: best.y, w, h, side: gap > 46 ? 'none' : side, ax: anchor[0], bw: b.width, bh: b.height };
+};
+const tapArrow = (q, r) => {   // box px: from just outside the words to just outside the place r (already widened); [x1, y1, x2, y2]
+  const c = [r.x + r.w / 2, r.y + r.h / 2], s0 = [clamp(c[0], q.x, q.x + q.w), clamp(c[1], q.y, q.y + q.h)];
+  const d = Math.hypot(c[0] - s0[0], c[1] - s0[1]) || 1, ux = (c[0] - s0[0]) / d, uy = (c[1] - s0[1]) / d, a = [s0[0] + ux * 4, s0[1] + uy * 4];
+  let e = [c[0] - ux * 10, c[1] - uy * 10];
+  for (let t = 0; t < d; t += 2) { const x = a[0] + ux * t, y = a[1] + uy * t; if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { e = [x - ux * 2, y - uy * 2]; break; } }
+  return [a[0], a[1], e[0], e[1]];
+};
+const tipPut = q => {   // place the words where tipSpot chose
+  const t = $k('kjnTip');
+  t.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px)';
+  t.style.setProperty('--ax', clamp(q.ax - q.x, 16, q.w - 16).toFixed(1) + 'px');
+  t.dataset.side = q.side;
+};
+const linkAvoid = T => {   // stages 1 to 3: the thing, the way it goes, the place it goes to and the names of the two places
+  const out = [], r0 = tokR(), P = LEGP[T.leg], L = LEGLEN[T.leg], q = cvPt(CEN[T.from]);
+  out.push({ x: q[0] - r0 - 12, y: q[1] - r0 - 12, w: 2 * r0 + 24, h: 2 * r0 + 46, k: 6 });   // the thing and its name under it
+  for (let d = 0; d <= L; d += 8) { const p = cvPt(polyAt(P, d)); out.push({ x: p[0] - 10, y: p[1] - 10, w: 20, h: 20, k: 4 }); }
+  out.push(Object.assign(cvRect(PR[T.to]), { k: 2 }));
+  for (const k of Object.keys(LBL)) { const l = LBL[k]; if (!l) continue; const p = cvPt([l[0], l[1]]); p[0] += LBLDX[k] || 0; const lw = 3.2 * 16, x = l[2] === 'l' ? p[0] - 4 : l[2] === 'r' ? p[0] - lw + 4 : p[0] - lw / 2; out.push({ x, y: p[1] - 14, w: lw, h: 28, k: k === T.from || k === T.to ? 5 : 1 }); }   // the names of the two places most; the other names a little
+  return out;
+};
+const goalAvoid = () => { if (!goalR) return []; const a = cv.getBoundingClientRect(), b = boxIn(); return [{ x: a.left - b.left + goalR.x - 4, y: a.top - b.top + goalR.y - 4, w: goalR.w + 8, h: goalR.h + 8, k: 20 }]; };
+const startTut = k => {
+  const now = performance.now(), T = { k, t0: now, rm: reducedMo(), anim: TUT[k].anim, total: TUT[k].total || 0, hl: null, over: null, pt: null };
+  if (k === 'link') { const l = curLeg(); T.leg = l.from + '>' + l.to; T.from = l.from; T.to = l.to; }
+  if (k === 'tap') { const ans = R.qs[0].a; T.at = ['ht', 'bl', 'ex', 'gb'].find(q => !ans.includes(q)); }
+  R.tut = T; R.tutAt = now;
+  if (k === 'organ') { setMsg('', '');   // the words of the lesson sit over the message area (a line here would be half covered on a small screen)
+    ['lv', 'kd'].forEach(a => { const b = dockBtn(a); if (b) b.classList.add('kjnLook'); }); }
+  if (k === 'tap') setMsg('問題が出たら', '答えの場所を、図の中でタップしよう');
+  const tip = $k('kjnTip'); tip.textContent = TUT[k].text(R.S); tip.hidden = false;
+  updateTut(now); kick();
+};
+const tutAgain = () => { const T = R.tut; T.hold = false; T.t0 = performance.now(); T.spot = null; R.touched = false; kick(); };   // nothing was carried: the finger shows it again, the thing glows again
+const hideTut = () => { $k('kjnHand').hidden = true; $k('kjnTip').hidden = true; $k('kjnDock').querySelectorAll('.kjnLook').forEach(b => b.classList.remove('kjnLook')); };
+const endTut = () => {   // a touch, a card or the time ends the lesson; the clock starts from here
+  const T = R && R.tut; if (!T) return;
+  st.tut[T.k] = 1; saveSt();   // seen: it does not come again
+  R.t0 += performance.now() - R.tutAt; R.tut = null; R.tutAt = 0;
+  hideTut();
+  if (T.k === 'organ' || T.k === 'tap') nextQ();
+  kick();
+};
+const handAt = (p, s, o, rip, ro) => {   // the finger with its tip at p (in the game box); pressed when s < 1
+  const h = $k('kjnHand');
+  if (!p || !(o > 0)) { h.hidden = true; return; }
+  h.hidden = false; h.style.opacity = (.85 * Math.min(1, o)).toFixed(2);
+  h.style.transform = 'translate(' + (p[0] - 18).toFixed(1) + 'px,' + (p[1] - 4).toFixed(1) + 'px) scale(' + (s || 1).toFixed(3) + ')';
+  const r = $k('kjnRip'); r.style.opacity = (ro || 0).toFixed(2); r.style.transform = 'scale(' + (rip || .3).toFixed(3) + ')';
+};
+const tipAt = (x, y, side) => {   // the words of the lesson, kept inside the game box; side 'up' = above the point
+  const t = $k('kjnTip'), b = boxIn(), w = t.offsetWidth, h = t.offsetHeight;
+  const left = clamp(x - w / 2, 6, b.width - w - 6), top = clamp(side === 'up' ? y - h : y, 4, b.height - h - 4);
+  t.style.transform = 'translate(' + left.toFixed(1) + 'px,' + top.toFixed(1) + 'px)';
+  t.style.setProperty('--ax', clamp(x - left, 16, w - 16).toFixed(1) + 'px');
+  t.dataset.side = side;
+};
+const press = (e, a, b) => { const u = clamp((e - a) / (b - a), 0, 1); return { s: .88, rip: .4 + .8 * u, ro: 1 - u }; };
+const updateTut = now => {
+  const T = R.tut, e = now - T.t0;
+  if (T.total && e >= T.total) { endTut(); return; }
+  const play = !T.rm && e < T.anim;   // the moving finger (not when motion is reduced)
+  T.hl = null; T.over = null; T.pt = null;
+  if (T.hold) { handAt(null); $k('kjnTip').hidden = true; return; }   // the child's own finger is on the picture
+  $k('kjnTip').hidden = false;
+  if (T.k === 'link') {
+    if (play) {
+      const P = LEGP[T.leg]; let u = 0, f = { s: 1 }, o = 1;
+      if (e < 400) o = e / 400;
+      else if (e < 700) f = press(e, 400, 700);
+      else if (e < 2200) { u = ease((e - 700) / 1500); f = { s: .88 }; }
+      else if (e < 2500) { u = 1; f = { s: .88 + .12 * (e - 2200) / 300 }; }
+      else { u = 1; o = 1 - (e - 2500) / 500; }
+      T.d = u * LEGLEN[T.leg]; T.pt = polyAt(P, T.d); if (u > .85) T.over = T.to;
+      handAt(cvPt(T.pt), f.s, o, f.rip, f.ro);
+    } else handAt(null);
+    const bw = boxIn().width;
+    if (!T.spot || T.spot.bw !== bw) T.spot = tipSpot(cvPt(CEN[T.from]), linkAvoid(T).concat(goalAvoid()), tokR());
+    tipPut(T.spot);
+  } else if (T.k === 'name') {
+    const bx = relOf($k('kjnName')), D = thingNow();
+    if (play && D) {
+      const q0 = cvPt(D.p), c1 = [bx.x + bx.w * .12, bx.y + bx.h * .55], c2 = [bx.x + bx.w * .88, bx.y + bx.h * .55];
+      let p = c2, o = 1;
+      if (e < 400) { p = q0; o = e / 400; } else if (e < 1100) p = mix(q0, c1, ease((e - 400) / 700)); else if (e < 2500) p = mix(c1, c2, ease((e - 1100) / 1400)); else o = 1 - (e - 2500) / 500;
+      handAt(p, 1, o);
+    } else handAt(null);
+    tipAt(bx.x + bx.w / 2, bx.y - 12, 'up');
+  } else if (T.k === 'organ') {
+    const b1 = dockBtn('lv'), b2 = dockBtn('kd'); if (!b1 || !b2) { endTut(); return; }
+    const r1 = relOf(b1), r2 = relOf(b2), p1 = [r1.x + r1.w * .5, r1.y + r1.h * .45], p2 = [r2.x + r2.w * .5, r2.y + r2.h * .45];
+    if (play) {
+      let p = p1, f = { s: 1 }, o = 1;
+      if (e < 300) o = e / 300;
+      else if (e < 650) { f = press(e, 300, 650); T.hl = 'lv'; }
+      else if (e < 1300) p = mix(p1, p2, ease((e - 650) / 650));
+      else if (e < 1650) { p = p2; f = press(e, 1300, 1650); T.hl = 'kd'; }
+      else { p = p2; o = 1 - (e - 1650) / 500; }
+      handAt(p, f.s, o, f.rip, f.ro);
+    } else handAt(null);
+    tipAt((p1[0] + p2[0]) / 2, Math.min(r1.y, r2.y) - 12, 'up');
+  } else if (T.k === 'tap') {
+    const pt = cvPt(CEN[T.at]), p0 = [pt[0] + 40, pt[1] + 60];
+    if (play) {
+      let p = pt, f = { s: 1 }, o = 1;
+      if (e < 350) { p = p0; o = e / 350; }
+      else if (e < 900) p = mix(p0, pt, ease((e - 350) / 550));
+      else if (e < 1250) { f = press(e, 900, 1250); T.hl = T.at; }
+      else { T.hl = T.at; if (e >= 1650) o = 1 - (e - 1650) / 450; }
+      handAt(p, f.s, o, f.rip, f.ro);
+    } else { handAt(null); T.hl = T.at; }
+    const bw = boxIn().width;
+    if (!T.spot || T.spot.bw !== bw) { const r = cvRect(PR[T.at] || [CEN[T.at][0] - 15, CEN[T.at][1] - 15, 30, 30]); T.spot = tipSpot([pt[0], r.y + r.h / 2], [Object.assign(r, { x: r.x - 8, y: r.y - 8, w: r.w + 16, h: r.h + 16, k: 6 })].concat(PLACES.filter(q => q !== T.at).map(q => Object.assign(cvRect(PR[q]), { k: 1 })), goalAvoid()), r.h / 2); T.arrow = T.rm && T.spot.side === 'none' ? tapArrow(T.spot, r) : null; }   // the other places a little
+    tipPut(T.spot);
+  }
+};
+const drawTutCv = now => {   // the lesson on the picture: the dotted line behind the moving finger, then a still arrow
+  const T = R && R.tut; if (!T || T.hold) return;
+  if (T.k === 'tap') {   // motion reduced: a still dashed arrow from the words to the place
+    if (!T.arrow) return;
+    const a = cv.getBoundingClientRect(), b = boxIn(), [x1, y1, x2, y2] = T.arrow.map((v, i) => v - (i % 2 ? a.top - b.top : a.left - b.left));
+    const d = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+    g.save(); g.lineCap = 'round'; g.setLineDash([8, 6]); g.lineWidth = 4; g.strokeStyle = COL.hl;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - ux * 10, y2 - uy * 10); g.stroke(); g.setLineDash([]);
+    g.fillStyle = COL.hl; g.beginPath(); g.moveTo(x2 + ux * 5, y2 + uy * 5); g.lineTo(x2 - ux * 12 - uy * 9, y2 - uy * 12 + ux * 9); g.lineTo(x2 - ux * 12 + uy * 9, y2 - uy * 12 - ux * 9); g.closePath(); g.fill();
+    g.restore(); return;
+  }
+  if (T.k !== 'link' || R.phase !== 'play') return;
+  const P = LEGP[T.leg], L = LEGLEN[T.leg], line = pts => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); };
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  if (T.pt) {
+    g.setLineDash([3, 7]); g.lineWidth = 5; g.strokeStyle = colOf(TOK[R.tok].c); g.globalAlpha = .7;
+    line(polyPart(P, 0, T.d));
+  } else if (T.rm || now - T.t0 >= T.anim) {   // a still dashed arrow along the tube, from the thing to the place
+    const a0 = Math.min(L * .4, (tokR() + 9) / sc), a1 = Math.max(a0 + 1, L - 16 / sc), pts = polyPart(P, a0, a1);
+    const e = pts[pts.length - 1], f = polyAt(P, Math.max(a0, a1 - 6 / sc)), ex = X(e[0]), ey = Y(e[1]), d = Math.hypot(ex - X(f[0]), ey - Y(f[1])) || 1, ux = (ex - X(f[0])) / d, uy = (ey - Y(f[1])) / d;
+    pts[pts.length - 1] = [(ex - ux * 10 - ox) / sx, (ey - uy * 10 - oy) / sy];
+    g.setLineDash([8, 6]); g.lineWidth = 4; g.strokeStyle = COL.hl; line(pts); g.setLineDash([]);
+    g.fillStyle = COL.hl; g.beginPath(); g.moveTo(ex + ux * 5, ey + uy * 5); g.lineTo(ex - ux * 12 - uy * 9, ey - uy * 12 + ux * 9); g.lineTo(ex - ux * 12 + uy * 9, ey - uy * 12 - ux * 9); g.closePath(); g.fill();
+  }
+  g.restore();
+};
+
+/* ---------- the goal box on the picture: what clears the stage, and how much is left ---------- */
+const goalText = () => {
+  const S = R ? R.S : PV && PV.S; if (!S) return null;
+  const left = S.kind === 'link' ? S.laps * lapLen(S) - (R ? R.k : 0) : S.q - (R ? Math.max(0, R.qi + (R.q && R.q.done ? 1 : 0)) : 0);
+  return { miss: R ? R.miss : 0, l: 'あと' + Math.max(0, left) + (S.kind === 'link' ? '回つなぐ' : '問') };
+};
+const drawGoal = () => {
+  goalR = null;
+  if (R ? R.phase === 'end' : !PV) return;
+  const t = goalText(); if (!t) return;
+  const x = 7, y = 5, maxW = X(129) - x - 3, maxB = Y(60);
+  const f1s = clamp(Math.round(11 * sc), 11, 13), f2s = clamp(Math.round(13 * sc), 13, 16);
+  let f1 = f1s, f2 = f2s, bw, mw, cr, w, h, plus = t.miss > 2;   // plus: the "+1" after the two crossed rings (left out when the box would cover the heart)
+  for (;;) {
+    g.font = font(f1); bw = g.measureText('めあて').width + 10; mw = g.measureText('ミス').width; cr = f1 * .5;
+    const w1 = bw + 5 + mw + 3 + 4 * cr + 3 + (plus ? f1 * 1.6 : 0);
+    g.font = font(f2); const w2 = g.measureText(t.l).width;
+    w = Math.ceil(Math.max(w1, w2) + 14); h = Math.ceil(3 + f1 + 3 + 2 + f2 * 1.1 + 4);
+    if (w <= maxW && y + h <= maxB) break;
+    if (f1 <= 10) { if (plus) { plus = false; f1 = f1s; f2 = f2s; continue; } break; }
+    f1--; f2 = Math.max(11, f2 - 1);
+  }
+  g.save();
+  rr(x, y, w, h, 8); g.fillStyle = COL.tag; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.hl; g.stroke();
+  g.textBaseline = 'middle'; g.textAlign = 'left';
+  const by = y + 3, bh = f1 + 3, my = by + bh / 2 + .5;
+  rr(x + 7, by, bw, bh, bh / 2); g.fillStyle = '#ffcf3f'; g.fill();
+  g.font = font(f1); g.fillStyle = '#5a3a00'; g.fillText('めあて', x + 12, my);
+  let mx = x + 7 + bw + 5; g.fillStyle = t.miss > 2 ? COL.no : COL.tagInk; g.fillText('ミス', mx, my); mx += mw + 3 + cr;
+  for (let i = 0; i < 2; i++) {   // two misses are all right: a ring each, crossed when used
+    const cx = mx + i * (2 * cr + 3);
+    g.lineWidth = 1.8; g.strokeStyle = t.miss > i ? COL.no : COL.tagInk; g.beginPath(); g.arc(cx, my, cr - 1, 0, 7); g.stroke();
+    if (t.miss > i) { const q = cr * .55; g.lineWidth = 2.2; g.beginPath(); g.moveTo(cx - q, my - q); g.lineTo(cx + q, my + q); g.moveTo(cx + q, my - q); g.lineTo(cx - q, my + q); g.stroke(); }
+  }
+  if (plus) { g.fillStyle = COL.no; g.fillText('+' + (t.miss - 2), mx + 4 * cr + 2, my); }
+  g.font = font(f2); g.fillStyle = COL.tagInk; g.fillText(t.l, x + 7, by + bh + 2 + f2 * .58);
+  g.restore();
+  goalR = { x, y, w, h, maxW: Math.floor(maxW), maxB: Math.floor(maxB), f1, f2, fit: w <= maxW && y + h <= maxB, miss: t.miss, plus, l: t.l };
+};
+
+/* joining (stages 1 to 3) */
+const tryLink = to => {
+  if (!R || R.S.kind !== 'link') return;
+  if (A && R.phase === 'play') finishFlow();
+  if (R.phase !== 'play' || !to || to === R.cur) return;
+  const l = curLeg(); if (!l) return;
+  if (to !== l.to) {
+    missed();
+    const w = missText(l.tok, l.from, to);
+    R.bad = { id: to, t: performance.now() };
+    setMsg(w[0], w[1], true);
+    return;
+  }
+  good(); sfx('flow');
+  R.hintT = 0; R.bad = null;
+  const k = l.from + '>' + l.to, ask = R.S.names && NAMED.includes(l.via);
+  A = { k, tok: l.tok, via: l.via, t0: performance.now(), dur: LEGLEN[k] > 150 ? 760 : 560, u: 0, stop: ask ? stopU(k, l.via) : null, named: !ask };
+  const t = GOOD[legKey(l)];
+  if (!ask) setMsg(t[0], R.S.guide ? t[1] : '');
+};
+const stopU = (k, via) => {   // the part of the way where the thing waits for the name of its tube
+  const P = LEGP[k], q = STOP[via]; let best = 0, bd = Infinity;
+  for (let i = 0; i <= 200; i++) { const p = polyAt(P, LEGLEN[k] * i / 200); const e = Math.hypot(p[0] - q[0], p[1] - q[1]); if (e < bd) { bd = e; best = i / 200; } }
+  return best;
+};
+const stepFlow = now => {
+  let u = (now - A.t0) / A.dur;
+  if (A.stop != null && !A.named && u >= A.stop) {
+    u = A.stop; A.t0 = now - A.stop * A.dur;
+    if (R.phase === 'play') openAsk(A.via);
+  }
+  A.u = clamp(u, 0, 1);
+  if (u >= 1) endFlow();
+};
+const finishFlow = () => { if (A && A.named) { A.u = 1; endFlow(); } };
+const endFlow = () => {
+  const a = A, l = curLeg(); A = null;
+  R.on.add(a.via); if (LEGTRUNK[a.k]) R.on.add(LEGTRUNK[a.k]); R.k++; R.kl++;
+  R.cur = l.to;
+  const now = performance.now(), at = CEN[l.to];
+  fx.push({ k: 'ring', t0: now, dur: 450, x: at[0], y: at[1], col: colOf(TOK[l.tok].c) });
+  const on = l.on;
+  if (on && POPW[on]) popTxt(POPW[on], ...POPAT[l.to], on === 'detox' || on === 'store' || on === 'back' ? COL.ok : COL.ink, false, 1.05);
+  if (on && JOB[on] && (R.S.guide || !['back', 'out'].includes(on))) setMsg(JOB[on][0], JOB[on][1]);
+  if (on === 'filter' || on === 'filter2') {   // the kidney: urea and extra water out of the blood
+    sfx('filter');
+    for (let i = 0; i < 7; i++) fx.push({ k: 'bub', t0: now + i * 50, dur: 600, x: at[0] + (Math.random() - .5) * 26, y: at[1] - 10 + (Math.random() - .5) * 30, tx: 228, ty: 200, col: i % 2 ? '#bfe3ff' : '#ffe066' });
+    if (on === 'filter') R.park = { tok: 'bc', at: 'kd' };
+    else fx.push({ k: 'mover', leg: 'kd>ht', tok: 'bc', t0: now + 200, dur: 1100 });
+  } else if (on === 'fill') { R.fill = Math.min(1, R.fill + .55); sfx('pop'); }
+  else if (on === 'out') { R.fill = 0; sfx('flush'); for (let i = 0; i < 6; i++) fx.push({ k: 'bub', t0: now + i * 40, dur: 520, x: 247, y: 368, tx: 222 + i * 10, ty: 394, col: COL.y }); }
+  else if (on === 'store') { R.gly++; sfx('store'); }
+  else if (on === 'detox' || on === 'keep' || on === 'fat') sfx('store');
+  else if (on === 'toheart' || on === 'back') sfx('pop');
+  if (l.to === 'ht') { beatAt = now; }
+  // next: the next leg of this trip, the thing waiting in the kidney, or the next trip
+  R.li++;
+  if (R.li < R.legs.length) {
+    const n = R.legs[R.li];
+    if (n.from !== R.cur) {   // after the urine is out: the blood waiting in the kidney goes on
+      R.gone = true; R.phase = 'wait';
+      later(() => { R.park = null; R.gone = false; R.phase = 'play'; R.cur = n.from; R.tok = n.tok; R.touched = false; fx.push({ k: 'ring', t0: performance.now(), dur: 500, x: CEN[n.from][0], y: CEN[n.from][1], col: COL.hl }); }, 420);
+    } else R.tok = n.tok;
+    return;
+  }
+  R.gone = true; R.phase = 'wait';
+  later(() => { R.phase = 'play'; nextTrip(false); }, on === 'filter2' || on === 'out' ? 650 : 520);
+};
+// the name cards (stage 3): the name of a tube, or what ammonia becomes ('chg')
+const openAsk = what => {
+  R.phase = 'name'; R.ask = what;
+  const el = $k('kjnName');
+  let cards;
+  if (what === 'chg') { cards = shuffle(CHG.cards); el.classList.add('two'); setMsg(CHG.q, CHG.s); }
+  else {
+    cards = shuffle([NAME[what]].concat(shuffle(NAMED.filter(v => v !== what).map(v => NAME[v]).concat(['大動脈', '大静脈'])).slice(0, 3)));
+    el.classList.remove('two'); setMsg('この管の名前は？', what === 'ur' ? '尿が通る管だよ' : '血管だよ。どこからどこへ？');
+  }
+  el.innerHTML = cards.map(c => '<button data-v="' + c + '">' + c + '</button>').join('');
+  el.hidden = false;
+  if (!st.tut.name) startTut('name');
+};
+const pickName = v => {
+  if (!R || R.phase !== 'name' || !R.ask) return;
+  const what = R.ask, right = what === 'chg' ? CHG.a : NAME[what];
+  if (v === right) {
+    $k('kjnName').hidden = true; R.ask = null; R.phase = 'play'; good();
+    if (what === 'chg') { R.tok = 'uz'; sfx('change'); popTxt('尿素に変身！', ...POPAT.lv, COL.ok, false, 1.1); setMsg('尿素！', 'アンモニアを、毒性の低い尿素に変えた'); }
+    else { A.named = true; R.named.add(what); sfx('flow'); setMsg(v + '！', what === 'rv' ? '尿素などが最も少ない血液が流れる' : what === 'pv' ? '食後、養分を最も多くふくむ血液が流れる' : ''); }
+  } else {
+    missed();
+    setMsg(pick(JOKE_NAME), what === 'chg' ? CHG.why : VWHY[what], true);
+    const b = [...$k('kjnName').querySelectorAll('button')].find(x => x.dataset.v === v); if (b) { b.disabled = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
+  }
+};
+const hint = () => {
+  if (!R || R.S.kind !== 'link' || R.phase !== 'play') return;
+  if (A) finishFlow();
+  if (R.phase !== 'play') return;
+  const l = curLeg(); if (!l) return;
+  if (!R.S.guide) { R.pen += 3; comboEnd(); }
+  R.hintT = performance.now(); sfx('pop');
+  setMsg('次は' + NAME[l.to], (NAME[l.via] && !(R.S.names && !R.named.has(l.via)) ? NAME[l.via] + 'を通るよ' : '光っている所へ'));
+};
+
+/* the questions (stages 4 and 5) */
+const nextQ = () => {
+  R.qi++;
+  if (R.qi >= R.qs.length) { endRound(); return; }
+  const now = performance.now();
+  R.show = null; R.bad = null; R.phase = 'play'; R.paint = {};
+  const bonus = R.qi === R.bonusQ;
+  if (bonus) { popBig('ボーナス問題！', COL.gold, 1.35); sfx('rare'); }
+  if (R.S.kind === 'organ') {
+    if (R.qi === 8) popBig('スピードアップ！');
+    R.q = Object.assign({ t0: now, lim: Math.max(2400, (R.qi >= 8 ? 4600 : 5600) - 180 * R.combo), done: false, bonus }, R.qs[R.qi]);
+    $k('kjnTmr').hidden = false;
+    setMsg(R.q.s, '肝臓？じん臓？');
+  } else {
+    R.q = Object.assign({ t0: now, done: false, bonus }, R.qs[R.qi]);
+    setMsg(R.q.q, '');
+  }
+};
+const answerOrgan = c => {
+  if (!R || R.S.kind !== 'organ' || !R.q || R.q.done || R.phase !== 'play') return;
+  const q = R.q; q.done = true; R.paint = { [q.a]: 1 };
+  $k('kjnTmr').hidden = true;   // answered: the bar goes, so a three-line reason has the whole box
+  const ok = c === q.a, what = NAME[q.a] + 'のしごと';
+  if (ok) { good(); fx.push({ k: 'ring', t0: performance.now(), dur: 450, x: CEN[q.a][0], y: CEN[q.a][1], col: COL.ok }); if (q.bonus) { gotKira(); setMsg('ボーナス正解！−1秒', q.w); } else setMsg(what, q.w); }
+  else { missed(); if (c) R.bad = { id: c, t: performance.now() }; setMsg(c ? pick(JOKE_ORG) : pick(JOKE_TIME), what + '。' + q.w, true); }
+  R.phase = 'wait';
+  later(nextQ, ok ? 700 : 2000);
+};
+const tapAnswer = part => {
+  if (!R || R.S.kind !== 'tap' || !R.q || R.q.done || R.phase !== 'play') return;
+  const q = R.q; q.done = true;
+  const ok = !!part && q.a.includes(part);
+  R.show = ok ? [part] : q.a.slice();
+  if (ok) { good(); if (q.bonus) { gotKira(); setMsg('ボーナス正解！−1秒', q.s); } else setMsg('正解！' + NAME[part], q.s); }
+  else { missed(); if (part) R.bad = { id: part, t: performance.now() }; setMsg('答えは' + q.a.map(k => NAME[k]).join('か'), q.s, true); }
+  R.phase = 'wait';
+  later(nextQ, ok ? 1500 : 2600);
+};
+const endRound = () => {
+  const S = R.S, now = performance.now();
+  R.tEnd = now;
+  const time = Math.round(secs(now) * 10) / 10;
+  const clear = R.miss <= 2, star = R.miss === 0 ? 3 : clear ? 2 : 1;
+  const old = st.best[S.n], title0 = titleOf(starSum());
+  const best = clear && !!old && time < old, first = clear && !old;
+  if (clear && (!old || time < old)) st.best[S.n] = time;
+  st.star[S.n] = Math.max(st.star[S.n] || 0, star);
+  st.n++;
+  let opened = false;
+  if (clear && S.n === st.lv && st.lv < NST) { st.lv++; opened = true; }
+  R.openNext = clear && S.n < NST && st.lv > S.n;
+  saveSt();
+  R.phase = 'end'; stopBeat(); $k('kjnTmr').hidden = true; $k('kjnName').hidden = true;
+  timers.forEach(clearTimeout); timers = [];
+  const title1 = titleOf(starSum()), up = title1 !== title0;
+  R.fever = false;
+  showResult({ time, miss: R.miss, maxC: R.maxC, pen: R.pen, clear, star, best, first, opened });
+  const joke = pick(JOKE_RES[star]), kira = R.kiraGot ? 'キラキラ×' + R.kiraGot + 'で−' + R.kiraGot + '秒。' : '';
+  setMsg(up ? '称号アップ！「' + title1 + '」' : joke, kira + (up ? joke : ''));
+  if (clear) {
+    sfx('party'); confetti(best || first || up || star === 3 ? 70 : 36);
+    const w = up ? '称号<br>アップ！' : best ? 'ベスト<br>更新！' : first ? 'クリア！' : star === 3 ? 'ミス<br>ゼロ！' : '';   // a small round stamp in the corner: 4 letters a line at most
+    if (w) stampPop(w);
+  } else sfx('pop');
+};
+
+/* ---------- the finger ---------- */
+const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  if (finger) return;   // a second finger is not used
+  ac();
+  if (!R && PV && PV.tok && $k('kjnSh').hidden) {   // the first screen: touching the glowing thing starts the round, and the touch goes on as a join
+    const [x, y] = local(e), p = CEN[PV.at];
+    if (Math.hypot(x - X(p[0]), y - Y(p[1])) <= tokR() + 22) startRound(); else return;
+  }
+  if (!R || R.phase === 'end') return;
+  if (R.tut) {   // stages 4 and 5: a touch stops the lesson without answering; stages 1 to 3: the lesson steps aside until the finger is lifted
+    const k = R.tut.k;
+    if (k === 'organ' || k === 'tap') { endTut(); return; }
+    if (k === 'link') R.tut.hold = true;
+  }
+  try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  const [x, y] = local(e);
+  finger = { id: e.pointerId, x, y, x0: x, y0: y, over: null };
+  if (R.S.kind === 'link') { finger.over = overPlace(x, y); R.touched = true; }
+  kick();
+});
+const overPlace = (x, y) => { const k = placeAt(toPlan(x, y), 6); return k && k !== R.cur ? k : null; };
+cv.addEventListener('pointermove', e => {
+  if (!finger || e.pointerId !== finger.id) return;
+  const [x, y] = local(e); finger.x = x; finger.y = y;
+  if (R && R.S.kind === 'link') finger.over = overPlace(x, y);
+});
+const up = e => {
+  if (!finger || e.pointerId !== finger.id) return;
+  const f = finger; finger = null;
+  if (e.type === 'pointercancel' || !R) { if (R && R.tut && R.tut.k === 'link') tutAgain(); return; }
+  const [x, y] = local(e);
+  if (R.S.kind === 'link') {   // let go over a place: join (let go on nothing: nothing happens)
+    const k = overPlace(x, y);
+    if (R.tut && R.tut.k === 'link') { if (k) endTut(); else tutAgain(); }   // the lesson ends when the thing is carried somewhere; let go on nothing: shown again
+    if (k) tryLink(k);
+  }
+  else if (R.S.kind === 'tap' && Math.hypot(x - f.x0, y - f.y0) < 14) { const p = partAt(toPlan(x, y)); if (p) tapAnswer(p); }
+};
+cv.addEventListener('pointerup', up);
+cv.addEventListener('pointercancel', up);
+cv.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- buttons ---------- */
+$k('kjnX').addEventListener('click', () => closeGame());
+$k('kjnMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
+$k('kjnLv').addEventListener('click', () => openSheet());
+$k('kjnDock').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (R && R.tut && R.phase !== 'end' && (R.tut.k === 'organ' || R.tut.k === 'tap')) { endTut(); return; }   // stages 4 and 5: a button stops the lesson (it does not answer); stages 1 to 3: the lesson stays until something is carried
+  if (a === 'start') startRound();
+  else if (a === 'sheet') openSheet();
+  else if (a === 'next') { if (st.sel < st.lv) { st.sel++; saveSt(); } showIntro(); }
+  else if (a === 'restart') startRound();
+  else if (a === 'hint') hint();
+  else if (a === 'lv' || a === 'kd') answerOrgan(a);
+  else if (a === 'pass') tapAnswer(null);
+});
+$k('kjnName').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b && !b.disabled) { if (R && R.tut) endTut(); pickName(b.dataset.v); } });
+$k('kjnSh').addEventListener('click', e => {
+  if (e.target.id === 'kjnSh' || e.target.closest('#kjnShX')) { closeSheet(); return; }
+  const b = e.target.closest('button[data-n]'); if (!b || b.disabled) return;
+  st.sel = +b.dataset.n; saveSt(); closeSheet(); showIntro(); sfx('pop');
+});
+document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (!$k('kjnSh').hidden) closeSheet(); else closeGame(); } });
+document.addEventListener('visibilitychange', () => {
+  if (!open) return;
+  if (document.hidden) { hidAt = performance.now(); stopBeat(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  else {
+    if (R && R.phase !== 'end' && hidAt) { const d = performance.now() - hidAt; R.t0 += d; if (R.q) R.q.t0 += d; if (A) A.t0 += d; if (R.tut) { R.tut.t0 += d; R.tutAt += d; } startBeat(); }
+    hidAt = 0; kick();
+  }
+});
+if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => { readColors(); kick(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener && mq.addListener(f); }
+
+/* ---------- open / close ---------- */
+const openGame = () => {
+  open = true; root.hidden = false; readColors(); renderMute(); lvButton();
+  resize(); showIntro(); kick();
+};
+const closeGame = () => {
+  stopRound(); R = null; PV = null;
+  open = false; root.hidden = true; closeSheet();
+  if (raf) { cancelAnimationFrame(raf); raf = 0; }
+};
+// cleared(): the stages cleared, for the app's "あそぶ" pay part (it pays, not this game). Cleared = the rule that opens the next stage:
+// 2 misses or fewer (star 2 or 3; best is written only then). The last stage uses the same rule. Read from the saved record; ids '1'…'5' never change.
+const cleared = () => {
+  let o; try { o = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; }
+  if (o == null) return [];
+  if (!isObj(o)) return null;
+  const star = isObj(o.star) ? o.star : {}, best = isObj(o.best) ? o.best : {};
+  return ['1', '2', '3', '4', '5'].filter(k => star[k] === 2 || star[k] === 3 || (Number.isFinite(best[k]) && best[k] > 0));
+};
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'kanjin', title: 'かんじん工場', sub: '肝臓とじん臓で、運んでこし出そう', icon: '🏭', open: () => openGame(), cleared });
+// for checking only: where things are on the screen (no storage)
+window.__kanjinState = () => {
+  const r = cv.getBoundingClientRect(), sp = p => [Math.round(r.left + X(p[0])), Math.round(r.top + Y(p[1]))];
+  const o = { open, stage: st.sel, rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, sx: +sx.toFixed(3), sy: +sy.toFixed(3) };
+  if (R) {
+    const l = curLeg();
+    Object.assign(o, { tut: R.tut ? R.tut.k : null, touched: !!R.touched, rare: R.rare, fever: R.fever, bonusQ: R.bonusQ, bonus: R.bonus, kiraGot: R.kiraGot, cur: R.cur, tok: R.tok, gone: !!R.gone, trip: R.trip, leg: l ? { tok: l.tok, from: l.from, to: l.to, via: l.via } : null, ask: R.ask || null, lap: R.lap, k: R.k, kl: R.kl, miss: R.miss, combo: R.combo, maxC: R.maxC, anim: !!A, qi: R.qi, q: R.q && Object.assign({}, R.q), msg: $k('kjnMsg').textContent });
+  }
+  o.goal = goalR; o.pv = !!PV; o.hand = !$k('kjnHand').hidden && +getComputedStyle($k('kjnHand')).opacity > .05; o.tip = $k('kjnTip').hidden ? '' : $k('kjnTip').textContent; o.time = $k('kjnST').textContent;
+  if (!$k('kjnTip').hidden) { const b = $k('kjnTip').getBoundingClientRect(); o.tipBox = [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; o.tipSide = $k('kjnTip').dataset.side; }
+  if (goalR) o.goalBox = [Math.round(r.left + goalR.x), Math.round(r.top + goalR.y), goalR.w, goalR.h];
+  o.tokR = +tokR().toFixed(1);
+  if (R && R.tut) {   // what joins the words to the thing: 'tube' (the still arrow along the tube), [x1, y1, x2, y2] page px (stage 5), or null
+    const T = R.tut, b = boxIn();
+    o.tutArrow = T.k === 'link' ? (!T.hold && !T.pt && (T.rm || performance.now() - T.t0 >= T.anim) ? 'tube' : null) : T.k === 'tap' && T.arrow ? T.arrow.map((v, i) => Math.round(v + (i % 2 ? b.top : b.left))) : null;
+    if (T.k === 'tap') { const q = cvRect(PR[T.at] || [CEN[T.at][0] - 15, CEN[T.at][1] - 15, 30, 30]); o.tutAtBox = [Math.round(q.x + b.left), Math.round(q.y + b.top), Math.round(q.w), Math.round(q.h)]; }
+  }
+  o.lbl = {}; for (const k in LBL) { const q = sp([LBL[k][0], LBL[k][1]]); q[0] = Math.round(q[0] + (LBLDX[k] || 0)); o.lbl[k] = q; }
+  o.at = {}; for (const k of PLACES) o.at[k] = sp(CEN[k]);
+  for (const v of NAMED) o.at[v] = sp(STOP[v]);
+  return o;
+};
 readColors();
 }
 </script>
