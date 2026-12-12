@@ -2390,6 +2390,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kawaFg{position:absolute;left:0;top:0;width:48px;height:72px;z-index:6;pointer-events:none;transform-origin:23px 2px;will-change:transform,opacity}
 .kawaFg svg{width:100%;height:100%;display:block}
 .kawaMsg b{color:#ffe27a}
+.kawaMsg .kawaMk{margin-right:.25em}   /* 説明の「◯」と文のすき間（半角スペースのかわり） */
 .kawaMsg.kawaHint{opacity:.9}
 .kawaSh{position:absolute;left:0;right:0;top:52px;bottom:0;background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;padding:14px 14px max(14px,env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 -4px 24px rgba(0,0,0,.25)}
 .kawaSh[hidden]{display:none}
@@ -22910,7 +22911,7 @@ const fitInfo = () => {
   el.appendChild(mz);
   let need = 0;
   const texts = [FIRST_MSG];
-  for (const c of S.courses) for (const f of c.forks) if (f.why) texts.push('<b>◯</b> ' + escK(f.why));
+  for (const c of S.courses) for (const f of c.forks) if (f.why) texts.push('<b class="kawaMk">◯</b>' + escK(f.why));
   for (const t of texts) { mz.innerHTML = t; need = Math.max(need, mz.offsetHeight); }
   mz.remove();
   growInfo(need);
@@ -23314,7 +23315,7 @@ const commit = j => {
     S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); showCombo();
     sfx('ok', S.combo);
     burst(C.boat.x, C.boat.y, ['#ffe27a', '#7fe3a8', '#fff', '#ff9db0'], reducedK() ? 6 : 22);
-    setMsg('<b>◯</b> ' + escK(f.why));
+    setMsg('<b class="kawaMk">◯</b>' + escK(f.why));
     if (f.zk) { const fresh = zkAdd(f.zk[0], f.zk[1], f.zk[2]); if (fresh) C.newZk = (C.newZk || 0) + 1; }
     if (f.c) SV.seen[f.c] = (SV.seen[f.c] || 0) + 1;
     S.mem.push({ f, course: C.course });
@@ -23335,7 +23336,7 @@ const assistGo = () => {
   g.res = j; g.asst = true; C.state = 'go'; C.goJ = j; C.sel = -1; C.queued = -1;
   C.goX0 = C.boat.x; C.goY0 = C.boat.y;
   markOk(j); showTip('こっちの流れだよ。<br>いっしょに進もう。'); C.tipAuto = true;
-  setMsg('<b>◯</b> ' + escK(f.why));
+  setMsg('<b class="kawaMk">◯</b>' + escK(f.why));
   if (f.c) SV.seen[f.c] = (SV.seen[f.c] || 0) + 1;
   S.mem.push({ f, course: C.course });
   setAct();
