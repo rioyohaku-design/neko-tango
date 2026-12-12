@@ -2929,6 +2929,11 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kagamiB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
 .kagamiB.pika{flex:1.4;background:#ffcf3f;color:#5a3a00;box-shadow:0 4px 0 #b37a00;font-weight:900;font-size:21px}
 .kagamiB:disabled{opacity:.45}
+.kagamiB.num{font-size:21px;font-weight:900;padding:0 2px}
+.kagamiB.num .u{font-size:16px}
+.kagamiB.num.x{text-decoration:line-through;text-decoration-thickness:3px}
+.kagamiB.glow{border-color:#ffe066;box-shadow:0 0 0 2px #ffe066,0 0 16px rgba(255,224,102,.8)}
+.kagamiB.hintN{flex:0 0 auto;padding:0 12px}
 .kagamiPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
 .kagamiPanel[hidden]{display:none!important}
 .kagamiCard{line-break:strict;word-break:normal;position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:kagamiIn .35s cubic-bezier(.2,.9,.3,1.25) both}
@@ -8095,6 +8100,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 40, d: '12/12', t: 'ねこの川くだり：分かれ道は札をタップ', s: '分かれ道は、札をタップしてえらぶ形にしたよ。まちがえても止まらないよ。こまったら「ヒント」を押してね。' },
   { id: 41, d: '12/12', t: 'タイムトラベルにヒントがついたよ', s: '「ヒント」を押すたびに、手がかり→近くの駅→答えの駅の順に教えてくれるよ。ヒントは、まちがいには数えないよ。字も大きくしたよ。' },
   { id: 42, d: '12/12', t: 'ねこの川くだり：小さい画面でも見やすく', s: '小さい画面でも、ヒントの札でねこの舟がかくれないようにしたよ。' },
+  { id: 43, d: '12/13', t: '鏡でピカッ：段階が11になったよ', s: '鏡の面との角、2まいの鏡、像で光の道、合わせ鏡、全身鏡、受験の形の力だめしが増えたよ。新しい形は、はじめに「いっしょに」一歩ずつ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -29336,10 +29342,10 @@ readColors();
 </script>
 <script id="kagamiJs">
 {
-/* ---------- 鏡でピカッ（第3版a・2026-12-12）：暗い部屋にかくれた猫を、鏡と懐中電灯を指で動かして光で見つけるゲーム（角度が図に出る形） ----------
+/* ---------- 鏡でピカッ（第3版b・2026-12-12）：暗い部屋にかくれた猫を、鏡と懐中電灯を指で動かして光で見つけるゲーム（角度が図に出る形・段階11まで） ----------
    自分の全画面の層（ids・classes は "kagami" で始まる）。記録は tangocho-kagami-v1 だけ（前の版の欄も読む）。入口は「あそぶ」（window.NekoPlay）。
    ﾊﾑｺｲﾝは出さない。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
-/* ---------- 鏡でピカッ（第3版）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
+/* ---------- 鏡でピカッ（第3版b）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
    座標は「上から見た図」の 300×300。x は右、y は上（数学の向き）。角はすべて度。
    鏡は { c: 中心, a: 鏡の面の向き, h: 長さの半分 }。第2版の鏡は両面ではね返す（ます目の鏡と同じ）。
    かべは { x0, y0, x1, y1 } の四角。猫は { c, r, k }（k は写真の名前）。光は猫・かべ・部屋のはしで止まる。 */
@@ -29421,12 +29427,13 @@ const trace = (S, d, sc, cap) => {
 const sceneOf = (t, vals) => {
   const val = i => vals ? vals[i] : t.ctl[i].v;
   const mirrors = (t.mirrors || []).map(m => ({ c: m.c.slice(), a: m.a, h: m.h }));
-  let S = t.S ? t.S.slice() : null;
+  let S = t.S ? t.S.slice() : null, aimP = null;
   (t.ctl || []).forEach((c, i) => {
     if (c.k === 'rot') for (const j of c.m) { const m0 = t.mirrors[j]; mirrors[j].c = rotP(m0.c, c.p, val(i)); mirrors[j].a = m0.a + val(i); }
     else if (c.k === 'rail') S = [c.x, val(i)];
+    else if (c.k === 'aimy') aimP = [c.x, val(i)];
   });
-  const d = t.aim ? angOf(sub(t.aim, S)) : t.d;
+  const d = aimP ? angOf(sub(aimP, S)) : t.aim ? angOf(sub(t.aim, S)) : t.d;
   return { S, d, mirrors, walls: t.walls || [], cats: t.cats || [] };
 };
 const run = (t, vals) => { const s = sceneOf(t, vals); return Object.assign(s, trace(s.S, s.d, s)); };
@@ -29516,18 +29523,33 @@ const startOf = (t, list, ci) => {
 };
 
 /* ---------- 段階とお題（部屋） ---------- */
+// 段階：並び（画面の「段階N」の N）と id（記録・おさいふの id）は別。いまの段階1〜5の id はそのまま（中身も）
 const STAGES = [
-  { n: 1, t: '鏡を回して猫に当てよう', p: '鏡のはしを指でなぞると、鏡が回るよ。光が猫に当たると、猫がぱっと明るくなる。', memo: [W.inc + EQ + W.ref, 'どちらも' + W.normal + 'から測るよ'] },
-  { n: 2, t: '鏡を運んで、かべをよけよう', p: '下のトレーの鏡を、指でます目に運ぼう。置いた鏡はタップで向きが変わる。できたらピカッ！', memo: ['ななめの鏡で、光は直角に曲がる', W.inc + 'も' + W.ref + 'も45°'] },
-  { n: 3, t: '鏡2枚で、かべの向こうへ', p: '2枚の鏡で、かべのうしろの猫に光をとどけよう。', memo: ['潜望鏡は、平行な2枚の鏡', '直角の2枚の鏡では、光が平行にもどる'] },
-  { n: 4, t: '鏡を回すと、光はどれだけ回る？', p: '鏡を回すと、はね返る光も回るよ。どこに当たるか、先によそうしよう。', memo: ['鏡を回すと、はね返る光は2倍回る', '鏡10°なら光20°'] },
-  { n: 5, t: '鏡にうつる猫はどこ？', p: '鏡の中の猫（像）が、どこに見えるかよそうしよう。', memo: ['像は鏡の向こう側', '鏡までと同じきょりの所にできる'] }
+  { id: 1, t: '鏡を回して猫に当てよう', p: '鏡のはしを指でなぞると、鏡が回るよ。光が猫に当たると、猫がぱっと明るくなる。', memo: [W.inc + EQ + W.ref, 'どちらも' + W.normal + 'から測るよ'] },
+  { id: 6, t: '鏡の面との角から考えよう', p: '光と鏡の面の角が分かれば、90°からひいて入射角が出せるよ。', memo: [W.inc + EQ + '90°' + MINUS + '鏡の面との角', '鏡の面との角も、入る時と出る時で同じ'] },
+  { id: 2, t: '鏡を運んで、かべをよけよう', p: '下のトレーの鏡を、指でます目に運ぼう。置いた鏡はタップで向きが変わる。できたらピカッ！', memo: ['ななめの鏡で、光は直角に曲がる', W.inc + 'も' + W.ref + 'も45°'] },
+  { id: 3, t: '鏡2枚で、かべの向こうへ', p: '2枚の鏡で、かべのうしろの猫に光をとどけよう。', memo: ['潜望鏡は、平行な2枚の鏡', '直角の2枚の鏡では、光が平行にもどる'] },
+  { id: 7, t: '2まいの鏡の角', p: '2まいの鏡では、光は2回はね返る。鏡と鏡の角で、出ていく向きが決まるよ。', memo: ['三角形の3つの角の和は180°', '鏡と鏡が60°なら、光の向きは120°変わる'] },
+  { id: 4, t: '鏡を回すと、光はどれだけ回る？', p: '鏡を回すと、はね返る光も回るよ。どこに当たるか、先によそうしよう。', memo: ['鏡を回すと、はね返る光は2倍回る', '鏡10°なら光20°'] },
+  { id: 5, t: '鏡にうつる猫はどこ？', p: '鏡の中の猫（像）が、どこに見えるかよそうしよう。', memo: ['像は鏡の向こう側', '鏡までと同じきょりの所にできる'] },
+  { id: 8, t: '像を使って光の道を決める', p: '鏡の向こうの猫（像）と懐中電灯を線で結ぶと、光が鏡のどこではね返るかが分かるよ。', memo: ['像と懐中電灯を結ぶ線が、鏡と交わる所', 'そこで入射角＝反射角になる'] },
+  { id: 9, t: '合わせ鏡の像の数', p: '2まいの鏡を角に合わせると、猫がたくさんうつる。鏡の角と像の数の決まりを見つけよう。', memo: ['像の数＝360÷鏡の角−1', '90°なら3びき、60°なら5ひき'] },
+  { id: 10, t: '全身がうつる鏡', p: '鏡の上のはしと下のはしを運んで、頭から足まで全部うつそう。いちばん短い鏡はどれだけ？', memo: ['鏡の長さは、身長の半分', '下のはしは、目の高さの半分'] },
+  { id: 11, t: '力だめし', p: '図と数字だけで答える、受験の形の問題。ヒントはないよ。どれも1回で答えよう。', memo: ['図に分かっている角を書きこもう', '答えたら、光の道で確かめよう'] }
 ];
 
+// ③の部屋（受験の形）：図は止まったまま。答えは数のボタンから。ans：答え、wrong：[まちがいの数, ふざけた一言の種類, 理由]。候補は3つ（同じ数はない）
+const numRoom = (rnd, o) => {
+  const list0 = [[o.ans, 'ok', '']].concat(o.wrong), list = o.keep ? list0.slice().sort((a, b) => String(a[0]) < String(b[0]) ? -1 : 1) : shuffleR(rnd, list0);
+  const vals = list.map(x => x[0]);
+  if (new Set(vals).size !== vals.length) throw new Error('num choices repeat: ' + o.id + ' ' + vals);
+  for (const m of o.mk || []) if (m.q) m.val = o.ans;
+  return Object.assign({ kind: 'num', ctl: [], ch: vals, chJ: list.map(x => x[1]), chW: list.map(x => x[2]), ok: vals.indexOf(o.ans) }, o);
+};
 // 段階1：その場で光る部屋4つと、よそうする部屋1つ。懐中電灯と猫は、鏡の回る中心から見て「整数の角」の所に置く（図の角度が整数になる）
 // tg：図に書く「猫（次の鏡）までの角」{ at: 角の頂点, from: 光の来る所（'S'＝懐中電灯）, dir: 測りはじめの向き（垂直な線など）, to: 猫・鏡の中心, w: 「猫」「鏡」 }
 const half = a => a / 2;
-const st1 = (rnd, ks) => {
+const st1All = (rnd, ks) => {
   const P1 = [150, 70], th1 = pickR(rnd, [45, 55, 65]), A1 = 125 - th1;
   const r1 = { st: 1, id: '1a', kind: 'aim', live: true, q: '鏡を回して、猫に光を当てよう', demo: true,
     S: polar(P1, 200, 125), aim: P1, mirrors: [mirror(150, 70, 0, 48)], cats: [cat(...polar(P1, 180, th1), ks[0])], ctl: [{ k: 'rot', m: [0], p: P1, v: 0, lo: -80, hi: 80 }],
@@ -29565,7 +29587,286 @@ const st1 = (rnd, ks) => {
     cats: cands.map((c, i) => cat(...add(M, mul(dirv(c.a), 150)), ks[(i + 1) % 4], 13)), cand: cands.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), why: 'surf',
     catTag: cands.map(c => Math.round(Math.abs(90 - c.a)) + '°'), tagRef: 'normal',
     hint: ['反射角は、鏡に垂直な線から測るよ', '入射角は90°' + MINUS + ts + '°' + EQ + (90 - ts) + '°。反射角も' + (90 - ts) + '°', '光る線の先の猫だよ'] };
+  // 1f（②）：数字は問いの分だけ。角度を考えて回し、ピカッ（入射角は5°の目の上）
+  const P6 = [150, 70], A6 = pickR(rnd, [60, 70, 80]);
+  const r6 = { st: 1, id: '1f', kind: 'aim', q: '猫に当たる向きを考えて、ピカッ！',
+    S: polar(P6, 175, 140), aim: P6, mirrors: [mirror(150, 70, 0, 48)], cats: [cat(...polar(P6, 175, 140 - A6), ks[2])], ctl: [{ k: 'rot', m: [0], p: P6, v: 0, lo: -80, hi: 80 }],
+    tg: [{ at: P6, from: 'S', to: 0, w: '猫' }],
+    hint: ['入射角と反射角が同じになる向きは？', '光の来る向きから猫まで' + A6 + '°。入射角は半分の' + half(A6) + '°', 'うすい鏡と同じ向きにしてピカッ！'] };
+  r6.ctl[0].v = startOf(r6, [-30, 50, -40, 60]);
+  // 1g（③）：図と数字だけで答える（受験の形）。光と光の間の角から反射角
+  const al = pickR(rnd, [25, 35, 40]), M7 = [150, 64];
+  const r7 = numRoom(rnd, { st: 1, id: '1g', q: '光と光の間は' + 2 * al + '°。反射角アは何°？', togKey: 'num',
+    S: polar(M7, 185, 90 + al), aim: M7, mirrors: [mirror(150, 64, 0, 64)], cats: [cat(...polar(M7, 170, 90 - al), ks[3])],
+    unit: '°', ans: al, wrong: [[2 * al, 'dbl', '光と光の間は、' + W.inc + 'と' + W.ref + 'の2つ分'], [90 - al, 'surf', W.ref + 'は、' + W.normal + 'から測るよ']],
+    mk: [{ at: M7, a1: 90 + al, a2: 90 - al, r: 52, txt: 2 * al + '°', col: 'tg' }, { at: M7, a1: 90, a2: 90 - al, r: 32, q: true, col: 'ref' }],
+    nl: [{ P: M7, n: [0, 1] }],
+    say: W.ref + 'は' + 2 * al + '°の半分で' + al + '°',
+    hint: [W.inc + 'と' + W.ref + 'は同じ大きさ', '2つ合わせて' + 2 * al + '°。半分にしよう', '光っている数だよ'],
+    tog: [{ s: '光と光の間は' + 2 * al + '°。緑の弧だよ', g: ['mk0'] }, { s: '点線は鏡に垂直な線。2つの光のまん中', g: ['nrm'] }, { s: W.inc + 'と' + W.ref + 'は同じ。2つで' + 2 * al + '°', g: ['fans'] }, { s: W.ref + 'アは何°？数をタップしよう', g: [] }] });
+  return { r1, r2, r3, r4, r5, r6, r7 };
+};
+const st1 = (rnd, ks) => { const a = st1All(rnd, ks); return [a.r1, a.r2, a.r4, a.r6, a.r7]; };
+
+// 段階（id 6）：鏡の面との角（90°ひく）。6a いっしょに（よそう）→6b ①→6c ②→6d・6e ③
+const st6 = (rnd, ks) => {
+  const a = st1All(rnd, ks), ts = a.r5.ts;
+  const r1 = Object.assign(a.r5, { st: 6, id: '6a', togKey: 'surf',
+    tog: [{ s: '光と鏡の面の角は' + ts + '°。だいだいの弧だよ', g: ['surf'] }, { s: W.normal + 'は、鏡の面と90°', g: ['nrm'] }, { s: W.inc + 'は90°' + MINUS + ts + '°' + EQ + (90 - ts) + '°', g: ['inc'] }, { s: W.ref + 'も' + (90 - ts) + '°。その猫をタップしてピカッ！', g: [] }] });
+  // 6b（①）：懐中電灯を動かす。鏡の面との角もその場で出る。猫は鏡の面から th2°
+  const M2 = [150, 56], th2 = pickR(rnd, [40, 45, 50]);
+  const r2 = { st: 6, id: '6b', kind: 'aim', live: true, surf: true, prot: 'turn', q: '鏡の面との角も見て、猫に当てよう',
+    aim: M2, mirrors: [mirror(150, 56, 0, 56)], cats: [cat(...polar(M2, 165, th2), ks[1])], ctl: [{ k: 'rail', x: 26, v: 110, lo: 104, hi: 284 }],
+    tg: [{ at: M2, dir: 0, to: 0, w: '猫' }],
+    hint: ['鏡の面との角も、入る時と出る時で同じ', '鏡の面から猫まで' + th2 + '°。光も面と' + th2 + '°に', 'うすい懐中電灯の所へ動かそう'] };
+  r2.ctl[0].v = startOf(r2, [104, 284, 120, 270]);
+  // 6c（②）：数字は問いの分だけ。目もりを見て懐中電灯を動かし、ピカッ
+  const M3 = [150, 56], th3 = pickR(rnd, [35, 55, 60]);
+  const r3 = { st: 6, id: '6c', kind: 'aim', prot: 'turn', q: '鏡の面と猫は' + th3 + '°。光を合わせてピカッ！',
+    aim: M3, mirrors: [mirror(150, 56, 0, 56)], cats: [cat(...polar(M3, 158, th3), ks[2])], ctl: [{ k: 'rail', x: 26, v: 110, lo: 105, hi: 285 }],
+    tg: [{ at: M3, dir: 0, to: 0, w: '猫' }],
+    hint: ['鏡の面との角も、入る時と出る時で同じ', '光も鏡の面と' + th3 + '°に。目もりを見よう', 'うすい懐中電灯の所へ動かしてピカッ！'] };
+  r3.ctl[0].v = startOf(r3, [105, 285, 150, 250]);
+  // 6d（③）：光と鏡の面の角から反射角
+  const be = pickR(rnd, [35, 40, 50]), M4 = [150, 64];
+  const r4 = numRoom(rnd, { st: 6, id: '6d', q: '光と鏡の面は' + be + '°。反射角アは何°？',
+    S: polar(M4, 170, 180 - be), aim: M4, mirrors: [mirror(150, 64, 0, 64)], cats: [cat(...polar(M4, 160, be), ks[3])],
+    unit: '°', ans: 90 - be, wrong: [[be, 'surf', '鏡の面からではなく、' + W.normal + 'から測るよ'], [180 - 2 * be, 'dbl', 'それは光と光の間の角。' + W.ref + 'は1つ分']],
+    mk: [{ at: M4, a1: 180, a2: 180 - be, r: 48, txt: be + '°', col: 'inc' }, { at: M4, a1: 90, a2: be, r: 32, q: true, col: 'ref' }],
+    nl: [{ P: M4, n: [0, 1] }],
+    say: W.ref + EQ + '90°' + MINUS + be + '°' + EQ + (90 - be) + '°',
+    hint: [W.ref + 'は、' + W.normal + 'から測るよ', W.normal + 'は鏡と90°。90°から' + be + '°をひこう', '光っている数だよ'] });
+  // 6e（③）：かたむいた鏡。光はもとの向きから何°曲がる（鏡の面との角の2倍）
+  const mu = pickR(rnd, [20, 25, 35]), M5 = [130, 70];
+  const r5 = numRoom(rnd, { st: 6, id: '6e', q: '鏡と光は' + mu + '°。光は何°曲がった？',
+    S: [12, 70], d: 0, mirrors: [mirror(130, 70, mu, 60)], cats: [cat(...polar(M5, 150, 2 * mu), ks[0])],
+    unit: '°', ans: 2 * mu, wrong: [[mu, 'surf', '入る時と出る時の2つ分、光は曲がるよ'], [180 - 2 * mu, 'sup', 'もとの向き（点線）から測った角だよ']],
+    mk: [{ at: M5, a1: 180, a2: 180 + mu, r: 46, txt: mu + '°', col: 'inc' }, { at: M5, a1: 0, a2: 2 * mu, r: 40, q: true, col: 'tg' }],
+    ext: [{ P: M5, a: 0, len: 120 }],
+    say: '鏡の面と' + mu + '°が2つ分で、' + 2 * mu + '°曲がった',
+    hint: ['入る時と出る時、鏡の面との角は同じ', '入る時' + mu + '°、出る時も' + mu + '°。合わせると？', '光っている数だよ'] });
   return [r1, r2, r3, r4, r5];
+};
+
+// 段階（id 7）：2まいの鏡の角。鏡Aは横、鏡Bは頂点 V から（180−θ）°の向き。光は A→B の順に当たる
+const vee = (V, th, LA, LB) => [mirror(V[0] - LA / 2, V[1], 0, LA / 2), mirror(...add(V, mul(dirv(180 - th), LB / 2)), 180 - th, LB / 2)];
+// 猫を光の先に置く：部屋の中、鏡にも、それまでの光にもふれない所（L は近い順に試す）。光はその猫で止まり、はね返りは nh 回
+const segD = (p, a, b) => { const ab = sub(b, a), l2 = dot(ab, ab), u = l2 ? Math.max(0, Math.min(1, dot(sub(p, a), ab) / l2)) : 0; return dist(p, add(a, mul(ab, u))); };
+const catOnRay = (S, d, mirrors, nh, Ls, r, walls) => {
+  const tr = trace(S, d, { mirrors, walls }); if (tr.hits.length < nh) return null;
+  const H = tr.hits[nh - 1], before = tr.segs.slice(0, nh);
+  for (const L of Ls) {
+    const c = add(H.P, mul(H.uout, L));
+    if (c[0] < r + 4 || c[0] > PW - r - 4 || c[1] < r + 4 || c[1] > PH - r - 4) continue;
+    if (mirrors.some(m => { const [e1, e2] = ends(m); return segD(c, e1, e2) < r + 4; })) continue;
+    if (before.some(sg => segD(c, sg[0], sg[1]) < r + 6)) continue;
+    const t2 = trace(S, d, { mirrors, walls, cats: [cat(c[0], c[1], '', r)] });
+    if (t2.end.kind === 'cat' && t2.hits.length === nh) return c;
+  }
+  return null;
+};
+const LS = [130, 120, 140, 110, 150, 100, 160, 90, 80, 70, 60];
+// 光が鏡Aに x°で入る V（7a・7d）：PA は V から 110 左。出る光の先に猫
+const veeRoom = (th, x) => {
+  const V = [262, 70], PA = [152, 70], S = add(PA, mul(dirv(180 - x), 150)), mirrors = vee(V, th, 170, 190);
+  const tr = trace(S, -x, { mirrors }), PB = tr.hits[1].P, ex = angOf(tr.hits[1].uout);
+  return { V, PA, PB, S, mirrors, ex, cat: catOnRay(S, -x, mirrors, 2, LS, 15) };
+};
+const st7 = (rnd, ks) => {
+  // 7a いっしょに（よそう）：60°の V（左に開く）。光は横から来て A と x°→三角形で B と(120−x)°→同じ角ではね返る
+  const [x1, sy1, sp1] = pickR(rnd, [[40, 104, 20], [50, 112, 22]]), rho = x1 - 30, V1 = [250, 150], y1 = 120 - x1;
+  const ms1 = [mirror(...add(V1, mul(dirv(210 + rho), 56)), 210 + rho, 56), mirror(...add(V1, mul(dirv(150 + rho), 56)), 150 + rho, 56)];
+  const tr1 = trace([16, sy1], 0, { mirrors: ms1 }), PA1 = tr1.hits[0].P, PB1 = tr1.hits[1].P, ex1 = angOf(tr1.hits[1].uout);
+  const dirs = shuffleR(rnd, [{ a: ex1, ok: true }, { a: ex1 - sp1, j: 'par' }, { a: ex1 + sp1, j: 'miss' }]);   // 来た向き（平行）のほうへずれた猫と、反対へずれた猫
+  const r1 = { st: 7, id: '7a', kind: 'pick', pre: 'first', q: '60°の2まいの鏡。光はどの猫に当たる？', togKey: 'v2', mlab: ['A', 'B'],
+    S: [16, sy1], d: 0, mirrors: ms1, ctl: [],
+    cats: dirs.map((c, i) => cat(...add(PB1, mul(dirv(c.a), 130)), ks[(i + 1) % 4], 13)), cand: dirs.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), why: 'vee', ty: y1,
+    mk: [{ at: PA1, a1: 180, a2: 210 + rho, r: 40, txt: x1 + '°', col: 'inc', show: true }, { at: V1, a1: 150 + rho, a2: 210 + rho, r: 30, txt: '60°', col: 'tg', show: true },
+      { at: PB1, a1: angOf(sub(PA1, PB1)), a2: angOf(sub(V1, PB1)), r: 26, txt: y1 + '°', col: 'ref' }],
+    seg: [[PA1, PB1]],
+    hint: ['光は鏡Aと鏡Bで、1回ずつはね返る', '三角形で、光と鏡Bの角は' + y1 + '°', '光る線の先の猫だよ'],
+    tog: [{ s: '光と鏡Aは' + x1 + '°。はね返っても' + x1 + '°', g: ['mk0', 'seg'] }, { s: '鏡Aと鏡Bの間は60°', g: ['mk1'] }, { s: '三角形の角の和は180°。鏡Bとは' + y1 + '°', g: ['mk2'] }, { s: '鏡Bでも同じ角ではね返る。どの猫？', g: [] }] };
+  // 7b（①）：60°の V ごと回す。出ていく光の向きは、回しても変わらない
+  const V2 = [250, 150], ps2 = pickR(rnd, [12, 16]);
+  const r2 = { st: 7, id: '7b', kind: 'aim', live: true, q: '60°の2まいの鏡を回して、猫に当てよう', corner: V2, mlab: ['A', 'B'],
+    S: [20, 110], d: 0, mirrors: [mirror(...add(V2, mul(dirv(210), 46)), 210, 46), mirror(...add(V2, mul(dirv(150), 46)), 150, 46)], cats: [],
+    ctl: [{ k: 'rot', m: [0, 1], p: V2, v: 0, lo: -40, hi: 40 }],
+    hint: ['2まいの鏡で、光は2回はね返る', '60°の鏡では、光の向きが120°変わる', 'うすい鏡と同じ向きに回そう'] };
+  { const sc = sceneOf(r2, [ps2]), c = catOnRay(sc.S, sc.d, sc.mirrors, 2, [105, 115, 95, 125, 85], 15); r2.cats = [cat(...c, ks[1])]; }
+  r2.ctl[0].v = startOf(r2, [-30, 30, -24, 34]);
+  // 7c（②）：鏡Bを頂点のまわりに回す。来た向きへ平行にもどすのは直角（90°）
+  const x3 = pickR(rnd, [30, 35, 40]), V3 = [262, 60], PA3 = [142, 60], S3 = add(PA3, mul(dirv(180 - x3), 150));
+  const r3 = { st: 7, id: '7c', kind: 'aim', q: '光を、来た向きへもどそう。鏡Bを回してピカッ！', mlab: ['A', 'B'],
+    S: S3, d: -x3, mirrors: [mirror(162, 60, 0, 100), mirror(262, 140, 90, 80)], cats: [],
+    ctl: [{ k: 'rot', m: [1], p: V3, v: 0, lo: -40, hi: 40 }],
+    hint: ['直角の2まいの鏡を思い出そう', '鏡Aと鏡Bを90°にすると、光は平行にもどる', 'うすい鏡と同じ向きにしてピカッ！'] };
+  { const sc = sceneOf(r3, [0]), c = catOnRay(sc.S, sc.d, sc.mirrors, 2, [150, 140, 160, 130], 15); r3.cats = [cat(...c, ks[2])]; }
+  r3.ctl[0].v = pickR(rnd, [30, -25, 25, -30]);
+  // 7d（③）：V θ、光と鏡Aは x°。光と鏡Bの角アは 180−θ−x
+  const [th4, x4] = pickR(rnd, [[60, 40], [60, 50], [70, 40], [70, 50]]), g4 = veeRoom(th4, x4), y4 = 180 - th4 - x4;
+  const r4 = numRoom(rnd, { st: 7, id: '7d', q: '光と鏡Bの角アは何°？', mlab: ['A', 'B'],
+    S: g4.S, d: -x4, mirrors: g4.mirrors, cats: [cat(...g4.cat, ks[3])],
+    unit: '°', ans: y4, wrong: [[x4, 'same', 'それは鏡Aとの角。三角形で考えよう'], [th4 + x4, 'add', '三角形の3つの角の和は180°']],
+    mk: [{ at: g4.PA, a1: 180 - x4, a2: 180, r: 40, txt: x4 + '°', col: 'inc' }, { at: g4.V, a1: 180 - th4, a2: 180, r: 34, txt: th4 + '°', col: 'tg' }, { at: g4.PB, a1: g4.ex, a2: 180 - th4, r: 30, q: true, col: 'ref' }],
+    say: '180°' + MINUS + th4 + '°' + MINUS + x4 + '°' + EQ + y4 + '°',
+    hint: ['光と鏡Aの角は、はね返っても' + x4 + '°', '三角形の角の和は180°。鏡Bの所の角は？', '光っている数だよ'] });
+  // 7e（③）：鏡Aに平行に入った光は何回はね返る？（鏡との角が θ°ずつふえ、180°をこえたら出ていく）
+  const th5 = pickR(rnd, [40, 50]), V5 = [276, 50], h5 = 60, mir5 = vee(V5, th5, 240, 200);
+  const r5 = numRoom(rnd, { st: 7, id: '7e', q: '鏡Aに平行に入った光は、何回はね返る？', mlab: ['A', 'B'], cnt: true,
+    S: [12, 50 + h5], d: 0, mirrors: mir5, cats: [],
+    unit: '回', ans: th5 === 40 ? 4 : 3, wrong: th5 === 40 ? [[3, 'few', '鏡との角が180°になるまで数えよう'], [5, 'many', '鏡との角が180°をこえると、もう当たらない']] : [[2, 'few', '鏡との角が180°になるまで数えよう'], [4, 'many', '鏡との角が180°をこえると、もう当たらない']],
+    mk: [{ at: V5, a1: 180 - th5, a2: 180, r: 30, txt: th5 + '°', col: 'tg' }],
+    say: '鏡との角が' + Array.from({ length: th5 === 40 ? 4 : 3 }, (_, i) => th5 * (i + 1) + '°').join('→'),
+    hint: ['はね返るたび、鏡との角は' + th5 + '°ずつふえる', th5 + '°→' + 2 * th5 + '°→…180°をこえたら出ていく', '光っている数だよ'] });
+  { const c = catOnRay(r5.S, 0, mir5, th5 === 40 ? 4 : 3, [70, 80, 60, 90, 100, 50], 15); r5.cats = [cat(...c, ks[0])]; }
+  return [r1, r2, r3, r4, r5];
+};
+// 段階（id 8）：像を使って光の道を決める。かべの鏡は x＝MW の線、方眼は30。懐中電灯（8d は電球）と猫は手前
+// 光のはね返る点：A と B の像（2×MW−xB, yB）を結ぶ線が鏡と交わる所。y＝yA＋(yB−yA)×dA÷(dA＋dB)
+const MW = 180;
+// 数と助数詞（ひき）：1・6・8・10 は「ぴき」、3 は「びき」
+const hiki = v => v + (v % 10 === 3 ? 'びき' : [0, 1, 6, 8].includes(v % 10) ? 'ぴき' : 'ひき');
+const PAIRS8 = [[90, 60, 60, 210], [90, 240, 60, 90], [120, 60, 60, 240], [120, 240, 60, 60], [150, 60, 90, 180], [150, 240, 90, 120], [60, 60, 90, 210], [60, 240, 90, 90], [150, 45, 60, 255], [120, 255, 90, 45]];   // [dA, yA, dB, yB]：はね返る点は15の目の上、像は図の中（x≦270）
+const bounceY = (dA, yA, dB, yB) => yA + (yB - yA) * dA / (dA + dB);
+const st8 = (rnd, ks) => {
+  const pairs = shuffleR(rnd, PAIRS8), wallM = () => [mirror(MW, 150, 90, 130)];
+  const room = (o, pr, k) => { const [dA, yA, dB, yB] = pr; return Object.assign({ st: 8, kind: 'aim', S: [MW - dA, yA], mirrors: wallM(), cats: [cat(MW - dB, yB, k)], img8: [MW + dB, yB], by: bounceY(dA, yA, dB, yB) }, o); };
+  const ay = (v, step) => ({ k: 'aimy', x: MW, v, lo: 30, hi: 270, step: step || 1 });
+  const r1 = room({ id: '8a', live: true, togKey: 'img8', q: '光の当たる点を運んで、猫に当てよう', ctl: [ay(0)],
+    hint: ['猫の像は、鏡の向こうの同じきょり', '懐中電灯と像を結ぶ線が、鏡と交わる所', '光る所まで運ぼう'],
+    tog: [{ s: '猫の像は、鏡の向こうの同じきょり', g: ['img'] }, { s: '懐中電灯と像を、まっすぐ結ぶ', g: ['line'] }, { s: '線と鏡が交わる所に、光を当てる', g: ['pt'] }, { s: '光の当たる点を、そこまで運ぼう', g: [] }] }, pairs[0], ks[0]);
+  const r2 = room({ id: '8b', live: true, show8: true, q: '像を見ながら点を運んで、猫に当てよう', ctl: [ay(0)],
+    hint: ['猫の像は、鏡の向こうの同じきょり', '懐中電灯と像を結ぶ線が、鏡と交わる所', '光る所まで運ぼう'] }, pairs[1], ks[1]);
+  const r3 = room({ id: '8c', q: '猫の像を考えて、点を決めてピカッ！', ctl: [ay(0, 15)],
+    hint: ['猫の像は、鏡の向こうの同じきょり', '方眼で像の場所を数えて、線で結ぼう', '光る所まで運んでピカッ！'] }, pairs[2], ks[2]);
+  [r1, r2, r3].forEach(t => { const far = [t.by + 75, t.by - 75, t.by + 105, t.by - 105].filter(v => v >= 45 && v <= 255 && Math.abs(v - t.S[1]) >= 30); t.ctl[0].v = far[0]; });   // はじめは猫から遠く、光が鏡に正面から当たる高さもさける
+  // 8d（③）：はね返る点はア〜ウのどれ？（猫と同じ高さ・まん中の高さ をまちがいに）
+  const [dA, yA, dB, yB] = pairs[3], by = bounceY(dA, yA, dB, yB);
+  // まちがいの点：猫の正面（いつも入れる）と、高さのまん中・電球の正面・線からずれた点のどれか。点どうしは30以上はなす
+  // 正しい点がア・イ・ウのどこに来るかは、まず決めてから組む（いつも同じ場所にならないように）
+  const line8 = '電球と像を結ぶ線で考えよう', inR = y => y >= 45 && y <= 255;
+  const catC = { y: yB, j: 'cat', w: '猫の正面ではないよ。像と結ぼう' };
+  const pool = [{ y: Math.round((yA + yB) / 2), j: 'mid', w: '高さのまん中ではないよ。像と結ぼう' }, { y: yA, j: 'lamp', w: '電球の正面ではないよ。像と結ぼう' }]
+    .concat([60, -60, 90, -90, 120, -120].map(dy => ({ y: by + dy, j: 'any', w: line8 })));
+  const okSet = cs => cs.every(c => inR(c.y)) && cs.every((c, i) => cs.every((d, k) => k === i || Math.abs(c.y - d.y) >= 30));
+  const posOf = cs => cs.slice().sort((a, b) => b.y - a.y).findIndex(c => c.ok);
+  const all = [];
+  for (const c2 of pool) { const cs = [{ y: by, ok: true }, catC, c2]; if (okSet(cs)) all.push(cs); }
+  for (let i = 0; i < pool.length; i++) for (let k = i + 1; k < pool.length; k++) { const cs = [{ y: by, ok: true }, pool[i], pool[k]]; if (okSet(cs)) all.push(cs); }
+  const want = pickR(rnd, [0, 1, 2]), fit = all.filter(cs => posOf(cs) === want), withCat = fit.filter(cs => cs.includes(catC));
+  const cands = pickR(rnd, withCat.length ? withCat : fit.length ? fit : all).slice();
+  cands.sort((a, b) => b.y - a.y);
+  const labs = ['ア', 'イ', 'ウ'], okL = labs[cands.findIndex(c => c.ok)];
+  const r4 = numRoom(rnd, { st: 8, id: '8d', keep: true, noPath: true, lamp: true, q: '光が鏡ではね返るのは、ア〜ウのどこ？', S: [MW - dA, yA], aim: [MW, by], mirrors: wallM(), cats: [cat(MW - dB, yB, ks[3])], img8: [MW + dB, yB],
+    pts: cands.map((c, i) => ({ p: [MW, c.y], lab: labs[i] })), unit: '', ans: okL, wrong: cands.map((c, i) => [labs[i], c.j, c.w]).filter(x => x[0] !== okL),
+    say: '電球と猫の像を結ぶ線が、鏡と交わる所',
+    hint: ['猫の像を、鏡の向こうにかいてみよう', '電球と像を結ぶ線は、どこを通る？', '光っている記号だよ'] });
+  // 8e（③）：短い鏡で見える猫は何びき？（目と像を結ぶ線が鏡を通る猫だけ）
+  let e5 = null; const n5 = pickR(rnd, [2, 3]);   // 答えは2か3（先に決める。見つからないときは2か3のどちらでも）
+  for (let k = 0; k < 12000 && !e5; k++) {
+    const eye = [pickR(rnd, [30, 60]), pickR(rnd, [120, 150, 180])], y1 = pickR(rnd, [105, 120, 135, 150]), y2 = y1 + pickR(rnd, [60, 75, 90]);
+    const spots = shuffleR(rnd, [90, 120, 150].flatMap(x => [30, 60, 90, 120, 150, 180, 210, 240, 270].map(y => [x, y]))).filter(p => dist(p, eye) > 60 && !(p[0] >= MW - 35 && p[1] >= y1 - 25 && p[1] <= y2 + 25));
+    const cs = [];
+    for (const p of spots) { if (cs.length === 5) break; if (cs.every(q => dist(p, q) >= 45)) cs.push(p); }
+    if (cs.length < 5) continue;
+    const cross = p => eye[1] + (p[1] - eye[1]) * (MW - eye[0]) / (2 * MW - p[0] - eye[0]);
+    const ys = cs.map(cross), vis = ys.map(y => y > y1 && y < y2);
+    if (ys.some(y => Math.abs(y - y1) < 6 || Math.abs(y - y2) < 6)) continue;
+    if (cs.some((p, i) => vis[i] && cs.some((q, k) => k !== i && (segD(q, p, [MW, ys[i]]) < 20 || segD(q, [MW, ys[i]], eye) < 20)))) continue;   // 見える猫の光の道に、ほかの猫が重ならない
+    const n = vis.filter(x => x).length;
+    if (n === n5 || (k >= 4000 && (n === 2 || n === 3))) e5 = { eye, y1, y2, cs, vis, n };
+  }
+  if (!e5) throw new Error('8e: no layout');
+  {
+  }
+  const r5 = numRoom(rnd, { st: 8, id: '8e', fig: 'view', k: ks[0], q: '鏡にうつって見える猫は何びき？', cnt: true, eye: e5.eye, mir: [MW, e5.y1, e5.y2], catsP: e5.cs, vis: e5.vis,
+    unit: 'ひき', ans: e5.n, wrong: [[e5.n - 1, 'few', '目と像を結ぶ線が鏡を通る猫を、全部数えよう'], [e5.n + 1, 'many', '鏡の外を通る線の猫は、見えないよ']],
+    say: '目と像を結ぶ線が鏡を通る猫だけ見える',
+    hint: ['猫の像を、鏡の向こうにかいてみよう', '目と像を結ぶ線が、鏡を通るかな？', '光っている数だよ'] });
+  return [r1, r2, r3, r4, r5];
+};
+// 段階（id 9）：合わせ鏡。頂点 V、鏡Aは右向き（0°）、鏡Bは θ°。猫は鏡Aから φ°、V から KR の所
+// 像：鏡ごとの線対称をくり返してできる点（猫もふくめて 360÷θ 個。θ は 360÷θ が偶数になる角だけ）
+const KAL = { V: [150, 150], KR: 92, phi: 13, L: 140, list: [180, 90, 60, 45, 36, 30] };
+const kalImgs = th => {
+  const n = Math.round(360 / th), out = [];
+  for (let k = 0; k < n / 2; k++) { out.push(KAL.phi + 2 * th * k, -KAL.phi + 2 * th * k); }
+  return out.map(a => ((a % 360) + 360) % 360).filter(a => Math.abs(a - KAL.phi) > 1e-6).map(a => ({ a, p: add(KAL.V, mul(dirv(a), KAL.KR)) }));
+};
+const kalOk = (t, vals) => { const th = vals ? vals[0] : t.ctl[0].v; return Math.round(360 / th) - 1 === t.want && 360 % th === 0; };
+const st9 = (rnd, ks) => {
+  const kc = (k, o) => Object.assign({ k, V: KAL.V }, o);
+  const r1 = numRoom(rnd, kc(ks[0], { st: 9, id: '9a', fig: 'kal', th: 90, togKey: 'kal', q: '直角の合わせ鏡。像は何びき見える？', cnt: true,
+    unit: 'ひき', ans: 3, wrong: [[2, 'few', '像の像も、もう1ぴき見えるよ'], [4, 'many', '自分の猫は数えないよ']],
+    say: '鏡Aで1ぴき、鏡Bで1ぴき、像の像で1ぴき',
+    hint: ['鏡1まいずつに1ぴきずつ', '像がもう一度うつった、像の像もいる', '光っている数だよ'],
+    tog: [{ s: '鏡Aに1ぴきうつる', g: ['im0'] }, { s: '鏡Bにも1ぴきうつる', g: ['im1'] }, { s: '像がもう一度うつって、もう1ぴき', g: ['im2'] }, { s: '像は何びき？数をタップしよう', g: [] }] }));
+  const r2 = { st: 9, id: '9b', kind: 'kal', live: true, k: ks[1], V: KAL.V, want: 5, q: '鏡Bを回して、像を5ひきにしよう',
+    ctl: [{ k: 'kal', v: pickR(rnd, [90, 180]), list: KAL.list }],
+    hint: ['鏡の角をせまくすると、像がふえる', '像5ひきと自分で6ぴき。360÷6は？', '光る所まで回そう'] };
+  const w3 = pickR(rnd, [7, 11]), th3 = 360 / (w3 + 1);
+  const r3 = { st: 9, id: '9c', kind: 'kal', k: ks[2], V: KAL.V, want: w3, q: '像が' + hiki(w3) + 'になる角にしてピカッ！',
+    ctl: [{ k: 'kal', v: pickR(rnd, [90, 60]), list: KAL.list }],
+    hint: ['像の数と自分の猫で、全部で何びき？', '全部で' + hiki(w3 + 1) + '。360÷' + (w3 + 1) + EQ + th3 + '°', '光る所まで回してピカッ！'] };
+  const [n4, w4, d4] = pickR(rnd, [[5, 60, 72], [3, 90, 120], [9, 36, 40]]);   // d4：360÷像の数（自分の猫をわすれた数）
+  const r4 = numRoom(rnd, kc(ks[3], { st: 9, id: '9d', fig: 'kal', th: w4, q: '像が' + hiki(n4) + '見えた。鏡の角アは何°？', qth: true,
+    unit: '°', ans: w4, wrong: [[d4, 'div', '自分の猫も入れて、全部で' + hiki(n4 + 1)], [w4 / 2, 'half', '360を、全部の猫の数でわろう']],
+    say: '全部で' + hiki(n4 + 1) + '。360÷' + (n4 + 1) + EQ + w4 + '°',
+    hint: ['像と自分の猫を合わせると、全部で何びき？', '全部で' + hiki(n4 + 1) + '。360°をその数でわる', '光っている数だよ'] }));
+  const th5 = pickR(rnd, [30, 36, 45]), n5 = 360 / th5 - 1;
+  const r5 = numRoom(rnd, kc(ks[0], { st: 9, id: '9e', fig: 'kal', th: th5, q: '鏡の角は' + th5 + '°。像は何びき見える？', cnt: true,
+    unit: 'ひき', ans: n5, wrong: [[n5 + 1, 'many', '360÷' + th5 + EQ + (n5 + 1) + '。自分の猫をひこう'], [Math.round(n5 / 2), 'few', '360を鏡の角でわって、1ぴきひこう']],
+    say: '360÷' + th5 + EQ + (n5 + 1) + '。自分の猫をひいて' + n5,
+    hint: ['像の数＝360÷鏡の角−1', '360÷' + th5 + EQ + (n5 + 1) + '。そこから1ぴきひく', '光っている数だよ'] }));
+  return [r1, r2, r3, r4, r5];
+};
+// 段階（id 10）：全身がうつる鏡。横から見た図（cm）。人の目・頭のてっぺん・足の先は同じたての線の上
+// 見える所：鏡の上のはし top・下のはし bot なら、自分の体の（2×bot−目）cm から（2×top−目）cm まで
+const BODY = { FL: 20, k: 1.55, xp: 78, xm: 232 };
+const bodySeen = (E, top, bot) => [2 * bot - E, 2 * top - E];
+const bodyOk = (t, vals) => {
+  const v = i => vals ? vals[i] : t.ctl[i].v, top = t.ctl.findIndex(c => c.w === 'top'), bot = t.ctl.findIndex(c => c.w === 'bot');
+  const T = top < 0 ? t.top : v(top), B = bot < 0 ? t.bot : v(bot);
+  return T === (t.H + t.E) / 2 && B === t.E / 2;
+};
+const HE = [[150, 140], [140, 130], [160, 150], [130, 120]];
+const st10 = (rnd, ks) => {
+  const [H1, E1] = pickR(rnd, HE), T1 = (H1 + E1) / 2, B1 = E1 / 2;
+  const end = (w, v) => ({ k: 'end', w, v, lo: 20, hi: 160 });
+  const r1 = { st: 10, id: '10a', kind: 'body', live: true, k: ks[0], H: H1, E: E1, togKey: 'body', q: '全身がうつる、いちばん短い鏡にしよう',
+    ctl: [end('top', T1 - pickR(rnd, [30, 20])), end('bot', B1 + pickR(rnd, [25, -15]))],
+    hint: ['頭のてっぺんと足の先、どちらの光も目へ', '上のはし' + T1 + 'cm・下のはし' + B1 + 'cm', '光る所まで運ぼう'],
+    tog: [{ s: '頭のてっぺんの光は、鏡ではね返って目へ', g: ['rayT'] }, { s: '上のはしは、目と頭のまん中の' + T1 + 'cm', g: ['midT'] }, { s: '足の先の光も、鏡ではね返って目へ', g: ['rayB'] }, { s: '下のはしは、目の高さの半分の' + B1 + 'cm', g: ['midB'] }, { s: '鏡のはしを運んで、全身をうつそう', g: [] }] };
+  let [H2, E2] = pickR(rnd, HE); if (H2 === H1) [H2, E2] = HE[(HE.findIndex(x => x[0] === H1) + 1) % HE.length];
+  const T2 = (H2 + E2) / 2, B2 = E2 / 2;
+  const r2 = { st: 10, id: '10b', kind: 'body', live: true, k: ks[1], H: H2, E: E2, q: '鏡のはしを運んで、全身をうつそう',
+    ctl: [end('top', T2 - pickR(rnd, [20, 35])), end('bot', B2 + pickR(rnd, [-20, 20]))],
+    hint: ['頭のてっぺんと足の先、どちらの光も目へ', '上のはし' + T2 + 'cm・下のはし' + B2 + 'cm', '光る所まで運ぼう'] };
+  const [H3, E3] = pickR(rnd, HE), B3 = E3 / 2;
+  const r3 = { st: 10, id: '10c', kind: 'body', k: ks[2], H: H3, E: E3, top: (H3 + E3) / 2, q: '足の先までうつる、いちばん高い所にピカッ！',
+    ctl: [end('bot', B3 + pickR(rnd, [30, -25, 40]))],
+    hint: ['足の先の光は、鏡のどこではね返る？', '目の高さ' + E3 + 'cmの半分の所', '光る所まで運んでピカッ！'] };
+  r3.ctl[0].lo = 10; r3.ctl[0].hi = r3.top - 20;
+  const [H4, E4] = pickR(rnd, HE);
+  const r4 = numRoom(rnd, { st: 10, id: '10d', fig: 'body', k: ks[3], H: H4, E: E4, top: (H4 + E4) / 2, bot: E4 / 2, q: '全身がうつる鏡の長さアは何cm？', dims: ['H', 'E', 'len'],
+    unit: 'cm', ans: H4 / 2, wrong: [[H4, 'same', '鏡の長さは、身長の半分でたりるよ'], [E4 / 2, 'pos', 'それは鏡の下のはしの高さ']],
+    say: '鏡の長さは身長の半分。' + H4 + '÷2' + EQ + H4 / 2 + 'cm',
+    hint: ['上のはしは目と頭のまん中、下は目の半分', '頭から目' + (H4 - E4) + 'cm・目から足' + E4 + 'cmの半分ずつ', '光っている数だよ'] });
+  const [E5, b5] = pickR(rnd, [[140, 80], [130, 80], [120, 70], [150, 90]]), H5 = E5 + 10;
+  const r5 = numRoom(rnd, { st: 10, id: '10e', fig: 'body', k: ks[0], H: H5, E: E5, top: H5, bot: b5, q: '床から何cmまでが、鏡にうつらない？', dims: ['E', 'bot', 'hide'],
+    unit: 'cm', ans: 2 * b5 - E5, wrong: [[b5, 'pos', 'それは鏡の下のはしの高さ'], [E5 - b5, 'sub', '目から鏡のはしまでの差を、もう一度ひこう']],
+    say: b5 + MINUS + '（' + E5 + MINUS + b5 + '）' + EQ + (2 * b5 - E5) + 'cm',
+    hint: ['足の先の光は、鏡の下のはしで目へ', '目は鏡のはしより' + (E5 - b5) + 'cm上。その分さらに下', '光っている数だよ'] });
+  return [r1, r2, r3, r4, r5];
+};
+// 段階（id 11）：力だめし。どの単元からも③（図と数字で答える）を1つずつ。ヒントなし・1回だけ
+const st11 = (rnd, ks) => {
+  // 5問：角の基本／2まいの鏡／回す・像で道すじ／合わせ鏡／全身鏡。それぞれ2つの形のどちらか（くり返すと別の形も出る）
+  const a6 = st6(rnd, ks), a7 = st7(rnd, ks), a4 = st4(rnd, ks), a8 = st8(rnd, ks), a9 = st9(rnd, ks), a10 = st10(rnd, ks);
+  const slots = [[() => st1All(rnd, ks).r7, () => a6[3]], [() => a7[3], () => a7[4]], [() => a4[4], () => a8[3]], [() => a9[3], () => a9[4]], [() => a10[3], () => a10[4]]];
+  const rooms = slots.map(sl => pickR(rnd, sl)()).map((t, i) => Object.assign(t, { st: 11, id: '11' + 'abcde'[i], test: true }));
+  rooms.forEach(t => { delete t.tog; delete t.togKey; });
+  return rooms;
 };
 
 // 段階2：ます目。flip で左右を入れかえる（鏡の向きも入れかわる）
@@ -29612,7 +29913,7 @@ const st3 = (rnd, ks) => {
   const okI = r5.cand.findIndex(c => c.ok);
   const v0 = pickR(rnd, [10, -10, 15, -15, 20, -20].filter(v => litCat(r5, [v]) === okI));
   r5.ctl[0].v = r5.ctl[0].lo = r5.ctl[0].hi = v0;
-  return [r1, r2, r3, r4, r5];
+  return [r1, r3, r2, r4, r5];   // ①光が見える部屋 → ②ピカッの部屋 → ③よそう
 };
 
 // 段階4：鏡を回すと光は2倍回る。光が当たる弧（半径 140）の上に猫
@@ -29642,7 +29943,7 @@ const st4 = (rnd, ks) => {
   const ds = pickR(rnd, [15, -15, 20, -20].filter(d => ph0 + 2 * d >= 18 && ph0 + 2 * d <= 162));
   const r5 = base({ id: '4e', kind: 'aim', q: '猫に当てるには、鏡を何°回す？', cats: [onArc(ph0 + 2 * ds, ks[0], 15)], ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: -60, hi: 60 }], turnShow: ds, wantL: 2 * ds,
     hint: ['光を何°動かしたいか、図で見よう', '光' + 2 * Math.abs(ds) + '°なら、鏡はその半分の' + Math.abs(ds) + '°', 'うすい鏡と同じ向きにしてピカッ！'] });
-  return [r1, r2, r3, r4, r5];
+  return [r1, r5, r2, r3, r4];   // ①光が見える部屋 → ②ピカッの部屋 → ③よそう
 };
 
 // 段階5：鏡（x＝150 の線）にうつる像。方眼は30ごと
@@ -29668,30 +29969,31 @@ const st5 = (rnd, ks) => {
 // 答えの形：鏡・懐中電灯の向き（ピカッの部屋は5°の目の上、光が見える部屋はまん中）。ます目は鏡の置き方
 const answerOf = t => {
   if (t.kind === 'grid') return gridSolve(t, t.n)[0] || null;
+  if (t.ch) return t.ok;
+  if (t.kind === 'kal') return [360 / (t.want + 1)];
+  if (t.kind === 'body') return t.ctl.map(c => c.w === 'top' ? (t.H + t.E) / 2 : t.E / 2);
   if (t.kind !== 'aim' || !t.ctl.length) return null;
   const ss = sols(t, 0);
   if (!ss.length) return null;
-  if (!t.live) { const f = ss.filter(x => x.every(v => v % FSTEP === 0)); if (f.length) return f[Math.floor(f.length / 2)]; }
+  if (!t.live) { const f = ss.filter(x => x.every((v, i) => v % (t.ctl[i].step || FSTEP) === 0)); if (f.length) return f[Math.floor(f.length / 2)]; }
   if (t.ctl.length === 1) return ss[Math.floor(ss.length / 2)];
   return ss[Math.floor(ss.length / 2)];
 };
-const build = (n, rnd) => { const ks = shuffleR(rnd, CATK); return [st1, st2, st3, st4, st5][n - 1](rnd, ks); };
-// 力だめし：段階1〜5から1部屋ずつ（ヒントなし。どれも1回だけ）
-const tryout = rnd => {
-  const ks = shuffleR(rnd, CATK);
-  const a = st1(rnd, ks)[4], b = gridTask(GRID_ROOMS[1], '2t', ks[1], rnd() < .5), c = st3(rnd, ks)[4], d = st4(rnd, ks)[3], e = st5(rnd, ks)[2];
-  return [a, b, c, d, e].map(t => Object.assign(t, { test: true }));
-};
+const GEN = { 1: st1, 2: st2, 3: st3, 4: st4, 5: st5, 6: st6, 7: st7, 8: st8, 9: st9, 10: st10, 11: st11 };
+const build = (id, rnd) => { const ks = shuffleR(rnd, CATK); return GEN[id](rnd, ks); };
 
 return { R2D, add, sub, mul, dot, cross, dirv, angOf, n180, dist, angBetween, rotP, PW, PH, mirror, ends, nrm, W, MINUS, EQ,
-  trace, sceneOf, run, litCat, sols, answerOf, polar, G, cellC, cellAt, inGrid, TRAY, gridRun, gridSolve, MX, imgX, imgsCorner, viewPath, STAGES, build, tryout, CATK, ARC, FSTEP, startOf };
+  trace, sceneOf, run, litCat, sols, answerOf, polar, GEN, G, cellC, cellAt, inGrid, TRAY, gridRun, gridSolve, MX, imgX, imgsCorner, viewPath, STAGES, build, CATK, MW, bounceY, hiki, BODY, bodySeen, bodyOk, KAL, kalImgs, kalOk, ARC, FSTEP, startOf };
 })();
-/* ---------- 鏡でピカッ（第3版）：画面（自分の全画面の層。記録は tangocho-kagami-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
+/* ---------- 鏡でピカッ（第3版b）：画面（自分の全画面の層。記録は tangocho-kagami-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
    暗い部屋（ねこの家）に、写真の猫がかくれている。鏡・懐中電灯・猫は指でつかんで動かす。絵は canvas に図形で描く（猫は写真だけ）。
    音はページの中で作り、アプリの消音に従う。外への通信はしない。 */
 const { W: WD, MINUS, EQ, PW, PH, add, sub, mul, dot, dirv, angOf, n180, dist, G } = KG;
 const SKEY = 'tangocho-kagami-v1';
-const NST = 5;
+const STAGES = KG.STAGES;
+const SIDS = STAGES.map(S => S.id);              // 段階の id（リストの並び）。画面の「段階N」の N は並びの位置
+const posOf = id => SIDS.indexOf(id) + 1;
+const stageOf = id => STAGES.find(S => S.id === id);
 const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
 const s123 = v => v === 1 || v === 2 || v === 3;
 // 記録を読む。読めない（こわれている・使えない）ときは null
@@ -29701,30 +30003,36 @@ const readRec = () => {
   try { const o = JSON.parse(raw); return isObj(o) ? o : null; } catch (e) { return null; }
 };
 // 前の版の欄（star・best・n・test）はそのまま残す（読むだけ）。第2版の欄：
-// s2：{ 段階: ★1〜3 } / n2：最後まで遊んだ回数 / t2：力だめしの結果 { 1…5: true/false } / op2：開いた回数 / dm2：見たお手本 / sel：0＝力だめし、1〜5＝段階 / kira：キラキラの猫
+// s2：{ 段階1〜5: ★1〜3 } / n2：最後まで遊んだ回数 / t2：前の力だめしの結果（残すだけ） / op2：開いた回数 / dm2：見たお手本 / sel：前の版のえらんだ段階（残すだけ） / kira：キラキラの猫
+// 第3版bの欄：s3：{ 新しい段階の id: ★1〜3 } / sel3：えらんだ段階の id / tg3：はじめの「いっしょに」を最後まで見た形
 const st = Object.assign({}, readRec() || {});
 st.v = 2;
 if (!isObj(st.s2)) st.s2 = {};
-for (const k of Object.keys(st.s2)) if (+k >= 1 && +k <= NST && !s123(st.s2[k])) delete st.s2[k];   // a bad value of a stage 1〜5 goes; other keys stay (the next version may add stages)
+for (const k of Object.keys(st.s2)) if (+k >= 1 && +k <= 5 && !s123(st.s2[k])) delete st.s2[k];   // a bad value of a stage 1〜5 goes; other keys stay
+if (!isObj(st.s3)) st.s3 = {};
+for (const k of Object.keys(st.s3)) if (SIDS.includes(+k) && +k > 5 && !s123(st.s3[k])) delete st.s3[k];   // a bad value of a known stage goes; other keys stay (the next version may add stages)
+if (!isObj(st.tg3)) st.tg3 = {};
 if (!(Number.isInteger(st.n2) && st.n2 >= 0)) st.n2 = 0;
 if (!(Number.isInteger(st.op2) && st.op2 >= 0)) st.op2 = 0;
 if (!(Number.isInteger(st.kira) && st.kira >= 0)) st.kira = 0;
 if (!isObj(st.dm2)) st.dm2 = {};
-if (!isObj(st.t2)) st.t2 = null; else for (const k of Object.keys(st.t2)) if (+k >= 1 && +k <= NST && typeof st.t2[k] !== 'boolean') delete st.t2[k];
-if (!(Number.isInteger(st.sel) && st.sel >= 0 && st.sel <= NST)) st.sel = 1;
+if (!isObj(st.t2)) st.t2 = null; else for (const k of Object.keys(st.t2)) if (+k >= 1 && +k <= 5 && typeof st.t2[k] !== 'boolean') delete st.t2[k];
+if (!(Number.isInteger(st.sel) && st.sel >= 0 && st.sel <= 5)) st.sel = 1;
+if (!SIDS.includes(st.sel3)) st.sel3 = st.sel === 0 ? (SIDS.includes(11) ? 11 : 1) : st.sel;   // 前の版の sel（1〜5 は同じ id、0 は力だめし）から
+const starOf = id => (id <= 5 ? st.s2[id] : st.s3[id]) || 0;
+const setStar = (id, v) => { if (id <= 5) st.s2[id] = v; else st.s3[id] = v; };
 const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
-// クリアした段階（おさいふが読む）：前の版の star・best と、第2版の s2。段階の id は前と同じ '1'〜'5'
+// クリアした段階（おさいふが読む）：'1'〜'5' は前と同じ（第1版の star・best と第2版の s2）。新しい段階は s3 の id
 const cleared = () => {
   const o = readRec(); if (o === null) return null;
-  const star = isObj(o.star) ? o.star : {}, best = isObj(o.best) ? o.best : {}, s2 = isObj(o.s2) ? o.s2 : {};
-  return ['1', '2', '3', '4', '5'].filter(k => s123(star[k]) || (Number.isFinite(best[k]) && best[k] > 0) || s123(s2[k]));
+  const star = isObj(o.star) ? o.star : {}, best = isObj(o.best) ? o.best : {}, s2 = isObj(o.s2) ? o.s2 : {}, s3 = isObj(o.s3) ? o.s3 : {};
+  return ['1', '2', '3', '4', '5'].filter(k => s123(star[k]) || (Number.isFinite(best[k]) && best[k] > 0) || s123(s2[k]))
+    .concat(SIDS.filter(id => id > 5).map(String).filter(k => s123(s3[k])));
 };
 const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const STAGES = KG.STAGES;
-
 /* ---------- 猫の写真（アプリの cats/photos の実写を 120×120 にしたもの：mochi 3a1817946c1a.jpg、nori 170784baf7d7.jpg、mike eb9a7063abe9.jpg、goma bb669f0ed18e.jpg） ---------- */
 const PHOTO = {"mochi":"data:image/jpeg;base64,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","nori":"data:image/jpeg;base64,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","mike":"data:image/jpeg;base64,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","goma":"data:image/jpeg;base64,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"};
 const IMG = {};
@@ -29747,22 +30055,36 @@ const JOKE = {
   two: ['像、急ぎすぎ〜', 'おしい！像は1ますだけ'],
   stay: ['像も動いてるよ〜', '像は置いていかれないよ〜'],
   img: ['そこに猫はいないよ〜', 'かくれんぼ失敗〜'],
+  dbl: ['2つ分数えちゃった〜', 'おしい！半分だよ'],
+  sup: ['点線から測っちゃった〜', 'おしい！測る線がちがう'],
+  same: ['鏡Aにつられた〜', 'おしい！三角形で考えよう'],
+  add: ['足しすぎ〜', 'おしい！180°からひこう'],
+  few: ['まだはね返るよ〜', '光「もう1回！」'],
+  many: ['はね返りすぎ〜', '光、もう出ていったよ〜'],
   any: ['おっとっと', 'ざんねん、もう一歩！', 'あれれ？']
 };
 const joke = j => pick(JOKE[j] || JOKE.any);
 const PRAISE = ['ピカッ！', 'ナイス反射！', 'ばっちり！', 'お見事！', 'ねらいどおり！'];
 const COMBO_WORD = { 2: 'いいね！', 3: 'フィーバー！', 4: '絶好調！', 5: '光の速さ！' };
 const JOKE_RES = { 3: ['ピカピカのパーフェクト！', '猫たち、大よろこび！'], 2: ['いい反射！', 'あと少しでパーフェクト！'], 1: ['光はいつでも待ってるよ', 'もう1回ピカッといこう！'] };
-const TITLES = [[0, '光みならい'], [3, '懐中電灯係'], [6, '垂直な線の番人'], [9, '反射名人'], [12, '鏡はかせ'], [15, '光の王さま']];
-const starSum = () => Object.values(st.s2).reduce((a, v) => a + v, 0);
+const TITLES = [[0, '光みならい'], [3, '懐中電灯係'], [6, '垂直な線の番人'], [9, '反射名人'], [12, '鏡はかせ'], [15, '光の王さま'], [18, '鏡の面の名人'], [21, '合わせ鏡の達人'], [24, '像の名探偵'], [27, '全身鏡マスター'], [30, '光の設計士'], [33, 'ねこの家の光はかせ']];
+const starSum = () => SIDS.reduce((a, id) => a + starOf(id), 0);
+const STARMAX = SIDS.length * 3;
 const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
 // 理由（言う行に出す。320幅でも2行におさまる長さ）
 const why = {
+  surfS: () => '鏡の面との角も、入る時と出る時で同じだよ',
   surf: ts => WD.ref + 'は90°' + MINUS + ts + '°' + EQ + (90 - ts) + '°。' + WD.normal + 'から測るよ',
   aim: () => WD.inc + EQ + WD.ref + '。' + WD.normal + 'をはさんで同じ角',
   turn: d => '鏡を' + Math.abs(d) + '°回すと、光は2倍の' + 2 * Math.abs(d) + '°回るよ',
   half: d => '光を' + 2 * Math.abs(d) + '°動かすなら、鏡はその半分の' + Math.abs(d) + '°',
   ret: () => '直角の2まいの鏡では、光は来た向きと平行にもどる',
+  img8: () => '懐中電灯と猫の像を結んだ線が、鏡と交わる所',
+  kal: n => '像' + uText(n, 'ひき') + 'なら、自分と合わせて' + uText(n + 1, 'ひき') + '。360÷' + (n + 1) + EQ + (360 / (n + 1)) + '°',
+  kalM: n => '像' + uText(n, 'ひき') + 'なら、自分と合わせて' + uText(n + 1, 'ひき'),
+  bodyHi: E => '足の先がうつらない。下のはしは目の高さ' + E + 'cmの半分',
+  bodyLo: E => 'うつるけど、もっと短くできる。目の高さ' + E + 'cmの半分',
+  vee: y => '三角形で、光と鏡Bの角は' + y + '°。同じ角ではね返る',
   grid: () => 'かべにぶつかった。かべのない道を考えよう',
   gridOut: () => '光が外へ。置いた鏡はタップで向きが変わる',
   peri: () => '鏡ごとに' + WD.inc + EQ + WD.ref + '。光を2回曲げよう',
@@ -30010,9 +30332,9 @@ const fanDraw = (h, alpha, nums, glow) => {
   g.save(); g.globalAlpha = alpha; normalDraw(P, n, 46); g.restore();
   fan(aN, aI, COL.inc, h.inc); fan(aN, aO, COL.ref, h.ref);
 };
-const arcLabel = (c, a1, a2, r, col, txt, inside) => {   // an angle arc with words
+const arcLabel = (c, a1, a2, r, col, txt, inside, glow) => {   // an angle arc with words
   const d = n180(a2 - a1);
-  g.save(); g.strokeStyle = col; g.lineWidth = 3; g.beginPath();
+  g.save(); g.strokeStyle = col; g.lineWidth = glow ? 5 : 3; if (glow) { g.shadowColor = col; g.shadowBlur = 12; } g.beginPath();
   for (let k = 0; k <= 24; k++) { const a = a1 + d * k / 24, q = add(c, mul(dirv(a), r)); k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }
   g.stroke(); g.restore();
   label(txt, add(c, mul(dirv(a1 + d / 2), r + (inside ? -18 : 16))), col, 1, 'center', null, { nudge: true });
@@ -30052,6 +30374,14 @@ const ctlVals = (t, now) => {   // the poses on screen (the demo and the turns m
 const liveOn = t => !!t.live;
 const COLT = '#8ee6a8';   // the angle to the cat (green)
 const glowOn = lv => R && R.hint >= lv && R.phase === 'play';
+// いっしょに：いまのステップまでで光らせる所（k）。答えたあとは光らせない
+const togOn = k => { const t = T(); return !!(R && R.tog != null && t && t.tog && R.phase === 'play' && t.tog.slice(0, R.tog + 1).some(x => x.g.includes(k))); };
+// 数と助数詞：ひき は 1・6・8・10 で「ぴき」、3 で「びき」
+const figView = t => t && (t.kind === 'body' || t.fig === 'body') ? '横から見た図' : '上から見た図';   // 全身鏡は横から見た図
+const uText = (v, u) => u === 'ひき' ? KG.hiki(v) : v + (u || '');
+const uHtml = (v, u) => { const s = uText(v, u), n = String(v), sf = s.slice(n.length); return '<span>' + esc(n) + (sf ? '<span class="u">' + esc(sf) + '</span>' : '') + '</span>'; };   // ボタンは縦に並べる作りなので、数と単位を1つにまとめる   // ボタンの単位は少し小さく（320幅で「12ひき」が入るように）
+const togCur = k => { const t = T(); return !!(R && R.tog != null && t && t.tog && R.phase === 'play' && t.tog[R.tog].g.includes(k)); };   // いまのステップで光らせる所
+const togBusy = () => { const t = T(); return !!(R && R.tog != null && t && t.tog && R.tog < t.tog.length - 1); };   // まだ「つぎ」を押す所（指は使わない）
 // 分度器：鏡の回る中心のまわりに、10°ごとの目もりと30°ごとの数字（数字はほかの字と重なる所には出さない）。半円は、あいている側に
 // mode 'abs'：鏡の面の向き（0〜180°）／'turn'：はじめの向きから回した角（0〜90〜0）
 const protDraw = (p, h, mode, nums) => {
@@ -30081,6 +30411,16 @@ const hitsShown = (t, tr, segs) => {
   if (segs === tr.segs) return tr.hits;
   return tr.hits.filter(h => segs.some(sg => dist(sg[1], h.P) < .5));
 };
+// 鏡A・鏡B：鏡のまん中から、もう1まいの鏡と反対の側（鏡のうら）に
+const mlabDraw = (t, s) => {
+  if (!t.mlab) return;
+  s.mirrors.forEach((m, i) => {
+    if (!t.mlab[i]) return;
+    const o = s.mirrors[1 - i]; let n = KG.nrm(m); if (o && dot(n, sub(o.c, m.c)) > 0) n = mul(n, -1);
+    const p = add(m.c, mul(n, 19));
+    label('鏡' + t.mlab[i], [clamp(p[0], 18, 282), clamp(p[1], 12, 288)], COL.mirror, 1, 'center', null, { nudge: true });
+  });
+};
 const drawAim = (t, now) => {
   const vals = ctlVals(t, now), s = KG.sceneOf(t, vals), tr = KG.trace(s.S, s.d, s);
   const playing = R.phase === 'play', nums = [];
@@ -30095,10 +30435,12 @@ const drawAim = (t, now) => {
     hj = add(p0, mul(dirv(t.arc.ph0), 17));   // its word is written after the cats (it moves off a cat)
   }
   if (t.ctl.some(c => c.k === 'rail')) railDraw(t.ctl.find(c => c.k === 'rail'));
+  if (t.img8) img8Draw(t, s, now);
   // 分度器（1まいの鏡を回す部屋と、段階4のよそう）
   const prot = [];
   if (!t.corner && t.kind === 'aim') t.ctl.forEach(c => { if (c.k === 'rot' && c.m.length === 1) prot.push({ c, up: protDraw(c.p, t.mirrors[c.m[0]].h, t.st === 4 ? 'turn' : 'abs', nums) }); });
   if (t.kind === 'pick' && t.turn != null) prot.push({ c: { p: t.aim, m: [0] }, up: protDraw(t.aim, t.mirrors[0].h, 'turn', nums) });
+  if (t.prot) prot.push({ c: { p: t.aim, m: [0] }, up: protDraw(t.aim, t.mirrors[0].h, t.prot, nums), noLab: true });   // 動かない鏡：目もりは鏡の面からの角
   PN = prot.length;
   // which light to show
   let segs = null, alpha = 1;
@@ -30124,7 +30466,7 @@ const drawAim = (t, now) => {
     if (t.kind === 'aim' && R.ans) {
       const sa = KG.sceneOf(t, R.ans), ta = KG.trace(sa.S, sa.d, sa);
       g.save(); g.globalAlpha = .55; g.setLineDash([6, 6]); beamDraw(ta.segs, .5, false); g.restore();
-      t.ctl.forEach((c, i) => { if (c.k === 'rot') for (const j of c.m) ghostMirror(sa.mirrors[j]); else if (c.k === 'rail') { g.save(); g.globalAlpha = .45; torchDraw(sa.S, sa.d, true); g.restore(); } });
+      t.ctl.forEach((c, i) => { if (c.k === 'rot') for (const j of c.m) ghostMirror(sa.mirrors[j]); else if (c.k === 'rail') { g.save(); g.globalAlpha = .45; torchDraw(sa.S, sa.d, true); g.restore(); } else if (c.k === 'aimy') { g.save(); g.globalAlpha = .55; aimyDraw(c, R.ans[i], false); g.restore(); } });
     } else if (t.kind === 'pick') {
       const okI = t.cand.findIndex(c => c.ok), h = tr.hits[0], from = h ? h.P : t.aim, to = s.cats[okI].c;
       line(from, to, 'rgba(255,224,102,.8)', 3, [8, 6]);
@@ -30135,13 +30477,15 @@ const drawAim = (t, now) => {
   s.mirrors.forEach((m, i) => mirrorDraw(m, canGrab && t.ctl.some(c => c.k === 'rot' && c.m.includes(i)), false));
   if (t.corner) { const V = t.corner; g.save(); g.fillStyle = 'rgba(207,234,255,.9)'; g.beginPath(); g.arc(X(V[0]), Y(V[1]), 3 * sc, 0, 7); g.fill(); g.restore(); }
   torchDraw(s.S, s.d, true);
+  if (t.img8) { const c = t.ctl.find(x => x.k === 'aimy'); if (c) aimyDraw(c, ctlVals(t, now)[t.ctl.indexOf(c)], canGrab); }
   // 問いの数字は、図のその場所にも
   if (t.ts && (playing || R.phase === 'anim')) {   // 1e: the angle between the light and the mirror surface
     const m = s.mirrors[0], P = m.c, a1 = angOf(sub(s.S, P)), a2 = a1 < 90 ? 0 : 180;
-    arcLabel(P, a2, a1, 44, COL.inc, '鏡の面と' + t.ts + '°');
+    arcLabel(P, a2, a1, 44, COL.inc, '鏡の面と' + t.ts + '°', false, togOn('surf') && R.tog === 0);
     let n = KG.nrm(m); if (dot(n, sub(s.S, P)) < 0) n = mul(n, -1);
-    normalDraw(P, n, 70, glowOn(2) ? WD.normal : '');
-    if (glowOn(2)) arcLabel(P, angOf(n), a1, 28, COL.inc, '入射角' + (90 - t.ts) + '°', true);
+    normalDraw(P, n, 70, glowOn(2) || togOn('nrm') ? WD.normal : '');
+    if (togOn('nrm')) arcLabel(P, a2, angOf(n), 62, COL.normal, '90°', false, R.tog === 1);
+    if (glowOn(2) || togOn('inc')) arcLabel(P, angOf(n), a1, 28, COL.inc, '入射角' + (90 - t.ts) + '°', true, togOn('inc') && R.tog === 2);
   }
   if (t.kind === 'pick' && t.turn != null && playing) {   // 4b〜4d: which way and how far the mirror will turn
     const M = t.aim, h = t.mirrors[0].h, far = t.S[0] > M[0] ? 180 : 0, sg = far === 180 ? -1 : 1;
@@ -30153,12 +30497,31 @@ const drawAim = (t, now) => {
     label((d > 0 ? '左回り' : '右回り') + Math.abs(d) + '°', add(M, add(mul(dirv(far), h * .55), [0, -22])), COL.ref, 1, 'center', null, { nudge: true });
   }
   // 光が当たる所：垂直な線・入射角と反射角の弧と数字（よそうの部屋は、答え合わせまで出さない）
+  const hideF = t.kind === 'aim' && !liveOn(t) && (playing || R.phase === 'wait') && !(R.hint >= 2);   // ヒント2からは角の数字も出す   // ②（ピカッの部屋）：遊んでいる間は角の数字を出さない（問いの数字だけ）
   if (!(t.kind === 'pick' && (playing || R.phase === 'anim')) && !(R.anim && R.anim.k === 'beam')) {
     const hs = hitsShown(t, tr, segs);
-    hs.forEach((h, i) => fanDraw(h, 1, true, glowOn(2)));
+    if (hideF) hs.forEach(h => normalDraw(h.P, h.n, 46, ''));
+    else {
+      hs.forEach((h, i) => fanDraw(h, 1, true, glowOn(2)));
+      if (t.surf && hs.length) {   // 6b：鏡の面との角も（光が入ってくる側）
+        const h = hs[0], m = s.mirrors[h.i], ai = angOf(mul(h.uin, -1));
+        let am = m.a; if (Math.abs(n180(ai - am)) > 90) am += 180;
+        const d = n180(ai - am);
+        g.save(); g.strokeStyle = COL.inc; g.lineWidth = 3; g.beginPath();
+        for (let k = 0; k <= 20; k++) { const q = add(h.P, mul(dirv(am + d * k / 20), 46)); k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }
+        g.stroke(); g.restore();
+        label('鏡の面と' + Math.round(90 - h.inc) + '°', add(h.P, mul(dirv(am + d / 2), 98)), COL.inc, 1, 'center', null, { nudge: true });
+      }
+    }
   }
   // 猫（次の鏡）までの角
   if ((playing || R.phase === 'anim' || R.phase === 'wait') && t.tg) t.tg.forEach((tg, k) => tgDraw(t, s, tg, k));
+  // 図の印（7a：問いの数字はいつも。三角形の角は、いっしょにとヒント2で）
+  if (t.mk && (playing || R.phase === 'anim' || R.phase === 'wait')) {
+    if (t.seg && (togOn('seg') || glowOn(2))) thinLight(t.seg, 'rgba(255,224,102,.6)');
+    t.mk.forEach((m, i) => { if (m.show || togOn('mk' + i) || glowOn(2)) markDraw(m, togCur('mk' + i) || (glowOn(2) && !m.show), '°', true); });
+  }
+  mlabDraw(t, s);
   // 段階4：光をどれだけ動かすか（4e）・いま鏡と光がどれだけ回ったか（4a）
   if (t.st === 4 && t.kind === 'aim') {
     const M = t.aim, A = t.arc;
@@ -30172,6 +30535,7 @@ const drawAim = (t, now) => {
   }
   // 鏡の向き（「鏡40°」）
   if (t.st !== 4) prot.forEach(o => {
+    if (o.noLab) return;
     const m = s.mirrors[o.c.m[0]], a = mirAng(m.a), ph = o.up ? 180 + a : a;   // the end away from the protractor, a little off the mirror on that side
     label('鏡' + a + '°', add(o.c.p, add(mul(dirv(ph), m.h * .6), [0, o.up ? -18 : 18])), COL.mirror, 1, 'center', null, { nudge: true });
   });
@@ -30198,6 +30562,139 @@ const ghostMirror = m => {
 const arrowHead = (p, deg, col) => {
   const u = dirv(deg), n = [-u[1], u[0]], L = 9 / Math.max(.6, sc), t1 = add(p, add(mul(u, -L), mul(n, L * .6))), t2 = add(p, add(mul(u, -L), mul(n, -L * .6)));
   g.save(); g.fillStyle = col; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(t1[0]), Y(t1[1])); g.lineTo(X(t2[0]), Y(t2[1])); g.closePath(); g.fill(); g.restore();
+};
+// ③（受験の形）：図は止まったまま。光の道は本の図のように細い線と矢じるし。分からない角は「ア」（答えたあと数に）
+const markCol = c => c === 'inc' ? COL.inc : c === 'ref' ? COL.ref : c === 'normal' ? COL.normal : COLT;
+const markDraw = (m, glow, unit, open) => {
+  const col = markCol(m.col), d = n180(m.a2 - m.a1);
+  g.save(); g.strokeStyle = m.q ? COL.sel : col; g.lineWidth = glow ? 5 : 3; if (glow) { g.shadowColor = col; g.shadowBlur = 12; }
+  g.beginPath(); for (let k = 0; k <= 24; k++) { const q = add(m.at, mul(dirv(m.a1 + d * k / 24), m.r)); k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); } g.stroke(); g.restore();
+  label(m.q ? (open ? uText(m.val, unit) : 'ア') : m.txt, add(m.at, mul(dirv(m.a1 + d / 2), m.r + (m.in ? -18 : 17))), m.q ? COL.sel : col, m.q ? 1.2 : 1, 'center', null, { nudge: true });
+};
+const thinLight = (segs, col) => {   // a book figure: the light as a line with arrowheads
+  for (const sg of segs) {
+    line(sg[0], sg[1], col, 2.6);
+    const L = dist(sg[0], sg[1]); if (L < 40) continue;
+    const u = mul(sub(sg[1], sg[0]), 1 / L);
+    arrowHead(add(sg[0], mul(u, Math.min(L * .55, L - 24))), angOf(u), col);
+  }
+};
+// 合わせ鏡：頂点 V から鏡A（0°）と鏡B（θ°）。像は鏡ごとの線対称をくり返した所（うすい猫）
+const drawKal = (t, now) => {
+  const K = KG.KAL, V = K.V, playing = R.phase === 'play', done = R.phase === 'won' || R.phase === 'review';
+  const th = t.kind === 'kal' ? ctlVals(t, now)[0] : t.th, exact = K.list.some(x => Math.abs(x - th) < 1e-6);
+  g.save(); g.fillStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(X(V[0]), Y(V[1]));
+  for (let k = 0; k <= 30; k++) { const q = add(V, mul(dirv(th * k / 30), K.L)); g.lineTo(X(q[0]), Y(q[1])); } g.closePath(); g.fill(); g.restore();
+  const mB = KG.mirror(...add(V, mul(dirv(th), K.L / 2)), th, K.L / 2);
+  mirrorDraw(KG.mirror(...add(V, [K.L / 2, 0]), 0, K.L / 2), false, false); mirrorDraw(mB, !!(finger && finger.kind === 'kal'), false);
+  label('鏡A', add(V, [K.L - 10, -17]), COL.mirror, 1, 'center', null, { nudge: true });   // はしの近く（像の猫は鏡から13°の所なので、はしなら重ならない）
+  label('鏡B', add(V, add(mul(dirv(th), K.L - 10), mul(dirv(th + 90), 17))), COL.mirror, 1, 'center', null, { nudge: true });
+  const q = t.qth && !done;
+  arcLabel(V, 0, th, 30, q ? COL.sel : COLT, q ? 'ア' : Math.round(th) + '°', false, togCur('th'));
+  const ims = exact ? KG.kalImgs(Math.round(th)) : [], key = a => { const m = x => ((x % 360) + 360) % 360, nr = (x, y) => Math.abs(m(x) - m(y)) < 1e-6;
+    return nr(a, -K.phi) ? 'im0' : nr(a, 2 * th - K.phi) ? 'im1' : 'im2'; };
+  const showAll = t.kind === 'kal' ? (liveOn(t) ? (playing || R.phase === 'anim' || done) : (done || !!R.kalShow)) : done;
+  ims.forEach(m => { if (showAll || togOn(key(m.a))) catDraw({ c: m.p, r: 13, k: t.k }, false, { alpha: .62, dim: .2, dash: true, ring: togCur(key(m.a)) ? COL.sel : null }); });
+  catDraw({ c: add(V, mul(dirv(K.phi), K.KR)), r: 15, k: t.k }, !!(R.lit && R.lit[0]), { t0: R.litAt && R.litAt[0] });
+  if (showAll && ims.length) label('像' + uText(ims.length, 'ひき'), [150, 22], COL.beam, 1.1, 'center', null, { nudge: true });
+  if (t.kind === 'kal') { const tip = add(V, mul(dirv(th), K.L)); g.save(); g.fillStyle = 'rgba(255,255,255,.92)'; g.strokeStyle = COL.mirror; g.lineWidth = 3; g.beginPath(); g.arc(X(tip[0]), Y(tip[1]), 9 * sc, 0, 7); g.fill(); g.stroke(); g.restore();
+    if (glowOn(3)) { const a = 360 / (t.want + 1); ghostMirror(KG.mirror(...add(V, mul(dirv(a), K.L / 2)), a, K.L / 2)); } }
+};
+// 全身がうつる鏡（横から見た図、cm）。人は丸と角丸の形。光は、体の点→鏡→目（矢じるしは目のほうへ）
+const drawBody = (t, now) => {
+  const B = KG.BODY, yy = cm => B.FL + B.k * cm, H = t.H, E = t.E, xe = B.xp + 8, playing = R.phase === 'play', done = R.phase === 'won' || R.phase === 'review';
+  const v = t.kind === 'body' ? ctlVals(t, now) : [], ci = w => t.ctl.findIndex(c => c.w === w);
+  const top = ci('top') >= 0 ? v[ci('top')] : t.top, bot = ci('bot') >= 0 ? v[ci('bot')] : t.bot;
+  const Tt = (H + E) / 2, Tb = E / 2;
+  line([8, B.FL], [292, B.FL], 'rgba(255,255,255,.4)', 2);
+  line([B.xm + 6, B.FL], [B.xm + 6, 292], 'rgba(255,255,255,.25)', 2);
+  for (let c = 10; c <= 170; c += 10) { if (yy(c) > 290) break; line([B.xm + 10, yy(c)], [B.xm + (c % 50 ? 16 : 22), yy(c)], 'rgba(255,255,255,.32)', 1.5); }
+  for (const c of [50, 100, 150]) if (yy(c) < 286) label(c + 'cm', [B.xm + 44, yy(c)], COL.sub, .8, 'center', null, { k: 'scale' });
+  // 人
+  g.save(); g.fillStyle = 'rgba(150,180,240,.45)'; g.strokeStyle = 'rgba(200,215,255,.85)'; g.lineWidth = 2;
+  const rr = (x0, y0, x1, y1, r) => { g.beginPath(); g.roundRect(X(x0), Y(y1), (x1 - x0) * sc, (y1 - y0) * sc, r * sc); g.fill(); g.stroke(); };
+  rr(B.xp - 9, B.FL + 4, B.xp - 1, yy(H * .48), 4); rr(B.xp + 1, B.FL + 4, B.xp + 9, yy(H * .48), 4);
+  rr(B.xp - 9, B.FL, B.xp + 17, B.FL + 6, 3);
+  rr(B.xp - 13, yy(H * .45), B.xp + 13, yy(H - 23), 9);
+  rr(B.xp - 4, yy(H * .5), B.xp + 5, yy(H - 27), 4);
+  g.beginPath(); g.arc(X(B.xp), Y(yy(H - 11)), 11 * B.k * sc, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(12,17,32,.95)'; g.beginPath(); g.arc(X(xe), Y(yy(E)), 2.6 * sc, 0, 7); g.fill();
+  g.restore();
+  // 鏡
+  if (top > bot) mirrorDraw(KG.mirror(B.xm, yy((top + bot) / 2), 90, B.k * (top - bot) / 2), false, false);
+  const eyeP = [xe, yy(E)];
+  const ray = (cmM, cmTo, col, w) => {   // 体の点（たての線の上、cmTo）→鏡（cmM）→目
+    const M = [B.xm, yy(cmM)]; let P = [xe, yy(cmTo)];
+    if (cmTo < 0) { const u = (M[1] - B.FL) / (M[1] - P[1]); P = [M[0] + (P[0] - M[0]) * u, B.FL]; }
+    thinLight([[P, M], [M, eyeP]], col || 'rgba(255,224,102,.9)');
+  };
+  // 見える所（①：その場で）
+  const live = t.kind === 'body' && t.live && (playing || R.phase === 'anim');
+  if (live) {
+    const [lo, hi] = KG.bodySeen(E, top, bot), a = clamp(lo, 0, H), b = clamp(hi, 0, H);
+    if (b > a) { g.save(); g.fillStyle = 'rgba(255,224,102,.16)'; g.fillRect(X(B.xp - 24), Y(yy(b)), 48 * sc, (yy(b) - yy(a)) * sc); g.restore(); line([B.xp - 28, yy(a)], [B.xp - 28, yy(b)], COL.beam, 4); }
+    label(lo <= 0 && hi >= H ? '全身うつる！' : 'うつる所', [B.xp - 28, clamp(yy(b) + 14, 30, 288)], COL.beam, .9, 'center', null, { nudge: true });
+    ray(top, hi, 'rgba(255,224,102,.75)'); ray(bot, lo, 'rgba(255,224,102,.75)');
+  }
+  // いっしょに・ヒント3・答えのあと
+  if (togOn('rayT') || done || (t.fig && done)) ray(Tt, H);
+  if (togOn('rayB') || done) ray(Tb, 0);
+  const tick = (cm, glow, txt) => { line([B.xm - 14, yy(cm)], [B.xm + 4, yy(cm)], glow ? COL.sel : 'rgba(255,224,102,.8)', glow ? 5 : 3); if (txt) label(txt, [B.xm - 40, yy(cm)], glow ? COL.sel : COL.beam, 1, 'center', null, { nudge: true }); };
+  if (t.kind === 'body') {
+    if (togOn('midT')) tick(Tt, togCur('midT'), Tt + 'cm');
+    if (togOn('midB')) tick(Tb, togCur('midB'), Tb + 'cm');
+    if (glowOn(3)) { if (ci('top') >= 0) tick(Tt, true); tick(Tb, true); }
+    // はしの取っ手
+    t.ctl.forEach((c, i) => {
+      const p = [B.xm, yy(v[i])];
+      g.save(); g.fillStyle = 'rgba(255,255,255,.92)'; g.strokeStyle = COL.mirror; g.lineWidth = 3; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 9 * sc, 0, 7); g.fill(); g.stroke(); g.restore();
+      if (liveOn(t) || done) label((c.w === 'top' ? '上' : '下') + Math.round(v[i]) + 'cm', [B.xm - 42, p[1] + (c.w === 'top' ? 12 : -12)], COL.mirror, 1, 'center', null, { nudge: true });
+    });
+    if (ci('top') < 0) label('上' + top + 'cm', [B.xm - 42, yy(top) + 12], COL.mirror, 1, 'center', null, { nudge: true });   // 10c：上のはしは決まっている
+  }
+  // 寸法（③の図）：身長・目・鏡の長さ・鏡の下・うつらない所
+  const dim = (x, c0, c1, txt, col, q) => {
+    line([x, yy(c0)], [x, yy(c1)], col, 2); line([x - 5, yy(c0)], [x + 5, yy(c0)], col, 2); line([x - 5, yy(c1)], [x + 5, yy(c1)], col, 2);
+    label(txt, [x + (x < 150 ? -2 : 0), yy((c0 + c1) / 2)], q ? COL.sel : col, q ? 1.2 : 1, 'center', null, { nudge: true });
+  };
+  for (const d of t.dims || []) {
+    if (d === 'H') dim(B.xp - 44, 0, H, '身長' + H + 'cm', COLT);
+    if (d === 'E') { line(eyeP, [B.xm - 2, yy(E)], 'rgba(255,255,255,.35)', 1.5, [4, 5]); label('目' + E + 'cm', [xe + 52, yy(E) + 13], COLT, 1, 'center', null, { nudge: true }); }
+    if (d === 'len') dim(B.xm - 18, bot, top, done ? (top - bot) + 'cm' : 'ア', COL.sel, !done);
+    if (d === 'bot') label('鏡の下' + bot + 'cm', [B.xm - 46, yy(bot) - 13], COL.mirror, 1, 'center', null, { nudge: true });
+    if (d === 'hide') { const h = 2 * bot - E; if (done) { g.save(); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(X(B.xp - 20), Y(yy(h)), 40 * sc, (yy(h) - B.FL) * sc); g.restore(); } dim(B.xp + 30, 0, h, done ? h + 'cm' : 'ア', COL.sel, !done); }
+  }
+};
+const drawNum = (t, now) => {
+  if (t.fig === 'body') return drawBody(t, now);
+  if (t.fig === 'kal') return drawKal(t, now);
+  if (t.fig === 'view') return drawView(t, now);
+  const s = KG.sceneOf(t), tr = KG.trace(s.S, s.d, s), done = R.phase === 'won' || R.phase === 'review';
+  (t.walls || []).forEach(wallDraw);
+  for (const e of t.ext || []) line(e.P, add(e.P, mul(dirv(e.a), e.len)), 'rgba(255,224,102,.55)', 2, [6, 6]);   // the way the light was going
+  const lit = R.lit || [];
+  s.cats.forEach(c => blockAt(c.c, c.r + 2));
+  s.cats.forEach((c, i) => catDraw(c, !!lit[i], { t0: R.litAt && R.litAt[i], rare: R.rare && !lit[i], dim: .72 }));
+  if (R.anim && R.anim.k === 'beam') beamDraw(segsCut(R.anim.segs, segsLen(R.anim.segs) * clamp((now - R.anim.t0) / R.anim.dur, 0, 1)), 1, R.fever);
+  else if (done && lit[0]) beamDraw(tr.segs, 1, R.fever);
+  else if (!t.noPath) thinLight(t.cnt && !done ? tr.segs.slice(0, 1) : tr.segs, 'rgba(255,224,102,.85)');   // 何回はね返るかの問いは、答えるまで入る光だけ（道すじが答えになるので）
+  if (t.img8) {   // 8d：鏡の向こう、像（ヒント2から）、ア〜ウの点
+    world8(KG.MW);
+    if (glowOn(2) || done) { line(s.cats[0].c, t.img8, 'rgba(255,255,255,.35)', 1.5, [3, 5]); imgCat(t.img8, s.cats[0].k, false); }
+    if (done) line(s.S, t.img8, 'rgba(255,224,102,.55)', 2, [8, 6]);
+    (t.pts || []).forEach(q => { const hot = (done || glowOn(3)) && q.lab === t.ch[t.ok]; g.save(); g.fillStyle = hot ? COL.sel : 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(X(q.p[0]), Y(q.p[1]), 4.5 * sc, 0, 7); g.fill(); g.restore();
+      label(q.lab, add(q.p, [-16, 0]), hot ? COL.sel : COL.ink, 1.1, 'center', null, { nudge: true }); });
+  }
+  s.mirrors.forEach(m => mirrorDraw(m, false, false));
+  if (t.lamp) lampDraw(s.S); else torchDraw(s.S, s.d, true);
+  for (const nl of t.nl || []) normalDraw(nl.P, nl.n, 62, togOn('nrm') ? WD.normal : '');
+  if (togCur('fans')) tr.hits.forEach(h => fanDraw(h, 1, false, true));
+  (t.mk || []).forEach((m, i) => markDraw(m, togCur('mk' + i) || (glowOn(2) && !m.q), t.unit, done));
+  mlabDraw(t, s);
+  if (R.flash) {
+    const u = (now - R.flash.t0) / R.flash.dur;
+    if (u >= 1) R.flash = null; else { const a = u < .8 ? 1 : (1 - u) / .2; for (const h of R.flash.hits) if (!FP.some(q => dist(q, h.P) < .5)) fanDraw(h, a, R.flash.nums); }
+  }
 };
 const drawGrid = (t, now) => {
   const gp = R.gp, x0 = G.x0, y0 = G.y0, cs = G.c;
@@ -30248,6 +30745,54 @@ const gridMirrorDraw = (p, m, grab, lift) => {   // m: 1 = ／, -1 = ＼
   if (lift) { g.save(); g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 26 * sc, 0, 7); g.fill(); g.restore(); }
   mirrorDraw(mm, false, lift);
   if (grab) { g.save(); g.strokeStyle = 'rgba(207,234,255,.35)'; g.lineWidth = 1.5; g.setLineDash([3, 4]); g.beginPath(); g.arc(X(p[0]), Y(p[1]), 21 * sc, 0, 7); g.stroke(); g.restore(); }
+};
+// 段階8：鏡の向こう（うすい青）と方眼の点、猫の像、像と結ぶ線、はね返る点
+const world8 = (MW, y0, y1) => {
+  g.save(); g.fillStyle = COL.world; g.fillRect(X(MW), Y(PH), (PW - MW) * sc, PH * sc); g.restore();
+  if (!(R.demo && R.demo.still)) label('鏡の向こう', [244, 290], COL.sub, .8);   // 動き少なめのお手本の一言（上のまん中）と重ならないように
+  g.save(); g.fillStyle = 'rgba(255,255,255,.2)';
+  for (let x = 30; x < PW; x += 30) for (let y = 30; y < PH; y += 30) { g.beginPath(); g.arc(X(x), Y(y), 1.6, 0, 7); g.fill(); }
+  g.restore();
+};
+const imgCat = (p, k, hot) => catDraw({ c: p, r: 13, k }, false, { alpha: .62, dim: .2, dash: true, ring: hot ? COL.sel : null });
+const img8Draw = (t, s, now) => {
+  const done = R.phase === 'won' || R.phase === 'review', cat0 = s.cats[0], I = t.img8, MW = KG.MW;
+  world8(MW);
+  const seen = !!(t.tog && R.tog == null && R.phase === 'play');   // 2回目からの8a（いっしょにを見たあと）：①の部屋なので像と線ははじめから
+  const showI = t.show8 || seen || togOn('img') || glowOn(2) || done, showL = seen || togOn('line') || glowOn(2) || done;
+  if (showI) { line(cat0.c, I, 'rgba(255,255,255,.35)', 1.5, [3, 5]); imgCat(I, cat0.k, togCur('img')); label('像', add(I, [0, 21]), COL.sub, .85, 'center', null, { nudge: true }); }
+  if (showL) line(s.S, I, togCur('line') ? 'rgba(255,224,102,.95)' : 'rgba(255,224,102,.6)', 2.5, [8, 6]);
+  if (togOn('pt') || glowOn(3)) { const P = [MW, t.by]; g.save(); g.strokeStyle = COL.sel; g.lineWidth = 3; g.beginPath(); g.arc(X(P[0]), Y(P[1]), 10 * sc, 0, 7); g.stroke(); g.restore(); }
+};
+const aimyDraw = (c, v, grab) => {   // 光の当たる点（鏡の上を上下に動く）
+  const P = [c.x, v];
+  g.save(); g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = COL.beam; g.lineWidth = 3;
+  g.beginPath(); g.arc(X(P[0]), Y(P[1]), 7 * sc, 0, 7); g.fill(); g.stroke();
+  if (grab) { g.strokeStyle = 'rgba(255,224,102,.45)'; g.lineWidth = 1.5; g.setLineDash([3, 4]); g.beginPath(); g.arc(X(P[0]), Y(P[1]), 19 * sc, 0, 7); g.stroke(); }
+  g.restore();
+};
+const lampDraw = p => {   // 電球（光がどの向きにも出る）
+  const x = X(p[0]), y = Y(p[1]), r = 9 * sc;
+  g.save(); const gr = g.createRadialGradient(x, y, r * .4, x, y, r * 2.6); gr.addColorStop(0, 'rgba(255,224,102,.7)'); gr.addColorStop(1, 'rgba(255,224,102,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.6, 0, 7); g.fill();
+  g.fillStyle = COL.beamCore; g.strokeStyle = COL.beam; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); g.restore();
+  label('電球', [p[0], p[1] - 22], COL.sub, .8);
+};
+// 8e：短い鏡で見える猫（目と像を結ぶ線が鏡を通る猫）
+const drawView = (t, now) => {
+  const done = R.phase === 'won' || R.phase === 'review', [MW, y1, y2] = t.mir, showI = glowOn(2) || done;
+  world8(MW);
+  t.catsP.forEach((p, i) => {
+    const I = [2 * MW - p[0], p[1]];
+    if (showI) imgCat(I, t.k, false);
+    if (done) {
+      if (t.vis[i]) { const yc = t.eye[1] + (I[1] - t.eye[1]) * (MW - t.eye[0]) / (I[0] - t.eye[0]); thinLight([[p, [MW, yc]], [[MW, yc], t.eye]], 'rgba(255,224,102,.9)'); line([MW, yc], I, 'rgba(255,224,102,.45)', 1.5, [5, 5]); }
+      else line(t.eye, I, 'rgba(255,255,255,.28)', 1.5, [4, 6]);
+    } else if (glowOn(2)) line(t.eye, I, 'rgba(255,224,102,.4)', 1.5, [4, 6]);
+  });
+  t.catsP.forEach((p, i) => catDraw({ c: p, r: 13, k: t.k }, done && t.vis[i], { dim: .55, t0: R.litAt && R.litAt[0] }));
+  mirrorDraw(KG.mirror(MW, (y1 + y2) / 2, 90, (y2 - y1) / 2), false, false);
+  eyeDraw(t.eye);
 };
 const drawImg = (t, now) => {
   const MX = KG.MX, corner = t.kind === 'img3' ? t.corner : null;
@@ -30320,11 +30865,12 @@ const walkPos = (t, now) => { const u = R.anim && R.anim.k === 'walk' ? ease(cla
 
 /* ---------- 指のお手本（はじめての操作のとき3秒。動きを減らす設定では矢印と一言） ---------- */
 const DEMO_MS = 3000;
-const demoKind = t => t.kind === 'grid' ? 'grid' : t.kind === 'imgdrag' ? 'drag' : t.kind === 'aim' && t.ctl.length && t.live ? (t.ctl[0].k === 'rail' ? 'rail' : 'rot') : null;
+const demoKind = t => t.kind === 'kal' && t.live ? 'kal' : t.kind === 'grid' ? 'grid' : t.kind === 'imgdrag' ? 'drag' : t.kind === 'aim' && t.ctl.length && t.live ? (t.ctl[0].k === 'rail' ? 'rail' : t.ctl[0].k === 'aimy' ? 'aimy' : 'rot') : null;
 const startDemo = () => {
   const t = T(), k = demoKind(t); if (!k) return;
-  R.demo = { kind: k, t0: performance.now(), ci: k === 'rot' || k === 'rail' ? 0 : null, still: reducedMo() };
-  if (k === 'rot' || k === 'rail') {   // the demo moves away from the cat (so it never lights it)
+  R.demo = { kind: k, t0: performance.now(), ci: k === 'rot' || k === 'rail' || k === 'aimy' || k === 'kal' ? 0 : null, still: reducedMo() };
+  if (k === 'kal') { const c = t.ctl[0]; R.demo.from = c.v; R.demo.amp = c.v >= 150 ? -25 : 25; }   // 答えの角（せまいほう）には近づかない
+  if (k === 'rot' || k === 'rail' || k === 'aimy') {   // the demo moves away from the cat (so it never lights it)
     const c = t.ctl[0], ss = KG.sols(t, 0).map(s => s[0]), mid = ss.length ? ss[Math.floor(ss.length / 2)] : c.v;
     const dir = c.v >= mid ? 1 : -1, amp = k === 'rot' ? 16 : 36;
     R.demo.from = c.v; R.demo.amp = clamp(c.v + dir * amp, c.lo, c.hi) - c.v;
@@ -30345,6 +30891,14 @@ const drawDemoHand = (t, s, now) => {
     const c = t.ctl[0], S = [c.x, d.still ? c.v : demoPose(now)];
     if (d.still) { arrowDraw([c.x + 20, c.v - 26], [c.x + 20, c.v + 26]); label('懐中電灯をつかんで上下に動かそう', [150, 286], COL.ink, .9, 'center', null, { min: 16 }); return; }
     handDraw(add(S, [-10, 0]), .6 * fade, true);
+  } else if (d.kind === 'kal') {
+    const K = KG.KAL, th = d.still ? t.ctl[0].v : demoPose(now), tip = add(K.V, mul(dirv(th), K.L));
+    if (d.still) { const tg = dirv(th + 90); arrowDraw(add(tip, mul(tg, -24)), add(tip, mul(tg, 24))); return; }   // 一言は言う行に出ている（図の上は鏡Bのはしと重なるので書かない）
+    handDraw(tip, .6 * fade, true);
+  } else if (d.kind === 'aimy') {
+    const c = t.ctl[0], P = [c.x, d.still ? c.v : demoPose(now)];
+    if (d.still) { arrowDraw([c.x + 22, c.v - 26], [c.x + 22, c.v + 26]); label('光の当たる点を上下に動かそう', [150, 286], COL.ink, .9, 'center', null, { min: 16 }); return; }
+    handDraw(add(P, [6, -4]), .6 * fade, true);
   } else if (d.kind === 'drag') {
     const p0 = t.ctl[0].v, p = d.still ? p0 : add(p0, [Math.round(Math.sin(Math.PI * u) * 2) * 30, 0]);
     if (d.still) { arrowDraw(add(p0, [18, 0]), add(p0, [66, 0])); label('猫をつかんで動かそう', [150, 286], COL.ink, .9, 'center', null, { min: 16 }); return; }
@@ -30397,11 +30951,14 @@ const draw = now => {
   if (!t) idleDraw(now);
   else if (t.kind === 'grid') drawGrid(t, now);
   else if (t.kind === 'aim' || t.kind === 'pick') drawAim(t, now);
+  else if (t.kind === 'num') drawNum(t, now);
+  else if (t.kind === 'body') drawBody(t, now);
+  else if (t.kind === 'kal') drawKal(t, now);
   else drawImg(t, now);
   drawFx(now);
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.font = font(FZMIN, 700); g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillStyle = COL.sub;
-  g.fillText('上から見た図', W - 8, H - 5);
+  g.fillText(figView(T()), W - 8, H - 5);
   LBlast = LB.slice(); LBlast.min = fontMin; LBlast.pn = PN;
 };
 const idleDraw = now => {   // behind the cards: a mirror and a light that sways a little, and a cat it finds now and then
@@ -30430,14 +30987,14 @@ const setMsg = (txt, kind) => {
   const h = txt ? '<span class="' + (kind || '') + '">' + nw(txt) + '</span>' : '';
   if (h !== msgKey) { $k('kagamiMsg').innerHTML = h; msgKey = h; }
 };
-const GOAL = { aim: '猫に光が当たれば正解', grid: '猫に光が当たれば正解', pick: '猫に光が当たれば正解', imgdrag: '像がわくに入れば正解', imgpick: '像の場所を当てれば正解', imgmove: '像の場所を当てれば正解', img3: '像を3びき見つければ正解' };
+const GOAL = { pts: '正しい記号をえらべば正解', kal: '像の数がぴったりなら正解', body: '全身がちょうどうつれば正解', num: '正しい数をえらべば正解', aim: '猫に光が当たれば正解', grid: '猫に光が当たれば正解', pick: '猫に光が当たれば正解', imgdrag: '像がわくに入れば正解', imgpick: '像の場所を当てれば正解', imgmove: '像の場所を当てれば正解', img3: '像を3びき見つければ正解' };
 // 問いの箱：役目の行・問い・言う行。部屋ごとに1回だけ置く（部屋の中で高さが変わらないように）
 const setAsk = t => {
   const was = askEl.hidden;
   askEl.hidden = !t;
-  if (t) { $k('kagamiGoal').innerHTML = '<b>光係</b>' + esc(GOAL[t.kind] || ''); qEl.innerHTML = nw(t.q); }
+  if (t) { $k('kagamiGoal').innerHTML = '<b>光係</b>' + esc(GOAL[t.pts ? 'pts' : t.kind] || ''); qEl.innerHTML = nw(t.q); }
   else { qEl.innerHTML = ''; $k('kagamiGoal').innerHTML = ''; setMsg(''); }
-  cv.setAttribute('aria-label', t ? '上から見た図：' + t.q : '暗い部屋の図（上から見た図）');
+  cv.setAttribute('aria-label', t ? figView(t) + '：' + t.q : '暗い部屋の図（上から見た図）');
   if (was !== askEl.hidden || t) resize();
 };
 const setQ = txt => { if (!txt) setAsk(null); };
@@ -30449,13 +31006,12 @@ const drawStat = () => {
     statSet('kagamiSC', R.mode === 'stage' && R.combo >= 2 ? R.combo + 'コンボ' : '');
     if (R.combo !== lastCombo) { lastCombo = R.combo; const c = $k('kagamiSC'); c.classList.remove('pop'); if (R.combo >= 2 && !reducedMo()) { void c.offsetWidth; c.classList.add('pop'); } }
   } else {
-    const n = st.sel;
-    statSet('kagamiSA', n ? '段階' + n : '力だめし（ヒントなし）');
+    statSet('kagamiSA', '段階' + posOf(st.sel3));
     statSet('kagamiSC', '');
   }
   catsBar();
 };
-const roomCat = t => t.kind === 'grid' || t.kind === 'imgdrag' || t.kind === 'imgpick' || t.kind === 'img3' || t.kind === 'imgmove' ? t.k : t.kind === 'pick' ? t.cats[t.cand.findIndex(c => c.ok)].k : t.cats[0].k;
+const roomCat = t => t.k ? t.k : t.kind === 'grid' || t.kind === 'imgdrag' || t.kind === 'imgpick' || t.kind === 'img3' || t.kind === 'imgmove' ? t.k : t.kind === 'pick' ? t.cats[t.cand.findIndex(c => c.ok)].k : t.cats[0].k;
 const catsBar = () => {   // the cats of the rooms: each lights up when its room is done
   const el = $k('kagamiCats');
   if (!R) { if (el.dataset.k) { el.innerHTML = ''; el.dataset.k = ''; } return; }
@@ -30463,26 +31019,29 @@ const catsBar = () => {   // the cats of the rooms: each lights up when its room
   if (key !== el.dataset.k) { el.innerHTML = R.rooms.map(t => '<img src="' + PHOTO[roomCat(t)] + '" alt="">').join(''); el.dataset.k = key; }
   [...el.children].forEach((im, i) => { const c = R.done[i] ? 'on' : i === R.ri && R.phase !== 'end' ? 'now' : ''; if (im.className !== c) im.className = c; });
 };
-const lvButton = () => { $k('kagamiLv').innerHTML = (st.sel ? '段階' + st.sel : '力だめし') + DOWN; };
+const lvButton = () => { $k('kagamiLv').innerHTML = '段階' + posOf(st.sel3) + DOWN; };
 const btn = (a, cls, txt, dis) => '<button class="kagamiB ' + cls + '" data-a="' + a + '"' + (dis ? ' disabled' : '') + '>' + txt + '</button>';
 const setDock = kind => {
   const d = $k('kagamiDock'), t = T();
-  if (kind === 'intro') d.innerHTML = btn('sheet', 'ghost', '段階をえらぶ') + btn('start', 'main', st.sel ? 'スタート' : 'はじめる');
-  else if (kind === 'result') d.innerHTML = R && R.mode === 'test' ? btn('sheet', 'ghost', '段階をえらぶ') + btn('go', 'main', '段階' + R.goTo + 'へ') : (st.sel < NST ? btn('next', 'ghost', '段階' + (st.sel + 1) + 'へ') : btn('sheet', 'ghost', '段階をえらぶ')) + btn('start', 'main', 'もう1回');
+  if (kind === 'intro') d.innerHTML = btn('sheet', 'ghost', '段階をえらぶ') + btn('start', 'main', 'スタート');
+  else if (kind === 'result') d.innerHTML = (posOf(st.sel3) < SIDS.length ? btn('next', 'ghost', '段階' + (posOf(st.sel3) + 1) + 'へ') : btn('sheet', 'ghost', '段階をえらぶ')) + btn('start', 'main', 'もう1回');
   else if (kind === 'none') d.innerHTML = '';
   else if (!t) d.innerHTML = '';
   else if (R.phase === 'anim') d.innerHTML = btn('skip', 'ghost', 'スキップ');
   else if (R.phase === 'review') d.innerHTML = btn('nextR', 'main', R.ri + 1 >= R.rooms.length ? '結果を見る' : 'つぎへ');
   else if (R.phase !== 'play') d.innerHTML = '';
+  else if (togBusy()) d.innerHTML = btn('togNext', 'main', 'つぎ');
   else {
     const demoB = !t.test && demoKind(t) ? btn('demo', 'ghost', 'お手本', !!R.demo) : '';
     const hintB = !t.test && t.hint ? btn('hint', 'ghost', R.hint === 0 || R.hint >= 3 ? 'ヒント' : 'ヒント' + (R.hint + 1), R.hint >= 3 || !!R.demo) : '';
     const fireB = (txtOk, ready) => btn('fire', 'pika', 'ピカッ！', !ready || !!R.demo);
     if (t.kind === 'aim') d.innerHTML = liveOn(t) ? demoB + hintB : hintB + fireB(true, true);
     else if (t.kind === 'grid') d.innerHTML = demoB + hintB + fireB(true, true);
+    else if (t.kind === 'body' || t.kind === 'kal') d.innerHTML = liveOn(t) ? demoB + hintB : hintB + fireB(true, true);
     else if (t.kind === 'pick' || t.kind === 'imgpick' || t.kind === 'imgmove') d.innerHTML = hintB + fireB(true, R.sel >= 0);
     else if (t.kind === 'imgdrag') d.innerHTML = demoB + hintB;
     else if (t.kind === 'img3') d.innerHTML = hintB;
+    else if (t.ch) d.innerHTML = hintB.replace('kagamiB ghost', 'kagamiB ghost hintN') + t.ch.map((v, i) => btn('ch' + i, 'ghost num' + (R.bad.includes(i) ? ' x' : '') + (glowOn(3) && i === t.ok ? ' glow' : ''), uHtml(v, t.unit), R.bad.includes(i) || !!R.demo)).join('');
     else d.innerHTML = '';
   }
 };
@@ -30490,31 +31049,23 @@ const setDock = kind => {
 /* ---------- カード：はじめる前・結果・段階のリスト ---------- */
 const showIntro = () => {
   stopRound(); R = null; setQ(''); resize();
-  const p = $k('kagamiPanel'), n = st.sel;
-  if (!n) {
-    p.innerHTML = '<div class="kagamiCard"><h3><em>力だめし</em>ヒントなしで5部屋</h3><p>' + esc('段階1〜5から1部屋ずつ。どれも1回だけ。できた段階は、とばしてもいいよ。') + '</p>' +
-      (st.t2 ? '<div class="kagamiBest">前の力だめし：○' + Object.values(st.t2).filter(x => x).length + '/5</div>' : '') + '</div>';
-  } else {
-    const S = STAGES[n - 1];
-    p.innerHTML = '<div class="kagamiCard"><h3><em>段階' + n + '</em>' + esc(S.t) + '</h3><p>' + esc('きみは、ねこの家の光係。' + S.p) + '</p>' +
-      '<div class="kagamiBest">' + (st.s2[n] ? 'クリアずみ' + stars(st.s2[n]) : st.t2 && st.t2[n] ? '力だめしで○。とばしてもいいよ' : 'まだクリアしていない') + '</div>' +
-      (st.t2 == null && st.op2 >= 2 ? '<button class="kagamiTry" data-a="try">' + esc('力だめし（ヒントなし）もあるよ') + '</button>' : '') + '</div>';
-  }
-  const k = starSum(), nx = TITLES.find(t => t[0] > k);
-  p.firstChild.insertAdjacentHTML('beforeend', '<div class="kagamiTtl"><b>称号「' + esc(titleOf(k)) + '」</b><span>★' + k + '/' + NST * 3 + (nx ? '　あと★' + (nx[0] - k) + 'で「' + esc(nx[1]) + '」' : '　いちばん上の称号！') + '</span></div>');
+  const p = $k('kagamiPanel'), id = st.sel3, S = stageOf(id);
+  p.innerHTML = '<div class="kagamiCard"><h3><em>段階' + posOf(id) + '</em>' + esc(S.t) + '</h3><p>' + esc((S.test ? '' : 'きみは、ねこの家の光係。') + S.p) + '</p>' +
+    '<div class="kagamiBest">' + (starOf(id) ? 'クリアずみ' + stars(starOf(id)) : 'まだクリアしていない') + '</div></div>';
+  const k = starSum(), nx = TITLES.find(t => t[0] > k && t[0] <= STARMAX);
+  p.firstChild.insertAdjacentHTML('beforeend', '<div class="kagamiTtl"><b>称号「' + esc(titleOf(k)) + '」</b><span>★' + k + '/' + STARMAX + (nx ? '　あと★' + (nx[0] - k) + 'で「' + esc(nx[1]) + '」' : '　いちばん上の称号！') + '</span></div>');
   p.hidden = false; lvButton(); setDock('intro');
   drawStat(); kick();
 };
 const openSheet = () => {
-  const el = $k('kagamiShIn'), k = starSum(), nx = TITLES.find(t => t[0] > k);
-  const tst = st.t2 ? Object.values(st.t2).filter(x => x).length : null;
+  const el = $k('kagamiShIn'), k = starSum(), nx = TITLES.find(t => t[0] > k && t[0] <= STARMAX);
   el.innerHTML = '<div class="kagamiShTop"><b>段階をえらぶ</b><button class="kagamiIc" id="kagamiShX" aria-label="とじる">×</button></div>' +
-    '<div class="kagamiGo"><b>称号「' + titleOf(k) + '」</b><small>★' + k + '/' + NST * 3 + '　キラキラの猫×' + st.kira + '</small>' + (nx ? '<small>あと★' + (nx[0] - k) + 'で「' + nx[1] + '」</small>' : '<small>いちばん上の称号！</small>') + '</div><div class="kagamiList">' +
-    STAGES.map(S => '<button data-n="' + S.n + '"' + (S.n === st.sel ? ' aria-current="true"' : '') + '><span class="kagamiNo">' + S.n + '</span><span class="kagamiTx">' + esc(S.t) +
-      '<small>' + (st.s2[S.n] ? 'クリアずみ' : 'まだクリアしていない') + (st.t2 && st.t2[S.n] ? '<span class="kagamiOk">力だめし○</span>' : '') + '</small></span>' + (st.s2[S.n] ? stars(st.s2[S.n]) : '') + '</button>').join('') +
-    '<button data-n="0"' + (st.sel === 0 ? ' aria-current="true"' : '') + '><span class="kagamiNo">?</span><span class="kagamiTx">力だめし<small>' + (tst == null ? 'ヒントなしで5部屋。できる段階をさがそう' : '前は○' + tst + '/5') + '</small></span></button>' +
+    '<div class="kagamiGo"><b>称号「' + titleOf(k) + '」</b><small>★' + k + '/' + STARMAX + '　キラキラの猫×' + st.kira + '</small>' + (nx ? '<small>あと★' + (nx[0] - k) + 'で「' + nx[1] + '」</small>' : '<small>いちばん上の称号！</small>') + '</div><div class="kagamiList">' +
+    STAGES.map(S => '<button data-n="' + S.id + '"' + (S.id === st.sel3 ? ' aria-current="true"' : '') + '><span class="kagamiNo">' + posOf(S.id) + '</span><span class="kagamiTx">' + esc(S.t) +
+      '<small>' + (starOf(S.id) ? 'クリアずみ' : 'まだクリアしていない') + '</small></span>' + (starOf(S.id) ? stars(starOf(S.id)) : '') + '</button>').join('') +
     '</div>';
   $k('kagamiSh').hidden = false;
+  const cur = el.querySelector('[aria-current="true"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });   // 段階が多いので、いまの段階が見える所まで
 };
 const closeSheet = () => { $k('kagamiSh').hidden = true; };
 const confetti = n => {
@@ -30532,9 +31083,8 @@ const sparkAt = (p, col) => { fx.push({ k: 'spark', x: p[0], y: p[1], col: col |
 const stopRound = () => { timers.forEach(clearTimeout); timers = []; finger = null; fx = fx.filter(f => f.k === 'conf'); stage.classList.remove('fever'); };
 const startRound = () => {
   stopRound();
-  const test = st.sel === 0;
-  const rooms = test ? KG.tryout(Math.random) : KG.build(st.sel, Math.random);
-  R = { mode: test ? 'test' : 'stage', n: st.sel, rooms, ri: -1, t: null, phase: 'play', miss: 0, combo: 0, maxC: 0, fever: false, kiraGot: 0, ok: {}, done: rooms.map(() => false), flags: rooms.map(() => ({ miss: false, hint: false })) };
+  const rooms = KG.build(st.sel3, Math.random);
+  R = { mode: 'stage', n: st.sel3, rooms, ri: -1, t: null, phase: 'play', miss: 0, combo: 0, maxC: 0, fever: false, kiraGot: 0, ok: {}, done: rooms.map(() => false), flags: rooms.map(() => ({ miss: false, hint: false })) };
   $k('kagamiPanel').hidden = true; lvButton();
   nextRoom();
   sfx('click');
@@ -30543,22 +31093,23 @@ const nextRoom = () => {
   R.ri++;
   if (R.ri >= R.rooms.length) { endRound(); return; }
   const t = R.t = R.rooms[R.ri];
-  Object.assign(R, { tmiss: 0, hint: 0, lit: [], litAt: [], shot: null, anim: null, flash: null, sel: -1, demo: null, found: [], foundAt: [], tapX: null, walked: false, turned: null, turnArc: null, skip: false, touched: false, shown: false });
+  Object.assign(R, { tmiss: 0, hint: 0, lit: [], litAt: [], shot: null, anim: null, flash: null, sel: -1, demo: null, found: [], foundAt: [], tapX: null, walked: false, turned: null, turnArc: null, skip: false, touched: false, shown: false, bad: [], tog: t.tog && !st.tg3[t.togKey] ? 0 : null });
   if (t.kind === 'grid') R.gp = { placed: {}, tray: t.n };
   R.ans = KG.answerOf(t);
   R.rare = R.mode === 'stage' && !(t.id === '1a' && !st.n2) && Math.random() < FUN.rare;
   setPhase('play'); finger = null;
   setAsk(t);
-  setMsg(sayStart(t));
+  if (R.tog != null) setMsg(togMsg(t), 'hint'); else setMsg(sayStart(t));
   if (R.rare) { popTxt('キラキラの猫！', [150, 250], COL.gold, true); sfx('rare'); }
   setDock(); drawStat(); resize();
   const k = demoKind(t);
   if (t.kind === 'imgmove') later(walk, 500);
-  else if (k && !st.dm2[k] && !t.test) later(() => { if (!finger && !R.touched && R.t === t) startDemo(); }, 350);   // a child who already touched the room needs no demo (and it must never start in the middle of a drag)
+  else if (k && !st.dm2[k] && !t.test && R.tog == null) later(() => { if (!finger && !R.touched && R.t === t) startDemo(); }, 350);   // a child who already touched the room needs no demo (and it must never start in the middle of a drag)
   kick();
 };
 // 言う行のはじめの一言（問いと同じことは言わない。どう動かすか・数字の見方）
-const sayStart = t => t.kind === 'aim' ? (liveOn(t) ? (t.ctl[0] && t.ctl[0].k === 'rail' ? '懐中電灯をつかんで、上下に動かそう' : t.st === 4 ? '鏡を回すと、光は鏡の何倍動くかな' : '鏡のはしを指でなぞると、鏡が回るよ') : t.wantL != null ? '鏡を回して、決まったらピカッ！で答え合わせ' : '角度を考えて回し、ピカッ！で答え合わせ')
+const togMsg = t => '①②③④⑤'[R.tog] + t.tog[R.tog].s;
+const sayStart = t => t.kind === 'kal' ? (liveOn(t) ? '鏡Bのはしの丸を、指で回そう' : '鏡Bを回して、ピカッ！で像を見よう') : t.kind === 'body' ? (liveOn(t) ? '鏡の上と下の丸を、指で上下に運ぼう' : '鏡の下の丸を運んで、ピカッ！で答え合わせ') : t.ch ? (t.pts ? '図から考えて、答えの記号をタップ' : t.fig === 'view' ? '図から考えて、答えの数をタップ' : '図の数字から考えて、答えの数をタップ') : t.kind === 'aim' && t.ctl[0] && t.ctl[0].k === 'aimy' ? (liveOn(t) ? '光の当たる点を、指で上下に運ぼう' : '光の当たる点を運んで、ピカッ！') : t.kind === 'aim' ? (liveOn(t) ? (t.ctl[0] && t.ctl[0].k === 'rail' ? '懐中電灯をつかんで、上下に動かそう' : t.st === 4 ? '鏡を回すと、光は鏡の何倍動くかな' : '鏡のはしを指でなぞると、鏡が回るよ') : t.ctl[0] && t.ctl[0].k === 'rail' ? '懐中電灯を動かして、ピカッ！で答え合わせ' : t.wantL != null ? '鏡を回して、決まったらピカッ！で答え合わせ' : '角度を考えて回し、ピカッ！で答え合わせ')
   : t.kind === 'grid' ? '鏡を運ぼう。置いた鏡はタップで向きが変わる' : t.kind === 'pick' ? (t.tagRef === 'normal' ? '猫の数字は、垂直な線からの角。猫をタップ' : t.tagRef === 'start' ? '猫の数字は、はじめの所からの角。猫をタップ' : '当たると思う猫をタップして、ピカッ！')
   : t.kind === 'imgdrag' ? '猫をつかんで動かそう。像も動くよ' : t.kind === 'img3' ? '鏡の中（青い所）をタップしよう' : t.kind === 'imgmove' ? '猫が歩くよ' : 'わくをタップして、ピカッ！';
 // 当たったときの式（言う行に出す）
@@ -30566,6 +31117,7 @@ const sayHit = (t, tr, short) => {
   if (t.st === 4 && t.kind === 'aim') { const v = Math.abs(Math.round(t.ctl[0].v)); return '鏡' + v + '°で、光は2倍の' + 2 * v + '°動いた'; }
   const a = tr.hits.map(h => Math.round(h.inc));
   if (!a.length) return '';
+  if (t.st === 6 && a.length === 1) return '鏡の面と' + (90 - a[0]) + '°で入って、' + (90 - a[0]) + '°で出た';
   if (a.length === 1) return WD.inc + a[0] + '°' + EQ + WD.ref + a[0] + '°' + (short ? '' : '。光は' + (180 - 2 * a[0]) + '°曲がった');
   return a.every(x => x === a[0]) ? '2まいとも' + WD.inc + a[0] + '°' + EQ + WD.ref + a[0] + '°' : WD.inc + a.join('°と') + '°。どちらも' + WD.ref + 'と同じ';
 };
@@ -30576,7 +31128,6 @@ const walk = () => {   // stage 5 room 5: the cat walks one square to the mirror
 };
 const good = (p, wait, say) => {   // a room done
   const first = R.tmiss === 0;
-  if (R.mode === 'test') R.ok[R.t.st] = first;
   R.done[R.ri] = true;
   if (first) {
     R.combo++; R.maxC = Math.max(R.maxC, R.combo);
@@ -30599,7 +31150,6 @@ const good = (p, wait, say) => {   // a room done
 const missed = (j, reason, p) => {
   R.tmiss++; R.combo = 0; R.fever = false;
   if (!R.flags[R.ri].miss) { R.flags[R.ri].miss = true; R.miss++; }
-  if (R.mode === 'test') R.ok[R.t.st] = false;
   sfx(j === 'wall' ? 'thud' : 'bad'); shakeT = performance.now();
   if (p) fx.push({ k: 'ring', x: p[0], y: p[1], col: COL.no, t0: performance.now(), dur: 600 });
   popTxt(joke(j || 'miss'), [150, 268], '#ffb3a3');
@@ -30629,7 +31179,15 @@ const endOf = e => e.kind === 'wall' ? 'wall' : e.kind === 'edge' ? 'edge' : e.k
 const showAnswer = t0 => {
   const t = T(); if (!t || R.shown || (t0 && t !== t0)) return;
   R.shown = true; R.shot = null;
-  if (t.kind === 'aim' && R.ans) {
+  if (t.kind === 'kal' && R.ans) {
+    const from = t.ctl.map(c => c.v), to = R.ans.slice();
+    R.anim = { k: 'pose', from, to, t0: performance.now(), dur: reducedMo() || R.skip ? 1 : 900, done: () => { t.ctl[0].v = to[0]; R.kalShow = true; R.lit[0] = true; R.litAt[0] = performance.now(); setMsg('答えはこう。' + why.kal(t.want), 'ok'); review(); } };
+    setPhase('anim'); setDock(); kick();
+  } else if (t.kind === 'body' && R.ans) {
+    const from = t.ctl.map(c => c.v), to = R.ans.slice();
+    R.anim = { k: 'pose', from, to, t0: performance.now(), dur: reducedMo() || R.skip ? 1 : 900, done: () => { t.ctl.forEach((c, i) => { c.v = to[i]; }); R.lit[0] = true; R.litAt[0] = performance.now(); setMsg('答えはこう。上は目と頭のまん中、下は目の高さの半分', 'ok'); review(); } };
+    setPhase('anim'); setDock(); kick();
+  } else if (t.kind === 'aim' && R.ans) {
     const from = t.ctl.map(c => c.v), to = R.ans.slice();
     R.anim = { k: 'pose', from, to, t0: performance.now(), dur: reducedMo() || R.skip ? 1 : 900, done: () => {
       t.ctl.forEach((c, i) => { c.v = to[i]; });
@@ -30662,9 +31220,20 @@ const fire = () => {
       if (tr.end.kind === 'cat') { lightCat(tr.end.i, tr.end.P); R.shot = null; if (t.st === 4 && t.turnShow != null) R.turnArc = { m: t.ctl[0].v, l0: t.arc.ph0, l1: angOf(sub(tr.end.P, t.aim)) }; good(tr.end.P, 1900, sayHit(t, tr)); return; }
       R.shot = tr.segs;
       const j = endOf(tr.end);
-      missed(j, t.st === 4 ? why.half(t.turnShow) : t.st === 3 ? (t.id === '3d' ? why.peri() : why.peri()) : why.aim(), tr.end.P);
+      missed(j, t.st === 8 ? why.img8() : t.st === 7 ? why.ret() : t.st === 6 ? why.surfS() : t.st === 4 ? why.half(t.turnShow) : t.st === 3 ? (t.id === '3d' ? why.peri() : why.peri()) : why.aim(), tr.end.P);
       if (R.tmiss >= 2 || t.test) lockReveal(t);
     });
+  } else if (t.kind === 'kal') {
+    const P = add(KG.KAL.V, mul(dirv(KG.KAL.phi), KG.KAL.KR)), n = Math.round(360 / t.ctl[0].v) - 1;
+    R.kalShow = true; R.lit[0] = KG.kalOk(t); if (R.lit[0]) R.litAt[0] = performance.now();
+    if (KG.kalOk(t)) { sfx('hit'); good(P, 1900, '像' + uText(n, 'ひき') + '。360÷' + t.ctl[0].v + EQ + (n + 1) + '、自分をひいて' + n); return; }
+    missed('miss', '像は' + uText(n, 'ひき') + '。' + why.kalM(t.want), P);
+    if (R.tmiss >= 2 || t.test) lockReveal(t);
+  } else if (t.kind === 'body') {
+    const b = t.ctl[0].v, B = KG.BODY, P = [B.xm, B.FL + B.k * b];
+    if (KG.bodyOk(t)) { R.lit[0] = true; R.litAt[0] = performance.now(); sfx('hit'); good(P, 1900, '下のはしは目の高さの半分。' + t.E + '÷2' + EQ + t.E / 2 + 'cm'); return; }
+    missed('miss', b > t.E / 2 ? why.bodyHi(t.E) : why.bodyLo(t.E), P);
+    if (R.tmiss >= 2 || t.test) lockReveal(t);
   } else if (t.kind === 'grid') {
     const r = KG.gridRun(t, R.gp.placed);
     runBeam(r.segs, r.bounces, () => {
@@ -30677,12 +31246,12 @@ const fire = () => {
   } else if (t.kind === 'pick') {
     if (R.sel < 0) return;
     const okI = t.cand.findIndex(c => c.ok);
-    const sayOk = t.why === 'surf' ? WD.ref + EQ + '90°' + MINUS + t.ts + '°' + EQ + (90 - t.ts) + '°' : t.why === 'turn' ? '鏡' + Math.abs(t.turn) + '°で、光は2倍の' + 2 * Math.abs(t.turn) + '°回った' : '光は、来た向きと平行にもどった';
+    const sayOk = t.why === 'vee' ? '鏡Bとも' + t.ty + '°。光の向きは120°変わった' : t.why === 'surf' ? WD.ref + EQ + '90°' + MINUS + t.ts + '°' + EQ + (90 - t.ts) + '°' : t.why === 'turn' ? '鏡' + Math.abs(t.turn) + '°で、光は2倍の' + 2 * Math.abs(t.turn) + '°回った' : '光は、来た向きと平行にもどった';
     const judge = (tr) => {
       R.flash = { t0: performance.now(), dur: 2400, hits: tr.hits, nums: true };
       if (tr.end.kind === 'cat') lightCat(tr.end.i, tr.end.P);
       if (R.sel === okI) good(tr.end.P, 2200, sayOk);
-      else { const c = t.cand[R.sel]; missed(c.j, t.why === 'surf' ? why.surf(t.ts) : t.why === 'turn' ? why.turn(t.turn) : why.ret(), t.cats[R.sel].c); review(); }
+      else { const c = t.cand[R.sel]; missed(c.j, t.why === 'vee' ? why.vee(t.ty) : t.why === 'surf' ? why.surf(t.ts) : t.why === 'turn' ? why.turn(t.turn) : why.ret(), t.cats[R.sel].c); review(); }
     };
     if (t.turn != null) {   // the mirror turns; the light sweeps along the wall
       const ph0 = t.arc.ph0;
@@ -30703,6 +31272,29 @@ const fire = () => {
     setPhase('anim'); setDock(); sfx('beam'); kick();
   }
 };
+// ③：数のボタン。正しければ光が走って猫が光る。まちがいは1部屋1回まで数え、2回で答え（力だめしは1回）
+const answerNum = i => {
+  const t = T(); if (!t || !t.ch || R.phase !== 'play' || R.demo || togBusy() || R.bad.includes(i)) return;
+  R.sel = i;
+  if (t.fig) {   // 光で確かめる図ではない部屋：図に答えと光の道が出る
+    const P = [150, 150];
+    if (i === t.ok) { R.lit[0] = true; R.litAt[0] = performance.now(); sfx('hit'); good(P, 2200, t.say); return; }
+    R.bad.push(i); missed(t.chJ[i], t.chW[i], null);
+    if (R.tmiss >= 2 || t.test) { R.shown = true; finger = null; R.lit[0] = true; setMsg('答えは' + uText(t.ch[t.ok], t.unit) + '。' + t.say, 'ok'); review(); } else setDock();
+    return;
+  }
+  const tr = KG.run(t), endP = tr.end.P;
+  if (i === t.ok) {
+    runBeam(tr.segs, tr.hits, () => { if (!t.pts) R.flash = { t0: performance.now(), dur: 2400, hits: tr.hits, nums: false }; if (tr.end.kind === 'cat') lightCat(tr.end.i, endP); good(endP, 2200, t.say); });   // 数は「ア」の所に出る（扇の数は重ねない）
+    return;
+  }
+  R.bad.push(i);
+  missed(t.chJ[i], t.chW[i], null);
+  if (R.tmiss >= 2 || t.test) {
+    R.shown = true; finger = null; setPhase('wait'); setDock();
+    later(() => runBeam(tr.segs, tr.hits, () => { if (!t.pts) R.flash = { t0: performance.now(), dur: 2400, hits: tr.hits, nums: false }; if (tr.end.kind === 'cat') { R.lit[tr.end.i] = true; R.litAt[tr.end.i] = performance.now(); } setMsg('答えは' + uText(t.ch[t.ok], t.unit) + '。' + t.say, 'ok'); review(); }), 1100);
+  } else setDock();
+};
 // live rooms: checked whenever the pose changes
 const checkLive = () => {
   const t = T(); if (!t || R.phase !== 'play' || R.demo) return;
@@ -30715,6 +31307,12 @@ const checkLive = () => {
       if (t.cats.every((c, i) => R.lit[i])) { finger = null; good(tr.end.P, 1900, t.cats.length > 1 ? '2ひきとも！' + sayHit(t, tr) : sayHit(t, tr)); }
       else { sfx('ok', 1); setMsg((R.lit.filter(x => x).length) + 'ひき目！' + sayHit(t, tr, true) + '。あと' + (t.cats.length - R.lit.filter(x => x).length) + 'ひき', 'ok'); }
     }
+  } else if (t.kind === 'kal' && liveOn(t)) {
+    if (KG.kalOk(t)) { R.lit[0] = true; R.litAt[0] = performance.now(); finger = null; sfx('hit'); good(add(KG.KAL.V, mul(dirv(KG.KAL.phi), KG.KAL.KR)), 1900, '鏡の角' + t.ctl[0].v + '°で像' + uText(t.want, 'ひき') + '。360÷' + t.ctl[0].v + EQ + (t.want + 1)); }
+  } else if (t.kind === 'body' && liveOn(t)) {
+    const top = t.ctl.find(c => c.w === 'top').v, bot = t.ctl.find(c => c.w === 'bot').v, [lo, hi] = KG.bodySeen(t.E, top, bot);
+    if (KG.bodyOk(t)) { R.lit[0] = true; R.litAt[0] = performance.now(); finger = null; sfx('hit'); good([KG.BODY.xm, KG.BODY.FL + KG.BODY.k * (top + bot) / 2], 1900, '上は目と頭のまん中、下は目の高さの半分。鏡は身長の半分'); }
+    else if (lo <= 0 && hi >= t.H && !R.saidLong) { R.saidLong = true; setMsg('全身うつった！でも、もっと短くできるよ', 'hint'); }
   } else if (t.kind === 'imgdrag') {
     const im = KG.imgX(t.ctl[0].v);
     if (im[0] === t.goal[0] && im[1] === t.goal[1]) { lightCat(0, im); finger = null; good(im, 1900, '猫と像は、鏡から同じきょり'); }
@@ -30755,13 +31353,24 @@ const grab = (t, pp) => {
       let d = 1e9;
       if (c.k === 'rot') for (const j of c.m) { const [a, b] = KG.ends(s.mirrors[j]); d = Math.min(d, segDist(pp, a, b)); }
       else if (c.k === 'rail') d = Math.min(dist(pp, s.S), Math.abs(pp[0] - c.x) + Math.max(0, c.lo - pp[1], pp[1] - c.hi));
+      else if (c.k === 'aimy') d = Math.min(dist(pp, [c.x, c.v]), Math.abs(pp[0] - c.x) + Math.max(0, c.lo - pp[1], pp[1] - c.hi) + 20);
       if (d < bd) { bd = d; bi = i; }
     });
     if (t.ctl.length > 1 && bd > 70) return;   // two mirrors: take the one near the finger
     const c = t.ctl[bi];
     if (c.k === 'rot') finger.k2 = { kind: 'rot', ci: bi, a0: angOf(sub(pp, c.p)), v0: c.v, far: dist(pp, c.p) >= 16 };
+    else if (c.k === 'aimy') finger.k2 = { kind: 'aimy', ci: bi, dy: dist(pp, [c.x, c.v]) < 40 ? c.v - pp[1] : 0 };
     else finger.k2 = { kind: 'rail', ci: bi, dy: s.S[1] - pp[1] };
     finger.kind = finger.k2.kind; sfx('grab');
+  } else if (t.kind === 'kal') {
+    const K = KG.KAL, th = t.ctl[0].v, [a, b] = [K.V, add(K.V, mul(dirv(th), K.L))];
+    if (segDist(pp, a, b) > 36 || dist(pp, K.V) < 30) return;
+    finger.k2 = { kind: 'kal', ci: 0 }; finger.kind = 'kal'; sfx('grab');
+  } else if (t.kind === 'body') {
+    const B = KG.BODY; let bi = -1, bd = 1e9;
+    t.ctl.forEach((c, i) => { const d = dist(pp, [B.xm, B.FL + B.k * c.v]); if (d < bd) { bd = d; bi = i; } });
+    if (bd > 40) return;
+    finger.k2 = { kind: 'end', ci: bi, dy: B.FL + B.k * t.ctl[bi].v - pp[1] }; finger.kind = 'end'; sfx('grab');
   } else if (t.kind === 'grid') {
     const gp = R.gp, slots = KG.TRAY(t.n);
     for (const key of Object.keys(gp.placed)) { const [c, r] = key.split(',').map(Number); if (dist(KG.cellC(c, r), pp) <= 26) { finger.kind = 'piece'; finger.from = key; finger.m = gp.placed[key]; delete gp.placed[key]; finger.pos = pp; sfx('grab'); return; } }
@@ -30780,6 +31389,18 @@ const moveTo = (t, pp) => {
   } else if (finger.kind === 'rail') {
     const c = t.ctl[finger.k2.ci], v = clamp(Math.round(pp[1] + finger.k2.dy), c.lo, c.hi);
     if (v !== c.v) { c.v = v; R.shot = null; if (v % 4 === 0) sfx('tick'); checkLive(); }
+  } else if (finger.kind === 'aimy') {   // 光の当たる点：光が見える部屋は1ずつ、ピカッの部屋は方眼の半分（15）ずつ
+    const c = t.ctl[finger.k2.ci], st8 = liveOn(t) ? 1 : (c.step || 1), v = clamp(Math.round((pp[1] + finger.k2.dy) / st8) * st8, c.lo, c.hi);
+    if (v !== c.v) { c.v = v; R.shot = null; if (liveOn(t) ? v % 4 === 0 : true) sfx('tick'); checkLive(); }
+  } else if (finger.kind === 'kal') {   // 鏡B：指の向きにいちばん近い角（360÷角が偶数になる角だけ）
+    const c = t.ctl[0]; let a = angOf(sub(pp, KG.KAL.V)); if (a < -60) a += 360; a = clamp(a, 0, 200);
+    const v = c.list.reduce((b, x) => Math.abs(x - a) < Math.abs(b - a) ? x : b, c.list[0]);
+    if (v !== c.v) { c.v = v; R.kalShow = false; sfx('tick'); checkLive(); }
+  } else if (finger.kind === 'end') {   // 鏡のはし：5cm ずつ。上のはしは下のはしより10cm以上上
+    const B = KG.BODY, c = t.ctl[finger.k2.ci], o = t.ctl.find(x => x !== c), topC = c.w === 'top' ? c : o, botC = c.w === 'bot' ? c : o;
+    let v = clamp(Math.round((pp[1] + finger.k2.dy - B.FL) / B.k / 5) * 5, c.lo, c.hi);
+    if (c.w === 'top') v = Math.max(v, (botC ? botC.v : -99) + 10); else v = Math.min(v, (topC ? topC.v : t.top) - 10);
+    if (v !== c.v) { c.v = v; sfx('tick'); checkLive(); }
   } else if (finger.kind === 'piece') { finger.pos = pp; }
   else if (finger.kind === 'cat') {
     const q = add(pp, finger.off), p = [clamp(Math.round(q[0] / 30) * 30, 30, 120), clamp(Math.round(q[1] / 30) * 30, 30, 270)];
@@ -30801,7 +31422,7 @@ cv.addEventListener('pointerdown', e => {
   e.preventDefault();
   if (finger) return;   // a second finger is not used
   ac();
-  const t = T(); if (!t || R.phase !== 'play') return;
+  const t = T(); if (!t || R.phase !== 'play' || togBusy()) return;
   R.touched = true;
   if (R.demo) endDemo();
   try { cv.setPointerCapture(e.pointerId); } catch (er) {}
@@ -30838,13 +31459,12 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 const endRound = () => {
   setPhase('end'); setQ('');
   stage.classList.remove('fever');
-  if (R.mode === 'test') { endTest(); return; }
-  const n = R.n, hintN = R.flags.filter(f => f.hint).length, star = R.miss === 0 && hintN === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !st.s2[n];
+  const n = R.n, hintN = R.flags.filter(f => f.hint).length, star = R.miss === 0 && hintN === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !starOf(n);
   const k0 = starSum();
-  if (!st.s2[n] || star > st.s2[n]) st.s2[n] = star;
+  if (!starOf(n) || star > starOf(n)) setStar(n, star);
   st.n2++; saveSt();
   const k1 = starSum(), up2 = titleOf(k1) !== titleOf(k0);
-  const S = STAGES[n - 1], p = $k('kagamiPanel');
+  const S = stageOf(n), p = $k('kagamiPanel');
   p.innerHTML = '<div class="kagamiCard kagamiRes"><h3>クリア！</h3>' +
     '<div class="kagamiTop">' + stars(star) + '</div>' +
     (first ? '<div class="kagamiNew">はじめてのクリア！</div>' : '') +
@@ -30854,23 +31474,8 @@ const endRound = () => {
     '<div class="kagamiTtl"><b>' + esc(up2 ? '称号アップ！「' + titleOf(k1) + '」' : pick(JOKE_RES[star])) + '</b></div></div>';
   p.hidden = false; setDock('result');
   confetti(star === 3 || up2 ? 90 : 50); sfx('party');
-  statSet('kagamiSA', '段階' + n); statSet('kagamiSC', ''); catsBar();
+  statSet('kagamiSA', '段階' + posOf(n)); statSet('kagamiSC', ''); catsBar();
 };
-const endTest = () => {
-  st.t2 = {}; for (let n = 1; n <= NST; n++) st.t2[n] = !!R.ok[n];
-  const miss = [1, 2, 3, 4, 5].filter(n => !st.t2[n]);
-  R.goTo = miss.length ? miss[0] : NST;
-  st.sel = R.goTo; saveSt();
-  const p = $k('kagamiPanel'), okN = NST - miss.length;
-  p.innerHTML = '<div class="kagamiCard kagamiRes"><h3>力だめし　○' + okN + '/5</h3><ul class="kagamiTest">' +
-    STAGES.map(S => '<li><i class="' + (st.t2[S.n] ? 'o">○' : 'x">×') + '</i><span>段階' + S.n + '　' + esc(S.t) + '</span><small>' + (st.t2[S.n] ? 'とばしてOK' : 'やってみよう') + '</small></li>').join('') + '</ul>' +
-    '<p>' + esc(miss.length ? '段階' + miss[0] + 'から遊んでみよう。どの段階もえらべるよ。' : '全部できた！どの段階でも、★3をねらおう。') + '</p></div>';
-  p.firstChild.insertAdjacentHTML('beforeend', '<div class="kagamiTtl"><b>' + (okN === 5 ? 'パーフェクト！' : okN >= 3 ? 'いい感じ！' : 'ここからのびるよ！') + '</b></div>');
-  p.hidden = false; setDock('result');
-  confetti(okN === 5 ? 90 : 40); sfx('party');
-  lvButton(); statSet('kagamiSA', '力だめし'); statSet('kagamiSC', ''); catsBar();
-};
-
 /* ---------- ボタン ---------- */
 $k('kagamiX').addEventListener('click', () => closeGame());
 $k('kagamiMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
@@ -30879,13 +31484,13 @@ const onAct = a => {
   ac();
   if (a === 'start') startRound();
   else if (a === 'sheet') openSheet();
-  else if (a === 'try') { st.sel = 0; saveSt(); showIntro(); }
-  else if (a === 'next') { if (st.sel < NST) { st.sel++; saveSt(); } showIntro(); }
-  else if (a === 'go') showIntro();
+  else if (a === 'next') { const i = SIDS.indexOf(st.sel3); if (i + 1 < SIDS.length) { st.sel3 = SIDS[i + 1]; saveSt(); } showIntro(); }
   else if (a === 'fire') fire();
   else if (a === 'skip') skipAnim();
   else if (a === 'demo') { if (R && R.phase === 'play' && !R.demo) startDemo(); }
   else if (a === 'nextR') nextRoom();
+  else if (/^ch[0-9]$/.test(a)) answerNum(+a.slice(2));
+  else if (a === 'togNext') { const t = T(); if (t && R.phase === 'play' && togBusy()) { R.tog++; setMsg(togMsg(t), 'hint'); if (R.tog >= t.tog.length - 1) { st.tg3[t.togKey] = 1; saveSt(); } sfx('pop'); setDock(); kick(); } }
   else if (a === 'hint') { const t = T(); if (t && R.phase === 'play' && !t.test && t.hint && R.hint < 3 && !R.demo) { R.hint++; R.flags[R.ri].hint = true; setMsg('ヒント' + R.hint + '：' + t.hint[R.hint - 1], 'hint'); sfx('pop'); setDock(); kick(); } }
 };
 // 下のボタンは、指をはなしたときに動かす（鏡を指で動かした直後のタップが、クリックにならないことがあったため）。マウスとキーボードはクリックで
@@ -30907,7 +31512,7 @@ $k('kagamiSh').addEventListener('click', e => {
   if (ghost(e)) return;
   if (e.target.id === 'kagamiSh' || e.target.closest('#kagamiShX')) { closeSheet(); return; }
   const b = e.target.closest('button[data-n]'); if (!b) return;
-  st.sel = +b.dataset.n; saveSt(); closeSheet(); showIntro(); sfx('pop');
+  st.sel3 = +b.dataset.n; saveSt(); closeSheet(); showIntro(); sfx('pop');
 });
 document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (!$k('kagamiSh').hidden) closeSheet(); else closeGame(); } });
 document.addEventListener('visibilitychange', () => { if (!open) return; if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else kick(); });
@@ -30917,7 +31522,7 @@ const openGame = () => {
   open = true; root.hidden = false; renderMute();
   const firstV2 = st.op2 === 0;
   st.op2++;
-  if (firstV2) st.sel = 1;   // はじめて開いたとき（前の版の記録があっても）：段階1から、指のお手本つき
+  if (firstV2) st.sel3 = 1;   // はじめて開いたとき（前の版の記録があっても）：段階1から、指のお手本つき
   saveSt(); lvButton();
   closeSheet(); resize();
   if (firstV2) { $k('kagamiPanel').hidden = true; startRound(); }
@@ -30937,13 +31542,13 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     const r = cv.getBoundingClientRect(), sp = p => [Math.round(r.left + X(p[0])), Math.round(r.top + Y(p[1]))];
     const rc = el => { const b = el.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; };
     const mEl = $k('kagamiMsg');
-    const o = { open, sel: st.sel, rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, sc: +sc.toFixed(3), msg: mEl.textContent, q: askEl.hidden ? '' : qEl.textContent, goal: askEl.hidden ? '' : $k('kagamiGoal').textContent, demo: !!(R && R.demo), dock: [...$k('kagamiDock').querySelectorAll('button')].map(b => b.textContent + (b.disabled ? '(x)' : '')),
+    const o = { open, sel: st.sel3, pos: posOf(st.sel3), rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, sc: +sc.toFixed(3), msg: mEl.textContent, q: askEl.hidden ? '' : qEl.textContent, goal: askEl.hidden ? '' : $k('kagamiGoal').textContent, demo: !!(R && R.demo), dock: [...$k('kagamiDock').querySelectorAll('button')].map(b => b.textContent + (b.disabled ? '(x)' : '')),
       ask: askEl.hidden ? null : { box: rc(askEl), q: rc(qEl), msg: rc(mEl), msgOver: mEl.scrollHeight - mEl.clientHeight, qFont: parseFloat(getComputedStyle(qEl).fontSize), msgFont: parseFloat(getComputedStyle(mEl).fontSize), goalFont: parseFloat(getComputedStyle($k('kagamiGoal')).fontSize) }, stage: rc(stage),
       labels: LBlast.map(b => ({ t: b.t, s: b.s, o: !!b.o, k: b.k || '', r: [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)] })), fontMin: LBlast.min, protN: LBlast.pn || 0 };
     if (R) Object.assign(o, { mode: R.mode, n: R.n, ri: R.ri, rooms: R.rooms.length, miss: R.miss, tmiss: R.tmiss, combo: R.combo, maxC: R.maxC, fever: R.fever, rare: R.rare, hint: R.hint, shown: !!R.shown, flags: R.flags.map(f => Object.assign({}, f)), lit: (R.lit || []).map(x => !!x), sel: R.sel, found: (R.found || []).slice(), walked: !!R.walked, anim: R.anim ? R.anim.k : null, done: R.done.slice(), ans: R.ans || null });
     const t = T();
     if (t) {
-      o.room = { id: t.id, kind: t.kind, live: !!t.live, test: !!t.test, st: t.st };
+      o.room = { id: t.id, kind: t.kind, live: !!t.live, test: !!t.test, st: t.st, tog: R.tog, togN: t.tog ? t.tog.length : 0 };
       if (t.kind === 'aim' || t.kind === 'pick') {
         const s = KG.sceneOf(t);
         o.room.ctl = t.ctl.map(c => ({ k: c.k, v: c.v, lo: c.lo, hi: c.hi, p: c.p ? sp(c.p) : null, pp: c.p || null, m: c.m || null, x: c.x }));
@@ -30953,6 +31558,13 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
         if (t.kind === 'aim') o.room.sols = R.solsFor === t ? R.solsC : (R.solsFor = t, R.solsC = t.ctl.length === 1 ? t.cats.map((c, i) => KG.sols(t, i).map(x => x[0])) : [KG.sols(t, 0).sort((x, y) => (x.every(v => v % KG.FSTEP === 0) ? 0 : 1) - (y.every(v => v % KG.FSTEP === 0) ? 0 : 1))]);
         if (t.kind === 'pick') o.room.ok = t.cand.findIndex(c => c.ok);
         const tr = KG.run(t); o.room.end = tr.end.kind; o.room.inc = tr.hits.map(h => +h.inc.toFixed(6)); o.room.ref = tr.hits.map(h => +h.ref.toFixed(6));
+      } else if (t.kind === 'num') {
+        o.room.ch = t.ch.slice(); o.room.ok = t.ok; o.room.bad = R.bad.slice(); o.room.end = t.fig ? 'fig' : KG.run(t).end.kind;
+      } else if (t.kind === 'kal') {
+        const K = KG.KAL, A = KG.answerOf(t)[0]; o.room.th = t.ctl[0].v; o.room.want = t.want; o.room.ansTh = A;
+        o.room.path = [t.ctl[0].v, A].map(a => sp(add(K.V, mul(dirv(a), K.L * .8)))); o.room.arc = Array.from({ length: 9 }, (_, i) => sp(add(K.V, mul(dirv(t.ctl[0].v + (A - t.ctl[0].v) * i / 8), K.L * .8))));
+      } else if (t.kind === 'body') {
+        const B = KG.BODY; o.room.ctl = t.ctl.map(c => ({ w: c.w, v: c.v, lo: c.lo, hi: c.hi, p: sp([B.xm, B.FL + B.k * c.v]) })); o.room.ans = KG.answerOf(t).map((v, i) => ({ v, p: sp([B.xm, B.FL + B.k * v]) }));
       } else if (t.kind === 'grid') {
         const sol = KG.gridSolve(t, t.n)[0] || {};
         o.room.sol = Object.keys(sol).map(k => { const [c, rr] = k.split(',').map(Number); return { c, r: rr, m: sol[k], at: sp(KG.cellC(c, rr)) }; });
