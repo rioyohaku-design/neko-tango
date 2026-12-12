@@ -2738,7 +2738,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (max-width:359px){.biyonRow{font-size:13.5px;gap:2px 10px}.biyonOpen{font-size:13.5px}}
 </style>
 <style id="kagamiCss">
-/* ---------- 鏡でピカッ：自分の全画面の層（ids・classes は "kagami" で始まる） ---------- */
+/* ---------- 鏡でピカッ（第2版）：自分の全画面の層（ids・classes は "kagami" で始まる） ---------- */
 .kagamiV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:keep-all;overflow-wrap:break-word;line-break:strict;overflow:hidden}
 .kagamiV[hidden]{display:none!important}
 .kagamiIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
@@ -2753,9 +2753,12 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kagamiStat span[hidden]{display:none}
 .kagamiStat .kagamiCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px}
 .kagamiStat .kagamiCb.pop{animation:kagamiPop .3s cubic-bezier(.2,.9,.3,1.4)}
+.kagamiCats{margin-left:auto;display:flex;gap:5px;flex:none}
+.kagamiCats img{width:26px;height:26px;border-radius:50%;object-fit:cover;opacity:.3;background:#0c1120;transition:opacity .3s,box-shadow .3s}
+.kagamiCats img.now{opacity:.55;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.kagamiCats img.on{opacity:1;box-shadow:0 0 0 2px #ffe066,0 0 10px 2px rgba(255,214,90,.75)}
 @keyframes kagamiPop{from{transform:scale(1.45)}to{transform:none}}
-.kagamiStat .kagamiTm{margin-left:auto;font-variant-numeric:tabular-nums}
-.kagamiStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:var(--paper)}
+.kagamiStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:#0c1120}
 .kagamiStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
 .kagamiStage.shake{animation:kagamiShake .32s}
 @keyframes kagamiShake{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
@@ -2771,19 +2774,14 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kagamiMsg b.no{color:#ffb3a3}
 .kagamiMsg small{display:block;font-size:14px;line-height:1.4;opacity:.95;word-break:normal}
 .kagamiDock{display:flex;gap:8px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+.kagamiDock:empty::before{content:"";flex:1;min-height:58px}
 .kagamiB{flex:1;min-width:0;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 6px;transition:transform .08s;white-space:nowrap}
 .kagamiB small{font-size:13px;font-weight:700}
 .kagamiB svg{width:28px;height:28px}
 .kagamiB.main{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900}
 .kagamiB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
-.kagamiB.turn{flex:0 0 56px;border:2px solid rgba(255,255,255,.75);color:#fff}
-.kagamiB.turn.wide{flex:1}
 .kagamiB.pika{flex:1.4;background:#ffcf3f;color:#5a3a00;box-shadow:0 4px 0 #b37a00;font-weight:900;font-size:21px}
-.kagamiB.ch{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
-.kagamiB.ch.no{background:rgba(255,255,255,.25);color:#fff;box-shadow:none;text-decoration:line-through}
-.kagamiB.ch.ok{background:#5fd39a;color:#0b3b22;box-shadow:0 4px 0 #1f7a4c}
 .kagamiB:disabled{opacity:.45}
-.kagamiB.ch.ok:disabled,.kagamiB.ch.no:disabled{opacity:1}
 .kagamiPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
 .kagamiPanel[hidden]{display:none!important}
 .kagamiCard{position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:kagamiIn .35s cubic-bezier(.2,.9,.3,1.25) both}
@@ -2794,12 +2792,11 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kagamiNote{margin:0 0 8px;font-weight:700;font-size:13px;line-height:1.55;color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
 .kagamiBest{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-weight:900;font-size:15px}
 .kagamiBest .kagamiStars{margin-left:auto}
+.kagamiTry{display:block;width:100%;margin:10px 0 0;min-height:44px;border-radius:12px;background:var(--rule);color:var(--ink);font-weight:900;font-size:15px;padding:6px 10px}
 .kagamiStars{display:inline-flex;gap:1px;vertical-align:-3px}
 .kagamiStars svg{width:20px;height:20px}
 .kagamiRes{text-align:center}
 .kagamiRes h3{font-size:24px;color:var(--red);margin-bottom:2px}
-.kagamiRes .kagamiTime{font-size:34px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
-.kagamiRes .kagamiTime small{font-size:16px;margin-left:2px}
 .kagamiRes .kagamiStars svg{width:30px;height:30px}
 .kagamiTop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .kagamiRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:15px}
@@ -2834,9 +2831,9 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kagamiList .kagamiStars svg{width:18px;height:18px}
 .kagamiList .kagamiOk{flex:none;font-size:12px;font-weight:900;background:#5fd39a;color:#0b3b22;border-radius:8px;padding:1px 6px}
 @media (prefers-color-scheme:dark){.kagamiList .kagamiNo{background:#fff;color:#101b4d}.kagamiQ.rare{color:#5a3a00}}
-@media (prefers-reduced-motion:reduce){.kagamiCard{animation:none}.kagamiStage.shake{animation:none}.kagamiStat .kagamiCb.pop{animation:none}.kagamiStage.fever{animation:none}}
-@media (max-width:359px){.kagamiRes h3{font-size:21px}.kagamiRes .kagamiTime{font-size:29px}.kagamiRes .kagamiStars svg{width:26px;height:26px}.kagamiMemo span{font-size:13.5px}.kagamiCard{padding:12px 12px 10px}.kagamiBar{gap:6px}.kagamiTitle{font-size:17px}.kagamiLv{padding:0 10px;font-size:14px}.kagamiStat{font-size:14px;gap:6px}.kagamiMsg b{font-size:17px}.kagamiMsg small{font-size:13px}.kagamiB{font-size:17px}.kagamiB.ch{font-size:18px}.kagamiB.pika{font-size:19px}.kagamiB.turn{flex-basis:48px}.kagamiDock{gap:6px}.kagamiCard p{font-size:14px}.kagamiQ{font-size:14px;padding:7px 10px 6px}}
-@media (max-height:620px){.kagamiTest li{padding:3px 2px;font-size:13px}.kagamiTest{margin-bottom:4px}.kagamiRes h3{margin-bottom:0}.kagamiRes .kagamiTime{font-size:27px}.kagamiRes .kagamiStars svg{width:24px;height:24px}.kagamiRow{margin:2px 0 4px}.kagamiNew{margin:0 0 2px}.kagamiMemo{padding:6px 9px;margin-bottom:0}.kagamiMemo span{line-height:1.5}}
+@media (prefers-reduced-motion:reduce){.kagamiCats img{transition:none}.kagamiCard{animation:none}.kagamiStage.shake{animation:none}.kagamiStat .kagamiCb.pop{animation:none}.kagamiStage.fever{animation:none}}
+@media (max-width:359px){.kagamiRes h3{font-size:21px}.kagamiRes .kagamiStars svg{width:26px;height:26px}.kagamiMemo span{font-size:13.5px}.kagamiCard{padding:12px 12px 10px}.kagamiBar{gap:6px}.kagamiTitle{font-size:17px}.kagamiLv{padding:0 10px;font-size:14px}.kagamiStat{font-size:14px;gap:6px}.kagamiMsg b{font-size:17px}.kagamiMsg small{font-size:13px}.kagamiB{font-size:17px}.kagamiB.pika{font-size:19px}.kagamiB.pika:disabled{font-size:14px}.kagamiCats{gap:3px}.kagamiCats img{width:21px;height:21px}.kagamiDock{gap:6px}.kagamiCard p{font-size:14px}.kagamiQ{font-size:14px;padding:7px 10px 6px}}
+@media (max-height:620px){.kagamiTest li{padding:3px 2px;font-size:13px}.kagamiTest{margin-bottom:4px}.kagamiRes h3{margin-bottom:0}.kagamiRes .kagamiStars svg{width:24px;height:24px}.kagamiRow{margin:2px 0 4px}.kagamiNew{margin:0 0 2px}.kagamiMemo{padding:6px 9px;margin-bottom:0}.kagamiMemo span{line-height:1.5}}
 .kagamiNw{white-space:nowrap}
 </style>
 <style id="kanjinCss">
@@ -6036,6 +6033,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   { id: 28, d: '12/12', t: '立体を切ろう：水の音とスキップ', s: '水を入れるときに、とぽとぽ・ちゃぷんと音がするようになったよ。答え合わせのとちゅうは「スキップ」で答えまで飛べるよ。' },
   { id: 29, d: '12/12', t: 'ねこ銭湯がやさしくなった', s: '段階1は、長さか太さの片方だけを変える注文から始まるよ。ためした電熱線は表にブロックで残るよ。温度の問いは、はじめは「いっしょに」一歩ずつ。同じ段階を2回やると、つぎの段階もひらくよ。' },
   { id: 30, d: '12/12', t: '地層ストン：つぶを動かして積もらせよう', s: '問いが上に大きく出るよ。つぶを枠へ動かすと、海の底に地層が積もるよ。積む問題は、1つ予想すると一気にストンと積もるよ。' },
+  { id: 31, d: '12/12', t: '鏡でピカッ：鏡を指で動かして猫を見つけよう', s: '鏡のはしを指でつかんで回したり、ます目に運んだりできるよ。光が猫に当たると、暗い部屋にかくれた猫がぱっと明るくなるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -25820,12 +25818,13 @@ readColors();
 </script>
 <script id="kagamiJs">
 {
-/* ---------- 鏡でピカッ（2026-12-12）：鏡と光の反射を、懐中電灯と鏡を指で動かして練習するゲーム ----------
-   自分の全画面の層（ids・classes は "kagami" で始まる）。記録は tangocho-kagami-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
-   ﾊﾑｺｲﾝは出さない。外への通信・外からの読みこみはしない。 */
-/* ---------- 鏡でピカッ：中身（画面にはさわらない。試験は node でこのまま読む） ----------
+/* ---------- 鏡でピカッ（第2版・2026-12-12）：暗い部屋にかくれた猫を、鏡と懐中電灯を指で動かして光で見つけるゲーム ----------
+   自分の全画面の層（ids・classes は "kagami" で始まる）。記録は tangocho-kagami-v1 だけ（前の版の欄も読む）。入口は「あそぶ」（window.NekoPlay）。
+   ﾊﾑｺｲﾝは出さない。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
+/* ---------- 鏡でピカッ（第2版）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
    座標は「上から見た図」の 300×300。x は右、y は上（数学の向き）。角はすべて度。
-   鏡は { c: 中心, a: 鏡の面の向き, h: 長さの半分 }。光をはね返す側（表）は a+90° の向き。うらは斜線で描き、うらに当たった光は止まる。 */
+   鏡は { c: 中心, a: 鏡の面の向き, h: 長さの半分 }。第2版の鏡は両面ではね返す（ます目の鏡と同じ）。
+   かべは { x0, y0, x1, y1 } の四角。猫は { c, r, k }（k は写真の名前）。光は猫・かべ・部屋のはしで止まる。 */
 const KG = (() => {
 const R2D = 180 / Math.PI;
 const rad = d => d / R2D;
@@ -25838,370 +25837,385 @@ const dirv = a => [Math.cos(rad(a)), Math.sin(rad(a))];
 const angOf = p => Math.atan2(p[1], p[0]) * R2D;
 const n180 = a => { a = ((a % 360) + 360) % 360; return a > 180 ? a - 360 : a; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-const segDist = (p, a, b) => { const ab = sub(b, a), l2 = dot(ab, ab); const u = l2 ? Math.max(0, Math.min(1, dot(sub(p, a), ab) / l2)) : 0; return dist(p, add(a, mul(ab, u))); };
 const angBetween = (u, w) => Math.atan2(Math.abs(cross(u, w)), dot(u, w)) * R2D;   // steady near 0° (acos is not)
+const rotP = (p, o, deg) => { const c = Math.cos(rad(deg)), s = Math.sin(rad(deg)), v = sub(p, o); return [o[0] + v[0] * c - v[1] * s, o[1] + v[0] * s + v[1] * c]; };
 const PW = 300, PH = 300;
 const mirror = (cx, cy, a, h) => ({ c: [cx, cy], a, h });
 const ends = m => [add(m.c, mul(dirv(m.a), -m.h)), add(m.c, mul(dirv(m.a), m.h))];
-const front = m => dirv(m.a + 90);
+const nrm = m => dirv(m.a + 90);
+const cat = (x, y, k, r) => ({ c: [x, y], r: r || 15, k });
 
 /* ---------- 言葉（ここだけ直せば全部かわる） ---------- */
-const W = {
-  normal: '鏡に垂直な線', inc: '入射角', ref: '反射角', surf: '鏡の面との角', between: '入る光と反射した光の間の角',
-  turn: '鏡を回した角', turned: '反射した光が回った角'
-};
-const MINUS = '−', EQ = '＝', PLUS = '＋';
+const W = { normal: '鏡に垂直な線', inc: '入射角', ref: '反射角', surf: '鏡の面との角' };
+const MINUS = '−', EQ = '＝';
 
-/* ---------- 光の道すじ：うつってはね返る（上限4回）。角の点（鏡のはし）に当たった光は止める ---------- */
-const trace = (S, d, mirrors, cap) => {
-  const segs = [], hits = [];
-  let p = S, u = dirv(d), last = -1;
-  for (let k = 0; k <= (cap == null ? 4 : cap); k++) {
-    let best = null;
+/* ---------- 光の道すじ ---------- */
+const rayRect = (p, u, w) => {   // where the light first enters a wall (a box), or null
+  let t0 = -Infinity, t1 = Infinity;
+  for (const [pa, ua, lo, hi] of [[p[0], u[0], w.x0, w.x1], [p[1], u[1], w.y0, w.y1]]) {
+    if (Math.abs(ua) < 1e-12) { if (pa < lo || pa > hi) return null; }
+    else { let a = (lo - pa) / ua, b = (hi - pa) / ua; if (a > b) { const x = a; a = b; b = x; } t0 = Math.max(t0, a); t1 = Math.min(t1, b); }
+  }
+  if (t0 > t1 || t0 <= 1e-7) return null;
+  return t0;
+};
+const rayCirc = (p, u, c, r) => { const w = sub(p, c), b = dot(w, u), D = b * b - (dot(w, w) - r * r); if (D < 0) return null; const t = -b - Math.sqrt(D); return t > 1e-7 ? t : null; };
+const edgeT = (p, u) => {   // how far the light goes before it reaches the side of the room
+  let t = 1e4;
+  if (u[0] > 1e-9) t = Math.min(t, (PW - p[0]) / u[0]); if (u[0] < -1e-9) t = Math.min(t, -p[0] / u[0]);
+  if (u[1] > 1e-9) t = Math.min(t, (PH - p[1]) / u[1]); if (u[1] < -1e-9) t = Math.min(t, -p[1] / u[1]);
+  return Math.max(0, t);
+};
+// segs: the parts of the light / hits: each bounce (P, n, inc, ref) / end: where it stopped { kind: cat|wall|out|edge, i, P }
+const trace = (S, d, sc, cap) => {
+  const segs = [], hits = [], mirrors = sc.mirrors || [], walls = sc.walls || [], cats = sc.cats || [];
+  let p = S, u = dirv(d), last = -1, end = null;
+  const lim = cap == null ? 8 : cap;
+  for (let k = 0; k <= lim; k++) {
+    let best = { t: edgeT(p, u), kind: 'out', i: -1 };
     mirrors.forEach((m, i) => {
       if (i === last) return;
       const [e1, e2] = ends(m), s = sub(e2, e1), den = cross(u, s);
       if (Math.abs(den) < 1e-12) return;
       const w = sub(e1, p), t = cross(w, s) / den, q = cross(w, u) / den;
-      if (t > 1e-7 && q >= -1e-9 && q <= 1 + 1e-9 && (!best || t < best.t)) best = { t, i, q, m };
+      if (t > 1e-7 && q >= -1e-9 && q <= 1 + 1e-9 && t < best.t) best = { t, kind: 'mirror', i, q, m };
     });
-    if (!best) { segs.push([p, add(p, mul(u, edgeT(p, u)))]); break; }
-    const P = add(p, mul(u, best.t)), n = front(best.m);
+    walls.forEach((w, i) => { const t = rayRect(p, u, w); if (t != null && t < best.t) best = { t, kind: 'wall', i }; });
+    cats.forEach((c, i) => { const t = rayCirc(p, u, c.c, c.r); if (t != null && t < best.t) best = { t, kind: 'cat', i }; });
+    const P = add(p, mul(u, best.t));
     segs.push([p, P]);
-    if (best.m.wall) { hits.push({ i: best.i, P, stop: 'wall' }); break; }   // a board: the light stops
-    const edge = Math.min(best.q, 1 - best.q) * 2 * best.m.h;
-    if (edge < 2) { hits.push({ i: best.i, P, stop: 'edge' }); break; }   // the very end of a mirror: the light stops there
-    if (dot(u, n) >= 0) { hits.push({ i: best.i, P, stop: 'back' }); break; }   // the back of a mirror
+    if (best.kind !== 'mirror') { end = { kind: best.kind, i: best.i, P }; break; }
+    if (Math.min(best.q, 1 - best.q) * 2 * best.m.h < 1.5) { end = { kind: 'edge', i: best.i, P }; break; }   // the very end of a mirror: the light stops there
+    let n = nrm(best.m); if (dot(u, n) > 0) n = mul(n, -1);   // both faces reflect: n faces the light
     const out = sub(u, mul(n, 2 * dot(u, n)));
     hits.push({ i: best.i, P, n, inc: angBetween(mul(u, -1), n), ref: angBetween(out, n), uin: u, uout: out });
     p = P; u = out; last = best.i;
-    if (k === (cap == null ? 4 : cap)) segs.push([p, add(p, mul(u, edgeT(p, u)))]);
+    if (k === lim) { const P2 = add(p, mul(u, edgeT(p, u))); segs.push([p, P2]); end = { kind: 'out', i: -1, P: P2 }; }
   }
-  return { segs, hits };
-};
-const edgeT = (p, u) => {   // how far the light goes before it leaves the picture
-  let t = 1e4;
-  if (u[0] > 1e-9) t = Math.min(t, (PW + 40 - p[0]) / u[0]); if (u[0] < -1e-9) t = Math.min(t, (-40 - p[0]) / u[0]);
-  if (u[1] > 1e-9) t = Math.min(t, (PH + 40 - p[1]) / u[1]); if (u[1] < -1e-9) t = Math.min(t, (-40 - p[1]) / u[1]);
-  return Math.max(0, t);
-};
-// the first part of the light (after "after" reflections) that passes the target: { k, at } or null
-const hitAt = (tr, tg, after) => {
-  for (let k = after || 0; k < tr.segs.length; k++) {
-    const [a, b] = tr.segs[k];
-    if (segDist(tg.c, a, b) <= tg.r) {
-      const ab = sub(b, a), l2 = dot(ab, ab), u = l2 ? Math.max(0, Math.min(1, dot(sub(tg.c, a), ab) / l2)) : 0;
-      return { k, at: add(a, mul(ab, u)) };
-    }
-  }
-  return null;
+  return { segs, hits, end };
 };
 
-/* ---------- お題の形（kind） ----------
-   arc：光が鏡の1点 P に当たるように、懐中電灯を P のまわりの弧の上で動かす。th は鏡に垂直な線からの角（＋は左回り）。
-   rot：光は動かない。鏡を P のまわりに回す。mr は回した角（＋は左回り）。
-   dir：懐中電灯の場所は動かない。向き d を変える。
-   drag：物を方眼の点に動かす（像が鏡の向こうに動く）。
-   pick：図のア〜エから1つえらぶ。num：数をえらぶ。img3：直角の2枚の鏡の像を3つ見つける。tapimg：像の場所をタップ。ret：2枚の鏡で光がもどるのを3回見る。 */
-// the flashlight on the line from P at angle a: as far as R, but its whole body (26 behind the lens) inside the picture
-const srcAt = (P, a, R) => {
-  const u = dirv(a), m = 8; let r = 1e9;
-  if (u[0] > 1e-9) r = Math.min(r, (PW - m - P[0]) / u[0]); if (u[0] < -1e-9) r = Math.min(r, (m - P[0]) / u[0]);
-  if (u[1] > 1e-9) r = Math.min(r, (PH - m - P[1]) / u[1]); if (u[1] < -1e-9) r = Math.min(r, (m - P[1]) / u[1]);
-  return add(P, mul(u, Math.max(40, Math.min(R, r - 32))));
+/* ---------- 動かせる物（ctl）と、その場の図 ----------
+   { k: 'rot', m: [鏡の番号], p: 回す中心, v: 回した角, lo, hi } … 鏡を p のまわりに回す（v は元の向きからの角）
+   { k: 'rail', x, v: y, lo, hi } … 懐中電灯を x の線の上で上下に動かす（いつも t.aim を向く）
+   { k: 'cat', v: [x, y] } … 猫を方眼の点に動かす（鏡の像の段階） */
+const sceneOf = (t, vals) => {
+  const val = i => vals ? vals[i] : t.ctl[i].v;
+  const mirrors = (t.mirrors || []).map(m => ({ c: m.c.slice(), a: m.a, h: m.h }));
+  let S = t.S ? t.S.slice() : null;
+  (t.ctl || []).forEach((c, i) => {
+    if (c.k === 'rot') for (const j of c.m) { const m0 = t.mirrors[j]; mirrors[j].c = rotP(m0.c, c.p, val(i)); mirrors[j].a = m0.a + val(i); }
+    else if (c.k === 'rail') S = [c.x, val(i)];
+  });
+  const d = t.aim ? angOf(sub(t.aim, S)) : t.d;
+  return { S, d, mirrors, walls: t.walls || [], cats: t.cats || [] };
 };
-const scene = t => {
-  if (t.kind === 'arc' || t.kind === 'ret') { const base = t.mirrors[t.mi].a + 90; return { mirrors: t.mirrors, S: srcAt(t.P, base + t.pose, t.R), d: base + t.pose + 180 }; }
-  if (t.kind === 'rot') { const ms = t.mirrors.slice(); ms[t.mi] = mirror(t.P[0], t.P[1], t.a0 + t.pose, t.h); return { mirrors: ms, S: t.S, d: t.d }; }
-  if (t.kind === 'dir') return { mirrors: t.mirrors, S: t.S, d: t.pose };
-  return { mirrors: t.mirrors, S: t.S, d: t.d };
+const run = (t, vals) => { const s = sceneOf(t, vals); return Object.assign(s, trace(s.S, s.d, s)); };
+const litCat = (t, vals) => { const r = run(t, vals); return r.end.kind === 'cat' ? r.end.i : -1; };
+// every whole-number pose of the moving parts that sends the light to cat ci (one or two parts)
+const sols = (t, ci) => {
+  const out = [], c = t.ctl;
+  if (c.length === 1) { for (let v = c[0].lo; v <= c[0].hi; v++) if (litCat(t, [v]) === ci) out.push([v]); }
+  else if (c.length === 2) { for (let v = c[0].lo; v <= c[0].hi; v++) for (let w = c[1].lo; w <= c[1].hi; w++) if (litCat(t, [v, w]) === ci) out.push([v, w]); }
+  return out;
 };
-const run = t => { const s = scene(t); return Object.assign({ S: s.S, d: s.d, mirrors: s.mirrors }, trace(s.S, s.d, s.mirrors, t.cap)); };
-const imgOf = (p, m) => {   // the image of a point in the line of a mirror (line symmetry)
-  const n = front(m), k = dot(sub(p, m.c), n);
-  return sub(p, mul(n, 2 * k));
-};
-// is the task done at its pose?
-const solved = t => {
-  if (t.kind === 'arc' || t.kind === 'rot' || t.kind === 'dir') {
-    const tr = run(t);
-    return (t.targets || [t.target]).every(tg => !!hitAt(tr, tg, t.need == null ? 1 : t.need));   // (a task with two targets is done when each was hit once: see the screen)
+
+/* ---------- ます目（段階2） ---------- */
+const G = { c: 50, x0: 25, y0: 70, cols: 5, rows: 4 };
+const cellC = (c, r) => [G.x0 + G.c * (c + .5), G.y0 + G.c * (r + .5)];
+const inGrid = (c, r) => c >= 0 && c < G.cols && r >= 0 && r < G.rows;
+const cellAt = p => { const c = Math.floor((p[0] - G.x0) / G.c), r = Math.floor((p[1] - G.y0) / G.c); return inGrid(c, r) ? [c, r] : null; };
+const TRAY = n => Array.from({ length: n }, (_, i) => [150 + (i - (n - 1) / 2) * 56, 34]);
+// placed: { 'c,r': 1 (／) or -1 (＼) }
+const gridRun = (t, placed) => {
+  let c = t.torch.c, r = t.torch.r, dx = t.torch.dx, dy = t.torch.dy;
+  const pts = [cellC(c, r)], bounces = []; let end = null;
+  for (let step = 0; step < 80 && !end; step++) {
+    c += dx; r += dy;
+    const ctr = cellC(c, r), back = sub(ctr, mul([dx, dy], G.c / 2));
+    if (!inGrid(c, r)) { const p = pts[pts.length - 1], u = [dx, dy]; end = { kind: 'out', P: add(p, mul(u, edgeT(p, u))) }; break; }
+    if (t.walls.some(w => w[0] === c && w[1] === r) || (c === t.torch.c && r === t.torch.r)) { end = { kind: 'wall', P: back, c, r }; break; }
+    if (t.cat.c === c && t.cat.r === r) { end = { kind: 'cat', P: sub(ctr, mul([dx, dy], 17)), c, r }; break; }
+    const m = placed[c + ',' + r];
+    if (m) {
+      const din = [dx, dy];
+      if (m === 1) { const x = dx; dx = dy; dy = x; } else { const x = dx; dx = -dy; dy = -x; }
+      pts.push(ctr);
+      const n = [dx - din[0], dy - din[1]], ln = Math.hypot(n[0], n[1]);
+      bounces.push({ c, r, m, P: ctr, din, dout: [dx, dy], uin: din, uout: [dx, dy], n: [n[0] / ln, n[1] / ln], inc: 45, ref: 45 });
+    }
   }
-  if (t.kind === 'drag') { const im = imgOf(t.pose, t.mirrors[0]); return Math.abs(im[0] - t.goal[0]) < 1e-6 && Math.abs(im[1] - t.goal[1]) < 1e-6; }
-  return false;
+  pts.push(end.P);
+  const segs = []; for (let i = 0; i + 1 < pts.length; i++) segs.push([pts[i], pts[i + 1]]);
+  return { segs, bounces, end };
 };
-const hitsOne = (t, tg) => !!hitAt(run(t), tg, t.need == null ? 1 : t.need);
-// every whole-degree pose that solves (for the checks and for the test driver)
-const poses = t => {
-  const out = [], keep = t.pose;
-  for (let p = t.lo; p <= t.hi; p++) { t.pose = p; if (solved(t)) out.push(p); }
-  t.pose = keep; return out;
+// every way to reach the cat with at most n mirrors (the light decides where the mirrors can be)
+const gridSolve = (t, n) => {
+  const out = [], seen = new Set();
+  const go = (c, r, dx, dy, placed, used, visited, depth) => {
+    if (depth > 60) return;
+    const nc = c + dx, nr = r + dy, key = nc + ',' + nr;
+    if (!inGrid(nc, nr)) return;
+    if (t.walls.some(w => w[0] === nc && w[1] === nr) || (nc === t.torch.c && nr === t.torch.r)) return;
+    if (t.cat.c === nc && t.cat.r === nr) { const k = JSON.stringify(Object.keys(placed).sort().map(q => q + ':' + placed[q])); if (!seen.has(k)) { seen.add(k); out.push(Object.assign({}, placed)); } return; }
+    if (placed[key]) { const m = placed[key]; if (m === 1) go(nc, nr, dy, dx, placed, used, visited, depth + 1); else go(nc, nr, -dy, -dx, placed, used, visited, depth + 1); return; }
+    const v2 = new Set(visited); v2.add(key);
+    go(nc, nr, dx, dy, placed, used, v2, depth + 1);
+    if (used < n && !visited.has(key)) {
+      for (const m of [1, -1]) {
+        const p2 = Object.assign({}, placed); p2[key] = m;
+        if (m === 1) go(nc, nr, dy, dx, p2, used + 1, v2, depth + 1); else go(nc, nr, -dy, -dx, p2, used + 1, v2, depth + 1);
+      }
+    }
+  };
+  go(t.torch.c, t.torch.r, t.torch.dx, t.torch.dy, {}, 0, new Set(), 0);
+  return out.filter(p => gridRun(t, p).end.kind === 'cat');
 };
-const posesFor = (t, tg) => { const out = [], keep = t.pose; for (let p = t.lo; p <= t.hi; p++) { t.pose = p; if (hitsOne(t, tg)) out.push(p); } t.pose = keep; return out; };
+
+/* ---------- 鏡の像（段階5） ---------- */
+const MX = 150;   // the mirror on the wall: the line x = 150 (the right side is in the mirror)
+const imgX = p => [2 * MX - p[0], p[1]];
+const imgsCorner = (p, cx, cy) => [[2 * cx - p[0], p[1]], [p[0], 2 * cy - p[1]], [2 * cx - p[0], 2 * cy - p[1]]];
+// the light from the cat to the eye by the wall mirror: the point on the mirror, and the angles there
+const viewPath = (catP, eye) => {
+  const im = imgX(catP), u = (MX - eye[0]) / (im[0] - eye[0]), P = [MX, eye[1] + (im[1] - eye[1]) * u];
+  const n = [-1, 0], uin = sub(P, catP), uout = sub(eye, P), ln = (v) => Math.hypot(v[0], v[1]);
+  const a = mul(uin, 1 / ln(uin)), b = mul(uout, 1 / ln(uout));
+  return { P, im, inc: angBetween(mul(a, -1), n), ref: angBetween(b, n), n };
+};
 
 /* ---------- 少しずつ変わる数 ---------- */
 const pickR = (rnd, a) => a[Math.floor(rnd() * a.length)];
-const shuffleR = (rnd, a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-// choices: the right one first in the list given; wrong ones may carry their own reason (why) and a joke group (j)
-const mkChoices = (rnd, list) => {
-  const seen = new Set(), out = [];
-  for (const c of list) { if (seen.has(c.t)) continue; seen.add(c.t); out.push(c); }
-  return shuffleR(rnd, out.slice(0, 4));
+const shuffleR = (rnd, a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const x = b[i]; b[i] = b[j]; b[j] = x; } return b; };
+const CATK = ['mochi', 'nori', 'mike', 'goma'];
+// the start pose: one of the list that does not light the cat and is farthest from every pose that does
+const startOf = (t, list, ci) => {
+  const ss = sols(t, ci == null ? 0 : ci).map(s => s[0]);
+  let best = list[0], bd = -1;
+  for (const v of list) { if (ss.includes(v)) continue; const d = ss.length ? Math.min(...ss.map(s => Math.abs(s - v))) : 99; if (d > bd) { bd = d; best = v; } }
+  return best;
 };
 
-/* ---------- 段階とお題 ---------- */
-// stage 1: 入射角と反射角
-const S1M = () => [mirror(150, 60, 0, 125)];
-const arcTask = (o) => Object.assign({ kind: 'arc', mi: 0, R: 150, need: 1, show: {} }, o);
-const tgAt = (P, ang, r, rad0) => ({ c: add(P, mul(dirv(ang), r)), r: rad0 || 10 });
-const st1 = rnd => {
-  const P = [150, 60];
-  const a1 = pickR(rnd, [30, 35, 40, 45, 50]), s1 = pickR(rnd, [1, -1]);
-  const a2 = pickR(rnd, [25, 30, 35, 55, 60]), s2 = -s1;
-  const a5 = pickR(rnd, [25, 30, 35, 55, 60]), s5 = pickR(rnd, [1, -1]);
-  const inc3 = pickR(rnd, [25, 30, 35, 55, 60]);
-  const tm = [mirror(150, 80, 20, 118)], tP = [150, 80], s4 = pickR(rnd, [1, -1]), a4 = pickR(rnd, s4 > 0 ? [25, 30, 35, 40] : [25, 30, 35, 50, 55]);   // on the left the flashlight reaches 50° only
-  return [
-    arcTask({ id: '1a', live: true, mirrors: S1M(), P, pose: s1 * (a1 > 40 ? 12 : 70), lo: s1 > 0 ? 4 : -72, hi: s1 > 0 ? 72 : -4, target: tgAt(P, 90 - s1 * a1, 118, 12), show: { normal: 1, inc: 1, ref: 1 },
-      t: '光を的に当てよう', i: '懐中電灯を指で動かすと、はね返る光も動くよ' }),
-    arcTask({ id: '1b', mirrors: S1M(), P, pose: s2 * (a2 > 40 ? 10 : 70), lo: s2 > 0 ? 4 : -72, hi: s2 > 0 ? 72 : -4, target: tgAt(P, 90 - s2 * a2, 118), show: { normal: 1, inc: 1, prot: 1 },
-      t: '予想してピカッ', i: '的は' + W.normal + 'から何度？同じ角で光を当てて、ピカッ！', want: a2 }),
-    { kind: 'pick', id: '1c', mirrors: S1M(), fig: 'rays', P, inc: inc3, side: pickR(rnd, [1, -1]),
-      t: '反射した光はどれ？', i: W.inc + inc3 + '°で当たった光が、はね返る向きをえらぼう' },
-    arcTask({ id: '1d', mirrors: tm, P: tP, pose: s4 * (a4 > 40 ? 8 : 48), lo: s4 > 0 ? 4 : -75, hi: s4 > 0 ? 50 : -4, target: tgAt(tP, 110 - s4 * a4, 118), show: { normal: 1, inc: 1, prot: 1 },
-      t: 'ななめの鏡', i: '鏡がかたむくと、' + W.normal + 'もかたむくよ。的に当てて、ピカッ！', want: a4 }),
-    arcTask({ id: '1e', mirrors: S1M(), P, pose: s5 * (a5 > 40 ? 10 : 70), lo: s5 > 0 ? 4 : -72, hi: s5 > 0 ? 72 : -4, target: tgAt(P, 90 - s5 * a5, 118), show: { normal: 1 },
-      t: '目もりなしでピカッ', i: W.normal + 'をはさんで、的と同じかたむきから光を当てよう', want: a5 })
-  ];
-};
-// stage 2: 鏡の面との角
-const st2 = rnd => {
-  const P = [150, 60];
-  const sA = pickR(rnd, [20, 25, 30, 35, 40]);        // 2a: the angle with the mirror (the incoming light)
-  const s2 = pickR(rnd, [20, 25, 30, 35, 40, 55, 60, 65, 70]);
-  const r3 = pickR(rnd, [30, 35, 40, 55, 60]), d3 = pickR(rnd, [1, -1]);
-  const s4 = pickR(rnd, [20, 25, 30, 35, 40, 50, 55, 60]);
-  const b5 = pickR(rnd, [60, 70, 80, 100, 110, 120]);
-  return [
-    { kind: 'pick', id: '2a', mirrors: S1M(), fig: 'arcs', P, inc: 90 - sA, side: pickR(rnd, [1, -1]),
-      t: W.ref + 'はどれ？', i: '図のア〜エから、' + W.ref + 'をえらぼう' },
-    numTask(rnd, { id: '2b', fig: 'surf', s: s2, t: '何度？', q: '鏡の面と' + s2 + '°の角で光が当たった。' + W.ref + 'は何度？',
-      ans: 90 - s2, wrong: [[s2, 'surf'], [2 * s2, ''], [180 - 2 * s2, '']], why: whySurf(s2) }),
-    arcTask({ id: '2c', mirrors: S1M(), P, pose: d3 * (r3 > 45 ? 8 : 72), lo: d3 > 0 ? 4 : -72, hi: d3 > 0 ? 72 : -4, target: Object.assign(tgAt(P, 90 - d3 * r3, 118), { label: W.ref + r3 + '°' }), show: { surf: 1 },
-      t: W.surf + 'で合わせる', i: W.surf + 'しか見えないよ。的に書いた' + W.ref + 'になるように、ピカッ！', want: r3, surfOnly: 1 }),
-    numTask(rnd, { id: '2d', fig: 'between', s: s4, t: '間の角は？', q: '鏡の面と' + s4 + '°の角で光が当たった。' + W.between + 'は何度？',
-      ans: 2 * (90 - s4), wrong: [[2 * s4, 'surf'], [90 - s4, 'half'], [180 - s4, '']], why: whyBetween(s4) }),
-    numTask(rnd, { id: '2e', fig: 'between2', b: b5, t: W.surf + 'は？', q: W.between + 'が' + b5 + '°だった。' + W.surf + 'は何度？',
-      ans: 90 - b5 / 2, wrong: [[b5 / 2, 'refnot'], [b5, ''], [180 - b5, '']], why: '間の角の半分が' + W.ref + 'で' + b5 / 2 + '°。' + W.surf + 'は90°' + MINUS + b5 / 2 + '°' + EQ + (90 - b5 / 2) + '°' })
-  ];
-};
-const whySurf = s => W.ref + 'は鏡の面からではなく、' + W.normal + 'から測る。90°' + MINUS + s + '°' + EQ + (90 - s) + '°';
-const whyBetween = s => W.ref + 'は90°' + MINUS + s + '°' + EQ + (90 - s) + '°。間の角はその2倍で' + 2 * (90 - s) + '°';
-const numTask = (rnd, o) => {
-  const u = o.unit || '°', lab = x => x + u, ok = x => Number.isInteger(x) && x > 0 && (u !== '°' || x < 180) && x !== o.ans;
-  const list = [{ t: lab(o.ans), v: o.ans, ok: true }].concat(o.wrong.filter(w => ok(w[0])).map(w => ({ t: lab(w[0]), v: w[0], j: w[1] })));
-  for (const f of [10, -10, 20, -20, 30]) { if (new Set(list.map(c => c.v)).size >= 4) break; if (ok(o.ans + f) && !list.some(c => c.v === o.ans + f)) list.push({ t: lab(o.ans + f), v: o.ans + f, j: '' }); }
-  return Object.assign({ kind: 'num', choices: mkChoices(rnd, list) }, o);
-};
-// stage 3: 鏡を回すと
-const S3 = () => ({ P: [150, 70], a0: 0, h: 105, inc0: 40 });
-const rotTask = (o) => {
-  const b = S3(), S = add(b.P, mul(dirv(90 + b.inc0), 170));
-  return Object.assign({ kind: 'rot', mi: 0, mirrors: [mirror(b.P[0], b.P[1], b.a0, b.h)], P: b.P, a0: b.a0, h: b.h, S, d: 90 + b.inc0 + 180, need: 1, lo: -40, hi: 40, show: {} }, o);
-};
-const st3 = rnd => {
-  const P = S3().P;
-  const m1 = pickR(rnd, [12, 15, 18]) * pickR(rnd, [1, -1]);
-  const m2 = pickR(rnd, [10, 15, 20]) * pickR(rnd, [1, -1]);
-  const n3 = pickR(rnd, [8, 10, 12, 14, 16, 18, 20]);
-  const B4 = pickR(rnd, [80, 90, 100, 110, 120]), n4 = pickR(rnd, [8, 10, 12, 14, 15]), dn4 = pickR(rnd, [-1, 1]);   // -1: the angle of incidence gets smaller
-  const ans4 = B4 + dn4 * 2 * n4;
-  const mA = pickR(rnd, [10, 14]), mB = -pickR(rnd, [12, 16]);
-  return [
-    rotTask({ id: '3a', live: true, pose: 0, target: tgAt(P, 50 + 2 * m1, 135, 12), show: { normal: 1, turn: 1, old: 1 },
-      t: '鏡を回して当てよう', i: '鏡を指でくるっと回すと、はね返る光が動くよ' }),
-    rotTask({ id: '3b', pose: 0, target: tgAt(P, 50 + 2 * m2, 135), show: { turn: 1, old: 1, goal: 2 * m2 }, want: Math.abs(m2),
-      t: '何度回す？', i: 'はね返る光を' + Math.abs(2 * m2) + '°動かしたい。鏡を回して、ピカッ！' }),
-    numTask(rnd, { id: '3c', fig: 'rotq', n: n3, t: '何度変わる？', q: '光の向きはそのままで、鏡を' + n3 + '°回した。' + W.between + 'は何度変わる？',
-      ans: 2 * n3, wrong: [[n3, 'once'], [n3 / 2, ''], [3 * n3, '']], why: whyRot(n3) }),
-    numTask(rnd, { id: '3d', fig: 'rotexam', B: B4, n: n4, dn: dn4, t: '回したあとの角', q: W.between + 'は' + B4 + '°。鏡を' + n4 + '°回して、' + W.inc + 'を' + (dn4 < 0 ? '小さく' : '大きく') + 'した。間の角は何度？',
-      ans: ans4, wrong: [[B4 + dn4 * n4, 'once'], [B4 - dn4 * 2 * n4, 'dir'], [B4 - dn4 * n4, '']], why: whyExam(B4, n4, dn4) }),
-    rotTask({ id: '3e', live: true, multi: 1, pose: 0, targets: [tgAt(P, 50 + 2 * mA, 135, 12), tgAt(P, 50 + 2 * mB, 135, 12)], show: { normal: 1, turn: 1, old: 1 },
-      t: '的を2つ', i: '鏡を回して、2つの的に1回ずつ光を当てよう' })
-  ];
-};
-const whyRot = n => W.inc + 'と' + W.ref + 'が' + n + '°ずつ変わるので、間の角は2倍の' + 2 * n + '°変わる';
-const whyExam = (B, n, dn) => W.inc + 'と' + W.ref + 'が' + n + '°ずつ' + (dn < 0 ? '小さく' : '大きく') + 'なる。' + B + '°' + (dn < 0 ? MINUS : PLUS) + 2 * n + '°' + EQ + (B + dn * 2 * n) + '°';
-// stage 4: 2枚の鏡（直角）
-const S4M = () => [mirror(145, 60, 0, 105), mirror(250, 170, 90, 110)];   // the floor (40…250) and the wall (60…280); the corner is (250, 60)
-const S4P = [170, 60];
-const IMGM = () => [mirror(100, 140, 0, 60), mirror(160, 205, 90, 65)];   // for the images: the corner is (160, 140)
-const st4 = rnd => {
-  const i2 = pickR(rnd, [25, 30, 35, 40, 50, 55, 60, 65]);
-  const t3 = pickR(rnd, [30, 35, 40, 50, 55]);
-  const ox = pickR(rnd, [60, 80, 100, 120]), oy = pickR(rnd, [180, 200, 220, 240]);
-  const t5 = pickR(rnd, [32, 38, 44, 50]);
-  const t5task = arcTask({ id: '4e', live: true, mirrors: S4M(), P: S4P, R: 120, pose: 58, lo: 25, hi: 65, need: 2, show: { normal: 1, inc: 1 } });
-  t5task.pose = t5; const tr5 = run(t5task); const last = tr5.segs[2]; t5task.pose = t5 > 45 ? 28 : 62;
-  t5task.target = { c: add(last[0], mul(sub(last[1], last[0]), 70 / dist(last[0], last[1]))), r: 12 };
-  Object.assign(t5task, { t: '2回はね返して当てよう', i: '光が2枚の鏡ではね返って、的に当たる向きをさがそう' });
-  return [
-    arcTask({ id: '4a', kind: 'ret', mirrors: S4M(), P: S4P, R: 120, pose: 60, lo: 25, hi: 65, need: 2, show: { normal: 1, inc: 1 },
-      t: 'もどってくる光', i: '懐中電灯をいろいろな向きにして、もどる光を3回見よう' }),
-    numTask(rnd, { id: '4b', fig: 'two', inc: i2, t: '2枚目では？', q: '直角の2枚の鏡。1枚目の鏡での' + W.inc + 'が' + i2 + '°。2枚目の鏡での' + W.ref + 'は何度？',
-      ans: 90 - i2, wrong: [[i2, 'same'], [90, ''], [180 - i2, ''], [2 * i2, '']], why: '2枚の鏡は直角なので、2枚目の' + W.inc + 'は90°' + MINUS + i2 + '°' + EQ + (90 - i2) + '°。' + W.ref + 'も同じ' }),
-    { kind: 'pick', id: '4c', fig: 'retpick', mirrors: S4M(), P: S4P, th: t3, t: 'もどる光はどれ？', i: '2枚の鏡ではね返ったあとの光を、ア〜ウからえらぼう' },
-    { kind: 'img3', id: '4d', mirrors: IMGM(), obj: [ox, oy], t: '像をさがそう', i: '直角の2枚の鏡に、ほしはいくつうつる？うつる所を全部タップ' },
-    t5task
-  ];
-};
-// stage 5: 鏡にうつる像
-const S5M = () => [mirror(150, 150, 90, 125)];   // a mirror standing at x = 150 (25…275); the shiny side looks left
-const st5 = rnd => {
-  const g1 = [pickR(rnd, [190, 210, 230, 250]), pickR(rnd, [70, 110, 190, 230])];
-  const o2 = [pickR(rnd, [30, 50, 70, 90, 110, 130]), pickR(rnd, [50, 90, 130, 170, 210, 250])];
-  const tg3 = [pickR(rnd, [50, 70, 90]), pickR(rnd, [220, 240, 260])];
-  const d4 = pickR(rnd, [20, 25, 30, 40, 50, 60]);
-  const m5 = pickR(rnd, [10, 15, 20, 25, 30]);
-  const t3 = { kind: 'dir', id: '5c', mirrors: S5M().concat([Object.assign(mirror(61, 150, 0, 51), { wall: 1 })]), S: [30, 30], pose: 20, lo: 0, hi: 80, need: 1, target: { c: tg3, r: 12, img: 1 }, show: { image: 1 },
-    t: '像をねらってピカッ', i: '鏡にうつった的（像）に向けて光を出すと…？ねらって、ピカッ！' };
-  return [
-    { kind: 'drag', id: '5a', live: true, mirrors: S5M(), pose: [70, 150], goal: g1, t: '像を重ねよう', i: 'ほしを動かして、鏡の向こうの像を点線の場所に重ねよう' },
-    { kind: 'tapimg', id: '5b', mirrors: S5M(), obj: o2, t: '像はどこ？', i: 'ほしの像は、鏡の向こうのどこにできる？方眼の点をタップ' },
-    t3,
-    numTask(rnd, { id: '5d', fig: 'dist', d: d4, t: '何cm？', q: '鏡から' + d4 + 'cmはなれて立った。自分から像までは何cm？',
-      ans: 2 * d4, unit: 'cm', wrong: [[d4, 'dist'], [d4 / 2, ''], [3 * d4, '']], why: '像は鏡の向こう' + d4 + 'cmの所。自分から像までは' + d4 + PLUS + d4 + EQ + 2 * d4 + 'cm' }),
-    numTask(rnd, { id: '5e', fig: 'move', m: m5, t: '何cm短くなる？', q: '鏡に向かって' + m5 + 'cm近づいた。自分と像のきょりは何cm短くなる？',
-      ans: 2 * m5, unit: 'cm', wrong: [[m5, 'move'], [m5 / 2, ''], [3 * m5, '']], why: '自分が' + m5 + 'cm近づくと、像も' + m5 + 'cm近づく。あわせて' + 2 * m5 + 'cm' })
-  ];
-};
-// the try-out (no help): one question for each stage
-const tryout = rnd => {
-  const inc = pickR(rnd, [25, 30, 35, 55, 60]);
-  const s = pickR(rnd, [20, 25, 30, 35, 40, 55, 60, 65]);
-  const B = pickR(rnd, [80, 90, 100, 110]), n = pickR(rnd, [10, 12, 14]), dn = pickR(rnd, [-1, 1]);
-  const o = [pickR(rnd, [50, 70, 90, 110]), pickR(rnd, [70, 110, 190, 230])];
-  return withPerm(rnd, [
-    { kind: 'pick', id: 't1', stage: 1, mirrors: S1M(), fig: 'rays', P: [150, 60], inc, side: pickR(rnd, [1, -1]), bare: 1, t: '反射した光はどれ？', i: W.inc + inc + '°で当たった光が、はね返る向きは？' },
-    numTask(rnd, { id: 't2', stage: 2, fig: 'surf', s, bare: 1, t: '何度？', q: '鏡の面と' + s + '°の角で光が当たった。' + W.ref + 'は何度？', ans: 90 - s, wrong: [[s, 'surf'], [2 * s, ''], [180 - 2 * s, '']], why: whySurf(s) }),
-    numTask(rnd, { id: 't3', stage: 3, fig: 'rotexam', B, n, dn, bare: 1, t: '回したあとの角', q: W.between + 'は' + B + '°。鏡を' + n + '°回して、' + W.inc + 'を' + (dn < 0 ? '小さく' : '大きく') + 'した。間の角は何度？', ans: B + dn * 2 * n, wrong: [[B + dn * n, 'once'], [B - dn * 2 * n, 'dir'], [B - dn * n, '']], why: whyExam(B, n, dn) }),
-    numTask(rnd, { id: 't4', stage: 4, fig: 'imgcount', mirrors: IMGM(), obj: [100, 200], bare: 1, unit: 'つ', t: 'いくつ？', q: '直角に置いた2枚の鏡の間に、ほしを置いた。鏡にうつるほしの像はいくつ？', ans: 3, wrong: [[2, 'two'], [1, ''], [4, '']], why: '1枚ずつの像が2つと、2枚の鏡でうつる像が1つ。あわせて3つ' }),
-    { kind: 'tapimg', id: 't5', stage: 5, mirrors: S5M(), obj: o, bare: 1, t: '像はどこ？', i: 'ほしの像は、鏡の向こうのどこにできる？方眼の点をタップ' }
-  ]);
-};
+/* ---------- 段階とお題（部屋） ---------- */
 const STAGES = [
-  { n: 1, t: W.inc + 'と' + W.ref, p: '光が鏡ではね返るとき、' + W.inc + 'と' + W.ref + 'は等しい。どちらも' + W.normal + 'から測るよ。', make: st1,
-    memo: ['はね返りの決まり', W.inc + EQ + W.ref + '。角は' + W.normal + '（点線）から測る。'] },
-  { n: 2, t: '鏡の面との角に注意', p: '問題の図に「鏡の面との角」が書いてあったら、90°からひいて' + W.ref + 'にするよ。', make: st2,
-    memo: ['鏡の面との角', W.ref + EQ + '90°' + MINUS + W.surf + '。間の角は' + W.ref + 'の2倍。'] },
-  { n: 3, t: '鏡を回すと', p: '光の向きはそのままで鏡を回すと、はね返った光は鏡の2倍回るよ。', make: st3,
-    memo: ['鏡を回すと', '鏡を○°回すと、' + W.inc + 'と' + W.ref + 'が○°ずつ変わり、はね返った光は2倍の角だけ回る。'] },
-  { n: 4, t: '2枚の鏡', p: '直角に置いた2枚の鏡ではね返った光は、来た向きと平行にもどる。像は3つできるよ。', make: st4,
-    memo: ['直角の2枚の鏡', '光は来た向きと平行に、逆向きにもどる。像は3つ。'] },
-  { n: 5, t: '鏡にうつる像', p: '像は、鏡を軸に線対称の場所にできる。鏡の向こう側の、鏡までと同じきょりの所だよ。', make: st5,
-    memo: ['鏡にうつる像', '像は鏡の向こう側、鏡までと同じきょり。像をねらって光を出すと、はね返って物に当たる。'] }
+  { n: 1, t: '鏡を回して猫に当てよう', p: '鏡のはしを指でなぞると、鏡が回るよ。光が猫に当たると、猫がぱっと明るくなる。', memo: [W.inc + EQ + W.ref, 'どちらも' + W.normal + 'から測るよ'] },
+  { n: 2, t: '鏡を運んで、かべをよけよう', p: '下のトレーの鏡を、指でます目に運ぼう。置いた鏡はタップで向きが変わる。できたらピカッ！', memo: ['ななめの鏡で、光は直角に曲がる', W.inc + 'も' + W.ref + 'も45°'] },
+  { n: 3, t: '鏡2枚で、かべの向こうへ', p: '2枚の鏡で、かべのうしろの猫に光をとどけよう。', memo: ['潜望鏡は、平行な2枚の鏡', '直角の2枚の鏡では、光が平行にもどる'] },
+  { n: 4, t: '鏡を回すと、光はどれだけ回る？', p: '鏡を回すと、はね返る光も回るよ。どこに当たるか、先によそうしよう。', memo: ['鏡を回すと、はね返る光は2倍回る', '鏡10°なら光20°'] },
+  { n: 5, t: '鏡にうつる猫はどこ？', p: '鏡の中の猫（像）が、どこに見えるかよそうしよう。', memo: ['像は鏡の向こう側', '鏡までと同じきょりの所にできる'] }
 ];
-const build = (n, rnd) => { rnd = rnd || Math.random; return withPerm(rnd, STAGES[n - 1].make(rnd)).map(t => Object.assign(t, { stage: n })); };
-// the order of ア・イ・ウ・エ in a pick task: perm[k] is the candidate drawn as the k-th letter
-const withPerm = (rnd, tasks) => { for (const t of tasks) if (t.kind === 'pick') t.perm = shuffleR(rnd, pickFig(t).cand.map((c, i) => i)); return tasks; };
 
-// the drawing data of a pick task: cand[i] = { a: direction from the point (rays), or k: which angle (arcs); ok: the right one; j: the kind of mistake }
-const pickFig = t => {
-  if (t.fig === 'rays' || t.fig === 'arcs') {
-    const base = t.mirrors[0].a + 90, s = t.side;   // s: 1 = the light comes from the left
-    const inAng = base + s * t.inc, outAng = base - s * t.inc;   // where the light comes from / goes to, seen from P
-    if (t.fig === 'rays') return { base, inAng, outAng, cand: [{ a: outAng, ok: true }, { a: base - s * (90 - t.inc), j: 'surf' }, { a: inAng + 180, j: 'straight' }, { a: base, j: 'normal' }] };
-    return { base, inAng, outAng, cand: [{ k: 'ref', ok: true }, { k: 'inc', j: 'inc' }, { k: 'sIn', j: 'surf' }, { k: 'sOut', j: 'surf' }] };
-  }
-  if (t.fig === 'retpick') {
-    const tr = trace(srcAt(t.P, 90 + t.th, 120), 90 + t.th + 180, t.mirrors, 3);
-    const Q = tr.hits[1].P;
-    return { tr, Q, cand: [{ a: 90 + t.th, ok: true }, { a: 270 + t.th, j: 'samedir' }, { a: 180, j: '' }] };
-  }
-  return null;
+// 段階1：その場で光る部屋4つと、よそうする部屋1つ
+const st1 = (rnd, ks) => {
+  const r1 = { st: 1, id: '1a', kind: 'aim', live: true, q: '鏡のはしを指でなぞって回そう。猫に光を当ててね', demo: true,
+    S: [36, 236], aim: [150, 70], mirrors: [mirror(150, 70, 0, 48)], cats: [cat(...pickR(rnd, [[250, 232], [262, 206], [232, 256]]), ks[0])], ctl: [{ k: 'rot', m: [0], p: [150, 70], v: 0, lo: -80, hi: 80 }] };
+  r1.ctl[0].v = startOf(r1, [32, -32, 40, -40]);
+  const r2 = { st: 1, id: '1b', kind: 'aim', live: true, q: 'こんどは反対から。鏡を回して、猫に当てよう',
+    S: [266, 228], aim: [150, 78], mirrors: [mirror(150, 78, 0, 48)], cats: [cat(...pickR(rnd, [[46, 196], [60, 168], [40, 230]]), ks[1])], ctl: [{ k: 'rot', m: [0], p: [150, 78], v: 0, lo: -80, hi: 80 }] };
+  r2.ctl[0].v = startOf(r2, [-34, 34, 50, -50]);
+  const yc = pickR(rnd, [176, 204, 232]);
+  const r3 = { st: 1, id: '1c', kind: 'aim', live: true, q: '懐中電灯をつかんで、上下に動かそう。猫に当ててね',
+    aim: [150, 56], mirrors: [mirror(150, 56, 0, 56)], cats: [cat(270, yc, ks[2])], ctl: [{ k: 'rail', x: 26, v: 110, lo: 104, hi: 284 }] };
+  r3.ctl[0].v = startOf(r3, [104, 284, 120, 270]);
+  const r4 = { st: 1, id: '1d', kind: 'aim', live: true, q: '猫が2ひき！鏡を回して、両方に光を当てよう',
+    S: [30, 168], aim: [152, 62], mirrors: [mirror(152, 62, 0, 48)], cats: [cat(262, 152, ks[3]), cat(196, 268, ks[0])], ctl: [{ k: 'rot', m: [0], p: [152, 62], v: 0, lo: -80, hi: 80 }] };
+  r4.ctl[0].v = startOf(r4, [-36, -28, 40], 0);
+  if (sols(r4, 1).some(s => s[0] === r4.ctl[0].v)) r4.ctl[0].v = -36;
+  // よそう：光は鏡の面と ts°で当たる。反射角は（90−ts）°。鏡の面との角を反射角と思うと、ts°の所をえらぶ
+  const ts = pickR(rnd, [30, 25]), side = pickR(rnd, [1, -1]), M = [150, 46];
+  const thT = side < 0 ? 180 - ts : ts, S5 = add(M, mul(dirv(thT), 150));
+  const ok = side < 0 ? ts : 180 - ts;                       // the direction (from M) the light goes after the bounce
+  const trap = side < 0 ? 90 - ts : 90 + ts;                 // ts° from the dashed line (the surface angle taken for the angle of reflection)
+  const third = (ok + trap) / 2;                             // between them (15° or 20° from each: near, but the cats do not touch)
+  const cands = shuffleR(rnd, [{ a: ok, ok: true }, { a: trap, j: 'surf' }, { a: third, j: 'miss' }]);
+  const r5 = { st: 1, id: '1e', kind: 'pick', pre: 'first', ts, q: '光は鏡の面と' + ts + '°で当たるよ。はね返って、どの猫に当たる？',
+    S: S5, aim: M, mirrors: [mirror(150, 46, 0, 70)], ctl: [],
+    cats: cands.map((c, i) => cat(...add(M, mul(dirv(c.a), 150)), ks[(i + 1) % 4], 13)), cand: cands.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), why: 'surf' };
+  return [r1, r2, r3, r4, r5];
 };
-const pickAns = t => t.perm.indexOf(pickFig(t).cand.findIndex(c => c.ok));
-const imgs3 = (o, ms) => { const a = imgOf(o, ms[1]), b = imgOf(o, ms[0]); return [a, b, imgOf(a, ms[0])]; };
 
-return { W, MINUS, EQ, PLUS, PW, PH, R2D, rad, add, sub, mul, dot, dirv, angOf, n180, dist, angBetween, mirror, ends, front, trace, hitAt, srcAt, scene, run, imgOf, imgs3, solved, hitsOne, poses, posesFor, STAGES, build, tryout, pickFig, pickAns, segDist };
+// 段階2：ます目。flip で左右を入れかえる（鏡の向きも入れかわる）
+const GRID_ROOMS = [
+  { torch: { c: 0, r: 1, dx: 1, dy: 0 }, cat: { c: 3, r: 3 }, walls: [], n: 1, q: '鏡を1まい運んで、猫に光をとどけよう' },
+  { torch: { c: 0, r: 0, dx: 1, dy: 0 }, cat: { c: 4, r: 3 }, walls: [[2, 0], [3, 2]], n: 2, q: 'かべをよけて、猫に光をとどけよう' },
+  { torch: { c: 0, r: 3, dx: 1, dy: 0 }, cat: { c: 0, r: 0 }, walls: [[0, 1], [1, 2], [2, 1]], n: 2, q: '光をぐるっと回して、猫にとどけよう' },
+  { torch: { c: 0, r: 2, dx: 1, dy: 0 }, cat: { c: 4, r: 0 }, walls: [[2, 2], [3, 0], [2, 1]], n: 3, q: '鏡3まいで、猫に光をとどけよう' },
+  { torch: { c: 4, r: 0, dx: -1, dy: 0 }, cat: { c: 0, r: 3 }, walls: [[2, 0], [3, 2], [1, 2]], n: 3, q: 'さいごの部屋。鏡3まいで、猫にとどけよう' }
+];
+const flipRoom = (o, f) => !f ? o : { torch: { c: G.cols - 1 - o.torch.c, r: o.torch.r, dx: -o.torch.dx, dy: o.torch.dy }, cat: { c: G.cols - 1 - o.cat.c, r: o.cat.r }, walls: o.walls.map(w => [G.cols - 1 - w[0], w[1]]), n: o.n, q: o.q };
+const gridTask = (o, id, k, f) => Object.assign({ st: 2, id, kind: 'grid', k }, JSON.parse(JSON.stringify(flipRoom(o, f))));
+const st2 = (rnd, ks) => GRID_ROOMS.map((o, i) => gridTask(o, '2' + 'abcde'[i], ks[i % 4], rnd() < .5));
+
+// 段階3：潜望鏡・直角の2枚の鏡
+const st3 = (rnd, ks) => {
+  const r1 = { st: 3, id: '3a', kind: 'aim', live: true, q: '上の鏡を回して、かべの向こうの猫に光をとどけよう',
+    S: [28, 60], d: 0, mirrors: [mirror(96, 60, 45, 30), mirror(96, 236, 45, 30)], walls: [{ x0: 150, y0: 0, x1: 172, y1: 190 }], cats: [cat(258, 236, ks[0])],
+    ctl: [{ k: 'rot', m: [1], p: [96, 236], v: -70, lo: -84, hi: 40 }] };
+  r1.ctl[0].v = startOf(r1, [-70, -60, 30]);
+  const r2 = { st: 3, id: '3b', kind: 'aim', q: '2まいの鏡を回して、ねらいが決まったらピカッ！',
+    S: [28, 248], d: 0, mirrors: [mirror(100, 248, 0, 30), mirror(100, 52, 0, 30)], walls: [{ x0: 150, y0: 104, x1: 172, y1: 300 }], cats: [cat(258, 52, ks[1])],
+    ctl: [{ k: 'rot', m: [0], p: [100, 248], v: -15, lo: -85, hi: 85 }, { k: 'rot', m: [1], p: [100, 52], v: 20, lo: -85, hi: 85 }] };
+  const V = [222, 168], L = 64;
+  const r3 = { st: 3, id: '3c', kind: 'aim', live: true, q: '直角に組んだ2まいの鏡。回して、光を猫にもどそう', corner: V,
+    S: [30, 140], d: 0, mirrors: [mirror(...add(V, mul(dirv(135), L / 2)), 135, L / 2), mirror(...add(V, mul(dirv(225), L / 2)), 225, L / 2)], cats: [cat(46, 196, ks[2])],
+    ctl: [{ k: 'rot', m: [0, 1], p: V, v: 38, lo: -60, hi: 60 }] };
+  r3.ctl[0].v = startOf(r3, [44, -44, 38, -38]);
+  const r4 = { st: 3, id: '3d', kind: 'aim', q: '光を右へ送って、上の段の猫までもどそう。決まったらピカッ！',
+    S: [28, 56], d: 0, mirrors: [mirror(254, 56, 0, 30), mirror(254, 232, 0, 30)], walls: [{ x0: 0, y0: 120, x1: 206, y1: 138 }], cats: [cat(44, 232, ks[3])],
+    ctl: [{ k: 'rot', m: [0], p: [254, 56], v: 15, lo: -85, hi: 85 }, { k: 'rot', m: [1], p: [254, 232], v: -15, lo: -85, hi: 85 }] };
+  // よそう：直角の2枚の鏡から、光はどこにもどる？（2枚とも当たる向きの中からえらぶ）
+  const yt = 140, yok = 2 * V[1] - yt;
+  const cands = shuffleR(rnd, [{ y: yok, ok: true }, { y: yok + 36, j: 'par' }, { y: yok - 36, j: 'par' }]);
+  const r5 = { st: 3, id: '3e', kind: 'pick', pre: 'first', corner: V, q: '直角の2まいの鏡。光は、どの猫の所にもどる？',
+    S: [30, yt], d: 0, mirrors: r3.mirrors.map(m => ({ c: m.c.slice(), a: m.a, h: m.h })), ctl: [{ k: 'rot', m: [0, 1], p: V, v: 0, lo: 0, hi: 0 }],
+    cats: cands.map((c, i) => cat(46, c.y, ks[(i + 1) % 4], 13)), cand: cands.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), why: 'ret' };
+  const okI = r5.cand.findIndex(c => c.ok);
+  const v0 = pickR(rnd, [10, -10, 15, -15, 20, -20].filter(v => litCat(r5, [v]) === okI));
+  r5.ctl[0].v = r5.ctl[0].lo = r5.ctl[0].hi = v0;
+  return [r1, r2, r3, r4, r5];
+};
+
+// 段階4：鏡を回すと光は2倍回る。光が当たる弧（半径 140）の上に猫
+const FSTEP = 5;   // the mirror of a fire room turns 5° at a time (starts and one answer on this grid)
+const ARC = 140;
+const st4 = (rnd, ks) => {
+  const M = [150, 36], thT = pickR(rnd, [135, 145, 45, 35]), S = add(M, mul(dirv(thT), 150)), ph0 = 180 - thT;
+  const inR = a => a >= 14 && a <= 166;
+  const onArc = (a, k, r) => cat(...add(M, mul(dirv(a), ARC)), k, r || 13);
+  const base = (o) => Object.assign({ st: 4, S, aim: M, mirrors: [mirror(150, 36, 0, 44)], arc: { c: M, r: ARC, ph0 } }, o);
+  const sgnOpen = ph0 < 90 ? 1 : -1;
+  const r1 = base({ id: '4a', kind: 'aim', live: true, q: '鏡を回して、光を猫に当てよう。光はどれだけ動くかな？', cats: [onArc(ph0 + sgnOpen * 40, ks[0], 14)], ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: -60, hi: 60 }], turnShow: sgnOpen * 20 });
+  // よそう：鏡を d°回す。候補は d°（鏡と同じだけ）・2d°（正しい）・3d°（となり）
+  const pickRoom = (id, d, k) => {
+    const list = [{ a: ph0 + 2 * d, ok: true }, { a: ph0 + d, j: 'once' }, { a: ph0 + 3 * d, j: 'over' }];
+    const cands = shuffleR(rnd, list);
+    return base({ id, kind: 'pick', pre: 'full', turn: d, q: '鏡を' + (d > 0 ? '左回り' : '右回り') + 'に' + Math.abs(d) + '°回すよ。光はどの猫に当たる？',
+      cats: cands.map((c, i) => onArc(c.a, ks[(i + k) % 4])), cand: cands.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: Math.min(0, d), hi: Math.max(0, d) }], why: 'turn' });
+  };
+  const fits = d => inR(ph0 + d) && inR(ph0 + 2 * d) && inR(ph0 + 3 * d);
+  const choose = opts => { for (const d of shuffleR(rnd, opts)) if (fits(d)) return d; return opts[0]; };
+  const d2 = choose([15, -15]), d3 = choose([20, -20]), d4 = choose([18, -18]);   // the cats are |d|° apart on the arc (15° ＝ 37, enough for a finger)
+  const r2 = pickRoom('4b', d2, 1), r3 = pickRoom('4c', d3, 2), r4 = pickRoom('4d', d4, 3);
+  const ds = pickR(rnd, [15, -15, 20, -20].filter(d => ph0 + 2 * d >= 18 && ph0 + 2 * d <= 162));
+  const r5 = base({ id: '4e', kind: 'aim', q: '鏡をどれだけ回せば猫に当たる？決まったらピカッ！', cats: [onArc(ph0 + 2 * ds, ks[0], 15)], ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: -60, hi: 60 }], turnShow: ds });
+  return [r1, r2, r3, r4, r5];
+};
+
+// 段階5：鏡（x＝150 の線）にうつる像。方眼は30ごと
+const st5 = (rnd, ks) => {
+  const gy = pickR(rnd, [90, 150]), gx = pickR(rnd, [210, 240]);
+  const r1 = { st: 5, id: '5a', kind: 'imgdrag', live: true, q: '猫を指で動かそう。鏡の中の猫（像）を、わくに入れてね', k: ks[0], goal: [gx, gy], ctl: [{ k: 'cat', v: [60, 240] }] };
+  const k2 = pickR(rnd, [2, 3]), y2 = pickR(rnd, [210, 240]);
+  const c2 = [MX - 30 * k2, y2], cs2 = shuffleR(rnd, [{ p: imgX(c2), ok: true }, { p: [MX + 30 * (k2 - 1), y2], j: 'near' }, { p: [MX + 30 * (k2 + 1), y2], j: 'far' }]);
+  const r2 = { st: 5, id: '5b', kind: 'imgpick', q: '鏡の中の猫は、どこに見える？', k: ks[1], obj: c2, eye: [60, 60], cand: cs2.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })) };
+  const c3 = [90, 210], cs3 = shuffleR(rnd, [{ p: imgX(c3), ok: true }, { p: [MX + 60, 180], j: 'eye' }, { p: [MX + 90, 210], j: 'far' }]);
+  const r3 = { st: 5, id: '5c', kind: 'imgpick', q: '見る人の場所がかわったよ。鏡の中の猫は、どこに見える？', k: ks[2], obj: c3, eye: [60, 60], cand: cs3.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })) };
+  const r4 = { st: 5, id: '5d', kind: 'img3', q: '直角の2まいの鏡。鏡の中の猫を3びき、タップで見つけよう', k: ks[3], obj: [90, 180], corner: [150, 120] };
+  const c5a = [60, 180], c5b = [90, 180], cs5 = shuffleR(rnd, [{ p: imgX(c5b), ok: true }, { p: [MX + 30, 180], j: 'two' }, { p: imgX(c5a), j: 'stay' }]);
+  const r5 = { st: 5, id: '5e', kind: 'imgmove', q: '猫が鏡に1ます近づくよ。像はどこに動く？', k: ks[0], obj: c5a, to: c5b, eye: [60, 60], cand: cs5.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })) };
+  return [r1, r2, r3, r4, r5];
+};
+
+const build = (n, rnd) => { const ks = shuffleR(rnd, CATK); return [st1, st2, st3, st4, st5][n - 1](rnd, ks); };
+// 力だめし：段階1〜5から1部屋ずつ（ヒントなし。どれも1回だけ）
+const tryout = rnd => {
+  const ks = shuffleR(rnd, CATK);
+  const a = st1(rnd, ks)[4], b = gridTask(GRID_ROOMS[1], '2t', ks[1], rnd() < .5), c = st3(rnd, ks)[4], d = st4(rnd, ks)[3], e = st5(rnd, ks)[2];
+  return [a, b, c, d, e].map(t => Object.assign(t, { test: true }));
+};
+
+return { R2D, add, sub, mul, dot, cross, dirv, angOf, n180, dist, angBetween, rotP, PW, PH, mirror, ends, nrm, W, MINUS, EQ,
+  trace, sceneOf, run, litCat, sols, G, cellC, cellAt, inGrid, TRAY, gridRun, gridSolve, MX, imgX, imgsCorner, viewPath, STAGES, build, tryout, CATK, ARC, FSTEP, startOf };
 })();
-/* ---------- 鏡でピカッ：画面（自分の全画面の層。記録は tangocho-kagami-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
-   絵は canvas に図形で描く（写真・描いた猫はなし。的は肉球の形）。音はページの中で作り、アプリの消音に従う。外への通信はしない。 */
-const { W: WD, MINUS, EQ, PW, PH, add, sub, mul, dot, dirv, angOf, n180, dist } = KG;
+/* ---------- 鏡でピカッ（第2版）：画面（自分の全画面の層。記録は tangocho-kagami-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
+   暗い部屋（ねこの家）に、写真の猫がかくれている。鏡・懐中電灯・猫は指でつかんで動かす。絵は canvas に図形で描く（猫は写真だけ）。
+   音はページの中で作り、アプリの消音に従う。外への通信はしない。 */
+const { W: WD, MINUS, EQ, PW, PH, add, sub, mul, dot, dirv, angOf, n180, dist, G } = KG;
 const SKEY = 'tangocho-kagami-v1';
 const NST = 5;
 const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
-const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return isObj(o) ? o : {}; } catch (e) { return {}; } };
-// sel: 0 = 力だめし, 1…5 = 段階 / best: { 段階: 秒 }（ミス2回まで）/ star: { 段階: 1…3 } / n: 最後まで遊んだ回数 / kira: キラキラの的の数
-// test: 力だめしの結果 { 1…5: true/false }（まだなら null）
-const st = Object.assign({ v: 1 }, loadSt());
-if (!isObj(st.best)) st.best = {};
-if (!isObj(st.star)) st.star = {};
-if (!(Number.isInteger(st.n) && st.n >= 0)) st.n = 0;
+const s123 = v => v === 1 || v === 2 || v === 3;
+// 記録を読む。読めない（こわれている・使えない）ときは null
+const readRec = () => {
+  let raw; try { raw = localStorage.getItem(SKEY); } catch (e) { return null; }
+  if (raw == null) return {};
+  try { const o = JSON.parse(raw); return isObj(o) ? o : null; } catch (e) { return null; }
+};
+// 前の版の欄（star・best・n・test）はそのまま残す（読むだけ）。第2版の欄：
+// s2：{ 段階: ★1〜3 } / n2：最後まで遊んだ回数 / t2：力だめしの結果 { 1…5: true/false } / op2：開いた回数 / dm2：見たお手本 / sel：0＝力だめし、1〜5＝段階 / kira：キラキラの猫
+const st = Object.assign({}, readRec() || {});
+st.v = 2;
+if (!isObj(st.s2)) st.s2 = {};
+for (const k of Object.keys(st.s2)) if (!(+k >= 1 && +k <= NST && s123(st.s2[k]))) delete st.s2[k];
+if (!(Number.isInteger(st.n2) && st.n2 >= 0)) st.n2 = 0;
+if (!(Number.isInteger(st.op2) && st.op2 >= 0)) st.op2 = 0;
 if (!(Number.isInteger(st.kira) && st.kira >= 0)) st.kira = 0;
-for (const k of Object.keys(st.best)) if (!(+k >= 1 && +k <= NST && Number.isFinite(st.best[k]) && st.best[k] > 0)) delete st.best[k];
-for (const k of Object.keys(st.star)) if (!(+k >= 1 && +k <= NST && [1, 2, 3].includes(st.star[k]))) delete st.star[k];
-if (!isObj(st.test)) st.test = null; else for (const k of Object.keys(st.test)) if (!(+k >= 1 && +k <= NST && typeof st.test[k] === 'boolean')) delete st.test[k];
-if (!(Number.isInteger(st.sel) && st.sel >= 0 && st.sel <= NST)) st.sel = st.test || Object.keys(st.star).length ? 1 : 0;
+if (!isObj(st.dm2)) st.dm2 = {};
+if (!isObj(st.t2)) st.t2 = null; else for (const k of Object.keys(st.t2)) if (!(+k >= 1 && +k <= NST && typeof st.t2[k] === 'boolean')) delete st.t2[k];
+if (!(Number.isInteger(st.sel) && st.sel >= 0 && st.sel <= NST)) st.sel = 1;
 const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+// クリアした段階（おさいふが読む）：前の版の star・best と、第2版の s2。段階の id は前と同じ '1'〜'5'
+const cleared = () => {
+  const o = readRec(); if (o === null) return null;
+  const star = isObj(o.star) ? o.star : {}, best = isObj(o.best) ? o.best : {}, s2 = isObj(o.s2) ? o.s2 : {};
+  return ['1', '2', '3', '4', '5'].filter(k => s123(star[k]) || (Number.isFinite(best[k]) && best[k] > 0) || s123(s2[k]));
+};
 const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const STAGES = KG.STAGES;
 
+/* ---------- 猫の写真（アプリの cats/photos の実写を 120×120 にしたもの：mochi 3a1817946c1a.jpg、nori 170784baf7d7.jpg、mike eb9a7063abe9.jpg、goma bb669f0ed18e.jpg） ---------- */
+const PHOTO = {"mochi":"data:image/jpeg;base64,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","nori":"data:image/jpeg;base64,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","mike":"data:image/jpeg;base64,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","goma":"data:image/jpeg;base64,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"};
+const IMG = {};
+for (const k of Object.keys(PHOTO)) { const im = new Image(); im.onload = () => kick(); im.src = PHOTO[k]; IMG[k] = im; }
+
 /* ---------- ことば（ふざけた一言は見出しだけ。下の理由は理科の文） ---------- */
-const FUN = { rare: .2, fever: 3 };   // a task with the sparkly target / the combo that starts the fever (a round has 5 tasks: the 4th and 5th in the fever)
+const FUN = { rare: .2, fever: 3 };
 const JOKE = {
-  miss: ['ピカッ…はずれ〜', '光、どこ行った？', '的「こっちだよ〜」', 'おっとっと、まぶしい！', '鏡くん「おしい！」'],
+  miss: ['ピカッ…はずれ〜', '光、どこ行った？', '猫「こっちだよ〜」', 'おっとっと、まぶしい！'],
   surf: ['そこは鏡の面との角〜', '垂直な線、わすれてない？', 'おしい！測る線がちがう'],
   once: ['半分しか回ってない〜', '鏡くん「ぼくの2倍回るよ」', 'おしい！2倍だよ'],
-  dir: ['回す向きが反対〜', 'あれれ、逆回り'],
-  inc: ['それは入射角〜', 'おしい！となりの角'],
-  img: ['像はそこにいないよ〜', 'かくれんぼ失敗〜'],
-  dist: ['像のことも、わすれないで〜', 'おしい！像は鏡の向こう'],
-  move: ['像も動いてるよ〜', '像も近づいてくるよ〜'],
-  half: ['それは反射角だけ〜', 'おしい！間の角は2つ分'],
-  same: ['1枚目と同じじゃないよ〜', '2枚目は別の角〜'],
-  side: ['像は鏡の向こうだよ〜', '鏡のこっちにはいないよ〜'],
-  wall: ['板にゴツン！', '光、通せんぼ〜'],
-  any: ['おっとっと', 'ざんねん、もう一歩！', 'あれれ？', 'ニアミス！']
+  over: ['回りすぎ〜', '光、はりきりすぎ！'],
+  par: ['おしい！もどる道がちがう', '猫「となりだよ〜」'],
+  wall: ['かべにゴツン！', '光、通せんぼ〜'],
+  out: ['光が部屋の外へ〜', 'おっと、どこまでも行っちゃった'],
+  edge: ['鏡のはしっこ〜', 'ギリギリすぎた！'],
+  near: ['像はもう少し奥だよ〜', 'おしい！手前すぎ'],
+  far: ['像、行きすぎ〜', 'おしい！奥すぎ'],
+  eye: ['見る人につられた〜', '像は見る人では動かないよ〜'],
+  two: ['像、急ぎすぎ〜', 'おしい！像は1ますだけ'],
+  stay: ['像も動いてるよ〜', '像は置いていかれないよ〜'],
+  img: ['そこに猫はいないよ〜', 'かくれんぼ失敗〜'],
+  any: ['おっとっと', 'ざんねん、もう一歩！', 'あれれ？']
 };
-const JG = { surf: 'surf', once: 'once', dir: 'dir', inc: 'inc', refnot: 'inc', two: 'img' };
-const joke = j => pick(JOKE[JG[j] || j] || JOKE.any);
+const joke = j => pick(JOKE[j] || JOKE.any);
 const PRAISE = ['ピカッ！', 'ナイス反射！', 'ばっちり！', 'お見事！', 'ねらいどおり！'];
-const COMBO_WORD = { 2: 'いいね！', 3: 'フィーバー！', 4: '絶好調！' };
-const JOKE_RES = { 3: ['光の速さでパーフェクト！', '鏡くん、大よろこび！', 'ピカピカのパーフェクト！'], 2: ['いい反射！', 'あと少しでパーフェクト！'], 1: ['光はいつでも待ってるよ', 'もう1回ピカッといこう！'] };
+const COMBO_WORD = { 2: 'いいね！', 3: 'フィーバー！', 4: '絶好調！', 5: '光の速さ！' };
+const JOKE_RES = { 3: ['ピカピカのパーフェクト！', '猫たち、大よろこび！'], 2: ['いい反射！', 'あと少しでパーフェクト！'], 1: ['光はいつでも待ってるよ', 'もう1回ピカッといこう！'] };
 const TITLES = [[0, '光みならい'], [3, '懐中電灯係'], [6, '垂直な線の番人'], [9, '反射名人'], [12, '鏡はかせ'], [15, '光の王さま']];
-const starSum = () => Object.values(st.star).reduce((a, v) => a + v, 0);
+const starSum = () => Object.values(st.s2).reduce((a, v) => a + v, 0);
 const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
-const LETTER = ['ア', 'イ', 'ウ', 'エ'];
 const why = {
-  eq: a => WD.inc + 'と' + WD.ref + 'は等しいよ。的は' + WD.ref + a + '°の所だから、' + WD.inc + 'も' + a + '°',
-  surfAim: a => WD.ref + 'は鏡の面からではなく、' + WD.normal + 'から測るよ。的は' + a + '°の所',
-  eyes: () => WD.normal + 'をはさんで、的と同じかたむきから当てると、はね返って的に行くよ',
-  surf2: r => WD.ref + r + '°なら' + WD.inc + 'も' + r + '°。' + WD.surf + 'は90°' + MINUS + r + '°' + EQ + (90 - r) + '°',
-  turn: w => 'はね返る光は、鏡の2倍回るよ。' + 2 * w + '°動かすなら、鏡は' + w + '°',
-  turnDir: () => '鏡を回した向きに、はね返る光も回るよ',
-  image: () => '鏡にうつった的（像）に向けて光を出すと、はね返って的に当たるよ',
-  wall: () => '的には直接当たらないよ。鏡にうつった的（像）をねらおう',
-  rays: i => WD.inc + 'と' + WD.ref + 'は等しいよ。' + WD.inc + i + '°なら、' + WD.ref + 'も' + i + '°',
-  arcsInc: () => 'それは' + WD.inc + '。' + WD.ref + 'は、はね返った光と' + WD.normal + 'の間の角',
-  arcsSurf: () => WD.ref + 'は鏡の面からではなく、' + WD.normal + 'から測るよ',
-  ret: () => '直角の2枚の鏡ではね返った光は、来た向きと平行に、逆向きにもどるよ',
-  img3: () => '像は鏡の向こう側の、鏡までと同じきょりの所。2枚の鏡でうつる像もあるよ',
-  imgPos: () => '像は鏡の向こう側の、鏡までと同じきょりの所にできるよ',
-  imgDist: k => '鏡までが' + k + 'ますなら、像も鏡の向こう' + k + 'ますの所',
-  imgH: () => '像は、物から' + WD.normal + 'をのばした先にできるよ',
-  drag: () => '像は、鏡を軸に線対称の所。物を鏡から遠ざけると、像も遠ざかるよ'
+  surf: ts => WD.ref + 'は' + WD.normal + 'から測るよ。鏡の面と' + ts + '°なら、' + WD.ref + 'は90°' + MINUS + ts + '°' + EQ + (90 - ts) + '°',
+  aim: () => WD.inc + EQ + WD.ref + '。' + WD.normal + 'をはさんで、同じ角ではね返るよ',
+  turn: d => '鏡を' + Math.abs(d) + '°回すと、はね返る光は2倍の' + 2 * Math.abs(d) + '°回るよ',
+  half: d => 'はね返る光は鏡の2倍回るよ。光を' + 2 * Math.abs(d) + '°動かすなら、鏡は' + Math.abs(d) + '°',
+  ret: () => '直角の2まいの鏡ではね返った光は、来た向きと平行に、逆向きにもどるよ',
+  grid: () => 'ななめの鏡で、光は直角に曲がるよ。かべのない道を考えよう',
+  gridOut: () => '光が部屋の外へ。置いた鏡をタップすると、向き（／と＼）が変わるよ',
+  peri: () => 'それぞれの鏡で' + WD.inc + EQ + WD.ref + '。かべの向こうへは、2まいの鏡で光を2回曲げよう',
+  imgPos: k => '像は鏡の向こう側の、鏡までと同じきょりの所。鏡まで' + k + 'ますなら、像も鏡の向こう' + k + 'ます',
+  imgEye: () => '像の場所は、見る人がどこにいても変わらないよ。猫から' + WD.normal + 'をのばした先',
+  imgMove: () => '猫が1ます近づくと、像も1ます近づくよ。猫と像の間は2ます短くなる',
+  img3: () => '1まいの鏡で1ぴきずつ、2まいの鏡で1ぴき。像は全部で3びき'
 };
 
 /* ---------- 画面の層 ---------- */
 const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 const DOWN = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const CCW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5A7 7 0 1 1 5 12.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 4.5l4 3.4-4.6 2.2z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
-const CW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7.5A7 7 0 1 0 19 12.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M21 4.5l-4 3.4 4.6 2.2z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 const starSvg = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="' + (on ? '#ffcf3f' : 'none') + '" stroke="' + (on ? '#d18a00' : 'currentColor') + '" stroke-width="1.6" stroke-linejoin="round" opacity="' + (on ? 1 : .45) + '"/></svg>';
 const stars = n => '<span class="kagamiStars" role="img" aria-label="星' + n + 'つ">' + [1, 2, 3].map(i => starSvg(i <= n)).join('') + '</span>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26213,8 +26227,8 @@ root.innerHTML =
   '<div class="kagamiIn">' +
     '<div class="kagamiBar"><button class="kagamiIc" id="kagamiX" aria-label="もどる">×</button><b class="kagamiTitle">鏡でピカッ</b>' +
       '<button class="kagamiLv" id="kagamiLv" aria-label="段階をえらぶ"></button><button class="kagamiIc" id="kagamiMu"></button></div>' +
-    '<div class="kagamiStat"><span id="kagamiSA"></span><span class="kagamiCb" id="kagamiSC" hidden></span><span class="kagamiTm" id="kagamiST"></span></div>' +
-    '<div class="kagamiStage" id="kagamiStage"><canvas id="kagamiCv" role="img" aria-label="鏡と光の図（上から見た図）"></canvas>' +
+    '<div class="kagamiStat"><span id="kagamiSA"></span><span class="kagamiCb" id="kagamiSC" hidden></span><span class="kagamiCats" id="kagamiCats" aria-hidden="true"></span></div>' +
+    '<div class="kagamiStage" id="kagamiStage"><canvas id="kagamiCv" role="img" aria-label="暗い部屋の図（上から見た図）"></canvas>' +
       '<p class="kagamiQ" id="kagamiQ" hidden></p>' +
       '<div class="kagamiPanel" id="kagamiPanel" hidden></div></div>' +
     '<div class="kagamiInfo"><p class="kagamiMsg" id="kagamiMsg" role="status" aria-live="polite"></p></div>' +
@@ -26250,15 +26264,19 @@ const noise = (a, t, d, f1, f2, vol) => {
   s.connect(bp); bp.connect(gn); gn.connect(a.destination); s.start(t); s.stop(t + d + .02);
 };
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+let lastTick = 0;
 const sfx = (kind, n) => {
   if (muted()) return;
   try {
     const a = ac(); if (!a) return;
     const t = a.currentTime + .005;
-    if (kind === 'tick') tone(a, t, 1400, .03, 'square', .025);
+    if (kind === 'tick') { const now = performance.now(); if (now - lastTick < 45) return; lastTick = now; tone(a, t, 1500, .025, 'square', .02); }
     else if (kind === 'click') { noise(a, t, .04, 3000, 1500, .12); tone(a, t, 900, .05, 'square', .04, 500); }
+    else if (kind === 'grab') tone(a, t, 660, .06, 'sine', .06, 880);
+    else if (kind === 'drop') { noise(a, t, .05, 1800, 700, .12); tone(a, t, 520, .07, 'triangle', .07, 390); }
     else if (kind === 'beam') { tone(a, t, 600, .35, 'sine', .07, 2400); noise(a, t, .3, 1200, 6000, .05); }
-    else if (kind === 'hit') { [1046.5, 1568, 2093].forEach((f, i) => tone(a, t + i * .05, f, .14, 'triangle', .1)); tone(a, t + .16, 700, .22, 'sine', .08, 1100); tone(a, t + .3, 1100, .2, 'sine', .06, 650); }   // a bright chime, then a small "nya"
+    else if (kind === 'ping') { tone(a, t, 2093, .09, 'triangle', .07); tone(a, t + .03, 3136, .07, 'sine', .04); }
+    else if (kind === 'hit') { [1046.5, 1568, 2093].forEach((f, i) => tone(a, t + i * .05, f, .14, 'triangle', .1)); tone(a, t + .16, 700, .22, 'sine', .08, 1100); tone(a, t + .3, 1100, .2, 'sine', .06, 650); }
     else if (kind === 'ok') { const f = 523.25 * Math.pow(2, PENTA[Math.min(PENTA.length - 1, Math.max(0, (n || 1) - 1))] / 12); tone(a, t, f, .16, 'triangle', .15); tone(a, t + .05, f * 2, .12, 'sine', .05); }
     else if (kind === 'bad') { tone(a, t, 440, .16, 'sine', .13, 400); tone(a, t + .15, 330, .26, 'sine', .13, 300); }
     else if (kind === 'thud') { noise(a, t, .12, 400, 120, .3); tone(a, t, 120, .14, 'sine', .2, 60); }
@@ -26270,31 +26288,20 @@ const sfx = (kind, n) => {
 };
 const renderMute = () => { const m = muted(); $k('kagamiMu').innerHTML = m ? SPK_OFF : SPK_ON; $k('kagamiMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
 
-/* ---------- 色（明るい・暗い） ---------- */
-let COL = {};
-const readColors = () => {
-  const cs = getComputedStyle(document.documentElement);
-  const v = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
-  const dark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-  COL = dark ? {
-    dark, ink: v('--ink', '#f3f0e6'), sub: v('--sub', '#b3bbd2'), paper: v('--paper', '#252c44'), grid: 'rgba(243,240,230,.08)', grid2: 'rgba(243,240,230,.2)',
-    beam: '#ffe066', beamGlow: 'rgba(255,224,102,.55)', aim: 'rgba(255,224,102,.75)', mirror: '#9fd3ff', mirrorL: '#e7f5ff', hatch: 'rgba(200,220,255,.45)',
-    inc: '#ff922b', ref: '#74c0fc', surf: '#d0bfff', turn: '#8ce99a', normal: '#e9ecef', wall: '#a47148', wallL: '#d9a066',
-    torch: '#ced4da', torchD: '#868e96', tgt: '#ff6b81', tgtL: '#ffe3e8', gold: '#ffd54a', ok: '#5fd39a', no: '#ff7a63', star: '#ffd43b', starD: '#c99700'
-  } : {
-    dark, ink: v('--ink', '#18213a'), sub: v('--sub', '#5d6884'), paper: v('--paper', '#fffdf7'), grid: 'rgba(24,33,58,.06)', grid2: 'rgba(24,33,58,.16)',
-    beam: '#f5b400', beamGlow: 'rgba(255,196,0,.45)', aim: 'rgba(214,150,0,.8)', mirror: '#4c6ef5', mirrorL: '#dbe4ff', hatch: 'rgba(60,80,140,.4)',
-    inc: '#e8590c', ref: '#1971c2', surf: '#7048e8', turn: '#2b8a3e', normal: '#495057', wall: '#8d5a2b', wallL: '#c08552',
-    torch: '#495057', torchD: '#212529', tgt: '#e03151', tgtL: '#fff0f3', gold: '#c98a00', ok: '#1f9d61', no: '#d83a22', star: '#fcc419', starD: '#b07d00'
-  };
-  COL.font = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif';
+/* ---------- 色：部屋はいつも暗い（ねこの家）。字の色だけ画面に合わせる ---------- */
+const COL = {
+  room: '#141a2e', room2: '#0c1120', floor: 'rgba(255,255,255,.045)', ink: '#f4f1e8', sub: '#aab3cc', grid: 'rgba(255,255,255,.11)',
+  beam: '#ffe066', beamCore: '#fffbe6', glow: 'rgba(255,214,90,', gold: '#ffc83d', goldGlow: 'rgba(255,170,40,',
+  mirror: '#cfeaff', mirrorD: '#7fb6e6', handle: 'rgba(207,234,255,.28)', inc: '#ffa94d', ref: '#66d0ff', normal: 'rgba(255,255,255,.75)',
+  wall: '#6d4a2c', wallL: '#9a6c43', wallD: '#3d2918', torch: '#9aa3b5', torchD: '#4a5164', ok: '#5fd39a', no: '#ff7a63', sel: '#ffe066', cand: 'rgba(255,255,255,.6)',
+  tray: 'rgba(255,255,255,.07)', world: 'rgba(120,170,255,.07)', font: '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif'
 };
 
 /* ---------- 大きさ：図は 300×300 を形のまま（縦横同じ倍率）で置く。角度が見たとおりになるように ---------- */
 let W = 300, H = 300, DPR = 1, sc = 1, ox = 0, oy = 0, qh = 0;
 const fit = () => {
   qh = qEl.hidden ? 0 : qEl.offsetHeight;
-  const aw = W - 8, ah = H - qh - 8;
+  const aw = W - 6, ah = H - qh - 6;
   sc = Math.max(.3, Math.min(aw / PW, ah / PH));
   ox = (W - PW * sc) / 2; oy = qh + (H - qh - PH * sc) / 2;
 };
@@ -26313,378 +26320,358 @@ window.addEventListener('resize', () => { if (open) resize(); });
 /* ---------- 状態 ---------- */
 let open = false, raf = 0;
 let R = null;          // the round on screen (null = before a round)
-let finger = null;     // { id, x, y, x0, y0, a0, p0, moved }
+let finger = null;     // the finger on the picture
 let fx = [];           // words, rings, sparks, confetti
 let timers = [];
-let shakeT = 0, hidAt = 0;
+let shakeT = 0;
 const later = (f, ms) => { const r = R; const id = setTimeout(() => { timers = timers.filter(x => x !== id); if (R === r && open) f(); }, ms); timers.push(id); };
 const T = () => R && R.t;
-const running = () => R && (R.phase === 'play' || R.phase === 'fire');
-const playMs = now => R ? R.acc + (running() && R.runFrom ? now - R.runFrom : 0) : 0;
-const setPhase = ph => {   // the clock runs while playing or while the light flies; it stops while a reason is on screen
-  const now = performance.now();
-  if (R) { if (running() && R.runFrom) R.acc += now - R.runFrom; R.phase = ph; R.runFrom = running() ? now : 0; }
-};
-const secs = now => R ? Math.max(0, playMs(now) / 1000 + R.pen - R.bonus) : 0;
+const setPhase = ph => { if (R) R.phase = ph; };
 
 /* ---------- 描く道具 ---------- */
-const fz = k => Math.round(clamp(13 * sc * (k || 1), 12, 16 * (k || 1)));
+const fz = k => Math.round(clamp(13 * sc * (k || 1), 12, 17 * (k || 1)));
 const font = (px, w) => (w || 900) + ' ' + px + 'px ' + COL.font;
 const line = (a, b, col, w, dash) => { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); g.restore(); };
-const label = (txt, p, col, k, align) => {
+const label = (txt, p, col, k, align, bg) => {
   g.save(); g.font = font(fz(k || 1)); g.textAlign = align || 'center'; g.textBaseline = 'middle';
+  const w = g.measureText(txt).width, s = fz(k || 1);
   let x = X(p[0]), y = Y(p[1]);
-  const w = g.measureText(txt).width;
-  if ((align || 'center') === 'center') x = clamp(x, w / 2 + 4, W - w / 2 - 4); else if (align === 'left') x = clamp(x, 4, W - w - 4); else x = clamp(x, w + 4, W - 4);
-  y = clamp(y, qh + 10, H - 10);
-  g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = COL.paper; g.strokeText(txt, x, y); g.fillStyle = col; g.fillText(txt, x, y); g.restore();
-};
-// an arc between two directions a1 → a2 (degrees, maths) around P, the short way, with its label on the middle line
-const angArc = (P, a1, a2, r, col, txt, rl, k) => {
-  const d = n180(a2 - a1);
-  g.save(); g.strokeStyle = col; g.lineWidth = Math.max(2, 2.6 * sc); g.beginPath();
-  g.arc(X(P[0]), Y(P[1]), r * sc, -KG.rad(a1), -KG.rad(a1 + d), d > 0); g.stroke(); g.restore();
-  if (txt) {   // the words go out on the middle line; to the left of P they end there, to the right they start there. A small angle (under 18°): 9° off the first line, running away from it (two small angles on both sides do not overlap)
-    const s = d >= 0 ? 1 : -1, small = Math.abs(d) < 18, q = add(P, mul(dirv(a1 + (small ? s * 9 : d / 2)), rl || r + 22)), dx = q[0] - P[0], px = dirv(a1 + s * 90)[0];
-    label(txt, q, col, k, small && px < -.3 ? 'right' : small && px > .3 ? 'left' : Math.abs(dx) < 14 ? 'center' : dx < 0 ? 'right' : 'left');
-  }
-};
-const mirrorDraw = (m, now, glow) => {
-  const [a, b] = KG.ends(m);
-  if (m.wall) {   // a board: the light stops
-    g.save(); g.strokeStyle = COL.wall; g.lineWidth = 9 * sc; g.lineCap = 'round'; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke();
-    g.strokeStyle = COL.wallL; g.lineWidth = 2.5 * sc; g.beginPath(); g.moveTo(X(a[0]), Y(a[1]) - 2 * sc); g.lineTo(X(b[0]), Y(b[1]) - 2 * sc); g.stroke(); g.restore();
-    label('板', add(m.c, [0, -16]), COL.wall, .9); return;
-  }
-  const nb = mul(KG.front(m), -1), t = dirv(m.a);
-  // the back: short slanted lines
-  g.save(); g.strokeStyle = COL.hatch; g.lineWidth = 1.6; g.beginPath();
-  for (let s = -m.h + 4; s <= m.h - 2; s += 9) { const p = add(m.c, mul(t, s)), q = add(add(p, mul(nb, 9)), mul(t, -6)); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(q[0]), Y(q[1])); }
-  g.stroke();
-  g.strokeStyle = glow ? COL.gold : COL.mirror; g.lineWidth = 6 * sc; g.lineCap = 'round'; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke();
-  g.strokeStyle = COL.mirrorL; g.lineWidth = 1.6 * sc; g.beginPath();
-  const fo = mul(KG.front(m), 1.4); g.moveTo(X(a[0] + fo[0]), Y(a[1] + fo[1])); g.lineTo(X(b[0] + fo[0]), Y(b[1] + fo[1])); g.stroke(); g.restore();
-};
-const torchDraw = (S, d, on) => {   // the flashlight: a body with a lens at the front, pointing along d
-  const u = dirv(d), nrm = [-u[1], u[0]], L = 26, Wd = 8;
-  const back = add(S, mul(u, -L)), p = [add(back, mul(nrm, Wd * .8)), add(S, mul(nrm, Wd)), add(S, mul(nrm, -Wd)), add(back, mul(nrm, -Wd * .8))];
-  g.save();
-  if (on) { g.fillStyle = COL.beamGlow; g.beginPath(); g.arc(X(S[0]), Y(S[1]), 13 * sc, 0, 7); g.fill(); }
-  g.fillStyle = COL.torch; g.strokeStyle = COL.torchD; g.lineWidth = 1.5; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1]))); g.closePath(); g.fill(); g.stroke();
-  const h1 = add(S, mul(nrm, Wd + 2)), h2 = add(S, mul(nrm, -Wd - 2)), h3 = add(h2, mul(u, 5)), h4 = add(h1, mul(u, 5));
-  g.fillStyle = on ? COL.beam : COL.mirrorL; g.beginPath(); [h1, h2, h3, h4].forEach((q, i) => i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1]))); g.closePath(); g.fill(); g.stroke();
-  const sw = add(S, mul(u, -L * .55)); g.fillStyle = on ? COL.no : COL.torchD; g.beginPath(); g.arc(X(sw[0]), Y(sw[1]), 2.6 * sc, 0, 7); g.fill();
-  g.restore();
-};
-const pawDraw = (c, r, lit, rare, now, ghost) => {   // the target: rings with a paw print (not a cat)
-  const x = X(c[0]), y = Y(c[1]), rr = r * sc;
-  g.save();
-  if (ghost) g.globalAlpha = .45;
-  if (lit) { g.fillStyle = COL.beamGlow; g.beginPath(); g.arc(x, y, rr * 1.9, 0, 7); g.fill(); }
-  g.fillStyle = lit ? COL.beam : (rare ? '#fff3a8' : COL.tgtL); g.strokeStyle = rare ? COL.gold : COL.tgt; g.lineWidth = Math.max(2, 2.4 * sc);
-  if (ghost) g.setLineDash([4, 3]);
-  g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); g.stroke(); g.setLineDash([]);
-  g.fillStyle = rare ? COL.gold : COL.tgt;
-  g.beginPath(); g.ellipse(x, y + rr * .22, rr * .36, rr * .28, 0, 0, 7); g.fill();
-  [[-.52, -.12], [-.2, -.46], [.2, -.46], [.52, -.12]].forEach(([dx, dy]) => { g.beginPath(); g.ellipse(x + dx * rr, y + dy * rr, rr * .14, rr * .18, dx * .5, 0, 7); g.fill(); });
-  if (rare && !reducedMo()) {   // a few little stars going round, flat so they stay near the ring
-    const t = now / 650;
-    g.fillStyle = COL.gold;
-    for (let i = 0; i < 4; i++) { const a = t + i * Math.PI / 2; star4(x + Math.cos(a) * rr * 1.45, y + Math.sin(a) * rr * .9, 3.2 * sc); }
-  } else if (rare) { g.fillStyle = COL.gold; star4(x + rr * 1.4, y - rr * .5, 3.2 * sc); star4(x - rr * 1.4, y + rr * .4, 3 * sc); }
-  g.restore();
+  const lx = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
+  const dx = clamp(lx, 4, W - w - 4) - lx; x += dx; y = clamp(y, qh + s * .7, H - s * .7);
+  g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = bg || 'rgba(12,17,32,.85)'; g.strokeText(txt, x, y);
+  g.fillStyle = col; g.fillText(txt, x, y); g.restore();
 };
 const star4 = (x, y, s) => { g.beginPath(); g.moveTo(x, y - s); g.quadraticCurveTo(x, y, x + s, y); g.quadraticCurveTo(x, y, x, y + s); g.quadraticCurveTo(x, y, x - s, y); g.quadraticCurveTo(x, y, x, y - s); g.fill(); };
-const starDraw = (p, r, col, alpha, dash) => {   // the thing in front of the mirror (and its image): a five-pointed star
-  g.save(); g.globalAlpha = alpha == null ? 1 : alpha; g.beginPath();
-  for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = (i % 2 ? .45 : 1) * r * sc; const x = X(p[0]) + Math.cos(a) * rr, y = Y(p[1]) - Math.sin(a) * rr; i ? g.lineTo(x, y) : g.moveTo(x, y); }
-  g.closePath();
-  if (dash) { g.setLineDash([4, 3]); g.strokeStyle = col; g.lineWidth = 2; g.stroke(); }
-  else { g.fillStyle = col; g.fill(); g.strokeStyle = COL.starD; g.lineWidth = 1.5; g.stroke(); }
+const roomDraw = () => {
+  const x0 = X(0), y0 = Y(PH), w = PW * sc, h = PH * sc;
+  const gr = g.createRadialGradient(x0 + w / 2, y0 + h * .45, w * .1, x0 + w / 2, y0 + h / 2, w * .75);
+  gr.addColorStop(0, COL.room); gr.addColorStop(1, COL.room2);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.save(); g.strokeStyle = COL.floor; g.lineWidth = 1;   // floor boards
+  for (let y = 0; y <= PH; y += 30) { g.beginPath(); g.moveTo(X(0), Y(y)); g.lineTo(X(PW), Y(y)); g.stroke(); }
   g.restore();
 };
-const gridDraw = (strong) => {
-  g.save(); g.strokeStyle = strong ? COL.grid2 : COL.grid; g.lineWidth = 1; g.beginPath();
-  for (let v = 10; v < PW; v += 20) { g.moveTo(X(v), Y(0)); g.lineTo(X(v), Y(PH)); g.moveTo(X(0), Y(v)); g.lineTo(X(PW), Y(v)); }
+const wallDraw = w => {
+  const x = X(w.x0), y = Y(w.y1), ww = (w.x1 - w.x0) * sc, hh = (w.y1 - w.y0) * sc;
+  g.save(); g.fillStyle = COL.wall; g.fillRect(x, y, ww, hh);
+  g.strokeStyle = COL.wallD; g.lineWidth = 1;
+  const b = 10 * sc;
+  for (let yy = y + b, k = 0; yy < y + hh; yy += b, k++) { g.beginPath(); g.moveTo(x, yy); g.lineTo(x + ww, yy); g.stroke(); }
+  g.strokeStyle = COL.wallL; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, ww - 2, hh - 2); g.restore();
+};
+const mirrorDraw = (m, grab, glow) => {
+  const [a, b] = KG.ends(m);
+  g.save(); g.lineCap = 'round';
+  if (grab) { g.strokeStyle = COL.handle; g.lineWidth = 16 * sc; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); }
+  if (glow) { g.shadowColor = COL.mirror; g.shadowBlur = 12; }
+  g.strokeStyle = COL.mirrorD; g.lineWidth = 7 * sc; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke();
+  g.shadowBlur = 0; g.strokeStyle = COL.mirror; g.lineWidth = 3.2 * sc; g.stroke();
+  g.strokeStyle = '#fff'; g.lineWidth = 1.2 * sc; g.globalAlpha = .9; g.stroke();
+  g.restore();
+  if (grab) for (const p of [a, b]) { g.save(); g.fillStyle = 'rgba(207,234,255,.85)'; g.strokeStyle = 'rgba(12,17,32,.7)'; g.lineWidth = 2; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 5.5 * sc, 0, 7); g.fill(); g.stroke(); g.restore(); }
+};
+const torchDraw = (S, d, on) => {   // the flashlight: a body with a lens at the front, pointing along d
+  const u = dirv(d), nr = [-u[1], u[0]], L = 26, Wd = 8;
+  const back = add(S, mul(u, -L)), p = [add(back, mul(nr, Wd * .8)), add(S, mul(nr, Wd)), add(S, mul(nr, -Wd)), add(back, mul(nr, -Wd * .8))];
+  g.save(); g.fillStyle = COL.torch; g.strokeStyle = COL.torchD; g.lineWidth = 2;
+  g.beginPath(); p.forEach((q, i) => i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1]))); g.closePath(); g.fill(); g.stroke();
+  const l1 = add(S, mul(nr, Wd + 1.5)), l2 = add(S, mul(nr, -Wd - 1.5));
+  g.strokeStyle = on ? COL.beam : '#d9dde6'; g.lineWidth = 4 * sc; g.lineCap = 'round'; g.beginPath(); g.moveTo(X(l1[0]), Y(l1[1])); g.lineTo(X(l2[0]), Y(l2[1])); g.stroke();
+  g.restore();
+};
+const railDraw = c => { line([c.x, c.lo], [c.x, c.hi], 'rgba(255,255,255,.22)', 4 * sc, [2, 7]); };
+const catDraw = (c, lit, opt) => {
+  opt = opt || {};
+  const now = performance.now(), x = X(c.c[0]), y = Y(c.c[1]);
+  let r = c.r * sc;
+  if (lit && opt.t0 && !reducedMo()) { const u = clamp((now - opt.t0) / 420, 0, 1); r *= 1 + .28 * Math.sin(Math.PI * u); }
+  g.save();
+  if (lit) { const gr = g.createRadialGradient(x, y, r * .6, x, y, r * 2.4); gr.addColorStop(0, 'rgba(255,220,120,.55)'); gr.addColorStop(1, 'rgba(255,220,120,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.4, 0, 7); g.fill(); }
+  g.globalAlpha = opt.alpha == null ? 1 : opt.alpha;
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.save(); g.clip();
+  const im = IMG[c.k];
+  if (im && im.complete && im.naturalWidth) g.drawImage(im, x - r, y - r, 2 * r, 2 * r); else { g.fillStyle = '#b89a7a'; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  if (!lit) { g.fillStyle = 'rgba(8,12,26,' + (opt.dim == null ? .72 : opt.dim) + ')'; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  g.restore();
+  g.lineWidth = lit ? 3 : 2; g.strokeStyle = opt.ring || (lit ? COL.beam : 'rgba(255,255,255,.3)'); if (opt.dash) g.setLineDash([4, 4]);
+  g.beginPath(); g.arc(x, y, r + 1.5, 0, 7); g.stroke(); g.setLineDash([]);
+  if (opt.rare) { g.fillStyle = COL.gold; for (let i = 0; i < 4; i++) { const a = now / 700 + i * Math.PI / 2; star4(x + Math.cos(a) * (r + 7), y + Math.sin(a) * (r + 7), 3.2); } }
+  g.restore();
+};
+// the light: a wide soft glow that lights the room, then the bright core
+const beamDraw = (segs, alpha, gold) => {
+  if (!segs || !segs.length) return;
+  const path = () => { g.beginPath(); g.moveTo(X(segs[0][0][0]), Y(segs[0][0][1])); for (const s of segs) g.lineTo(X(s[1][0]), Y(s[1][1])); };
+  const gl = gold ? COL.goldGlow : COL.glow, a = alpha == null ? 1 : alpha;
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.globalCompositeOperation = 'lighter';
+  path(); g.strokeStyle = gl + (.07 * a) + ')'; g.lineWidth = 34 * sc; g.stroke();
+  g.strokeStyle = gl + (.16 * a) + ')'; g.lineWidth = 14 * sc; g.stroke();
+  g.globalCompositeOperation = 'source-over';
+  g.globalAlpha = a; g.strokeStyle = gold ? COL.gold : COL.beam; g.lineWidth = 4 * sc; g.stroke();
+  g.strokeStyle = COL.beamCore; g.lineWidth = 1.6 * sc; g.stroke();
+  g.restore();
+};
+const segsLen = segs => segs.reduce((L, s) => L + dist(s[0], s[1]), 0);
+const segsCut = (segs, len) => {   // the part of the light from the start, len long
+  const out = []; let L = 0;
+  for (const s of segs) { const d = dist(s[0], s[1]); if (L + d <= len) { out.push(s); L += d; } else { const u = Math.max(0, len - L) / d; out.push([s[0], add(s[0], mul(sub(s[1], s[0]), u))]); break; } }
+  return out;
+};
+const normalDraw = (P, n, len, txt) => {
+  line(add(P, mul(n, -6)), add(P, mul(n, len || 70)), COL.normal, 2, [5, 5]);
+  if (txt) label(txt, add(P, mul(n, (len || 70) + 12)), COL.normal, .82);
+};
+// the fans of the angle of incidence (orange) and reflection (blue), measured from the dashed line
+const fanDraw = (h, alpha, nums) => {
+  const P = h.P, n = h.n, r = 30;
+  const aN = angOf(n), aI = angOf(mul(h.uin, -1)), aO = angOf(h.uout);
+  const fan = (a1, a2, col, val) => {
+    let d = n180(a2 - a1); const st0 = a1;
+    g.save(); g.globalAlpha = alpha; g.fillStyle = col; g.globalAlpha = alpha * .38;
+    g.beginPath(); g.moveTo(X(P[0]), Y(P[1]));
+    for (let k = 0; k <= 16; k++) { const a = st0 + d * k / 16, q = add(P, mul(dirv(a), r)); g.lineTo(X(q[0]), Y(q[1])); }
+    g.closePath(); g.fill(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath();
+    for (let k = 0; k <= 16; k++) { const a = st0 + d * k / 16, q = add(P, mul(dirv(a), r)); k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }
+    g.stroke(); g.restore();
+    if (nums) { g.save(); g.globalAlpha = alpha; label(Math.round(val) + '°', add(P, mul(dirv(st0 + d / 2), r + 14)), col, .95); g.restore(); }
+  };
+  g.save(); g.globalAlpha = alpha; normalDraw(P, n, 46); g.restore();
+  fan(aN, aI, COL.inc, h.inc); fan(aN, aO, COL.ref, h.ref);
+};
+const arcLabel = (c, a1, a2, r, col, txt, inside) => {   // an angle arc with words (only in the answer)
+  const d = n180(a2 - a1);
+  g.save(); g.strokeStyle = col; g.lineWidth = 3; g.beginPath();
+  for (let k = 0; k <= 24; k++) { const a = a1 + d * k / 24, q = add(c, mul(dirv(a), r)); k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }
   g.stroke(); g.restore();
+  label(txt, add(c, mul(dirv(a1 + d / 2), r + (inside ? -18 : 16))), col, .9);
 };
-// the light: a glowing line along the parts of the way (len: how far it has gone, for the flying light)
-const beamDraw = (segs, len, cut, gold) => {
-  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
-  let left = len == null ? Infinity : len;
-  const pts = [];
-  for (let k = 0; k < segs.length && left > 0; k++) {
-    let [a, b] = segs[k];
-    if (cut && cut.k === k) b = cut.at;
-    const L = dist(a, b);
-    if (L > left) b = add(a, mul(sub(b, a), left / L));
-    if (!pts.length) pts.push(a); pts.push(b);
-    left -= L;
-    if (cut && cut.k === k) break;
-  }
-  const path = () => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); };
-  g.strokeStyle = COL.beamGlow; g.lineWidth = (gold ? 13 : 10) * sc; path(); g.stroke();
-  g.strokeStyle = gold ? '#ffd000' : COL.beam; g.lineWidth = (gold ? 5 : 4) * sc; path(); g.stroke();
-  g.strokeStyle = '#fffbe6'; g.lineWidth = 1.4 * sc; path(); g.stroke();
-  // little arrows on each part, so the way the light goes can be seen
-  g.fillStyle = gold ? '#b37a00' : COL.aim;
-  for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], L = dist(a, b); if (L < 40) continue; const m = add(a, mul(sub(b, a), .55)), u = mul(sub(b, a), 1 / L), nn = [-u[1], u[0]]; const tip = add(m, mul(u, 6)), l = add(add(m, mul(u, -4)), mul(nn, 5)), r = add(add(m, mul(u, -4)), mul(nn, -5)); g.beginPath(); g.moveTo(X(tip[0]), Y(tip[1])); g.lineTo(X(l[0]), Y(l[1])); g.lineTo(X(r[0]), Y(r[1])); g.closePath(); g.fill(); }
+const handDraw = (p, alpha, press) => {   // a see-through finger (the demo), its tip at p
+  const x = X(p[0]), y = Y(p[1]);
+  g.save(); g.translate(x, y); g.rotate(-.45); g.scale(press ? .92 : 1, press ? .92 : 1); g.globalAlpha = alpha;
+  g.fillStyle = '#fff'; g.strokeStyle = 'rgba(10,18,54,.55)'; g.lineWidth = 2;
+  const rr = (x0, y0, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x0, y0, w, h, r); else g.rect(x0, y0, w, h); g.fill(); g.stroke(); };
+  rr(-20, 34, 46, 46, 16); rr(-11, -4, 22, 54, 11);
   g.restore();
-  return pts;
+  g.save(); g.globalAlpha = alpha * .9; g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, (press ? 14 : 10), 0, 7); g.stroke(); g.restore();
 };
-const segsLen = (segs, cut) => { let L = 0; for (let k = 0; k < segs.length; k++) { const b = cut && cut.k === k ? cut.at : segs[k][1]; L += dist(segs[k][0], b); if (cut && cut.k === k) break; } return L; };
-const normalDraw = (P, m, len, txt) => {   // txt === 'later': the words are given back, to be written over the light
-  const n = KG.front(m), q = add(P, mul(n, len || 112));
-  line(add(P, mul(n, -10)), q, COL.normal, Math.max(1.6, 1.8 * sc), [6 * sc, 5 * sc]);
-  if (txt === 'later') return add(q, mul(n, 9));
-  if (txt !== false) label(WD.normal, add(q, mul(n, 9)), COL.normal, .85);
-  return null;
+const arrowDraw = (a, b) => {   // a fat arrow (the still demo)
+  g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(10,18,54,.6)'; g.lineWidth = 10; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke();
+  g.strokeStyle = COL.sel; g.lineWidth = 5; g.stroke();
+  const u = sub(b, a), L = Math.hypot(u[0], u[1]), d = mul(u, 1 / L), n = [-d[1], d[0]], t1 = add(b, add(mul(d, -11), mul(n, 7))), t2 = add(b, add(mul(d, -11), mul(n, -7)));
+  g.fillStyle = COL.sel; g.beginPath(); g.moveTo(X(b[0]), Y(b[1])); g.lineTo(X(t1[0]), Y(t1[1])); g.lineTo(X(t2[0]), Y(t2[1])); g.closePath(); g.fill(); g.restore();
 };
-const protDraw = (P, m) => {   // a protractor measured from the line square to the mirror: 0° on the line, 90° along the mirror
-  const base = m.a + 90, r = 92;
-  g.save(); g.strokeStyle = COL.grid2; g.lineWidth = 1.2; g.beginPath(); g.arc(X(P[0]), Y(P[1]), r * sc, -KG.rad(base + 90), -KG.rad(base - 90), false); g.stroke();
-  for (let a = -90; a <= 90; a += 10) {
-    const u = dirv(base + a), p1 = add(P, mul(u, r)), p2 = add(P, mul(u, r - (a % 30 ? 5 : 9)));
-    g.beginPath(); g.moveTo(X(p1[0]), Y(p1[1])); g.lineTo(X(p2[0]), Y(p2[1])); g.stroke();
-  }
-  g.restore();
-  for (const a of [-60, -30, 30, 60]) label(Math.abs(a) + '°', add(P, mul(dirv(base + a), r - 17)), COL.sub, .78);
+const eyeDraw = p => {   // the one who looks (an eye)
+  const x = X(p[0]), y = Y(p[1]), s = 11 * sc;
+  g.save(); g.fillStyle = '#f7f3ea'; g.strokeStyle = '#2b3350'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(x - s * 1.4, y); g.quadraticCurveTo(x, y - s * 1.2, x + s * 1.4, y); g.quadraticCurveTo(x, y + s * 1.2, x - s * 1.4, y); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#3b6fd8'; g.beginPath(); g.arc(x, y, s * .55, 0, 7); g.fill(); g.fillStyle = '#10142a'; g.beginPath(); g.arc(x, y, s * .26, 0, 7); g.fill();
+  g.restore(); label('見る人', [p[0], p[1] - 22], COL.sub, .8);
 };
 
-/* ---------- 図の中の場所 ---------- */
-const curRun = () => { const t = T(); return t && (t.kind === 'arc' || t.kind === 'rot' || t.kind === 'dir' || t.kind === 'ret') ? KG.run(t) : null; };
-const targetsOf = t => t.targets || (t.target ? [t.target] : []);
-const litNow = (t, tr) => targetsOf(t).map(tg => KG.hitAt(tr, tg, t.need == null ? 1 : t.need));
-
-/* ---------- 1つのお題を描く ---------- */
+/* ---------- 部屋ごとの絵 ---------- */
+const ctlVals = (t, now) => {   // the poses on screen (the demo and the turn move them for a while)
+  const v = t.ctl.map(c => c.v);
+  if (R.demo && R.demo.ci != null && t.ctl[R.demo.ci] && t.ctl[R.demo.ci].k !== 'cat') v[R.demo.ci] = demoPose(now);
+  if (R.anim && R.anim.k === 'turn') { const u = ease(clamp((now - R.anim.t0) / R.anim.dur, 0, 1)); v[0] = R.anim.from + (R.anim.to - R.anim.from) * u; }
+  if (R.turned != null) v[0] = R.turned;
+  return v;
+};
+const liveOn = t => !!(t.live || R.helped);
+const showNormal = t => !t.test && (t.st === 1 || t.st === 4 || R.helped);
 const drawAim = (t, now) => {
-  const tr = KG.run(t), m = tr.mirrors[t.mi || 0], P = t.P || null;
-  const firedNow = !!(R.fired && R.fired.pose === t.pose), liveOn = !!t.live || t.kind === 'ret';
-  const showOut = liveOn || firedNow;
-  if (t.kind === 'dir' || t.show.image) gridDraw(false);
-  tr.mirrors.forEach(mm => mirrorDraw(mm, now, R.fever));
-  // the old place of a turned mirror, and its light
-  let oldOut = null;
-  if (t.kind === 'rot') {
-    const m0 = KG.mirror(t.P[0], t.P[1], t.a0, t.h), o = KG.trace(t.S, t.d, [m0], 1);
-    oldOut = angOf(o.hits[0].uout);
-    if (t.show.old) { const [a, b] = KG.ends(m0); line(a, b, COL.sub, 2, [3, 4]); line(t.P, add(t.P, mul(dirv(oldOut), 128)), COL.sub, 2, [5, 5]); }
+  const vals = ctlVals(t, now), s = KG.sceneOf(t, vals), tr = KG.trace(s.S, s.d, s);
+  for (const w of s.walls) wallDraw(w);
+  if (t.arc) {   // stage 4: the wall where the light lands, and where it was at the start
+    g.save(); g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 2; g.setLineDash([3, 6]); g.beginPath();
+    for (let a = 8; a <= 172; a += 2) { const q = add(t.arc.c, mul(dirv(a), t.arc.r)); a === 8 ? g.moveTo(X(q[0]), Y(q[1])) : g.lineTo(X(q[0]), Y(q[1])); }
+    g.stroke(); g.restore();
+    const p0 = add(t.arc.c, mul(dirv(t.arc.ph0), t.arc.r));
+    g.save(); g.fillStyle = 'rgba(255,224,102,.55)'; g.beginPath(); g.arc(X(p0[0]), Y(p0[1]), 4.5 * sc, 0, 7); g.fill(); g.restore();
+    label('はじめ', add(p0, mul(dirv(t.arc.ph0), 16)), COL.sub, .78);
   }
-  if (t.show.prot && P) protDraw(P, m);
-  const nWords = [];   // the name of the dashed line goes on top of the light (so the light never hides it)
-  if (t.show.normal || (t.surfOnly && firedNow)) for (const h of tr.hits) if (!h.stop && (showOut || h === tr.hits[0])) { const q = normalDraw(h.P, tr.mirrors[h.i], tr.mirrors.length > 1 ? 70 : t.kind === 'rot' ? 80 : 112, tr.mirrors.length > 1 ? false : 'later'); if (q) nWords.push(q); }
-  // targets and the image of the target (stage 5)
-  const lit = litNow(t, tr);
-  targetsOf(t).forEach((tg, i) => {
-    if (tg.img) { const im = KG.imgOf(tg.c, t.mirrors[0]); pawDraw(im, tg.r, false, false, now, true); label('像', add(im, [0, -tg.r - 10]), COL.sub, .85); }
-    pawDraw(tg.c, tg.r, (showOut && lit[i]) || (R.lit && R.lit[i]), R.rare, now);
-    if (tg.label) label(tg.label, add(tg.c, [0, tg.r + 12]), COL.ref, .9);
+  if (t.ctl.some(c => c.k === 'rail')) railDraw(t.ctl.find(c => c.k === 'rail'));
+  // which light to show
+  let segs = null, alpha = 1;
+  const playing = R.phase === 'play';
+  if (liveOn(t) || t.pre === 'full' || R.phase === 'won' || R.phase === 'review') segs = tr.segs;
+  else if (R.anim && R.anim.k === 'beam') segs = segsCut(R.anim.segs, segsLen(R.anim.segs) * clamp((now - R.anim.t0) / R.anim.dur, 0, 1));
+  else if (playing && R.shot) { segs = R.shot; alpha = .45; }
+  else segs = tr.segs.slice(0, 1);
+  if (R.anim && R.anim.k === 'turn') segs = tr.segs;
+  const lit = R.lit || [];
+  s.cats.forEach((c, i) => {
+    const isSel = t.kind === 'pick' && R.sel === i;
+    catDraw(c, !!lit[i], { t0: R.litAt && R.litAt[i], rare: R.rare && (t.kind === 'pick' ? t.cand[i].ok : i === 0) && !lit[i], ring: isSel ? COL.sel : (t.kind === 'pick' && R.phase === 'review' && t.cand[i].ok ? COL.ok : null), dim: t.kind === 'pick' ? .6 : .72 });
+    if (isSel && !lit[i]) label('よそう', add(c.c, [0, c.r + 12]), COL.sel, .78);
+    if (t.kind === 'pick' && R.phase === 'review' && R.sel === i && !t.cand[i].ok) { g.save(); g.strokeStyle = COL.no; g.lineWidth = 3; const x = X(c.c[0]), y = Y(c.c[1]), q = c.r * sc * .7; g.beginPath(); g.moveTo(x - q, y - q); g.lineTo(x + q, y + q); g.moveTo(x + q, y - q); g.lineTo(x - q, y + q); g.stroke(); g.restore(); }
   });
-  if (t.show.goal != null) angArc(t.P, oldOut, oldOut + t.show.goal, 64, COL.turn, '', 0);   // the way the light should turn (stage 3; how far is in the words on top)
-  // the light
-  const gold = R.fever;
-  if (showOut) {
-    const cut = lit.find(x => x) || null;
-    const fl = R.fly && R.fly.pose === t.pose ? R.fly : null;
-    const L = fl ? segsLen(tr.segs, cut) * clamp((now - fl.t0) / fl.dur, 0, 1) : null;
-    beamDraw(tr.segs, L, cut, gold);
-  } else {
-    // before the light is on: a dotted line to where it will hit the mirror
-    const s0 = tr.segs[0];
-    line(s0[0], s0[1], COL.aim, 2.2, [2, 6]);
-    // help: through the mirror to the image (stage 5), or the way the light will go on (a dashed line)
-    if (t.kind === 'dir' && R.help2 && tr.hits[0] && !tr.hits[0].stop) line(s0[1], add(s0[1], mul(dirv(t.pose), 200)), COL.sub, 1.8, [6, 5]);
-    else if (R.helped && t.kind !== 'dir') for (let k = 1; k < tr.segs.length; k++) { const [a, b] = tr.segs[k], L = dist(a, b); line(a, L > 170 ? add(a, mul(sub(b, a), 170 / L)) : b, COL.sub, 2, [6, 5]); }
+  beamDraw(segs, alpha, R.fever);
+  const canGrab = playing && !R.demo;
+  s.mirrors.forEach((m, i) => mirrorDraw(m, canGrab && t.ctl.some(c => c.k === 'rot' && c.m.includes(i)), false));
+  if (t.corner) { const V = t.corner; g.save(); g.fillStyle = 'rgba(207,234,255,.9)'; g.beginPath(); g.arc(X(V[0]), Y(V[1]), 3 * sc, 0, 7); g.fill(); g.restore(); }
+  torchDraw(s.S, s.d, true);
+  // the dashed line square to the mirror at the first bounce (the place the light meets the mirror)
+  if (showNormal(t) && tr.hits.length && (playing || R.anim)) {
+    const h = tr.hits[0]; normalDraw(h.P, h.n, 64, !st.dm2.nl && t.id === '1a' ? WD.normal : '');
+  } else if (showNormal(t) && !tr.hits.length && t.aim && (playing || R.anim) && s.mirrors[0]) {
+    const m = s.mirrors[0]; let n = KG.nrm(m); if (dot(n, sub(s.S, m.c)) < 0) n = mul(n, -1); normalDraw(m.c, n, 64);
   }
-  nWords.forEach(q => label(WD.normal, q, COL.normal, .85));
-  // angles
-  const h0 = tr.hits[0];
-  if (h0 && !h0.stop && (t.kind === 'arc' || t.kind === 'ret')) {
-    const mm = tr.mirrors[h0.i], base = mm.a + 90, inA = angOf(mul(h0.uin, -1)), outA = angOf(h0.uout);
-    const two = tr.mirrors.length > 1;
-    if (t.show.inc || (t.surfOnly && firedNow)) angArc(h0.P, base, inA, 30, COL.inc, two ? Math.round(h0.inc) + '°' : WD.inc + Math.round(h0.inc) + '°', two ? 46 : 66);   // two mirrors: only the number by each arc (the words go to the corner)
-    if (!two && (t.show.ref ? showOut : firedNow)) angArc(h0.P, base, outA, 30, COL.ref, WD.ref + Math.round(h0.ref) + '°', 66);
-    if (t.show.surf) {
-      const sa = Math.abs(n180(inA - mm.a)) <= 90 ? mm.a : mm.a + 180;   // the half of the mirror line on the side the light comes from
-      angArc(h0.P, sa, inA, 44, COL.surf, Math.round(90 - h0.inc) + '°', 58, .9);
-    }
-    if (two && tr.hits[1] && !tr.hits[1].stop) {
-      const h1 = tr.hits[1], m1 = tr.mirrors[h1.i], b1 = m1.a + 90;
-      if (t.show.inc) { angArc(h1.P, b1, angOf(mul(h1.uin, -1)), 26, COL.inc, Math.round(h1.inc) + '°', 42); hud(['1枚目の' + WD.inc + Math.round(h0.inc) + '°', '2枚目の' + WD.inc + Math.round(h1.inc) + '°']); }
-    } else if (two && t.show.inc) hud(['1枚目の' + WD.inc + Math.round(h0.inc) + '°']);
-    if (two && t.kind === 'ret' && tr.hits[1] && !tr.hits[1].stop) {   // the same marks on the light going in and the light coming back: parallel
-      const sIn = tr.segs[0], sOut = tr.segs[2];
-      if (sOut) { chevrons(sIn[0], sIn[1], .5); chevrons(sOut[0], add(sOut[0], mul(sub(sOut[1], sOut[0]), 140 / dist(sOut[0], sOut[1]))), .5); }
-    }
+  if (t.ts && (playing || R.phase === 'anim')) {   // stage 1 room 5: the angle between the light and the mirror surface (given in the question)
+    const m = s.mirrors[0], P = m.c, a1 = angOf(sub(s.S, P)), a2 = a1 < 90 ? 0 : 180;
+    arcLabel(P, a2, a1, 40, COL.inc, '鏡の面と' + t.ts + '°');
   }
-  if (t.kind === 'rot' && t.show.turn) {
-    const hh = tr.hits[0];
-    if (hh && !hh.stop) {
-      angArc(t.P, t.a0, t.a0 + t.pose, 48, COL.turn, '', 0);
-      hud([WD.turn + Math.abs(t.pose) + '°', showOut ? WD.turned + Math.abs(2 * t.pose) + '°' : '']);
-      if (showOut && t.pose) angArc(t.P, oldOut, angOf(hh.uout), 104, COL.turn, Math.abs(2 * t.pose) + '°', 84, .85);
-    }
+  // fans: a moment after each bounce (with the numbers: this is the answer)
+  if (R.flash) {
+    const u = (now - R.flash.t0) / R.flash.dur;
+    if (u >= 1) R.flash = null;
+    else { const a = u < .8 ? 1 : (1 - u) / .2; for (const h of R.flash.hits) fanDraw(h, a, R.flash.nums); }
   }
-  if (t.kind === 'arc' && t.show.surf && !t.show.inc) hud([WD.surf + (h0 && !h0.stop ? Math.round(90 - h0.inc) : '') + '°']);
-  torchDraw(tr.S, tr.d, showOut);
+  if (R.turnArc && (R.phase === 'won' || R.phase === 'review' || R.phase === 'play')) {   // stage 4: how far the mirror and the light turned
+    const A = R.turnArc, M = t.aim;
+    const far = t.S[0] > M[0] ? 180 : 0;   // the mirror's end away from the flashlight (the angle fans stay near the dashed line)
+    arcLabel(M, far, far + A.m, t.mirrors[0].h + 8, COL.ref, '鏡' + Math.abs(Math.round(A.m)) + '°');
+    arcLabel(M, A.l0, A.l1, t.arc.r - 22, COL.sel, '光' + Math.abs(Math.round(n180(A.l1 - A.l0))) + '°', true);
+  }
+  if (R.demo && R.demo.ci != null) drawDemoHand(t, s, now);
 };
-const hud = lines => { let y = 0; for (const s of lines) if (s) { label(s, [6, PH - 10 - y], COL.ink, .9, 'left'); y += 18; } };
-const chevrons = (a, b, u) => {   // two small ">" marks pointing the way the light goes
-  const m = add(a, mul(sub(b, a), u)), L = dist(a, b), d = mul(sub(b, a), 1 / L), n = [-d[1], d[0]];
-  g.save(); g.strokeStyle = COL.ink; g.lineWidth = 2; g.lineCap = 'round';
-  for (const k of [-4, 4]) { const c = add(m, mul(d, k)); const p1 = add(add(c, mul(d, -4)), mul(n, 5)), p2 = add(add(c, mul(d, -4)), mul(n, -5)); g.beginPath(); g.moveTo(X(p1[0]), Y(p1[1])); g.lineTo(X(c[0]), Y(c[1])); g.lineTo(X(p2[0]), Y(p2[1])); g.stroke(); }
+const drawGrid = (t, now) => {
+  const gp = R.gp, x0 = G.x0, y0 = G.y0, cs = G.c;
+  g.save(); g.strokeStyle = COL.grid; g.lineWidth = 1;
+  for (let c = 0; c <= G.cols; c++) { g.beginPath(); g.moveTo(X(x0 + c * cs), Y(y0)); g.lineTo(X(x0 + c * cs), Y(y0 + G.rows * cs)); g.stroke(); }
+  for (let r = 0; r <= G.rows; r++) { g.beginPath(); g.moveTo(X(x0), Y(y0 + r * cs)); g.lineTo(X(x0 + G.cols * cs), Y(y0 + r * cs)); g.stroke(); }
   g.restore();
-};
-// the figures of the questions (pick / num): drawn from the numbers of the question; "shown" adds the answer
-const figure = (t, now) => {
-  const shown = R.phase === 'review' || R.phase === 'won', P = [150, 70];
-  const m0 = KG.mirror(150, 70, 0, 120);
-  const ray = (from, len, col) => line(P, add(P, mul(dirv(from), len)), col || COL.beam, 3.5);
-  const arrowRay = (a, b) => beamDraw([[a, b]], null, null, false);
-  if (t.fig === 'rays' || t.fig === 'arcs') {
-    const f = KG.pickFig(t), m = t.mirrors[0], Pp = t.P;
-    mirrorDraw(m, now);
-    normalDraw(Pp, m, 112, t.bare ? false : undefined);
-    arrowRay(add(Pp, mul(dirv(f.inAng), 150)), Pp);
-    if (t.fig === 'rays') {
-      angArc(Pp, f.base, f.inAng, 30, COL.inc, WD.inc + t.inc + '°', 62);
-      t.perm.forEach((ci, k) => {
-        const c = f.cand[ci], end = add(Pp, mul(dirv(c.a), c.a === f.inAng + 180 ? 60 : 125));
-        const good = shown && c.ok, gone = R.no && R.no.includes(k);
-        line(Pp, end, good ? COL.ok : (gone ? COL.grid2 : COL.sub), good ? 4 : 2.4, good ? null : [7, 5]);
-        label(LETTER[k], add(Pp, mul(dirv(c.a), c.a === f.inAng + 180 ? 72 : 138)), good ? COL.ok : COL.ink, 1.1);
-      });
-      if (shown) angArc(Pp, f.base, f.outAng, 30, COL.ref, WD.ref + t.inc + '°', 62);
-    } else {
-      arrowRay(Pp, add(Pp, mul(dirv(f.outAng), 150)));
-      const s = t.side, surfIn = m.a + (s > 0 ? 180 : 0), surfOut = m.a + (s > 0 ? 0 : 180);
-      const arcs = { inc: [f.base, f.inAng, 34, 70], ref: [f.base, f.outAng, 34, 70], sIn: [surfIn, f.inAng, 50, 82], sOut: [surfOut, f.outAng, 50, 82] };
-      t.perm.forEach((ci, k) => {
-        const c = f.cand[ci], A = arcs[c.k], good = shown && c.ok;
-        angArc(Pp, A[0], A[1], A[2], good ? COL.ok : (shown ? COL.grid2 : COL.ink), LETTER[k], A[3], 1.1);   // one colour before the answer: the colours must not tell
-      });
-      if (shown) label(WD.ref + EQ + WD.inc, [150, 260], COL.ok, 1);
-    }
-    return;
+  for (const w of t.walls) { const p = KG.cellC(w[0], w[1]); wallDraw({ x0: p[0] - cs / 2 + 2, y0: p[1] - cs / 2 + 2, x1: p[0] + cs / 2 - 2, y1: p[1] + cs / 2 - 2 }); }
+  // the tray
+  g.save(); g.fillStyle = COL.tray; const tx = X(30), ty = Y(60), tw = 240 * sc, th = 52 * sc;
+  g.beginPath(); if (g.roundRect) g.roundRect(tx, ty, tw, th, 12 * sc); else g.rect(tx, ty, tw, th); g.fill(); g.restore();
+  label('トレー', [44, 54], COL.sub, .72, 'left');
+  const slots = KG.TRAY(t.n);
+  for (let i = 0; i < gp.tray; i++) gridMirrorDraw(slots[i], 1, true);
+  const placed = gp.placed;
+  const r0 = KG.gridRun(t, placed);
+  let segs = null, alpha = 1;
+  if (R.helped || R.phase === 'won' || R.phase === 'review') segs = r0.segs;
+  else if (R.anim && R.anim.k === 'beam') segs = segsCut(R.anim.segs, segsLen(R.anim.segs) * clamp((now - R.anim.t0) / R.anim.dur, 0, 1));
+  else if (R.phase === 'play' && R.shot) { segs = R.shot; alpha = .45; }
+  else segs = r0.segs.slice(0, 1);
+  const cp = KG.cellC(t.cat.c, t.cat.r);
+  catDraw({ c: cp, r: 18, k: t.k }, !!(R.lit && R.lit[0]), { t0: R.litAt && R.litAt[0], rare: R.rare && !(R.lit && R.lit[0]) });
+  beamDraw(segs, alpha, R.fever);
+  for (const key of Object.keys(placed)) { const [c, r] = key.split(',').map(Number); gridMirrorDraw(KG.cellC(c, r), placed[key], R.phase === 'play'); }
+  const tp = KG.cellC(t.torch.c, t.torch.r), td = angOf([t.torch.dx, t.torch.dy]);
+  torchDraw(add(tp, mul([t.torch.dx, t.torch.dy], 13)), td, true);
+  if (finger && finger.kind === 'piece') gridMirrorDraw(finger.pos, finger.m, true, true);
+  if (R.flash) {
+    const u = (now - R.flash.t0) / R.flash.dur;
+    if (u >= 1) R.flash = null;
+    else { const a = u < .8 ? 1 : (1 - u) / .2; for (const h of R.flash.hits) fanDraw(h, a, R.flash.nums); }
   }
-  if (t.fig === 'retpick') {
-    const f = KG.pickFig(t);
-    t.mirrors.forEach(mm => mirrorDraw(mm, now));
-    beamDraw(f.tr.segs.slice(0, 2), null, null, false);
-    torchDraw(f.tr.S || KG.srcAt(t.P, 90 + t.th, 120), 90 + t.th + 180, true);
-    t.perm.forEach((ci, k) => {
-      const c = f.cand[ci], end = add(f.Q, mul(dirv(c.a), 110)), good = shown && c.ok, gone = R.no && R.no.includes(k);
-      line(f.Q, end, good ? COL.ok : (gone ? COL.grid2 : COL.sub), good ? 4 : 2.4, good ? null : [7, 5]);
-      label(LETTER[k], add(f.Q, mul(dirv(c.a), 124)), good ? COL.ok : COL.ink, 1.1);
+  if (R.demo && R.demo.kind === 'grid') drawDemoHand(t, null, now);
+};
+const gridMirrorDraw = (p, m, grab, lift) => {   // m: 1 = ／, -1 = ＼
+  const mm = KG.mirror(p[0], p[1], m === 1 ? 45 : -45, 19);
+  if (lift) { g.save(); g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 26 * sc, 0, 7); g.fill(); g.restore(); }
+  mirrorDraw(mm, false, lift);
+  if (grab) { g.save(); g.strokeStyle = 'rgba(207,234,255,.35)'; g.lineWidth = 1.5; g.setLineDash([3, 4]); g.beginPath(); g.arc(X(p[0]), Y(p[1]), 21 * sc, 0, 7); g.stroke(); g.restore(); }
+};
+const drawImg = (t, now) => {
+  const MX = KG.MX, corner = t.kind === 'img3' ? t.corner : null;
+  // the world in the mirror (a little blue)
+  g.save(); g.fillStyle = COL.world;
+  if (corner) { g.fillRect(X(corner[0]), Y(PH), (PW - corner[0]) * sc, PH * sc); g.fillRect(X(0), Y(corner[1]), corner[0] * sc, corner[1] * sc); }
+  else g.fillRect(X(MX), Y(PH), (PW - MX) * sc, PH * sc);
+  g.restore();
+  label('鏡の中', corner ? [262, 290] : [262, 290], COL.sub, .8);
+  g.save(); g.fillStyle = 'rgba(255,255,255,.2)';   // grid dots (30)
+  for (let x = 30; x < PW; x += 30) for (let y = 30; y < PH; y += 30) { g.beginPath(); g.arc(X(x), Y(y), 1.6, 0, 7); g.fill(); }
+  g.restore();
+  const objP = t.kind === 'imgdrag' ? t.ctl[0].v : t.kind === 'imgmove' ? (R.walked ? t.to : walkPos(t, now)) : t.obj;
+  const cObj = { c: objP, r: 13, k: t.k };
+  if (t.kind === 'imgdrag') {
+    const gl = t.goal;
+    g.save(); g.strokeStyle = R.lit && R.lit[0] ? COL.beam : COL.sel; g.lineWidth = 2.5; g.setLineDash([6, 5]); g.strokeRect(X(gl[0]) - 19 * sc, Y(gl[1]) - 19 * sc, 38 * sc, 38 * sc); g.restore();
+    label('わく', [gl[0], gl[1] + 28], COL.sel, .8);
+    catDraw({ c: KG.imgX(objP), r: 13, k: t.k }, !!(R.lit && R.lit[0]), { t0: R.litAt && R.litAt[0], alpha: R.lit && R.lit[0] ? 1 : .8, dim: .35, dash: true });
+    catDraw(cObj, true, {});
+    if (!R.lit || !R.lit[0]) line(objP, KG.imgX(objP), 'rgba(255,255,255,.18)', 1.5, [2, 6]);
+  } else if (t.kind === 'img3') {
+    const ims = KG.imgsCorner(t.obj, corner[0], corner[1]);
+    ims.forEach((p, i) => { if (R.found.includes(i)) catDraw({ c: p, r: 13, k: t.k }, true, { t0: R.foundAt[i] }); });
+    if (R.phase === 'review') ims.forEach((p, i) => { if (!R.found.includes(i)) catDraw({ c: p, r: 13, k: t.k }, false, { ring: COL.ok, dim: .3 }); });
+    if (R.tapX) { g.save(); g.strokeStyle = COL.no; g.lineWidth = 3; const x = X(R.tapX[0]), y = Y(R.tapX[1]); g.beginPath(); g.moveTo(x - 8, y - 8); g.lineTo(x + 8, y + 8); g.moveTo(x + 8, y - 8); g.lineTo(x - 8, y + 8); g.stroke(); g.restore(); }
+    catDraw(cObj, true, {});
+  } else {
+    const eye = t.eye, ans = R.anim && R.anim.k === 'img' ? clamp((now - R.anim.t0) / R.anim.dur, 0, 1) : (R.phase === 'won' || R.phase === 'review') ? 1 : 0;
+    const okP = t.cand.find(c => c.ok).p;
+    // before the walk: the image where it was (it fades while the cat walks)
+    if (t.kind === 'imgmove' && !R.walked) { const u = R.anim && R.anim.k === 'walk' ? clamp((now - R.anim.t0) / R.anim.dur, 0, 1) : 0; catDraw({ c: KG.imgX(t.obj), r: 13, k: t.k }, false, { alpha: 1 - u, dim: .35, dash: true }); }
+    if (R.walked || t.kind === 'imgpick') t.cand.forEach((c, i) => {
+      const sel = R.sel === i, x = X(c.p[0]), y = Y(c.p[1]), r = 14 * sc;
+      g.save(); g.strokeStyle = sel ? COL.sel : COL.cand; g.lineWidth = sel ? 3 : 2; g.setLineDash([4, 4]); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.setLineDash([]);
+      if (!(ans >= 1 && c.ok)) { g.fillStyle = sel ? COL.sel : COL.cand; g.font = font(fz(.95)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', x, y + 1); }
+      if (ans >= 1 && R.phase === 'review' && sel && !c.ok) { g.strokeStyle = COL.no; g.lineWidth = 3; const q = r * .7; g.beginPath(); g.moveTo(x - q, y - q); g.lineTo(x + q, y + q); g.moveTo(x + q, y - q); g.lineTo(x - q, y + q); g.stroke(); }
+      g.restore();
     });
-    if (shown) { const s0 = f.tr.segs[0]; chevrons(s0[0], s0[1], .45); chevrons(f.Q, add(f.Q, mul(dirv(90 + t.th), 110)), .6); }
-    return;
-  }
-  if (t.fig === 'surf' || t.fig === 'between') {
-    const s = t.s, inA = 180 - s, outA = s, base = 90;
-    mirrorDraw(m0, now);
-    arrowRay(add(P, mul(dirv(inA), 160)), P);
-    angArc(P, 180, inA, 40, COL.surf, s + '°', 66);
-    if (t.fig === 'between') { arrowRay(P, add(P, mul(dirv(outA), 160))); angArc(P, outA, inA, 26, COL.ink, shown ? 2 * (90 - s) + '°' : '？', 46); }
-    if (shown) { normalDraw(P, m0, 120); angArc(P, base, inA, 58, COL.inc, WD.inc + (90 - s) + '°', 100, .9); if (t.fig === 'surf') arrowRay(P, add(P, mul(dirv(outA), 160))); angArc(P, base, outA, 58, COL.ref, WD.ref + (90 - s) + '°', 100, .9); }
-    else if (t.fig === 'surf') label(WD.ref + 'は？', [220, 200], COL.ref, 1);
-    return;
-  }
-  if (t.fig === 'between2') {
-    const r = t.b / 2, inA = 90 + r, outA = 90 - r;
-    mirrorDraw(m0, now);
-    arrowRay(add(P, mul(dirv(inA), 160)), P); arrowRay(P, add(P, mul(dirv(outA), 160)));
-    angArc(P, outA, inA, 30, COL.ink, t.b + '°', 52);
-    angArc(P, 180, inA, 46, COL.surf, shown ? (90 - r) + '°' : '？', 72);
-    if (shown) { normalDraw(P, m0, 120); angArc(P, 90, outA, 62, COL.ref, WD.ref + r + '°', 104, .9); }
-    return;
-  }
-  if (t.fig === 'rotq' || t.fig === 'rotexam') {
-    const inc0 = t.fig === 'rotq' ? 40 : t.B / 2, n = t.n, dn = t.fig === 'rotq' ? -1 : t.dn;
-    const mr = dn < 0 ? n : -n;   // turning toward the light makes the angle of incidence smaller
-    const u = shown ? clamp((now - R.shownAt) / 900, 0, 1) : (t.fig === 'rotq' ? 1 : 0);
-    const k = reducedMo() ? (shown || t.fig === 'rotq' ? 1 : 0) : ease(u);
-    const ma = mr * k, mm = KG.mirror(P[0], P[1], ma, 110), from = 90 + inc0, S = KG.srcAt(P, from, 170);
-    const tr = KG.trace(S, from + 180, [mm], 1);
-    if (t.fig === 'rotq' || shown) { const [a, b] = KG.ends(KG.mirror(P[0], P[1], 0, 110)); line(a, b, COL.sub, 2, [3, 4]); const o = KG.trace(S, from + 180, [KG.mirror(P[0], P[1], 0, 110)], 1); line(P, add(P, mul(o.hits[0].uout, 130)), COL.sub, 2, [5, 5]); }
-    mirrorDraw(mm, now);
-    beamDraw(tr.segs, null, null, false); torchDraw(S, from + 180, true);
-    const outA = angOf(tr.hits[0].uout);
-    if (t.fig === 'rotq') {
-      angArc(P, 0, mr, 46, COL.turn, n + '°', 64);
-      if (shown) label('間の角は' + 2 * n + '°変わる', [150, 262], COL.ok, 1);
-      if (shown) { normalDraw(P, mm, 100, false); angArc(P, 90 + mr, from, 30, COL.inc, WD.inc + (inc0 - n) + '°', 60, .85); }
-    } else {
-      const B = Math.round(2 * tr.hits[0].inc);
-      angArc(P, outA, from, 30, COL.ink, (shown && k > .999 ? (t.B + t.dn * 2 * t.n) : (k < .001 ? t.B : B)) + '°', 52);
-      if (shown) angArc(P, 0, ma, 60, COL.turn, n + '°', 80, .85);
+    if (ans > 0) {   // the answer: the image, the line the eye looks along, the light from the cat to the eye
+      const vp = KG.viewPath(objP, eye), u1 = clamp(ans / .3, 0, 1), u2 = clamp((ans - .3) / .3, 0, 1), u3 = clamp((ans - .6) / .4, 0, 1);
+      catDraw({ c: okP, r: 13, k: t.k }, ans >= 1 && R.phase === 'won', { alpha: u1, dim: .25, t0: R.litAt && R.litAt[0] });
+      if (u2 > 0) { const e2 = add(eye, mul(sub(vp.P, eye), u2)); line(eye, e2, 'rgba(255,255,255,.7)', 2); if (u2 >= 1) line(vp.P, okP, 'rgba(255,255,255,.55)', 2, [6, 6]); }
+      if (u3 > 0) { const segs = segsCut([[objP, vp.P], [vp.P, eye]], (dist(objP, vp.P) + dist(vp.P, eye)) * u3); beamDraw(segs, 1, R.fever); }
+      if (u3 >= .55) fanDraw({ P: vp.P, n: dot(vp.n, sub(eye, vp.P)) < 0 ? mul(vp.n, -1) : vp.n, uin: mul(sub(vp.P, objP), 1 / dist(vp.P, objP)), uout: mul(sub(eye, vp.P), 1 / dist(eye, vp.P)), inc: vp.inc, ref: vp.ref }, 1, true);
+      if (ans >= 1) { const k = Math.round((MX - objP[0]) / 30); label(k + 'ます', [(objP[0] + MX) / 2, objP[1] - 22], COL.sub, .8); label(k + 'ます', [(okP[0] + MX) / 2, okP[1] - 22], COL.sub, .8); }
     }
-    return;
+    eyeDraw(eye);
+    catDraw(cObj, true, {});
   }
-  if (t.fig === 'two') {
-    const ms = [KG.mirror(145, 60, 0, 105), KG.mirror(250, 170, 90, 110)], S = KG.srcAt([170, 60], 90 + t.inc, 120);
-    const tr = KG.trace(S, 90 + t.inc + 180, ms, 2);
-    ms.forEach(mm => mirrorDraw(mm, now));
-    beamDraw(tr.segs.slice(0, shown ? 3 : 2), null, null, false); torchDraw(S, 90 + t.inc + 180, true);
-    const h0 = tr.hits[0], h1 = tr.hits[1];
-    normalDraw(h0.P, ms[0], 70, false); normalDraw(h1.P, ms[1], 70, false);
-    angArc(h0.P, 90, angOf(mul(h0.uin, -1)), 28, COL.inc, WD.inc + t.inc + '°', 56, .9);
-    angArc(h1.P, 180, angOf(h1.uout), 28, COL.ref, shown ? WD.ref + (90 - t.inc) + '°' : '？', 56, .9);
-    if (shown) { angArc(h1.P, 180, angOf(mul(h1.uin, -1)), 40, COL.inc, (90 - t.inc) + '°', 66, .85); label('2枚の鏡は直角', [150, 30], COL.sub, .85); }
-    return;
+  // the mirror(s)
+  const bar = (a, b) => { g.save(); g.lineCap = 'round'; g.strokeStyle = COL.mirrorD; g.lineWidth = 7 * sc; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); g.strokeStyle = COL.mirror; g.lineWidth = 3 * sc; g.stroke(); g.restore(); };
+  if (corner) { bar([corner[0], corner[1]], [corner[0], 292]); bar([8, corner[1]], [corner[0], corner[1]]); }
+  else bar([MX, 24], [MX, 292]);
+  if (R.demo && R.demo.kind === 'drag') drawDemoHand(t, null, now);
+};
+const walkPos = (t, now) => { const u = R.anim && R.anim.k === 'walk' ? ease(clamp((now - R.anim.t0) / R.anim.dur, 0, 1)) : 0; return add(t.obj, mul(sub(t.to, t.obj), u)); };
+
+/* ---------- 指のお手本（はじめての操作のとき3秒。動きを減らす設定では矢印と一言） ---------- */
+const DEMO_MS = 3000;
+const demoKind = t => t.kind === 'grid' ? 'grid' : t.kind === 'imgdrag' ? 'drag' : t.kind === 'aim' && t.ctl.length && t.live ? (t.ctl[0].k === 'rail' ? 'rail' : 'rot') : null;
+const startDemo = () => {
+  const t = T(), k = demoKind(t); if (!k) return;
+  R.demo = { kind: k, t0: performance.now(), ci: k === 'rot' || k === 'rail' ? 0 : null, still: reducedMo() };
+  if (k === 'rot' || k === 'rail') {   // the demo moves away from the cat (so it never lights it)
+    const c = t.ctl[0], ss = KG.sols(t, 0).map(s => s[0]), mid = ss.length ? ss[Math.floor(ss.length / 2)] : c.v;
+    const dir = c.v >= mid ? 1 : -1, amp = k === 'rot' ? 16 : 36;
+    R.demo.from = c.v; R.demo.amp = clamp(c.v + dir * amp, c.lo, c.hi) - c.v;
   }
-  if (t.fig === 'imgcount') {
-    gridDraw(true);
-    t.mirrors.forEach(mm => mirrorDraw(mm, now));
-    starDraw(t.obj, 13, COL.star);
-    if (shown) KG.imgs3(t.obj, t.mirrors).forEach((p, i) => { starDraw(p, 13, COL.star, .55); label(String(i + 1), add(p, [0, -22]), COL.ok, 1); });
-    return;
-  }
-  if (t.fig === 'dist' || t.fig === 'move') {
-    const mm = KG.mirror(150, 150, 90, 110);
-    gridDraw(false); mirrorDraw(mm, now);
-    const me = [clamp(150 - 2.2 * (t.fig === 'dist' ? t.d : 50), 24, 130), 150];   // a drawing, not to scale
-    const im = KG.imgOf(me, mm);
-    starDraw(me, 12, COL.star); label('自分', add(me, [0, 24]), COL.ink, .95);
-    starDraw(im, 12, COL.star, .5, !shown); label('像', add(im, [0, 24]), COL.sub, .95);
-    const bar = (a, b, y, txt, col) => { line([a, y], [b, y], col, 2); line([a, y - 5], [a, y + 5], col, 2); line([b, y - 5], [b, y + 5], col, 2); const mx = (a + b) / 2, off = Math.abs(mx - 150) < 16 ? (b - a) / 4 : 0; label(txt, [mx + off, y + 12], col, .9); };   // a label at the mirror moves aside
-    if (t.fig === 'dist') {
-      bar(me[0], 150, 110, t.d + 'cm', COL.inc);
-      if (shown) { bar(150, im[0], 110, t.d + 'cm', COL.inc); bar(me[0], im[0], 70, 2 * t.d + 'cm', COL.ok); } else bar(me[0], im[0], 70, '？', COL.ink);
-    } else {
-      const me2 = [me[0] + 2.2 * Math.min(t.m, 25), 150];
-      line(add(me, [16, 0]), add(me2, [-6, 0]), COL.turn, 2.5); label(t.m + 'cm近づく', [(me[0] + me2[0]) / 2, 196], COL.turn, .9);
-      starDraw(me2, 9, COL.star, .6, true);
-      if (shown) { const im2 = KG.imgOf(me2, mm); starDraw(im2, 9, COL.star, .4, true); bar(im2[0], im[0], 70, t.m + 'cm', COL.inc); bar(me[0], me2[0], 70, t.m + 'cm', COL.inc); label('あわせて' + 2 * t.m + 'cm短くなる', [150, 40], COL.ok, 1); }
-    }
-    return;
+  st.dm2[k] = 1; if (t.id === '1a') st.dm2.nl = 1; saveSt();
+  setDock(); kick();
+};
+const demoPose = now => { const d = R.demo, u = clamp((now - d.t0) / DEMO_MS, 0, 1); return d.still ? d.from : Math.round(d.from + d.amp * Math.sin(Math.PI * 2 * Math.min(1, u * 1.15))); };
+const endDemo = () => { if (R && R.demo) { R.demo = null; setDock(); kick(); } };
+const drawDemoHand = (t, s, now) => {
+  const d = R.demo, u = clamp((now - d.t0) / DEMO_MS, 0, 1), fade = clamp(u / .08, 0, 1) * clamp((1 - u) / .1, 0, 1);
+  if (d.kind === 'rot') {
+    const c = t.ctl[0], m = s.mirrors[c.m[0]], piv = c.p, ends = KG.ends(m);
+    const tip = ends.reduce((b, e) => (e[1] > b[1] ? e : b), ends[0]);   // the upper end of the mirror
+    if (d.still) { const n = sub(tip, piv), L = Math.hypot(n[0], n[1]), tg = [-n[1] / L, n[0] / L]; arrowDraw(add(tip, mul(tg, -22)), add(tip, mul(tg, 22))); label('鏡のはしを指でなぞって回そう', [150, 286], COL.ink, .9); return; }
+    handDraw(tip, .6 * fade, true);
+  } else if (d.kind === 'rail') {
+    const c = t.ctl[0], S = [c.x, d.still ? c.v : demoPose(now)];
+    if (d.still) { arrowDraw([c.x + 20, c.v - 26], [c.x + 20, c.v + 26]); label('懐中電灯をつかんで上下に動かそう', [150, 286], COL.ink, .9); return; }
+    handDraw(add(S, [-10, 0]), .6 * fade, true);
+  } else if (d.kind === 'drag') {
+    const p0 = t.ctl[0].v, p = d.still ? p0 : add(p0, [Math.round(Math.sin(Math.PI * u) * 2) * 30, 0]);
+    if (d.still) { arrowDraw(add(p0, [18, 0]), add(p0, [66, 0])); label('猫をつかんで動かそう', [150, 286], COL.ink, .9); return; }
+    handDraw(p, .6 * fade, true);
+  } else if (d.kind === 'grid') {
+    const from = KG.TRAY(t.n)[0], to = gridDemoCell(t), m = ease(clamp((u - .1) / .55, 0, 1)), p = add(from, mul(sub(to, from), m));
+    if (d.still) { arrowDraw(add(from, [0, 24]), add(to, [0, -24])); label('トレーの鏡を、ます目に運ぼう', [150, 286], COL.ink, .9); return; }
+    gridMirrorDraw(p, 1, false, true); handDraw(p, .6 * fade, u > .1 && u < .75);
   }
 };
-const drawImgTask = (t, now) => {   // img3 / tapimg / drag
-  const shown = R.phase === 'review' || R.phase === 'won';
-  gridDraw(true);
-  t.mirrors.forEach(mm => mirrorDraw(mm, now));
-  if (t.kind === 'img3') {
-    const ims = KG.imgs3(t.obj, t.mirrors);
-    starDraw(t.obj, 13, COL.star);
-    ims.forEach((p, i) => { if (R.found.includes(i) || shown) { starDraw(p, 13, COL.star, .55); label(String(R.found.indexOf(i) + 1 || i + 1), add(p, [0, -22]), COL.ok, 1); } });
-    if (R.tap) { g.save(); g.strokeStyle = COL.no; g.lineWidth = 2.5; const x = X(R.tap[0]), y = Y(R.tap[1]); g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke(); g.restore(); }
-    label('像' + R.found.length + '/3', [252, 284], COL.ink, 1);
-    return;
-  }
-  const m = t.mirrors[0], obj = t.kind === 'drag' ? t.pose : t.obj, im = KG.imgOf(obj, m);
-  if (t.kind === 'drag') starDraw(t.goal, 14, COL.ok, 1, true);
-  const showImg = t.kind === 'drag' || shown;
-  if (showImg) {
-    line(obj, im, COL.sub, 1.6, [5, 4]);
-    const k = Math.round((150 - obj[0]) / 20);
-    label(k + 'ます', [(obj[0] + 150) / 2, obj[1] + 13], COL.inc, .85); label(k + 'ます', [(150 + im[0]) / 2, im[1] + 13], COL.inc, .85);
-    starDraw(im, 14, COL.star, .5);
-    label('像', add(im, [0, -24]), COL.sub, .9);
-  }
-  starDraw(obj, 14, COL.star);
-  if (R.tap && t.kind === 'tapimg') { g.save(); g.strokeStyle = shown && R.tapOk ? COL.ok : COL.no; g.lineWidth = 2.5; g.beginPath(); g.arc(X(R.tap[0]), Y(R.tap[1]), 9 * sc, 0, 7); g.stroke(); g.restore(); }
-};
+const gridDemoCell = t => { for (let r = G.rows - 1; r >= 0; r--) for (let c = 0; c < G.cols; c++) { if (gridFree(t, c, r) && !(c === t.torch.c + t.torch.dx && r === t.torch.r)) return KG.cellC(c, r); } return KG.cellC(2, 2); };
+const gridFree = (t, c, r) => KG.inGrid(c, r) && !t.walls.some(w => w[0] === c && w[1] === r) && !(t.cat.c === c && t.cat.r === r) && !(t.torch.c === c && t.torch.r === r) && !R.gp.placed[c + ',' + r];
+
+/* ---------- 絵の全体と、動き ---------- */
 const drawFx = now => {
   fx = fx.filter(f => now - f.t0 < f.dur);
   for (const f of fx) {
@@ -26695,7 +26682,7 @@ const drawFx = now => {
       const s = f.big ? fz(1.6) : fz(1.1); g.font = font(s);
       g.textAlign = 'center'; g.textBaseline = 'middle';
       const w = g.measureText(f.txt).width, x = clamp(X(f.x), w / 2 + 6, W - w / 2 - 6), y = clamp(Y(f.y) - (f.big ? 0 : u * 18 * sc), qh + s, H - s);
-      g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = COL.paper; g.strokeText(f.txt, x, y);
+      g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = 'rgba(12,17,32,.9)'; g.strokeText(f.txt, x, y);
       g.fillStyle = f.col; g.fillText(f.txt, x, y); g.restore();
     } else if (f.k === 'ring') {
       g.save(); g.globalAlpha = 1 - u; g.lineWidth = 4 * (1 - u) + 1; g.strokeStyle = f.col;
@@ -26716,71 +26703,91 @@ const draw = now => {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.clearRect(0, 0, W, H);
   const sh = now - shakeT < 300 && !reducedMo() ? Math.sin((now - shakeT) / 18) * 4 * (1 - (now - shakeT) / 300) : 0;
+  roomDraw();
   if (sh) g.translate(sh, 0);
   const t = T();
-  if (!t) { idleDraw(now); }
-  else if (t.kind === 'arc' || t.kind === 'rot' || t.kind === 'dir' || t.kind === 'ret') drawAim(t, now);
-  else if (t.kind === 'pick' || t.kind === 'num') figure(t, now);
-  else drawImgTask(t, now);
+  if (!t) idleDraw(now);
+  else if (t.kind === 'grid') drawGrid(t, now);
+  else if (t.kind === 'aim' || t.kind === 'pick') drawAim(t, now);
+  else drawImg(t, now);
   drawFx(now);
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.font = font(Math.max(11, Math.round(11 * sc)), 700); g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillStyle = COL.sub;
-  g.fillText('上から見た図', W - 8, H - 6);
+  g.fillText('上から見た図', W - 8, H - 5);
 };
-const idleDraw = now => {   // behind the cards: a mirror and a light that sways a little
-  const m = KG.mirror(150, 70, 0, 120), th = reducedMo() ? 35 : 35 + 10 * Math.sin(now / 1400);
-  const S = KG.srcAt([150, 70], 90 + th, 150), tr = KG.trace(S, 90 + th + 180, [m], 1);
-  mirrorDraw(m, now); normalDraw([150, 70], m, 112); beamDraw(tr.segs, null, null, false); torchDraw(S, 90 + th + 180, true);
+const idleDraw = now => {   // behind the cards: a mirror and a light that sways a little, and a cat it finds now and then
+  const th = reducedMo() ? 0 : 14 * Math.sin(now / 1500);
+  const t = { S: [36, 236], aim: [150, 70], mirrors: [KG.mirror(150, 70, 0, 48)], ctl: [{ k: 'rot', m: [0], p: [150, 70], v: th }], cats: [{ c: [250, 232], r: 15, k: 'mike' }] };
+  const s = KG.sceneOf(t), tr = KG.trace(s.S, s.d, s);
+  catDraw(t.cats[0], tr.end.kind === 'cat', {});
+  beamDraw(tr.segs, 1, false); mirrorDraw(s.mirrors[0], false, false); torchDraw(s.S, s.d, true);
 };
 const tick = now => {
   raf = 0;
   if (!open || document.hidden) return;
-  if (R && R.phase !== 'end') drawStat(now);
+  if (R && R.demo && now - R.demo.t0 >= DEMO_MS) endDemo();
+  if (R && R.anim) stepAnim(now);
   stage.classList.toggle('fever', !!(R && R.fever && R.phase !== 'end'));
   draw(now);
   raf = requestAnimationFrame(tick);
 };
 const kick = () => { if (!raf && open && !document.hidden) raf = requestAnimationFrame(tick); };
 
-/* ---------- 下の文と、上の数 ---------- */
+/* ---------- 下の文・上の数・猫の窓 ---------- */
 let msgKey = '';
-const nw = x => esc(x).replace(/[ア-エ]〜[ア-エ]|[0-9°−＋＝×]{3,}/g, m => '<span class="kagamiNw">' + m + '</span>');   // a sum like 110°−30°＝80°, or ア〜ウ, is not cut at the end of a line
+const nw = x => esc(x).replace(/[0-9°−＋＝×]{3,}/g, m => '<span class="kagamiNw">' + m + '</span>');   // a sum like 90°−40°＝50° is not cut at the end of a line
 const setMsg = (b, s, no) => {
   const h = (b ? '<b' + (no ? ' class="no"' : '') + '>' + esc(b) + '</b>' : '') + (s ? '<small>' + nw(s) + '</small>' : '');
   if (h !== msgKey) { $k('kagamiMsg').innerHTML = h; msgKey = h; }
 };
-const setQ = (txt, rare) => {
+const setQ = txt => {
   const was = qEl.hidden;
-  qEl.hidden = !txt; qEl.innerHTML = txt ? nw(txt) : ''; qEl.classList.toggle('rare', !!(txt && rare));
-  if (was !== qEl.hidden || txt) { fit(); }
+  qEl.hidden = !txt; qEl.innerHTML = txt ? nw(txt) : '';
+  cv.setAttribute('aria-label', txt ? '上から見た図：' + txt : '暗い部屋の図（上から見た図）');
+  if (was !== qEl.hidden || txt) fit();
 };
-let lastCombo = 0;
 const statSet = (id, h) => { const el = $k(id); if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; el.hidden = !h; } };
-const drawStat = now => {
+let lastCombo = 0;
+const drawStat = () => {
   if (R && R.phase !== 'end') {
-    statSet('kagamiSA', (R.mode === 'test' ? '力だめし' : 'お題') + Math.min(R.ti + 1, R.tasks.length) + '/' + R.tasks.length);
+    statSet('kagamiSA', '部屋' + Math.min(R.ri + 1, R.rooms.length) + '/' + R.rooms.length);   // 段階は右上のボタンに出ている（320幅で、猫の列・コンボと並べてもはみ出さないように）
     statSet('kagamiSC', R.mode === 'stage' && R.combo >= 2 ? R.combo + 'コンボ' : '');
-    statSet('kagamiST', R.mode === 'stage' ? secs(now).toFixed(1) + '秒' : '');
     if (R.combo !== lastCombo) { lastCombo = R.combo; const c = $k('kagamiSC'); c.classList.remove('pop'); if (R.combo >= 2 && !reducedMo()) { void c.offsetWidth; c.classList.add('pop'); } }
   } else {
-    const n = st.sel, b = st.best[n];
-    statSet('kagamiSA', n ? '段階' + n + '「' + STAGES[n - 1].t + '」' : '力だめし（ヒントなし）');
+    const n = st.sel;
+    statSet('kagamiSA', n ? '段階' + n : '力だめし（ヒントなし）');
     statSet('kagamiSC', '');
-    statSet('kagamiST', n && b ? 'ベスト' + b.toFixed(1) + '秒' : '');
   }
+  catsBar();
+};
+const roomCat = t => t.kind === 'grid' || t.kind === 'imgdrag' || t.kind === 'imgpick' || t.kind === 'img3' || t.kind === 'imgmove' ? t.k : t.kind === 'pick' ? t.cats[t.cand.findIndex(c => c.ok)].k : t.cats[0].k;
+const catsBar = () => {   // the cats of the rooms: each lights up when its room is done
+  const el = $k('kagamiCats');
+  if (!R) { if (el.dataset.k) { el.innerHTML = ''; el.dataset.k = ''; } return; }
+  const key = R.rooms.map(t => t.id + roomCat(t)).join();
+  if (key !== el.dataset.k) { el.innerHTML = R.rooms.map(t => '<img src="' + PHOTO[roomCat(t)] + '" alt="">').join(''); el.dataset.k = key; }
+  [...el.children].forEach((im, i) => { const c = R.done[i] ? 'on' : i === R.ri && R.phase !== 'end' ? 'now' : ''; if (im.className !== c) im.className = c; });
 };
 const lvButton = () => { $k('kagamiLv').innerHTML = (st.sel ? '段階' + st.sel : '力だめし') + DOWN; };
-const btn = (a, cls, txt, sub, dis) => '<button class="kagamiB ' + cls + '" data-a="' + a + '"' + (dis ? ' disabled' : '') + '>' + txt + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+const btn = (a, cls, txt, dis) => '<button class="kagamiB ' + cls + '" data-a="' + a + '"' + (dis ? ' disabled' : '') + '>' + txt + '</button>';
 const setDock = kind => {
   const d = $k('kagamiDock'), t = T();
   if (kind === 'intro') d.innerHTML = btn('sheet', 'ghost', '段階をえらぶ') + btn('start', 'main', st.sel ? 'スタート' : 'はじめる');
-  else if (kind === 'result') d.innerHTML = (R && R.mode === 'test' ? btn('sheet', 'ghost', '段階をえらぶ') + btn('go', 'main', '段階' + R.goTo + 'へ') : (st.sel < NST ? btn('next', 'ghost', '段階' + (st.sel + 1) + 'へ') : btn('sheet', 'ghost', '段階をえらぶ')) + btn('start', 'main', 'もう1回'));
-  else if (kind === 'aim') { const lv = t.live || t.kind === 'ret'; d.innerHTML = (lv || R.mode === 'test' ? '' : btn('hint', 'ghost', 'ヒント', R.helped ? '' : '＋3秒', R.helped)) + btn('ccw', 'turn' + (lv ? ' wide' : ''), CCW + (lv ? '<small>左回り</small>' : '')) + btn('cw', 'turn' + (lv ? ' wide' : ''), CW + (lv ? '<small>右回り</small>' : '')) + (lv ? '' : btn('fire', 'pika', 'ピカッ！')); }
-  else if (kind === 'num') d.innerHTML = t.choices.map((c, i) => btn('c' + i, 'ch', esc(c.t))).join('');
-  else if (kind === 'pick') d.innerHTML = t.perm.map((ci, k) => btn('p' + k, 'ch', LETTER[k])).join('');
-  else if (kind === 'tap') d.innerHTML = btn('pass', 'ghost', 'わからない');
-  else if (kind === 'next') d.innerHTML = btn('nextT', 'main', R && R.ti + 1 >= R.tasks.length ? '結果を見る' : 'つぎへ');
-  else d.innerHTML = '';
-  if (t && kind === 'aim') { d.querySelector('[data-a="ccw"]').setAttribute('aria-label', '左回りに1°'); d.querySelector('[data-a="cw"]').setAttribute('aria-label', '右回りに1°'); }
+  else if (kind === 'result') d.innerHTML = R && R.mode === 'test' ? btn('sheet', 'ghost', '段階をえらぶ') + btn('go', 'main', '段階' + R.goTo + 'へ') : (st.sel < NST ? btn('next', 'ghost', '段階' + (st.sel + 1) + 'へ') : btn('sheet', 'ghost', '段階をえらぶ')) + btn('start', 'main', 'もう1回');
+  else if (kind === 'none') d.innerHTML = '';
+  else if (!t) d.innerHTML = '';
+  else if (R.phase === 'anim') d.innerHTML = btn('skip', 'ghost', 'スキップ');
+  else if (R.phase === 'review') d.innerHTML = btn('nextR', 'main', R.ri + 1 >= R.rooms.length ? '結果を見る' : 'つぎへ');
+  else if (R.phase !== 'play') d.innerHTML = '';
+  else {
+    const demoB = !t.test && demoKind(t) ? btn('demo', 'ghost', 'お手本', !!R.demo) : '';
+    if (t.kind === 'aim' || t.kind === 'grid') d.innerHTML = liveOn(t) && t.kind === 'aim' ? demoB : (t.kind === 'grid' ? demoB : '') + btn('fire', 'pika', 'ピカッ！', !!R.demo);
+    else if (t.kind === 'pick' || t.kind === 'imgpick' || t.kind === 'imgmove') d.innerHTML = btn('fire', 'pika', R.sel >= 0 ? 'ピカッ！' : '猫をタップしてよそう', R.sel < 0);
+    else if (t.kind === 'imgdrag') d.innerHTML = demoB;
+    else if (t.kind === 'img3') d.innerHTML = btn('reveal', 'ghost', '答えを見る');
+    else d.innerHTML = '';
+    if (t.kind === 'imgpick' || t.kind === 'imgmove') { const b = d.querySelector('[data-a="fire"]'); if (b && R.sel < 0) b.textContent = 'わくをタップしてよそう'; }
+  }
 };
 
 /* ---------- カード：はじめる前・結果・段階のリスト ---------- */
@@ -26788,31 +26795,28 @@ const showIntro = () => {
   stopRound(); R = null; setQ(''); resize();
   const p = $k('kagamiPanel'), n = st.sel;
   if (!n) {
-    p.innerHTML = '<div class="kagamiCard"><h3><em>力だめし</em>ヒントなしで5問</h3><p>' + esc('段階1〜5から1問ずつ。できた段階は、とばしてもいいよ。') + '</p>' +
-      '<p class="kagamiNote">' + esc('目もりや角の数は出ないよ。時間もはからないから、ゆっくり考えてね。') + '</p>' +
-      (st.test ? '<div class="kagamiBest">前の力だめし：○' + Object.values(st.test).filter(x => x).length + '/5</div>' : '') + '</div>';
+    p.innerHTML = '<div class="kagamiCard"><h3><em>力だめし</em>ヒントなしで5部屋</h3><p>' + esc('段階1〜5から1部屋ずつ。どれも1回だけ。できた段階は、とばしてもいいよ。') + '</p>' +
+      (st.t2 ? '<div class="kagamiBest">前の力だめし：○' + Object.values(st.t2).filter(x => x).length + '/5</div>' : '') + '</div>';
   } else {
-    const S = STAGES[n - 1], b = st.best[n];
+    const S = STAGES[n - 1];
     p.innerHTML = '<div class="kagamiCard"><h3><em>段階' + n + '</em>' + esc(S.t) + '</h3><p>' + esc(S.p) + '</p>' +
-      (n === 1 ? '<p class="kagamiNote">' + esc('点線は' + WD.normal + '。' + WD.inc + 'と' + WD.ref + 'は、この線から測るよ。') + '</p>' : '') +
-      '<div class="kagamiBest">' + (b ? 'ベスト' + b.toFixed(1) + '秒' : (st.test && st.test[n] ? '力だめしで○。とばしてもいいよ' : 'まだクリアしていない')) + (st.star[n] ? stars(st.star[n]) : '') + '</div></div>';
+      '<div class="kagamiBest">' + (st.s2[n] ? 'クリアずみ' + stars(st.s2[n]) : st.t2 && st.t2[n] ? '力だめしで○。とばしてもいいよ' : 'まだクリアしていない') + '</div>' +
+      (st.t2 == null && st.op2 >= 2 ? '<button class="kagamiTry" data-a="try">' + esc('力だめし（ヒントなし）もあるよ') + '</button>' : '') + '</div>';
   }
   p.hidden = false; lvButton(); setDock('intro');
   const k = starSum(), nx = TITLES.find(t => t[0] > k);
   setMsg('称号「' + titleOf(k) + '」', '★' + k + '/' + NST * 3 + (nx ? '　あと★' + (nx[0] - k) + 'で「' + nx[1] + '」' : '　いちばん上の称号！'));
-  drawStat(performance.now()); kick();
+  drawStat(); kick();
 };
 const openSheet = () => {
   const el = $k('kagamiShIn'), k = starSum(), nx = TITLES.find(t => t[0] > k);
-  const tst = st.test ? Object.values(st.test).filter(x => x).length : null;
+  const tst = st.t2 ? Object.values(st.t2).filter(x => x).length : null;
   el.innerHTML = '<div class="kagamiShTop"><b>段階をえらぶ</b><button class="kagamiIc" id="kagamiShX" aria-label="とじる">×</button></div>' +
-    '<div class="kagamiGo"><b>称号「' + titleOf(k) + '」</b><small>★' + k + '/' + NST * 3 + '　キラキラの的×' + st.kira + '</small>' + (nx ? '<small>あと★' + (nx[0] - k) + 'で「' + nx[1] + '」</small>' : '<small>いちばん上の称号！</small>') + '</div><div class="kagamiList">' +
-    '<button data-n="0"' + (st.sel === 0 ? ' aria-current="true"' : '') + '><span class="kagamiNo">?</span><span class="kagamiTx">力だめし<small>' + (tst == null ? 'ヒントなしで5問。できる段階をさがそう' : '前は○' + tst + '/5') + '</small></span></button>' +
-    STAGES.map(S => {
-      const b = st.best[S.n];
-      return '<button data-n="' + S.n + '"' + (S.n === st.sel ? ' aria-current="true"' : '') + '><span class="kagamiNo">' + S.n + '</span><span class="kagamiTx">' + esc(S.t) +
-        '<small>' + (b ? 'ベスト' + b.toFixed(1) + '秒' : 'まだクリアしていない') + '</small></span>' + (st.test && st.test[S.n] ? '<span class="kagamiOk">力だめし○</span>' : '') + (st.star[S.n] ? stars(st.star[S.n]) : '') + '</button>';
-    }).join('') + '</div>';
+    '<div class="kagamiGo"><b>称号「' + titleOf(k) + '」</b><small>★' + k + '/' + NST * 3 + '　キラキラの猫×' + st.kira + '</small>' + (nx ? '<small>あと★' + (nx[0] - k) + 'で「' + nx[1] + '」</small>' : '<small>いちばん上の称号！</small>') + '</div><div class="kagamiList">' +
+    STAGES.map(S => '<button data-n="' + S.n + '"' + (S.n === st.sel ? ' aria-current="true"' : '') + '><span class="kagamiNo">' + S.n + '</span><span class="kagamiTx">' + esc(S.t) +
+      '<small>' + (st.s2[S.n] ? 'クリアずみ' : 'まだクリアしていない') + '</small></span>' + (st.t2 && st.t2[S.n] ? '<span class="kagamiOk">力だめし○</span>' : '') + (st.s2[S.n] ? stars(st.s2[S.n]) : '') + '</button>').join('') +
+    '<button data-n="0"' + (st.sel === 0 ? ' aria-current="true"' : '') + '><span class="kagamiNo">?</span><span class="kagamiTx">力だめし<small>' + (tst == null ? 'ヒントなしで5部屋。できる段階をさがそう' : '前は○' + tst + '/5') + '</small></span></button>' +
+    '</div>';
   $k('kagamiSh').hidden = false;
 };
 const closeSheet = () => { $k('kagamiSh').hidden = true; };
@@ -26828,211 +26832,234 @@ const popTxt = (txt, p, col, big) => {
 const sparkAt = (p, col) => { fx.push({ k: 'spark', x: p[0], y: p[1], col: col || COL.gold, r: Math.random(), t0: performance.now(), dur: 700 }); fx.push({ k: 'ring', x: p[0], y: p[1], col: col || COL.gold, t0: performance.now(), dur: 600 }); };
 
 /* ---------- 1回分（段階・力だめし） ---------- */
-const stopRound = () => { timers.forEach(clearTimeout); timers = []; finger = null; fx = fx.filter(f => f.k === 'conf'); stage.classList.remove('fever', 'rare'); };
+const stopRound = () => { timers.forEach(clearTimeout); timers = []; finger = null; fx = fx.filter(f => f.k === 'conf'); stage.classList.remove('fever'); };
 const startRound = () => {
   stopRound();
   const test = st.sel === 0;
-  const tasks = test ? KG.tryout(Math.random) : KG.build(st.sel, Math.random);
-  R = { mode: test ? 'test' : 'stage', n: st.sel, tasks, ti: -1, t: null, phase: 'play', acc: 0, runFrom: 0, miss: 0, combo: 0, maxC: 0, fever: false, pen: 0, bonus: 0, kiraGot: 0, ok: {} };
+  const rooms = test ? KG.tryout(Math.random) : KG.build(st.sel, Math.random);
+  R = { mode: test ? 'test' : 'stage', n: st.sel, rooms, ri: -1, t: null, phase: 'play', miss: 0, combo: 0, maxC: 0, fever: false, kiraGot: 0, ok: {}, done: rooms.map(() => false) };
   $k('kagamiPanel').hidden = true; lvButton();
-  nextTask();
+  nextRoom();
   sfx('click');
 };
-const nextTask = () => {
-  R.ti++;
-  if (R.ti >= R.tasks.length) { endRound(); return; }
-  const t = R.t = R.tasks[R.ti];
-  Object.assign(R, { tmiss: 0, helped: false, help2: false, fired: null, fly: null, lit: null, found: [], tap: null, tapOk: false, no: [], seen: [], shownAt: 0 });
-  R.rare = R.mode === 'stage' && Math.random() < FUN.rare;
-  const aim = t.kind === 'arc' || t.kind === 'rot' || t.kind === 'dir';
-  stage.classList.toggle('rare', R.rare && !aim);
-  setPhase('play');
-  setQ(t.kind === 'num' ? t.q : t.i, R.rare);
-  setDock(t.kind === 'num' ? 'num' : t.kind === 'pick' ? 'pick' : t.kind === 'img3' || t.kind === 'tapimg' || t.kind === 'drag' ? 'tap' : 'aim');
-  if (R.rare) setMsg(aim ? 'キラキラの的！' : 'キラキラ問題！', aim ? 'ミスなしで当てると' + MINUS + '1秒' : '1回で正解すると' + MINUS + '1秒');
-  else setMsg(t.t, aim && !t.live ? 'ねらいが決まったら、ピカッ！' : '');
-  if (R.rare) sfx('rare');
-  resize(); kick();
+const nextRoom = () => {
+  R.ri++;
+  if (R.ri >= R.rooms.length) { endRound(); return; }
+  const t = R.t = R.rooms[R.ri];
+  Object.assign(R, { tmiss: 0, helped: false, lit: [], litAt: [], shot: null, anim: null, flash: null, sel: -1, demo: null, found: [], foundAt: [], tapX: null, walked: false, turned: null, turnArc: null, skip: false, touched: false });
+  if (t.kind === 'grid') R.gp = { placed: {}, tray: t.n };
+  R.rare = R.mode === 'stage' && !(t.id === '1a' && !st.n2) && Math.random() < FUN.rare;
+  setPhase('play'); finger = null;
+  setQ(t.q);
+  if (R.rare) { setMsg('キラキラの猫！', '1回で明るくすると、キラキラがもらえる'); sfx('rare'); }
+  else setMsg('', hintLine(t));
+  setDock(); drawStat(); resize();
+  const k = demoKind(t);
+  if (t.kind === 'imgmove') later(walk, 500);
+  else if (k && !st.dm2[k] && !t.test) later(() => { if (!finger && !R.touched && R.t === t) startDemo(); }, 350);   // a child who already touched the room needs no demo (and it must never start in the middle of a drag)
+  kick();
 };
-const good = (p, wait) => {   // a task done
+const hintLine = t => t.kind === 'aim' ? (liveOn(t) ? (t.ctl[0] && t.ctl[0].k === 'rail' ? '光は指に合わせて動くよ' : '光は指に合わせて動くよ。猫に当たると明るくなる') : '光は鏡まで見えるよ。その先は、ピカッで答え合わせ')
+  : t.kind === 'grid' ? '置いた鏡はタップで向きが変わる。できたらピカッ！' : t.kind === 'pick' ? '当たると思う猫をタップして、ピカッ！'
+  : t.kind === 'imgdrag' ? '像は鏡の向こう側に見えるよ' : t.kind === 'img3' ? '鏡の中（青い所）をタップ' : t.kind === 'imgmove' ? '' : 'わくをタップして、ピカッ！';
+const walk = () => {   // stage 5 room 5: the cat walks one square to the mirror
+  const t = T(); if (!t || t.kind !== 'imgmove') return;
+  R.anim = { k: 'walk', t0: performance.now(), dur: reducedMo() ? 1 : 900, done: () => { R.walked = true; setMsg('', 'わくをタップして、ピカッ！'); setDock(); } };
+  setPhase('anim'); setDock(); kick();
+};
+const good = (p, wait) => {   // a room done
   const first = R.tmiss === 0 && !R.helped;
-  if (R.mode === 'test') { R.ok[R.t.stage] = R.tmiss === 0; }
+  if (R.mode === 'test') R.ok[R.t.st] = first;
+  R.done[R.ri] = true;
   if (first) {
     R.combo++; R.maxC = Math.max(R.maxC, R.combo);
     if (R.mode === 'stage') {
       const w = COMBO_WORD[R.combo];
-      if (R.combo === FUN.fever && !R.fever) { R.fever = true; sfx('fever'); }
-      if (w) later(() => popTxt(w, [150, 230], COL.gold, true), 500);
+      if (R.combo === FUN.fever && !R.fever) { R.fever = true; later(() => sfx('fever'), 350); }
+      if (w) later(() => popTxt(w, [150, 250], COL.gold, true), 450);
     }
   }
   sfx('ok', R.combo || 1);
   let sub = '';
-  if (R.rare && first) { R.bonus++; R.kiraGot++; st.kira++; saveSt(); sub = 'キラキラ！' + MINUS + '1秒'; later(() => sfx('rare'), 250); }
+  if (R.rare && first) { R.kiraGot++; st.kira++; saveSt(); sub = 'キラキラの猫をゲット！'; later(() => sfx('rare'), 250); }
   if (p) sparkAt(p, R.rare ? COL.gold : COL.beam);
   setMsg(pick(PRAISE), sub);
-  setPhase('won'); setDock('');
-  later(nextTask, (wait || 1000) + (sub ? 300 : 0));
+  setPhase('won'); setDock(); drawStat();
+  later(nextRoom, (wait || 1500) + (sub ? 300 : 0));
 };
 const missed = (j, reason, p) => {   // a wrong move: a funny line on top, the science below
   R.miss++; R.tmiss++; R.combo = 0; R.fever = false;
-  if (R.mode === 'test') R.ok[R.t.stage] = false;
+  if (R.mode === 'test') R.ok[R.t.st] = false;
   sfx(j === 'wall' ? 'thud' : 'bad'); shakeT = performance.now();
   if (p) fx.push({ k: 'ring', x: p[0], y: p[1], col: COL.no, t0: performance.now(), dur: 600 });
   setMsg(joke(j || 'miss'), reason, true);
+  drawStat();
 };
-// after a wrong choice: the answer is shown, then the next task by hand (the clock waits)
-const review = () => { setPhase('review'); R.shownAt = performance.now(); setDock('next'); };
+const review = () => { setPhase('review'); setDock(); };
+const lightCat = (i, p) => { R.lit[i] = true; R.litAt[i] = performance.now(); sfx('hit'); sparkAt(p, R.rare && i === 0 ? COL.gold : COL.beam); };
 
-/* ---------- 光を出す・当たったか ---------- */
+/* ---------- 動き（光が走る・鏡が回る・像が出る）と「スキップ」 ---------- */
+const stepAnim = now => {
+  const a = R.anim;
+  if (a.marks) for (const m of a.marks) if (!m.done && now - a.t0 >= m.at * a.dur) { m.done = true; sparkAt(m.h.P, COL.beam); sfx('ping'); R.flash = { t0: now, dur: 1600, hits: [m.h], nums: true }; }
+  if (now - a.t0 >= a.dur) finishAnim();
+};
+const finishAnim = () => { const a = R.anim; if (!a) return; R.anim = null; setPhase('play'); a.done(); if (R && !R.anim && R.phase === 'play') setDock(); kick(); };   // after a miss the buttons of the room come back
+const skipAnim = () => { if (!R) return; R.skip = true; let k = 0; while (R && R.anim && k++ < 6) finishAnim(); if (R) R.skip = false; };
+const runBeam = (segs, bounces, done) => {
+  const L = segsLen(segs), dur = reducedMo() || R.skip ? 1 : clamp(L * 2.2, 500, 1500);
+  let acc = 0; const marks = [];
+  for (let i = 0; i < segs.length - 1; i++) { acc += dist(segs[i][0], segs[i][1]); if (bounces[i]) marks.push({ at: acc / L, h: bounces[i] }); }
+  R.anim = { k: 'beam', segs, t0: performance.now(), dur, marks, done };
+  setPhase('anim'); setDock(); sfx('beam'); kick();
+};
+const endOf = e => e.kind === 'wall' ? 'wall' : e.kind === 'edge' ? 'edge' : e.kind === 'out' ? 'out' : 'miss';
 const fire = () => {
-  const t = T(); if (!t || R.phase !== 'play') return;
-  const tr = KG.run(t), lit = litNow(t, tr), cut = lit.find(x => x) || null;
-  R.fired = { pose: t.pose }; R.fly = { pose: t.pose, t0: performance.now(), dur: reducedMo() ? 1 : clamp(segsLen(tr.segs, cut) * 2.2, 350, 900) };
-  setPhase('fire'); setDock('aim'); disableDock(true);
-  sfx('beam');
-  later(() => {
-    R.fly = null; setPhase('play'); disableDock(false);
-    if (lit.every(x => x)) { R.lit = lit.map(() => true); sfx('hit'); good(cut.at); return; }
-    const hitWall = tr.hits.some(h => h.stop === 'wall');
-    const end = tr.segs[tr.segs.length - 1][1];
-    let j = 'miss', rs = '';
-    if (t.kind === 'arc') {
-      const a = Math.abs(t.pose);
-      if (t.surfOnly) { j = Math.abs(a - (90 - t.want)) <= 4 ? 'surf' : 'miss'; rs = why.surf2(t.want); }
-      else if (t.want && !t.show.prot) { rs = why.eyes(); if (Math.abs(a - (90 - t.want)) <= 4) j = 'surf'; }
-      else if (t.want) { if (Math.abs(a - (90 - t.want)) <= 4) { j = 'surf'; rs = why.surfAim(t.want); } else rs = why.eq(t.want); }
-    } else if (t.kind === 'rot') {
-      const w = t.want, p = t.pose, goal = Math.sign(t.show.goal || 1);
-      if (Math.sign(p) && Math.sign(p) !== goal) { j = 'dir'; rs = why.turnDir(); }
-      else { j = Math.abs(Math.abs(p) - 2 * w) <= 3 ? 'once' : 'miss'; rs = why.turn(w); }
-    } else if (t.kind === 'dir') { if (hitWall) { j = 'wall'; rs = why.wall(); } else rs = why.image(); }
-    missed(j, rs, hitWall ? tr.hits.find(h => h.stop === 'wall').P : clampP(end));
-    if (R.tmiss >= 2 && !R.helped) { R.help2 = true; R.helped = 'free'; setDock('aim'); later(() => { if (R.phase === 'play') setMsg('いっしょにやろう', t.kind === 'dir' ? '点線を、鏡の向こうの像に合わせてみて' : 'はね返る光を点線で見せるよ'); }, 2200); }
-  }, R.fly.dur + 120);
+  const t = T(); if (!t || R.phase !== 'play' || R.demo) return;
+  if (t.kind === 'aim') {
+    const tr = KG.run(t);
+    runBeam(tr.segs, tr.hits, () => {
+      R.flash = { t0: performance.now(), dur: 2000, hits: tr.hits, nums: true };
+      if (tr.end.kind === 'cat') { lightCat(tr.end.i, tr.end.P); R.shot = null; if (t.st === 4 && t.turnShow != null) R.turnArc = { m: t.ctl[0].v, l0: t.arc.ph0, l1: angOf(sub(tr.end.P, t.aim)) }; good(tr.end.P, 1900); return; }
+      R.shot = tr.segs;
+      const j = endOf(tr.end);
+      missed(j, t.st === 4 ? why.half(t.turnShow) : t.st === 3 ? (t.id === '3d' ? why.ret() : why.peri()) : why.aim(), tr.end.P);
+      if (R.tmiss >= 2 && !R.helped && !t.test) { R.helped = true; later(() => { if (R.phase === 'play') setMsg('いっしょにやろう', '光が見えるようにしたよ。光を見ながら動かしてみて'); }, 2000); setDock(); }
+      if (t.test) review();
+    });
+  } else if (t.kind === 'grid') {
+    const r = KG.gridRun(t, R.gp.placed);
+    runBeam(r.segs, r.bounces, () => {
+      R.flash = { t0: performance.now(), dur: 2000, hits: r.bounces.map(b => ({ P: b.P, n: b.n, uin: b.din, uout: b.dout, inc: 45, ref: 45 })), nums: true };
+      if (r.end.kind === 'cat') { lightCat(0, KG.cellC(t.cat.c, t.cat.r)); R.shot = null; good(KG.cellC(t.cat.c, t.cat.r), 1900); return; }
+      R.shot = r.segs;
+      missed(r.end.kind === 'wall' ? 'wall' : 'out', r.end.kind === 'wall' ? why.grid() : why.gridOut(), r.end.P);
+      if (R.tmiss >= 2 && !R.helped && !t.test) { R.helped = true; later(() => { if (R.phase === 'play') setMsg('いっしょにやろう', '光が見えるようにしたよ。鏡を動かしてみて'); }, 2000); setDock(); }
+      if (t.test) review();
+    });
+  } else if (t.kind === 'pick') {
+    if (R.sel < 0) return;
+    const okI = t.cand.findIndex(c => c.ok);
+    const judge = (tr) => {
+      R.flash = { t0: performance.now(), dur: 2400, hits: tr.hits, nums: true };
+      if (tr.end.kind === 'cat') lightCat(tr.end.i, tr.end.P);
+      if (R.sel === okI) good(tr.end.P, 2200);
+      else { const c = t.cand[R.sel]; missed(c.j, t.why === 'surf' ? why.surf(t.ts) : t.why === 'turn' ? why.turn(t.turn) : why.ret(), t.cats[R.sel].c); review(); }
+    };
+    if (t.turn != null) {   // the mirror turns; the light sweeps along the wall
+      const ph0 = t.arc.ph0;
+      R.anim = { k: 'turn', from: 0, to: t.turn, t0: performance.now(), dur: reducedMo() || R.skip ? 1 : 1100, done: () => {
+        R.turned = t.turn; const tr = KG.run(t, [t.turn]);
+        R.turnArc = { m: t.turn, l0: ph0, l1: angOf(tr.hits[0].uout) };
+        judge(tr);
+      } };
+      setPhase('anim'); setDock(); sfx('beam'); kick();
+    } else { const tr = KG.run(t); runBeam(tr.segs, tr.hits, () => judge(tr)); }
+  } else if (t.kind === 'imgpick' || t.kind === 'imgmove') {
+    if (R.sel < 0) return;
+    R.anim = { k: 'img', t0: performance.now(), dur: reducedMo() || R.skip ? 1 : 1900, done: () => {
+      const c = t.cand[R.sel], okP = t.cand.find(x => x.ok).p;
+      if (c.ok) { R.litAt[0] = performance.now(); R.lit[0] = true; setPhase('won'); sfx('hit'); good(okP, 2400); }
+      else { const o = t.kind === 'imgmove' ? t.to : t.obj, k = Math.round((KG.MX - o[0]) / 30); missed(c.j, c.j === 'eye' ? why.imgEye() : t.kind === 'imgmove' ? why.imgMove() : why.imgPos(k), c.p); review(); }
+    } };
+    setPhase('anim'); setDock(); sfx('beam'); kick();
+  }
 };
-const clampP = p => [clamp(p[0], 12, PW - 12), clamp(p[1], 12, PH - 12)];
-const disableDock = on => { for (const b of $k('kagamiDock').querySelectorAll('button')) b.disabled = on || (b.dataset.a === 'hint' && !!R.helped); };
-// live tasks: checked when the finger lets go (or a turn button is pressed)
+// live rooms: checked whenever the pose changes
 const checkLive = () => {
-  const t = T(); if (!t || R.phase !== 'play') return;
-  if (t.kind === 'ret') {
-    if (R.seen.every(p => Math.abs(p - t.pose) >= 8)) {
-      R.seen.push(t.pose); const tr = KG.run(t), out = tr.segs[2];
-      sfx('ok', R.seen.length); if (out) sparkAt(add(out[0], mul(sub(out[1], out[0]), 90 / dist(out[0], out[1]))), COL.beam);
-      setMsg('平行にもどった！' + R.seen.length + '/3', '1枚目' + Math.round(tr.hits[0].inc) + '°・2枚目' + Math.round(tr.hits[1].inc) + '°。足すと90°');
-      if (R.seen.length >= 3) { setPhase('won'); later(() => { good(null, 1400); setMsg('どこから当てても、平行にもどる', R.combo >= 1 ? '' : ''); }, 900); }
-    } else setMsg('もう少し向きを変えてみよう', '前とちがう向きから当ててね');
-    return;
+  const t = T(); if (!t || R.phase !== 'play' || R.demo) return;
+  if (t.kind === 'aim' && liveOn(t)) {
+    const tr = KG.run(t);
+    if (tr.end.kind === 'cat' && !R.lit[tr.end.i]) {
+      lightCat(tr.end.i, tr.end.P);
+      R.flash = { t0: performance.now(), dur: 1700, hits: tr.hits, nums: true };
+      if (t.st === 4 && t.turnShow != null) R.turnArc = { m: t.ctl[0].v, l0: t.arc.ph0, l1: angOf(sub(tr.end.P, t.aim)) };
+      if (t.cats.every((c, i) => R.lit[i])) { finger = null; good(tr.end.P, 1900); }
+      else { sfx('ok', 1); setMsg((R.lit.filter(x => x).length) + 'ひき目！', 'あと' + (t.cats.length - R.lit.filter(x => x).length) + 'ひき'); }
+    }
+  } else if (t.kind === 'grid' && R.helped) {
+    const r = KG.gridRun(t, R.gp.placed);
+    if (r.end.kind === 'cat') { lightCat(0, KG.cellC(t.cat.c, t.cat.r)); finger = null; good(KG.cellC(t.cat.c, t.cat.r), 1900); }
+  } else if (t.kind === 'imgdrag') {
+    const im = KG.imgX(t.ctl[0].v);
+    if (im[0] === t.goal[0] && im[1] === t.goal[1]) { lightCat(0, im); finger = null; setMsg('ぴったり！', '猫と像は、鏡から同じきょり'); good(im, 1900); }
   }
-  if (t.kind === 'drag') { if (KG.solved(t)) { sfx('hit'); good(t.goal); } return; }   // no light in this task
-  const tr = KG.run(t), lit = litNow(t, tr);
-  if (t.multi) {
-    R.lit = R.lit || targetsOf(t).map(() => false);
-    lit.forEach((x, i) => { if (x && !R.lit[i]) { R.lit[i] = true; sfx('hit'); sparkAt(x.at); if (!R.lit.every(y => y)) setMsg('1つ目！', 'あと1つ'); } });
-    if (R.lit.every(y => y)) good(null);
-    return;
-  }
-  if (lit.every(x => x)) { R.lit = lit.map(() => true); sfx('hit'); good(lit[0].at); }
-};
-const turn = k => {   // the turn buttons: one degree around
-  const t = T(); if (!t || R.phase !== 'play' || !(t.kind === 'arc' || t.kind === 'rot' || t.kind === 'dir' || t.kind === 'ret')) return;
-  const p = clamp(t.pose + k, t.lo, t.hi); if (p === t.pose) return;
-  t.pose = p; sfx('tick'); if (t.live || t.kind === 'ret') checkLive(); kick();
-};
-const chooseNum = i => {
-  const t = T(); if (!t || R.phase !== 'play') return;
-  const c = t.choices[i], bs = $k('kagamiDock').querySelectorAll('button');
-  if (c.ok) { bs[i].classList.add('ok'); bs.forEach(b => { b.disabled = true; }); R.shownAt = performance.now(); good(null, 1600); return; }
-  bs[i].classList.add('no'); bs.forEach((b, k) => { b.disabled = true; if (t.choices[k].ok) b.classList.add('ok'); });
-  missed(c.j || 'any', t.why); review();   // a number question: no lines about the light flying off
-};
-const choosePick = k => {
-  const t = T(); if (!t || R.phase !== 'play') return;
-  const f = KG.pickFig(t), c = f.cand[t.perm[k]], bs = $k('kagamiDock').querySelectorAll('button'), a = KG.pickAns(t);
-  if (c.ok) { bs[k].classList.add('ok'); bs.forEach(b => { b.disabled = true; }); R.shownAt = performance.now(); good(null, 1600); return; }
-  bs[k].classList.add('no'); bs.forEach((b, i) => { b.disabled = true; if (i === a) b.classList.add('ok'); }); R.no = [k];
-  const rs = t.fig === 'rays' ? why.rays(t.inc) : t.fig === 'arcs' ? (c.j === 'inc' ? why.arcsInc() : why.arcsSurf()) : why.ret();
-  missed(c.j, rs); review();
 };
 const tapAt = pp => {
   const t = T(); if (!t || R.phase !== 'play') return;
-  if (t.kind === 'img3') {
-    const ims = KG.imgs3(t.obj, t.mirrors);
+  if (t.kind === 'pick') {
+    let best = -1, bd = 1e9; t.cats.forEach((c, i) => { const d = dist(c.c, pp); if (d < bd) { bd = d; best = i; } });
+    if (best >= 0 && bd <= 30) { R.sel = best; sfx('click'); setMsg('', 'その猫でいい？ピカッ！で答え合わせ'); setDock(); }
+  } else if (t.kind === 'imgpick' || (t.kind === 'imgmove' && R.walked)) {
+    let best = -1, bd = 1e9; t.cand.forEach((c, i) => { const d = dist(c.p, pp); if (d < bd) { bd = d; best = i; } });
+    if (best >= 0 && bd <= 22) { R.sel = best; sfx('click'); setMsg('', 'そこでいい？ピカッ！で答え合わせ'); setDock(); }
+  } else if (t.kind === 'img3') {
+    const ims = KG.imgsCorner(t.obj, t.corner[0], t.corner[1]);
     let best = -1, bd = 1e9; ims.forEach((p, i) => { const d = dist(p, pp); if (!R.found.includes(i) && d < bd) { bd = d; best = i; } });
-    if (best >= 0 && bd <= 22) { R.found.push(best); R.tap = null; sfx('ok', R.found.length); sparkAt(ims[best]); setMsg(['1つ目！', '2つ目！', '3つ目！'][R.found.length - 1], R.found.length < 3 ? 'まだあるかな？' : ''); if (R.found.length === 3) { setPhase('won'); later(() => { setMsg('像は3つ！', '1枚ずつで2つ、2枚の鏡で1つ'); good(null, 1400); }, 700); } }
-    else if (ims.some((p, i) => R.found.includes(i) && dist(p, pp) <= 22)) setMsg('そこはもう見つけたよ', 'ほかの場所をさがそう');
-    else { R.tap = pp; missed('img', why.img3(), pp); }
-    return;
+    if (best >= 0 && bd <= 24) {
+      R.found.push(best); R.foundAt[best] = performance.now(); R.tapX = null; sfx('hit'); sparkAt(ims[best]);
+      if (R.found.length === 3) { R.lit[0] = true; setMsg('3びき見つけた！', why.img3()); good(ims[best], 2200); }
+      else setMsg(['1ぴき目！', '2ひき目！'][R.found.length - 1], 'まだいるかな？');
+    } else if (ims.some((p, i) => R.found.includes(i) && dist(p, pp) <= 24)) setMsg('そこはもう見つけたよ', 'ほかの場所をさがそう');
+    else {
+      R.tapX = pp; missed('img', why.img3(), pp);
+      if (R.tmiss >= 3) { R.found = R.found.slice(); review(); }
+    }
   }
-  if (t.kind === 'tapimg') {
-    const m = t.mirrors[0], gp = [Math.round((pp[0] - 10) / 20) * 20 + 10, Math.round((pp[1] - 10) / 20) * 20 + 10], im = KG.imgOf(t.obj, m).map(Math.round);   // rounded: the mirror's direction leaves a tiny 1e-14 in the numbers
-    R.tap = gp;
-    if (gp[0] === im[0] && gp[1] === im[1]) { R.tapOk = true; good(im); return; }
-    const k = Math.round((150 - t.obj[0]) / 20);
-    if (gp[0] <= 150) missed('side', why.imgPos(), gp);
-    else if (gp[1] === im[1]) missed('img', why.imgDist(k), gp);
-    else missed('img', why.imgH(), gp);
-    review();
-  }
-};
-const pass = () => {   // わからない: the answer is shown (a miss)
-  const t = T(); if (!t || R.phase !== 'play') return;
-  if (t.kind === 'drag') { t.pose = [300 - t.goal[0], t.goal[1]]; missed('any', why.drag()); }
-  else if (t.kind === 'img3') { R.found = [0, 1, 2]; missed('any', why.img3()); }
-  else missed('any', why.imgPos());
-  review();
-};
-const hint = () => {
-  const t = T(); if (!t || R.phase !== 'play' || R.helped) return;
-  R.helped = true; R.pen += 3; R.fever = false; R.combo = 0;
-  if (t.kind === 'dir') { R.help2 = true; setMsg('ヒント＋3秒', '点線を鏡の向こうまでのばしたよ。像に合わせてみて'); }
-  else setMsg('ヒント＋3秒', 'はね返る光を点線で見せるよ');
-  setDock('aim'); sfx('pop');
-};
-const endRound = () => {
-  setPhase('end'); setQ('');
-  const now = performance.now();
-  stage.classList.remove('fever', 'rare');
-  if (R.mode === 'test') { endTest(); return; }
-  const n = R.n, time = +secs(now).toFixed(1), star = R.miss === 0 ? 3 : R.miss <= 2 ? 2 : 1;
-  const prev = st.best[n], best = R.miss <= 2 && (!prev || time < prev), first = !st.star[n];
-  const k0 = starSum();
-  if (best) st.best[n] = time;
-  if (!st.star[n] || star > st.star[n]) st.star[n] = star;
-  st.n++; saveSt();
-  const k1 = starSum(), up = titleOf(k1) !== titleOf(k0);
-  const S = STAGES[n - 1], p = $k('kagamiPanel');
-  p.innerHTML = '<div class="kagamiCard kagamiRes"><h3>クリア！</h3>' +
-    '<div class="kagamiTop"><span class="kagamiTime">' + time.toFixed(1) + '<small>秒</small></span>' + stars(star) + '</div>' +
-    (best && prev ? '<div class="kagamiNew">ベスト更新！</div>' : first ? '<div class="kagamiNew">はじめてのクリア！</div>' : '') +
-    '<div class="kagamiRow"><span>ミス' + R.miss + '回</span><span>さいだい' + R.maxC + 'コンボ</span>' + (R.pen ? '<span>ヒント＋' + R.pen + '秒</span>' : '') + '</div>' +
-    '<div class="kagamiMemo"><b>' + esc(S.memo[0]) + '</b><span>' + esc(S.memo[1]) + '</span></div></div>';
-  p.hidden = false; setDock('result');
-  setMsg(up ? '称号アップ！「' + titleOf(k1) + '」' : pick(JOKE_RES[star]), R.kiraGot ? 'キラキラ×' + R.kiraGot + 'で' + MINUS + R.kiraGot + '秒' : '');
-  confetti(star === 3 || up ? 90 : 50); sfx('party');
-  statSet('kagamiSA', '段階' + n + '「' + S.t + '」'); statSet('kagamiSC', ''); statSet('kagamiST', st.best[n] ? 'ベスト' + st.best[n].toFixed(1) + '秒' : '');
-};
-const endTest = () => {
-  st.test = {}; for (let n = 1; n <= NST; n++) st.test[n] = !!R.ok[n];
-  const miss = [1, 2, 3, 4, 5].filter(n => !st.test[n]);
-  R.goTo = miss.length ? miss[0] : NST;
-  st.sel = R.goTo; saveSt();
-  const p = $k('kagamiPanel'), okN = NST - miss.length;
-  p.innerHTML = '<div class="kagamiCard kagamiRes"><h3>力だめし　○' + okN + '/5</h3><ul class="kagamiTest">' +
-    STAGES.map(S => '<li><i class="' + (st.test[S.n] ? 'o">○' : 'x">×') + '</i><span>段階' + S.n + '　' + esc(S.t) + '</span><small>' + (st.test[S.n] ? 'とばしてOK' : 'やってみよう') + '</small></li>').join('') + '</ul>' +
-    '<p>' + esc(miss.length ? '段階' + miss[0] + 'から遊んでみよう。どの段階もえらべるよ。' : '全部できた！段階5で、タイムと★をねらおう。') + '</p></div>';
-  p.hidden = false; setDock('result');
-  setMsg(okN === 5 ? 'パーフェクト！' : okN >= 3 ? 'いい感じ！' : 'ここからのびるよ！', '');
-  confetti(okN === 5 ? 90 : 40); sfx('party');
-  lvButton();
 };
 
 /* ---------- 指 ---------- */
 const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-const poseFromFinger = (t, pp) => {
-  if (t.kind === 'arc' || t.kind === 'ret') { const base = t.mirrors[t.mi || 0].a + 90; if (dist(pp, t.P) < 28) return null; return clamp(Math.round(n180(angOf(sub(pp, t.P)) - base)), t.lo, t.hi); }
-  if (t.kind === 'dir') { if (dist(pp, t.S) < 24) return null; return clamp(Math.round(angOf(sub(pp, t.S))), t.lo, t.hi); }
-  return null;
+const segDist = (p, a, b) => { const ab = sub(b, a), l2 = dot(ab, ab), u = l2 ? clamp(dot(sub(p, a), ab) / l2, 0, 1) : 0; return dist(p, add(a, mul(ab, u))); };
+const grab = (t, pp) => {
+  if (t.kind === 'aim') {
+    if (!t.ctl.length) return;
+    const s = KG.sceneOf(t);
+    let bi = -1, bd = 1e9;
+    t.ctl.forEach((c, i) => {
+      let d = 1e9;
+      if (c.k === 'rot') for (const j of c.m) { const [a, b] = KG.ends(s.mirrors[j]); d = Math.min(d, segDist(pp, a, b)); }
+      else if (c.k === 'rail') d = Math.min(dist(pp, s.S), Math.abs(pp[0] - c.x) + Math.max(0, c.lo - pp[1], pp[1] - c.hi));
+      if (d < bd) { bd = d; bi = i; }
+    });
+    if (t.ctl.length > 1 && bd > 70) return;   // two mirrors: take the one near the finger
+    const c = t.ctl[bi];
+    if (c.k === 'rot') finger.k2 = { kind: 'rot', ci: bi, a0: angOf(sub(pp, c.p)), v0: c.v, far: dist(pp, c.p) >= 16 };
+    else finger.k2 = { kind: 'rail', ci: bi, dy: s.S[1] - pp[1] };
+    finger.kind = finger.k2.kind; sfx('grab');
+  } else if (t.kind === 'grid') {
+    const gp = R.gp, slots = KG.TRAY(t.n);
+    for (const key of Object.keys(gp.placed)) { const [c, r] = key.split(',').map(Number); if (dist(KG.cellC(c, r), pp) <= 26) { finger.kind = 'piece'; finger.from = key; finger.m = gp.placed[key]; delete gp.placed[key]; finger.pos = pp; sfx('grab'); return; } }
+    for (let i = 0; i < gp.tray; i++) if (dist(slots[i], pp) <= 28) { finger.kind = 'piece'; finger.from = 'tray'; finger.m = 1; gp.tray--; finger.pos = pp; sfx('grab'); return; }
+  } else if (t.kind === 'imgdrag') {
+    if (dist(pp, t.ctl[0].v) <= 46) { finger.kind = 'cat'; finger.off = sub(t.ctl[0].v, pp); sfx('grab'); }
+  } else finger.kind = 'tap';
+};
+const moveTo = (t, pp) => {
+  if (finger.kind === 'rot') {
+    const f = finger.k2, c = t.ctl[f.ci];
+    if (!f.far) { if (dist(pp, c.p) >= 16) { f.far = true; f.a0 = angOf(sub(pp, c.p)); f.v0 = c.v; } return; }
+    const step = liveOn(t) ? 1 : KG.FSTEP;   // ピカッで答え合わせの部屋は5°ずつ（指で1°はねらえない）。光が見える部屋は1°ずつ
+    const v = clamp(Math.round((f.v0 + n180(angOf(sub(pp, c.p)) - f.a0)) / step) * step, c.lo, c.hi);
+    if (v !== c.v) { c.v = v; R.shot = null; sfx('tick'); checkLive(); }
+  } else if (finger.kind === 'rail') {
+    const c = t.ctl[finger.k2.ci], v = clamp(Math.round(pp[1] + finger.k2.dy), c.lo, c.hi);
+    if (v !== c.v) { c.v = v; R.shot = null; if (v % 4 === 0) sfx('tick'); checkLive(); }
+  } else if (finger.kind === 'piece') { finger.pos = pp; }
+  else if (finger.kind === 'cat') {
+    const q = add(pp, finger.off), p = [clamp(Math.round(q[0] / 30) * 30, 30, 120), clamp(Math.round(q[1] / 30) * 30, 30, 270)];
+    const c = t.ctl[0]; if (p[0] !== c.v[0] || p[1] !== c.v[1]) { c.v = p; sfx('tick'); checkLive(); }
+  }
+};
+const dropPiece = (t, pp, moved) => {
+  const gp = R.gp, f = finger;
+  if (!moved && f.from !== 'tray') { gp.placed[f.from] = -f.m; sfx('click'); R.shot = null; checkLive(); return; }   // a tap: the mirror turns (／ ↔ ＼)
+  const cell = KG.cellAt(pp);
+  if (cell && gridFree(t, cell[0], cell[1])) { gp.placed[cell[0] + ',' + cell[1]] = f.m; sfx('drop'); }
+  else if (f.from !== 'tray' && !KG.cellAt(pp) && pp[1] < 70) { gp.tray++; sfx('drop'); }   // back to the tray
+  else if (f.from === 'tray') gp.tray++;
+  else gp.placed[f.from] = f.m;
+  R.shot = null; checkLive();
 };
 cv.addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -27040,117 +27067,166 @@ cv.addEventListener('pointerdown', e => {
   if (finger) return;   // a second finger is not used
   ac();
   const t = T(); if (!t || R.phase !== 'play') return;
+  R.touched = true;
+  if (R.demo) endDemo();
   try { cv.setPointerCapture(e.pointerId); } catch (er) {}
   const [x, y] = local(e), pp = toPlan(x, y);
-  finger = { id: e.pointerId, x0: x, y0: y, moved: false, pp0: pp };
-  if (t.kind === 'rot') { finger.a0 = angOf(sub(pp, t.P)); finger.p0 = t.pose; finger.far = dist(pp, t.P) >= 22; }
-  if (t.kind === 'drag') { finger.o0 = t.pose.slice(); }
-  moveTo(t, pp);
+  finger = { id: e.pointerId, x0: x, y0: y, moved: false, kind: null };
+  grab(t, pp);
   kick();
 });
-const moveTo = (t, pp) => {
-  if (t.kind === 'arc' || t.kind === 'ret' || t.kind === 'dir') { const p = poseFromFinger(t, pp); if (p != null && p !== t.pose) { t.pose = p; if (!(t.live || t.kind === 'ret')) R.fired = null; } }
-  else if (t.kind === 'rot') {
-    if (!finger.far) { if (dist(pp, t.P) >= 22) { finger.far = true; finger.a0 = angOf(sub(pp, t.P)); finger.p0 = t.pose; } return; }
-    const p = clamp(Math.round(finger.p0 + n180(angOf(sub(pp, t.P)) - finger.a0)), t.lo, t.hi);
-    if (p !== t.pose) { t.pose = p; if (!t.live) R.fired = null; }
-  } else if (t.kind === 'drag') {
-    const d = sub(pp, finger.pp0), q = add(finger.o0, d);
-    const gp = [clamp(Math.round((q[0] - 10) / 20) * 20 + 10, 10, 130), clamp(Math.round((q[1] - 10) / 20) * 20 + 10, 30, 270)];
-    if (gp[0] !== t.pose[0] || gp[1] !== t.pose[1]) { t.pose = gp; sfx('tick'); }
-  }
-};
 cv.addEventListener('pointermove', e => {
   if (!finger || e.pointerId !== finger.id) return;
-  const t = T(); if (!t || R.phase !== 'play') return;
+  const t = T(); if (!t || R.phase !== 'play') { finger = null; return; }
   const [x, y] = local(e);
   if (Math.hypot(x - finger.x0, y - finger.y0) > 8) finger.moved = true;
-  moveTo(t, toPlan(x, y));
+  if (finger.kind) moveTo(t, toPlan(x, y));
+  kick();
 });
 const up = e => {
   if (!finger || e.pointerId !== finger.id) return;
-  const f = finger; finger = null;
-  if (e.type === 'pointercancel') return;
-  const t = T(); if (!t || R.phase !== 'play') return;
-  const [x, y] = local(e);
-  if (t.kind === 'img3' || t.kind === 'tapimg') { if (Math.hypot(x - f.x0, y - f.y0) < 14) tapAt(toPlan(x, y)); return; }
-  if (t.live || t.kind === 'ret') checkLive();
+  const f = finger;
+  const t = T();
+  if (!t || R.phase !== 'play') { finger = null; return; }
+  const [x, y] = local(e), pp = toPlan(x, y);
+  if (f.kind === 'piece') { if (e.type === 'pointercancel') { if (f.from === 'tray') R.gp.tray++; else R.gp.placed[f.from] = f.m; } else dropPiece(t, pp, f.moved); }
+  finger = null;
+  if (e.type === 'pointercancel') { kick(); return; }
+  if (f.kind === 'tap' && Math.hypot(x - f.x0, y - f.y0) < 16) tapAt(pp);
+  kick();
 };
 cv.addEventListener('pointerup', up);
 cv.addEventListener('pointercancel', up);
 cv.addEventListener('contextmenu', e => e.preventDefault());
 
+/* ---------- 結果 ---------- */
+const endRound = () => {
+  setPhase('end'); setQ('');
+  stage.classList.remove('fever');
+  if (R.mode === 'test') { endTest(); return; }
+  const n = R.n, star = R.miss === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !st.s2[n];
+  const k0 = starSum();
+  if (!st.s2[n] || star > st.s2[n]) st.s2[n] = star;
+  st.n2++; saveSt();
+  const k1 = starSum(), up2 = titleOf(k1) !== titleOf(k0);
+  const S = STAGES[n - 1], p = $k('kagamiPanel');
+  p.innerHTML = '<div class="kagamiCard kagamiRes"><h3>クリア！</h3>' +
+    '<div class="kagamiTop">' + stars(star) + '</div>' +
+    (first ? '<div class="kagamiNew">はじめてのクリア！</div>' : '') +
+    '<div class="kagamiRow"><span>ミス' + R.miss + '回</span><span>さいだい' + R.maxC + 'コンボ</span>' + (R.kiraGot ? '<span>キラキラ×' + R.kiraGot + '</span>' : '') + '</div>' +
+    '<div class="kagamiMemo"><b>' + esc(S.memo[0]) + '</b><span>' + esc(S.memo[1]) + '</span></div></div>';
+  p.hidden = false; setDock('result');
+  setMsg(up2 ? '称号アップ！「' + titleOf(k1) + '」' : pick(JOKE_RES[star]), '');
+  confetti(star === 3 || up2 ? 90 : 50); sfx('party');
+  statSet('kagamiSA', '段階' + n); statSet('kagamiSC', ''); catsBar();
+};
+const endTest = () => {
+  st.t2 = {}; for (let n = 1; n <= NST; n++) st.t2[n] = !!R.ok[n];
+  const miss = [1, 2, 3, 4, 5].filter(n => !st.t2[n]);
+  R.goTo = miss.length ? miss[0] : NST;
+  st.sel = R.goTo; saveSt();
+  const p = $k('kagamiPanel'), okN = NST - miss.length;
+  p.innerHTML = '<div class="kagamiCard kagamiRes"><h3>力だめし　○' + okN + '/5</h3><ul class="kagamiTest">' +
+    STAGES.map(S => '<li><i class="' + (st.t2[S.n] ? 'o">○' : 'x">×') + '</i><span>段階' + S.n + '　' + esc(S.t) + '</span><small>' + (st.t2[S.n] ? 'とばしてOK' : 'やってみよう') + '</small></li>').join('') + '</ul>' +
+    '<p>' + esc(miss.length ? '段階' + miss[0] + 'から遊んでみよう。どの段階もえらべるよ。' : '全部できた！どの段階でも、★3をねらおう。') + '</p></div>';
+  p.hidden = false; setDock('result');
+  setMsg(okN === 5 ? 'パーフェクト！' : okN >= 3 ? 'いい感じ！' : 'ここからのびるよ！', '');
+  confetti(okN === 5 ? 90 : 40); sfx('party');
+  lvButton(); statSet('kagamiSA', '力だめし'); statSet('kagamiSC', ''); catsBar();
+};
+
 /* ---------- ボタン ---------- */
 $k('kagamiX').addEventListener('click', () => closeGame());
 $k('kagamiMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
 $k('kagamiLv').addEventListener('click', () => openSheet());
-$k('kagamiDock').addEventListener('click', e => {
-  const b = e.target.closest('button[data-a]'); if (!b || b.disabled) return;
-  const a = b.dataset.a;
+const onAct = a => {
   ac();
   if (a === 'start') startRound();
   else if (a === 'sheet') openSheet();
+  else if (a === 'try') { st.sel = 0; saveSt(); showIntro(); }
   else if (a === 'next') { if (st.sel < NST) { st.sel++; saveSt(); } showIntro(); }
-  else if (a === 'go') { showIntro(); }
+  else if (a === 'go') showIntro();
   else if (a === 'fire') fire();
-  else if (a === 'hint') hint();
-  else if (a === 'ccw') turn(1);
-  else if (a === 'cw') turn(-1);
-  else if (a === 'pass') pass();
-  else if (a === 'nextT') nextTask();
-  else if (a[0] === 'c') chooseNum(+a.slice(1));
-  else if (a[0] === 'p') choosePick(+a.slice(1));
+  else if (a === 'skip') skipAnim();
+  else if (a === 'demo') { if (R && R.phase === 'play' && !R.demo) startDemo(); }
+  else if (a === 'nextR') nextRoom();
+  else if (a === 'reveal') { const t = T(); if (t && R.phase === 'play') { missed('any', why.img3()); review(); } }
+};
+// 下のボタンは、指をはなしたときに動かす（鏡を指で動かした直後のタップが、クリックにならないことがあったため）。マウスとキーボードはクリックで
+let dockDown = null, dockUp = 0, downAt = 0;
+root.addEventListener('pointerdown', () => { downAt = performance.now(); }, true);
+$k('kagamiDock').addEventListener('pointerdown', e => { const b = e.target.closest('button[data-a]'); dockDown = b && e.pointerType !== 'mouse' ? { b, id: e.pointerId } : null; });
+$k('kagamiDock').addEventListener('pointercancel', () => { dockDown = null; });
+$k('kagamiDock').addEventListener('pointerup', e => {
+  const p = dockDown; dockDown = null;
+  if (!p || e.pointerId !== p.id) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest('button[data-a]');
+  if (b !== p.b || b.disabled || !b.isConnected) return;   // the finger left the button: nothing
+  dockUp = performance.now(); onAct(b.dataset.a);
 });
+const ghost = e => e.detail !== 0 && downAt < dockUp;   // the click of a finger the dock already used (it may land on what opened under it). Keyboard clicks (detail 0) and new taps pass
+$k('kagamiDock').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || b.disabled || ghost(e)) return; onAct(b.dataset.a); });
+$k('kagamiPanel').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || ghost(e)) return; onAct(b.dataset.a); });
 $k('kagamiSh').addEventListener('click', e => {
+  if (ghost(e)) return;
   if (e.target.id === 'kagamiSh' || e.target.closest('#kagamiShX')) { closeSheet(); return; }
   const b = e.target.closest('button[data-n]'); if (!b) return;
   st.sel = +b.dataset.n; saveSt(); closeSheet(); showIntro(); sfx('pop');
 });
 document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (!$k('kagamiSh').hidden) closeSheet(); else closeGame(); } });
-document.addEventListener('visibilitychange', () => {
-  if (!open) return;
-  if (document.hidden) { hidAt = performance.now(); if (R && running() && R.runFrom) { R.acc += hidAt - R.runFrom; R.runFrom = 0; } if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-  else { if (R && running()) R.runFrom = performance.now(); hidAt = 0; kick(); }
-});
-if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => { readColors(); kick(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener && mq.addListener(f); }
+document.addEventListener('visibilitychange', () => { if (!open) return; if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else kick(); });
 
 /* ---------- 開く・とじる ---------- */
 const openGame = () => {
-  open = true; root.hidden = false; readColors(); renderMute(); lvButton();
-  closeSheet(); resize(); showIntro(); kick();
+  open = true; root.hidden = false; renderMute();
+  const firstV2 = st.op2 === 0;
+  st.op2++;
+  if (firstV2) st.sel = 1;   // はじめて開いたとき（前の版の記録があっても）：段階1から、指のお手本つき
+  saveSt(); lvButton();
+  closeSheet(); resize();
+  if (firstV2) { $k('kagamiPanel').hidden = true; startRound(); }
+  else showIntro();
+  kick();
 };
 const closeGame = () => {
   stopRound(); R = null; setQ('');
   open = false; root.hidden = true; closeSheet();
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
 };
-(window.NekoPlay = window.NekoPlay || []).push({ id: 'kagami', title: '鏡でピカッ', sub: '光をはね返して的に当てよう', icon: '🪞', open: () => openGame() });
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'kagami', title: '鏡でピカッ', sub: '鏡を指で動かして、かくれた猫を光で見つけよう', icon: '🪞', open: () => openGame(), cleared });
 // for checking on this computer only (it shows the answers): not made on the published page
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__kagamiState = () => {
-  const r = cv.getBoundingClientRect(), sp = p => [Math.round(r.left + X(p[0])), Math.round(r.top + Y(p[1]))];
-  const o = { open, sel: st.sel, rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, sc: +sc.toFixed(3), msg: $k('kagamiMsg').textContent, q: qEl.hidden ? '' : qEl.textContent };
-  if (R) Object.assign(o, { mode: R.mode, ti: R.ti, n: R.tasks.length, miss: R.miss, tmiss: R.tmiss, fired: !!R.fired, combo: R.combo, maxC: R.maxC, fever: R.fever, rare: R.rare, bonus: R.bonus, pen: R.pen, helped: !!R.helped, found: R.found.slice(), seen: R.seen.slice(), secs: +secs(performance.now()).toFixed(2) });
-  const t = T();
-  if (t) {
-    o.task = { id: t.id, kind: t.kind, live: !!t.live, pose: Array.isArray(t.pose) ? t.pose.slice() : t.pose, lo: t.lo, hi: t.hi, want: t.want };
-    if (t.kind === 'arc' || t.kind === 'rot' || t.kind === 'dir' || t.kind === 'ret') {
-      o.task.sol = t.multi ? targetsOf(t).map(tg => KG.posesFor(t, tg)) : t.kind === 'ret' ? [] : KG.poses(t);
-      const tr = KG.run(t); o.at = { S: sp(tr.S), P: t.P ? sp(t.P) : null, hit: tr.hits[0] ? sp(tr.hits[0].P) : null };
-      o.task.inc = tr.hits.filter(h => !h.stop).map(h => +h.inc.toFixed(6)); o.task.ref = tr.hits.filter(h => !h.stop).map(h => +h.ref.toFixed(6));
-      o.task.lit = litNow(t, tr).map(x => !!x);
-      o.planTo = { ox, oy, sc, left: r.left, top: r.top };
-      o.plan = { P: t.P || null, S: tr.S, tS: t.S || null, base: t.kind === 'arc' || t.kind === 'ret' ? t.mirrors[t.mi || 0].a + 90 : null };
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.__kagamiPlan = (x, y) => { const r = cv.getBoundingClientRect(); return [+(r.left + X(x)).toFixed(2), +(r.top + Y(y)).toFixed(2)]; };
+  window.__kagamiState = () => {
+    const r = cv.getBoundingClientRect(), sp = p => [Math.round(r.left + X(p[0])), Math.round(r.top + Y(p[1]))];
+    const o = { open, sel: st.sel, rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, sc: +sc.toFixed(3), msg: $k('kagamiMsg').textContent, q: qEl.hidden ? '' : qEl.textContent, demo: !!(R && R.demo), dock: [...$k('kagamiDock').querySelectorAll('button')].map(b => b.textContent + (b.disabled ? '(x)' : '')) };
+    if (R) Object.assign(o, { mode: R.mode, n: R.n, ri: R.ri, rooms: R.rooms.length, miss: R.miss, tmiss: R.tmiss, combo: R.combo, maxC: R.maxC, fever: R.fever, rare: R.rare, helped: !!R.helped, lit: (R.lit || []).map(x => !!x), sel: R.sel, found: (R.found || []).slice(), walked: !!R.walked, anim: R.anim ? R.anim.k : null, done: R.done.slice() });
+    const t = T();
+    if (t) {
+      o.room = { id: t.id, kind: t.kind, live: !!t.live, test: !!t.test, st: t.st };
+      if (t.kind === 'aim' || t.kind === 'pick') {
+        const s = KG.sceneOf(t);
+        o.room.ctl = t.ctl.map(c => ({ k: c.k, v: c.v, lo: c.lo, hi: c.hi, p: c.p ? sp(c.p) : null, pp: c.p || null, m: c.m || null, x: c.x }));
+        o.room.mirrors = s.mirrors.map(m => ({ c: sp(m.c), ends: KG.ends(m).map(sp), pe: KG.ends(m), a: m.a }));
+        o.room.Sp = s.S;
+        o.room.S = sp(s.S); o.room.cats = s.cats.map(c => sp(c.c));
+        if (t.kind === 'aim') o.room.sols = R.solsFor === t ? R.solsC : (R.solsFor = t, R.solsC = t.ctl.length === 1 ? t.cats.map((c, i) => KG.sols(t, i).map(x => x[0])) : [KG.sols(t, 0).sort((x, y) => (x.every(v => v % KG.FSTEP === 0) ? 0 : 1) - (y.every(v => v % KG.FSTEP === 0) ? 0 : 1))]);
+        if (t.kind === 'pick') o.room.ok = t.cand.findIndex(c => c.ok);
+        const tr = KG.run(t); o.room.end = tr.end.kind; o.room.inc = tr.hits.map(h => +h.inc.toFixed(6)); o.room.ref = tr.hits.map(h => +h.ref.toFixed(6));
+      } else if (t.kind === 'grid') {
+        const sol = KG.gridSolve(t, t.n)[0] || {};
+        o.room.sol = Object.keys(sol).map(k => { const [c, rr] = k.split(',').map(Number); return { c, r: rr, m: sol[k], at: sp(KG.cellC(c, rr)) }; });
+        o.room.tray = KG.TRAY(t.n).slice(0, R.gp.tray).map(sp); o.room.placed = Object.assign({}, R.gp.placed); o.room.n = t.n;
+        o.room.end = KG.gridRun(t, R.gp.placed).end.kind;
+      } else {
+        if (t.kind === 'imgdrag') o.room.at = { cat: sp(t.ctl[0].v), need: sp([2 * KG.MX - t.goal[0], t.goal[1]]), v: t.ctl[0].v.slice() };
+        if (t.kind === 'imgpick' || t.kind === 'imgmove') { o.room.cands = t.cand.map(c => sp(c.p)); o.room.ok = t.cand.findIndex(c => c.ok); }
+        if (t.kind === 'img3') o.room.imgs = KG.imgsCorner(t.obj, t.corner[0], t.corner[1]).map(sp);
+      }
     }
-    if (t.kind === 'num') o.task.choices = t.choices.map(c => ({ t: c.t, ok: !!c.ok }));
-    if (t.kind === 'pick') o.task.ans = KG.pickAns(t);
-    if (t.kind === 'img3') o.at = { imgs: KG.imgs3(t.obj, t.mirrors).map(sp), obj: sp(t.obj) };
-    if (t.kind === 'tapimg') o.at = { img: sp(KG.imgOf(t.obj, t.mirrors[0])), obj: sp(t.obj) };
-    if (t.kind === 'drag') o.at = { obj: sp(t.pose), goalObj: sp([300 - t.goal[0], t.goal[1]]), goal: sp(t.goal) };
-  }
-  return o;
-};
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__kagamiPlan = (x, y) => { const r = cv.getBoundingClientRect(); return [Math.round(r.left + X(x)), Math.round(r.top + Y(y))]; };
-readColors();
+    return o;
+  };
+}
 }
 </script>
 <script id="kanjinJs">
