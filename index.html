@@ -3305,6 +3305,42 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .hitoV .hitoTool button{white-space:nowrap;min-width:max-content}
 /* 幅340未満は、計算スペースのボタンだけ次の行へ（ほかの3つの文字を2行に折らない） */
 @media(max-width:339px){.hitoV .hitoTool .hitoMemoB{flex:1 0 100%}}
+/* ---------- 解けた瞬間（cheer。さしこむ部分が cheer を持つときだけ）：「解けた！」の重ね板・道のり・確かめ ---------- */
+.hitoCheer{position:fixed;inset:0;z-index:48;display:grid;place-items:center;background:rgba(10,28,85,.45);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hitoCheer[hidden]{display:none}
+.hitoCheerIn{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 28px 12px;border-radius:26px;background:#fffdf8;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center}
+.hitoCheerCat{display:block;width:clamp(116px,36vw,168px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.22);background:#edf2ff}
+.hitoCheerCat[hidden]{display:none}
+.hitoCheerCat img{width:100%;height:100%;object-fit:cover;display:block}
+.hitoCheerW{font-size:clamp(40px,13vw,58px);font-weight:900;color:#d63c57;line-height:1.15;letter-spacing:.04em}
+.hitoCheerIn small{font-size:13px;font-weight:700;color:#4d5f86}
+.hitoConf{position:absolute;inset:0;pointer-events:none}
+.hitoConf i{position:absolute;top:-18px;width:10px;height:15px;border-radius:2px;animation:hitoFall var(--d) cubic-bezier(.3,.6,.6,1) var(--dl) both}
+@keyframes hitoFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(105vh) rotate(var(--r))}}
+.hitoCheer.isStill .hitoConf i{animation:none}
+@media(prefers-reduced-motion:no-preference){.hitoCheerIn{animation:hitoCheerK .42s cubic-bezier(.2,1.4,.4,1) both}@keyframes hitoCheerK{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}}
+@media(prefers-reduced-motion:reduce){.hitoConf i{animation:none}}
+/* 道のり（図の板）：はじめの式から答えまで、上から順に。最後の行（答え）は緑 */
+.hitoV .hitoPath{width:100%;text-align:left}
+.hitoPathH{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.hitoPathH span{font-size:13px;font-weight:800;color:#4d5f86}
+.hitoPathH b{background:#e0f6ed;color:#07624e;border-radius:10px;padding:2px 12px;font-size:17px;font-weight:900}
+.hitoRows{list-style:none;margin:0;padding:0}
+.hitoRows li{border-radius:10px;padding:0 4px}
+.hitoRows li[hidden]{display:none}
+.hitoPath .hitoRows li{border-left:3px solid #d8e3ff;border-radius:0 10px 10px 0;margin-left:6px}
+.hitoPath .hitoRows li.isEnd{background:#ccf5e4;border-left-color:#0a8f6e}
+/* 確かめ（答える所）：一段ずつ計算した式。合ったら大きな✓ */
+.hitoProof{border-radius:14px;padding:8px 10px 10px;background:#edf2ff;margin:0 0 10px}
+.hitoChkH{font-size:13px;font-weight:800;color:#4d5f86;margin:0 0 2px}
+.hitoOk{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 2px}
+.hitoOk[hidden]{display:none}
+.hitoOkM{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#0a8f6e;color:#fff;font-size:32px;font-weight:900;line-height:1;flex:none}
+.hitoOk b{font-size:clamp(26px,8vw,34px);font-weight:900;color:#046455}
+.hitoChkN{font-size:14px;line-height:1.5;color:#4d5f86;margin:4px 0 0;text-align:center}
+.hitoChkN[hidden]{display:none}
+.hitoFoot span[hidden]{display:none}
+@media(max-width:795px) and (max-height:630px){.hitoPathH b{font-size:15px}.hitoOkM{width:42px;height:42px;font-size:27px}.hitoProof{padding:6px 8px 8px}}
 </style>
 <style id="gyakuCss">
 /* ---------- 一歩ずつ逆算（gyakuCss）：補助輪の共通部品の画面（#hitoView）の中の、逆算の式と答える所。と、計算の画面の「一歩ずつ」ボタン #gyGo。名前はどれも gy で始める ---------- */
@@ -3357,6 +3393,18 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 #hitoView .gyKeys .gyGoK{grid-column:1/-1;min-height:50px;font-size:18px;box-shadow:none}
 @media (max-width:374px){#hitoView .gyMain{font-size:20px}#hitoView .gyOpts button{font-size:18px;min-height:50px}#hitoView .gyKeys button{min-height:42px;font-size:20px}#hitoView .gyInBox{font-size:20px;min-height:44px}}
 @media (max-height:620px){#hitoView .gyKeys{gap:4px}#hitoView .gyKeys button{min-height:38px;font-size:19px}#hitoView .gyKeys .gyGoK{min-height:42px}#hitoView .gyInBox{min-height:42px}}
+/* 解けた瞬間（12/13）：道のりと確かめの行（共通部品の .hitoRows の中）。左そろえで、上から順に読む */
+#hitoView .gyLn{font-size:clamp(16px,4.7vw,20px);line-height:1.8;text-align:left}
+#hitoView .hitoPath .gyLn{font-size:clamp(15px,4.4vw,19px)}
+/* 計算の画面：一歩ずつで見つけた答え（答えの欄の下）。正解したら緑と✓ */
+#calc .gyFound{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;margin:8px 0 0;padding:5px 12px;border-radius:12px;background:var(--soft);color:var(--softink);font-weight:800;line-height:1.5}
+#calc .gyFound[hidden]{display:none}
+#calc .gyFound>span{font-size:13px}
+#calc .gyFound .gyFdV{display:inline-flex;align-items:center;font-size:20px}
+#calc .gyFound.isOk{background:#ccf5e4;color:#046455;font-size:16px}
+#calc .gyFound .gyOkM{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0a8f6e;color:#fff;font-size:18px;font-weight:900;flex:none}
+@media (prefers-color-scheme:dark){#calc .gyFound.isOk{background:#1d4a3e;color:#c9f5e4}}
+@media (prefers-reduced-motion:no-preference){#calc .gyFound.isOk{animation:gyFdK .4s cubic-bezier(.2,1.4,.4,1)}@keyframes gyFdK{0%{transform:scale(.85);opacity:.4}100%{transform:scale(1);opacity:1}}}
 </style>
 </head>
 <body>
@@ -3598,7 +3646,10 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
    - 第3版（hito-v3）：カードにひも付く問題（理科など。cards）をカードから開く口、いくつか選ぶ段（picks）、自分でやってみるの選ぶ答え（pick・picks・fields）、
      まちがえた選択肢に印（さしこむ部分が lockWrong:true のとき）、閉じたときの結果（onClose(result)）、さしこむ部分の undo・trail・hint と ctx.state（逆算）、
      入口の文をさしこむ部分ごとに（entry）、下の一言を開く口ごとに（open の foot）、その場の問題は鍵を開ける前でも開ける（items）。
-     部品がまだ描けない形の問題（社会の ask・checks など）は、入口にも can にも出さない（fitItem の1か所で決める）。 */
+     部品がまだ描けない形の問題（社会の ask・checks など）は、入口にも can にも出さない（fitItem の1か所で決める）。
+   - 解けた瞬間（12/13。ご家庭「一歩ずつ逆算の最後に達成感がない」）：さしこむ部分が cheer(ctx) を持つときだけ、いっしょに解こうの最後の段で正解したら
+     「解けた！」（本体の見出しの実写の猫・紙ふぶき・音）を出し、終わりの画面に道のり（「○歩で解けた」と短くなった式の並び）と確かめ（一段ずつ計算して✓）を出す。
+     中身（式の行）はさしこむ部分が渡す。cheer を持たない教科の終わりの画面は今のまま。音は本体の音を消すボタン（#mute）に従う。保存・通信はしない。 */
 const $h = id => document.getElementById(id);
 const hesc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const prog = () => { try { return typeof window.__nekoProg === 'function' ? window.__nekoProg() : null; } catch (e) { return null; } };
@@ -3760,10 +3811,115 @@ const ctxOf = (it, view) => {
 const plugOf = it => it && it.x ? it.x.plug : null;
 const callPlug = (it, fn, ...a) => { const pl = plugOf(it); if (!pl || typeof pl[fn] !== 'function') return null; try { return pl[fn](...a); } catch (e) { return null; } };
 
+/* ---------- 解けた瞬間（cheer）：さしこむ部分が cheer(ctx) を持つときだけ ----------
+   cheer(ctx) は終わりの画面で呼ぶ。返すのは { path: { rows: [HTML…] }, check: { label, rows: [HTML…], ok, word, note } }（どちらもなくてよい）。
+   - path：はじめの式から答えまでの行（上から順に短くなる）。図の板に「○歩で解けた」（○は段の数＝上の「○ステップ」と同じ）と並べる。
+   - check：確かめの行（一段ずつ計算した式）。ok が true のときだけ、最後に大きな✓と word（「ぴったり！」など）を出す。note は小さな一言。
+   「解けた！」は、最後の段で正解した、そのときだけ（描きなおし・もう一度・題材の切りかえでは出さない）。 */
+let finC = null, cheerGo = false, cheerT = [], cheerTap = false, chkRun = false;
+const rowsOk = a => Array.isArray(a) && a.length > 0 && a.every(r => typeof r === 'string');
+const cheerOf = it => {
+  const pl = plugOf(it); if (!it || !it.fin || !pl || typeof pl.cheer !== 'function') return null;
+  const c = callPlug(it, 'cheer', ctxOf(it)); if (!c || typeof c !== 'object') return null;
+  const path = c.path && rowsOk(c.path.rows) ? c.path : null, check = c.check && rowsOk(c.check.rows) ? c.check : null;
+  return { path, check };
+};
+const rowsH = (rows, hide) => '<ol class="hitoRows">' + rows.map((r, i) => '<li' + (i === rows.length - 1 ? ' class="isEnd"' : '') + (hide && i ? ' hidden' : '') + '>' + r + '</li>').join('') + '</ol>';
+const pathH = (p, n) => '<div class="hitoPath"><p class="hitoPathH"><span>道のり</span><b>' + n + '歩で解けた！</b></p>' + rowsH(p.rows) + '</div>';
+const checkH = (c, play) => '<div class="hitoProof' + (play ? ' isPlay' : '') + '" id="hitoChk"><p class="hitoChkH">' + hesc(c.label || '確かめ算') + '</p>' + rowsH(c.rows, play) +
+  (c.ok === true ? '<p class="hitoOk" id="hitoOk"' + (play ? ' hidden' : '') + '><span class="hitoOkM" aria-hidden="true">✓</span>' + (c.word ? '<b>' + hesc(c.word) + '</b>' : '') + '</p>' : '') +
+  (c.note ? '<p class="hitoChkN" id="hitoChkN"' + (play ? ' hidden' : '') + '>' + hesc(c.note) + '</p>' : '') + '</div>';
+const calm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+// 音：その場で作る。本体の音を消すボタン（#mute。aria-pressed が false のとき音なし）に従う。最初の音は、答えを押したタップの中で鳴らす（iPhone）
+let actx = null;
+const muted = () => { const m = document.getElementById('mute'); return !!m && m.getAttribute('aria-pressed') === 'false'; };
+const ac = () => {
+  if (!actx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { actx = new A(); } catch (e) { return null; } }
+  if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+  return actx;
+};
+const unlock = () => {
+  if (muted()) return;
+  const a = ac(); if (!a || a.__hitoOn) return;
+  try { const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0); a.__hitoOn = true; } catch (e) {}
+};
+const tone = (a, t, f, d, type, vol) => {
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .03);
+};
+const pop = (a, t) => {   // クラッカーの「ぽん」：短い雑音を高い所から下げる
+  const n = Math.floor(a.sampleRate * .12), b = a.createBuffer(1, n, a.sampleRate), ch = b.getChannelData(0);
+  for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; f.type = 'bandpass'; f.Q.value = .9; f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(700, t + .1);
+  g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+  s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + .13);
+};
+const sfx = kind => {
+  if (muted()) return;
+  try {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime + .01;
+    // 解けた：クラッカーの音と、上がっていく4つの音（ソ・シ・レ・ソ）、最後にきらっと
+    if (kind === 'solve') { pop(a, t); [784, 987.8, 1174.7, 1568].forEach((f, i) => tone(a, t + .05 + i * .075, f, .2, 'triangle', .13)); tone(a, t + .38, 2349.3, .35, 'sine', .05); tone(a, t + .44, 3136, .3, 'sine', .035); }
+    // ぴったり：2つの高い音（本体の正解の音と同じ高さ）
+    else if (kind === 'ok') { tone(a, t, 1318.5, .16, 'sine', .15); tone(a, t + .1, 1760, .32, 'sine', .15); }
+  } catch (e) {}
+};
+const cheerStop = () => { for (const x of cheerT) clearTimeout(x); cheerT = []; cheerTap = false; chkRun = false; const c = $h('hitoCheer'); if (c) { c.hidden = true; c.querySelector('.hitoConf').innerHTML = ''; } };
+const later = (f, ms) => { cheerT.push(setTimeout(f, ms)); };
+// 確かめの行を、一段ずつ出す。最後に✓（ok のときだけ）。動きを減らす設定では、はじめから全部出す
+// 出した行が画面の下に切れていたら、その行が見える所まで送る（✓を見せるのがいちばん大事。道のりは上に流れてよい）
+const follow = el => {
+  if (!el) return;
+  const b = el.getBoundingClientRect().bottom - innerHeight + 14;
+  if (b <= 0) return;
+  if (calm() || typeof root.scrollTo !== 'function') root.scrollTop += b; else root.scrollTo({ top: root.scrollTop + b, behavior: 'smooth' });
+};
+const chkAll = () => {
+  const k = $h('hitoChk'); if (!k) return;
+  k.querySelectorAll('li[hidden]').forEach(li => { li.hidden = false; });
+  const o = $h('hitoOk'), nt = $h('hitoChkN'); if (o) o.hidden = false; if (nt) nt.hidden = false;
+  k.classList.remove('isPlay'); chkRun = false;
+};
+const chkPlay = () => {
+  const k = $h('hitoChk'); if (!k) return;
+  if (calm()) { chkAll(); follow($h('hitoChkN') || $h('hitoOk') || k); if ($h('hitoOk')) sfx('ok'); return; }
+  const li = [...k.querySelectorAll('li[hidden]')], o = $h('hitoOk'), nt = $h('hitoChkN');
+  follow(k.querySelector('li'));
+  chkRun = true;
+  li.forEach((x, i) => later(() => { x.hidden = false; x.classList.add('hitoAnim'); follow(x); }, 380 + i * 520));
+  later(() => {
+    if (o) { o.hidden = false; o.classList.add('hitoAnim'); sfx('ok'); }
+    if (nt) nt.hidden = false;
+    follow(nt || o || k); k.classList.remove('isPlay'); chkRun = false;
+  }, 380 + li.length * 520 + 160);
+};
+// 「解けた！」：出てすぐの0.3秒はタップを受けない（最後に押したボタンの所に「もとの画面にもどる」が出るため）。1.3秒で消える。タップで先へ
+const cheerEnd = () => { const c = $h('hitoCheer'); if (!c || c.hidden) return; for (const x of cheerT) clearTimeout(x); cheerT = []; cheerTap = false; c.hidden = true; c.querySelector('.hitoConf').innerHTML = ''; chkPlay(); };
+const cheerStart = () => {
+  const c = $h('hitoCheer'), still = calm();
+  const im = document.querySelector('#headCat img.photo'), src = im ? im.getAttribute('src') : '';
+  $h('hitoCheerCat').innerHTML = src ? '<img alt="" src="' + hesc(src) + '" draggable="false">' : '';
+  $h('hitoCheerCat').hidden = !src;
+  const cols = ['#ffcf3f', '#ff8fa8', '#7cc0ff', '#9be38f', '#ffffff', '#c9a7ff'], n = still ? 8 : 28;
+  c.querySelector('.hitoConf').innerHTML = Array.from({ length: n }, (_, i) => '<i style="left:' + (still ? 6 + i * 12 : Math.random() * 100).toFixed(1) + '%;' + (still ? 'top:' + (8 + (i % 2) * 70 + Math.random() * 10).toFixed(1) + '%;' : '') +
+    'background:' + cols[i % cols.length] + ';--d:' + (1 + Math.random() * .5).toFixed(2) + 's;--dl:' + (Math.random() * .25).toFixed(2) + 's;--r:' + Math.round(Math.random() * 720 - 360) + 'deg"></i>').join('');
+  c.classList.toggle('isStill', still);
+  c.hidden = false; cheerTap = false;
+  sfx('solve');
+  later(() => { cheerTap = true; }, 300);
+  later(cheerEnd, 1300);
+};
+
 /* ---------- 描く ---------- */
 const draw = () => {
   const it = cur(), board = bk && mode !== 'guided' && bk.phase !== 'step' ? boardItem() : it && it.resume ? it.look : it;
-  const h = board ? callPlug(board, 'board', ctxOf(board, board.bare ? 'bare' : 'main')) : '';
+  // 解けたあと（cheer の道のりがあるとき）は、図の板に道のり（はじめの式から答えまで）
+  const fc = mode === 'guided' && it && it.fin ? finC : null;
+  const h = fc && fc.path ? pathH(fc.path, it.e.steps.length) : board ? callPlug(board, 'board', ctxOf(board, board.bare ? 'bare' : 'main')) : '';
   $h('hitoDraw').innerHTML = h || '';
   $h('hitoDraw').parentNode.hidden = !h;
 };
@@ -3822,7 +3978,15 @@ const customPlug = it => it && it.s && it.s.kind === 'custom' ? plugOf(it) : nul
 // 見出しと、閉じるボタンの名前（さしこむ部分の entry.title があればそれ。算数は「ひとつずつ図で解く」のまま）
 // 下の一言（開く口ごと）。open({ foot }) で渡す：文字列（どの場面も同じ）か { guided, self, help }（場面ごと。ないものは今の文）。80字まで
 let foot = null;
-const footOf = (k, d) => { const f = foot, t = typeof f === 'string' ? f : f && typeof f === 'object' && typeof f[k] === 'string' ? f[k] : ''; return t ? t.slice(0, 80) : d; };
+// { guided, self, help, fin }：fin は終わりの画面だけの文（ないときは guided）。場面ごとの形で空の文（''）を渡すと、その場面は一言を出さない
+const footOf = (k, d) => {
+  const f = foot;
+  if (typeof f === 'string') return f ? f.slice(0, 80) : d;
+  if (!f || typeof f !== 'object') return d;
+  if (k === 'fin' && typeof f.fin !== 'string') k = 'guided';
+  return typeof f[k] === 'string' ? f[k].slice(0, 80) : d;
+};
+const setFoot = t => { $h('hitoFootN').textContent = t; $h('hitoFootN').hidden = !t; };
 const backLabel = () => route === 'redo' ? '解き直しにもどる' : from === 'card' ? 'カードにもどる' : 'もとの画面にもどる';
 const heading = it => {
   // 解き直しで題材が2つ以上のときは、最初の題材の見出しのまま（題材を切りかえても上の段がずれない。逆算のセッションの頼み）
@@ -3880,9 +4044,11 @@ const memoToAns = () => {
 // 別の問題に移ったら、白にもどす（紙は出したまま）
 const memoKeep = k => { if (k === memoKey) return; memoKey = k; if (memo) memo.clear(); };
 const memoReset = () => { memoKey = ''; if (memo) { memo.clear(); memo.close(); } memoW.hidden = true; memoW.querySelector('.hitoMemoPaper').style.height = ''; memoB.setAttribute('aria-pressed', 'false'); memoB.setAttribute('aria-label', '計算スペース。指で書ける紙を出す'); };
-const render = () => { if (mode === 'guided') { if (books.length) renderGuided(); } else if (bk) renderBlank(); };
+const render = () => { cheerStop(); if (mode === 'guided') { if (books.length) renderGuided(); } else if (bk) renderBlank(); };
 const renderGuided = () => {
   const s = st(), a = list(), it = a[s.n], e = it.e, x = it.fin || it.s;
+  finC = it.fin ? cheerOf(it) : null;
+  const play = cheerGo && !!finC; cheerGo = false;   // 「解けた！」は、最後の段で正解したときだけ
   memoKeep('g' + topic + ':' + e.id);
   const zc = callPlug(it, 'zoomOf', ctxOf(it));
   root.classList.remove('isBlank');
@@ -3907,15 +4073,19 @@ const renderGuided = () => {
   if (it.fin) {
     run.done = true;
     if (recOn) markDone(e.id);
-    const nx = nextLabel();
-    h = '<p class="hitoBadge">いっしょに解けたね</p><h3 class="hitoDoneT">' + hesc(x.title) + '</h3><div class="hitoReview">' + x.lines.map(l => '<div>' + hesc(l) + '</div>').join('') + '</div>' +
-      (nx ? '<button type="button" class="hitoSubmit hitoNext" id="hitoNext">' + hesc(nx) + '　›</button>' : '<button type="button" class="hitoSubmit hitoNext" id="hitoBye">' + backLabel() + '</button>');
+    const nx = nextLabel(), btn = nx ? '<button type="button" class="hitoSubmit hitoNext" id="hitoNext">' + hesc(nx) + '　›</button>' : '<button type="button" class="hitoSubmit hitoNext" id="hitoBye">' + backLabel() + '</button>';
+    if (finC) {   // cheer のあるさしこむ部分：確かめ（一段ずつ）と、短い一言
+      const ls = x.lines.filter(l => l);
+      h = '<p class="hitoBadge">いっしょに解けたね</p><h3 class="hitoDoneT">' + hesc(x.title) + '</h3>' + (finC.check ? checkH(finC.check, play) : '') +
+        (ls.length ? '<div class="hitoReview">' + ls.map(l => '<div>' + hesc(l) + '</div>').join('') + '</div>' : '') + btn;
+    } else h = '<p class="hitoBadge">いっしょに解けたね</p><h3 class="hitoDoneT">' + hesc(x.title) + '</h3><div class="hitoReview">' + x.lines.map(l => '<div>' + hesc(l) + '</div>').join('') + '</div>' + btn;
   } else h = taskH(it, ctxOf(it));
   $h('hitoTask').innerHTML = h;
   $h('hitoFootT').textContent = 'いっしょに解こう';
-  $h('hitoFootN').textContent = footOf('guided', recOn && route === 'redo' ? '練習だよ。卒業とﾊﾑｺｲﾝは、自力でもう一度で。' : '練習だよ。記録とﾊﾑｺｲﾝは変わらないよ。');
+  setFoot(footOf(it.fin ? 'fin' : 'guided', recOn && route === 'redo' ? '練習だよ。卒業とﾊﾑｺｲﾝは、自力でもう一度で。' : '練習だよ。記録とﾊﾑｺｲﾝは変わらないよ。'));
   root.classList.toggle('isBars', !!x.tall);
   fitCtl();
+  if (play) cheerStart();
 };
 
 /* ---------- 少し助けて（自力でもう一度から来たとき） ----------
@@ -3983,8 +4153,8 @@ const renderBlank = () => {
   $h('hitoHint').textContent = inStep && it && it.s ? 'ヒント' : '少し助けて';
   $h('hitoHint').disabled = bk.phase === 'done' || bk.phase === 'checks' || bk.phase === 'helpq' || (bk.phase === 'ask' && !hasHelp());
   $h('hitoTip').innerHTML = '';
-  if (route === 'redo') { $h('hitoFootT').textContent = '少し助けて'; $h('hitoFootN').textContent = footOf('help', '助けを使った回は練習。卒業は、あした以降の自力でもう一度で。'); }
-  else { $h('hitoFootT').textContent = bk.helped ? '少し助けて' : '自分でやってみる'; $h('hitoFootN').textContent = bk.helped ? footOf('help', '助けを使った回は練習だよ。記録とﾊﾑｺｲﾝは変わらないよ。') : footOf('self', '自分でやってみよう。記録とﾊﾑｺｲﾝは変わらないよ。'); }
+  if (route === 'redo') { $h('hitoFootT').textContent = '少し助けて'; setFoot(footOf('help', '助けを使った回は練習。卒業は、あした以降の自力でもう一度で。')); }
+  else { $h('hitoFootT').textContent = bk.helped ? '少し助けて' : '自分でやってみる'; setFoot(bk.helped ? footOf('help', '助けを使った回は練習だよ。記録とﾊﾑｺｲﾝは変わらないよ。') : footOf('self', '自分でやってみよう。記録とﾊﾑｺｲﾝは変わらないよ。')); }
   const lastNote = bk.learned[bk.learned.length - 1];
   let h = '', stepH = '';
   if (bk.phase === 'helpq') {
@@ -4108,7 +4278,9 @@ const accept = v => {
     if (v !== x.a && !sameNum(v, x.a)) { miss((x.wrong && x.wrong[v]) || x.h); return; }
   }
   if (mode !== 'guided') bk.learned.push(noteOf(it));
-  s.n++; clr(s); render();
+  s.n++; clr(s);
+  if (mode === 'guided' && list()[s.n] && list()[s.n].fin) cheerGo = true;
+  render();
 };
 const keyIn = k => {
   if (mode !== 'guided' && bk.phase === 'ask') { askKey(k); return; }
@@ -4239,6 +4411,8 @@ const trail = () => {
 };
 const nextHelp = () => { bk.hi = Math.min(bk.hi + 1, bk.e.item.blank.help.length - 1); };
 const onClick = ev => {
+  if (mode === 'guided' && books.length && cur()) { const pl = plugOf(cur()); if (pl && typeof pl.cheer === 'function') unlock(); }   // 音の準備は本人のタップの中で（iPhoneはタップの外で作った音を鳴らさない）。cheer を持つ教科だけ
+  if (ev.target.closest && ev.target.closest('#hitoCheer')) { if (cheerTap) cheerEnd(); return; }
   if (ev.target === $h('hitoPop')) { closePop(); return; }
   const it = mode === 'guided' || (bk && bk.phase === 'step') ? cur() : null, x = it ? it.fin || it.s : null;
   if (it && ev.target.closest('#hitoDraw') && !$h('hitoZoom').hidden) { zoom(it.i >= (it.e.tapNear || 0)); return; }
@@ -4335,7 +4509,8 @@ root.innerHTML =
     '</div>' +
     '<div class="hitoFoot"><span id="hitoFootT">いっしょに解こう</span><span class="hitoFootN" id="hitoFootN"></span></div>' +
   '</div>' +
-  '<div class="hitoPop" id="hitoPop" hidden role="dialog" aria-modal="true" aria-labelledby="hitoCap"><div class="hitoPopIn" id="hitoPopIn"><h3 class="hitoCap" id="hitoCap"></h3><div id="hitoInfo"></div><button type="button" class="hitoSubmit hitoClose" id="hitoClose">とじる</button></div></div>';
+  '<div class="hitoPop" id="hitoPop" hidden role="dialog" aria-modal="true" aria-labelledby="hitoCap"><div class="hitoPopIn" id="hitoPopIn"><h3 class="hitoCap" id="hitoCap"></h3><div id="hitoInfo"></div><button type="button" class="hitoSubmit hitoClose" id="hitoClose">とじる</button></div></div>' +
+  '<div class="hitoCheer" id="hitoCheer" hidden role="status"><div class="hitoConf" aria-hidden="true"></div><div class="hitoCheerIn"><span class="hitoCheerCat" id="hitoCheerCat"></span><b class="hitoCheerW">解けた！</b><small>タップで先へ</small></div></div>';
 document.body.appendChild(root);
 memoW = $h('hitoMemo'); memoB = $h('hitoMemoB');
 root.addEventListener('click', onClick);
@@ -4409,7 +4584,7 @@ const open = (opts = {}) => {
 };
 const close = () => {
   if (root.hidden) return;
-  closePop(); memoReset(); root.hidden = true;
+  closePop(); cheerStop(); memoReset(); root.hidden = true;
   if (adhoc) { ({ books, states, topic, sig } = adhoc); adhoc = null; }
   mode = 'guided'; bk = null; recOn = true; route = 'redo'; foot = null;
   // 開いた側へ結果を渡す：{ done（最後まで進んだ・答えが合った）, wrong（どこかで誤答）, hint（ヒント）, model（お手本）, help（少し助けて） }
@@ -4450,6 +4625,7 @@ document.addEventListener('keydown', ev => {
   if (!(ev.ctrlKey || ev.metaKey || ev.altKey)) ev.stopImmediatePropagation();
 });
 const hitoKey = ev => {
+  if (!$h('hitoCheer').hidden) { ev.preventDefault(); ev.stopImmediatePropagation(); if (cheerTap && (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Escape')) cheerEnd(); return; }
   if (!$h('hitoPop').hidden) { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopImmediatePropagation(); closePop(); } return; }
   if (ev.key === 'Escape') { ev.preventDefault(); ev.stopImmediatePropagation(); close(); return; }
   if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
@@ -4573,6 +4749,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
 //   どちらも、組み立てた式を最後まで解いて、元の答えと同じになるときだけ「一歩ずつ」を出す（古いデータに別の手順を当てない）。
 // ・数は分数のまま正確に持ち、見せるときだけ小数・帯分数にする。本人が入れた形（小数・分数）で式に残す。
 // ・端末への保存・通信・ﾊﾑｺｲﾝは扱わない。計算の画面では、本人が一歩目に答えたら、その問題を1回目の正解に数えない（csess.tries を1にする）。
+// ・解けた瞬間（12/13。ご家庭「最後に達成感がない」）：共通部品の cheer に、道のり（はじめの式から答えまで）と確かめ（□に答えを入れて一段ずつ計算）の行を渡す。
+//   計算の画面にもどったら、見つけた答えを小さく出しておく（入れるのは本人）。入れて正解したら、一言と✓で祝う。数え方（tries・正解の数）は変えない。
 (() => {
   'use strict';
   const hook = () => (window.__nekoGy && window.__nekoGy.Calc ? window.__nekoGy : null);
@@ -4994,11 +5172,24 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     return ok ? '□に' + leafT(x) + 'を入れて計算すると、最後は' + leafT(r) + '。' + (leafT(r) !== leafT(G.P.rhs) ? leafT(G.P.rhs) + 'と同じだから、' : '') + '右の数とぴったりだね。' : '□に入れて計算すると、右の数と合わないね。';
   };
   const finalOf = G => { const z = stateAt(G, G.kinds.length); return G.P.plain ? z.tree : z.rhs; };   // 見つけた数（□のない計算は、式が1つの数になったもの）
+  // 確かめの行：元の式の□に答えを入れて、先に計算できる所から一段ずつ。右の数が小数・整数で、答えが小数で書けるときは小数で入れる（途中も小数で見えるように）。
+  // 組めないときは null（終わりの画面は今の文のまま）。ok は値が右の数と同じとき（C.same）
+  const proofRows = (G, x) => {
+    const r = G.P.rhs, put = (r.show === 'dec' || r.show === 'int') && x.v.d !== 1 && isTerm(x.v) ? leaf(x.v, 'dec', decS(x.v)) : x;
+    let t = fillHole(G.P.tree, put); const rows = [fH(t, null, put)];
+    for (let g = 0; t.k === 'op'; g++) {
+      const u = ready(t)[0], v = u && run(u.a, u.op, u.b); if (!v || g > 40) return null;
+      t = replace(t, u, autoNode(v, u.a, u.b)); rows.push(EQ + fH(t));
+    }
+    if (t.k !== 'num') return null;
+    const ok = C.same(t.v, r.v);
+    return { rows, ok, note: !ok ? '右の数と合わないね。' : leafT(t) === leafT(r) ? '' : leafT(t) + 'は、' + leafT(r) + 'と同じ数だね。' };   // 形がちがうときだけ一言
+  };
   const finOf = (G, o) => {
     const f = {};
     Object.defineProperty(f, 'title', { enumerable: true, get: () => guard('fin', () => (G.P.plain ? '答え＝' : '□＝') + leafT(finalOf(G)), '') });
     Object.defineProperty(f, 'lines', { enumerable: true, get: () => guard('fin', () => {
-      const x = finalOf(G), v = x.v, L = [G.P.plain ? 'くくりを1つずつ計算して、式が1つの数になったね。' : proofOf(G, x)];
+      const x = finalOf(G), v = x.v, pr = G.P.plain || !!proofRows(G, x), L = pr ? [] : [G.P.plain ? 'くくりを1つずつ計算して、式が1つの数になったね。' : proofOf(G, x)];   // 確かめの行が出せるときは、確かめの文を出さない
       if (o.calc) { L.push(G.P.plain ? 'もどったら、この答えを入れてね。' : 'もどったら、見つけた□を答えに入れてね。'); if (v.d !== 1 && isTerm(v)) L.push('答えは、小数でも分数でも入れられるよ（' + decS(v) + '＝' + valT(v) + '）。'); }
       return L;
     }, ['']) });
@@ -5126,6 +5317,16 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     }, ''),
     question: ctx => guard('question', () => { const G = gOf(ctx.item); return G ? '<div class="gyEq gyMain">' + eqH(G.P.tree, G.P.rhs) + '</div>' : ''; }, ''),
     work: ctx => guard('work', () => { const G = gOf(ctx.item); return G && ctx.step ? '<div id="gyW" class="gyW">' + workIn(G, ctx) + '</div>' : ''; }, '<p class="gyNote">うまく出せなかったよ。×でもどって、もう一度開いてね。</p>'),
+    // 解けた瞬間（共通部品の cheer）：道のり（はじめの式→…→答え）と、確かめ（□のない計算は「はじめの式＝答え」）
+    cheer: ctx => guard('cheer', () => {
+      const G = gOf(ctx.item); if (!G || !ctx.fin) return null;
+      const z = stateAt(G, G.kinds.length), x = finalOf(G), row = h => '<div class="gyEq gyLn">' + h + '</div>';
+      if (!z.trail.length) return null;
+      const path = G.P.plain ? [row(fH(G.P.tree))].concat(z.trail.map(t => row(EQ + fH(t.tree)))) : [row(eqH(G.P.tree, G.P.rhs))].concat(z.trail.map(t => row(eqH(t.tree, t.rhs))));
+      if (G.P.plain) return { path: { rows: path }, check: { label: 'はじめの式', rows: [row(fH(G.P.tree) + '<span class="gyNw">' + EQ + '<span class="gyFr">' + leafH(x) + '</span></span>')], ok: true, word: '' } };
+      const pr = proofRows(G, x);
+      return { path: { rows: path }, check: pr ? { label: '確かめ算', rows: pr.rows.map(row), ok: pr.ok, word: pr.ok ? 'ぴったり！' : '', note: pr.note } : null };
+    }, null),
     judge: (ctx, v) => guard('judge', () => { const G = gOf(ctx.item); return G ? judgeOf(G, ctx, v) : { ok: false, say: 'もう一度、確かめてみよう。' }; }, { ok: false, say: 'もう一度、確かめてみよう。' }),
     click: (ctx, el) => guard('click', () => {
       const G = gOf(ctx.item), hp = el && el.dataset ? el.dataset.hp || '' : ''; if (!G || !ctx.step) return;
@@ -5167,9 +5368,27 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const go = document.createElement('button');
     go.type = 'button'; go.id = 'gyGo'; go.className = 'gyGo'; go.hidden = true; go.textContent = '一歩ずつ';
     box.insertBefore(go, type);
+    // 一歩ずつで見つけた答え（その問題のあいだだけ、答えの欄の下に小さく。入れるのは本人）。入れて正解したら、✓と一言
+    let found = null;
+    const chip = document.createElement('p');
+    chip.id = 'gyFound'; chip.className = 'gyFound'; chip.hidden = true; chip.setAttribute('role', 'status');
+    box.appendChild(chip);
+    const chipUpd = x => {
+      if (found && (!x || x.p !== found.p)) found = null;
+      if (!found) { chip.hidden = true; return; }
+      if (x.c.state === 'input') { if (!found.shown) { found.shown = true; chip.className = 'gyFound'; chip.innerHTML = '<span>' + (found.plain ? '一歩ずつで出た答え' : '一歩ずつで見つけた答え') + '</span><b class="gyFdV">' + found.h + '</b>'; } chip.hidden = false; return; }
+      const right = !!$g('cAns') && $g('cAns').classList.contains('right');
+      if (!right) { chip.hidden = true; return; }
+      if (found.cheered) return;
+      // 本体の「見直して正解できたね！」のあと（数え方は本体のまま）。一言を祝う形にして、札に✓
+      found.cheered = true;
+      chip.className = 'gyFound isOk'; chip.innerHTML = '<span class="gyOkM" aria-hidden="true">✓</span><span>正解</span><b class="gyFdV">' + found.h + '</b>'; chip.hidden = false;
+      const bub = $g('cBubble'); if (bub) bub.textContent = found.plain ? 'やったね！出た答えで正解できたね！' : 'やったね！見つけた□で正解できたね！';
+    };
     const now = () => { const h = hook(); const c = h && typeof h.now === 'function' ? h.now() : null; const p = c && c.list ? c.list[c.i] : null; return c && p && typeof p === 'object' ? { c, p } : null; };
     const upd = () => {
       const x = now(), Pb = x && x.c.state !== undefined && canOpen() ? probOfCalc(x.p) : null;
+      chipUpd(x);
       go.hidden = !Pb;
       if (!Pb) return;
       const wrong = x.c.state === 'result' && $g('cAns') && $g('cAns').classList.contains('wrong');
@@ -5185,14 +5404,16 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       const x = now(), Pb = x && probOfCalc(x.p), h = hojo(); if (!Pb || !h || !canOpen()) return;
       const c = x.c, p = x.p;
       const item = makeItem(Pb, {
-        id: 'gyaku-calc', calc: true, ref: '計算と逆算　' + (p.label || (Pb.plain ? '計算' : '逆算')), start: '計算するたびに、式が短くなっていくよ。',
+        id: 'gyaku-calc', calc: true, ref: '計算と逆算　' + (p.label || (Pb.plain ? '計算' : '逆算')), start: '計算するたびに、式が短くなっていくよ。いっしょに解いた問題は、1回目の正解には数えないよ。',
         onHelp: () => { if (c.state === 'input' && c.list[c.i] === p) c.tries = Math.max(1, Number(c.tries) || 0); }
       });
       const G = gs.get(item);
       titleNow = Pb.plain ? '一歩ずつ計算' : null;
-      // from：閉じるボタンが「もとの画面にもどる」になる。foot：下の一言（統合役の決めた文）。どちらも共通部品の第3版
-      const ok = h.open({ items: [item], plug: 'gyaku', from: 'calc', foot: 'いっしょに解いた問題は、1回目の正解には数えないよ。', onClose: () => {
+      // from：閉じるボタンが「もとの画面にもどる」になる（共通部品の第3版）。foot：下の一言。「1回目の正解には数えない」は始める前の説明（start）へ移したので、
+      // 段の画面でも終わりの画面でも出さない（12/13、統合役の決定）
+      const ok = h.open({ items: [item], plug: 'gyaku', from: 'calc', foot: { guided: '', fin: '' }, onClose: () => {
         titleNow = null;
+        if (c.state === 'input' && c.list[c.i] === p && G.done) found = { p, plain: !!Pb.plain, h: (Pb.plain ? '' : SQ + EQ) + leafH(finalOf(G)) };
         upd();
         const bub = $g('cBubble');
         if (bub && c.state === 'input' && c.list[c.i] === p && G.done) bub.textContent = Pb.plain ? '一歩ずつで出た答えを、入れてね' : '一歩ずつで見つけた□を、答えに入れてね';
@@ -5215,12 +5436,20 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     return { n, total: G.kinds.length, kind: kd, eq: eqT(z.tree, z.rhs), want, opts, small: G.small ? (G.small.i + '/' + G.small.z.parts.length) : null, done: !!G.done, errs: errs.slice(), trail: z.trail.map(t => eqT(t.calc, t.out) + ' → ' + eqT(t.tree, t.rhs)) };
   };
   // 確かめるときだけ（手元のサーバーのとき）：計算の画面の問題 p から式を組めるか、最後まで解いて答えと合うか、「どこ」の選びがいくつ出るか
-  if (LOCAL) window.__gyProbe = p => guard('probe', () => {
+  if (LOCAL) window.__gyProbe = (p, style) => guard('probe', () => {
     const Pb = probOfCalc(p); if (!Pb) return null;
     const G = { P: Pb, kinds: kindsOf(Pb), acts: [], raw: [], o: {} }, where = [];
     for (let k = 0; k < G.kinds.length; k++) if (G.kinds[k] === 'where') where.push(optionsAt(stateAt(G, k), 'where').filter(o => !o.ok).length);
-    const fin = finalOf(G);
-    return { plain: !!Pb.plain, total: Pb.total, steps: G.kinds.length, wrongOpts: where, ok: !!fin && C.same(fin.v, Pb.ans), errs: errs.slice() };
+    const fin = finalOf(G), out = { plain: !!Pb.plain, total: Pb.total, steps: G.kinds.length, wrongOpts: where, ok: !!fin && C.same(fin.v, Pb.ans), errs: errs.slice() };
+    if (style) {   // 解けた瞬間の行も作ってみる（style は本人の入れ方：'auto' お手本の形・'dec' 小数で書けるものは小数・'frac' 分数）
+      const item = makeItem(Pb, { id: 'probe', calc: true }), H = gs.get(item);
+      for (let k = 0; style !== 'auto' && k < H.kinds.length; k++) if (H.kinds[k] === 'calc') { const z = stateAt(H, k), v = calcOf(z, z.focus).v; H.raw[k] = v.d === 1 ? String(v.n) : style === 'dec' && isTerm(v) ? decS(v) : v.n + '/' + v.d; }
+      H.done = true;
+      const c = PLUG.cheer({ item, fin: item.fin }), txt = h => String(h).replace(/<[^>]+>/g, '');
+      out.cheer = c ? { path: c.path ? c.path.rows.map(txt) : [], check: c.check ? c.check.rows.map(txt) : [], ok: !!(c.check && c.check.ok), word: c.check ? c.check.word : '', note: c.check ? c.check.note || '' : '' } : null;
+      out.title = item.fin.title; out.lines = item.fin.lines; out.errs = errs.slice();
+    }
+    return out;
   }, 'err');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', calcInit); else calcInit();
 })();
@@ -8101,6 +8330,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 41, d: '12/12', t: 'タイムトラベルにヒントがついたよ', s: '「ヒント」を押すたびに、手がかり→近くの駅→答えの駅の順に教えてくれるよ。ヒントは、まちがいには数えないよ。字も大きくしたよ。' },
   { id: 42, d: '12/12', t: 'ねこの川くだり：小さい画面でも見やすく', s: '小さい画面でも、ヒントの札でねこの舟がかくれないようにしたよ。' },
   { id: 43, d: '12/13', t: '鏡でピカッ：段階が11になったよ', s: '鏡の面との角、2まいの鏡、像で光の道、合わせ鏡、全身鏡、受験の形の力だめしが増えたよ。新しい形は、はじめに「いっしょに」一歩ずつ。' },
+  { id: 44, d: '12/13', t: '一歩ずつ：解けたら「解けた！」', s: '一歩ずつで最後まで解くと、猫と紙ふぶきで「解けた！」が出るよ。式がどう短くなったかと、□に答えを入れた確かめ算も見られるよ。もどったら、見つけた答えが小さく出ているよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
