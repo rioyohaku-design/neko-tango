@@ -1540,6 +1540,34 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (prefers-color-scheme:dark){.chisoNew{background:#4a3f1c;color:#f3f0e6}.chisoSt>em s{color:#5d6884}.chisoDig{background:#4a3f1c;color:#f3f0e6}.chisoDig>b{color:#ffb347}.chisoRock{background:rgba(255,255,255,.08);color:#f3f0e6}.chisoRock.open{color:#18213a}.chisoZkB{background:#4a3f1c;color:#ffe7a3}i.chisoPic{background:rgba(255,255,255,.1);color:#8a93ad}}
 @media (prefers-reduced-motion:reduce){.chisoConf{display:none}.chisoFinger svg{transition:none}.chisoFinger.tap i,.chisoRes,.chisoCombo.pop,.chisoCard.shake,.chisoStage.fever,.chisoRock.knock,.chisoRock.kira .chisoSp,.chisoGot,.chisoRock.open::before{animation:none}}
 @media (max-width:359px){.chisoAskB{font-size:18px}.chisoAskS{font-size:13px}.chisoBar{gap:5px}.chisoTitle{font-size:16px}.chisoMenuB{padding:0 9px;font-size:14px}.chisoDots{gap:4px}.chisoDots i{width:17px;height:17px}.chisoCard{font-size:13px;padding-left:30px}.chisoCh button{font-size:15px}.chisoRock{height:88px}.chisoRk{width:64px;height:58px}.chisoPic{width:50px;height:50px}i.chisoPic{line-height:50px}.chisoZc span{font-size:12px}}
+.chisoHint{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:28px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#1d2a5c;font:inherit;font-weight:900;font-size:14px;line-height:1;padding:0 10px;box-shadow:0 2px 0 rgba(0,0,0,.25);cursor:pointer}
+.chisoHint[hidden]{display:none}
+.chisoHint i{width:6px;height:6px;border-radius:50%;background:#ffb02e;flex:none}
+.chisoHint i:first-of-type{margin-left:3px}
+.chisoHint i.used{background:rgba(29,42,92,.2)}
+.chisoResN{font-size:14px;margin:4px 0 0;opacity:.85}
+.chisoTl{position:relative;padding-top:44px;user-select:none;-webkit-user-select:none;touch-action:none}
+.chisoPv{position:absolute;left:0;right:0;top:0;height:38px}
+.chisoTlT{text-align:right;font-size:12px;font-weight:900;color:#d9e4ff;margin-top:3px;line-height:1.2}
+.chisoPc{position:absolute;top:0;left:0;min-height:36px;border:0;border-radius:12px;background:#ffe27a;color:#5a3a00;font:inherit;font-weight:900;font-size:15px;padding:0 12px;box-shadow:0 3px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,226,122,.35);cursor:grab;touch-action:none;transition:left .25s,top .25s;z-index:2;white-space:nowrap}
+.chisoPc.drag{transition:none;transform:scale(1.06);z-index:3}
+.chisoPc.put::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#ffe27a}
+.chisoPc.sel{box-shadow:0 0 0 4px #fff}
+.chisoPc.ok{background:#9be38f}
+.chisoPc.ok::after{border-top-color:#9be38f}
+.chisoPc.ng{background:#ff9a9a}
+.chisoPc.ng::after{border-top-color:#ff9a9a}
+.chisoPc.now,.chisoEv.now{outline:3px solid #fff;outline-offset:1px}
+.chisoTr{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px;align-items:stretch}
+.chisoEv{background:#fff;color:var(--btn);border-radius:11px;font-weight:900;font-size:13px;line-height:1.25;padding:5px;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 3px 0 var(--deep)}
+.chisoGap{display:flex;align-items:center;justify-content:center;margin:0 3px;border:2px dashed rgba(255,255,255,.7);border-radius:9px;color:#ffe27a;font-weight:900;font-size:15px}
+.chisoGap i{font-style:normal}
+.chisoGap.over,.chisoGap.got{background:rgba(255,226,122,.3);border-style:solid;border-color:#ffe27a}
+.chisoGap.off{opacity:.25}
+.chisoGap.hint{border-style:solid;border-color:#ffb02e;animation:chisoHintP 1s ease-in-out infinite alternate}
+@keyframes chisoHintP{from{box-shadow:0 0 0 2px rgba(255,176,46,.35)}to{box-shadow:0 0 0 6px rgba(255,176,46,.75)}}
+@media (prefers-reduced-motion:reduce){.chisoGap.hint{animation:none;box-shadow:0 0 0 4px rgba(255,176,46,.6)}.chisoPc{transition:none}}
+@media (max-width:359px){.chisoHint{font-size:13px;padding:0 8px}.chisoCombo{font-size:13px;padding:2px 8px}.chisoDots{gap:3px}.chisoDots i{width:16px;height:16px}.chisoEv{font-size:12px;padding:4px 3px}.chisoTr{grid-template-columns:1fr 26px 1fr 26px 1fr 26px}.chisoPc{font-size:14px;padding:0 10px}}
 </style>
 <style id="baibaiCss">
 /* ---------- shop game (ねこのお店・売買損益): its own full-screen layer, ids, classes and keyframes start with "baibai" ---------- */
@@ -6038,6 +6066,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   { id: 30, d: '12/12', t: '地層ストン：つぶを動かして積もらせよう', s: '問いが上に大きく出るよ。つぶを枠へ動かすと、海の底に地層が積もるよ。積む問題は、1つ予想すると一気にストンと積もるよ。' },
   { id: 31, d: '12/12', t: '鏡でピカッ：鏡を指で動かして猫を見つけよう', s: '鏡のはしを指でつかんで回したり、ます目に運んだりできるよ。光が猫に当たると、暗い部屋にかくれた猫がぱっと明るくなるよ。' },
   { id: 32, d: '12/12', t: 'タイムトラベル：まちがえても最後まで行けばクリア', s: 'まちがいが少ないと★がふえるよ。同じ段階を2回やると、つぎの段階もひらくよ。まちがえたあとは、画面のどこをタップしても次へ進むよ。' },
+  { id: 33, d: '12/12', t: '地層ストン：まちがえても最後まで行けるよ', s: 'どの問いにもヒントボタンがついたよ。海の深さ・できる順番・かぎ層・断層も、指で動かして答えるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -12509,6 +12538,10 @@ const CHISOCORE = (() => {
   st.z = isObj(st.z) ? Object.fromEntries(Object.entries(st.z).filter(([k, v]) => /^[a-z0-9]{1,12}$/.test(k) && intIn(v, 1, 9999))) : {};
   // t: 見せたお手本の名前（初めての操作のときだけ指で見せる。見せたら、ここに入れて1度だけ書く）。これだけを見なおす
   st.t = Array.isArray(st.t) ? st.t.filter((x, i, a) => typeof x === 'string' && /^[a-z]{1,8}$/.test(x) && a.indexOf(x) === i).slice(0, 16) : [];
+  // f: 段階ごとの「さいごまでやった回数」（星がつかなくても、同じ段階を2回さいごまでやると、つぎの段階が開く）。これだけを見なおす。
+  //   星（star）と星がついた回数（clr）の意味は前のまま（星1つ＝6もんでまちがい2つまで）。だから、あそぶのﾊﾑｺｲﾝの数え方も前のまま
+  st.f = arr(st.f, 1e6);
+  const finCount = i => Math.max(st.f[i], st.star[i] ? 1 : 0);
   const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12533,7 +12566,7 @@ const CHISOCORE = (() => {
     '<div class="chisoIn">' +
       '<div class="chisoBar"><button class="chisoIc" id="chisoX" aria-label="もどる">×</button><b class="chisoTitle" id="chisoTitle">地層ストン</b>' +
         '<button class="chisoMenuB" id="chisoMenuB">段階</button><button class="chisoIc" id="chisoMu"></button></div>' +
-      '<div class="chisoTop"><div class="chisoDots" id="chisoDots" aria-hidden="true"></div><span class="chisoCombo" id="chisoCombo" hidden></span></div>' +
+      '<div class="chisoTop"><div class="chisoDots" id="chisoDots" aria-hidden="true"></div><button type="button" class="chisoHint" id="chisoHint" hidden>ヒント<i></i><i></i><i></i></button><span class="chisoCombo" id="chisoCombo" hidden></span></div>' +
       '<div class="chisoInfo"><p class="chisoMsg" id="chisoMsg" role="status" aria-live="polite"></p></div>' +
       '<div class="chisoStage" id="chisoStage"><canvas id="chisoCv"></canvas><button type="button" class="chisoSkip" id="chisoSkip" hidden>スキップ</button></div>' +
       '<div class="chisoDock" id="chisoDock"></div>' +
@@ -12588,6 +12621,10 @@ const CHISOCORE = (() => {
       else if (kind === 'paka') { noise(a, t, .18, 2400, 600, .16, 1); tone(a, t + .02, 520, .12, 'triangle', .12, 1040); tone(a, t + .12, 1318.5, .18, 'sine', .08); }
       else if (kind === 'rare') { [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => tone(a, t + .1 + i * .07, f, .3, 'sine', .07)); noise(a, t + .1, .5, 5000, 3000, .04, .5); }
       else if (kind === 'un') tone(a, t, 520, .12, 'sine', .1, 380);
+      else if (kind === 'roll') { for (let i = 0; i < 8; i++) { tone(a, t + i * .1, 980 - i * 45, .05, 'sine', .06 - i * .005); noise(a, t + i * .1, .04, 3200, 1800, .04, 2); } }   // ころころ（ビー玉）
+      else if (kind === 'drill') { noise(a, t, .55, 520, 180, .2, 3); tone(a, t, 92, .5, 'sawtooth', .05, 70); for (let i = 0; i < 5; i++) noise(a, t + i * .1, .05, 1400, 700, .09, 2); }   // ゴリゴリ（ドリル）
+      else if (kind === 'stamp') { tone(a, t, 230, .13, 'sine', .26, 115); noise(a, t, .05, 1800, 900, .13, 1.5); }   // ポン（はんこ）
+      else if (kind === 'hint') { tone(a, t, 1046.5, .16, 'sine', .07); tone(a, t + .08, 1568, .22, 'sine', .06); }   // ヒント（やさしいチャイム）
       else if (kind === 'pick') tone(a, t, 880, .06, 'sine', .08, 1100);
       else if (kind === 'tick') tone(a, t, 1800, .03, 'sine', .04);
       else if (kind === 'swish') noise(a, t, .2, 2600, 700, .12, .9);
@@ -12607,7 +12644,7 @@ const CHISOCORE = (() => {
   const play = (dur, fn) => new Promise(res => { anims.push({ t0: now(), dur: skipping ? 1 : Math.max(1, dur), fn, res }); kick(); });
   const wait = ms => play(ms, () => {});
   const skipOff = () => { skipping = false; const b = document.getElementById('chisoSkip'); if (b) b.hidden = true; };
-  const autoRun = async fn => { const b = document.getElementById('chisoSkip'); if (b) b.hidden = false; try { await fn(); } finally { skipOff(); } };
+  const autoRun = async fn => { const b = document.getElementById('chisoSkip'); if (b) b.hidden = false; try { renderHint(); await fn(); } finally { skipOff(); } };
   let sc = null;   // the scene of the question now
   const frame = t => {
     raf = 0;
@@ -12619,9 +12656,11 @@ const CHISOCORE = (() => {
     tickCoach(t);
     draw(t);
     shake *= .82;
-    if (open && (anims.length || parts.length || pops.length || shake > .2 || (coach && !coach.still) || idleOn())) raf = requestAnimationFrame(frame); else lastT = 0;
+    if (hintReady) renderHint();
+    if (open && (anims.length || parts.length || pops.length || shake > .2 || (coach && !coach.still) || idleOn() || (phase === 'play' && hintN >= 3 && !reducedMo()))) raf = requestAnimationFrame(frame); else lastT = 0;
   };
-  const kick = () => { if (open && !raf && !document.hidden) raf = requestAnimationFrame(frame); };
+  let hintReady = false;   // ヒントのボタンの出し入れ（下で作る）
+  const kick = () => { if (hintReady) renderHint(); if (open && !raf && !document.hidden) raf = requestAnimationFrame(frame); };
   const resize = () => {
     const r = stageEl.getBoundingClientRect();
     W = Math.max(100, Math.round(r.width)); H = Math.max(100, Math.round(r.height));
@@ -12683,7 +12722,8 @@ const CHISOCORE = (() => {
   };
   /* ---------- お手本：初めての操作のときだけ、半透明の指で約3秒見せる（触るとすぐ消える）。動きを減らす設定では、指は動かさず矢印と一言 ---------- */
   let coach = null, touched = false;
-  const COACH = { sort: 'drag', sortAsk: 'drag', src: 'drag', env: 'drag', kfos: 'drag', sea: 'drag', build: 'stack', age: 'stack', oldest: 'layer', tap: 'layer', spring: 'line', order: 'card', key: 'slide', fmake: 'push', fold: 'push' };
+  let hintN = 0, hinted = 0;   // hintN: この問いで出したヒントの段（0〜3）／hinted: この回（6もん）で、自分で押したヒントの数（★3はヒント0のときだけ）
+  const COACH = { sort: 'drag', sortAsk: 'drag', src: 'drag', env: 'drag', kfos: 'drag', sea: 'drag', build: 'stack', age: 'stack', oldest: 'layer', tap: 'layer', read: 'bar', spring: 'line', order: 'slot', key: 'slide', fmake: 'push', fold: 'push', fread: 'push' };
   const fing = $c('chisoFinger'), fingW = $c('chisoFingerW'), inEl = root.querySelector('.chisoIn');
   const placeFinger = p => {
     const r = cv.getBoundingClientRect(), b = inEl.getBoundingClientRect();
@@ -12701,11 +12741,13 @@ const CHISOCORE = (() => {
     return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3]];
   };
   const endCoach = () => { if (!coach) return; coach = null; fing.hidden = true; fing.className = 'chisoFinger'; kick(); };
-  const startCoach = () => {
-    const id = q && COACH[q.kind];
-    if (!id || st.t.includes(id) || !sc || !sc.coach || touched || phase !== 'play') return;
+  const startCoach = again => {
+    const id = q && sc && (sc.coachId ? sc.coachId() : COACH[q.kind]);
+    if (!id || st.t.includes(id) || !sc || !sc.coach || (touched && !again) || phase !== 'play' || busy) return;
     const plan = sc.coach(id); if (!plan || !plan.kf) return;
     st.t.push(id); saveSt();   // 見せたお手本は、つぎからは出さない（同じキーに、このときだけ書く）
+    // 新しい形の1問目は「いっしょに」：考えること1行を先に出して（ヒントの1段め。自分で押したヒントには数えない）、指で動かし方を見せる
+    if (!hintN) { hintN = 1; tipAsk(THINK(q)); renderHint(); }
     coach = Object.assign({ id, t0: now(), still: reducedMo(), press: -1 }, plan);
     if (coach.still) { const k = coach.kf[1] || coach.kf[0]; coach.kf = [[0, k[1], k[2], 0]]; }   // 動きを減らす設定：指は1か所に止めたまま
     fingW.textContent = plan.word || ''; fing.classList.toggle('up', !!plan.up); fing.hidden = false; coach.p = coachAt(now()); placeFinger(coach.p);
@@ -13089,6 +13131,7 @@ const CHISOCORE = (() => {
   const setMsg = (head, body, ng) => { $c('chisoMsg').className = 'chisoMsg'; $c('chisoMsg').innerHTML = (head ? '<b' + (ng ? ' class="ng"' : '') + '>' + head + '</b>' : '') + jw(body || ''); };
   // 問いは図の上に大きく：すること1つ（大きい字）と、そのための状況やヒント（小さい字。高さはいつも1行分とっておく）
   const ASKW = ['河口のすぐ近く', '少し沖', '沖の深い所'];
+  const PIV = { tilt: 'かたむく', fold: 'しゅう曲', fault: '断層' };
   const splitP = s => { s = String(s || ''); const i = s.indexOf('。'); return i > 0 && i < s.length - 1 ? [s.slice(0, i), s.slice(i + 1)] : ['', s]; };
   let askTip = '', askAlt = null;
   const askOf = q => {
@@ -13100,23 +13143,77 @@ const CHISOCORE = (() => {
       case 'src': return [q.round ? '角が丸いつぶが見つかった' : '角がとがったつぶが見つかった', 'このつぶが来た所へ動かそう'];
       case 'oldest': return [q.col.length + 'つの層が重なっている', q.ask === 'old' ? 'いちばん古い層をタップしよう' : 'いちばん新しい層をタップしよう'];
       case 'build': return [splitP(q.prompt)[0], 'いちばん下に積もるつぶを、柱へ動かそう'];
-      case 'read': return ['下の層から順に見ていこう', '海の深さは、どう変わった？'];
+      case 'read': return ['海の深さは、どう変わった？', q.choices.length > 2 ? '「とちゅう」と「さいご」の深さを動かそう' : '「さいご」の海の深さを、横に動かそう'];
       case 'tap': return ['', q.ask === 'near' ? 'いちばん河口の近くで積もった層をタップ' : 'いちばん沖の深い所で積もった層をタップ'];
       case 'spring': return ['雨の水がしみこんだ', 'わき水が出る境目の点をタップしよう'];
       case 'age': return ['下の層ほど古い', q.top ? 'いちばん新しい化石を、柱へ動かそう' : 'いちばん古い化石を、柱へ動かそう'];
       case 'env': return [f + 'の化石が出た', '化石を、そのころの場所へ動かそう'];
       case 'kfos': return [f + 'の化石', '化石から分かることへ動かそう'];
       case 'sea': return ['この層は、海で積もった', '入っていた化石を、層へ動かそう'];
-      case 'order': return ['この地層は、どんな順番でできた？', '古いできごとから順に、カードをタップ'];
+      case 'order': { const pv = q.ans.filter(id => !['dep1', 'erode', 'dep2'].includes(id)).map(id => '「' + PIV[id] + '」'); return ['この地層は、どんな順番でできた？', pv.length > 1 ? pv.join('と') + 'を、すきまへ動かそう' : pv[0] + 'を、入るすきまへ動かそう']; }
       case 'key': return ['柱のいちばん上が地表', '柱を上下に動かして、地表の標高に合わせよう'];
       case 'fmake': return ['外へ引っぱるか、内へおすか', '地層を横に動かして、' + (q.want === 'normal' ? '正断層' : '逆断層') + 'をつくろう'];
       case 'fold': return ['外へ引っぱるか、内へおすか', '地層を横に動かして、しゅう曲させよう'];
-      case 'fread': return ['上盤は、上がった？下がった？', String(q.prompt || '')];
+      case 'fread': return q.askForce ? ['この断層は、どんな力でできた？', '地層を横に動かして、力をかけよう'] : ['この断層の名前は？', 'はんこをつまんで、断層におそう'];
     }
     return splitP(q.prompt);
   };
   const setAsk = () => { const a = askOf(q), m = $c('chisoMsg'); m.className = 'chisoMsg ask'; m.innerHTML = '<span class="chisoAskS' + (askTip ? ' tip' : '') + '">' + jw(esc(askTip || a[0])) + '</span><span class="chisoAskB">' + jw(esc(a[1])) + '</span>'; };
   const tipAsk = s => { askTip = s; setAsk(); };
+  // ヒント：答える前に、自分で押せる。押すたびに一段ずつ（1 考えること1行 → 2 候補をしぼる → 3 答えを光らせる）。まちがいには数えない
+  const THINK = q => {
+    switch (q.kind) {
+      case 'sort': return '大きいつぶほど重く、早くしずむ';
+      case 'sortAsk': return '大きいつぶほど、河口の近くでしずむ';
+      case 'src': return '流れる水で運ばれると、角がとれる';
+      case 'oldest': return '地層は、下から順に積もる';
+      case 'tap': return '大きいつぶほど、河口の近くに積もる';
+      case 'build': return '細かいつぶほど、深い所まで運ばれる';
+      case 'read': return '細かいつぶは深い所、大きいつぶは浅い所';
+      case 'spring': return 'どろの層は、水を通しにくい';
+      case 'age': return q.top ? '新しい時代の化石ほど、上の層から出る' : '古い時代の化石ほど、下の層から出る';
+      case 'env': return '示相化石は、そのころの環境を教える';
+      case 'kfos': return '時代が分かる化石と、環境が分かる化石';
+      case 'sea': return '海にすんでいた生き物をさがそう';
+      case 'order': return q.ans.includes('fault') ? '断層が上の地層まで切っているか見よう' : q.ans.includes('fold') ? '上の地層も曲がっているか見よう' : '上の地層もかたむいているか見よう';
+      case 'key': return !askAlt ? '柱のいちばん上を、地表の標高に' : q.mode === 'depth' ? '水平な地層は、どこでも同じ標高' : '火山灰の層の標高をくらべよう';
+      case 'fmake': case 'fread': return '断層面の上にのっている側が上盤';
+      case 'fold': return 'しゅう曲は、地層が波のように曲がる';
+    }
+    return '';
+  };
+  // 2つから選ぶ問いの2段め（しぼる物がないので、もう一歩近い1行）
+  const THINK2 = q => {
+    switch (q.kind) {
+      case 'src': return q.round ? '水の中でころがると、丸くなる' : 'ころがっていないつぶは、角がとがる';
+      case 'kfos': return q.ans === 0 ? '短い間に広くいた生き物は、時代の目印' : 'すめる所が決まった生き物は、環境の目印';
+      case 'fmake': return q.want === 'normal' ? '引っぱると、上盤はずり下がる' : 'おすと、上盤はずり上がる';
+      case 'fold': return '両はしを近づけると、波の形になる';
+      case 'fread': return q.type === 'normal' ? '上盤は、下にずれている' : '上盤は、上にずれている';
+    }
+    return 'ちがうものを1つ、うすくしたよ';
+  };
+  const HINT3 = '光っている所が答えだよ';
+  const hintB = $c('chisoHint');
+  let hintShown = null;
+  const renderHint = () => {
+    const on = phase === 'play' && !busy && !!sc && !sc.locked && hintN < 3;
+    const key = on + '|' + hintN;
+    if (key === hintShown) return; hintShown = key;
+    hintB.hidden = !on; hintB.querySelectorAll('i').forEach((e, i) => e.classList.toggle('used', i < hintN));
+    hintB.setAttribute('aria-label', 'ヒント（あと' + (3 - hintN) + 'つ）');
+  };
+  const applyHint = n => {
+    hintN = n;
+    const s = n === 1 ? THINK(q) : sc && sc.hint ? sc.hint(n) : n === 2 ? THINK2(q) : HINT3;
+    if (s) tipAsk(s);
+    sfx('hint'); renderHint(); kick();
+  };
+  hintReady = true;
+  hintB.addEventListener('click', e => { e.stopPropagation(); if (phase !== 'play' || busy || hintN >= 3 || !sc || sc.locked) return; touched = true; endCoach(); hinted++; applyHint(hintN + 1); });
+  // ヒントの3段めで、答えの所をゆっくり光らせる（触っても消えない）
+  const hintRing = (x, y, r, t) => { const k = reducedMo() ? .7 : .5 + .5 * Math.sin(t / 260); g.save(); g.globalAlpha = .5 + .5 * k; g.lineWidth = 5; g.strokeStyle = '#ffb02e'; g.beginPath(); g.arc(x, y, r + 6 + 5 * k, 0, 7); g.stroke(); g.restore(); };
+  const hintA = t => reducedMo() ? .7 : .5 + .5 * Math.sin(t / 260);
   const renderTop = () => {
     $c('chisoDots').innerHTML = qs.map((x, i) => '<i class="' + (marks[i] === true ? 'ok' : marks[i] === false ? 'ng' : i === qi && phase === 'play' ? 'now' : '') + '"></i>').join('');
     const cb = $c('chisoCombo');
@@ -13143,30 +13240,34 @@ const CHISOCORE = (() => {
       if (combo >= 2) pop(combo + 'れんぞく！', W / 2, H * .2, 26 + Math.min(combo, 6) * 2, combo >= 3 ? '#ffb347' : '#ffe27a');
       burst(W / 2, H * .3, 18 + Math.min(combo, 6) * 3, SPARK, 4);
       setMsg(OKH[Math.min(combo, OKH.length) - 1], esc(q.ok));
+    } else if (q.fixed) {   // 1回まちがえてから、自分で正しくできた（まちがいは1つ数える。しかる言い方にしない）
+      combo = 0; sfx('kachi');
+      setMsg('できた！', esc(q.ok));
     } else {
       combo = 0; sfx('bad');
-      setMsg(q.miss ? 'できた！' : pick1(NGH), q.miss ? esc('とちゅうで、まちがえたよ') : '<small>' + esc(pick1(NGL)) + '</small>', true);
+      setMsg(pick1(NGH), '<small>' + esc(pick1(NGL)) + '</small>', true);
     }
-    renderTop();
+    renderTop(); renderHint();
     const last = qi === qs.length - 1;
-    dockSet((ok ? '' : '<div class="chisoFb">' + jw(esc(q.why)) + '</div>') + '<button class="chisoB main" id="chisoNext">' + (last ? 'けっかを見る' : 'つぎへ') + '</button>');
+    dockSet((ok || q.fixed ? '' : '<div class="chisoFb">' + jw(esc(q.why)) + '</div>') + '<button class="chisoB main" id="chisoNext">' + (last ? 'けっかを見る' : 'つぎへ') + '</button>');
     kick();
   };
-  // a mistake on the way (the question goes on, but it is not counted as right)
-  const miss = hint => { q.miss = true; sfx('un'); tipAsk(hint); };
+  // まちがい：1問で数えるのは1回まで。1回目は短く知らせて、もう1回（retry が true）。2回目は、アプリが答えを見せて進む（retry が false）
+  const retry = s => { if (q.miss) return false; q.miss = true; sfx('un'); tipAsk(s || 'おしい！もう1回'); return true; };
+  const got = () => { if (q.miss) { q.fixed = true; judge(false); } else judge(true); };
   const startQ = () => {
     gen++; anims = []; parts = []; pops = []; busy = false; cache.clear(); endCoach(); touched = false; askTip = ''; askAlt = null;
-    q = qs[qi]; q.miss = false; phase = 'play'; skipOff();
+    q = qs[qi]; q.miss = false; q.fixed = false; hintN = 0; phase = 'play'; skipOff();
     if (q.kind === 'age') q.top = qs.slice(0, qi).filter(x => x.kind === 'age').length % 2 === 1;   // 化石は「いちばん古い」と「いちばん新しい」をかわりばんこに
     sc = (SCENE[q.kind] || SCENE.bins)();
     setAsk(); dockSet(''); if (sc.dock) sc.dock();
-    renderTop(); kick();
+    renderTop(); renderHint(); kick();
     const gg = gen; setTimeout(() => { if (gg === gen) startCoach(); }, 500);   // お手本は、図が出てから
   };
   const next = () => { if (qi < qs.length - 1) { qi++; startQ(); } else finish(); };
   const startRound = s => {
     stage = s; lvl = Math.min(2, st.clr[s]);
-    qs = K.round(s, lvl, (Date.now() ^ (Math.random() * 1e9)) >>> 0); qi = 0; combo = 0; maxc = 0; right = 0; marks = []; bed = [[], [], []];
+    qs = K.round(s, lvl, (Date.now() ^ (Math.random() * 1e9)) >>> 0); qi = 0; combo = 0; maxc = 0; right = 0; marks = []; bed = [[], [], []]; hinted = 0;
     const cf = $c('chisoConf'); cf.hidden = true; cf.innerHTML = '';   // 前の回の紙ふぶきを残さない
     closeSheet(); startQ();
   };
@@ -13191,13 +13292,13 @@ const CHISOCORE = (() => {
       move(x, y) {
         if (!d) return;
         if (Math.hypot(x - d.x0, y - d.y0) > 8) d.moved = true;
-        if (d.tok && d.moved) { d.tok.drag = true; d.tok.x = x - d.dx; d.tok.y = y - d.dy; D.hover = zoneAt(d.tok.x, d.tok.y); }
+        if (d.tok && d.moved) { d.tok.drag = true; d.tok.x = x - d.dx; d.tok.y = y - d.dy; D.hover = zoneAt(d.tok.x, d.tok.y); if (D.hover < 0) D.hover = zoneAt(x, y); }
       },
       up(x, y) {
         const e = d; d = null; D.hover = -1; if (!e) return;
         if (e.tok) {
           e.tok.drag = false;
-          if (e.moved) { const z = zoneAt(e.tok.x, e.tok.y); if (z >= 0) onDrop(e.tok, z); else { const h = e.tok.home(); moveTo(e.tok, h[0], h[1], 260); sfx('swish'); } }
+          if (e.moved) { let z = zoneAt(e.tok.x, e.tok.y); if (z < 0) z = zoneAt(x, y); if (z >= 0) onDrop(e.tok, z); else { const h = e.tok.home(); moveTo(e.tok, h[0], h[1], 260); sfx('swish'); } }
           else if (onTapTok) onTapTok(e.tok);
         } else if (!e.moved && zoneAt(x, y) === e.zone) onTapZone(e.zone);
       }
@@ -13225,7 +13326,8 @@ const CHISOCORE = (() => {
     const homeOf = (k, i) => { const G = geo(), r = G.R * GSZ[k]; return ask ? [W * (.22 + .28 * ((i + 1 + qi % 2) % 3)), G.R * 1.15 + 10] : [Math.max(r + 10, G.mx * .62), G.R * 1.15 + 10]; };
     const toks = (ask ? K.GRAINS : [q.grain]).map((k, i) => mkTok({ k, i }, () => homeOf(k, i)));
     let bad = -1, done = false, target = -1;
-    const zoneAt = (x, y) => { const G = geo(); if (x < G.mx - 6 || y < G.sea - 26 || y > G.fy(clamp(x, G.mx, W)) + 30) return -1; return clamp(Math.floor((x - G.mx) / G.zw), 0, 2); };
+    // 枠の当たりは広く：海の線より下なら、横の位置でいちばん近い枠に吸いつく（枠のふちや、海底より下で離しても入る）
+    const zoneAt = (x, y) => { const G = geo(); if (x < G.mx - 30 || y < G.sea - 26) return -1; return clamp(Math.floor((x - G.mx) / G.zw), 0, 2); };
     const cxOf = z => { const G = geo(); return G.zx(z) + G.zw / 2; };
     const topOf = z => { const G = geo(), cx = cxOf(z); return G.fy(cx) - bed[z].reduce((a, L) => a + L.h, 0) * G.lt; };
     const bandC = z => { const G = geo(), cx = cxOf(z); return [cx, G.fy(cx) - G.bh / 2]; };
@@ -13246,17 +13348,27 @@ const CHISOCORE = (() => {
     const chooseZone = async z => {
       if (done || busy) return; done = busy = true; touched = true; endCoach();
       const gg = gen, ok = z === q.ans, t = toks[0];
-      if (!ok) { bad = z; sfx('un'); t.fly = true; await moveTo(t, cxOf(z), geo().sea - 6, 220, easeOut); if (gg !== gen) return; await wait(380); if (gg !== gen) return; bad = -1; }
+      if (!ok) {
+        bad = z; t.fly = true; await moveTo(t, cxOf(z), geo().sea - 6, 200, easeOut); if (gg !== gen) return;
+        if (retry('おしい！' + THINK(q))) { await wait(150); if (gg !== gen) return; bad = -1; const h = t.home(); await moveTo(t, h[0], h[1], 230); if (gg !== gen) return; t.fly = false; done = busy = false; kick(); return; }   // 1回目：もどって、もう1回
+        await wait(200); if (gg !== gen) return; bad = -1;   // 2回目：アプリが正しい所へしずめて見せる
+      }
       await sink(t, q.ans, gg, ok); if (gg !== gen) return;
-      judge(ok);
+      if (ok) got(); else judge(false);
     };
     const chooseTok = async t => {
       if (done || busy) return; done = busy = true; touched = true; endCoach();
       const gg = gen, ok = t.k === q.ans;
-      if (!ok) { t.fly = true; await shakeTok(t); const h = t.home(); await moveTo(t, h[0], h[1], 200); t.fly = false; if (gg !== gen) return; }
+      if (!ok) {
+        t.fly = true; await shakeTok(t); const h = t.home(); await moveTo(t, h[0], h[1], 180); t.fly = false; if (gg !== gen) return;
+        if (retry('おしい！' + THINK(q))) { done = busy = false; kick(); return; }
+      }
       await sink(toks[K.GRAINS.indexOf(q.ans)], q.zone, gg, ok); if (gg !== gen) return;
-      judge(ok);
+      if (ok) got(); else judge(false);
     };
+    // ヒントの2段め：遠いほうの外れを1つうすく（答えから遠い枠・遠いつぶ）
+    const far = a => a === 0 ? 2 : 0;
+    const dimZ = () => ask ? -1 : far(q.ans), dimT = () => ask ? far(K.GRAINS.indexOf(q.ans)) : -1;
     const D = ask ? dragger(() => toks, (x, y) => { const G = geo(); return y > G.sea - 10 && x > G.mx - 6 ? q.zone : -1; }, t => chooseTok(t), null, t => chooseTok(t))
       : dragger(() => toks, zoneAt, (t, z) => chooseZone(z), z => chooseZone(z));
     return {
@@ -13294,9 +13406,10 @@ const CHISOCORE = (() => {
         for (let i = 0; i < 3; i++) {
           const a = G.zx(i) + 5, b = G.zx(i + 1) - 5;
           const on = ask ? (i === q.zone && (D.hover >= 0 || target === i)) : (D.hover === i || target === i || coachZ === i || (coach && coach.still && coach.allZ));
-          const off = ask && i !== q.zone;
+          const off = (ask && i !== q.zone) || (hintN >= 2 && i === dimZ() && !done);
+          const hot = !ask && hintN >= 3 && i === q.ans && !done;
           g.beginPath(); g.moveTo(a, G.fy(a)); g.lineTo(b, G.fy(b)); g.lineTo(b, G.fy(b) - G.bh); g.lineTo(a, G.fy(a) - G.bh); g.closePath();
-          g.fillStyle = bad === i ? 'rgba(255,90,90,.35)' : on ? 'rgba(255,226,122,.34)' : off ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.12)'; g.fill();
+          g.fillStyle = bad === i ? 'rgba(255,90,90,.35)' : on ? 'rgba(255,226,122,.34)' : hot ? 'rgba(255,176,46,' + (.2 + .3 * hintA(t)).toFixed(2) + ')' : off ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.12)'; g.fill();
           g.setLineDash(on || bad === i ? [] : [7, 5]); g.lineWidth = on || bad === i ? 3.5 : 2.2;
           g.strokeStyle = bad === i ? '#ff8a8a' : on ? '#ffe27a' : off ? 'rgba(255,255,255,.28)' : 'rgba(255,255,255,.85)'; g.stroke(); g.setLineDash([]);
           if (ask && i === q.zone && !done) txt('？', (a + b) / 2, G.fy((a + b) / 2) - G.bh / 2 - 2, { size: 26, col: '#ffe27a' });
@@ -13318,9 +13431,13 @@ const CHISOCORE = (() => {
         }
         // the grains
         for (const tk of toks) if (tk.live) {
-          if (!tk.fly && !tk.drag) glow(tk.x, tk.y, tk.r, t);
+          const dim = hintN >= 2 && tk.i === dimT() && !done;
+          if (!tk.fly && !tk.drag && !dim) glow(tk.x, tk.y, tk.r, t);
+          if (ask && hintN >= 3 && tk.k === q.ans && !done && !tk.drag) hintRing(tk.x, tk.y, tk.r, t);
+          if (dim) g.globalAlpha = .35;
           token(tk.x, tk.y, tk.r * tk.s, grainIn(tk.k), tk.drag);
           if (tk.s > .9 && !tk.drag && !tk.fly) txt(K.ROCK[tk.k].name, tk.x, tk.y + tk.r + 13, { size: 15 });
+          g.globalAlpha = 1;
         }
         if (coach && coach.ghost && coach.p && coach.p[2]) { g.save(); g.globalAlpha = .5; token(coach.p[0], coach.p[1], toks[0].r, grainIn(toks[0].k)); g.restore(); }
       },
@@ -13333,7 +13450,8 @@ const CHISOCORE = (() => {
         const p = [toks[0].x, toks[0].y], c = [0, 1, 2].map(bandC), sx = (G.mx + W) / 2;
         return { word: 'つまんで、枠へ', ghost: true, allZ: true, kf: [[0, p[0] + 34, p[1] + 46, 0], [350, p[0], p[1], 0], [520, p[0], p[1], 1], [1200, c[0][0], c[0][1], 1], [1650, c[1][0], c[1][1], 1], [2100, c[2][0], c[2][1], 1], [2700, p[0], p[1], 1], [2850, p[0], p[1], 0], [3100, p[0], p[1], 0]], arrow: [p[0] + toks[0].r + 4, p[1] + 6, sx, G.sea - 8] };
       },
-      hits: () => { const G = geo(); return { toks: toks.map(t => [t.x, t.y]), R: toks.map(t => Math.round(t.r)), zones: [0, 1, 2].map(bandC), hover: D.hover, target, sea: G.sea, bed: bed.map(z => z.map(L => L.k + (L.ghost ? '?' : ''))) }; }
+      hint: n => n === 2 ? 'ちがうものを1つ、うすくしたよ' : HINT3,
+      hits: () => { const G = geo(); return { toks: toks.map(t => [t.x, t.y]), R: toks.map(t => Math.round(t.r)), zones: [0, 1, 2].map(bandC), zoneBot: [0, 1, 2].map(i => { const c = bandC(i); return [c[0], Math.round(G.fy(c[0]) + 24)]; }), hover: D.hover, target, sea: G.sea, dim: ask ? dimT() : dimZ(), bed: bed.map(z => z.map(L => L.k + (L.ghost ? '?' : ''))) }; }
     };
   };
   SCENE.sort = SCENE.coast; SCENE.sortAsk = SCENE.coast;
@@ -13348,14 +13466,19 @@ const CHISOCORE = (() => {
     const geo = () => { const top = H * .44, gap = 8, bw = (W - 12 - gap * (n - 1)) / n; return { top, bw, gap, bx: i => 6 + i * (bw + gap), bh: H - top - 6 }; };
     const tok = mkTok({ k: isF ? q.fos : (q.round ? 'round' : 'angular') }, () => [W / 2, H * .2]);
     let bad = -1, good = -1, done = false, inBin = 0;
+    const dimB = n >= 3 ? [0, 1, 2, 3, 4].find(i => i < n && i !== q.ans && Math.abs(i - q.ans) === Math.max(...Array.from({ length: n }, (_, j) => j === q.ans ? -1 : Math.abs(j - q.ans)))) : -1;
     const zoneAt = (x, y) => { const G = geo(); if (y < G.top - 16) return -1; for (let i = 0; i < n; i++) if (x >= G.bx(i) - 4 && x <= G.bx(i) + G.bw + 4) return i; return -1; };
     const choose = async z => {
       if (done || busy) return; done = busy = true; touched = true; endCoach(); const gg = gen, ok = z === q.ans, G = geo();
-      if (!ok) { bad = z; sfx('un'); tok.fly = true; await flyTo(tok, G.bx(z) + G.bw / 2, G.top + G.bh * .55, 300, 20); if (gg !== gen) return; await wait(260); bad = -1; }
+      if (!ok) {
+        bad = z; tok.fly = true; await flyTo(tok, G.bx(z) + G.bw / 2, G.top + G.bh * .55, 260, 20); if (gg !== gen) return;
+        if (retry('おしい！' + THINK(q))) { await wait(120); if (gg !== gen) return; bad = -1; const h = tok.home(); await moveTo(tok, h[0], h[1], 230); if (gg !== gen) return; tok.fly = false; done = busy = false; kick(); return; }
+        await wait(200); if (gg !== gen) return; bad = -1;
+      }
       tok.fly = true; await flyTo(tok, G.bx(q.ans) + G.bw / 2, G.top + G.bh * .55, 380, 30); if (gg !== gen) return;
       good = q.ans; sfx('kachi'); burst(tok.x, tok.y, 14, SPARK, 3);
       await play(260, u => { inBin = u; tok.s = 1 - .35 * u; }); if (gg !== gen) return;
-      judge(ok);
+      if (ok) got(); else judge(false);
     };
     const D = dragger(() => [tok], zoneAt, (t, z) => choose(z), z => choose(z));
     return {
@@ -13366,7 +13489,9 @@ const CHISOCORE = (() => {
         const cz = coach && coach.ghost && coach.p && coach.p[2] ? zoneAt(coach.p[0], coach.p[1]) : -1;
         for (let i = 0; i < n; i++) {
           const x = G.bx(i), on = D.hover === i || good === i || cz === i || !!(coach && coach.still && coach.allZ);
-          rr(x, G.top, G.bw, G.bh, 16); g.fillStyle = bad === i ? 'rgba(255,90,90,.3)' : on ? 'rgba(255,226,122,.3)' : 'rgba(255,255,255,.13)'; g.fill();
+          const dim = n >= 3 && hintN >= 2 && i === dimB && !done, hot = hintN >= 3 && i === q.ans && !done;
+          if (dim) g.globalAlpha = .35;
+          rr(x, G.top, G.bw, G.bh, 16); g.fillStyle = bad === i ? 'rgba(255,90,90,.3)' : on ? 'rgba(255,226,122,.3)' : hot ? 'rgba(255,176,46,' + (.18 + .3 * hintA(t)).toFixed(2) + ')' : 'rgba(255,255,255,.13)'; g.fill();
           g.lineWidth = on || bad === i ? 3 : 2; g.strokeStyle = bad === i ? '#ff8a8a' : on ? '#ffe27a' : 'rgba(255,255,255,.5)'; g.stroke();
           const s = Math.min(G.bw * .26, G.bh * .2, 34), iy = G.top + 10 + s;
           PL[icons[i]](x + G.bw / 2, iy, s);
@@ -13374,6 +13499,7 @@ const CHISOCORE = (() => {
           let y = iy + s + 14;
           for (const L of lines) { txt(L, x + G.bw / 2, y, { size }); y += size + 4; }
           if (subs) txt('（' + subs[i] + '）', x + G.bw / 2, y + 2, { size: size - 1, col: '#ffe27a' });
+          g.globalAlpha = 1;
         }
         if (tok.live) {
           if (!tok.drag && !tok.fly) glow(tok.x, tok.y, tok.r, t);
@@ -13388,7 +13514,8 @@ const CHISOCORE = (() => {
         kf.push([tt + 600, p[0], p[1], 1], [tt + 750, p[0], p[1], 0], [tt + 950, p[0], p[1], 0]);
         return { word: 'つまんで、箱へ', ghost: true, allZ: true, kf, arrow: [p[0], p[1] + tok.r + 8, p[0], G.top - 10] };
       },
-      hits: () => { const G = geo(); return { toks: [[tok.x, tok.y]], zones: icons.map((_, i) => [G.bx(i) + G.bw / 2, G.top + G.bh / 2]) }; }
+      hint: n => n === 2 ? (icons.length >= 3 ? 'ちがうものを1つ、うすくしたよ' : THINK2(q)) : HINT3,
+      hits: () => { const G = geo(); return { toks: [[tok.x, tok.y]], zones: icons.map((_, i) => [G.bx(i) + G.bw / 2, G.top + G.bh / 2]), dim: dimB }; }
     };
   };
   SCENE.src = SCENE.bins; SCENE.env = SCENE.bins; SCENE.kfos = SCENE.bins;
@@ -13400,12 +13527,12 @@ const CHISOCORE = (() => {
     let done = false, inLayer = null;
     const choose = async t => {
       if (done || busy) return; done = busy = true; touched = true; endCoach(); const gg = gen, ok = t.i === q.ans;
-      if (!ok) { t.fly = true; sfx('un'); await shakeTok(t); t.fly = false; if (gg !== gen) return; }
+      if (!ok) { t.fly = true; await shakeTok(t); const h = t.home(); t.x = h[0]; t.y = h[1]; t.fly = false; if (gg !== gen) return; if (retry('おしい！' + THINK(q))) { done = busy = false; kick(); return; } }
       const a = toks[q.ans], G = geo(); a.fly = true;
       await flyTo(a, W / 2, (G.top + G.bot) / 2, 420, 50); if (gg !== gen) return;
       if (ok) bigSton(W / 2, (G.top + G.bot) / 2); else { sfx('ston'); shake = 4; } puff(W / 2, (G.top + G.bot) / 2, 'suna'); inLayer = a.k; a.live = false;
       await wait(250); if (gg !== gen) return;
-      judge(ok);
+      if (ok) got(); else judge(false);
     };
     const D = dragger(() => toks, (x, y) => y < geo().bot + 10 ? 0 : -1, t => choose(t), null, t => choose(t));
     return {
@@ -13420,8 +13547,17 @@ const CHISOCORE = (() => {
         g.drawImage(pic, 0, G.top, W, G.bot - G.top);
         if (inLayer) FD[inLayer](W / 2, (G.top + G.bot) / 2, Math.min(28, (G.bot - G.top) * .36));
         else { rr(W / 2 - 34, (G.top + G.bot) / 2 - 22, 68, 44, 12); g.setLineDash([5, 4]); g.lineWidth = 2.5; g.strokeStyle = '#1d3cb4'; g.stroke(); g.setLineDash([]); txt('？', W / 2, (G.top + G.bot) / 2, { size: 24, col: '#1d3cb4', edge: '#fff' }); }
-        for (const tk of toks) if (tk.live) { if (!tk.drag && !tk.fly) glow(tk.x, tk.y, tk.r, t); token(tk.x, tk.y, tk.r * tk.s, fosIn(tk.k), tk.drag); if (!tk.drag && !tk.fly) txt(K.FOS[tk.k].name, tk.x, tk.y + tk.r + 12, { size: W < 340 ? 12.5 : 14 }); }
+        const dimI = toks.length >= 3 ? [0, 1, 2].find(i => i !== q.ans) : -1;
+        for (const tk of toks) if (tk.live) {
+          const dim = hintN >= 2 && tk.i === dimI && !done;
+          if (!tk.drag && !tk.fly && !dim) glow(tk.x, tk.y, tk.r, t);
+          if (hintN >= 3 && tk.i === q.ans && !done && !tk.drag) hintRing(tk.x, tk.y, tk.r, t);
+          if (dim) g.globalAlpha = .35;
+          token(tk.x, tk.y, tk.r * tk.s, fosIn(tk.k), tk.drag); if (!tk.drag && !tk.fly) txt(K.FOS[tk.k].name, tk.x, tk.y + tk.r + 12, { size: W < 340 ? 12.5 : 14 });
+          g.globalAlpha = 1;
+        }
       },
+      hint: n => n === 2 ? 'ちがうものを1つ、うすくしたよ' : HINT3,
       coach() { const G = geo(), P = toks.map(tk => [tk.x, tk.y]), c = [W / 2, (G.top + G.bot) / 2], mid = [W / 2, P[0][1] - toks[0].r - 26]; return { word: 'えらんで、？へ', kf: tapEach(P, mid, c), arrow: [mid[0], mid[1], c[0], c[1] + 28] }; },
       hits: () => ({ toks: toks.map(t => [t.x, t.y]) })
     };
@@ -13429,14 +13565,19 @@ const CHISOCORE = (() => {
 
   /* a column (柱状図): tap a layer, or read it */
   SCENE.column = () => {
-    const col = q.col, n = col.length, read = q.kind === 'read';
+    const col = q.col, n = col.length, read = false;
     const geo = () => { const cw = clamp(W * .26, 64, 110), ch = H - 26, x = read ? W * .2 : (W - cw) / 2, y = 13; return { cw, ch, x, y, lh: ch / n }; };
     let picked = -1, shown = false, depthU = 0, done = false;
+    // ヒントの2段め：答えでない層を半分ほどうすく（答えのとなりは残す）
+    const dimL = col.map((_, i) => i !== q.ans && Math.abs(i - q.ans) > 1);
     const choose = async i => {
       if (done || busy) return; done = busy = true; picked = i; const gg = gen;
-      sfx(i === q.ans ? 'kachi' : 'un');
-      await wait(320); if (gg !== gen) return;
-      shown = true; judge(i === q.ans);
+      if (i !== q.ans) {
+        await wait(260); if (gg !== gen) return;
+        if (retry('おしい！' + THINK(q))) { picked = -1; done = busy = false; kick(); return; }
+      } else sfx('kachi');
+      await wait(260); if (gg !== gen) return;
+      shown = true; if (i === q.ans) got(); else judge(false);
     };
     const S = {
       down(x, y) { if (read || done || busy) return false; const G = geo(); if (x < G.x - 22 || x > G.x + G.cw + 50 || y < G.y || y > G.y + G.ch) return false; return true; },
@@ -13451,6 +13592,8 @@ const CHISOCORE = (() => {
           if (!read) txt(K.LET[i], G.x - 13, cy, { size: 16 });
           txt(K.ROCK[col[i]].name, G.x + G.cw + 8, cy, { size: 14, al: 'left' });
           if (picked === i || (shown && i === q.ans)) { g.lineWidth = 4; g.strokeStyle = i === q.ans ? '#ffe27a' : '#ff8a8a'; g.strokeRect(G.x - 3, G.y + G.lh * i + 2, G.cw + 6, G.lh - 4); }
+          if (!done && hintN >= 2 && dimL[i]) { g.fillStyle = 'rgba(20,30,70,.55)'; g.fillRect(G.x, G.y + G.lh * i, G.cw, G.lh); }
+          if (!done && hintN >= 3 && i === q.ans) { g.lineWidth = 5; g.strokeStyle = 'rgba(255,176,46,' + (.5 + .5 * hintA(now())).toFixed(2) + ')'; g.strokeRect(G.x - 5, G.y + G.lh * i, G.cw + 10, G.lh); }
         }
         if (shown && q.kind === 'oldest') { const ax = G.x + G.cw + 62; g.strokeStyle = '#ffe27a'; g.lineWidth = 3; g.beginPath(); g.moveTo(ax, G.y + G.ch - 8); g.lineTo(ax, G.y + 10); g.lineTo(ax - 6, G.y + 20); g.moveTo(ax, G.y + 10); g.lineTo(ax + 6, G.y + 20); g.stroke(); txt('新しい', ax, G.y + 4, { size: 12, col: '#ffe27a' }); txt('古い', ax, G.y + G.ch - 2, { size: 12, col: '#ffe27a' }); }
         if (read && depthU > 0) {   // how deep the sea was, layer by layer (bottom first)
@@ -13474,11 +13617,123 @@ const CHISOCORE = (() => {
         judge(i === q.ans);
       },
       coach() { if (read) return null; const G = geo(), c = [G.x + G.cw / 2, G.y + G.ch / 2]; return { word: '層をタップ', kf: [[0, c[0] + 40, c[1] + 60, 0], [450, c[0], c[1], 0], [600, c[0], c[1], 1], [800, c[0], c[1], 0], [1300, c[0], c[1], 0], [1450, c[0], c[1], 1], [1650, c[0], c[1], 0], [2400, c[0], c[1], 0]] }; },
+      hint: n => n === 2 ? 'ちがう層を、うすくしたよ' : HINT3,
       hits: () => { const G = geo(); return { layers: col.map((_, i) => [G.x + G.cw / 2, G.y + G.lh * (i + .5)]) }; }
     };
     return S;
   };
-  SCENE.oldest = SCENE.column; SCENE.tap = SCENE.column; SCENE.read = SCENE.column;
+  SCENE.oldest = SCENE.column; SCENE.tap = SCENE.column;
+  /* 海の深さ（読む）：柱の横の「海の深さのぼう」を、指で横にのばしたり縮めたりして予想する（右ほど深い）。
+     はじめ（いちばん下の層）は決まっていて、さいご（いちばん上の層）と、5つの層のときはとちゅうも動かす。
+     動かし終えると、アプリが下の層から順に本当の深さを出して答え合わせ */
+  SCENE.depth = () => {
+    const col = q.col, n = col.length, two = q.choices.length > 2;
+    const gi = col.map((k, i) => i).filter(i => col[i] !== 'ash').reverse();   // つぶの層（下から）
+    const rows = [{ i: gi[0], name: 'はじめ', fix: true, L: .5 }];
+    if (two) rows.push({ i: gi[Math.floor((gi.length - 1) / 2)], name: 'とちゅう', L: .5 });
+    rows.push({ i: gi[gi.length - 1], name: 'さいご', L: .5 });
+    const LV = { reki: 1, suna: 2, doro: 3 }, M = .12;
+    const geo = () => {
+      const x = 12, cw = clamp(W * .22, 58, 92), y = 30, ch = H - 40, lh = ch / n;
+      const gx = x + cw + 50, gw = Math.max(80, W - gx - 16);
+      return { x, cw, y, ch, lh, gx, gw, ry: i => y + lh * (i + .5) };
+    };
+    const dirOf = () => {
+      const r = rows, s = v => Math.abs(v) <= M ? 0 : Math.sign(v);
+      if (!two) { const a = s(r[1].L - r[0].L); return a > 0 ? 'deep' : a < 0 ? 'shallow' : ''; }
+      const a = s(r[1].L - r[0].L), b = s(r[2].L - r[1].L);
+      if (!a || !b) return '';
+      return a > 0 ? (b > 0 ? 'deep' : 'ds') : (b > 0 ? 'sd' : 'shallow');
+    };
+    const WANT = { deep: [.5, .72, .94], shallow: [.5, .28, .1], ds: [.5, .85, .3], sd: [.5, .15, .7] };
+    const wantL = () => { const w = WANT[q.dir]; return two ? w : [w[0], q.dir === 'deep' ? .85 : .15]; };
+    let drag = null, done = false, depthU = 0, tmr = 0, moved = rows.map(() => false);
+    const knob = r => { const G = geo(); return [G.gx + r.L * G.gw, G.ry(r.i)]; };
+    const commit = async () => {
+      const dir = dirOf(); if (done || busy || !dir) return;
+      done = busy = true; touched = true; endCoach(); const gg = gen, ok = dir === q.dir;
+      sfx('kachi');
+      await autoRun(async () => {   // アプリが、下の層から順に本当の海の深さを出す
+        for (let k = 0; k < n; k++) {
+          const i = n - 1 - k; if (col[i] !== 'ash' && !skipping) sfx(col[i]);
+          await play(340, u => { depthU = (k + u) / n; }); if (gg !== gen) return;
+        }
+      });
+      if (gg !== gen) return;
+      depthU = 1; if (ok) bigSton(geo().gx + geo().gw / 2, geo().ry(rows[rows.length - 1].i));
+      await wait(250); if (gg !== gen) return;
+      judge(ok);
+    };
+    const later = () => {
+      clearTimeout(tmr); const gg = gen;
+      if (!rows.every((r, k) => r.fix || moved[k])) return;
+      if (!dirOf()) {   // 前のぼうと同じ長さ：変わったかどうかが分からないので、一言だけ
+        const k = rows.findIndex((r, j) => j && Math.abs(r.L - rows[j - 1].L) <= M);
+        tipAsk(rows[Math.max(0, k - 1)].name + 'のぼうより、長くか短くしよう'); return;
+      }
+      tmr = setTimeout(() => { if (gg === gen && !drag) commit(); }, 800);
+    };
+    return {
+      idle: true,
+      down(x, y) {
+        if (done || busy) return false; clearTimeout(tmr);
+        let best = null, bd = 34;
+        rows.forEach((r, k) => { if (r.fix) return; const p = knob(r), d = Math.hypot(x - p[0], y - p[1]); const G = geo(); const onBar = Math.abs(y - p[1]) < 18 && x > G.gx - 10 && x < G.gx + G.gw + 20; if (d < bd || (onBar && !best)) { bd = d; best = { r, k }; } });
+        if (!best) return false;
+        drag = best; sfx('pick'); this.move(x, y); return true;
+      },
+      move(x) {
+        if (!drag) return; const G = geo(), r = drag.r, L = clamp((x - G.gx) / G.gw, .1, 1);
+        const was = Math.abs(r.L - rows[0].L) > M; r.L = L; moved[drag.k] = true;
+        if ((Math.abs(L - rows[0].L) > M) !== was) sfx('tick');
+      },
+      up() { if (!drag) return; drag = null; later(); kick(); },
+      draw(t) {
+        const G = geo();
+        g.drawImage(colPic(col.join() + G.ch, Math.round(G.cw), col.map(k => ({ k, h: G.lh }))), G.x, G.y, G.cw, G.ch);
+        g.lineWidth = 2; g.strokeStyle = '#342818'; g.strokeRect(G.x, G.y, G.cw, G.ch);
+        for (let i = 0; i < n; i++) txt(K.ROCK[col[i]].name, G.x + G.cw + 6, G.ry(i), { size: 13, al: 'left' });
+        txt('下から積もる', G.x + G.cw / 2, G.y - 12, { size: 11.5, col: '#d9deea' });
+        // 深さのものさし（右ほど深い）
+        txt('浅い', G.gx, G.y - 12, { size: 12, al: 'left', col: '#bfe6ff' }); txt('深い', G.gx + G.gw, G.y - 12, { size: 12, al: 'right', col: '#bfe6ff' });
+        g.strokeStyle = 'rgba(191,230,255,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(G.gx + 30, G.y - 12); g.lineTo(G.gx + G.gw - 30, G.y - 12); g.stroke();
+        g.beginPath(); g.moveTo(G.gx + G.gw - 30, G.y - 12); g.lineTo(G.gx + G.gw - 38, G.y - 17); g.lineTo(G.gx + G.gw - 38, G.y - 7); g.closePath(); g.fillStyle = 'rgba(191,230,255,.6)'; g.fill();
+        // 本当の深さ（答え合わせのとき、下の層から）
+        if (depthU > 0) for (let i = n - 1; i >= 0; i--) {
+          const k = (n - 1 - i) / n, u = clamp((depthU - k) * n, 0, 1); if (u <= 0) continue;
+          const lv = LV[col[i]], cy = G.ry(i);
+          if (!lv) { txt('関係なし', G.gx + 4, cy, { size: 11, al: 'left', col: '#d9deea' }); continue; }
+          g.fillStyle = 'rgba(90,170,255,.9)'; rr(G.gx, cy - 7, G.gw * lv / 3 * easeOut(u), 14, 7); g.fill();
+          txt(['', '浅い', '中', '深い'][lv], G.gx + G.gw * lv / 3 * easeOut(u) - 4, cy, { size: 11, al: 'right', col: '#0b2a66', edge: 'rgba(255,255,255,.6)', sw: 2 });
+        }
+        // 予想のぼう
+        const wl = wantL();
+        rows.forEach((r, k) => {
+          const cy = G.ry(r.i), len = r.L * G.gw;
+          g.save(); g.globalAlpha = done ? .45 : 1;
+          txt(r.name, G.gx, cy - 15, { size: 11, al: 'left', col: r.fix ? '#d9deea' : '#ffe27a', w: 900 });
+          g.fillStyle = r.fix ? 'rgba(255,255,255,.35)' : 'rgba(255,226,122,.45)'; rr(G.gx, cy - 6, len, 12, 6); g.fill();
+          g.lineWidth = 2; g.strokeStyle = r.fix ? 'rgba(255,255,255,.7)' : '#ffe27a'; rr(G.gx, cy - 6, len, 12, 6); g.stroke();
+          g.restore();
+          if (r.fix) { if (hintN >= 2 && !done) txt(K.ROCK[col[r.i]].name + '＝' + ['', '浅い', '中', '深い'][LV[col[r.i]]], G.gx + len + 8, cy, { size: 12, al: 'left', col: '#ffb02e', w: 900 }); return; }
+          if (!done && hintN >= 3) { const hx = G.gx + wl[k] * G.gw; g.save(); g.globalAlpha = .5 + .4 * hintA(t); g.setLineDash([4, 3]); g.strokeStyle = '#ffb02e'; g.lineWidth = 3; g.beginPath(); g.arc(hx, cy, 15, 0, 7); g.stroke(); g.restore(); }
+          const [kx, ky] = knob(r), on = drag && drag.r === r;
+          if (!done && !moved[k]) glow(kx, ky, 14, t);
+          g.save(); if (done) g.globalAlpha = .45;   // 答え合わせのあとは、つまみもうすく（本当の深さを見やすく）
+          g.beginPath(); g.arc(kx, ky, on ? 16 : 14, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3; g.strokeStyle = on ? '#ffb02e' : '#1d3cb4'; g.stroke();
+          g.fillStyle = '#1d3cb4'; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(kx + d * 9, ky); g.lineTo(kx + d * 4, ky - 4); g.lineTo(kx + d * 4, ky + 4); g.closePath(); g.fill(); }
+          g.restore();
+        });
+      },
+      hint: n2 => n2 === 2 ? 'いちばん下の層の深さを出したよ' : HINT3,
+      coach() {
+        const r = rows[rows.length - 1], [kx, ky] = knob(r), G = geo(), a = G.gx + .85 * G.gw, b = G.gx + .2 * G.gw;
+        return { word: 'つまんで、横へ', kf: [[0, kx + 20, ky + 40, 0], [350, kx, ky, 0], [500, kx, ky, 1], [1100, a, ky, 1], [1900, b, ky, 1], [2400, kx, ky, 1], [2550, kx, ky, 0], [2800, kx, ky, 0]], arrow: [b, ky + 26, a, ky + 26, true] };
+      },
+      hits: () => { const G = geo(); return { knobs: rows.filter(r => !r.fix).map(knob), want: q.dir, gx: G.gx, gw: G.gw, two, set: dirOf() }; }
+    };
+  };
+  SCENE.read = SCENE.depth;
 
   /* stack: tap grains (or fossils) in order; each one falls into the well from below */
   SCENE.stack = () => {
@@ -13527,6 +13782,7 @@ const CHISOCORE = (() => {
     };
     const D = dragger(() => toks, (x, y) => inCol(x, y) ? 0 : -1, t => predict(t), null, t => predict(t));
     const DEPTHW = { reki: '浅い', suna: '中くらい', doro: '深い' };
+    const dimT = (() => { const wi = kinds.indexOf(want); return wi === 0 ? kinds.length - 1 : 0; })();   // ヒントの2段め：答えから遠いほうを1つうすく
     const goal = age ? (q.top ? 'いちばん上は？' : 'いちばん下は？') : 'いちばん下は？';
     return {
       down: D.down, move: D.move, up: D.up,
@@ -13554,9 +13810,13 @@ const CHISOCORE = (() => {
         if (!age) txt('下から積もる', G.x - 8, G.wb - 10, { size: 11.5, al: 'right', col: '#d9deea' });
         else { txt('新しい', G.x - 8, G.wt + 10, { size: 12, al: 'right', col: '#d9deea' }); txt('古い', G.x - 8, G.wb - 10, { size: 12, al: 'right', col: '#d9deea' }); }
         for (const t of toks) if (t.live) {
-          if (!done) glow(t.x, t.y, t.r, tnow);
+          const dim = !done && hintN >= 2 && t.i === dimT;
+          if (!done && !dim) glow(t.x, t.y, t.r, tnow);
+          if (!done && hintN >= 3 && t.k === want && !t.drag) hintRing(t.x, t.y, t.r, tnow);
+          if (dim) g.globalAlpha = .35;
           token(t.x, t.y, t.r, age ? fosIn(t.k) : grainIn(t.k), t.drag);
           if (!t.drag && !t.fly) txt(age ? K.FOS[t.k].name : K.ROCK[t.k].name, t.x, t.y + t.r + 11, { size: W < 340 ? 12.5 : 13.5 });
+          g.globalAlpha = 1;
         }
         for (const c of drops) token(c.x, c.y, G.r * .8, age ? fosIn(c.k) : grainIn(c.k));
       },
@@ -13564,7 +13824,8 @@ const CHISOCORE = (() => {
         const G = geo(), mid = [(toks[0].x + toks[1].x) / 2, G.ty + 4], sl = slotC(slotW);
         return { word: 'つまんで、ここへ', kf: [[0, mid[0] + 30, mid[1] + 46, 0], [400, mid[0], mid[1], 0], [560, mid[0], mid[1], 1], [1500, sl[0], sl[1], 1], [1700, sl[0], sl[1], 0], [2400, sl[0], sl[1], 0], [2900, mid[0], mid[1], 0], [3000, mid[0], mid[1], 0]], arrow: [mid[0], mid[1] + G.r, sl[0], sl[1] - G.lh * .3] };
       },
-      hits: () => ({ toks: toks.map(t => [t.x, t.y]), slot: slotC(slotW), want: kinds.indexOf(want), top: !!q.top, fill: fill.slice(), hover: D.hover })
+      hint: n => n === 2 ? 'ちがうものを1つ、うすくしたよ' : HINT3,
+      hits: () => ({ toks: toks.map(t => [t.x, t.y]), slot: slotC(slotW), want: kinds.indexOf(want), top: !!q.top, fill: fill.slice(), hover: D.hover, dim: dimT })
     };
   };
   SCENE.build = SCENE.stack; SCENE.age = SCENE.stack;
@@ -13577,13 +13838,16 @@ const CHISOCORE = (() => {
     const choose = async i => {
       if (done || busy) return; done = busy = true; picked = i; const gg = gen, G = geo();
       sfx(i === q.ans ? 'kachi' : 'un');
-      await play(700, u => { wt = u; }); if (gg !== gen) return;     // rain
-      await play(1100, u => { front = easeIO(u); }); if (gg !== gen) return;   // soaking down
-      await play(500, u => { side = u; }); if (gg !== gen) return;   // along the boundary
-      sfx('water');
-      const yb = G.yb(q.ans), x0 = G.fx(yb);
-      for (let k = 0; k < 26; k++) setTimeout(() => { if (gg === gen) { parts.push({ x: x0, y: yb - 2, vx: 1.2 + Math.random() * 1.6, vy: -.6 - Math.random(), gr: .22, life: 900, c: k % 2 ? '#7cc8ff' : '#d4efff', s: 2 + Math.random() * 1.6 }); kick(); } }, k * 40);
-      await play(900, u => { out = u; }); if (gg !== gen) return;
+      await autoRun(async () => {   // 予想のあと、アプリが雨をふらせて見せる（「スキップ」で、すぐ終わりの形に）
+        await play(700, u => { wt = u; }); if (gg !== gen) return;     // rain
+        await play(1100, u => { front = easeIO(u); }); if (gg !== gen) return;   // soaking down
+        await play(500, u => { side = u; }); if (gg !== gen) return;   // along the boundary
+        sfx('water');
+        const yb = G.yb(q.ans), x0 = G.fx(yb);
+        if (!skipping) for (let k = 0; k < 26; k++) setTimeout(() => { if (gg === gen) { parts.push({ x: x0, y: yb - 2, vx: 1.2 + Math.random() * 1.6, vy: -.6 - Math.random(), gr: .22, life: 900, c: k % 2 ? '#7cc8ff' : '#d4efff', s: 2 + Math.random() * 1.6 }); kick(); } }, k * 40);
+        await play(900, u => { out = u; });
+      });
+      if (gg !== gen) return;
       judge(i === q.ans);
     };
     const hitB = (x, y) => { const G = geo(); let best = -1, bd = Math.min(16, G.lh / 2); for (let i = 0; i < n - 1; i++) { const d = Math.abs(y - G.yb(i)); if (d < bd && x < G.fx(G.yb(i)) + 24) { bd = d; best = i; } } return best; };
@@ -13612,7 +13876,12 @@ const CHISOCORE = (() => {
         for (let i = 0; i < n - 1; i++) {
           const y = G.yb(i), hl = picked === i ? (i === q.ans ? '#ffe27a' : '#ff6b6b') : null;
           if (hl || (done && i === q.ans && out > 0)) { g.lineWidth = 4; g.strokeStyle = hl || '#7cc8ff'; g.beginPath(); g.moveTo(0, y); g.lineTo(G.fx(y), y); g.stroke(); }
-          else if (!done) { glow(G.fx(y) + 2, y, 4, t); g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(G.fx(y) + 2, y, 7, 0, 7); g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba(29,60,180,.5)'; g.stroke(); }
+          else if (!done) {
+            const dim = hintN >= 2 && i !== q.ans && Math.abs(i - q.ans) > 1;
+            if (dim) g.globalAlpha = .3; else glow(G.fx(y) + 2, y, 4, t);
+            if (hintN >= 3 && i === q.ans) hintRing(G.fx(y) + 2, y, 6, t);
+            g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(G.fx(y) + 2, y, 7, 0, 7); g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba(29,60,180,.5)'; g.stroke(); g.globalAlpha = 1;
+          }
         }
         // the water soaking down, then along the top of the どろ, then out of the cliff
         if (front > 0) {
@@ -13624,54 +13893,107 @@ const CHISOCORE = (() => {
         }
       },
       coach() { const G = geo(), a = [G.fx(G.yb(0)) + 2, G.yb(0)], b = [G.fx(G.yb(n - 2)) + 2, G.yb(n - 2)]; return { word: '境目の点をタップ', kf: [[0, a[0] - 30, a[1] - 30, 0], [400, a[0], a[1], 0], [1800, b[0], b[1], 0], [2400, b[0], b[1], 0], [2900, a[0], a[1], 0], [3100, a[0], a[1], 0]] }; },
+      hint: n2 => n2 === 2 ? 'ちがう境目を、うすくしたよ' : HINT3,
       hits: () => { const G = geo(); return { bounds: Array.from({ length: n - 1 }, (_, i) => [G.fx(G.yb(i)) - 30, G.yb(i)]) }; }
     };
   };
 
-  /* できる順番: the section; tap the cards in the order things happened */
+  /* できる順番：完成した断面を見て、「かたむく・しゅう曲・断層」のカードを、時間の流れ（下の地層が積もる→隆起してけずられる→沈降して上の地層が積もる）の
+     すきまへ指で動かして予想する。置き終えると、アプリが古い順に地層をつくって答え合わせ（「スキップ」あり） */
+  const FIXED = ['dep1', 'erode', 'dep2'];
+  const EVS = { dep1: '下の地層が積もる', erode: '隆起して、けずられる', dep2: '沈降して上の地層が積もる' };
   SCENE.order = () => {
     const evs = q.evs, N = evs.length;
+    const piv = q.ans.filter(id => !FIXED.includes(id));
+    const gapOf = id => q.ans.slice(0, q.ans.indexOf(id)).filter(x => FIXED.includes(x)).length;   // 1：けずられる前　3：上の地層が積もったあと
+    const want = piv.map(gapOf);
+    const put = piv.map(() => 0);   // 置いたすきま（0：まだ）
     const geo = () => { const s = Math.min((W - 8) / 100, (H - 8) / 58), w = 100 * s, h = 58 * s; return { s, w, h, x: (W - w) / 2, y: (H - h) / 2 }; };
-    let cur = { n: N, u: 1 }, build = false, doneN = 0, live = false, finished = false, uncL = null;
+    let cur = { n: N, u: 1 }, build = false, live = false, finished = false, uncL = null, tmr = 0, sel = -1, pd = null;
     const envAt = n => { let e = 'sea'; for (let i = 0; i < n; i++) { if (evs[i].t === 'dep') e = 'sea'; else if (evs[i].t === 'erode') e = 'land'; } return e; };
-    const durOf = (e, fast) => (e.t === 'dep' ? (e.grp === 1 ? 150 : 230) : e.t === 'erode' ? 950 : e.t === 'fault' ? 600 : 800) * (fast ? .38 : 1);
+    const durOf = (e, fast) => (e.t === 'dep' ? (e.grp === 1 ? 130 : 220) : e.t === 'erode' ? 850 : e.t === 'fault' ? 600 : 750) * (fast ? .38 : 1);
     const runEv = async (k, fast, gg) => {
       const e = evs[k], G = geo();
-      if (e.t === 'erode') sfx('crumble'); else if (e.t !== 'dep') { sfx('rumble'); shake = e.t === 'fault' ? 8 : 4; }
+      if (!skipping) { if (e.t === 'erode') sfx('crumble'); else if (e.t !== 'dep') { sfx('rumble'); shake = e.t === 'fault' ? 8 : 4; } }
       live = true;
       await play(durOf(e, fast), u => { cur = { n: k + 1, u }; });
       live = false; if (gg !== gen) return;
-      if (e.t === 'dep') { if (fast || !['reki', 'suna', 'doro', 'ash'].includes(e.k)) sfx('ston', fast ? k % 9 : (e.grp === 1 ? k : 6)); else sfx(e.k); shake = 2.5; if (!fast && e.grp === 2) puff(G.x + G.w / 2, G.y + (58 - e.top) * G.s + 4, e.k); }
+      if (e.t === 'dep' && !skipping) { if (!['reki', 'suna', 'doro', 'ash'].includes(e.k)) sfx('ston', e.grp === 1 ? k : 6); else sfx(e.k); shake = 2.5; if (e.grp === 2) puff(G.x + G.w / 2, G.y + (58 - e.top) * G.s + 4, e.k); }
       if (e.t === 'erode') burst(G.x + G.w / 2, G.y + (58 - e.lvl) * G.s, 16, ['#a08a6a', '#c9b48e', '#7d6c50'], 3);
     };
-    const tapCard = async id => {
-      if (busy || finished) return;
-      const want = q.ans[doneN];
-      const el = dock.querySelector('[data-card="' + id + '"]');
-      if (!el || el.classList.contains('done')) return;
-      if (id !== want) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); miss(q.hint[want]); const okEl = dock.querySelector('[data-card="' + want + '"]'); if (okEl) { okEl.classList.add('hint'); setTimeout(() => okEl.classList.remove('hint'), 1600); } return; }
-      busy = true; const gg = gen;
-      el.classList.add('done'); el.querySelector('i').textContent = doneN + 1; sfx('kachi');
-      if (!build) { build = true; cur = { n: 0, u: 1 }; cache.delete('ord-now'); }
-      const [a, b] = q.steps[doneN]; doneN++;
-      for (let k = a; k < b; k++) { await runEv(k, false, gg); if (gg !== gen) return; }
-      cur = { n: b, u: 1 };
-      busy = false;
-      if (doneN === q.ans.length) {
-        busy = true; finished = true;
-        tipAsk('いっきに、もう一度！');
-        await wait(350); if (gg !== gen) return;
-        cur = { n: 0, u: 1 };
-        await autoRun(async () => { for (let k = 0; k < N; k++) { await runEv(k, true, gg); if (gg !== gen) return; } });
-        if (gg !== gen) return;
-        cur = { n: N, u: 1 };
-        uncL = unconformity(); sfx('fan'); burst(W / 2, H * .3, 30, SPARK, 5);
-        await wait(300); if (gg !== gen) return;
-        judge(!q.miss);
-      }
-    };
-    // the cut surface (不整合面): the top of the lower layers, x by x
     const unconformity = () => { const pts = []; for (let x = 0; x <= 100; x += 1.5) { for (let y = 46; y > 16; y -= .15) { const i = K.at(evs, N, 1, x, y); if (i >= 0 && evs[i].grp === 1) { pts.push([x, y]); break; } } } return pts; };
+    // カードの置き場（下の段のHTML）
+    const tl = () => dock.querySelector('.chisoTl');
+    const chip = i => dock.querySelector('[data-pv="' + i + '"]');
+    const gapEl = k => dock.querySelector('[data-gap="' + k + '"]');
+    const off = k => hintN >= 2 && k === 2;   // ヒントの2段め：けずられてから積もるまでの間は、うすく（答えにならない）
+    const layout = () => {
+      const T = tl(); if (!T) return; const tr = T.getBoundingClientRect();
+      const slots = {};
+      piv.forEach((id, i) => {
+        const c = chip(i); if (!c) return;
+        if (pd && pd.i === i) return;
+        let x;
+        if (put[i]) { const gr = gapEl(put[i]).getBoundingClientRect(); const same = (slots[put[i]] = (slots[put[i]] || 0) + 1) - 1; x = gr.left - tr.left + gr.width / 2 - c.offsetWidth / 2 + same * (c.offsetWidth * .55); }
+        else x = 4 + i * (c.offsetWidth + 8);
+        c.style.left = Math.round(clamp(x, 0, tr.width - c.offsetWidth)) + 'px'; c.style.top = '0px';
+        c.classList.toggle('put', !!put[i]);
+      });
+      for (let k = 1; k <= 3; k++) { const e = gapEl(k); if (!e) continue; e.classList.toggle('got', put.includes(k)); e.classList.toggle('off', off(k)); e.classList.toggle('hint', hintN >= 3 && !finished && want.includes(k)); }
+    };
+    const nearGap = (cx, cy) => {
+      const T = tl(); if (!T) return 0; const tr = T.getBoundingClientRect(); if (cy < tr.top - 30 || cy > tr.bottom + 40) return 0;
+      let best = 0, bd = 1e9; for (let k = 1; k <= 3; k++) { if (off(k)) continue; const r = gapEl(k).getBoundingClientRect(), d = Math.abs(cx - (r.left + r.width / 2)); if (d < bd) { bd = d; best = k; } }
+      return best;
+    };
+    const later = () => { clearTimeout(tmr); const gg = gen; if (put.every(Boolean)) tmr = setTimeout(() => { if (gg === gen && !pd) commit(); }, 800); };
+    const place = (i, k) => { if (!k) return; put[i] = k; sel = -1; sfx('kachi'); layout(); later(); };
+    const onDown = e => {
+      const c = e.target.closest('[data-pv]'); if (!c || busy || finished || phase !== 'play') return;
+      const i = +c.dataset.pv, r = c.getBoundingClientRect(); clearTimeout(tmr);
+      pd = { i, id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, moved: false };
+      try { c.setPointerCapture(e.pointerId); } catch (er) {}
+      sfx('pick'); e.preventDefault();
+    };
+    const onMove = e => {
+      if (!pd || e.pointerId !== pd.id) return; const c = chip(pd.i), T = tl(); if (!c || !T) return;
+      if (Math.hypot(e.clientX - pd.x0, e.clientY - pd.y0) > 6) pd.moved = true;
+      if (!pd.moved) return;
+      const tr = T.getBoundingClientRect();
+      c.classList.add('drag'); c.style.left = Math.round(e.clientX - tr.left - pd.dx) + 'px'; c.style.top = Math.round(e.clientY - tr.top - pd.dy) + 'px';
+      const k = nearGap(e.clientX, e.clientY); for (let j = 1; j <= 3; j++) gapEl(j).classList.toggle('over', j === k);
+    };
+    const onUp = e => {
+      if (!pd || e.pointerId !== pd.id) return; const p = pd; pd = null; const c = chip(p.i); if (c) c.classList.remove('drag');
+      for (let j = 1; j <= 3; j++) { const ge = gapEl(j); if (ge) ge.classList.remove('over'); }
+      if (!p.moved) { sel = sel === p.i ? -1 : p.i; dock.querySelectorAll('[data-pv]').forEach(x => x.classList.toggle('sel', +x.dataset.pv === sel)); layout(); return; }   // タップだけ：えらんで、すきまをタップ
+      const k = nearGap(e.clientX, e.clientY);
+      if (k) place(p.i, k); else { sfx('swish'); layout(); later(); }
+    };
+    const onGap = e => { const ge = e.target.closest('[data-gap]'); if (!ge || sel < 0 || busy || finished) return; const k = +ge.dataset.gap; if (!off(k)) place(sel, k); };
+    const commit = async () => {
+      if (busy || finished || !put.every(Boolean)) return;
+      busy = true; finished = true; touched = true; endCoach(); const gg = gen;
+      const ok = put.every((k, i) => k === want[i]);
+      dock.querySelectorAll('[data-pv]').forEach((c, i) => c.classList.add(put[i] === want[i] ? 'ok' : 'ng'));
+      await wait(ok ? 200 : 650); if (gg !== gen) return;
+      piv.forEach((id, i) => { put[i] = want[i]; }); layout();   // まちがえたカードは、正しいすきまへ
+      cur = { n: 0, u: 1 }; build = true;
+      await autoRun(async () => {
+        for (let s2 = 0; s2 < q.ans.length; s2++) {
+          const id = q.ans[s2], el = FIXED.includes(id) ? dock.querySelector('[data-ev="' + id + '"]') : chip(piv.indexOf(id));
+          dock.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (el) el.classList.add('now');
+          const [a, b] = q.steps[s2];
+          for (let k = a; k < b; k++) { await runEv(k, false, gg); if (gg !== gen) return; }
+          cur = { n: b, u: 1 };
+        }
+      });
+      if (gg !== gen) return;
+      dock.querySelectorAll('.now').forEach(x => x.classList.remove('now'));
+      cur = { n: N, u: 1 }; uncL = unconformity(); sfx('fan'); burst(W / 2, H * .3, 30, SPARK, 5);
+      await wait(300); if (gg !== gen) return;
+      judge(ok);
+    };
     return {
       down() { return false; }, move() {}, up() {},
       draw() {
@@ -13679,7 +14001,6 @@ const CHISOCORE = (() => {
         const env = build ? envAt(cur.n) : 'sea';
         g.fillStyle = env === 'sea' ? 'rgba(90,170,250,.42)' : 'rgba(225,240,255,.2)'; rr(G.x, G.y, G.w, G.h, 10); g.fill();
         txt(env === 'sea' ? '海' : '陸', G.x + 14, G.y + 12, { size: 13 });
-        if (!finished) txt('カードあと' + (q.ans.length - doneN) + 'まい', G.x + G.w - 10, G.y + 12, { size: 13, al: 'right', col: '#ffe27a', w: 900 });
         const fin = cached('ord-fin', () => secPic(evs, N, 1, G.w, G.h, G.s, 58));
         if (!build) g.drawImage(fin, G.x, G.y, G.w, G.h);
         else {
@@ -13697,16 +14018,31 @@ const CHISOCORE = (() => {
           if (f) { const a = (f.y - 2) / -f.dy, b = (f.y - fTop) / -f.dy; const ax = G.x + (f.x + f.dx * a) * G.s, ay = G.y + (58 - (f.y + f.dy * a)) * G.s, bx = G.x + (f.x + f.dx * b) * G.s, by = G.y + (58 - (f.y + f.dy * b)) * G.s; g.setLineDash([7, 4]); g.strokeStyle = '#ffe27a'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.setLineDash([]); txt('断層', (ax + bx) / 2 + 14, (ay + by) / 2 + 16, { size: 13, al: 'left', plate: '#ffe27a', col: '#5a3a00' }); }
         }
       },
-      dock() { dockSet('<div class="chisoCards">' + q.cards.map(c => '<button class="chisoCard" data-card="' + c.id + '"><i></i>' + jw(esc(c.text)) + '</button>').join('') + '</div>'); },
-      card: tapCard,
-      coach() { const box = dock.querySelector('.chisoCards'); if (!box) return null; const r = cv.getBoundingClientRect(), e = box.getBoundingClientRect(), c = [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; return { word: '古い順にタップ', up: true, kf: [[0, c[0] + 30, c[1] - 50, 0], [450, c[0], c[1], 0], [600, c[0], c[1], 1], [800, c[0], c[1], 0], [1500, c[0], c[1], 0], [1650, c[0], c[1], 1], [1850, c[0], c[1], 0], [2600, c[0], c[1], 0]] }; },
-      hits: () => ({ order: q.ans.slice() })
+      dock() {
+        dockSet('<div class="chisoTl"><div class="chisoPv">' + piv.map((id, i) => '<button type="button" class="chisoPc" data-pv="' + i + '">' + esc(PIV[id]) + '</button>').join('') + '</div>' +
+          '<div class="chisoTr">' + FIXED.map((id, k) => '<span class="chisoEv" data-ev="' + id + '">' + jw(esc(EVS[id])) + '</span><span class="chisoGap" data-gap="' + (k + 1) + '" aria-label="すきま' + (k + 1) + '"><i>？</i></span>').join('') + '</div><div class="chisoTlT">古い→新しい</div></div>');
+        const T = tl(); T.addEventListener('pointerdown', onDown); T.addEventListener('pointermove', onMove); T.addEventListener('pointerup', onUp); T.addEventListener('pointercancel', onUp); T.addEventListener('click', onGap);
+        requestAnimationFrame(layout); setTimeout(layout, 60);
+      },
+      hint: n2 => { layout(); requestAnimationFrame(layout); return n2 === 2 ? 'ちがうすきまを、うすくしたよ' : HINT3; },
+      coach() {
+        const c = chip(0), a = gapEl(1), b = gapEl(3); if (!c || !a || !b) return null;
+        const r = cv.getBoundingClientRect(), P = el => { const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
+        const p = P(c), ga = P(a), gb = P(b);
+        return { word: 'つまんで、すきまへ', up: true, kf: [[0, p[0] + 26, p[1] - 40, 0], [350, p[0], p[1], 0], [500, p[0], p[1], 1], [1250, ga[0], ga[1], 1], [2100, gb[0], gb[1], 1], [2600, gb[0], gb[1] - 30, 1], [2750, gb[0], gb[1] - 30, 0], [3000, gb[0], gb[1] - 30, 0]] };
+      },
+      hits: () => {
+        const r = cv.getBoundingClientRect(), P = el => { if (!el) return null; const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
+        return { pivots: piv.map((_, i) => P(chip(i))), ids: piv.slice(), gaps: [1, 2, 3].map(k => P(gapEl(k))), want: want.join(), put: put.join(), order: q.ans.slice() };
+      }
     };
   };
 
-  /* かぎ層: put each column at the height of its ground, then the ash lines up */
+  /* かぎ層: put each column at the height of its ground, then the ash lines up.
+     後半は、指で動かして予想する：かたむきの問いは、同じ火山灰の層を指でつなぐ（つないだ線のかたむきで予想）→ アプリがつないで、ビー玉が低いほうへ転がる。
+     深さの問い（C地点は何m下？）は、ドリルを下へ動かして火山灰の深さに合わせる → C地点の柱が入って答え合わせ */
   SCENE.key = () => {
-    const P = q.pts, n = P.length;
+    const P = q.pts, n = P.length, depthQ = q.mode === 'depth';
     const zHi = Math.max(...P.map(p => p.E)) + 10, zLo = Math.min(...P.map(p => p.E)) - 25 - 9;
     const geo = () => {
       const ax = 40, top = 10, bot = H - 30, ppm = (bot - top) / (zHi - zLo);
@@ -13715,23 +14051,87 @@ const CHISOCORE = (() => {
     };
     const cols = P.map((p, i) => ({ i, z: zHi + 0, set: !p.col, drag: false, y0: 0 }));   // z: the height of the top of the column (m)
     let all = false, drag = null, answered = false, cDrop = 0, ashGlow = 0, near = -1;
+    let ph2 = '', link = null, linkU = 0, ball = null, dd = 0, ddrag = false;   // 後半：'link'（つなぐ）か 'drill'（ドリル）
+    const last = n - 1, C = P[2];
     const colAt = (x, y) => { const G = geo(); for (const c of cols) { if (c.set || !P[c.i].col) continue; const cx = G.x(c.i), ty = G.y(c.z); if (Math.abs(x - cx) < G.cw / 2 + 14 && y > ty - 14 && y < ty + 25 * G.ppm + 10) return c; } return null; };
+    const startPh2 = () => {
+      ph2 = depthQ ? 'drill' : 'link';
+      askAlt = depthQ ? ['地層は水平。C地点では何m下？', 'ドリルを下へ動かして、火山灰に合わせよう'] : ['火山灰の層は、どちらに向かって低い？', '同じ火山灰の層を、指でつなごう'];
+      askTip = ''; hintN = 0; touched = false; setAsk(); renderHint();
+      const gg = gen; setTimeout(() => { if (gg === gen) startCoach(true); }, 400);
+    };
     const checkAll = async () => {
       if (!cols.every(c => c.set)) return;
       all = true; const gg = gen;
       sfx('kachi'); setTimeout(() => { if (gg === gen) sfx('kachi'); }, 120);
       await play(500, u => { ashGlow = u; }); if (gg !== gen) return;
-      askAlt = splitP(q.prompt2); askTip = ''; setAsk();
-      choiceDock(q.choices);
+      startPh2();
     };
+    // 前半で2回はずれたら、アプリが残りの柱を地表の高さに合わせて見せる（まちがいは1つ数える）
+    const autoSet = async () => {
+      busy = true; const gg = gen;
+      for (const c of cols) if (!c.set && P[c.i].col) { const z0 = c.z, E = P[c.i].E; sfx('swish'); await play(420, u => { c.z = z0 + (E - z0) * easeIO(u); }); if (gg !== gen) return; c.z = E; c.set = true; sfx('kachi'); }
+      busy = false; checkAll();
+    };
+    const ashY = i => geo().y(P[i].Z);
+    const dirOfLine = (x1, y1) => {   // つないだ線を、いちばん東の柱まで のばしたときの高さで
+      const G = geo(), x0 = G.x(0), y0 = ashY(0), xe = G.x(last);
+      const ye = y0 + (y1 - y0) * (xe - x0) / Math.max(1, x1 - x0), dz = (y0 - ye) / G.ppm;
+      return dz <= -4 ? 'east' : dz >= 4 ? 'west' : 'flat';
+    };
+    const commitLink = async () => {
+      answered = busy = true; touched = true; endCoach(); const gg = gen, dir = dirOfLine(link[0], link[1]), ok = dir === q.dirAns;
+      link.dir = dir; sfx('kachi');
+      const G = geo(), x0 = G.x(0), xe = G.x(last), lowR = q.dirAns === 'east', flat = q.dirAns === 'flat';
+      await autoRun(async () => {
+        await play(600, u => { linkU = u; }); if (gg !== gen) return;   // 本当の層をつなぐ
+        const xm = (x0 + xe) / 2, yAt = x => ashY(0) + (ashY(last) - ashY(0)) * (x - x0) / (xe - x0);
+        ball = { x: xm, y: yAt(xm) };
+        if (!skipping) sfx('roll');
+        if (flat) await play(700, u => { ball.x = xm + Math.sin(u * 12) * 6 * (1 - u); ball.y = yAt(ball.x); });
+        else { const xt = lowR ? xe - 8 : x0 + 8; await play(900, u => { ball.x = xm + (xt - xm) * easeIn(u); ball.y = yAt(ball.x); }); }
+      });
+      if (gg !== gen) return;
+      if (ok) bigSton(ball.x, ball.y - 10);
+      await wait(250); if (gg !== gen) return;
+      if (ok) { got(); setMsg(q.miss ? 'できた！' : 'せいかい！', esc(q.ok + '。' + q.keyNote)); } else judge(false);
+    };
+    const commitDrill = async () => {
+      answered = busy = true; touched = true; endCoach(); const gg = gen, ok = dd === C.d;
+      sfx('drill');
+      await autoRun(async () => { sfx('swish'); await play(450, u => { cDrop = u; }); if (gg !== gen) return; if (!skipping) sfx('ston'); shake = 4; await play(400, u => { linkU = u; }); });
+      if (gg !== gen) return;
+      await wait(250); if (gg !== gen) return;
+      if (ok) { got(); setMsg(q.miss ? 'できた！' : 'せいかい！', esc(q.ok + '。' + q.keyNote)); } else judge(false);
+    };
+    const rodX = () => geo().x(2);
     return {
       idle: true,
-      down(x, y) { if (busy || all) return false; const c = colAt(x, y); if (!c) return false; drag = { c, y0: y, z0: c.z }; c.drag = true; sfx('pick'); return true; },
-      move(x, y) { if (!drag) return; const G = geo(), c = drag.c; c.z = clamp(drag.z0 - (y - drag.y0) / G.ppm, zLo + 25, zHi); const E = P[c.i].E; const nn = Math.abs(c.z - E) <= 3 ? c.i : -1; if (nn !== near && nn >= 0) sfx('tick'); near = nn; },
+      coachId: () => ph2 || 'slide',
+      down(x, y) {
+        if (busy || answered) return false;
+        const G = geo();
+        if (ph2 === 'link') { const x0 = G.x(0) + G.cw / 2, y0 = ashY(0); if (Math.hypot(x - x0, y - y0) < 34 || (Math.abs(x - G.x(0)) < G.cw && Math.abs(y - y0) < 30)) { link = [x, y]; sfx('pick'); return true; } return false; }
+        if (ph2 === 'drill') { const tx = rodX(), ty = G.y(C.E) + dd * G.ppm; if (Math.abs(x - tx) < 30 && y > G.y(C.E) - 26 && y < ty + 34) { ddrag = true; sfx('pick'); return true; } return false; }
+        if (all) return false;
+        const c = colAt(x, y); if (!c) return false; drag = { c, y0: y, z0: c.z }; c.drag = true; sfx('pick'); return true;
+      },
+      move(x, y) {
+        const G = geo();
+        if (ph2 === 'link' && link) { link = [Math.max(G.x(0) + 10, x), y]; return; }
+        if (ph2 === 'drill' && ddrag) { const v = clamp(Math.round((y - G.y(C.E)) / G.ppm / 5) * 5, 0, 25); if (v !== dd) sfx('tick'); dd = v; return; }
+        if (!drag) return; const c = drag.c; c.z = clamp(drag.z0 - (y - drag.y0) / G.ppm, zLo + 25, zHi); const E = P[c.i].E; const nn = Math.abs(c.z - E) <= 3 ? c.i : -1; if (nn !== near && nn >= 0) sfx('tick'); near = nn;
+      },
       up() {
+        const G = geo();
+        if (ph2 === 'link') { if (!link) return; if (link[0] - (G.x(0) + G.cw / 2) < 46) { link = null; return; } commitLink(); return; }
+        if (ph2 === 'drill') { if (!ddrag) return; ddrag = false; if (dd > 0) commitDrill(); return; }
         if (!drag) return; const c = drag.c, E = P[c.i].E; drag = null; c.drag = false; near = -1;
-        if (Math.abs(c.z - E) <= 3) { c.z = E; c.set = true; sfx('kachi'); shake = 3; const G = geo(); burst(G.x(c.i), G.y(E), 10, SPARK, 2.5); checkAll(); }
-        else if (Math.abs(c.z - zHi) > 2) { sfx('un'); tipAsk('いちばん上を、' + P[c.i].name + '地点の地表（標高' + E + 'm）に'); const z0 = c.z; play(320, u => { c.z = z0 + (zHi - z0) * easeOut(u); }); }
+        if (Math.abs(c.z - E) <= 3) { c.z = E; c.set = true; sfx('kachi'); shake = 3; burst(G.x(c.i), G.y(E), 10, SPARK, 2.5); checkAll(); }
+        else if (Math.abs(c.z - zHi) > 2) {
+          const z0 = c.z; play(320, u => { c.z = z0 + (zHi - z0) * easeOut(u); });
+          if (!retry('いちばん上を、' + P[c.i].name + '地点の地表（標高' + E + 'm）に')) autoSet();
+        }
       },
       draw(t) {
         const G = geo();
@@ -13750,16 +14150,15 @@ const CHISOCORE = (() => {
           g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 6, y - 9); g.lineTo(x + 6, y - 9); g.closePath(); g.fill();
           txt(P[i].name, x, G.bot + 9, { size: 15 }); txt('標高' + P[i].E + 'm', x, G.bot + 22, { size: 11.5, w: 700 });
         }
-        // the ash line (after every column is in place)
-        if (all) {
-          // 柱と柱のあいだを、火山灰の層の上の面と下の面でつなぐ（同じ層が続いている）
-          g.save(); g.globalAlpha = ashGlow;
+        // the ash line between the columns (after the answer: the app joins them)
+        if (linkU > 0) {
+          g.save(); g.globalAlpha = Math.min(1, linkU * 1.5);
           for (let i = 0; i + 1 < n; i++) {
-            if (!P[i + 1].col && !(cDrop > 0)) continue;   // C（深さを聞く問題）へは、答えたあとでつなぐ
-            const xa = G.x(i) + G.cw / 2 + 2, xb = G.x(i + 1) - G.cw / 2 - 2, a = P[i], b = P[i + 1];
-            g.beginPath(); g.moveTo(xa, G.y(a.Z)); g.lineTo(xb, G.y(b.Z)); g.lineTo(xb, G.y(b.Z - 2)); g.lineTo(xa, G.y(a.Z - 2)); g.closePath(); g.fillStyle = 'rgba(255,226,122,.28)'; g.fill();
+            const xa = G.x(i) + G.cw / 2 + 2, xb = G.x(i + 1) - G.cw / 2 - 2, a = P[i], b = P[i + 1], xm = xa + (xb - xa) * clamp(linkU * 1.2, 0, 1);
+            const ya = G.y(a.Z), yb0 = G.y(b.Z), yb = ya + (yb0 - ya) * (xm - xa) / (xb - xa), ya2 = G.y(a.Z - 2), yb2 = ya2 + (G.y(b.Z - 2) - ya2) * (xm - xa) / (xb - xa);
+            g.beginPath(); g.moveTo(xa, ya); g.lineTo(xm, yb); g.lineTo(xm, yb2); g.lineTo(xa, ya2); g.closePath(); g.fillStyle = 'rgba(255,226,122,.28)'; g.fill();
             g.setLineDash([6, 4]); g.strokeStyle = '#ffe27a'; g.lineWidth = 2.5;
-            g.beginPath(); g.moveTo(xa, G.y(a.Z)); g.lineTo(xb, G.y(b.Z)); g.moveTo(xa, G.y(a.Z - 2)); g.lineTo(xb, G.y(b.Z - 2)); g.stroke(); g.setLineDash([]);
+            g.beginPath(); g.moveTo(xa, ya); g.lineTo(xm, yb); g.moveTo(xa, ya2); g.lineTo(xm, yb2); g.stroke(); g.setLineDash([]);
           }
           g.restore();
         }
@@ -13767,8 +14166,8 @@ const CHISOCORE = (() => {
         for (const c of cols) {
           const p = P[c.i];
           if (!p.col) {   // C in the depth question: a column falls in after the answer
-            if (cDrop > 0) { const col = q.stack.map(L => ({ k: L.k, top: Math.max(0, p.E - (p.Z + L.hi)), bot: Math.min(25, p.E - (p.Z + L.lo)) })).filter(L => L.bot > L.top); const x = G.x(c.i), top = G.y(p.E) - (1 - easeOut(cDrop)) * 60; g.globalAlpha = Math.min(1, cDrop * 2); g.drawImage(colPic('keyC' + p.E, Math.round(G.cw), col.map(L => ({ k: L.k, h: (L.bot - L.top) * G.ppm }))), x - G.cw / 2, top, G.cw, 25 * G.ppm); g.globalAlpha = 1; }
-            else txt('？', G.x(c.i), G.y(p.E) + 22, { size: 22, col: '#ffe27a' });
+            if (cDrop > 0) { const col = q.stack.map(L => ({ k: L.k, top: Math.max(0, p.E - (p.Z + L.hi)), bot: Math.min(25, p.E - (p.Z + L.lo)) })).filter(L => L.bot > L.top); const x = G.x(c.i), top = G.y(p.E) - (1 - easeOut(cDrop)) * 60; g.globalAlpha = Math.min(1, cDrop * 2); g.drawImage(colPic('keyC' + p.E, Math.round(G.cw), col.map(L => ({ k: L.k, h: (L.bot - L.top) * G.ppm }))), x - G.cw / 2, top, G.cw, 25 * G.ppm); g.globalAlpha = 1; if (cDrop >= 1) { const ay = G.y(p.E) + p.d * G.ppm; g.strokeStyle = '#ffe27a'; g.lineWidth = 3; g.strokeRect(x - G.cw / 2 - 2, ay - 1, G.cw + 4, 2 * G.ppm + 2); } }
+            else if (ph2 !== 'drill') txt('？', G.x(c.i), G.y(p.E) + 22, { size: 22, col: '#ffe27a' });
             continue;
           }
           const x = G.x(c.i), top = G.y(c.z), hgt = 25 * G.ppm;
@@ -13776,54 +14175,164 @@ const CHISOCORE = (() => {
           g.lineWidth = c.drag ? 3 : 1.5; g.strokeStyle = c.drag ? '#ffe27a' : '#342818'; g.strokeRect(x - G.cw / 2, top, G.cw, hgt);
           if (near === c.i) { g.strokeStyle = '#ffe27a'; g.lineWidth = 4; g.beginPath(); g.moveTo(x - G.cw / 2 - 6, top); g.lineTo(x + G.cw / 2 + 6, top); g.stroke(); }
           for (let d = 0; d <= 25; d += 5) { const y = top + d * G.ppm; g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x - G.cw / 2 - 4, y); g.lineTo(x - G.cw / 2, y); g.stroke(); if (d % 10 === 0) txt(String(d), x - G.cw / 2 - 6, y, { size: 10, al: 'right', w: 700, sw: 2.5 }); }
-          if (all) { const ay = top + p.d * G.ppm; g.save(); g.globalAlpha = ashGlow; g.strokeStyle = '#ffe27a'; g.lineWidth = 3; g.strokeRect(x - G.cw / 2 - 2, ay - 1, G.cw + 4, 2 * G.ppm + 2); g.restore(); }
-          if (!c.set && !c.drag && !all) { const k = touched || reducedMo() ? 1 : .55 + .45 * Math.sin(t / 360); g.save(); g.globalAlpha = k; g.fillStyle = '#ffe27a'; g.beginPath(); g.moveTo(x, top + hgt + 15); g.lineTo(x - 8, top + hgt + 4); g.lineTo(x + 8, top + hgt + 4); g.closePath(); g.fill(); g.restore(); }
+          if (all) { const ay = top + p.d * G.ppm; g.save(); g.globalAlpha = ashGlow; g.strokeStyle = '#ffe27a'; g.lineWidth = 3; g.strokeRect(x - G.cw / 2 - 2, ay - 1, G.cw + 4, 2 * G.ppm + 2); g.restore(); if (ph2 && hintN >= 2 && !answered) txt('標高' + p.Z + 'm', x + G.cw / 2 + 4, ay - 10, { size: 11.5, al: 'left', col: '#ffb02e', w: 900 }); }
+          if (!c.set && !c.drag && !all) {
+            const k = touched || reducedMo() ? 1 : .55 + .45 * Math.sin(t / 360); g.save(); g.globalAlpha = k; g.fillStyle = '#ffe27a'; g.beginPath(); g.moveTo(x, top + hgt + 15); g.lineTo(x - 8, top + hgt + 4); g.lineTo(x + 8, top + hgt + 4); g.closePath(); g.fill(); g.restore();
+            if (hintN >= 2) { const ty = G.y(p.E); g.save(); g.setLineDash([5, 4]); g.strokeStyle = 'rgba(255,176,46,' + (hintN >= 3 ? (.5 + .5 * hintA(t)).toFixed(2) : '.8') + ')'; g.lineWidth = hintN >= 3 ? 4 : 2.5; g.beginPath(); g.moveTo(x - G.cw / 2 - 10, ty); g.lineTo(x + G.cw / 2 + 10, ty); g.stroke(); g.restore(); }   // ヒント：柱のいちばん上を合わせる高さ
+          }
+        }
+        // 後半：つなぐ
+        if (ph2 === 'link') {
+          const x0 = G.x(0) + G.cw / 2, y0 = ashY(0);
+          if (!answered && hintN >= 3) { g.save(); g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,176,46,' + (.45 + .5 * hintA(t)).toFixed(2) + ')'; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(G.x(last) - G.cw / 2, ashY(last)); g.stroke(); g.restore(); }
+          if (link) { g.strokeStyle = '#fff'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(link[0], link[1]); g.stroke(); g.lineCap = 'butt'; }
+          if (!answered) { if (!link) glow(x0, y0, 9, t); g.beginPath(); g.arc(link ? link[0] : x0, link ? link[1] : y0, 11, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#ffb02e'; g.stroke(); }
+          if (link && link.dir && answered) txt({ east: '東が低い', west: '西が低い', flat: 'かたむいていない' }[link.dir], link[0], link[1] - 18, { size: 12.5, plate: 'rgba(255,255,255,.92)', col: '#18213a' });
+          if (ball) { g.beginPath(); g.arc(ball.x, ball.y - 9, 8, 0, 7); const gr = g.createRadialGradient(ball.x - 3, ball.y - 12, 1, ball.x, ball.y - 9, 8); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#5ab0ff'); g.fillStyle = gr; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#1d3cb4'; g.stroke(); }
+        }
+        // 後半：ドリル（C地点）
+        if (ph2 === 'drill') {
+          const x = rodX(), y0 = G.y(C.E), ty = y0 + dd * G.ppm;
+          if (!answered && hintN >= 2) { g.save(); g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,176,46,.85)'; g.lineWidth = 2.5; const yz = G.y(C.Z); g.beginPath(); g.moveTo(G.x(1) + G.cw / 2, yz); g.lineTo(x + 26, yz); g.stroke(); g.restore(); }
+          if (!answered && hintN >= 3) hintRing(x, y0 + C.d * G.ppm, 9, t);
+          g.fillStyle = '#c9ced8'; g.fillRect(x - 3, y0 - 18, 6, 18 + dd * G.ppm);
+          g.fillStyle = '#7d8696'; g.fillRect(x - 12, y0 - 24, 24, 8);
+          g.beginPath(); g.moveTo(x - 9, ty - 6); g.lineTo(x + 9, ty - 6); g.lineTo(x, ty + 8); g.closePath(); g.fillStyle = '#ffe27a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#7a5a00'; g.stroke();
+          if (!answered && !ddrag && !dd) glow(x, ty, 10, t);
+          for (let d = 0; d <= 25; d += 5) { const y = y0 + d * G.ppm; g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 8, y); g.lineTo(x + 13, y); g.stroke(); }
+          txt('地表から' + dd + 'm', x - 14, ty, { size: 12.5, al: 'right', plate: 'rgba(255,255,255,.92)', col: '#18213a' });
+          if (answered && cDrop >= 1) txt(dd === C.d ? 'ぴったり！' : '本当は' + C.d + 'm', x + 16, ty + 16, { size: 12.5, al: 'left', col: dd === C.d ? '#ffe27a' : '#ff9a9a', w: 900 });
         }
         if (!all) txt('火山灰＝v', W - 8, G.bot - 8, { size: 11, al: 'right', w: 700 });
       },
-      pick: async i => {
-        if (!all || answered || busy) return; answered = busy = true; const gg = gen;
-        markChoice(i, q.ans);
-        if (q.mode === 'depth') { sfx('swish'); await play(420, u => { cDrop = u; }); if (gg !== gen) return; sfx('ston'); shake = 4; }
-        await wait(200); if (gg !== gen) return;
-        judge(i === q.ans);
-        if (i === q.ans) setMsg('せいかい！', esc(q.ok + '。' + q.keyNote));
+      hint: n2 => n2 === 2 ? (ph2 ? '火山灰の層の標高を出したよ' : '合わせる高さに、線を出したよ') : HINT3,
+      coach(id) {
+        const G = geo();
+        if (id === 'link') { const x0 = G.x(0) + G.cw / 2, y0 = ashY(0), xe = G.x(last) - G.cw / 2 - 4, ye = y0; return { word: '指でつなぐ', kf: [[0, x0 + 20, y0 + 40, 0], [350, x0, y0, 0], [500, x0, y0, 1], [1500, xe, ye - 30, 1], [2200, xe, ye + 30, 1], [2600, xe, ye, 1], [2700, xe, ye, 0], [2900, x0, y0, 0]] }; }
+        if (id === 'drill') { const x = rodX(), y0 = G.y(C.E); return { word: '下へ動かす', kf: [[0, x + 26, y0 - 30, 0], [350, x, y0, 0], [500, x, y0, 1], [1400, x, y0 + 18 * G.ppm, 1], [2000, x, y0 + 8 * G.ppm, 1], [2300, x, y0 + 8 * G.ppm, 0], [2600, x, y0, 0]], arrow: [x + 30, y0 + 4, x + 30, y0 + 20 * G.ppm, true] }; }
+        const c = cols.find(cc => !cc.set && P[cc.i].col); if (!c) return null; const x = G.x(c.i), y = G.y(c.z) + 25 * G.ppm * .3;
+        return { word: '上下に動かす', kf: [[0, x + 34, y + 40, 0], [400, x, y, 0], [560, x, y, 1], [1150, x, y + 46, 1], [1850, x, y - 4, 1], [2250, x, y + 18, 1], [2400, x, y + 18, 0], [2700, x, y + 18, 0]], arrow: [x + G.cw / 2 + 14, y - 22, x + G.cw / 2 + 14, y + 48, true] };
       },
-      coach() { const G = geo(), c = cols.find(cc => !cc.set && P[cc.i].col); if (!c) return null; const x = G.x(c.i), y = G.y(c.z) + 25 * G.ppm * .3; return { word: '上下に動かす', kf: [[0, x + 34, y + 40, 0], [400, x, y, 0], [560, x, y, 1], [1150, x, y + 46, 1], [1850, x, y - 4, 1], [2250, x, y + 18, 1], [2400, x, y + 18, 0], [2700, x, y + 18, 0]], arrow: [x + G.cw / 2 + 14, y - 22, x + G.cw / 2 + 14, y + 48, true] }; },
-      hits: () => { const G = geo(); return { cols: cols.map(c => ({ x: G.x(c.i), top: G.y(c.z), to: G.y(P[c.i].E), set: c.set, has: !!P[c.i].col })) }; }
+      hits: () => {
+        const G = geo();
+        return { cols: cols.map(c => ({ x: G.x(c.i), top: G.y(c.z), to: G.y(P[c.i].E), set: c.set, has: !!P[c.i].col })), ph2, dir: q.dirAns,
+          link0: [G.x(0) + G.cw / 2, ashY(0)], linkTo: { flat: [G.x(last), ashY(0)], east: [G.x(last), ashY(0) + 15 * G.ppm], west: [G.x(last), ashY(0) - 15 * G.ppm] },
+          drill0: depthQ ? [rodX(), G.y(C.E)] : null, drillAt: depthQ ? [0, 5, 10, 15, 20, 25].map(d => [rodX(), G.y(C.E) + d * G.ppm]) : null, depth: depthQ ? C.d : null };
+      }
     };
   };
 
-  /* 断層・しゅう曲: a block of level layers; push or pull it with a finger */
+  /* 断層・しゅう曲: a block of level layers; push or pull it with a finger.
+     読む問い（fread）：力の問いは、その断層に指で力をかけて予想 → 時間をもどして平らにし、その力でずらして答え合わせ。名前の問いは、はんこを断層におして予想 → 平らな地層からその断層ができるのを見て答え合わせ */
   SCENE.block = () => {
     const evs = q.evs, N = evs.length, ex = evs[N - 1];
     const pullEvs = q.kind === 'fold' ? K.prep(evs.slice(0, N - 1).concat([q.pull])) : null;
-    const geo = () => { const s = Math.min((W - 64) / 100, (H - 10) / 58), w = 100 * s, h = 58 * s; return { s, w, h, x: (W - w) / 2, y: (H - h) / 2 }; };
-    let amt = q.kind === 'fread' ? 1 : 0;   // -1..1: < 0 pushed, > 0 pulled (fread: shows the fault as it is)
-    const fs = q.kind === 'fread' ? ex.s : 0;   // fread: the slip of the drawn fault
-    let drag = null, done = false, made = '', arrows = 0, upMove = 0;
+    const read = q.kind === 'fread', stampQ = read && !q.askForce;
+    const top0 = stampQ ? 66 : 0;   // 名前の問い：上に、はんこの段
+    const geo = () => { const s = Math.min((W - 64) / 100, (H - 10 - top0) / 58), w = 100 * s, h = 58 * s; return { s, w, h, x: (W - w) / 2, y: top0 + (H - top0 - h) / 2 }; };
+    let amt = read ? 1 : 0;   // -1..1: < 0 pushed, > 0 pulled (fread: 1 = the fault as it is drawn)
+    const fs = read ? ex.s : 0;   // fread: the slip of the drawn fault
+    let drag = null, done = false, made = '', force = 0, stamped = null;
+    const wantF = q.kind === 'fold' ? -1 : q.kind === 'fmake' ? (q.want === 'normal' ? 1 : -1) : (q.type === 'normal' ? 1 : -1);   // 正しい力の向き（1 引っぱる・-1 おす）
+    const STN = { normal: '正断層', reverse: '逆断層' };
+    const stamps = stampQ ? ['normal', 'reverse'].map((k, i) => mkTok({ k, i }, () => [W * (i ? .7 : .3), 34])) : [];
     const evsNow = () => {
-      if (q.kind === 'fread') { ex.s = fs * amt; return evs; }
+      if (read) { ex.s = fs * amt; return evs; }
       if (q.kind === 'fmake') { ex.s = amt * 6.5; return evs; }
       if (amt >= 0) { pullEvs[N - 1].s = amt * 6.5; return pullEvs; }
       ex.amp = -amt * 6; return evs;
     };
     const fault = () => q.kind === 'fold' ? (amt > 0 ? pullEvs[N - 1] : null) : ex;
+    const inBox = (x, y) => { const G = geo(); return x > G.x - 10 && x < G.x + G.w + 10 && y > G.y - 10 && y < G.y + G.h + 10; };
+    // つくる問い（fmake・fold）：まちがえたら、平らにもどしてもう1回。2回目は、アプリが正しい向きに動かして見せる
     const commit = async sign => {
       done = busy = true; const gg = gen, a0 = amt;
       sfx('rumble'); shake = 9;
       await play(520, u => { amt = a0 + (sign - a0) * springy(u); }); if (gg !== gen) return;
       amt = sign; made = q.kind === 'fold' ? (sign < 0 ? 'fold' : 'normal') : sign > 0 ? 'normal' : 'reverse';
-      const ok = q.kind === 'fold' ? sign < 0 : made === q.want;
+      const ok = sign === wantF;
       await wait(250); if (gg !== gen) return;
+      if (ok) { got(); return; }
+      if (retry('おしい！' + (sign > 0 ? '引っぱると、正断層になる' : 'おすと、逆断層になる'))) {
+        await wait(450); if (gg !== gen) return;
+        const a1 = amt; await play(360, u => { amt = a1 * (1 - easeOut(u)); }); if (gg !== gen) return;
+        amt = 0; made = ''; done = busy = false; kick(); return;
+      }
+      await wait(300); if (gg !== gen) return;
+      const a2 = amt; sfx('rumble'); shake = 6;
+      await play(650, u => { amt = a2 + (wantF - a2) * easeIO(u); }); if (gg !== gen) return;
+      amt = wantF; made = q.kind === 'fold' ? 'fold' : q.want;
+      await wait(200); if (gg !== gen) return;
+      judge(false);
+    };
+    // 読む問い・力：時間をもどして平らにし、かけた力でもう一度ずらす。ちがう力なら、ちがう断層ができてから、正しいほうへ
+    const readForce = async sign => {
+      done = busy = true; const gg = gen, ok = sign === wantF;
+      await autoRun(async () => {
+        sfx('swish'); await play(560, u => { amt = 1 - easeIO(u); }); if (gg !== gen) return;
+        await wait(150); if (gg !== gen) return;
+        const target = sign * Math.sign(fs); force = sign; sfx('rumble'); shake = 7;
+        await play(650, u => { amt = target * springy(u); }); if (gg !== gen) return;
+        amt = target; made = sign > 0 ? 'normal' : 'reverse';
+        if (!ok) {
+          await wait(600); if (gg !== gen) return;
+          force = wantF; sfx('rumble'); shake = 5; made = '';
+          await play(700, u => { amt = target + (1 - target) * easeIO(u); }); if (gg !== gen) return;
+          amt = 1; made = q.type;
+        }
+      });
+      if (gg !== gen) return;
+      if (ok) bigSton(W / 2, geo().y + geo().h * .3);
       judge(ok);
-      if (!ok) setMsg(pick1(NGH), esc(made === 'normal' ? '引っぱったので、正断層ができた（上盤が下がる）' : '左右からおしたので、逆断層ができた（上盤が上がる）'), true);
+    };
+    // 読む問い・名前：はんこをおす → 平らな地層から、その断層ができるところ（力の矢印つき）
+    const readName = async (k, x, y) => {
+      if (done || busy) return; done = busy = true; touched = true; endCoach(); const gg = gen, ok = k === q.type;
+      const G = geo(); stamped = { k, x: clamp(x, G.x + 40, G.x + G.w - 40), y: clamp(y, G.y + 26, G.y + G.h - 26) };
+      for (const t of stamps) t.live = false;
+      sfx('stamp'); shake = 3;
+      await wait(420); if (gg !== gen) return;
+      await autoRun(async () => {
+        await play(450, u => { amt = 1 - easeIO(u); }); if (gg !== gen) return;
+        force = wantF; sfx('rumble'); shake = 6;
+        await play(750, u => { amt = springy(u); }); if (gg !== gen) return;
+        amt = 1; made = q.type;
+      });
+      if (gg !== gen) return;
+      judge(ok);
+    };
+    const D = stampQ ? dragger(() => stamps, (x, y) => inBox(x, y) ? 0 : -1, t => readName(t.k, t.x, t.y), null, t => { const G = geo(); readName(t.k, G.x + G.w / 2, G.y + G.h / 2); }) : null;
+    const arrows = (show, k, col) => {
+      const G = geo(), cy = G.y + G.h * .55, len = 24 * k + 6;
+      g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 6; g.lineCap = 'round';
+      for (const sd of [-1, 1]) {
+        const x0 = sd < 0 ? G.x - 6 : G.x + G.w + 6, dir = show > 0 ? sd : -sd, xa = x0 + (show > 0 ? 0 : sd * len), xb = xa + dir * len;
+        g.beginPath(); g.moveTo(xa, cy); g.lineTo(xb - dir * 6, cy); g.stroke();
+        g.beginPath(); g.moveTo(xb + dir * 4, cy); g.lineTo(xb - dir * 10, cy - 10); g.lineTo(xb - dir * 10, cy + 10); g.closePath(); g.fill();
+      }
+      g.lineCap = 'butt';
     };
     return {
-      idle: q.kind !== 'fread',
-      down(x, y) { if (done || busy || q.kind === 'fread') return false; drag = { x0: x, side: x < W / 2 ? -1 : 1, a0: amt }; return true; },
-      move(x) { if (!drag) return; const v = clamp(drag.a0 + (x - drag.x0) * drag.side / Math.max(70, W * .22), -1, 1); if (Math.round(v * 8) !== Math.round(amt * 8)) sfx('tick'); amt = v; },
-      up() { if (!drag) return; drag = null; if (Math.abs(amt) >= .4) commit(amt > 0 ? 1 : -1); else { const a0 = amt; play(260, u => { amt = a0 * (1 - easeOut(u)); }); } },
+      idle: !stampQ,
+      coachId: () => stampQ ? 'stamp' : 'push',
+      down(x, y) {
+        if (done || busy) return false;
+        if (stampQ) return D.down(x, y);
+        drag = { x0: x, side: x < W / 2 ? -1 : 1, a0: amt }; return true;
+      },
+      move(x, y) {
+        if (stampQ) { D.move(x, y); return; }
+        if (!drag) return;
+        const v = clamp((read ? 0 : drag.a0) + (x - drag.x0) * drag.side / Math.max(70, W * .22), -1, 1);
+        if (read) { if (Math.round(v * 8) !== Math.round(force * 8)) sfx('tick'); force = v; return; }
+        if (Math.round(v * 8) !== Math.round(amt * 8)) sfx('tick'); amt = v;
+      },
+      up(x, y) {
+        if (stampQ) { D.up(x, y); return; }
+        if (!drag) return; drag = null;
+        if (read) { if (Math.abs(force) >= .4) readForce(force > 0 ? 1 : -1); else { const f0 = force; play(220, u => { force = f0 * (1 - u); }); } return; }
+        if (Math.abs(amt) >= .4) commit(amt > 0 ? 1 : -1); else { const a0 = amt; play(260, u => { amt = a0 * (1 - easeOut(u)); }); }
+      },
       draw(t) {
         const G = geo(), moving = !!drag || anims.length > 0;
         g.fillStyle = 'rgba(225,240,255,.18)'; rr(G.x, G.y, G.w, G.h, 10); g.fill();
@@ -13836,46 +14345,60 @@ const CHISOCORE = (() => {
           const ax = G.x + (f.x + f.dx * a) * G.s, ay = G.y + (58 - (f.y + f.dy * a)) * G.s, bx = G.x + (f.x + f.dx * b) * G.s, by = G.y + (58 - (f.y + f.dy * b)) * G.s;
           const slipped = Math.abs(f.s) > .3;
           g.setLineDash(slipped ? [] : [6, 5]); g.strokeStyle = slipped ? '#c0392b' : 'rgba(255,255,255,.9)'; g.lineWidth = slipped ? 3 : 2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.setLineDash([]);
-          if (q.label && q.kind !== 'fold') {   // the hanging wall: the side the plane goes down to
+          if ((q.label || hintN >= 1) && q.kind !== 'fold') {   // the hanging wall: the side the plane goes down to (ヒントを出したら、いつも見せる)
             const yy = 30, lam = (f.y - yy) / -f.dy, px = f.x + f.dx * lam + f.dir * 16 + f.s * f.dx;   // it moves with the block
             const ly = G.y + (58 - yy - f.s * f.dy) * G.s;
             txt('上盤', G.x + px * G.s, ly, { size: 14, plate: 'rgba(255,255,255,.9)', col: '#c0392b' });
+            if (read && hintN >= 2 && !done) {   // ヒントの2段め：上盤がずれた向き
+              const ux = G.x + px * G.s, uy = ly + (q.type === 'normal' ? 18 : -18);
+              g.save(); g.strokeStyle = '#ffb02e'; g.fillStyle = '#ffb02e'; g.lineWidth = 4; g.beginPath(); g.moveTo(ux, ly + (q.type === 'normal' ? 10 : -10)); g.lineTo(ux, uy + (q.type === 'normal' ? 10 : -10)); g.stroke();
+              const d = q.type === 'normal' ? 1 : -1; g.beginPath(); g.moveTo(ux, uy + 18 * d); g.lineTo(ux - 7, uy + 8 * d); g.lineTo(ux + 7, uy + 8 * d); g.closePath(); g.fill(); g.restore();
+            }
           }
         }
         // the arrows of the force
-        const show = q.kind === 'fread' ? (done ? (q.type === 'normal' ? 1 : -1) : 0) : (Math.abs(amt) > .05 ? Math.sign(amt) : 0);
+        const show = read ? (drag ? (Math.abs(force) > .05 ? Math.sign(force) : 0) : (done ? force : 0)) : (Math.abs(amt) > .05 ? Math.sign(amt) : 0);
         if (show) {
-          const k = q.kind === 'fread' ? 1 : Math.min(1, Math.abs(amt) * 1.6), cy = G.y + G.h * .55, len = 24 * k + 6;
-          g.fillStyle = '#ff5a5a'; g.strokeStyle = '#ff5a5a'; g.lineWidth = 6; g.lineCap = 'round';
-          for (const sd of [-1, 1]) {
-            const x0 = sd < 0 ? G.x - 6 : G.x + G.w + 6, dir = show > 0 ? sd : -sd, xa = x0 + (show > 0 ? 0 : sd * len), xb = xa + dir * len;
-            g.beginPath(); g.moveTo(xa, cy); g.lineTo(xb - dir * 6, cy); g.stroke();
-            g.beginPath(); g.moveTo(xb + dir * 4, cy); g.lineTo(xb - dir * 10, cy - 10); g.lineTo(xb - dir * 10, cy + 10); g.closePath(); g.fill();
-          }
-          g.lineCap = 'butt';
+          const k = read ? (drag ? Math.min(1, Math.abs(force) * 1.6) : 1) : Math.min(1, Math.abs(amt) * 1.6);
+          arrows(show, k, '#ff5a5a');
           txt(show > 0 ? '引っぱる' : 'おす', W / 2, G.y + 12, { size: 14, plate: '#ff5a5a', col: '#fff' });
-        } else if (!done && q.kind !== 'fread') {   // a hint: the block can be moved to the side
-          const cy = G.y + G.h * .55, k = touched || reducedMo() ? .9 : .55 + .45 * Math.sin(t / 360);
-          g.strokeStyle = 'rgba(255,226,122,' + k + ')'; g.fillStyle = 'rgba(255,226,122,' + k + ')'; g.lineWidth = 3;
-          for (const sd of [-1, 1]) {
-            const x0 = sd < 0 ? G.x - 15 : G.x + G.w + 15;
-            g.beginPath(); g.moveTo(x0 - 9, cy); g.lineTo(x0 + 9, cy); g.stroke();
-            for (const d of [-1, 1]) { g.beginPath(); g.moveTo(x0 + d * 13, cy); g.lineTo(x0 + d * 6, cy - 5); g.lineTo(x0 + d * 6, cy + 5); g.closePath(); g.fill(); }
+        } else if (!done && !stampQ) {   // a hint: the block can be moved to the side
+          if (hintN >= 3) arrows(wantF, 1, 'rgba(255,176,46,' + (.45 + .55 * hintA(t)).toFixed(2) + ')');   // ヒントの3段め：正しい力の向きを光らせる
+          else {
+            const cy = G.y + G.h * .55, k = touched || reducedMo() ? .9 : .55 + .45 * Math.sin(t / 360);
+            g.strokeStyle = 'rgba(255,226,122,' + k + ')'; g.fillStyle = 'rgba(255,226,122,' + k + ')'; g.lineWidth = 3;
+            for (const sd of [-1, 1]) {
+              const x0 = sd < 0 ? G.x - 15 : G.x + G.w + 15;
+              g.beginPath(); g.moveTo(x0 - 9, cy); g.lineTo(x0 + 9, cy); g.stroke();
+              for (const d of [-1, 1]) { g.beginPath(); g.moveTo(x0 + d * 13, cy); g.lineTo(x0 + d * 6, cy - 5); g.lineTo(x0 + d * 6, cy + 5); g.closePath(); g.fill(); }
+            }
           }
         }
-        if (made) txt(made === 'fold' ? 'しゅう曲' : made === 'normal' ? '正断層' : '逆断層', W / 2, G.y + G.h - 14, { size: 18, plate: '#ffe27a', col: '#5a3a00' });
+        if (made) txt(made === 'fold' ? 'しゅう曲' : STN[made], W / 2, G.y + G.h - 14, { size: 18, plate: '#ffe27a', col: '#5a3a00' });
+        // はんこ（名前の問い）
+        const stampAt = (x, y, k, a, s2) => {
+          g.save(); g.translate(x, y); g.rotate(a); g.scale(s2, s2);
+          g.fillStyle = 'rgba(255,255,255,.95)'; rr(-38, -18, 76, 36, 9); g.fill(); g.lineWidth = 3; g.strokeStyle = '#d62f2f'; g.stroke();
+          txt(STN[k], 0, 1, { size: 16, col: '#d62f2f', edge: 'rgba(0,0,0,0)', sw: 0 }); g.restore();
+        };
+        if (stampQ) {
+          for (const tk of stamps) if (tk.live) {
+            placeToks([tk]);
+            if (!tk.drag && !done) glow(tk.x, tk.y, 30, t);
+            if (!done && hintN >= 3 && tk.k === q.type && !tk.drag) hintRing(tk.x, tk.y, 32, t);
+            stampAt(tk.x, tk.y, tk.k, 0, tk.drag ? 1.1 : 1);
+          }
+          if (stamped) { g.save(); g.globalAlpha = .9; stampAt(stamped.x, stamped.y, stamped.k, -.12, 1); g.restore(); }
+          if (!done) txt('おす所', G.x + G.w / 2, G.y - 9, { size: 12, col: (D.hover === 0 ? '#ffe27a' : '#d9deea') });
+        }
       },
-      dock() { if (q.kind === 'fread') choiceDock(q.choices); },
-      pick: async i => {
-        if (done || busy) return; done = busy = true; const gg = gen;
-        markChoice(i, q.ans);
-        amt = 0; sfx('rumble');
-        await play(900, u => { amt = springy(u); shake = 4 * (1 - u); }); if (gg !== gen) return;
-        made = q.type;
-        judge(i === q.ans);
+      hint: n => n === 2 ? THINK2(q) : HINT3,
+      coach() {
+        const G = geo(), y = G.y + G.h * .55, x = G.x + G.w * .3;
+        if (stampQ) { const a = [stamps[0].x, stamps[0].y], b = [stamps[1].x, stamps[1].y], mid = [(a[0] + b[0]) / 2, a[1] + 26], c = [G.x + G.w / 2, G.y + G.h / 2]; return { word: 'つまんで、おす', kf: tapEach([a, b], mid, c), arrow: [mid[0], mid[1], c[0], c[1] - 16] }; }
+        return { word: '横に動かす', kf: [[0, x + 30, y + 50, 0], [400, x, y, 0], [560, x, y, 1], [1200, x - 46, y, 1], [2000, x + 46, y, 1], [2500, x, y, 1], [2650, x, y, 0], [2900, x, y, 0]], arrow: [G.x + 16, y + 34, G.x + G.w - 16, y + 34, true] };
       },
-      coach() { if (q.kind === 'fread') return null; const G = geo(), y = G.y + G.h * .55, x = G.x + G.w * .3; return { word: '横に動かす', kf: [[0, x + 30, y + 50, 0], [400, x, y, 0], [560, x, y, 1], [1200, x - 46, y, 1], [2000, x + 46, y, 1], [2500, x, y, 1], [2650, x, y, 0], [2900, x, y, 0]], arrow: [G.x + 16, y + 34, G.x + G.w - 16, y + 34, true] }; },
-      hits: () => { const G = geo(); return { box: [G.x, G.y, G.w, G.h], want: q.kind === 'fmake' ? (q.want === 'normal' ? 1 : -1) : q.kind === 'fold' ? -1 : 0 }; }
+      hits: () => { const G = geo(); return { box: [G.x, G.y, G.w, G.h], want: wantF, stamps: stamps.map(t => [t.x, t.y]), stampWant: q.type === 'normal' ? 0 : 1, stampQ, made }; }
     };
   };
   SCENE.fmake = SCENE.block; SCENE.fread = SCENE.block; SCENE.fold = SCENE.block;
@@ -13890,7 +14413,7 @@ const CHISOCORE = (() => {
     sheetIn.innerHTML =
       '<div class="chisoShTop"><button class="chisoIc" id="chisoShX" aria-label="もどる">×</button><b>地層ストン</b>' +
         '<button class="chisoZkB" id="chisoZkB" aria-label="ほりだしもの図鑑">' + ROCKSVG + '<span>図鑑</span><em>' + zkCount() + '/' + (REAL.length + FAKE.length) + '</em></button></div>' +
-      '<p class="chisoLead">' + jw('つぶや化石をストンと積んで、地層を読もう。1回は6もん。正しく積むと、つぎの段階が開くよ。') + '</p>' +
+      '<p class="chisoLead">' + jw('つぶや化石をストンと積んで、地層を読もう。1回は6もん。星1つか、2回さいごまでやると、つぎの段階が開くよ。') + '</p>' +
       '<div class="chisoSts">' + K.STAGES.map((s, i) => i < st.open
         ? '<button class="chisoSt" data-st="' + i + '"><i>' + (i + 1) + '</i><span>' + esc(s.name) + '</span>' + starsTxt(st.star[i]) + '</button>'
         : '<button class="chisoSt" disabled><i>' + (i + 1) + '</i><span>' + esc(s.name) + '</span>' + LOCK + '</button>').join('') + '</div>' +
@@ -13920,10 +14443,14 @@ const CHISOCORE = (() => {
   };
   const finish = () => {
     phase = 'res'; gen++; anims = []; endCoach();
-    const nq = qs.length, stars = right === nq ? 3 : right >= nq - 1 ? 2 : right >= nq - 2 ? 1 : 0;
+    // 星：まちがい0で★3（ただしヒントを自分で押したら★2まで）、1つで★2、2つで★1（前のまま）。3つ以上でも、さいごまでやったら記録に残す
+    const nq = qs.length, stars = right === nq ? (hinted ? 2 : 3) : right >= nq - 1 ? 2 : right >= nq - 2 ? 1 : 0;
     const before = st.open;
     if (stars > st.star[stage]) st.star[stage] = stars;
-    if (stars >= 1) { st.clr[stage] = Math.min(1e6, st.clr[stage] + 1); if (stage + 1 < NST && st.open < stage + 2) st.open = stage + 2; }
+    st.f[stage] = Math.min(1e6, st.f[stage] + 1);
+    if (stars >= 1) st.clr[stage] = Math.min(1e6, st.clr[stage] + 1);
+    // つぎの段階が開く：星1つ以上か、同じ段階を2回さいごまでやったとき（どこかで止まってしまわないように）
+    if ((stars >= 1 || finCount(stage) >= 2) && stage + 1 < NST && st.open < stage + 2) st.open = stage + 2;
     st.mc = Math.max(st.mc, Math.min(99, maxc)); st.n = Math.min(1e7, st.n + 1); st.d = today();
     // ほりだしもの：星の数だけ石。れんぞく4回以上なら、さいごの1こがキラキラ石。出たものは、ここで記録に入れる（石をわらずに閉じても、なくならない）
     const kira = maxc >= 4;
@@ -13935,7 +14462,7 @@ const CHISOCORE = (() => {
     }
     saveSt();
     const opened = st.open > before ? K.STAGES[st.open - 1].name : '';
-    const head = stars === 3 ? 'パーフェクト！' : stars === 2 ? 'すごい！' : stars === 1 ? 'クリア！' : 'もう少し！';
+    const head = stars === 3 ? 'パーフェクト！' : stars === 2 ? 'すごい！' : stars === 1 ? 'クリア！' : 'さいごまでできた！';
     const img = document.querySelector('#headCat img.photo');
     const hasNext = stage + 1 < NST && stage + 1 < st.open;
     sheetIn.innerHTML =
@@ -13945,6 +14472,8 @@ const CHISOCORE = (() => {
         '<div class="chisoStars">' + [0, 1, 2].map(i => STAR(i < stars)).join('') + '</div>' +
         '<div class="chisoResT">' + head + '</div>' +
         '<p>' + nq + 'もん中' + right + 'もん　せいかい<br>いちばん長いれんぞく：' + maxc + '回</p>' +
+        (right === nq && hinted ? '<p class="chisoResN">' + jw('ヒントなしでぜんぶせいかいなら、★3') + '</p>' : '') +
+        (!opened && stage + 1 < NST && stage + 1 >= st.open ? '<p class="chisoResN">' + jw('星1つか、この段階をもう1回さいごまでやると、つぎの段階が開くよ') + '</p>' : '') +
         digHtml(nq) +
         (opened ? '<div class="chisoNew">' + jw('あたらしい段階「' + esc(opened) + '」が開いたよ！') + '</div>' : '') +
         '<div class="chisoLearn"><b>おぼえること</b>' + jw(esc(K.STAGES[stage].learn)) + '</div>' +
@@ -13954,7 +14483,7 @@ const CHISOCORE = (() => {
       '</div>';
     sheet.hidden = false; sheet.scrollTop = 0;
     renderTop();
-    if (stars >= 1 || opened) { sfx('fan'); confetti(stars === 3 ? 60 : stars === 2 ? 36 : 22); }
+    sfx('fan'); confetti(stars === 3 ? 60 : stars === 2 ? 36 : stars === 1 || opened ? 22 : 12);   // さいごまでやったら、いつもお祝い（大きさは星で）
   };
   /* ---------- ほりだしタイム：もらった石をわる（1回のけっかの紙の中。問題の図には重ねない） ---------- */
   let finds = [];
@@ -14036,7 +14565,10 @@ const CHISOCORE = (() => {
   /* ---------- open / close ---------- */
   const openGame = () => {
     open = true; root.hidden = false; renderMute();
-    resize(); showMenu(); kick();
+    resize();
+    const fresh = !st.n && !st.t.length && st.open === 1 && st.star.every(x => !x) && st.f.every(x => !x);
+    if (fresh) startRound(0); else showMenu();   // はじめて開いたときは、段階の一覧でなく段階1にそのまま入る
+    kick();
   };
   const closeGame = () => {
     open = false; root.hidden = true; gen++; anims = []; parts = []; pops = []; sc = null; busy = false; dragId = null; stageEl.classList.remove('fever'); endCoach();
@@ -14047,7 +14579,7 @@ const CHISOCORE = (() => {
   // for checking only
   window.__chisoOpen = openGame;
   window.__chisoFind = ids => { forced = (Array.isArray(ids) ? ids : []).filter(id => tierOf(id) >= 0); return forced.length; };   // the next finds (for checking)
-  window.__chisoPlay = (s, seed, lv) => { if (!open) openGame(); stage = s; lvl = lv == null ? Math.min(2, st.clr[s]) : lv; qs = K.round(s, lvl, seed >>> 0); qi = 0; combo = 0; maxc = 0; right = 0; marks = []; bed = [[], [], []]; const cf = $c('chisoConf'); cf.hidden = true; cf.innerHTML = ''; closeSheet(); startQ(); };
+  window.__chisoPlay = (s, seed, lv) => { if (!open) openGame(); stage = s; lvl = lv == null ? Math.min(2, st.clr[s]) : lv; qs = K.round(s, lvl, seed >>> 0); qi = 0; combo = 0; maxc = 0; right = 0; marks = []; bed = [[], [], []]; hinted = 0; const cf = $c('chisoConf'); cf.hidden = true; cf.innerHTML = ''; closeSheet(); startQ(); };
   window.__chisoState = () => {
     const r = cv.getBoundingClientRect(), h = sc && sc.hits ? sc.hits() : {};
     const scr = v => Array.isArray(v) ? (typeof v[0] === 'number' && v.length === 2 ? [Math.round(r.left + v[0]), Math.round(r.top + v[1])] : v.map(scr)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'x' ? Math.round(r.left + x) : k === 'top' || k === 'to' ? Math.round(r.top + x) : scr(x)])) : v;
