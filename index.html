@@ -6485,7 +6485,18 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
     if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + 'ﾊﾑｺｲﾝ（' + x.memo + '）').join('、'));
     const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && x.k !== 'calc' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
-    if (hw.length) L.push('■宿題：' + hw.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + 'ﾊﾑｺｲﾝ）').join('、'));
+    // あそぶ（k === 'play'）は宿題ではないので、「■あそぶ」の行に分ける。同じゲームの段階クリアは1つにまとめる（12/12）
+    const hwW = hw.filter(x => x.k !== 'play'), hwP = hw.filter(x => x.k === 'play');
+    if (hwW.length) L.push('■宿題：' + hwW.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + 'ﾊﾑｺｲﾝ）').join('、'));
+    if (hwP.length) {
+      const pg = new Map(), po = [];
+      for (const x of hwP) {
+        const m = /^あそぶ：(.+?)　段階/.exec(String(x.name)), n = String(x.ref || '').split(',').filter(Boolean).length;
+        if (m && n) { const g = pg.get(m[1]) || { n: 0, yen: 0 }; g.n += n; g.yen += Number(x.yen) || 0; pg.set(m[1], g); }
+        else po.push(String(x.name).replace(/^あそぶ：/, '').replace(/　+/g, '') + '（' + yen(x.yen) + 'ﾊﾑｺｲﾝ）');
+      }
+      L.push('■あそぶ：' + [...pg].map(([t, g]) => t + '　' + g.n + '段階クリア（' + yen(g.yen) + 'ﾊﾑｺｲﾝ）').concat(po).join('、'));
+    }
     const w = weakAll();
     if (w.length) {
       const by = {}; for (const c of w) { const t = String(c.tag).split('　')[0]; by[t] = (by[t] || 0) + 1; }
@@ -7958,6 +7969,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 33, d: '12/12', t: '地層ストン：まちがえても最後まで行けるよ', s: 'どの問いにもヒントボタンがついたよ。海の深さ・できる順番・かぎ層・断層も、指で動かして答えるよ。' },
   { id: 34, d: '12/12', t: '逆算：くくりを1つずつ計算できるよ', s: '計算と逆算で「一歩ずつ」を押すと、くくりを1つずつ計算できるよ。答えが式に入って、式がどんどん短くなるよ。指で書ける計算スペースもあるよ。' },
   { id: 35, d: '12/12', t: '計算にも「一歩ずつ」が出るよ', s: '計算と逆算の「計算」「長い計算」でも、「一歩ずつ」を押すと、くくりを1つずつ計算できるよ。答えが式に入って、式がどんどん短くなるよ。' },
+  { id: 36, d: '12/12', t: 'おうちの人に送る記録が見やすくなった', s: 'あそぶでもらったﾊﾑｺｲﾝは、「■宿題」ではなく「■あそぶ」の行に、ゲームごとにまとめて出るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
