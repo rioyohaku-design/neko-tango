@@ -2425,7 +2425,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kawaNote{font-size:14px;font-weight:700;color:var(--sub);margin:8px 0 0}
 @media (prefers-color-scheme:dark){.kawaNo{color:#9fd2ff}.kawaTip{background:rgba(31,42,68,.97);color:#f4f7ff}.kawaSt{background:#22385a;color:#e6f2ff}.kawaSt i{background:#0f2440;color:#9fd2ff}.kawaSt small{color:#a9c4e0}.kawaBan.kawaWrong{background:#1d3550;color:#e6f2ff}.kawaBan.kawaWrong .kawaBk{color:#9fd2ff}.kawaMem li b{color:#8cc8ff}.kawaStage{background:#2d5a2a}}
 @media (max-height:620px){.kawaCard{height:86px;padding:4px 10px;margin:4px 0 6px}.kawaInfo{height:calc(66px + max(4px,env(safe-area-inset-bottom)))}.kawaBan .kawaBt{font-size:21px}.kawaBan canvas{height:96px}}
-@media (max-height:520px){.kawaBan.kawaBanLow{top:auto;bottom:6px;max-height:calc(100% - 96px)}.kawaBan{top:6px;left:6px;right:6px;max-height:calc(100% - 12px);padding:8px 12px}.kawaBan .kawaBk{font-size:16px}.kawaBan .kawaBt{font-size:18px}.kawaBan .kawaBs{font-size:16px;line-height:1.35;margin-top:4px}.kawaBan .kawaB{min-height:44px;margin-top:6px;font-size:16px}.kawaBan .kawaBar2{margin-top:5px}}
+@media (max-height:520px){.kawaTip{top:4px;padding:4px 10px;line-height:1.3}.kawaBan.kawaBanLow{top:auto;bottom:6px;max-height:calc(100% - 96px)}.kawaBan{top:6px;left:6px;right:6px;max-height:calc(100% - 12px);padding:8px 12px}.kawaBan .kawaBk{font-size:16px}.kawaBan .kawaBt{font-size:18px}.kawaBan .kawaBs{font-size:16px;line-height:1.35;margin-top:4px}.kawaBan .kawaB{min-height:44px;margin-top:6px;font-size:16px}.kawaBan .kawaBar2{margin-top:5px}}
 @media (prefers-reduced-motion:reduce){.kawaBan,.kawaCombo.kawaPopped,.kawaQ.kawaPop,.kawaSt.kawaStGo,.kawaSign.kawaAns,.kawaSign.kawaCall{animation:none}.kawaGo{transition:none}}
 </style>
 <style id="sentoCss" data-v="4">
@@ -8094,6 +8094,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 39, d: '12/12', t: '鏡でピカッ：問いが図の上に出るよ', s: '問いが図の上に出るよ。角度も図に出るから、計算して当てられるよ。ヒントのボタンもできたよ。' },
   { id: 40, d: '12/12', t: 'ねこの川くだり：分かれ道は札をタップ', s: '分かれ道は、札をタップしてえらぶ形にしたよ。まちがえても止まらないよ。こまったら「ヒント」を押してね。' },
   { id: 41, d: '12/12', t: 'タイムトラベルにヒントがついたよ', s: '「ヒント」を押すたびに、手がかり→近くの駅→答えの駅の順に教えてくれるよ。ヒントは、まちがいには数えないよ。字も大きくしたよ。' },
+  { id: 42, d: '12/12', t: 'ねこの川くだり：小さい画面でも見やすく', s: '小さい画面でも、ヒントの札でねこの舟がかくれないようにしたよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -22825,6 +22826,28 @@ const makeSigns = () => {
 const clearSigns = () => { const b = $k('kawaSigns'); if (b) { b.innerHTML = ''; b.style.display = ''; } if (C) { C.signs = []; C.sel = -1; } };
 // 札は、流れの数で横を等分した幅いっぱい。分かれ目のすぐ下に、門のようにならべる
 const signTop = g => g.yF + Math.max(30, 0.09 * U);
+// えらぶあいだ、ねこの舟が上の札（ヒントなど）と「なぞの川」の地図にかくれないための、図の上からの高さ（いらないときは0）
+// 「なぞの川」で、図が低くて「上の札・地図・舟・立て札」をたてに並べられないとき（320×460 など）：地図を右に、舟を左に置く
+const sideMap = g => {
+  const f = curF();
+  if (!(C && f && f.k === 'who' && g && g.res < 0 && (C.state === 'choose' || C.state === 'tut' || (C.state === 'flow' && C.boat.y > g.yP - 0.7 * U)))) return false;   // 分かれ道に近づくところから（着いたときにカメラが動かないように）
+  const tp = $k('kawaTip'), top0 = tp.hidden ? 6 : tp.offsetTop + tp.offsetHeight + 6;
+  return top0 + 70 + 46 > H - 60 - 30;   // 地図の下に舟の頭が入る高さ ＞ 舟をいちばん下げた高さ
+};
+const boatRoom = g => {
+  const tp = $k('kawaTip'), f = curF(), map = !!(f && f.k === 'who' && g && g.res < 0) && !sideMap(g);
+  if (tp.hidden && !map) return 0;
+  const top0 = tp.hidden ? 6 : tp.offsetTop + tp.offsetHeight + 6;
+  return map ? top0 + 70 + 46 : top0 + 40;   // 地図は高さ70px以上（draw の mh と同じ）。舟の頭は舟の位置の40〜46px上
+};
+// 分かれ道で舟が待つ所。ふだんは池（yP）。図が低くて上の札・地図にかくれるときは、舟を立て札のすぐ上まで下げる
+// （下げた分だけ、指でおして決まる線も下げる＝おす長さは変わらない。onUp・step の drag を見よ）
+const waitY = g => {
+  if (!g) return 0;
+  const rm = boatRoom(g); if (!rm) return g.yP;
+  const need = rm - (H - (signTop(g) - g.yP) - 60);
+  return need > 0 ? g.yP + Math.min(need, signTop(g) - 30 - g.yP) : g.yP;   // 舟の底が立て札の上の4px手前まで
+};
 const colX = (g, j) => (j + 0.5) / g.k * W;
 const laneOfX = (g, x) => clamp(Math.floor(x / (W / g.k)), 0, g.k - 1);
 const placeSigns = () => {
@@ -22937,7 +22960,7 @@ const useHint = () => {
   else if (g.hl === 2) {
     const ws = left().filter(j => j !== f.ans), j = ws[Math.floor(Math.random() * ws.length)];
     g.dis.push(j); C.signs[j].disabled = true; if (C.sel === j) C.sel = -1;
-    showTip(h1 + '<br>2つにしぼったよ。');
+    showTip(h1 + '2つにしぼったよ。');   // 行を分けずに続ける（低い画面で札が高くならないように）
   } else { g.rev = true; showTip('ヒント：光っている流れが答えだよ。'); }
   setAct();
 };
@@ -22952,7 +22975,8 @@ const onDown = e => {
   if (C.state === 'flow' || C.state === 'choose' || C.state === 'drop') {
     try { cv.setPointerCapture(e.pointerId); } catch (er) {}
     const p = ptK(e);
-    C.drag = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, by0: C.boat.y, moved: false, inChoose: C.state === 'choose' };
+    const g0 = curG();
+    C.drag = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, by0: C.boat.y, moved: false, inChoose: C.state === 'choose', dz: C.state === 'choose' && g0 ? waitY(g0) - g0.yP : 0 };
   }
 };
 const onMove = e => {
@@ -22967,10 +22991,13 @@ const onUp = e => {
   if (e.type !== 'pointerup') return;   // とちゅうで止められた指（pointercancel）では決めない
   const g = curG();
   if (!d.moved) {
-    if (g && C.signs.length && (C.state === 'choose' || C.state === 'flow')) { const wy = C.camY + d.y; if (wy >= g.yF - 0.02 * U && wy <= g.yE + 0.25 * U) onLaneTap(laneOfX(g, d.x)); }
+    if (g && C.signs.length && (C.state === 'choose' || C.state === 'flow')) {
+      const wy = C.camY + d.y, onBoat = C.state === 'choose' && C.sel < 0 && Math.abs(d.x - C.boat.x) < 42 && wy < C.boat.y + 20;   // 下げて待つ舟そのものをタップしても、えらばない
+      if (!onBoat && wy >= g.yF - 0.02 * U && wy <= g.yE + 0.25 * U) onLaneTap(laneOfX(g, d.x));
+    }
     return;
   }
-  if (d.inChoose && C.state === 'choose' && g && C.sel >= 0 && C.boat.y >= g.yF + 0.06 * U) commit(C.sel);
+  if (d.inChoose && C.state === 'choose' && g && C.sel >= 0 && C.boat.y >= g.yF + 0.06 * U + d.dz) commit(C.sel);   // 舟を下げて待っていたときは、決まる線もその分下
 };
 
 /* ---------- つぶ ---------- */
@@ -23016,16 +23043,16 @@ const step = dt => {
     const d = C.drag;
     if (C.state === 'choose' && d && d.moved && d.inChoose) {
       // 指で舟を動かす形：動かしているあいだは、指の下の流れが光るだけ（決まるのは離したとき）
-      const tx = clamp(d.x, 20, W - 20), ty = clamp(d.by0 + (d.y - d.y0), g.yP - 0.06 * U, g.yF + 0.14 * U);
+      const tx = clamp(d.x, 20, W - 20), ty = clamp(d.by0 + (d.y - d.y0), g.yP - 0.06 * U, g.yF + 0.14 * U + d.dz);
       b.x += (tx - b.x) * Math.min(1, dt * 12); b.y += (ty - b.y) * Math.min(1, dt * 12);
       const j = laneOfX(g, tx);
       if (!g.dis.includes(j) && C.sel !== j) { C.sel = j; C.selAt = performance.now(); setAct(); }
     } else if (C.sel >= 0) {   // えらんだ流れの入口へ動いて待つ（まだ決まらない）
-      const tx = lerp(W / 2, colX(g, C.sel), 0.55), ty = g.yF - 0.03 * U;
+      const tx = lerp(W / 2, colX(g, C.sel), 0.55), ty = Math.max(g.yF - 0.03 * U, waitY(g));   // 下げて待っていたときは、その高さより上へはもどさない
       b.x += (tx - b.x) * Math.min(1, dt * 7); b.y += (ty - b.y) * Math.min(1, dt * 7);
     } else {
-      b.y += (g.yP - b.y) * Math.min(1, dt * 5);
-      b.x += (W / 2 + Math.sin(C.t * 1.3) * 6 - b.x) * Math.min(1, dt * 1.5);
+      b.y += (waitY(g) - b.y) * Math.min(1, dt * 5);
+      b.x += ((sideMap(g) ? 0.2 * W : W / 2) + Math.sin(C.t * 1.3) * 6 - b.x) * Math.min(1, dt * (sideMap(g) ? 5 : 1.5));   // 地図を右に置くときは、舟は左で待つ
     }
     b.tilt = C.sel >= 0 ? clamp((colX(g, C.sel) - W / 2) / W, -0.25, 0.25) : Math.sin(C.t * 2) * 0.05;
   } else if (C.state === 'go') {
@@ -23081,17 +23108,17 @@ const step = dt => {
   // カメラ
   let by = 0.5;
   if (C.state === 'choose' || C.state === 'tut' || (C.state === 'flow' && g && b.y > g.yP - 0.7 * U)) {
-    const f = curF(), tp = $k('kawaTip');
+    const f = curF(), wy = waitY(g), rm = boatRoom(g);
     by = f && f.k === 'who' ? 0.56 : 0.4;
-    if (!tp.hidden) by = Math.max(by, (tp.offsetTop + tp.offsetHeight + 46) / H);   // ヒントなどの札の下に、ねこの舟が見えるように
-    by = Math.min(by, (H - (signTop(g) - g.yP) - 64) / H);   // 立て札は、いつも図の中に（せまい画面ではこちらを先に）
+    if (rm) by = Math.max(by, rm / H);   // ヒントなどの札・なぞの川の地図の下に、ねこの舟が見えるように
+    by = Math.min(by, (H - (signTop(g) - wy) - 60) / H);   // 立て札は、いつも図の中に（せまい画面ではこちらを先に）
   }
   else if (C.state === 'go' || C.state === 'wrong' || C.state === 'back') by = curF() && curF().k === 'who' ? 0.5 : 0.42;
   else if (C.state === 'intro') by = Math.max(46, 0.13 * H) / H;   // 札は下。舟は上に見せておく
   else if (C.state === 'drop') by = 0.4;
   C.by += (by - C.by) * Math.min(1, dt * 3);
   // 分かれ道で答えをえらぶあいだは、カメラを池にとめる（舟を追うと、指の位置と舟が追いかけっこになり、少しおしただけで進んでしまう）
-  const target = Math.max(0, ((C.state === 'choose' || C.state === 'tut') && g ? g.yP : b.y) - C.by * H);
+  const target = Math.max(0, ((C.state === 'choose' || C.state === 'tut') && g ? waitY(g) : b.y) - C.by * H);
   C.camY += (target - C.camY) * Math.min(1, dt * (C.state === 'drop' ? 3 : 6));
 };
 const resolveFork = () => {
@@ -23311,7 +23338,8 @@ const draw = () => {
     ctx.fillStyle = '#3a2410'; ctx.beginPath(); ctx.arc(-4, -1, 1.4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
   // 舟
-  drawBoat(C.boat.x, C.boat.y - cam);
+  const sideNow = sideMap(curG());
+  if (!sideNow) drawBoat(C.boat.x, C.boat.y - cam);   // 地図を右に置くときは、舟を地図のあとに描く（いつも見えるように）
   // つぶ
   for (const p of C.parts) {
     const a = 1 - p.t / p.life;
@@ -23321,14 +23349,23 @@ const draw = () => {
   // 地図（名前を答える問い）・小さな地図。ヒントの札が上に出ているときは、その下に描く
   const f = curF(), g = curG(), tip = $k('kawaTip'), top0 = tip.hidden ? 6 : tip.offsetTop + tip.offsetHeight + 6;
   const picking = C.state === 'choose' || C.state === 'tut';
-  if (f && f.k === 'who' && g && g.res < 0 && C.boat.y > g.yP - 1.1 * U) {
+  C.mapBot = 0; C.mapL = 0;
+  if (sideNow) {
+    const mx = Math.round(0.38 * W), mw = W - 6 - mx, mh = Math.max(56, signTop(g) - cam - 6 - top0);
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(mx, top0 + 3, mw, mh); ctx.restore();
+    drawMap(ctx, mx, top0, mw, mh, { r: f.map.r, wide: true });
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'right'; ctx.fillText('位置は概略', W - 10, top0 + mh - 6); ctx.restore();
+    C.mapBot = top0 + mh; C.mapL = mx;
+    drawBoat(C.boat.x, C.boat.y - cam);
+  } else if (f && f.k === 'who' && g && g.res < 0 && C.boat.y > g.yP - 1.1 * U) {
     const mh = Math.max(70, Math.min(Math.min(0.42 * H, 0.75 * W) - (top0 - 6), C.boat.y - cam - 46 - top0));   // 舟（ねこの頭）にかからない高さまで
+    C.mapBot = top0 + mh;
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(6, top0 + 3, W - 12, mh); ctx.restore();
     drawMap(ctx, 6, top0, W - 12, mh, { r: f.map.r, wide: true });
     ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'right'; ctx.fillText('位置は概略', W - 10, top0 + mh - 6); ctx.restore();
   } else if (C.course.map && C.state !== 'intro' && !(f && f.k === 'who' && g && g.res < 0) && (!picking || (g && g.hl >= 1 && f.hm))) {
     // えらぶあいだは出さない（その問いで使わないので）。地図を見るヒントを押したら出す
-    const ms = picking ? Math.min(130, 0.4 * W) : Math.min(92, 0.28 * W), mx = W - ms - 6, my = top0;   // 上の札が出ているときは、その下に
+    const ms = picking ? Math.min(130, 0.4 * W, W / 2 - 48) : Math.min(92, 0.28 * W), mx = W - ms - 6, my = top0;   // えらぶときは、まん中の舟にかからない幅   // 上の札が出ているときは、その下に
     const prog = clamp((C.boat.y - C.L.segs[0].y0) / (C.L.seaY - C.L.segs[0].y0), 0, 1);
     ctx.save(); ctx.globalAlpha = 0.95; drawMap(ctx, mx, my, ms, ms, C.course.map.r ? { r: C.course.map.r, dot: prog, others: false, wide: true } : { l: C.course.map.l, others: false, wide: true }); ctx.restore();
     ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.strokeRect(mx, my, ms, ms);
@@ -23512,7 +23549,7 @@ if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
       q: f && f.q, opts: f && f.opts, ans: f && f.ans, k: f && f.k, dis: g ? g.dis.slice() : [], misses: S && S.misses, combo: S && S.combo, fish: S && S.fish, el: S && S.el,
       boat: C && { x: C.boat.x, y: C.boat.y - C.camY }, lanes: g && g.lanes.map(x => x * W), touched: touchedK, sel: C && C.sel, queued: C && C.queued, hl: g ? (g.hl || 0) : null, rev: g ? !!g.rev : null, wn: g ? (g.wn || 0) : null, res: g ? g.res : null, asst: g ? !!g.asst : null, hints: S && S.hints,
       tut: SV && SV.tut, tutT: C && C.tutT, act: !$k('kawaAct').hidden, goTxt: $k('kawaGo').textContent, goDis: $k('kawaGo').disabled, hintHidden: $k('kawaHintB').hidden, tip: $k('kawaTip').hidden ? '' : $k('kawaTip').textContent,
-      drag: C && C.drag && { x: C.drag.x, y: C.drag.y, moved: C.drag.moved }, forkY: g && g.yF - C.camY, poolY: g && g.yP - C.camY, signY: g && signTop(g) - C.camY, W, H, U };
+      drag: C && C.drag && { x: C.drag.x, y: C.drag.y, moved: C.drag.moved }, forkY: g && g.yF - C.camY, poolY: g && g.yP - C.camY, waitY: g && waitY(g) - C.camY, commitY: g && g.yF + 0.06 * U + (waitY(g) - g.yP) - C.camY, mapBot: C && C.mapBot, mapL: C && C.mapL, side: !!(C && sideMap(g)), signY: g && signTop(g) - C.camY, W, H, U };
   };
 }
 })();
