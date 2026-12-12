@@ -1765,7 +1765,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .cutGo .playIc{width:22px;height:22px;flex:none}
 </style>
 <style id="tanteiCss">
-/* ---------- ねこ探偵（国語の抜き出し）第4版a：自分の全画面の層。ids・classes・keyframes は "tantei" で始まる ----------
+/* ---------- ねこ探偵（国語の抜き出し）第4版b：自分の全画面の層。ids・classes・keyframes は "tantei" で始まる ----------
    子どもが読む字は16px以上。本文は20px（行の間を広く）。 */
 .tanteiV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tanteiV[hidden]{display:none!important}
@@ -1987,6 +1987,32 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .tanteiSec{margin:16px 2px 6px;font-size:18px;font-weight:900;line-height:1.35;color:#ffe27a}
 .tanteiSec small{display:block;font-size:16px;font-weight:700;color:#cdd9ff}
 .tanteiWide.tanteiToNew{background:#ff9db0;color:#5a1020;box-shadow:0 3px 0 var(--deep)}
+/* ---------- 第4版b：札でくみ立てる（本文の箱と入れかわる札の箱・下のボタン・たしかめ） ---------- */
+.tanteiDocB[hidden],.tanteiKumi[hidden],.tanteiKDock[hidden]{display:none!important}
+.tanteiKumi{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 2px 6px;animation:tanteiResK .22s cubic-bezier(.2,.9,.3,1.2)}
+.tanteiKh{flex:none;margin:0 2px;font-size:16px;font-weight:900;line-height:1.3;color:#fff4c2}
+.tanteiKp{flex:none;position:relative;min-height:44px;text-align:left;font-size:16px;font-weight:900;line-height:1.4;padding:7px 10px;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--deep);transition:transform .08s}
+.tanteiKp:active,.tanteiKc:active{transform:translateY(2px)}
+.tanteiKp b{display:inline-block;min-width:22px;height:22px;margin-right:6px;border-radius:11px;background:#e0406a;color:#fff;font-size:16px;line-height:22px;text-align:center;vertical-align:1px}
+.tanteiKpOn{background:#ffe27a;color:#3a2a00}
+.tanteiKpRev{outline:3px dashed #e0406a;outline-offset:2px;animation:tanteiAnsK 1.1s ease-in-out infinite}.tanteiKpRev:not(.tanteiKpOn){background:#ffeef2}
+.tanteiKe{flex:none;width:100%;text-align:left}
+.tanteiKc{flex:none;display:flex;align-items:center;min-height:44px;gap:8px;text-align:left;font-size:16px;font-weight:900;line-height:1.4;padding:7px 9px;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--deep)}
+.tanteiKcB{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--sub);border-radius:5px;box-sizing:border-box;font-size:16px;line-height:18px;text-align:center;color:#0b3d1e}
+.tanteiKcOn{background:#d6f5e0}
+.tanteiKcOn .tanteiKcB{background:#8be0a8;border-color:#3f9a63}
+.tanteiKGo{outline:3px solid #ffcf3f;outline-offset:2px}
+.tanteiKDock{flex:none;display:flex;gap:6px;padding:4px 0 max(10px,env(safe-area-inset-bottom));align-items:flex-end}
+.tanteiKb{flex:none;height:54px;border-radius:18px;background:rgba(255,255,255,.92);color:#18213a;font-size:16px;font-weight:900;padding:0 12px;box-shadow:0 3px 0 var(--deep);white-space:nowrap}
+.tanteiKbW{flex:1}
+.tanteiKDock .tanteiGo:disabled{background:rgba(255,255,255,.16);color:#e8edff;box-shadow:none}
+.tanteiAl.tanteiAlX{color:#e0406a}
+/* 低い画面のくみ立て：問いの文のかわりに、メモの1行を出す（札の箱を高くとる） */
+@media (max-height:520px){.tanteiK .tanteiQ{display:none}.tanteiK .tanteiMemoL{display:flex!important;margin-top:0}.tanteiK .tanteiCard{padding:4px 5px}.tanteiKumi{gap:5px}.tanteiKp{padding:6px 9px}.tanteiKp,.tanteiKc{padding:5px 8px;line-height:1.35}.tanteiKb{height:48px}.tanteiKDock{padding-top:2px;padding-bottom:max(6px,env(safe-area-inset-bottom))}}
+/* 札でくみ立てるときは、640px以下の高さなら問いの文をかくし、メモの1行だけにする（札の箱を広く。メモの1行を押すと問いが見られる） */
+@media (max-height:640px){.tanteiK .tanteiQ{display:none}.tanteiK .tanteiMemoL{display:flex!important;margin-top:0}}
+/* 低い画面（520px以下）では、カードの文の行間を少し詰めて、いちばん長い一言でもボタンまでスクロールなしで見えるように */
+@media (max-height:520px){.tanteiResM{line-height:1.5;margin-bottom:8px}}
 /* せまい画面（幅320など）：左右の余白を少しへらして、▲▼（44px）と「これが証拠！」を1列に入れる */
 @media (max-width:359px){.tanteiV{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
 .tanteiGo{font-size:16px}.tanteiHintB{min-width:64px;padding:0 10px}.tanteiBar{gap:5px}.tanteiTg{display:none}}
@@ -2039,8 +2065,14 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .tanteiSq.tanteiSqC{background:#5a2430;border-color:#ff9db0;color:#ffd2da}
 .tanteiSq.tanteiSqC.tanteiDone{background:#3f9a63;border-color:#8be0a8;color:#fff}
 .tanteiEcOk{background:#3f9a63;color:#fff}
+.tanteiKpOn{background:#6b5a1a;color:#fff4c2}.tanteiKpRev:not(.tanteiKpOn){background:#4a2a36}
+.tanteiKpRev{outline-color:#ff9db0}
+.tanteiKcOn{background:#2f4a3a}
+.tanteiKcB{color:#fff}
+.tanteiKcOn .tanteiKcB{background:#3f9a63;border-color:#8be0a8}
+.tanteiAl.tanteiAlX{color:#ff9db0}
 }
-@media (prefers-reduced-motion:reduce){.tanteiPaw,.tanteiStampGo,.tanteiCombo,.tanteiShake,.tanteiRing,.tanteiRev,.tanteiP,.tanteiRes,.tanteiTapK .tanteiRip,.tanteiTapK svg,.tanteiCkNo,.tanteiCkGo,.tanteiEcRev,.tanteiCards{animation:none!important}
+@media (prefers-reduced-motion:reduce){.tanteiPaw,.tanteiStampGo,.tanteiCombo,.tanteiShake,.tanteiRing,.tanteiRev,.tanteiP,.tanteiRes,.tanteiTapK .tanteiRip,.tanteiTapK svg,.tanteiCkNo,.tanteiCkGo,.tanteiEcRev,.tanteiCards,.tanteiKumi,.tanteiKpRev{animation:none!important}
 .tanteiPaw{opacity:.85;transform:rotate(var(--r))}.tanteiHand{transition:transform .25s}}
 </style>
 <style id="jidaiCss">
@@ -8484,6 +8516,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 48, d: '12/13', t: 'ねこ探偵：はじめの五字', s: '「はじめの五字」の問題は、文のはじまりから五字をえらべば正解になったよ。文を全部かこんでもいいよ。' },
   { id: 49, d: '12/13', t: '地層ストン：段階9・10', s: '地層ストンに段階9・10がふえたよ。地図と柱から、地下の火山灰の層をさがして、深さを当てよう。' },
   { id: 50, d: '12/13', t: 'ねこ探偵：問いを読む・答えのおわり', s: '新しい事件13「探偵メモ」では、本文を読む前に問いを読んで、何を聞いているか・答え方・条件をメモするよ。事件14「答えのおわり」では、問いに合わせて「〜から。」「〜気持ち。」などのおわりをつけて答えるよ。事件13は、最初からえらべるよ。' },
+  { id: 51, d: '12/13', t: 'ねこ探偵：どこまでふくめる・札でくみ立てる', s: '新しい事件15「どこまでふくめる」では、「〜から。」に続くように、のような答えの形に合わせて、ぬき出す所を決めるよ。事件16「札でくみ立てる」では、本文の言葉の札をならべて短い答えを書き、答える前に「たしかめ」をするよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -19620,7 +19653,7 @@ window.__playPay = { collect, check, gameOn };   // 確かめるときだけ使�
 </script>
 <script id="tanteiJs">
 {
-/* ---------- ねこ探偵（2026-12-13、v4a：本文を縦書きに・はじめとおわりをタップしてえらぶ。事件14・証拠70。事件13「探偵メモ」で問いを読み、事件14「答えのおわり」で文末の札をつける）：国語の「ぬき出し」を、指で証拠をかこんで練習するゲーム ----------
+/* ---------- ねこ探偵（2026-12-13、v4b：本文を縦書きに・はじめとおわりをタップしてえらぶ。事件16・証拠80。事件13〜16は入試の答え方（探偵メモ・答えのおわり・どこまでふくめる・札でくみ立てる）。
    自分の全画面の層（ids・classes は "tantei" で始まる）。記録は tangocho-tantei-v1 だけ（v1 と同じ形。今までの記録はそのまま使う）。入口は「あそぶ」（window.NekoPlay）。
    文章はすべてこのゲームのために書いたもの。ﾊﾑｺｲﾝはゲームの中では出さない（おさいふへは cleared() で事件の key を返す）。外への通信・外からの読みこみはしない。 */
 /* ---------- ねこ探偵：問題を読みとる・判定する（画面にはさわらない） ---------- */
@@ -19649,7 +19682,7 @@ TK.CARD = { 'から。': '理由（なぜ）', 'ため。': '理由（なぜ）'
 // 問いの「|」で区切った言葉。頭の印 ①②③ は探偵メモの欄、◇ はだれ・何のことか。印のない言葉は手がかりではない
 TK.chunks = q => q.split('|').map(raw => { const m = /^([①②③◇]?)([\s\S]*)$/.exec(raw); return { t: m[2], role: { '①': 1, '②': 2, '③': 3, '◇': 'w' }[m[1]] || 0 }; });
 // メモに書く条件の言葉（おわりの「を」「で」「、」をとる）
-TK.condL = t => /一字と数え/.test(t) ? '、。も一字' : t.replace(/[、。]$/, '').replace(/を使って$/, '').replace(/[をで]$/, '');
+TK.condL = t => /一字と数え/.test(t) ? '、。も一字' : t.replace(/[、。]$/, '').replace(/に続くように$/, 'に続く').replace(/という言葉を使って$/, 'を使う').replace(/を使って$/, '').replace(/[をで]$/, '');
 TK.KAN = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 TK.kan = n => n < 10 ? TK.KAN[n] : n < 20 ? '十' + (n % 10 ? TK.KAN[n % 10] : '') : TK.KAN[Math.floor(n / 10)] + '十' + (n % 10 ? TK.KAN[n % 10] : '');
 // 問題1つを、字の並び・文の範囲・答えの範囲にする
@@ -19671,7 +19704,13 @@ TK.prep = P => {
   // kind 'end'：使う所のはじめ（言葉の頭）とおわり（言葉の最後の字）の候補。答えの代表は、はじめもおわりも1つ目
   const at = (w, last) => { const h = TK.find(text, w); if (h.length !== 1) throw new Error(P.id + ' の使う所の言葉「' + w + '」が本文に' + h.length + '回あります（1回のはず）'); return last ? h[0] + Array.from(w).length - 1 : h[0]; };
   const S = P.kind === 'end' ? P.body[0].map(w => at(w, false)) : null, E = P.kind === 'end' ? P.body[1].map(w => at(w, true)) : null;
-  const A = P.kind === 'end' ? [S[0], E[0]] : range(P.ans, '答え');
+  // kind 'kumi'：札（本文の言葉をもとにした言い方）と、本文のもとの所（at）。e は答えに入れることの印（A・B）。e のない札は、使うとまちがい
+  const parts = P.kind === 'kumi' ? P.parts.map(x => ({ t: x.t, s: at(x.at, false), e: at(x.at, true), el: x.e || null, msg: x.msg || '' })) : null;
+  if (parts) {
+    if (!P.seqs || !P.seqs.length) throw new Error(P.id + ' の正しいならべ方がない');
+    for (const q of P.seqs) for (const i of q) if (!parts[i] || !parts[i].el) throw new Error(P.id + ' の正しいならべ方に、ない札かまちがいの札がある');
+  }
+  const A = P.kind === 'end' ? [S[0], E[0]] : parts ? [parts[P.seqs[0][0]].s, parts[P.seqs[0][0]].e] : range(P.ans, '答え');
   const traps = (P.traps || []).map(t => ({ r: range(t[0], 'わな'), msg: t[1] }));
   let mark = null;
   if (P.mark) {
@@ -19683,8 +19722,9 @@ TK.prep = P => {
   const sa = sentOf(A[0]), sb = sentOf(A[1]);
   // ヒント（2回目のまちがいで、うすく光らせる所）：答えのある文。一文をかこむ問題は、前後の文もふくめる
   const byS = Array.isArray(P.ans);
-  const hint = P.hint && Array.isArray(P.hint.at) ? P.hint.at : byS ? [Math.max(0, sa - 1), Math.min(sents.length - 1, sb + 1)] : [sa, sb];
-  const Q = Object.assign({}, P, { text, sents, paraStart, A, traps, mark, byS, sa, sb, hintS: hint, sentOf, S, E });
+  const kS = parts ? P.seqs[0].map(i => sentOf(parts[i].s)) : null;
+  const hint = P.hint && Array.isArray(P.hint.at) ? P.hint.at : byS ? [Math.max(0, sa - 1), Math.min(sents.length - 1, sb + 1)] : kS ? [Math.min(...kS), Math.max(...kS)] : [sa, sb];
+  const Q = Object.assign({}, P, { text, sents, paraStart, A, traps, mark, byS, sa, sb, hintS: hint, sentOf, S, E, parts });
   Q.len = P.kind === 'n' ? P.n : (P.len || 0);
   // 探偵メモの問い：子どもに見せる問いの文（印と「|」をとる）と、言葉の切れ目
   if (P.q.includes('|')) { Q.chunks = TK.chunks(P.q); Q.q = Q.chunks.map(x => x.t).join(''); } else { Q.chunks = null; Q.q = P.q; }
@@ -19701,7 +19741,9 @@ TK.boxes = (Q, s, e, card) => {
   if (Q.kind === 'ends') return sel.length < Q.n ? [sel.slice(0, Q.n), []] : [sel.slice(0, Q.n), sel.slice(sel.length - Q.n)];
   return [sel];
 };
-TK.answerOut = Q => TK.boxes(Q, Q.A[0], Q.A[1], Q.kind === 'end' ? Q.ok : null).map(a => a.join(''));
+TK.answerOut = Q => Q.kind === 'kumi' ? [TK.kumiText(Q, Q.seqs[0], Q.ok)] : TK.boxes(Q, Q.A[0], Q.A[1], Q.kind === 'end' ? Q.ok : null).map(a => a.join(''));
+// くみ立てた答え：えらんだ札をならべて、おわりの札をつける
+TK.kumiText = (Q, seq, card) => seq.map(i => Q.parts[i].t).join('') + (card || '');
 // 一文の問題（はじめの○字）の判定。試験ではマスに「はじめの○字」だけを書くので、
 // えらんだ所のはじまりが答えの文のはじまりと同じで、○字以上あれば正解（○字ちょうどでも、文を全部かこんでも、次の文まででも）。
 // ○字より短いときは few（まちがいに数えない。画面では「これが証拠！」が「あと○字」になって押せない）
@@ -19749,11 +19791,44 @@ TK.judgeBody = (Q, s, e) => {
 // おわりの札の判定。まちがえたら、その札がどんな問いのときのおわりかと、この問いの聞き方（メモの①）を見せる
 TK.q1 = Q => { const c = (Q.chunks || []).find(x => x.role === 1); return c ? c.t : ''; };
 TK.judgeCard = (Q, c) => c === Q.ok ? { ok: true, code: 'ok' }
-  : { code: 'card', msg: '「〜' + c + '」は、' + (TK.CARD[c] || 'ほかの問い') + 'を聞かれたときのおわり。この問いは「' + TK.q1(Q) + '」だったね（メモの①）。' };
+  : { code: 'card', msg: '「〜' + c + '」は、' + (TK.CARD[c] || 'ほかの問い') + 'を聞かれたときのおわり。この問いは「' + (TK.q1(Q) === '指している' ? '何を指しているか' : TK.q1(Q)) + '」だったね（メモの①）。' };
 // 判定：ok / わな / とちゅう / はずれ / ずれ。msg は子どもに出す一言
 TK.judge = (Q, s, e) => {
   if (Q.kind === 'sent') return TK.judgeSent(Q, s, e);
   if (Q.kind === 'end') return TK.judgeBody(Q, s, e);
+  if (Q.inc) return TK.judgeInc(Q, s, e);
+  return TK.judgeRange(Q, s, e);
+};
+// 第4版b「どこまでふくめる」：答えの前後の決まった言葉（「〜から。」の「から」、「父が、〜」の「父が、」、本文の「。」）を入れたかを先に見る。
+// わなは、わなの言葉のある文からえらんだとき（答えの文でないとき）。それ以外は、いままでの○字の問題と同じ判定
+TK.judgeInc = (Q, s, e) => {
+  const [a, b] = Q.A;
+  if (s === a && e === b) return { ok: true, code: 'ok' };
+  const part = (x, w) => x !== w && x.length < w.length && /[^、。]/.test(x) ? '「' + x + '」は、「' + w + '」の一部。' : '';
+  if (e > b && s <= b) { const x = TK.str(Q, b + 1, e); for (const [w, m] of Q.cutE || []) if (x.startsWith(w) || w.startsWith(x)) return { code: 'cutE', msg: part(x, w) + m + (s > a ? '　そのぶん、はじめはもっと前から。' : '') }; }
+  if (s < a && e >= a) { const x = TK.str(Q, s, a - 1); for (const [w, m] of Q.cutS || []) if (x.endsWith(w) || w.endsWith(x)) return { code: 'cutS', msg: part(x, w) + m + (e < b ? '　そのぶん、おわりはもっとあとまで。' : '') }; }
+  for (const t of Q.traps) if (Q.sentOf(s) === Q.sentOf(t.r[0]) && Q.sentOf(s) !== Q.sa) return { code: 'trap', msg: t.msg };
+  return TK.judgeRange(Q, s, e);
+};
+// 第4版b「札でくみ立てる」：使ってはいけない札→同じことを二回→足りないこと→おわりの札→字数→ならべる順、の順に見る。msg は子どもに出す一言
+TK.judgeKumi = (Q, seq, card) => {
+  for (const i of seq) if (!Q.parts[i].el) return { code: 'kx', msg: Q.parts[i].msg, part: i };
+  const els = seq.map(i => Q.parts[i].el);
+  if (els.some((x, j) => els.indexOf(x) !== j)) return { code: 'kDup', msg: '同じことを言っている札が、二まい入っているよ。どちらか一つにしよう。' };
+  for (const x of Object.keys(Q.need)) if (!els.includes(x)) return { code: 'kMiss', msg: Q.need[x], el: x };
+  if (card !== Q.ok) { const m = TK.judgeCard(Q, card).msg; return { code: 'card', msg: m.includes('（メモの①）') ? m.replace('（メモの①）', '（メモの①・たしかめの①）') : m + '（たしかめの①）' }; }
+  const n = Array.from(TK.kumiText(Q, seq, card)).length;
+  if (n > Q.lim) return { code: 'kOver', msg: 'マスから' + TK.kan(n - Q.lim) + '字はみ出しているよ（たしかめの②）。同じことを短く言っている札にかえよう。' };
+  const same = q => q.length === seq.length && q.every((x, j) => x === seq[j]);
+  if (Q.seqs.some(same)) return { ok: true, code: 'ok' };
+  if (Q.seqs.some(q => q.length === seq.length && q.every(x => seq.includes(x)))) {
+    const c = seq.map(i => Q.parts[i].t).find(t => /、$/.test(t)) || '', lab = Array.from(c).length <= 16 ? c : '〜' + Array.from(c).slice(-6).join('');
+    return { code: 'kOrder', msg: 'ならべる順を見よう。' + (c ? '「' + lab + '」のように' : '') + '「、」で終わる札は、前に来るよ。' };
+  }
+  return { code: 'kOther', msg: 'もう一度、札をえらび直そう。' };
+};
+// いままでの○字の問題（範囲をえらぶ）の判定
+TK.judgeRange = (Q, s, e) => {
   const [a, b] = Q.A, M = Q.msgs || {};
   if (s === a && e === b) return { ok: true, code: 'ok' };
   for (const t of Q.traps) if (s === t.r[0] && e === t.r[1]) return { code: 'trap', msg: t.msg };
@@ -20485,9 +20560,169 @@ const STAGES = [
         why: '「これ」は、前の文の「毎朝、学校へ行く前に、ベランダの植木ばちに水をやる」こと。「どんなことを指す」の答えは、「〜こと。」で終わるよ。'
       }
     ]
+  },
+  {
+    key: 14, guide1: 'inc', name: 'どこまでふくめる', sub: 'ぬき出す所を、答えの形に合わせる',
+    rule: ['「「〜から。」に続くように」のように、答えのあとの言葉が決まっているときは、その言葉（から）をぬき出しに入れない。', '「〜という気持ち。」に続くなら、「と思った」は入れない。答えの前の言葉（「父が、〜」）が決まっているときも、その言葉は入れない。', '「、」や「。」も一字。マスがぴったりうまる所をさがす。', '当てはめて読んで、「からから。」のように同じ言葉が二回になっていないか、たしかめよう。'],
+    list: [
+      {
+        id: 'o1', kind: 'n', ask: 'riyu', how: 'nuki', n: 14, inc: true,
+        p: [['朝から、雨がふっていた。', 'ハルは、げんかんでかさを二本手に取った。', 'ねぼうした妹が、かさを持たずに出かけたからだ。', 'ハルは、駅まで走っていった。']],
+        q: 'ハルが|◇かさを二本|手に取ったのは|①なぜ|ですか。|③「〜から。」に続くように、|本文から|③十四字で|②ぬき出しなさい。|③（、や。も一字と数えます）',
+        ans: '妹が、かさを持たずに出かけた',
+        slot: '＿から。', slotL: '「から。」に続けると',
+        cutE: [['から', '「から」は、答えのあとの「から。」に、もう入っているよ。ぬき出しには入れないよ。']],
+        msgs: { eEarly: 'おわりは、「から」のすぐ前まで。' },
+        g1: '「から」の前までをえらぼう',
+        where: 'ハルがかさを二本取った「わけ」は、「〜からだ。」の文に書いてあるよ。',
+        why: '「〜からだ。」の文がわけ。答えのあとに「から。」が続くから、ぬき出すのは「出かけた」まで。当てはめると「妹が、かさを持たずに出かけたから。」になるよ。'
+      },
+      {
+        id: 'o2', kind: 'n', ask: 'kimochi', how: 'nuki', n: 14, inc: true,
+        p: [['リクは、二重とびがまだ一回もできない。', '休み時間になると、毎日、校庭で練習している。', 'リクは、ぜったいに十回続けてとびたいと思っていた。', 'でも、なわはすぐに足に引っかかってしまう。']],
+        q: 'リクは、|◇二重とびについて、|①どんな気持ち|でしたか。|③「〜という気持ち。」に続くように、|本文から|③十四字で|②ぬき出しなさい。',
+        ans: 'ぜったいに十回続けてとびたい',
+        slot: '＿という気持ち。', slotL: '「という気持ち。」に続けると',
+        cutE: [['と思っていた', '「と思っていた」は入れないよ。答えは「〜という気持ち。」に続けるから。']],
+        traps: [['二重とびがまだ', 'それは、いまのリクのこと（まだできないこと）。気持ちは、「思っていた」と書いた文にあるよ。']],
+        cutS: [['リクは、', '「リクは、」は、だれの気持ちかを言う言葉。気持ちの中身からぬき出そう。']],
+        msgs: { sEarly: 'はじめは、気持ちの中身の言葉から。', eEarly: 'おわりは「とびたい」まで。' },
+        where: 'リクが「思っていた」ことを書いた文を探そう。',
+        why: '「〜と思っていた。」の「と思っていた」は入れない。当てはめると「ぜったいに十回続けてとびたいという気持ち。」と読めるね。'
+      },
+      {
+        id: 'o3', kind: 'n', ask: 'sashi', how: 'nuki', n: 17, inc: true, mark: ['それ', 2],
+        p: [['カナのおばあちゃんは、海の近くの町に住んでいる。', '夏休みにとまりに行くと、毎朝、おばあちゃんと浜辺を散歩する。', 'それが、カナの毎年の楽しみだ。']],
+        q: '――線「それ」が|①指している|ことを、|③「〜こと。」に続くように、|本文から|③十七字で|②ぬき出しなさい。|③（、や。も一字と数えます）',
+        ans: '毎朝、おばあちゃんと浜辺を散歩する',
+        slot: '＿こと。', slotL: '「こと。」に続けると',
+        cutE: [['。', '本文の「。」は入れないよ。答えのあとの「こと。」に、もう「。」があるから。']],
+        msgs: { sEarly: 'はじめは「毎朝」から。それより前から入れると、十七字では「散歩する」までとどかないよ。', eEarly: 'おわりは「散歩する」まで。' },
+        where: '「それ」より前の文に、毎年の楽しみになっていることが書いてあるよ。',
+        why: '「それ」は、前の文の「毎朝、おばあちゃんと浜辺を散歩する」こと。「、」も一字で十七字。本文の「。」は、「こと。」の「。」と二回になるので入れないよ。'
+      },
+      {
+        id: 'o4', kind: 'n', ask: 'riyu', how: 'nuki', n: 14, inc: true,
+        p: [['日曜日の朝、ミオの家の台所から、あまいにおいがしてきた。', '父が、大きなパンケーキを焼いているのだ。', 'ミオは、ベッドから飛び起きた。']],
+        q: 'ミオが|◇ベッドから|飛び起きたのは|①なぜ|ですか。|③「父が、〜から。」に合うように、|本文から|③十四字で|②ぬき出しなさい。',
+        ans: '大きなパンケーキを焼いている',
+        slot: '父が、＿から。', slotL: '当てはめると',
+        cutS: [['父が、', '「父が、」は、答えの前にもう書いてあるよ。ぬき出しには入れないよ。']],
+        cutE: [['のだ', '「のだ」は、わけを言う文のおわりの言葉。答えは「から。」に続くから、「のだ」は入れないよ。']],
+        traps: [['あまいにおいが', 'それもわけの一つに見えるね。でも、答えは「父が、〜から。」の形。「父が、」のあとに続く所を探そう。']],
+        where: '「父が、」で始まる文を見よう。',
+        why: '「父が、」は答えの前に、「から。」は答えのあとに書いてある。だから、ぬき出すのはそのあいだの「大きなパンケーキを焼いている」。「のだ」も入れないよ。'
+      },
+      {
+        id: 'o5', kind: 'n', ask: 'yosu', how: 'nuki', n: 20, inc: true,
+        p: [['雨が上がると、空に大きなにじが出た。', 'にじは、町の向こうの山から、川の上まで続いている。', '教室の窓から、みんなが身を乗り出してながめた。']],
+        q: '雨が上がったあと、|◇にじは|①どんな様子|でしたか。|③「〜様子。」に続くように、|本文から|③二十字で|②ぬき出しなさい。|③（、や。も一字と数えます）',
+        ans: '町の向こうの山から、川の上まで続いている',
+        slot: '＿様子。', slotL: '「様子。」に続けると',
+        cutS: [['にじは、', '「にじは」は、問いにもう書いてあるよ。にじの様子を言う所からぬき出そう。']],
+        cutE: [['。', '本文の「。」は入れないよ。答えのあとの「様子。」に、もう「。」があるから。']],
+        traps: [['教室の窓から', 'それは、みんなの様子。問いは「にじは」どんな様子か、だよ。']],
+        where: '「にじは、」で始まる文を見よう。',
+        why: '「にじは」は問いにある言葉なので入れない。様子は「町の向こうの山から、川の上まで続いている」。「、」も一字に数えて二十字だよ。'
+      }
+    ]
+  },
+  {
+    key: 15, guide1: 'kumi', name: '札でくみ立てる', sub: '本文の言葉の札で、短い記述を書く',
+    rule: ['書く問題は、本文の言葉を使って答えをくみ立てる。聞かれたことに、必要なことを全部入れる（「わけもふくめて」なら、わけも）。', '「〜ので、」「〜て、」のように「、」で終わる札は、前に来る。', '字数の中におさめる。同じことを長く言う札より、短い札を使う。', '答える前に「たしかめ」：①問いと答えのおわりは合っている？②字数は？③条件のことを入れた？'],
+    list: [
+      {
+        id: 'r1', kind: 'kumi', ask: 'kimochi', how: 'kaku', lim: 35,
+        p: [['明日は、マラソン大会だ。', 'ソラは、去年の大会で、とちゅうから歩いてしまった。', '今年もまた歩いてしまうのではないかと、ソラは心配だった。', '弟のリクは、「お兄ちゃんなら、だいじょうぶだよ。」と言って、大会を楽しみにしている。']],
+        q: '大会の前の日、|◇ソラは|①どんな気持ち|でしたか。|そう思った|③わけもふくめて、|③三十五字以内で|②書きなさい。',
+        parts: [
+          { t: '去年の大会で、とちゅうから歩いてしまったので、', at: 'とちゅうから歩いてしまった', e: 'A' },
+          { t: '去年とちゅうから歩いたので、', at: '去年の大会で', e: 'A' },
+          { t: 'また歩いてしまうのが心配な', at: '心配だった', e: 'B' },
+          { t: '大会を楽しみにする', at: '大会を楽しみに', msg: '大会を楽しみにしているのは、弟のリク。問いは「ソラは」どんな気持ちか、だよ。' }
+        ],
+        seqs: [[1, 2]],
+        need: { A: '③の条件「わけもふくめて」を見よう。なぜ心配なのか（去年のこと）も入れよう。', B: 'どんな気持ちかが入っていないよ。ソラの気持ちを書いた札も入れよう。' },
+        cards: ['から。', '気持ち。', '様子。', 'ということ。'], ok: '気持ち。',
+        gk: ['まず、わけの札（〜ので、）', 'つぎに、気持ちの札'],
+        where: 'ソラが「心配だった」と書いた文と、そのわけ（去年のこと）を探そう。',
+        h2: '答えに入れるのは、わけ（去年のこと）と、気持ち（心配）の二つ。字数に入る札をえらぼう。',
+        why: 'わけ（去年とちゅうから歩いた）と、気持ち（また歩いてしまうのが心配）の二つを入れて、「気持ち。」で終える。長い札だと、三十五字に入らないね。'
+      },
+      {
+        id: 'r2', kind: 'kumi', ask: 'riyu', how: 'kaku', lim: 30,
+        p: [['ケイは、毎朝、学校へ行く前に、金魚にえさをやっている。', 'ところが、けさはねぼうをして、えさをやるのをわすれてしまった。', '金魚がおなかをすかせていないか、ケイは一日じゅう気になっていた。', '学校から帰ると、ケイはまっすぐ水そうの前へ走っていった。']],
+        q: 'ケイが、|学校から帰ると、|◇まっすぐ水そうの前へ|走っていったのは|①なぜ|ですか。|③「えさ」という言葉を使って、|③三十字以内で|②書きなさい。',
+        parts: [
+          { t: '毎朝、えさをやっている', at: '金魚にえさをやっている', msg: '毎朝えさをやるのは、いつものこと。きょう走っていったわけは、「ところが」のあとに書いてあるよ。この札を入れると、字数もふえてしまうよ。' },
+          { t: 'けさはねぼうをして、えさをやるのをわすれてしまったので、', at: 'ねぼうをして', e: 'A' },
+          { t: '金魚のことが気になっていた', at: '気になっていた', e: 'B' },
+          { t: 'えさをやるのをわすれたので、', at: 'えさをやるのをわすれてしまった', e: 'A' }
+        ],
+        seqs: [[3, 2]],
+        need: { A: '③の条件「「えさ」という言葉を使って」を見よう。なぜ気になっていたのか（えさのこと）も入れよう。', B: 'わすれたので、ケイがどうだったのか（気になっていた）も入れよう。' },
+        cards: ['気持ち。', '様子。', 'から。', 'ということ。'], ok: 'から。',
+        where: '「ところが」のあとの二つの文を読もう。',
+        h2: '答えに入れるのは、えさをわすれたこと（できごと）と、気になっていたこと（気持ち）の二つ。',
+        why: 'えさをわすれた（できごと）と、金魚のことが気になっていた（気持ち）をつないで、「から。」で終える。「ねぼうをして」まで入れると、三十字に入らないね。'
+      },
+      {
+        id: 'r3', kind: 'kumi', ask: 'naiyo', how: 'kaku', lim: 35, mark: ['町の朝の時計', 1],
+        p: [['ユキの祖父は、毎朝、家の前の道をほうきでそうじしている。', '近所の人たちは、祖父のことを「町の朝の時計」とよぶ。', '祖父がそうじを始めると、みんな、もう七時だと分かるからだ。', '祖父は、雨の日でもそうじを休まない。']],
+        q: '――線「町の朝の時計」とは、|①どういうこと|ですか。|③「七時」という言葉を使って、|③三十五字以内で|②書きなさい。',
+        parts: [
+          { t: 'みんな、もう七時だと分かる', at: 'もう七時だと分かる', e: 'B' },
+          { t: '雨の日でも休まない', at: '雨の日でも', msg: '雨の日でも休まないのは、祖父のそうじのこと。「時計」と言っている中身は、そうじを始めるとみんなに何が分かるのか、だよ。' },
+          { t: '祖父がそうじを始めると、', at: 'そうじを始めると', e: 'A' },
+          { t: '近所の人たちがよぶ', at: '近所の人たちは', msg: '「よぶ」は、そうよばれていることを言うだけ。「時計」と言っている中身（みんなに何が分かるのか）を書いた札を使おう。' }
+        ],
+        seqs: [[2, 0]],
+        need: { A: '何を見ると七時だと分かるのか（祖父のそうじ）も入れよう。', B: 'そうじを始めると、どうなるのか（みんなに何が分かるのか）も入れよう。' },
+        cards: ['様子。', 'ということ。', '気持ち。', 'から。'], ok: 'ということ。',
+        where: '「町の朝の時計」のすぐあとの文に、祖父がそうじを始めるとみんなに何が分かるのかが書いてあるよ。',
+        h2: '答えに入れるのは、祖父がそうじを始めることと、みんなに七時だと分かることの二つ。',
+        why: '祖父を時計にたとえている。祖父がそうじを始めると、みんなに七時だと分かる、ということ。「どういうこと」と聞かれたら「〜ということ。」で終えるよ。'
+      },
+      {
+        id: 'r4', kind: 'kumi', ask: 'sashi', how: 'kaku', lim: 30, mark: ['これ', 2],
+        p: [['ハナは、夏休みのあいだ、毎朝、朝顔の花の数を数えた。', 'そして、その数をノートに書きつづけた。', 'これが、ハナの自由研究になった。']],
+        q: '――線「これ」が|①指している|ことを、|③「朝顔」という言葉を使って、|③三十字以内で|②書きなさい。',
+        parts: [
+          { t: '夏休みのあいだ、毎朝、朝顔の花の数を数えて、', at: '夏休みのあいだ', e: 'A' },
+          { t: 'ノートに書きつづけた', at: 'ノートに書きつづけた', e: 'B' },
+          { t: 'ハナの自由研究になった', at: '自由研究になった', msg: 'それは「これが」のあとの所。「これ」は、それより前に書いてあることを指すよ。' },
+          { t: '毎朝、朝顔の花の数を数えて、', at: '朝顔の花の数を数えた', e: 'A' }
+        ],
+        seqs: [[3, 1]],
+        need: { A: '③の条件「「朝顔」という言葉を使って」を見よう。何をノートに書いたのか（朝顔の花の数）も入れよう。', B: '数えて、どうしたのか（ノートに書きつづけた）も入れよう。' },
+        cards: ['様子。', 'から。', 'こと。', '気持ち。'], ok: 'こと。',
+        where: '「これ」より前の、二つの文を読もう。',
+        h2: '答えに入れるのは、朝顔の花の数を数えたことと、ノートに書きつづけたことの二つ。',
+        why: '「これ」は、前の二つの文の「毎朝、朝顔の花の数を数えて、ノートに書きつづけた」こと。「何を指す」の答えは「〜こと。」で終える。「夏休みのあいだ」まで入れると、三十字に入らないね。'
+      },
+      {
+        id: 'r5', kind: 'kumi', ask: 'yosu', how: 'kaku', lim: 35,
+        p: [['五時間目に、算数のテストが返ってきた。', 'ミナトは、点数を見たとたん、顔をぱっとかがやかせた。', '苦手な分数の問題が、全部正解だったのだ。']],
+        q: 'テストが返ってきたとき、|◇ミナトは|①どんな様子|でしたか。|そうなった|③わけもふくめて、|③三十五字以内で|②書きなさい。',
+        parts: [
+          { t: 'テストが返ってきて、', at: 'テストが返ってきた', msg: '「テストが返ってきたとき」は、問いにもう書いてあるよ。答えには入れなくてよいよ。' },
+          { t: '苦手な分数の問題が全部正解で、', at: '全部正解だった', e: 'A' },
+          { t: '点数を見たとたん、', at: '点数を見たとたん', msg: '「点数を見たとたん、」は、いつ顔をかがやかせたかを言う言葉。問いが聞いているのは、様子とそのわけ。この札は入れなくてよいよ。' },
+          { t: '顔をぱっとかがやかせた', at: '顔をぱっとかがやかせた', e: 'B' }
+        ],
+        seqs: [[1, 3]],
+        need: { A: '③の条件「わけもふくめて」を見よう。なぜ顔をかがやかせたのか（わけ）も入れよう。', B: 'ミナトがどんな様子だったのか（顔をどうしたのか）も入れよう。' },
+        cards: ['気持ち。', 'ということ。', 'から。', '様子。'], ok: '様子。',
+        where: 'ミナトの顔の様子を書いた文と、そのわけを書いた文を探そう。',
+        h2: '答えに入れるのは、わけ（分数の問題が全部正解）と、様子（顔をかがやかせた）の二つ。',
+        why: 'わけ（苦手な分数の問題が全部正解）と、様子（顔をぱっとかがやかせた）をつないで、「様子。」で終える。「〜のだ。」の「のだ」は使わないよ。'
+      }
+    ]
   }
 ];
-/* ---------- ねこ探偵の画面（第4版a。ids・classes は "tantei" で始まる。記録は tangocho-tantei-v1 だけ） ----------
+/* ---------- ねこ探偵の画面（第4版b。ids・classes は "tantei" で始まる。記録は tangocho-tantei-v1 だけ） ----------
+   第4版b：事件15「どこまでふくめる」（「〜から。」に続く、など答えの形に合わせて、ぬき出す所の前後を決める）と、
+   事件16「札でくみ立てる」（本文の言葉の札をならべ、おわりの札をつけ、答える前に「たしかめ」を3つ見る）を足した。
    第4版a：事件13「探偵メモ」（本文を開く前に、問いの手がかりの言葉をタップして①何を聞いている②答え方③条件にメモする）と、
    事件14「答えのおわり」（本文から使う所をえらび、問いに合うおわりの札をつける）を足した。この2つは最初からえらべる（事件13）。
    探偵メモのタップは、まちがいに数えない（手がかりでない言葉は、そう知らせるだけ）。
@@ -20592,7 +20827,7 @@ const build = () => {
       '<div class="tanteiPlay" id="tanteiPlay" hidden>' +
         '<div class="tanteiCard" id="tanteiCard"><span class="tanteiCombo" id="tanteiCombo" hidden></span>' +
           '<p class="tanteiQ" id="tanteiQ"></p><p class="tanteiSlot" id="tanteiSlot" hidden></p>' +
-          '<button type="button" class="tanteiMemoL" id="tanteiMemoL" hidden aria-label="探偵メモを見る"></button>' +
+          '<button type="button" class="tanteiMemoL" id="tanteiMemoL" hidden aria-label="探偵メモと問いを見る"></button>' +
           '<div class="tanteiStamp" id="tanteiStamp" hidden aria-hidden="true"><span>証拠</span><span>ゲット</span></div></div>' +
         // 左に解答らん（試験の答えのマスと同じ縦のマス）、右に本文（縦書き。横にスクロールする）
         '<div class="tanteiDocW" id="tanteiDocW">' +
@@ -20601,6 +20836,8 @@ const build = () => {
             '<div class="tanteiDoc" id="tanteiDoc" aria-label="本文（縦書き）。はじめの字とおわりの字をタップしてえらぶ"><div class="tanteiTxt" id="tanteiTxt"></div><div class="tanteiFx" id="tanteiFx"></div></div>' +
             '<span class="tanteiCue tanteiCueL" aria-hidden="true">◀</span><span class="tanteiCue tanteiCueR" aria-hidden="true">▶</span>' +
           '</div>' +
+          // 札でくみ立てる（kind 'kumi'）：本文の箱のかわりに、言葉の札・おわりの札・たしかめを出す（左の解答らんは見えたまま）
+          '<div class="tanteiKumi" id="tanteiKumi" hidden role="group" aria-label="答えをくみ立てる札"></div>' +
         '</div>' +
         // 探偵メモ（本文を開く前）：問いの言葉をタップして、①②③の欄にメモする
         '<div class="tanteiMemo" id="tanteiMemo" hidden></div>' +
@@ -20610,6 +20847,8 @@ const build = () => {
           '<button class="tanteiGo" id="tanteiGo">これが証拠！</button>' +
           '<div class="tanteiNg"><small>おわり</small><span><button data-nd="e-1" aria-label="おわりを1字前へ">▲</button><button data-nd="e1" aria-label="おわりを1字後ろへ">▼</button></span></div>' +
         '</div>' +
+        // 札でくみ立てるときの、下のボタン（本文を見る・おわりの札へ・直す・答える）
+        '<div class="tanteiKDock" id="tanteiKDock" hidden></div>' +
         // 答えのおわりの札（使う所が決まったあと、▲▼のかわりに出る）
         '<div class="tanteiCards" id="tanteiCards" hidden role="group" aria-label="答えのおわりの札"></div>' +
         // 答え合わせ・ヒントのカード（下から出る。ボタンでとじる）
@@ -20630,7 +20869,8 @@ let si = 0, k = 0, cur = null, sel = null, pending = false, locked = false, res 
 let stMiss = 0, stHint = 0, combo = 0, maxCombo = 0, gotNow = [], tAcc = 0, tStart = 0, spans = [];
 let gest = null;             // 本文の上の指の動き（タップ・ねらって決める・横のスクロールを見分ける）
 let demo = null;             // 指のお手本（はじめての証拠で1回）
-// cur.ph は、memo＝探偵メモ、find＝本文からえらぶ、card＝おわりの札をえらぶ（書く問題のとき）
+// cur.ph は、memo＝探偵メモ、find＝本文からえらぶ、card＝おわりの札をえらぶ（書く問題のとき）。
+// くみ立ての問題は、kread＝本文を読む、kbuild＝札をならべる（peek で本文を見る）、kcard＝おわりの札、kcheck＝たしかめ、kdone＝正解のあと
 const nowSec = () => (tAcc + (tStart ? performance.now() - tStart : 0)) / 1000;
 const pauseT = () => { if (tStart) { tAcc += performance.now() - tStart; tStart = 0; } };
 const runT = () => { if (!tStart && view === 'play') tStart = performance.now(); };
@@ -20656,7 +20896,7 @@ const openMenu = () => {
   const sh = $t('tanteiSheet');
   sh.innerHTML = '<div class="tanteiPaper tanteiHero">' + catHTML('tanteiHeroCat') + '<div><b>事件ファイル</b><small>文章の中から、問題に合う「証拠」を見つけて、ぬき出そう。</small></div></div>' +
     '<ol class="tanteiHow"><li>文章は縦書き。右の行から読むよ</li><li>はじめの字をタップ、おわりの字をタップ</li><li>▲▼で、はじめとおわりを1字ずつ直せる</li><li>「これが証拠！」をおす</li><li>句読点（、。）やかぎかっこも一字に数えるよ</li></ol>' +
-    (SEC > 0 ? '<button type="button" class="tanteiWide tanteiToNew" id="tanteiToNew">新しい事件' + (SEC + 1) + '〜：問いを読む・答えのおわり</button>' : '') +
+    (SEC > 0 ? '<button type="button" class="tanteiWide tanteiToNew" id="tanteiToNew">新しい事件' + (SEC + 1) + '〜：問いを読む・答えを書く</button>' : '') +
     STAGES.map((S, i) => {
       const b = st.best[S.key], open = isOpen(i);
       return (i === SEC ? '<p class="tanteiSec" id="tanteiSec">入試の答え方（事件' + (i + 1) + '〜）<small>問いを読んで、答えの形を決める</small></p>' : '') + '<button type="button" class="tanteiCase' + (open ? '' : ' tanteiLock') + '" data-st="' + i + '"' + (open ? '' : ' aria-disabled="true"') + '>' +
@@ -20703,7 +20943,7 @@ const loadPuzzle = () => {
   const S = STAGES[si], P = S.list[k], Q = TK.prep(P);
   stopDemo(false); handOff();
   // guided：新しい形の事件のはじめの証拠は「いっしょに」（その事件をまだクリアしていないとき）
-  cur = { Q, miss: 0, hint: 0, revealed: false, done: false, ph: Q.chunks ? 'memo' : 'find', mstep: 1, mhit: [], mnote: '', card: null, body: null, cmiss: 0, tried: [], guided: k === 0 && !!S.guide1 && !st.best[S.key] ? S.guide1 : '' };
+  cur = { Q, miss: 0, hint: 0, revealed: false, done: false, ph: Q.chunks ? 'memo' : 'find', mstep: 1, mhit: [], mnote: '', card: null, body: null, cmiss: 0, tried: [], kseq: [], peek: false, kchk: [0, 0, 0], krev: false, guided: k === 0 && !!S.guide1 && !st.best[S.key] ? S.guide1 : '' };
   sel = null; pending = false; locked = false; gest = null; res = null;
   $t('tanteiRes').hidden = true;
   $t('tanteiTitle').innerHTML = '<small>事件' + (si + 1) + '</small>証拠' + (k + 1) + '/' + S.list.length + (cur.guided ? '<span class="tanteiTg">　いっしょに</span>' : '');
@@ -20717,16 +20957,22 @@ const loadPuzzle = () => {
 /* 画面の切りかえ：メモ（本文はかくす）／本文からえらぶ（▲▼と「これが証拠！」）／おわりの札 */
 const setPh = ph => {
   cur.ph = ph;
+  const kk = ph[0] === 'k', panel = ['kbuild', 'kcard', 'kcheck'].includes(ph) && !(ph === 'kbuild' && cur.peek);
+  $t('tanteiPlay').classList.toggle('tanteiK', kk);
   $t('tanteiCard').hidden = ph === 'memo';
   $t('tanteiDocW').hidden = ph === 'memo';
   $t('tanteiGuide').hidden = ph === 'memo';
   $t('tanteiMemo').hidden = ph !== 'memo';
   V.querySelector('.tanteiDock').hidden = ph !== 'find';
   $t('tanteiCards').hidden = ph !== 'card';
+  $t('tanteiKDock').hidden = !kk || ph === 'kdone';
+  $t('tanteiKumi').hidden = !panel;
+  $t('tanteiDocB').hidden = panel;
 };
 /* 本文からえらぶ所を始める（探偵メモのあと、またはメモのない証拠のはじめ） */
 const startFind = () => {
   const Q = cur.Q;
+  if (Q.kind === 'kumi') { startRead(); return; }
   setPh('find');
   renderQ();
   renderSlot(true); renderAns(); renderGo(); renderNudge(); renderHintB();
@@ -20734,6 +20980,7 @@ const startFind = () => {
   layoutDoc();
   if (!st.tut) after(500, runDemo);
   else if (cur.guided === 'end') { paintHint(); seeChar(Q.sents[Q.hintS[0]][0]); guide(G.withE); }
+  else if (cur.guided === 'inc') { paintHint(); seeChar(Q.sents[Q.hintS[0]][0]); guide(Q.g1 || G.start); }
 };
 /* 問いのカード：探偵メモのあとは、手がかりの言葉に欄の色の線を引く。メモの1行（高い画面だけ）を出す */
 const renderQ = () => {
@@ -20762,7 +21009,7 @@ const mStepText = () => {
 const wName = t => { const n = TK.condL(t).replace(/(のは|[はのが])$/, ""); return /[たる]$/.test(n) ? n : n + "の"; };
 const mLabel = (r, long) => {
   const Q = cur.Q;
-  if (r === 1) { const w = Q.chunks.find((x, i) => x.role === 'w' && cur.mhit.includes(i)); return TK.ASK[Q.ask].l + (w ? '（' + wName(w.t) + '）' : '') + (long ? '→' + TK.ASK[Q.ask].look + 'をさがす' + (Q.kind === 'end' ? '。おわりも' + TK.ASK[Q.ask].l + 'に合わせる' : '') : ''); }
+  if (r === 1) { const w = Q.chunks.find((x, i) => x.role === 'w' && cur.mhit.includes(i)); return TK.ASK[Q.ask].l + (w ? '（' + wName(w.t) + '）' : '') + (long ? '→' + TK.ASK[Q.ask].look + 'をさがす' + (Q.kind === 'end' || Q.kind === 'kumi' ? '。おわりも' + TK.ASK[Q.ask].l + 'に合わせる' : '') : ''); }
   if (r === 2) return long ? TK.HOW[Q.how] : TK.HOWS[Q.how];
   const t = mNeed(3).filter(i => cur.mhit.includes(i)).map(i => TK.condL(Q.chunks[i].t)).join('・');
   if (!long) return t;
@@ -20844,7 +21091,7 @@ const pointAt = el => {
 const handOff = () => {
   if (demo) return;
   const hand = $t('tanteiHand'); if (hand) { hand.hidden = true; hand.classList.remove('tanteiTapK'); }
-  if (V) V.querySelectorAll('.tanteiCkGo,.tanteiEcGo').forEach(b => b.classList.remove('tanteiCkGo', 'tanteiEcGo'));
+  if (V) V.querySelectorAll('.tanteiCkGo,.tanteiEcGo,.tanteiKGo').forEach(b => b.classList.remove('tanteiCkGo', 'tanteiEcGo', 'tanteiKGo'));
 };
 
 /* ---------- 答えのおわりの札（kind 'end'）：使う所が決まったら、問いに合うおわりをえらぶ ---------- */
@@ -20881,6 +21128,163 @@ const tapCard = i => {
 };
 const renderCombo = () => { const c = $t('tanteiCombo'); c.hidden = combo < 2; c.textContent = 'れんぞく×' + combo; };
 
+/* ---------- 札でくみ立てる（kind 'kumi'）：本文を読む→言葉の札をならべる→おわりの札→たしかめ→答える ----------
+   札は、本文の言葉をもとにした言い方。使った札の、本文のもとの所に印をつける（「本文を見る」で見える）。
+   たしかめは、子どもが自分で見る（問いとおわり・字数・条件を、ならべて見せるだけ。○×は答えたあと） */
+const startRead = () => {
+  cur.peek = false;
+  setPh('kread');
+  renderQ(); renderSlot(true); renderAns(); renderHintB(); renderKDock();
+  guide(G.kread);
+  layoutDoc();
+  after(500, kHand);
+};
+const kMarks = () => {
+  const Q = cur.Q;
+  for (const sp of spans) sp.classList.remove('tanteiGot');
+  for (const i of cur.kseq) for (let j = Q.parts[i].s; j <= Q.parts[i].e; j++) spans[j].classList.add('tanteiGot');
+};
+const kRows = () => {
+  const Q = cur.Q, n = Array.from(TK.kumiText(Q, cur.kseq, cur.card)).length, c3 = Q.chunks.filter(x => x.role === 3 && !/字/.test(x.t)).map(x => TK.condL(x.t));
+  return ['①「' + TK.q1(Q) + '」→「〜' + (cur.card || '') + '」', '②' + TK.kan(Q.lim) + '字以内→いま' + TK.kan(n) + '字', '③' + (c3.join('・') || '本文の言葉を使った')];
+};
+const renderKumi = () => {
+  const Q = cur.Q, box = $t('tanteiKumi'), ph = cur.ph;
+  if (ph === 'kbuild') {
+    const need = cur.krev ? Q.seqs[0] : [];
+    box.innerHTML = Q.parts.map((x, i) => {
+      const n = cur.kseq.indexOf(i);
+      return '<button type="button" class="tanteiKp' + (n >= 0 ? ' tanteiKpOn' : '') + (need.includes(i) ? ' tanteiKpRev' : '') + '" data-kp="' + i + '"' + (n >= 0 ? ' aria-pressed="true"' : '') +
+        ' aria-label="' + esc((n >= 0 ? (n + 1) + 'ばんめに使った札：' : '札：') + x.t) + '">' + (n >= 0 ? '<b aria-hidden="true">' + (n + 1) + '</b>' : '') + esc(x.t) + '</button>';
+    }).join('');
+  } else if (ph === 'kcard') {
+    box.innerHTML = '<p class="tanteiKh">答えのおわり</p>' + Q.cards.map((x, i) => '<button type="button" class="tanteiEc tanteiKe' + (cur.krev && x === Q.ok ? ' tanteiEcRev' : '') + '" data-ke="' + i + '" aria-label="' + esc('おわりを「' + x + '」にする') + '">〜' + esc(x) + '</button>').join('');
+  } else if (ph === 'kcheck') {
+    box.innerHTML = '<p class="tanteiKh">たしかめ</p>' + kRows().map((t, r) => '<button type="button" class="tanteiKc' + (cur.kchk[r] ? ' tanteiKcOn' : '') + '" data-kc="' + r + '" aria-pressed="' + (cur.kchk[r] ? 'true' : 'false') + '"><span class="tanteiKcB" aria-hidden="true">' + (cur.kchk[r] ? '✓' : '') + '</span><span>' + esc(t) + '</span></button>').join('');
+  } else box.innerHTML = '';
+};
+const renderKDock = () => {
+  const d = $t('tanteiKDock'), ph = cur.ph;
+  let h = '';
+  if (ph === 'kread') h = '<button type="button" class="tanteiGo" data-kd="build">札でくみ立てる</button>';
+  else if (ph === 'kbuild') h = '<button type="button" class="tanteiKb" data-kd="peek">' + (cur.peek ? '札にもどる' : '本文を見る') + '</button><button type="button" class="tanteiGo" data-kd="card"' + (cur.kseq.length && !cur.peek ? '' : ' disabled') + '>おわりの札へ</button>';
+  else if (ph === 'kcard') h = '<button type="button" class="tanteiKb tanteiKbW" data-kd="back">札にもどる</button>';
+  else if (ph === 'kcheck') h = '<button type="button" class="tanteiKb" data-kd="back">直す</button><button type="button" class="tanteiGo" data-kd="ans"' + (cur.kchk.every(Boolean) ? '' : ' disabled') + '>答える</button>';
+  d.innerHTML = h;
+};
+const kGuide = () => {
+  const Q = cur.Q, w = Q.seqs[0];
+  if (cur.ph === 'kbuild') {
+    if (cur.peek) return G.kpeek;
+    if (cur.guided === 'kumi' && cur.kseq.every((x, j) => x === w[j])) return cur.kseq.length < w.length ? (Q.gk && Q.gk[cur.kseq.length]) || G.kbuild : G.kgoC;
+    return cur.kseq.length ? G.kbuild2 : G.kbuild;
+  }
+  if (cur.ph === 'kcard') return cur.guided === 'kumi' ? '「〜' + Q.ok + '」の札をタップ' : G.kcard;
+  if (cur.ph === 'kcheck') return G.kcheck;
+  return G.kread;
+};
+// 「いっしょに」：指で、つぎにタップする所をさす（タップは子どもがする）
+const kHand = () => {
+  if (!cur || cur.guided !== 'kumi' || res || view !== 'play' || cur.done || locked) return;
+  const Q = cur.Q, ph = cur.ph, w = Q.seqs[0];
+  let b = null;
+  if (ph === 'kread') b = $t('tanteiKDock').querySelector('[data-kd="build"]');
+  else if (ph === 'kbuild' && !cur.peek && cur.kseq.every((x, j) => x === w[j])) b = cur.kseq.length < w.length ? $t('tanteiKumi').querySelector('[data-kp="' + w[cur.kseq.length] + '"]') : $t('tanteiKDock').querySelector('[data-kd="card"]');
+  else if (ph === 'kcard') b = $t('tanteiKumi').querySelector('[data-ke="' + Q.cards.indexOf(Q.ok) + '"]');
+  else if (ph === 'kcheck') { const r = cur.kchk.findIndex(x => !x); b = r >= 0 ? $t('tanteiKumi').querySelector('[data-kc="' + r + '"]') : $t('tanteiKDock').querySelector('[data-kd="ans"]'); }
+  if (!b) return;
+  b.classList.add('tanteiKGo');
+  pointAt(b);
+};
+const kToBuild = () => {
+  cur.peek = false; cur.card = null;
+  setPh('kbuild');
+  kMarks(); renderKumi(); renderAns(); renderKDock(); renderHintB();
+  guide(kGuide());
+  after(250, kHand);
+};
+const tapPart = i => {
+  if (!cur || cur.ph !== 'kbuild' || cur.peek || res || locked || cur.done || !cur.Q.parts[i]) return;
+  ac(); handOff();
+  const j = cur.kseq.indexOf(i);
+  if (j >= 0) { cur.kseq.splice(j, 1); sfx('nudge'); } else { cur.kseq.push(i); sfx('paw', cur.kseq.length * 3); }
+  kMarks(); renderKumi(); renderAns(); renderKDock();
+  guide(kGuide());
+  after(250, kHand);
+};
+const kPeek = () => {
+  const Q = cur.Q;
+  cur.peek = !cur.peek;
+  setPh('kbuild'); renderKDock(); guide(kGuide());
+  if (cur.peek) { layoutDoc(); kMarks(); seeChar(cur.kseq.length ? Q.parts[cur.kseq[cur.kseq.length - 1]].s : Q.sents[Q.hintS[0]][0]); }
+  else after(250, kHand);
+};
+const kToCard = () => {
+  if (!cur.kseq.length) return;
+  cur.card = null;
+  setPh('kcard');
+  renderKumi(); renderAns(); renderKDock(); renderHintB();
+  guide(kGuide());
+  after(250, kHand);
+};
+const tapKEnd = i => {
+  if (!cur || cur.ph !== 'kcard' || res || locked || cur.done || cur.Q.cards[i] == null) return;
+  ac(); handOff(); sfx('paw', 6);
+  cur.card = cur.Q.cards[i]; cur.kchk = [0, 0, 0];
+  setPh('kcheck');
+  renderKumi(); renderAns(); renderKDock();
+  guide(kGuide());
+  after(250, kHand);
+};
+const tapChk = r => {
+  if (!cur || cur.ph !== 'kcheck' || res || locked || cur.done) return;
+  ac(); handOff();
+  cur.kchk[r] = cur.kchk[r] ? 0 : 1; sfx(cur.kchk[r] ? 'paw' : 'nudge', r * 3 + 3);
+  renderKumi(); renderKDock();
+  after(200, kHand);
+};
+const kAnswer = () => {
+  if (!cur || cur.ph !== 'kcheck' || res || locked || cur.done || !cur.kchk.every(Boolean)) return;
+  ac(); handOff();
+  const j = TK.judgeKumi(cur.Q, cur.kseq, cur.card);
+  if (j.ok) solveK(); else kMiss(j);
+};
+const kMiss = j => {
+  if (!cur.revealed) { cur.miss++; stMiss++; }
+  combo = 0; renderCombo(); sfx('ng');
+  let t = j.msg;
+  if (cur.miss >= 3 && !cur.revealed) { cur.revealed = true; cur.krev = true; t += '　点線の札と、点線のおわりの札で、くみ立て直そう。'; }
+  else if (cur.miss === 2 && !cur.revealed) { paintHint(); t += '　「本文を見る」で、青い所を読んでみよう。'; }
+  const title = { kx: 'その札は使わないよ', kDup: '同じことが二回あるよ', kMiss: '入れることが足りないよ', card: '問いをもう一度読もう', kOver: '字数をこえているよ', kOrder: 'ならべる順を見よう' }[j.code] || 'おしい！';
+  showRes('ng', title, t, '直す', kToBuild);
+};
+const solveK = () => {
+  const Q = cur.Q, P = STAGES[si].list[k];
+  locked = true; cur.done = true;
+  if (!cur.revealed) { combo++; maxCombo = Math.max(maxCombo, combo); } else combo = 0;
+  if (!st.got.includes(P.id)) { st.got.push(P.id); saveSt(); }
+  if (!gotNow.includes(P.id)) gotNow.push(P.id);
+  cur.peek = true;
+  setPh('kdone');
+  for (const sp of spans) sp.classList.remove('tanteiHint');
+  layoutDoc(); kMarks(); renderAns(); renderHintB(); guide(G.done);
+  const rs = cur.kseq.map(i => Q.parts[i]);
+  seeChar(rs[0].s);
+  let n = 0;
+  for (const x of rs) for (let i = x.s; i <= x.e; i += 2, n++) {
+    fxPaw(i, 'tanteiWalk', n * 55, n % 2 ? 194 : 166);
+    if (!reducedMo() && n % 2 === 0) { const nn = n; setTimeout(() => sfx('paw', nn / 2), nn * 55); }
+  }
+  after((reducedMo() ? 0 : n * 55) + 120, () => {
+    sfx('ok', combo); sfx('stamp');
+    const s = $t('tanteiStamp'); s.hidden = false; s.classList.remove('tanteiStampGo'); void s.offsetWidth; s.classList.add('tanteiStampGo');
+    renderCombo(); renderBookN();
+    locked = false;
+    const last = k + 1 >= STAGES[si].list.length;
+    showRes('ok', cur.revealed ? 'くみ立てられたね！' : combo >= 3 ? 'すごい、' + combo + 'れんぞく！' : '証拠ゲット！', P.why, last ? '事件解決へ！' : 'つぎの証拠へ', next);
+  });
+};
+
 /* 本文：字を1つずつ span にする（段落は字下げ）。――線の言葉は、字の右に線を引く */
 const renderDoc = () => {
   const Q = cur.Q; let h = '';
@@ -20907,7 +21311,7 @@ const lowH = () => matchMedia('(max-height:520px)').matches;
 const renderSlot = fix => {
   const P = cur.Q, el = $t('tanteiSlot');
   if (!P.slot) { el.hidden = true; el.style.minHeight = ''; el.style.height = ''; return; }
-  const [a, b] = P.slot.split('＿'), cap = P.len || (P.A[1] - P.A[0] + 1), low = lowH();
+  const [a, b] = P.slot.split('＿'), cap = (P.len || (P.A[1] - P.A[0] + 1)) + (P.inc ? 4 : 0), low = lowH();
   const put = g => (low ? '' : '<small>' + esc(P.slotL || '当てはめると') + '</small>') + esc(a) + g + esc(b);
   const mk = t => '<mark>' + esc(t) + '</mark>', blank = '<span class="tanteiBlank">（　　）</span>';
   el.hidden = false;
@@ -20919,7 +21323,9 @@ const renderSlot = fix => {
   let got = sel && !pending ? TK.str(P, sel.s, sel.e) : '';
   if (got.length > cap) got = got.slice(0, cap) + '…';
   el.innerHTML = put(got ? mk(got) : blank);
-  if (low && got) for (let k = got.length - 1; k > 0 && el.scrollHeight > el.clientHeight + 1; k--) el.innerHTML = put(mk(got.slice(0, k) + '…'));
+  // 低い画面で1行に入らないとき：ふつうはおわりを「…」に。どこまでふくめる（inc）で、はじめが答えより前でなければ、はじめを「…」にして、おわり（「からから。」）を見せる
+  const keepEnd = P.inc && sel && sel.s >= P.A[0];
+  if (low && got) for (let k = got.length - 1; k > 0 && el.scrollHeight > el.clientHeight + 1; k--) el.innerHTML = put(mk(keepEnd ? '…' + got.slice(got.length - k) : got.slice(0, k) + '…'));
 };
 /* 解答らん：試験の答えのマスと同じく、縦のマス。一文の問題は「はじめの○字」、○字の問題は○マス、はじめとおわりの問題は2列。
    マスの数は1問のあいだ変わらない（多くかこんだ分は、最後のマスを赤くする） */
@@ -20929,6 +21335,14 @@ const renderAns = () => {
   // 見出しとマスが1列に入らず、マスだけなら入るときは、見出しを右の列に分けて、マスを1列にそろえる
   const sq = lowH() ? 23 : 26, room = box.clientHeight ? box.clientHeight - 14 : 999, fit = (lab, n) => lab.length * 17 + 4 + n * sq <= room;
   const sLab = Q.kind === 'sent' ? (fit('はじめの' + TK.kan(Q.head) + '字', Q.head) ? 'はじめの' + TK.kan(Q.head) + '字' : 'はじめ') : '';
+  if (Q.kind === 'kumi') {
+    // くみ立て：「○字以内」のマスに、ならべた札とおわりの札の字。マスからはみ出したら、見出しを「○字はみ出し」にして最後のマスを赤くする
+    const body = Array.from(TK.kumiText(Q, cur.kseq, '')), ch = body.concat(cur.card ? Array.from(cur.card) : []), over = ch.length - Q.lim;
+    let s = '<span class="tanteiAl tanteiAlC' + (over > 0 ? ' tanteiAlX' : '') + '">' + esc(over > 0 ? TK.kan(over) + '字はみ出し' : TK.kan(Q.lim) + '字以内') + '</span>';
+    for (let i = 0; i < Q.lim; i++) s += '<i class="tanteiSq' + (ch[i] ? ' tanteiFill' : '') + (ch[i] && i >= body.length ? ' tanteiSqC' : '') + (cur.done ? ' tanteiDone' : '') + (over > 0 && i === Q.lim - 1 ? ' tanteiOver' : '') + '">' + (ch[i] ? esc(ch[i]) : '') + '</i>';
+    box.innerHTML = '<div class="tanteiAg tanteiAgW">' + s + '</div>';
+    return;
+  }
   if (Q.kind === 'end') {
     // 書く問題：「○字以内」のマス。えらんだ所（札をえらぶ所では、決めた所）と、おわりの札の字。札の字は色をかえる
     const b = cur.body || (on ? sel : null), ch = TK.boxes(Q, b ? b.s : null, b ? b.e : null, cur.card)[0], nb = b ? b.e - b.s + 1 : 0, over = ch.length > Q.lim;
@@ -20973,7 +21387,9 @@ const G = {
   start: 'はじめの字をタップしよう', end: 'つぎは、おわりの字をタップ', len: '▲▼でマスの数に合わせよう', ok: 'よければ「これが証拠！」',
   fix: 'えらび直すか、▲▼で直そう', reveal: '点線の所をかこもう', head: 'おわりの▼で、マスをうめよう', revealS: '点線の文の、はじめからえらぼう',
   okE: 'よければ「答えに使う」', overE: '字数が多いよ。使う所をへらそう', card: '問いに合う、おわりの札をえらぼう',
-  withE: '青い文から、答えに使う所をえらぼう', withC: '「Q1」なら「〜OK」の札', aim: 'はなすと、その字に決まるよ', demo1: 'はじめの字をタップして', demo2: 'おわりの字をタップ', demo3: 'ためしてみよう！', done: '証拠ゲット！'
+  withE: '青い文から、答えに使う所をえらぼう', withC: '「Q1」なら「〜OK」の札',
+  kread: '読んだら「札でくみ立てる」', kbuild: '札をタップして、ならべよう', kbuild2: '使った札は、もう一度タップでもどる', kpeek: '読んだら「札にもどる」', kgoC: 'つぎは「おわりの札へ」',
+  kcard: '問いに合う、おわりの札をえらぼう', kcheck: 'たしかめを、一つずつタップ', aim: 'はなすと、その字に決まるよ', demo1: 'はじめの字をタップして', demo2: 'おわりの字をタップ', demo3: 'ためしてみよう！', done: '証拠ゲット！'
 };
 const guide = t => { const m = $t('tanteiGuide'); m.textContent = t || ''; };
 const guideSel = () => {
@@ -21141,6 +21557,14 @@ const useHint = () => {
   cur.hint++; stHint++;
   const Q = cur.Q, P = STAGES[si].list[k];
   let t = '';
+  if (Q.kind === 'kumi') {
+    // くみ立てのヒント：1 さがす所、2 入れることの数（本文の答えのある文を青く）、3 使う札とおわりの札に点線
+    if (cur.hint === 1) t = P.where;
+    else if (cur.hint === 2) { paintHint(); t = P.h2 + '「本文を見る」で、青い所を読んでみよう。'; }
+    else { cur.krev = true; renderKumi(); t = '点線の札が、答えに使う札。おわりの札も、点線で光るよ。'; }
+    showRes('hint', 'ヒント' + cur.hint + '（3つまで）', t, 'もどる', () => { guide(kGuide()); after(200, kHand); });
+    return;
+  }
   if (cur.ph === 'card') {
     // おわりの札のヒント：1つ目は問いの聞き方、2つ目からは正しい札に点線（まちがいには数えない）
     if (!cur.chint && !cur.tried.length) t = 'メモの①を見よう。問いは「' + TK.q1(Q) + '」。' + TK.ASK[Q.ask].l + 'を聞かれているね。';
@@ -21187,7 +21611,7 @@ const stopDemo = done => {
   const hand = $t('tanteiHand'); if (hand) { hand.hidden = true; hand.classList.remove('tanteiTapK'); }
   for (const sp of spans) sp.classList.remove('tanteiDemoS', 'tanteiDemoSel', 'tanteiDemoE');
   if (done && !st.tut) { st.tut = 1; saveSt(); }
-  if (cur && view === 'play' && !res && cur.ph === 'find') { if (sel) guideSel(); else guide(done ? G.demo3 : G.start); if (done && cur.guided === 'end') { paintHint(); guide(G.withE); } }
+  if (cur && view === 'play' && !res && cur.ph === 'find') { if (sel) guideSel(); else guide(done ? G.demo3 : G.start); if (done && cur.guided === 'end') { paintHint(); guide(G.withE); } if (done && cur.guided === 'inc') { paintHint(); guide(cur.Q.g1 || G.start); } }
 };
 
 /* ---------- 判定のあと ---------- */
@@ -21244,7 +21668,7 @@ const solve = () => {
 };
 const shakeDoc = () => { if (reducedMo()) return; const d = $t('tanteiDoc'); d.classList.remove('tanteiShake'); void d.offsetWidth; d.classList.add('tanteiShake'); };
 // まちがいの型の見出し（場所ちがい・文のとちゅうから・文のさかい・取りちがえ）
-const missTitle = j => j.code === 'away' ? '場所がちがうみたい' : j.code === 'trap' ? 'ひっかけに注意' : j.code === 'mid' ? '文のとちゅうからだよ'
+const missTitle = j => j.code === 'away' ? '場所がちがうみたい' : j.code === 'trap' ? 'ひっかけに注意' : j.code === 'cutE' ? '答えのあとの言葉を見よう' : j.code === 'cutS' ? '答えの前の言葉を見よう' : j.code === 'mid' ? '文のとちゅうからだよ'
   : ['eLong', 'eShort', 'eMid'].includes(j.code) ? '答えのおわりを見よう' : ['sMid'].includes(j.code) || (cur.Q.kind === 'end' && ['sEarly', 'sLate'].includes(j.code)) ? 'はじまりを見よう'
   : cur.Q.byS && ['eEarly', 'eLate', 'short2', 'sEarly', 'sLate'].includes(j.code) ? '文のさかいを見よう' : 'おしい！';
 const miss = j => {
@@ -21334,10 +21758,26 @@ const wire = () => {
   $t('tanteiResB').addEventListener('click', closeRes);
   $t('tanteiMemo').addEventListener('click', e => { const b = e.target.closest('[data-ck]'); if (b) tapChunk(+b.dataset.ck); });
   $t('tanteiCards').addEventListener('click', e => { const b = e.target.closest('[data-ec]'); if (b && !b.disabled) tapCard(+b.dataset.ec); });
+  $t('tanteiKumi').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.kp != null) tapPart(+b.dataset.kp); else if (b.dataset.ke != null) tapKEnd(+b.dataset.ke); else if (b.dataset.kc != null) tapChk(+b.dataset.kc);
+  });
+  $t('tanteiKDock').addEventListener('click', e => {
+    const b = e.target.closest('[data-kd]'); if (!b || b.disabled || !cur || res || locked || cur.done) return;
+    const c = b.dataset.kd;
+    ac(); handOff();
+    if (c === 'build') { sfx('tick'); kToBuild(); }
+    else if (c === 'peek') { sfx('tick'); kPeek(); }
+    else if (c === 'card') { sfx('tick'); kToCard(); }
+    else if (c === 'back') { sfx('tick'); kToBuild(); }
+    else if (c === 'ans') kAnswer();
+  });
   $t('tanteiMemoL').addEventListener('click', () => {
     if (!cur || !cur.Q.chunks || res || locked || cur.ph === 'memo') return;
     ac(); sfx('tick');
-    showRes('hint', '探偵メモ', memoSum(), 'もどる', () => { if (cur.done) return; if (cur.ph === 'card') guide(G.card); else if (sel) guideSel(); else guide(G.start); });
+    // 札でくみ立てる所では、低い画面で問いの文をかくしているので、問いの文を出す（メモの1行は上に見えている）
+    const kq = cur.ph[0] === 'k';
+    showRes('hint', kq ? '問い' : '探偵メモ', kq ? cur.Q.chunks.map(x => x.t).join('') : memoSum(), 'もどる', () => { if (cur.done) return; if (cur.ph[0] === 'k') { guide(kGuide()); after(200, kHand); } else if (cur.ph === 'card') guide(G.card); else if (sel) guideSel(); else guide(G.start); });
   });
   const doc = $t('tanteiDoc');
   doc.addEventListener('pointerdown', gDown);
@@ -21361,7 +21801,7 @@ const wire = () => {
     else if (id === 'tanteiAgain') { sfx('tick'); openRule(si); }
     else if (id === 'tanteiNextSt') { sfx('tick'); openRule(Math.min(si + 1, NS - 1)); }
   });
-  addEventListener('resize', () => { if (view === 'play' && cur) { if (demo) stopDemo(false); handOff(); renderSlot(true); renderAns(); layoutDoc(true); if (cur.ph === 'memo') after(200, memoHand); } });
+  addEventListener('resize', () => { if (view === 'play' && cur) { if (demo) stopDemo(false); handOff(); renderSlot(true); renderAns(); layoutDoc(true); if (cur.ph === 'memo') after(200, memoHand); if (cur.ph[0] === 'k') after(200, kHand); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && V && !V.hidden) { e.stopPropagation(); close(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseT(); else if (V && !V.hidden) runT(); });
   const mu = document.getElementById('mute');
@@ -21397,7 +21837,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiState =
   open: STAGES.map((S, i) => isOpen(i)), keys: KEYS, NS, total: ALL.length,
   ph: cur ? cur.ph : null, mstep: cur ? cur.mstep : 0, mhit: cur ? cur.mhit.slice() : [], guided: cur ? cur.guided : '',
   chunks: cur && cur.Q.chunks ? cur.Q.chunks.map(x => [x.t, x.role]) : null, S: cur ? cur.Q.S : null, E: cur ? cur.Q.E : null,
-  cards: cur ? cur.Q.cards || null : null, ok: cur ? cur.Q.ok || null : null, lim: cur ? cur.Q.lim || 0 : 0, body: cur ? cur.body : null, card: cur ? cur.card : null, cmiss: cur ? cur.cmiss : 0
+  cards: cur ? cur.Q.cards || null : null, ok: cur ? cur.Q.ok || null : null, lim: cur ? cur.Q.lim || 0 : 0, body: cur ? cur.body : null, card: cur ? cur.card : null, cmiss: cur ? cur.cmiss : 0,
+  kseq: cur ? cur.kseq.slice() : [], peek: cur ? cur.peek : false, kchk: cur ? cur.kchk.slice() : [], krev: cur ? cur.krev : false,
+  parts: cur && cur.Q.parts ? cur.Q.parts.map(x => [x.t, x.el]) : null, seqs: cur ? cur.Q.seqs || null : null, inc: cur ? !!cur.Q.inc : false
 });
 }
 </script>
