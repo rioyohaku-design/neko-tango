@@ -2299,7 +2299,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kawaBar{display:flex;align-items:center;gap:8px;min-height:48px;flex:none}
 .kawaIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
 .kawaIc svg{width:24px;height:24px}
-.kawaDan{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:15px;padding:0 14px;display:flex;align-items:center;box-shadow:0 3px 0 var(--deep);flex:none;white-space:nowrap}
+.kawaDan{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;padding:0 14px;display:flex;align-items:center;box-shadow:0 3px 0 var(--deep);flex:none;white-space:nowrap}
 .kawaDan:active,.kawaB:active,.kawaSign:active,.kawaSt:active{transform:translateY(2px)}
 .kawaDots{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}
 .kawaDots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);flex:none}
@@ -2308,32 +2308,44 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kawaFish{flex:none;display:flex;align-items:center;gap:3px;height:36px;border-radius:18px;background:rgba(0,0,0,.2);padding:0 10px 0 6px;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;transition:transform .12s}
 .kawaFish svg{width:26px;height:18px}
 .kawaFish.kawaBump{transform:scale(1.15)}
-.kawaCard{flex:none;display:flex;align-items:flex-start;gap:8px;background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 12px;margin:6px 0 8px;box-shadow:0 3px 0 var(--deep);min-height:54px}
-.kawaNo{flex:none;max-width:42%;text-align:center;border-radius:10px;background:#d9f0ff;color:#0d4a7a;font-weight:900;font-size:14px;line-height:1.2;padding:6px 8px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kawaNo small{display:block;font-size:10.5px;font-weight:700;opacity:.8}
-.kawaQ{flex:1;margin:0;font-weight:900;font-size:16px;line-height:1.42;text-wrap:pretty;align-self:center}
-.kawaQ.kawaLong{font-size:14.5px;line-height:1.38}
+/* 問いのカード：上に川の名前、下に問い（画面でいちばん大きい字）。高さは決めておく（図の大きさが問いで変わらないように） */
+.kawaCard{flex:none;display:flex;flex-direction:column;justify-content:center;gap:1px;background:var(--paper);color:var(--ink);border-radius:16px;padding:5px 12px;margin:6px 0 8px;box-shadow:0 3px 0 var(--deep);height:90px;overflow:hidden}
+.kawaNo{flex:none;color:#1d5fa0;font-weight:900;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kawaNo small{font-size:16px;font-weight:700;opacity:.75;margin-left:6px}
+.kawaQ{margin:0;font-weight:900;font-size:20px;line-height:1.3;text-wrap:pretty}
 .kawaQ.kawaPop{animation:kawaPop .35s cubic-bezier(.2,.9,.3,1.3)}
 .kawaStage{position:relative;flex:1;min-height:200px;border-radius:20px;overflow:hidden;touch-action:none;background:#8fcf7a}
 .kawaStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
-.kawaSign{position:absolute;left:0;top:0;min-height:46px;border-radius:12px;background:#fffbe9;color:#3b2a10;border:3px solid #8a5a2b;font-weight:900;font-size:15px;line-height:1.2;padding:4px 6px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 3px 0 rgba(60,30,0,.45);will-change:transform;word-break:keep-all;overflow-wrap:anywhere}
-.kawaSign.kawaSm{font-size:13px}
-.kawaSign.kawaXs{font-size:11.5px}
-.kawaSign.kawaHot{background:#fff1a8;border-color:#e08a00;box-shadow:0 0 0 4px rgba(255,214,64,.55),0 3px 0 rgba(60,30,0,.45)}
+/* 立て札：流れの幅いっぱい・高さ52px以上・字16px（長いことばも小さくしない。2行にしてよい） */
+.kawaSign{position:absolute;left:0;top:0;min-height:52px;height:auto;border-radius:12px;background:#fffbe9;color:#3b2a10;border:3px solid #8a5a2b;font-weight:900;font-size:16px;line-height:1.2;padding:3px 2px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;box-shadow:0 3px 0 rgba(60,30,0,.45);will-change:transform;word-break:keep-all;overflow-wrap:anywhere}
+.kawaSign.kawaSel{background:#fff1a8;border-color:#e08a00;box-shadow:0 0 0 4px rgba(255,214,64,.8),0 3px 0 rgba(60,30,0,.45)}
+.kawaSign.kawaAns{border-color:#ff8a00;box-shadow:0 0 0 4px rgba(255,150,30,.85),0 3px 0 rgba(60,30,0,.45);animation:kawaAnsG 1s ease-in-out infinite}
+@keyframes kawaAnsG{50%{box-shadow:0 0 0 8px rgba(255,150,30,.35),0 3px 0 rgba(60,30,0,.45)}}
+.kawaSign.kawaCall{animation:kawaCallG 1.6s ease-in-out infinite}
+@keyframes kawaCallG{50%{box-shadow:0 0 0 6px rgba(255,236,120,.8),0 3px 0 rgba(60,30,0,.45)}}
 .kawaSign.kawaOk{background:#d8f8e2;border-color:#1f9d55;color:#0b4d27}
 .kawaSign.kawaNg{background:#ffe0e0;border-color:#d0453a;color:#7a1810}
 .kawaSign:disabled{opacity:.55;text-decoration:line-through;text-decoration-thickness:2px}
-.kawaCombo{position:absolute;left:8px;top:8px;background:#ff9db0;color:#5a1020;font-weight:900;font-size:15px;border-radius:12px;padding:2px 10px;pointer-events:none;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.kawaCombo{position:absolute;left:8px;top:8px;background:#ff9db0;color:#5a1020;font-weight:900;font-size:16px;border-radius:12px;padding:2px 10px;pointer-events:none;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .kawaCombo.kawaPopped{animation:kawaPop .45s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes kawaPop{from{transform:scale(.4)}to{transform:none}}
 .kawaBan{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-direction:column;max-height:calc(100% - 20px);box-sizing:border-box;background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 6px 0 rgba(0,0,0,.25);text-align:center;animation:kawaDrop .35s cubic-bezier(.2,.9,.3,1.25)}
 .kawaBan[hidden]{display:none}
-.kawaBan .kawaBk{margin:0;font-size:14px;font-weight:900;color:var(--sub)}
+.kawaBan.kawaBanLow{top:auto;bottom:10px}
+.kawaSt.kawaLock{min-height:44px;padding:6px 12px}
+.kawaSt.kawaLock i{width:28px;height:28px;font-size:16px}
+.kawaSt.kawaLock b{font-size:16px}
+.kawaSt.kawaStGo{box-shadow:0 0 0 3px #ffd34d,0 0 18px 4px rgba(255,211,77,.75);animation:kawaGlow 1.4s ease-in-out infinite}
+@keyframes kawaGlow{50%{box-shadow:0 0 0 3px #ffd34d,0 0 6px 1px rgba(255,211,77,.35)}}
+.kawaBan .kawaBk{margin:0;font-size:16px;font-weight:900;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
 .kawaBan .kawaBt{margin:2px 0 0;font-size:24px;font-weight:900;line-height:1.25}
-.kawaBan .kawaBt small{font-size:13px;font-weight:700;margin-left:6px;color:var(--sub)}
-.kawaBan .kawaBs{margin:6px 0 0;font-size:14.5px;font-weight:700;line-height:1.45;text-align:left;text-wrap:pretty}
+.kawaBan .kawaBt small{font-size:16px;font-weight:700;margin-left:6px;color:var(--sub)}
+.kawaBan .kawaBs{margin:6px 0 0;font-size:16px;font-weight:700;line-height:1.45;text-align:left;text-wrap:pretty}
+.kawaBan.kawaWrong .kawaBt{font-size:20px}
 .kawaBan canvas{position:static;display:block;width:100%;height:120px;min-height:44px;flex:0 1 auto;margin:8px 0 0;border-radius:12px}
 .kawaBan>*{flex-shrink:0}.kawaBan>canvas{flex-shrink:1}
+.kawaBan.kawaBanTight>canvas{display:none}
+.kawaBan.kawaBanFull,.kawaBan.kawaBanLow.kawaBanFull{max-height:calc(100% - 12px)}
 .kawaBan .kawaB{margin:10px auto 0;width:100%;max-width:260px}
 .kawaBan.kawaWrong{background:#e8f6ff;color:#0d2c4a}
 .kawaBan.kawaWrong .kawaBk{color:#2a6aa0}
@@ -2342,19 +2354,33 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kawaBan .kawaBar2 i{display:block;height:100%;width:100%;background:#ffb020;transform-origin:left;animation:kawaShrink linear forwards}
 @keyframes kawaShrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @keyframes kawaDrop{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
-.kawaInfo{flex:none;height:76px;display:flex;flex-direction:column;justify-content:center;padding:4px 2px max(4px,env(safe-area-inset-bottom));overflow:hidden}
-.kawaMsg{margin:0;font-weight:700;font-size:15px;line-height:1.4;text-wrap:pretty}
+.kawaInfo{flex:none;height:calc(72px + max(4px,env(safe-area-inset-bottom)));display:flex;flex-direction:column;justify-content:center;padding:4px 2px max(4px,env(safe-area-inset-bottom));overflow:hidden}
+.kawaMsg{margin:0;font-weight:700;font-size:16px;line-height:1.4;text-wrap:pretty}
+.kawaMsg[hidden],.kawaAct[hidden],.kawaHintB[hidden],.kawaTip[hidden],.kawaSkip[hidden],.kawaFg[hidden]{display:none}
+/* えらぶあいだの下の行：ヒント（自分で押す）と、決めるボタン */
+.kawaAct{display:flex;gap:8px;height:56px}
+.kawaHintB{flex:none;width:86px;min-height:52px;height:56px;border-radius:16px;background:#fff;color:var(--btn);font-size:17px;font-weight:900;white-space:nowrap;padding:0 4px;box-shadow:0 3px 0 var(--deep)}
+.kawaGo{flex:1;min-height:52px;height:56px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;font-size:16px;font-weight:900;white-space:nowrap;padding:0 6px;box-shadow:none;transition:transform .12s}
+.kawaGo.kawaReady{background:#ffb020;color:#3a2400;font-size:20px;box-shadow:0 4px 0 #b86e00}
+.kawaGo.kawaPress{transform:translateY(3px) scale(.97)}
+.kawaHintB:active,.kawaGo.kawaReady:active,.kawaSkip:active{transform:translateY(2px)}
+/* ヒントと見本のことば（図の上） */
+.kawaTip{position:absolute;left:8px;right:8px;top:8px;z-index:2;background:rgba(255,253,245,.97);color:#16233a;border-radius:14px;padding:7px 12px;font-size:16px;font-weight:800;line-height:1.4;box-shadow:0 3px 0 rgba(0,0,0,.2);pointer-events:none;text-align:left}
+.kawaTip.kawaTipT{right:108px}
+.kawaSkip{position:absolute;right:8px;top:8px;z-index:3;min-height:44px;height:44px;padding:0 14px;border-radius:22px;background:#fff;color:var(--btn);font-size:16px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 var(--deep)}
+.kawaFg{position:absolute;left:0;top:0;width:48px;height:72px;z-index:6;pointer-events:none;transform-origin:23px 2px;will-change:transform,opacity}
+.kawaFg svg{width:100%;height:100%;display:block}
 .kawaMsg b{color:#ffe27a}
 .kawaMsg.kawaHint{opacity:.9}
 .kawaSh{position:absolute;left:0;right:0;top:52px;bottom:0;background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;padding:14px 14px max(14px,env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 -4px 24px rgba(0,0,0,.25)}
 .kawaSh[hidden]{display:none}
-.kawaSh h3{margin:0 0 2px;font-size:22px;font-weight:900}
-.kawaSh .kawaSub{margin:0 0 12px;font-size:13.5px;font-weight:700;color:var(--sub)}
+.kawaSh h3{margin:0 0 2px;font-size:22px;font-weight:900;word-break:keep-all;overflow-wrap:anywhere}
+.kawaSh .kawaSub{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--sub)}
 .kawaSt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border-radius:16px;background:#d9f0ff;color:#0d2c4a;min-height:60px}
 .kawaSt i{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:#1d5fa0;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px}
 .kawaSt b{display:block;font-size:17px;font-weight:900;line-height:1.3}
-.kawaSt small{display:block;font-size:12.5px;font-weight:700;color:#36587a;line-height:1.35}
-.kawaSt em{margin-left:auto;flex:none;font-style:normal;font-weight:900;color:#e08a00;font-size:15px;white-space:nowrap}
+.kawaSt small{display:block;font-size:16px;font-weight:700;color:#36587a;line-height:1.35}
+.kawaSt em{margin-left:auto;flex:none;font-style:normal;font-weight:900;color:#e08a00;font-size:16px;white-space:nowrap}
 .kawaSt:disabled{opacity:.5}
 .kawaRow{display:flex;gap:8px;margin-top:6px}
 .kawaB{flex:1;min-height:54px;border-radius:16px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 8px;background:var(--btn);color:#fff;box-shadow:0 4px 0 var(--deep)}
@@ -2363,26 +2389,26 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kawaStars span{color:var(--rule)}
 .kawaRes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 10px}
 .kawaRes div{background:var(--rule);border-radius:12px;padding:6px 2px;text-align:center}
-.kawaRes small{display:block;font-size:11.5px;font-weight:700;color:var(--sub)}
+.kawaRes small{display:block;font-size:16px;white-space:nowrap;font-weight:700;color:var(--sub)}
 .kawaRes b{display:block;font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
 .kawaMem{margin:0 0 8px;padding:0;list-style:none}
-.kawaMem li{font-size:14px;font-weight:700;line-height:1.45;padding:6px 0;border-top:1px dashed var(--rule)}
+.kawaMem li{font-size:16px;font-weight:700;line-height:1.45;padding:6px 0;border-top:1px dashed var(--rule)}
 .kawaMem li b{color:#1d6fb8}
 .kawaZk{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 10px}
 .kawaZc{border-radius:14px;background:var(--rule);padding:8px 10px;display:flex;gap:10px;align-items:flex-start}
 .kawaZc canvas{flex:none;width:64px;height:64px;border-radius:10px;position:static}
 .kawaZc b{display:block;font-size:16px;font-weight:900;line-height:1.3}
-.kawaZc b small{font-size:11.5px;font-weight:700;color:var(--sub);margin-left:4px}
-.kawaZc p{margin:2px 0 0;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--sub)}
+.kawaZc b small{font-size:16px;font-weight:700;color:var(--sub);margin-left:4px}
+.kawaZc p{margin:2px 0 0;font-size:16px;font-weight:700;line-height:1.45;color:var(--sub)}
 .kawaZc p span{color:var(--ink)}
 .kawaZc.kawaNo2{opacity:.55}
-.kawaZh{font-size:15px;font-weight:900;margin:12px 0 6px}
-.kawaHow{margin:0 0 10px;padding-left:1.2em;font-size:14.5px;font-weight:700;line-height:1.55}
-.kawaNote{font-size:12px;font-weight:700;color:var(--sub);margin:8px 0 0}
-@media (prefers-color-scheme:dark){.kawaNo{background:#21466b;color:#d9f0ff}.kawaSt{background:#22385a;color:#e6f2ff}.kawaSt i{background:#0f2440;color:#9fd2ff}.kawaSt small{color:#a9c4e0}.kawaBan.kawaWrong{background:#1d3550;color:#e6f2ff}.kawaBan.kawaWrong .kawaBk{color:#9fd2ff}.kawaMem li b{color:#8cc8ff}.kawaStage{background:#2d5a2a}}
-@media (max-height:620px){.kawaCard{min-height:48px;padding:6px 10px;margin:4px 0 6px}.kawaQ{font-size:15px}.kawaQ.kawaLong{font-size:13.5px}.kawaInfo{height:66px}.kawaMsg{font-size:14px}.kawaBan .kawaBt{font-size:21px}.kawaBan canvas{height:96px}}
-@media (max-height:520px){.kawaBan{top:6px;left:6px;right:6px;max-height:calc(100% - 12px);padding:8px 12px}.kawaBan .kawaBk{font-size:12.5px}.kawaBan .kawaBt{font-size:18px}.kawaBan .kawaBs{font-size:13px;line-height:1.4;margin-top:4px}.kawaBan .kawaB{min-height:44px;margin-top:6px;font-size:16px}.kawaBan .kawaBar2{margin-top:5px}}
-@media (prefers-reduced-motion:reduce){.kawaBan,.kawaCombo.kawaPopped,.kawaQ.kawaPop{animation:none}}
+.kawaZh{font-size:16px;font-weight:900;margin:12px 0 6px}
+.kawaHow{margin:0 0 10px;padding-left:1.2em;font-size:16px;font-weight:700;line-height:1.55}
+.kawaNote{font-size:14px;font-weight:700;color:var(--sub);margin:8px 0 0}
+@media (prefers-color-scheme:dark){.kawaNo{color:#9fd2ff}.kawaTip{background:rgba(31,42,68,.97);color:#f4f7ff}.kawaSt{background:#22385a;color:#e6f2ff}.kawaSt i{background:#0f2440;color:#9fd2ff}.kawaSt small{color:#a9c4e0}.kawaBan.kawaWrong{background:#1d3550;color:#e6f2ff}.kawaBan.kawaWrong .kawaBk{color:#9fd2ff}.kawaMem li b{color:#8cc8ff}.kawaStage{background:#2d5a2a}}
+@media (max-height:620px){.kawaCard{height:86px;padding:4px 10px;margin:4px 0 6px}.kawaInfo{height:calc(66px + max(4px,env(safe-area-inset-bottom)))}.kawaBan .kawaBt{font-size:21px}.kawaBan canvas{height:96px}}
+@media (max-height:520px){.kawaBan.kawaBanLow{top:auto;bottom:6px;max-height:calc(100% - 96px)}.kawaBan{top:6px;left:6px;right:6px;max-height:calc(100% - 12px);padding:8px 12px}.kawaBan .kawaBk{font-size:16px}.kawaBan .kawaBt{font-size:18px}.kawaBan .kawaBs{font-size:16px;line-height:1.35;margin-top:4px}.kawaBan .kawaB{min-height:44px;margin-top:6px;font-size:16px}.kawaBan .kawaBar2{margin-top:5px}}
+@media (prefers-reduced-motion:reduce){.kawaBan,.kawaCombo.kawaPopped,.kawaQ.kawaPop,.kawaSt.kawaStGo,.kawaSign.kawaAns,.kawaSign.kawaCall{animation:none}.kawaGo{transition:none}}
 </style>
 <style id="sentoCss" data-v="4">
 /* ---------- ねこ銭湯: its own full-screen layer, ids and classes start with "snt" ---------- */
@@ -8048,6 +8074,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 37, d: '12/12', t: 'ねこ銭湯：おふろ係になって注文どおりに', s: 'はじめに、おふろ係のしごとが出るよ。猫の注文がいつも上に見えて、ヒントボタンもついたよ。まちがえても、もう1回ためせるよ。' },
   { id: 38, d: '12/12', t: '地層ストン：海の深さは「いっしょに」から', s: '海の深さの問題が「いっしょに」から始まるよ。何を聞かれているかが大きい字で出るよ。字も大きくなったよ。' },
   { id: 39, d: '12/12', t: '鏡でピカッ：問いが図の上に出るよ', s: '問いが図の上に出るよ。角度も図に出るから、計算して当てられるよ。ヒントのボタンもできたよ。' },
+  { id: 40, d: '12/12', t: 'ねこの川くだり：分かれ道は札をタップ', s: '分かれ道は、札をタップしてえらぶ形にしたよ。まちがえても止まらないよ。こまったら「ヒント」を押してね。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -21908,7 +21935,7 @@ const prefFork = (id, f, i, rnd) => {
     .map(p => ({ v: p, rank: near.indexOf(PREF_RG[p]) < 0 ? 9 : near.indexOf(PREF_RG[p]) }));
   const d = pickD(cands, 2, rnd);
   const wrong = {}; for (const p of d) wrong[p] = prefWrong(p, id);
-  return mkFork({ k: 'pref', q: f.q, a: f.a, d, why: f.n, wrong, th: i === 0 ? 'mount' : 'plain', plate: 'ここから' + f.a, zk: ['r', id, 'p' + i] }, rnd);
+  return mkFork({ k: 'pref', q: f.q, a: f.a, d, why: f.n, wrong, th: i === 0 ? 'mount' : 'plain', plate: 'ここから' + f.a, zk: ['r', id, 'p' + i], h: i === 0 ? '地図で、川のはじまり（上流）の場所を見よう。' : '地図で、前の県の先へ、川をたどろう。', hm: 1 }, rnd);
 };
 
 /* ---------- 地図を見て川の名前を答える ---------- */
@@ -21920,7 +21947,7 @@ const whoFork = (id, rnd) => {
   const d = pickD(cands, 2, rnd);
   const wrong = {};
   for (const k of d) wrong[RIV[k].n] = { t: RIV[k].n, s: 'そっちは' + RIV[k].n + '（' + RIV[k].y + '）。' + RIV[k].fact, r: k };
-  return mkFork({ k: 'who', q: '地図の赤い川は、どの川？', a: R.n, d: d.map(k => RIV[k].n), why: R.n + '（' + R.y + '）。' + R.fact, wrong, th: 'mount', map: { r: id }, zk: ['r', id, 'w'] }, rnd);
+  return mkFork({ k: 'who', q: '地図の赤い川は、どの川？', a: R.n, d: d.map(k => RIV[k].n), why: R.n + '（' + R.y + '）。' + R.fact, wrong, th: 'mount', map: { r: id }, h: '河口（川の終わり）が、どの海にあるかを見よう。', zk: ['r', id, 'w'] }, rnd);
 };
 
 /* ---------- 段階2：平野と盆地 ---------- */
@@ -21936,36 +21963,36 @@ const placeFork = (id, key, rnd) => {
   const wrong = {};
   for (const v of d) wrong[v] = { t: RIV[m[v][0]].n, s: v + 'は' + listJ(m[v].map(k => RIV[k].n)) + (key === 'bs' ? 'がとおる盆地だよ。' : 'が流れる平野だよ。'), r: m[v][0] };
   const why = key === 'bs' ? (R.n + 'は' + R.bs.join('・') + 'をとおるよ。盆地は、まわりを山にかこまれた平らな土地。') : (R.n + 'の下流には' + a + 'が広がるよ。');
-  return mkFork({ k: key, q: key === 'bs' ? 'この川がとおる盆地は？' : '下流に広がる平野は？', a, d, why, wrong, th: key === 'bs' ? 'basin' : 'plain', plate: a, zk: ['r', id, key] }, rnd);
+  return mkFork({ k: key, q: key === 'bs' ? 'この川がとおる盆地は？' : '下流に広がる平野は？', a, d, why, wrong, th: key === 'bs' ? 'basin' : 'plain', plate: a, zk: ['r', id, key], h: key === 'bs' ? '盆地は、山にかこまれた平らな土地。地図で川の場所を見よう。' : '平野は、川の下流に広がる土地。地図で河口のあたりを見よう。', hm: 1 }, rnd);
 };
 const FARM = {
-  '稲作': { pl: '石狩平野', s: '石狩平野は、米づくり（稲作）がさかん。' },
-  '畑作': { pl: '十勝平野', s: '十勝平野は、畑作がさかん。' },
-  '酪農': { pl: '根釧台地', s: '根釧台地は、乳牛を育てる酪農がさかん。' }
+  '稲作': { pl: '石狩平野', s: '石狩平野は、米づくり（稲作）がさかん。', h: '石狩平野は、川から水を引きやすい平らな土地だよ。' },
+  '畑作': { pl: '十勝平野', s: '十勝平野は、畑作がさかん。', h: '十勝平野は、じゃがいもや小麦の大産地だよ。' },
+  '酪農': { pl: '根釧台地', s: '根釧台地は、乳牛を育てる酪農がさかん。', h: '根釧台地は、夏もすずしく、霧が多いよ。' }
 };
 const farmFork = (id, rnd) => {
   const R = RIV[id], f = R.farm;
   if (f.a === 'いぐさ') {
     return mkFork({ k: 'farm', q: '八代平野で育てる、畳表の原料は？', a: 'いぐさ', d: ['さとうきび', 'てんさい'], why: '八代平野は、いぐさの産地。いぐさで畳表をつくるよ。',
       wrong: { 'さとうきび': { t: 'さとうきび畑', s: 'さとうきびは、沖縄県や鹿児島県の南の島で育てるよ。' }, 'てんさい': { t: 'てんさい畑', s: 'てんさい（さとう大根）は、北海道で育てるよ。' } },
-      th: 'plain', plate: 'いぐさ', zk: ['r', id, 'f'] }, rnd);
+      th: 'plain', plate: 'いぐさ', zk: ['r', id, 'f'], h: 'さとうきびは南の島、てんさいは北海道で育てるよ。' }, rnd);
   }
   if (f.a === 'ぶどう・もも') {
     return mkFork({ k: 'farm', q: '甲府盆地で多くつくられる果物は？', a: 'ぶどう・もも', d: ['みかん', 'りんご'], why: '甲府盆地のまわりの扇状地は水はけがよく、ぶどうやももの果樹園が多いよ。',
       wrong: { 'みかん': { t: 'みかん畑', s: 'みかんは、あたたかい海ぞいの地方（和歌山県・愛媛県など）で多くつくるよ。' }, 'りんご': { t: 'りんご畑', s: 'りんごは、すずしい地方（青森県・長野県など）で多くつくるよ。' } },
-      th: 'basin', plate: 'ぶどう・もも', zk: ['r', id, 'f'] }, rnd);
+      th: 'basin', plate: 'ぶどう・もも', zk: ['r', id, 'f'], h: 'みかんはあたたかい地方、りんごはすずしい地方の果物だよ。' }, rnd);
   }
   const d = Object.keys(FARM).filter(x => x !== f.a);
   const wrong = {}; for (const x of d) wrong[x] = { t: FARM[x].pl, s: FARM[x].s };
-  return mkFork({ k: 'farm', q: f.pl + 'で、とくにさかんな農業は？', a: f.a, d, why: FARM[f.a].s, wrong, th: 'plain', plate: f.a, zk: ['r', id, 'f'] }, rnd);
+  return mkFork({ k: 'farm', q: f.pl + 'で、とくにさかんな農業は？', a: f.a, d, why: FARM[f.a].s, wrong, th: 'plain', plate: f.a, zk: ['r', id, 'f'], h: FARM[f.a].h }, rnd);
 };
 const fanFork = (rnd, which) => which === 'use'
   ? mkFork({ k: 'land', q: '扇状地で多く見られる土地の使い方は？', a: '果樹園', d: ['水田'], why: '扇状地は水はけがよいので、果樹園が多いよ。',
-    wrong: { '水田': { t: '水田', s: '水はけがよい扇状地は、水をためる水田には向かないよ。水田が多いのは、平らで水を引きやすい所。' } }, th: 'fan', plate: '果樹園', zk: ['g', 'fan', 'u'] }, rnd)
-  : mkFork({ k: 'land', q: '川が山から平地に出る所に、土砂が扇の形につもった地形は？', a: '扇状地', d: ['三角州'], why: '扇状地は、山の出口にできる扇の形の土地。',
-    wrong: { '三角州': { t: '三角州', s: '三角州は、河口の近くに土砂がつもってできる地形だよ。' } }, th: 'fan', plate: '扇状地', zk: ['g', 'fan', 'a'] }, rnd);
-const deltaFork = (rnd, city) => mkFork({ k: 'land', q: (city ? city + 'が広がる、' : '') + '河口の近くに土砂がつもってできた地形は？', a: '三角州', d: ['扇状地'], why: '三角州は、川が運んだ土砂が河口の近くにつもってできる。',
-  wrong: { '扇状地': { t: '扇状地', s: '扇状地は、川が山から平地に出る所にできる地形だよ。' } }, th: 'city', plate: '三角州', zk: ['g', 'delta', 'a'] }, rnd);
+    wrong: { '水田': { t: '水田', s: '水はけがよい扇状地は、水をためる水田には向かないよ。水田が多いのは、平らで水を引きやすい所。' } }, th: 'fan', plate: '果樹園', zk: ['g', 'fan', 'u'], h: '扇状地は、水はけがよい土地だよ。' }, rnd)
+  : mkFork({ k: 'land', q: '川が山から平地に出る所にできる、扇の形の地形は？', a: '扇状地', d: ['三角州'], why: '扇状地は、山の出口に土砂がつもってできる扇の形の土地。',
+    wrong: { '三角州': { t: '三角州', s: '三角州は、河口の近くに土砂がつもってできる地形だよ。' } }, th: 'fan', plate: '扇状地', zk: ['g', 'fan', 'a'], h: '山の出口か、河口か。できる場所で、名前がちがうよ。' }, rnd);
+const deltaFork = (rnd, city) => mkFork({ k: 'land', q: city ? city + 'が広がる、河口の地形は？' : '河口に土砂がつもってできた地形は？', a: '三角州', d: ['扇状地'], why: '三角州は、川が運んだ土砂が河口の近くにつもってできる。',
+  wrong: { '扇状地': { t: '扇状地', s: '扇状地は、川が山から平地に出る所にできる地形だよ。' } }, th: 'city', plate: '三角州', zk: ['g', 'delta', 'a'], h: '山の出口か、河口か。できる場所で、名前がちがうよ。' }, rnd);
 
 /* ---------- 段階3：河口と海 ---------- */
 const cityFork = (id, rnd) => {
@@ -21975,7 +22002,7 @@ const cityFork = (id, rnd) => {
   const cands = Object.keys(m).filter(v => v !== R.city).map(v => ({ v, rank: near.indexOf(RIV[m[v][0]].rg) < 0 ? 9 : near.indexOf(RIV[m[v][0]].rg) }));
   const d = pickD(cands, 2, rnd);
   const wrong = {}; for (const v of d) wrong[v] = { t: RIV[m[v][0]].n, s: v + 'は' + listJ(m[v].map(k => RIV[k].n)) + 'の河口の都市だよ。', r: m[v][0] };
-  return mkFork({ k: 'city', q: '河口にある都市は？', a: R.city, d, why: R.n + 'は' + R.city + 'で海にそそぐよ。', wrong, th: 'city', plate: R.city, zk: ['r', id, 'c'] }, rnd);
+  return mkFork({ k: 'city', q: '河口にある都市は？', a: R.city, d, why: R.n + 'は' + R.city + 'で海にそそぐよ。', wrong, th: 'city', plate: R.city, zk: ['r', id, 'c'], h: '河口は、川が海に出る所。地図で川の終わりを見よう。', hm: 1 }, rnd);
 };
 const riversWithSea = s => RKEYS.filter(k => RIV[k].sea === s);
 const seaFork = (id, rnd) => {
@@ -21983,7 +22010,7 @@ const seaFork = (id, rnd) => {
   const cands = (SEA_OK[R.sea] || []).filter(s => riversWithSea(s).length).map((s, i) => ({ v: s, rank: i < 2 ? 0 : 1 }));
   const d = pickD(cands, 2, rnd);
   const wrong = {}; for (const s of d) { const rs = riversWithSea(s); wrong[s] = { t: RIV[rs[0]].n, s: s + 'にそそぐのは' + listJ(rs.map(k => RIV[k].n)) + 'だよ。', r: rs[0] }; }
-  return mkFork({ k: 'sea', q: 'この川がそそぐ海は？', a: R.sea, d, why: R.n + 'は' + R.sea + 'にそそぐよ。', wrong, th: 'sea', plate: R.sea, zk: ['r', id, 's'] }, rnd);
+  return mkFork({ k: 'sea', q: 'この川がそそぐ海は？', a: R.sea, d, why: R.n + 'は' + R.sea + 'にそそぐよ。', wrong, th: 'sea', plate: R.sea, zk: ['r', id, 's'], h: '地図で、川が海に出る所を見よう。', hm: 1 }, rnd);
 };
 
 /* ---------- 段階4：湖 ---------- */
@@ -21996,28 +22023,28 @@ const lakePrefFork = (id, rnd) => {
   const cands = all.filter(p => !L.p.includes(p)).map(p => ({ v: p, rank: near.indexOf(PREF_RG[p]) < 0 ? 9 : near.indexOf(PREF_RG[p]) }));
   const d = pickD(cands, 2, rnd);
   const wrong = {}; for (const p of d) { const ls = lakesWithPref(p).filter(k => k !== id); wrong[p] = { t: LAK[ls[0]].n, s: p + 'にあるのは' + listJ(ls.map(k => LAK[k].n)) + 'だよ。', l: ls[0] }; }
-  return mkFork({ k: 'lpref', q: L.p.length > 1 ? 'この湖がある県のひとつは？' : 'この湖がある都道府県は？', a, d, why: L.n + 'は' + L.p.join('と') + (L.p.length > 1 ? 'の県境にあるよ。' : 'にあるよ。'), wrong, th: 'lake', plate: L.p.join('・'), zk: ['l', id, 'p'] }, rnd);
+  return mkFork({ k: 'lpref', q: L.p.length > 1 ? 'この湖がある県のひとつは？' : 'この湖がある都道府県は？', a, d, why: L.n + 'は' + L.p.join('と') + (L.p.length > 1 ? 'の県境にあるよ。' : 'にあるよ。'), wrong, th: 'lake', plate: L.p.join('・'), zk: ['l', id, 'p'], h: '地図で、湖の場所を見よう。', hm: 1 }, rnd);
 };
 // 都道府県を問わない湖（奥多摩湖）は、つくったダムを問う
 const lakeDamFork = (id, rnd) => {
   const L = LAK[id];
   return mkFork({ k: 'ldam', q: 'この湖をつくったダムは？', a: L.dam, d: ['黒部ダム', '早明浦ダム'], why: L.dam + 'は東京都の奥多摩町。多摩川をせき止めて、この湖をつくった。',
     wrong: { '黒部ダム': { t: '黒部ダム', s: '黒部ダムは、富山県の黒部川のダム。', r: 'kurobe' }, '早明浦ダム': { t: '早明浦ダム', s: '早明浦ダムは、高知県の吉野川のダム。', r: 'yoshino' } },
-    th: 'lake', plate: L.dam, zk: ['l', id, 'd'] }, rnd);
+    th: 'lake', plate: L.dam, zk: ['l', id, 'd'], h: 'この湖は、東京都の奥多摩町にあるよ。' }, rnd);
 };
 const lakesWithOrig = o => LKEYS.filter(k => LAK[k].o === o);
 const origFork = (id, rnd) => {
   const L = LAK[id];
   const d = pickD(Object.keys(ORIG).filter(o => o !== L.o && lakesWithOrig(o).length).map(o => ({ v: o, rank: 0 })), 2, rnd);
   const wrong = {}; for (const o of d) { const ls = lakesWithOrig(o); wrong[o] = { t: o, s: o + 'は、' + ORIG[o].replace(/。$/, '') + '（' + listJ(ls.map(k => LAK[k].n)) + '）。', l: ls[0] }; }
-  return mkFork({ k: 'orig', q: 'この湖のでき方は？', a: L.o, d, why: L.n + 'は' + L.o + '。' + ORIG[L.o], wrong, th: 'lake', plate: L.o, zk: ['l', id, 'o'], orig: L.o }, rnd);
+  return mkFork({ k: 'orig', q: 'この湖のでき方は？', a: L.o, d, why: L.n + 'は' + L.o + '。' + ORIG[L.o], wrong, th: 'lake', plate: L.o, zk: ['l', id, 'o'], orig: L.o, h: '湖のまわりの絵を、よく見よう。' }, rnd);
 };
 const FOOD = { 'しじみ': 'shinji', 'うなぎ': 'hamana', 'ホタテ': 'saroma' };
 const foodFork = (id, rnd) => {
   const L = LAK[id];
   const d = Object.keys(FOOD).filter(f => f !== L.food);
   const wrong = {}; for (const f of d) { const k = FOOD[f]; wrong[f] = { t: LAK[k].n, s: f + (f === 'しじみ' ? 'がよくとれるのは' : 'の養殖で知られるのは') + LAK[k].n + 'だよ。', l: k }; }
-  return mkFork({ k: 'food', q: L.food === 'しじみ' ? 'この湖でよくとれる貝は？' : 'この湖で養殖がさかんなものは？', a: L.food, d, why: L.x, wrong, th: 'lake', plate: L.food, zk: ['l', id, 'f'] }, rnd);
+  return mkFork({ k: 'food', q: L.food === 'しじみ' ? 'この湖でよくとれる貝は？' : 'この湖で養殖がさかんなものは？', a: L.food, d, why: L.x, wrong, th: 'lake', plate: L.food, zk: ['l', id, 'f'], h: '地図で、湖の場所を見よう。', hm: 1 }, rnd);
 };
 const rankFork = (id, rnd) => {
   const L = LAK[id];
@@ -22025,65 +22052,65 @@ const rankFork = (id, rnd) => {
   const d = Object.keys(byRk).map(Number).filter(r => r !== L.rk).slice(0, 3).map(r => r + '番目');
   const dd = pickD(d.map(v => ({ v, rank: 0 })), 2, rnd);
   const wrong = {}; for (const v of dd) { const k = byRk[parseInt(v, 10)]; wrong[v] = { t: LAK[k].n, s: '面積が' + v + 'に大きいのは' + LAK[k].n + '（' + LAK[k].p.join('・') + '）だよ。', l: k }; }
-  return mkFork({ k: 'rank', q: 'この湖の面積は、日本で何番目？', a: L.rk + '番目', d: dd, why: L.x, wrong, th: 'lake', plate: '面積' + L.rk + '位', zk: ['l', id, 'r'] }, rnd);
+  return mkFork({ k: 'rank', q: 'この湖の面積は、日本で何番目？', a: L.rk + '番目', d: dd, why: L.x, wrong, th: 'lake', plate: '面積' + L.rk + '位', zk: ['l', id, 'r'], h: L.rk === 1 ? '地図で、この湖の大きさを見よう。' : '日本でいちばん大きい湖は、琵琶湖だよ。', hm: L.rk === 1 ? 1 : 0 }, rnd);
 };
 
 /* ---------- 段階5：おさらい（まちがえやすい形。問題はすべて自作） ---------- */
 const WR = (t, s, r, l, p) => ({ t, s, r, l, p });
 const BANK = [
   { c: 'shimanto', f: [
-    { q: '高知県を流れ、「最後の清流」とよばれる川は？', a: '四万十川', d: ['吉野川', '球磨川'], why: '四万十川は、高知県だけを流れる「最後の清流」。', show: { r: 'shimanto' },
+    { q: '高知県を流れ、「最後の清流」とよばれる川は？', h: '高知県だけを流れて、太平洋に出る川だよ。', a: '四万十川', d: ['吉野川', '球磨川'], why: '四万十川は、高知県だけを流れる「最後の清流」。', show: { r: 'shimanto' },
       wrong: { '吉野川': WR('吉野川', '吉野川は、高知県から徳島県へ流れる「四国三郎」。', 'yoshino'), '球磨川': WR('球磨川', '球磨川は、熊本県を流れる急流。', 'kuma') } },
-    { q: '高知県から徳島県へ流れ、別名を「四国三郎」という川は？', a: '吉野川', d: ['四万十川', '太田川'], why: '吉野川は、高知県から徳島県へ流れる。四万十川は高知県だけを流れる。', show: { r: 'yoshino' },
+    { q: '別名を「四国三郎」という川は？', h: '高知県から徳島県へ流れる川だよ。', a: '吉野川', d: ['四万十川', '太田川'], why: '吉野川は、高知県から徳島県へ流れる。四万十川は高知県だけを流れる。', show: { r: 'yoshino' },
       wrong: { '四万十川': WR('四万十川', '四万十川は、高知県だけを流れる「最後の清流」。', 'shimanto'), '太田川': WR('太田川', '太田川は、広島県の川。', 'ota') } }] },
   { c: 'ota', f: [
-    { q: '河口の三角州の上に広島市が広がる川は？', a: '太田川', d: ['淀川', '吉野川'], why: '広島市は、太田川の三角州の上の都市。', show: { r: 'ota' },
+    { q: '河口の三角州の上に広島市が広がる川は？', h: '広島県を流れる川をえらぼう。', a: '太田川', d: ['淀川', '吉野川'], why: '広島市は、太田川の三角州の上の都市。', show: { r: 'ota' },
       wrong: { '淀川': WR('淀川', '淀川は、琵琶湖から大阪湾へ流れる川。', 'yodo'), '吉野川': WR('吉野川', '吉野川は、徳島市で紀伊水道にそそぐ川。', 'yoshino') } },
-    { q: '原爆ドームがある都市を流れる川は？', a: '太田川', d: ['紀の川', '淀川'], why: '原爆ドームは広島市。広島市を流れるのは太田川。', show: { r: 'ota' },
+    { q: '原爆ドームがある都市を流れる川は？', h: '原爆ドームは、広島市にあるよ。', a: '太田川', d: ['紀の川', '淀川'], why: '原爆ドームは広島市。広島市を流れるのは太田川。', show: { r: 'ota' },
       wrong: { '紀の川': WR('紀の川', '紀の川は、和歌山市で海にそそぐ川。', 'kino'), '淀川': WR('淀川', '淀川は、大阪市を流れる川。', 'yodo') } }] },
   { c: 'yodo', f: [
-    { q: '琵琶湖から流れ出し、大阪湾にそそぐ川は？', a: '淀川', d: ['紀の川', '太田川'], why: '淀川は、琵琶湖から瀬田川・宇治川と名前を変えて大阪湾へ。', show: { r: 'yodo' },
+    { q: '琵琶湖から流れ出し、大阪湾にそそぐ川は？', h: '琵琶湖は滋賀県、大阪湾は大阪府だよ。', a: '淀川', d: ['紀の川', '太田川'], why: '淀川は、琵琶湖から瀬田川・宇治川と名前を変えて大阪湾へ。', show: { r: 'yodo' },
       wrong: { '紀の川': WR('紀の川', '紀の川は、奈良県から和歌山県へ流れ、紀伊水道にそそぐ。', 'kino'), '太田川': WR('太田川', '太田川は、広島県の川。', 'ota') } }] },
   { c: 'ishikariP', f: [
-    { q: '北海道で、とくに稲作がさかんな平野は？', a: '石狩平野', d: ['十勝平野', '根釧台地'], why: '石狩平野は、北海道の米どころ。', show: { r: 'ishikari' },
+    { q: '北海道で、とくに稲作がさかんな平野は？', h: '十勝平野は畑作、根釧台地は酪農で知られるよ。', a: '石狩平野', d: ['十勝平野', '根釧台地'], why: '石狩平野は、北海道の米どころ。', show: { r: 'ishikari' },
       wrong: { '十勝平野': WR('十勝平野', '十勝平野は、畑作がさかん。', 'tokachi'), '根釧台地': WR('根釧台地', '根釧台地は、乳牛を育てる酪農がさかん。') } }] },
   { c: 'kasumi', f: [
-    { q: '面積が日本で2番目に大きい湖は？', a: '霞ヶ浦', d: ['中禅寺湖', '猪苗代湖'], why: '霞ヶ浦は茨城県。面積は琵琶湖のつぎ。', show: { l: 'kasumi' },
+    { q: '面積が日本で2番目に大きい湖は？', h: '1番目は琵琶湖。2番目は茨城県にある湖だよ。', a: '霞ヶ浦', d: ['中禅寺湖', '猪苗代湖'], why: '霞ヶ浦は茨城県。面積は琵琶湖のつぎ。', show: { l: 'kasumi' },
       wrong: { '中禅寺湖': WR('中禅寺湖', '中禅寺湖は、栃木県の日光にある湖。男体山のふん火でできた。', null, 'chuzenji'), '猪苗代湖': WR('猪苗代湖', '猪苗代湖は、福島県。面積は4番目。', null, 'inawashiro') } },
-    { q: '日光にある、男体山のふん火でせき止められてできた湖は？', a: '中禅寺湖', d: ['霞ヶ浦', '諏訪湖'], why: '中禅寺湖は栃木県の日光。せき止め湖。', show: { l: 'chuzenji' },
+    { q: '男体山のふん火でせき止められてできた湖は？', h: '男体山は、栃木県の日光にある山だよ。', a: '中禅寺湖', d: ['霞ヶ浦', '諏訪湖'], why: '中禅寺湖は栃木県の日光。せき止め湖。', show: { l: 'chuzenji' },
       wrong: { '霞ヶ浦': WR('霞ヶ浦', '霞ヶ浦は、茨城県の海跡湖。面積は日本で2番目。', null, 'kasumi'), '諏訪湖': WR('諏訪湖', '諏訪湖は、長野県の断層湖。', null, 'suwa') } }] },
   { c: 'kantaku', f: [
-    { q: '海や湖の水をぬいて陸地にし、農地をつくることを何という？', a: '干拓', d: ['うめ立て', '開墾'], why: '秋田県の八郎潟は、干拓されて大潟村になった。', show: { p: [140.0, 39.98] },
+    { q: '海や湖の水をぬいて農地にすることを何という？', h: '「水をほす」の「ほす」の字が入ることばだよ。', a: '干拓', d: ['うめ立て', '開墾'], why: '秋田県の八郎潟は、干拓されて大潟村になった。', show: { p: [140.0, 39.98] },
       wrong: { 'うめ立て': WR('うめ立て', 'うめ立ては、土や砂を運び入れて陸地をつくること。'), '開墾': WR('開墾', '開墾は、あれ地や林を切り開いて畑などにすること。') } },
-    { q: '八郎潟を干拓してできた大潟村がある県は？', a: '秋田県', d: ['青森県', '山形県'], why: '八郎潟は秋田県。干拓して大潟村ができた。', show: { p: [140.0, 39.98] },
+    { q: '八郎潟を干拓してできた大潟村がある県は？', h: '八郎潟は、男鹿半島のつけ根にあるよ。', a: '秋田県', d: ['青森県', '山形県'], why: '八郎潟は秋田県。干拓して大潟村ができた。', show: { p: [140.0, 39.98] },
       wrong: { '青森県': WR('青森県', '青森県には十和田湖がある（秋田県との県境）。', null, 'towada'), '山形県': WR('最上川', '山形県を流れるのは最上川。', 'mogami') } }] },
   { c: 'okochi', f: [
-    { q: '多摩川の上流にあり、東京都に水を送るダムは？', a: '小河内ダム', d: ['黒部ダム', '早明浦ダム'], why: '小河内ダムでせき止めてできた湖が奥多摩湖。', show: { r: 'tama' },
+    { q: '多摩川の上流にあり、東京都に水を送るダムは？', h: '多摩川の上流は、東京都の奥多摩町だよ。', a: '小河内ダム', d: ['黒部ダム', '早明浦ダム'], why: '小河内ダムでせき止めてできた湖が奥多摩湖。', show: { r: 'tama' },
       wrong: { '黒部ダム': WR('黒部ダム', '黒部ダムは、富山県の黒部川のダム。', 'kurobe'), '早明浦ダム': WR('早明浦ダム', '早明浦ダムは、高知県の吉野川のダム。', 'yoshino') } },
-    { q: '水をたくわえるために守られている森を何という？', a: '水源林', d: ['防風林', '魚つき林'], why: '多摩川の上流の森は、東京都の水源林として守られている。', show: { r: 'tama' },
+    { q: '水をたくわえるために守られている森を何という？', h: '水のみなもとを守る森だよ。', a: '水源林', d: ['防風林', '魚つき林'], why: '多摩川の上流の森は、東京都の水源林として守られている。', show: { r: 'tama' },
       wrong: { '防風林': WR('防風林', '防風林は、強い風をふせぐための林。'), '魚つき林': WR('魚つき林', '魚つき林は、魚が集まるように守る海べの林。') } }] },
   { c: 'fuji', f: [
-    { q: '山梨県から静岡県へ流れ、駿河湾にそそぐ日本三大急流は？', a: '富士川', d: ['天竜川', '木曽川'], why: '富士川は、最上川・球磨川とならぶ日本三大急流。', show: { r: 'fuji' },
+    { q: '山梨県から静岡県へ流れる、日本三大急流は？', h: '日本三大急流は、最上川・球磨川と、もう1つ。', a: '富士川', d: ['天竜川', '木曽川'], why: '富士川は、最上川・球磨川とならぶ日本三大急流。', show: { r: 'fuji' },
       wrong: { '天竜川': WR('天竜川', '天竜川は、長野県の諏訪湖から流れ出し、太平洋（遠州灘）へ。', 'tenryu'), '木曽川': WR('木曽川', '木曽川は、長野県・岐阜県をとおって伊勢湾へ。', 'kiso') } }] },
   { c: 'ishikariU', f: [
-    { q: '石狩川の上流にある、旭川市がある盆地は？', a: '上川盆地', d: ['会津盆地', '北上盆地'], why: '石狩川は、上流で上川盆地、下流で石狩平野をとおる。', show: { r: 'ishikari' },
+    { q: '石狩川の上流にある、旭川市がある盆地は？', h: '旭川市は北海道。北海道の盆地をえらぼう。', a: '上川盆地', d: ['会津盆地', '北上盆地'], why: '石狩川は、上流で上川盆地、下流で石狩平野をとおる。', show: { r: 'ishikari' },
       wrong: { '会津盆地': WR('阿賀野川', '会津盆地は福島県。阿賀川（阿賀野川）がとおる。', 'agano'), '北上盆地': WR('北上川', '北上盆地は岩手県。北上川がとおる。', 'kitakami') } },
-    { q: '石狩川の流域にある都市は？', a: '札幌市', d: ['帯広市', '函館市'], why: '札幌市を流れる豊平川は、石狩川に合流する。', show: { r: 'ishikari' },
+    { q: '石狩川の流域にある都市は？', h: '石狩川は、北海道の西の石狩湾にそそぐよ。', a: '札幌市', d: ['帯広市', '函館市'], why: '札幌市を流れる豊平川は、石狩川に合流する。', show: { r: 'ishikari' },
       wrong: { '帯広市': WR('十勝川', '帯広市は十勝平野。十勝川の流域だよ。', 'tokachi'), '函館市': WR('函館市', '函館市は、北海道の南のはし。石狩川の流域ではないよ。', null, null, [140.73, 41.77]) } }] },
   { c: 'fan', f: [
-    { q: '川が山から平地に出る所に、土砂が扇の形につもった地形は？', a: '扇状地', d: ['三角州'], why: '扇状地は水はけがよく、果樹園が多い。', th: 'fan',
+    { q: '川が山から平地に出る所にできる、扇の形の地形は？', h: '山の出口か、河口か。できる場所で、名前がちがうよ。', a: '扇状地', d: ['三角州'], why: '扇状地は、土砂がつもってできる。水はけがよく、果樹園が多い。', th: 'fan',
       wrong: { '三角州': WR('三角州', '三角州は、河口の近くに土砂がつもってできる地形。') } },
-    { q: '扇状地で多く見られる土地の使い方は？', a: '果樹園', d: ['水田'], why: '扇状地は水はけがよいので、果樹園が多い。', th: 'fan',
+    { q: '扇状地で多く見られる土地の使い方は？', h: '扇状地は、水はけがよい土地だよ。', a: '果樹園', d: ['水田'], why: '扇状地は水はけがよいので、果樹園が多い。', th: 'fan',
       wrong: { '水田': WR('水田', '水はけがよい扇状地は、水をためる水田には向かないよ。') } }] },
   { c: 'nick', f: [
-    { q: '別名を「坂東太郎」という川は？', a: '利根川', d: ['筑後川', '吉野川'], why: '坂東太郎＝利根川、筑紫次郎＝筑後川、四国三郎＝吉野川。', show: { r: 'tone' },
+    { q: '別名を「坂東太郎」という川は？', h: '「坂東」は、関東地方の昔のよび名だよ。', a: '利根川', d: ['筑後川', '吉野川'], why: '坂東太郎＝利根川、筑紫次郎＝筑後川、四国三郎＝吉野川。', show: { r: 'tone' },
       wrong: { '筑後川': WR('筑後川', '筑後川の別名は「筑紫次郎」。', 'chikugo'), '吉野川': WR('吉野川', '吉野川の別名は「四国三郎」。', 'yoshino') } },
-    { q: '別名に「太郎」がつき、長さも日本で3位までに入る川は？', a: '利根川', d: ['信濃川', '石狩川'], why: '利根川は「坂東太郎」。長さは信濃川についで2番目。', show: { r: 'tone' },
+    { q: '別名に「太郎」がつく川は？', h: '流域の広さが日本一の川だよ。', a: '利根川', d: ['信濃川', '石狩川'], why: '利根川は「坂東太郎」。長さは信濃川についで2番目。', show: { r: 'tone' },
       wrong: { '信濃川': WR('信濃川', '信濃川は長さ日本一。でも別名に「太郎」はつかないよ。', 'shinano'), '石狩川': WR('石狩川', '石狩川は長さ3番目。でも別名に「太郎」はつかないよ。', 'ishikari') } },
-    { q: '別名を「筑紫次郎」という川は？', a: '筑後川', d: ['利根川', '吉野川'], why: '筑紫次郎＝筑後川。筑紫平野を流れて有明海へ。', show: { r: 'chikugo' },
+    { q: '別名を「筑紫次郎」という川は？', h: '「筑紫」は、九州の昔のよび名だよ。', a: '筑後川', d: ['利根川', '吉野川'], why: '筑紫次郎＝筑後川。筑紫平野を流れて有明海へ。', show: { r: 'chikugo' },
       wrong: { '利根川': WR('利根川', '利根川の別名は「坂東太郎」。', 'tone'), '吉野川': WR('吉野川', '吉野川の別名は「四国三郎」。', 'yoshino') } }] },
   { c: 'kumamoto', f: [
-    { q: '日本三大急流が流れ、下流の平野で畳表の原料のいぐさを育てる県は？', a: '熊本県', d: ['山形県', '静岡県'], why: '熊本県の球磨川。下流の八代平野でいぐさを育てる。', show: { r: 'kuma' },
+    { q: '日本三大急流が流れ、いぐさを育てる県は？', h: 'いぐさは、八代平野でたくさん育てているよ。', a: '熊本県', d: ['山形県', '静岡県'], why: '熊本県の球磨川。下流の八代平野で、畳表の原料のいぐさを育てる。', show: { r: 'kuma' },
       wrong: { '山形県': WR('最上川', '山形県を流れる三大急流は最上川。', 'mogami'), '静岡県': WR('富士川', '静岡県を流れる三大急流は富士川。', 'fuji') } }] }
 ];
 const KANJI = [
@@ -22091,7 +22118,7 @@ const KANJI = [
   { c: 'k_kuma', q: '熊本県の急流「くま川」を漢字で書くと？', a: '球磨川', d: ['熊川', '球馬川'], why: '球磨川（くまがわ）。「球」に「磨」と書くよ。', show: { r: 'kuma' } },
   { c: 'k_shinji', q: '島根県の「しんじ湖」を漢字で書くと？', a: '宍道湖', d: ['神事湖', '信治湖'], why: '宍道湖（しんじこ）。「宍」はめずらしい字。', show: { l: 'shinji' } },
   { c: 'k_tsukushi', q: '筑後川の下流の「つくし平野」を漢字で書くと？', a: '筑紫平野', d: ['土筆平野', '筑志平野'], why: '筑紫平野（つくしへいや）。筑後川の「筑」に、むらさきの「紫」。', show: { r: 'chikugo' } },
-  { c: 'k_ogata', q: '八郎潟を干拓してできた「おおがた村」を漢字で書くと？', a: '大潟村', d: ['大方村', '大形村'], why: '大潟村（おおがたむら）。八郎潟の「潟」を使うよ。', show: { p: [140.0, 39.98] } },
+  { c: 'k_ogata', q: '八郎潟の干拓地「おおがた村」を漢字で書くと？', a: '大潟村', d: ['大方村', '大形村'], why: '大潟村（おおがたむら）。八郎潟の「潟」を使うよ。', show: { p: [140.0, 39.98] } },
   { c: 'k_yodo', q: '琵琶湖から流れ出す「よど川」を漢字で書くと？', a: '淀川', d: ['与戸川', '夜土川'], why: '淀川（よどがわ）。さんずいの「淀」。', show: { r: 'yodo' } }
 ];
 const kanjiWrong = k => { const w = {}; for (const v of k.d) w[v] = { t: '字がちがうよ', s: '「' + v + '」ではないよ。正しくは' + k.why, kanji: true }; return w; };
@@ -22175,9 +22202,9 @@ const buildStage = (no, rnd, mem) => {
   const fs = [];
   for (const g of order.slice(0, 6)) {
     const f = g.f[Math.floor(rnd() * g.f.length)];
-    fs.push(mkFork({ k: 'mix', c: g.c, q: f.q, a: f.a, d: f.d, why: f.why, wrong: f.wrong, th: f.th || ['mount', 'basin', 'plain', 'city'][fs.length % 4], plate: f.a, show: f.show || null }, rnd));
+    fs.push(mkFork({ k: 'mix', c: g.c, q: f.q, a: f.a, d: f.d, why: f.why, wrong: f.wrong, th: f.th || ['mount', 'basin', 'plain', 'city'][fs.length % 4], plate: f.a, show: f.show || null, h: f.h }, rnd));
   }
-  for (const k of kOrder.slice(0, 2)) fs.splice(2 + fs.length % 3, 0, mkFork({ k: 'kanji', c: k.c, q: k.q, a: k.a, d: k.d, why: k.why, wrong: kanjiWrong(k), th: 'plain', plate: k.a, show: k.show }, rnd));
+  for (const k of kOrder.slice(0, 2)) fs.splice(2 + fs.length % 3, 0, mkFork({ k: 'kanji', c: k.c, q: k.q, a: k.a, d: k.d, why: k.why, wrong: kanjiWrong(k), th: 'plain', plate: k.a, show: k.show, h: '1字ずつ、見たことのある字か、たしかめよう。' }, rnd));
   return [
     { kind: 'mix', id: 'mix1', title: 'おさらいの川・前半', yomi: '', forks: fs.slice(0, 4), map: null },
     { kind: 'mix', id: 'mix2', title: 'おさらいの川・後半', yomi: '', forks: fs.slice(4), map: null }
@@ -22195,12 +22222,14 @@ const darkK = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: d
 const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 const FISH_SVG = '<svg viewBox="0 0 26 18" aria-hidden="true"><path d="M2 9c4-6 12-7 17-2l5-4v12l-5-4c-5 5-13 4-17-2z" fill="#ffb347"/><circle cx="7.5" cy="8" r="1.6" fill="#3a2410"/></svg>';
+// 見本の指（半透明で重ねる）。指先は左から23・上から2のところ
+const FINGER_SVG = '<svg viewBox="0 0 48 72"><rect x="13" y="2" width="20" height="48" rx="10" fill="#fff" stroke="rgba(20,30,50,.6)" stroke-width="2"/><rect x="4" y="36" width="40" height="34" rx="14" fill="#fff" stroke="rgba(20,30,50,.6)" stroke-width="2"/><rect x="14" y="30" width="18" height="14" fill="#fff"/></svg>';
 
 /* ---------- 記録（tangocho-kawa-v1 だけ） ---------- */
 const loadK = () => {
   let o = null;
   try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
-  const d = { v: 1, open: 1, best: {}, zk: {}, fish: 0, seen: {}, recent: [] };
+  const d = { v: 1, open: 1, best: {}, zk: {}, fish: 0, seen: {}, recent: [], tut: 0 };
   if (!o || typeof o !== 'object') return d;
   if (Number.isInteger(o.open) && o.open >= 1 && o.open <= 5) d.open = o.open;
   if (o.best && typeof o.best === 'object') for (const k of ['1', '2', '3', '4', '5']) { const b = o.best[k]; if (b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3) d.best[k] = { s: b.s, sec: typeof b.sec === 'number' && b.sec > 0 ? b.sec : null, n: Number.isInteger(b.n) ? b.n : 1 }; }
@@ -22208,9 +22237,11 @@ const loadK = () => {
   if (Number.isInteger(o.fish) && o.fish >= 0) d.fish = Math.min(o.fish, 999999);
   if (o.seen && typeof o.seen === 'object') for (const k of Object.keys(o.seen)) if (/^[a-zA-Z_]+$/.test(k) && Number.isInteger(o.seen[k])) d.seen[k] = o.seen[k];
   if (Array.isArray(o.recent)) d.recent = o.recent.filter(x => typeof x === 'string' && /^[a-z]+$/.test(x)).slice(-8);
+  if (o.tut === 1) d.tut = 1;   // 分かれ道の見本（札をタップ→「この流れへ！」）を見たか
   return d;
 };
 let SV = null;
+let touchedK = false;   // 立て札（か流れ）にさわったか。さわるまで札をゆっくり光らせる
 const saveK = () => { try { localStorage.setItem(KEY, JSON.stringify(SV)); } catch (e) {} };
 const zkHas = (t, id, key) => !!(SV.zk[t + ':' + id] || []).includes(key);
 const zkAdd = (t, id, key) => { const k = t + ':' + id; const a = SV.zk[k] || (SV.zk[k] = []); if (!a.includes(key)) { a.push(key); return true; } return false; };
@@ -22315,8 +22346,9 @@ const ensureView = () => {
     '<div class="kawaBar"><button class="kawaIc" id="kawaX" aria-label="もどる">×</button><button class="kawaDan" id="kawaDan" aria-label="段階をえらぶ">段階1</button><div class="kawaDots" id="kawaDots" aria-hidden="true"></div>' +
     '<div class="kawaFish" id="kawaFishC" role="img" aria-label="とったさかなの数：0">' + FISH_SVG + '<b id="kawaFishN">0</b></div><button class="kawaIc" id="kawaMu"></button></div>' +
     '<div class="kawaCard"><span class="kawaNo" id="kawaNo">川くだり</span><p class="kawaQ" id="kawaQ" aria-live="polite"></p></div>' +
-    '<div class="kawaStage" id="kawaStage"><canvas id="kawaCv" aria-hidden="true"></canvas><div id="kawaSigns"></div><div class="kawaCombo" id="kawaCombo" hidden></div><div class="kawaBan" id="kawaBan" hidden></div></div>' +
-    '<div class="kawaInfo"><p class="kawaMsg" id="kawaMsg" aria-live="polite"></p></div>' +
+    '<div class="kawaStage" id="kawaStage"><canvas id="kawaCv" aria-hidden="true"></canvas><div id="kawaSigns"></div><div class="kawaTip" id="kawaTip" aria-live="polite" hidden></div><button type="button" class="kawaSkip" id="kawaSkip" hidden>スキップ</button><div class="kawaCombo" id="kawaCombo" hidden></div><div class="kawaBan" id="kawaBan" hidden></div></div>' +
+    '<div class="kawaInfo"><p class="kawaMsg" id="kawaMsg" aria-live="polite"></p><div class="kawaAct" id="kawaAct" hidden><button type="button" class="kawaHintB" id="kawaHintB">ヒント</button><button type="button" class="kawaGo" id="kawaGo" disabled>答えの札をタップ</button></div></div>' +
+    '<div class="kawaFg" id="kawaFg" aria-hidden="true" hidden>' + FINGER_SVG + '</div>' +
     '<div class="kawaSh" id="kawaSh" hidden></div></div>';
   document.body.appendChild(view);
   cv = $k('kawaCv'); ctx = cv.getContext('2d');
@@ -22328,10 +22360,17 @@ const ensureView = () => {
   cv.addEventListener('pointermove', onMove);
   cv.addEventListener('pointerup', onUp);
   cv.addEventListener('pointercancel', onUp);
-  $k('kawaSigns').addEventListener('click', e => { const b = e.target.closest('[data-lane]'); if (b && !b.disabled) commit(+b.dataset.lane, true); });
+  // 立て札：1回目でえらぶ（光る・舟が入口で待つ）。同じ札をもう一度か「この流れへ！」で決まる
+  $k('kawaSigns').addEventListener('click', e => { const b = e.target.closest('[data-lane]'); if (b && !b.disabled) onLaneTap(+b.dataset.lane); });
+  $k('kawaGo').addEventListener('click', () => { if (!C) return; if (C.state === 'tut') { endTut(); return; } if (C.state === 'choose' && C.sel >= 0 && !justEndedTut()) commit(C.sel); });
+  $k('kawaHintB').addEventListener('click', () => useHint());
+  $k('kawaSkip').addEventListener('click', () => endTut());
+  // 見本のあいだにどこかをさわったら、見本はおしまい（そのタップでは、えらばない）
+  view.addEventListener('pointerdown', e => { if (C && C.state === 'tut' && !e.target.closest('.kawaBar')) endTut(); }, true);
   $k('kawaBan').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { banGo(); return; } if (C && (C.state === 'wrong' || C.state === 'intro')) banGo(); });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!view.hidden) resize(); }).observe($k('kawaStage'));
   $k('kawaSh').addEventListener('click', onSheet);
-  window.addEventListener('resize', () => { if (!view.hidden) resize(); });
+  window.addEventListener('resize', () => { if (!view.hidden) { fitInfo(); resize(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopLoop(); else if (view && !view.hidden) startLoop(); });
   document.addEventListener('keydown', e => { if (!view || view.hidden) return; if (e.key === 'Escape') { e.preventDefault(); closeK(); } });
 };
@@ -22346,11 +22385,45 @@ const resize = () => {
 };
 const setQ = (no, q, pop) => {
   $k('kawaNo').innerHTML = no;
-  const el = $k('kawaQ'); el.textContent = q || ''; el.classList.toggle('kawaLong', (q || '').length > 26);
+  const el = $k('kawaQ'); el.textContent = q || '';
   if (pop && !reducedK()) { el.classList.remove('kawaPop'); void el.offsetWidth; el.classList.add('kawaPop'); }
 };
-const setMsg = (h, hint) => { const m = $k('kawaMsg'); m.innerHTML = h || ''; m.classList.toggle('kawaHint', !!hint); };
-const setFish = bump => { $k('kawaFishN').textContent = S ? S.fish : 0; $k('kawaFishC').setAttribute('aria-label', 'とったさかなの数：' + (S ? S.fish : 0)); if (bump) { const f = $k('kawaFishC'); f.classList.remove('kawaBump'); void f.offsetWidth; f.classList.add('kawaBump'); setTimeout(() => f.classList.remove('kawaBump'), 140); } };
+const setMsg = (h, hint) => { const m = $k('kawaMsg'); m.innerHTML = h || ''; m.classList.toggle('kawaHint', !!hint); if (h && m.offsetParent) growInfo(m.offsetHeight); };
+// 下の行の高さ：字は16pxのまま、その段階でいちばん長い説明が入る高さにする（遊ぶあいだに高さが変わらないよう、段階のはじめに決める）
+const infoEl = () => view.querySelector('.kawaInfo');
+const infoRoom = el => { const cs = getComputedStyle(el); return el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); };
+const growInfo = need => { const el = infoEl(), room = infoRoom(el); if (need > room + 0.5) el.style.height = Math.ceil(el.offsetHeight + need - room) + 'px'; };
+const fitInfo = () => {
+  const el = infoEl(); el.style.height = '';
+  if (!S) return;
+  const mz = document.createElement('p'); mz.className = 'kawaMsg'; mz.setAttribute('aria-hidden', 'true');
+  mz.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + (el.clientWidth - 4) + 'px';
+  el.appendChild(mz);
+  let need = 0;
+  const texts = ['舟を指で左右に動かすと、さかながとれるよ。'];
+  for (const c of S.courses) for (const f of c.forks) if (f.why) texts.push('<b>◯</b> ' + escK(f.why));
+  for (const t of texts) { mz.innerHTML = t; need = Math.max(need, mz.offsetHeight); }
+  mz.remove();
+  growInfo(need);
+};
+// 分かれ道でえらぶあいだだけ、下の行を「ヒント」と「この流れへ！」にする
+const setAct = () => {
+  const g = C && curG(), on = !!(g && C.signs.length && (C.state === 'choose' || C.state === 'tut'));
+  $k('kawaAct').hidden = !on; $k('kawaMsg').hidden = on;
+  $k('kawaCombo').hidden = on || !S || S.combo < 2;   // えらぶあいだは、問いに使わない「れんぞく」を出さない
+  if (!on) return;
+  const go = $k('kawaGo'), hb = $k('kawaHintB'), ready = C.sel >= 0;
+  go.disabled = !ready && C.state !== 'tut';
+  go.textContent = ready || C.state === 'tut' ? 'この流れへ！' : g.rev ? '光っている札をタップ' : '答えの札をタップ';
+  go.classList.toggle('kawaReady', ready);
+  hb.hidden = C.state === 'tut' || !!g.rev;
+  hb.textContent = g.hl ? 'ヒント' + (g.hl + 1) : 'ヒント';
+  hb.setAttribute('aria-label', g.hl ? 'つぎのヒント' : 'ヒント');
+};
+const showTip = (h, tut) => { const t = $k('kawaTip'); t.innerHTML = h; t.hidden = !h; t.classList.toggle('kawaTipT', !!tut); };
+const hideTip = () => showTip('');
+const setFish = bump => { $k('kawaFishN').textContent = S ? S.fish : 0; $k('kawaFishC').style.visibility = S && S.fish > 0 ? '' : 'hidden';   // 0のうちは出さない（問いに使わない数字を始めに見せない）
+  $k('kawaFishC').setAttribute('aria-label', 'とったさかなの数：' + (S ? S.fish : 0)); if (bump) { const f = $k('kawaFishC'); f.classList.remove('kawaBump'); void f.offsetWidth; f.classList.add('kawaBump'); setTimeout(() => f.classList.remove('kawaBump'), 140); } };
 const setDots = () => { const d = $k('kawaDots'); if (!S) { d.innerHTML = ''; return; } d.innerHTML = S.courses.map((c, i) => '<i class="' + (i < S.ci ? 'kawaDone' : i === S.ci ? 'kawaNow' : '') + '"></i>').join(''); };
 const showCombo = () => {
   const el = $k('kawaCombo');
@@ -22472,19 +22545,20 @@ const spawnThings = () => {
 const startCourse = i => {
   S.ci = i;
   const course = S.courses[i];
-  C = { course, L: null, ph: Math.random() * 6, state: 'intro', fi: 0, t: 0, boat: { x: W / 2, y: 0, vy: 0, tilt: 0, spin: 0, sc: 1 }, camY: 0, by: 0.5, drag: null, hot: -1, parts: [], plates: [], deco: [], fish: [], rocks: [], wrongT: 0, banT: 0, goalDone: false, signs: [], hint: !SV.best['1'] && S.no === 1 && i === 0, dropDone: false, damDone: false, speedMul: 1 };
+  C = { course, L: null, ph: Math.random() * 6, state: 'intro', fi: 0, t: 0, boat: { x: W / 2, y: 0, vy: 0, tilt: 0, spin: 0, sc: 1 }, camY: 0, by: 0.5, drag: null, parts: [], plates: [], deco: [], fish: [], rocks: [], wrongT: 0, banT: 0, goalDone: false, signs: [], sel: -1, queued: -1, selAt: 0, tutEnd: 0, dropDone: false, damDone: false, speedMul: 1 };
   C.L = layout(course);
   C.deco = decorate();
   const sp = spawnThings(); C.fish = sp.fish; C.rocks = sp.rocks;
   const s0 = C.L.segs[0];
   if (s0.t === 'lake0') { C.boat.y = s0.cy; C.dropDone = true; C.plates.push({ y: s0.cy + s0.ry * 0.4, text: s0.name + 'から出発', side: 1 }); }
-  else C.boat.y = s0.c0 - 0.06 * U;
+  else C.boat.y = Math.min(Math.max(s0.c0 - 0.06 * U, 50), s0.c1 - 0.02 * U);   // はじめの札のあいだ、舟の頭が画面の上で切れないように
   C.boat.x = W * cxAt(C.boat.y);
   C.camY = Math.max(0, C.boat.y - 0.4 * H);
   setDots(); clearSigns();
   const mystery = course.forks[0] && course.forks[0].k === 'who';
   setQ(course.kind === 'mix' ? 'おさらい' : mystery ? 'なぞの川' : escK(course.title) + '<small>' + escK(course.yomi) + '</small>', mystery ? '地図の赤い川を下ろう' : course.kind === 'lake' ? 'この湖をめぐろう' : course.kind === 'mix' ? 'まちがえやすい問題を、川を下りながら' : 'この川を、山から海まで下ろう');
-  setMsg(C.hint ? 'ゆびで舟を左右に動かせるよ。さかなをとりながら下ろう。' : '', true);
+  setMsg('', false);   // はじめの札のあいだは、することは「スタート」だけ
+  hideTip(); setAct();
   showIntro();
 };
 const showIntro = () => {
@@ -22492,14 +22566,24 @@ const showIntro = () => {
   const mystery = c.forks[0] && c.forks[0].k === 'who';
   const kind = c.kind === 'lake' ? 'つぎの湖' : c.kind === 'mix' ? 'おさらい' : 'つぎの川';
   const title = c.kind === 'mix' ? escK(c.title) : mystery ? 'なぞの川' : escK(c.title) + '<small>' + escK(c.yomi) + '</small>';
-  b.className = 'kawaBan'; b.hidden = false;
+  b.className = 'kawaBan kawaBanLow'; b.hidden = false;   // 下によせて、上で待っている舟が見えるように
   $k('kawaSigns').style.display = 'none';   // 札のうしろから立て札がのぞかないように
-  b.innerHTML = '<p class="kawaBk">' + kind + '（' + (S.ci + 1) + '／' + S.courses.length + '）</p><p class="kawaBt">' + title + '</p>' + (c.map ? '<canvas id="kawaBanCv"></canvas>' : '<p class="kawaBs">分かれ道の問いに答えながら、川を下ろう。地図は答えのあとに出るよ。</p>') + '<button class="kawaB" data-go="1">スタート</button>';
+  b.innerHTML = '<p class="kawaBk">' + kind + '（' + (S.ci + 1) + '／' + S.courses.length + '）</p><p class="kawaBt">' + title + '</p>' + (c.map ? '<canvas id="kawaBanCv"></canvas>' : '') + (S.ci === 0 || !c.map ? '<p class="kawaBs">ねこの舟で、海まで下ろう。分かれ道では、問いの答えの流れへ。</p>' : '') + '<button class="kawaB" data-go="1">スタート</button>';
+  fitBan(b);
   if (c.map) drawBanMap(c.map.r ? { r: c.map.r, wide: true } : { l: c.map.l, wide: true });
+};
+// 札が図に入りきらないとき：まず地図をしまう。それでも入らなければ、図の上まで使う（「スタート」「つぎへ」がいつも見えるように）
+const fitBan = b => {
+  b.classList.remove('kawaBanTight', 'kawaBanFull');
+  if (b.scrollHeight <= b.clientHeight + 1) return;
+  b.classList.add('kawaBanTight');
+  if (b.scrollHeight <= b.clientHeight + 1) return;
+  b.classList.add('kawaBanFull');
 };
 const drawBanMap = o => {
   const bc = $k('kawaBanCv'); if (!bc) return;
   const r = bc.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  if (!r.width || !r.height) return;   // せまい画面で地図をしまったとき
   bc.width = Math.round(r.width * d); bc.height = Math.round(r.height * d);
   const g = bc.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
   drawMap(g, 0, 0, r.width, r.height, o);
@@ -22507,50 +22591,116 @@ const drawBanMap = o => {
 const hideBan = () => { const b = $k('kawaBan'); if (b) { b.hidden = true; b.innerHTML = ''; } };
 const banGo = () => {
   if (!C) return;
-  if (C.state === 'intro') { hideBan(); $k('kawaSigns').style.display = ''; C.state = C.dropDone ? 'flow' : 'drop'; C.boat.vy = 0; ac(); return; }
+  if (C.state === 'intro') { hideBan(); $k('kawaSigns').style.display = ''; C.state = C.dropDone ? 'flow' : 'drop'; C.boat.vy = 0; ac(); setMsg(S.ci === 0 ? '舟を指で左右に動かすと、さかながとれるよ。' : '', true); return; }
   if (C.state === 'wrong') { hideBan(); $k('kawaSigns').style.display = ''; C.state = 'back'; C.backT = 0; C.backFrom = { x: C.boat.x, y: C.boat.y }; sfx('back'); return; }
   if (C.state === 'goal') { hideBan(); nextCourse(); }
+};
+
+/* ---------- 分かれ道の見本（初めての1回だけ・約3秒）：札をタップ→「この流れへ！」 ----------
+   札は「？」にして見せる（見本が答えを教えないように）。どこかをさわるか「スキップ」で、すぐ終わる。見たかは記録の tut に書く */
+const TUT_T = 3.2;
+const startTut = () => {
+  const g = curG();
+  C.state = 'tut'; C.tutT = 0; C.tutJ = g.k === 3 ? 1 : 0; C.sel = -1;
+  C.signs.forEach(b => { b.dataset.t = b.innerHTML; b.textContent = '？'; });
+  showTip('見本：札をタップ→「この流れへ！」', true);
+  $k('kawaSkip').hidden = false; $k('kawaFg').hidden = false;
+  setAct(); tutFx();
+};
+const endTut = () => {
+  if (!C || C.state !== 'tut') return;
+  C.state = 'choose'; C.sel = -1; C.tutEnd = performance.now();
+  C.signs.forEach(b => { if (b.dataset.t != null) { b.innerHTML = b.dataset.t; delete b.dataset.t; } });
+  $k('kawaSkip').hidden = true; $k('kawaFg').hidden = true; $k('kawaGo').classList.remove('kawaPress');
+  SV.tut = 1; saveK();
+  hideTip(); setAct();
+};
+const justEndedTut = () => !!(C && C.tutEnd && performance.now() - C.tutEnd < 450);   // 見本を終えたタップで、そのまま札をえらばない
+// 見本の指：札へ動いて押す（流れが光る）→「この流れへ！」へ動いて押す。動きを減らす設定では、動かさずに2か所を順に指す
+const tutFx = () => {
+  const T = C.tutT, fg = $k('kawaFg'), base = view.firstChild.getBoundingClientRect();
+  const r1 = C.signs[C.tutJ].getBoundingClientRect(), r2 = $k('kawaGo').getBoundingClientRect();
+  const p1 = { x: r1.left + r1.width / 2 - base.left, y: r1.top + r1.height * 0.55 - base.top };
+  const p2 = { x: r2.left + r2.width / 2 - base.left, y: r2.top + r2.height * 0.5 - base.top };
+  const red = reducedK();
+  let x, y, a = 1, press;
+  if (T < 1.4) { const e = red ? 1 : ss((T - 0.1) / 0.6); x = lerp(p1.x + 36, p1.x, e); y = lerp(p1.y + 80, p1.y, e); a = red ? 1 : clamp(T / 0.2, 0, 1); press = T > 0.75 && T < 1.05; }
+  else { const e = red ? 1 : ss((T - 1.4) / 0.6); x = lerp(p1.x, p2.x, e); y = lerp(p1.y, p2.y, e); a = T > TUT_T - 0.4 ? Math.max(0, (TUT_T - T) / 0.4) : 1; press = T > 2.1 && T < 2.45; }
+  const sel = T > 0.8 && T < 2.7 ? C.tutJ : -1;
+  if (sel !== C.sel) { C.sel = sel; setAct(); }
+  $k('kawaGo').classList.toggle('kawaPress', press && T > 2);
+  fg.style.opacity = a;
+  fg.style.transform = 'translate(' + Math.round(x - 23) + 'px,' + Math.round(y - 2) + 'px)' + (press ? ' scale(.9)' : '');
 };
 
 /* ---------- 分かれ道 ---------- */
 const curG = () => C && C.L.fg[C.fi];
 const curF = () => C && C.course.forks[C.fi];
+// 札のことば：長いことばも小さくしない。2行になるときは「・」や「湖」「ダム」の前で折る
+const signHTML = o => escK(o).replace(/・/g, '・<wbr>').replace(/^(.{3,})(湖|ダム)$/, '$1<wbr>$2');
 const makeSigns = () => {
   const g = curG(), f = curF(); if (!g || C.signs.length) return;
   const box = $k('kawaSigns'); box.innerHTML = '';
-  const sw = Math.min(g.k === 3 ? 0.3 * W : 0.42 * W, 170);
   f.opts.forEach((o, j) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'kawaSign' + (o.length > 7 ? ' kawaXs' : o.length > 5 && g.k === 3 ? ' kawaSm' : '');
-    b.dataset.lane = j; b.textContent = o; b.style.width = sw + 'px';
-    b.setAttribute('aria-label', o + 'の流れへ');
+    b.type = 'button'; b.className = 'kawaSign';
+    b.dataset.lane = j; b.innerHTML = signHTML(o);
+    b.setAttribute('aria-label', o); b.setAttribute('aria-pressed', 'false');
     box.appendChild(b); C.signs.push(b);
   });
-  C.sw = sw;
+  C.sel = -1; C.queued = -1;
   setQ($k('kawaNo').innerHTML, f.q, true);
-  if (f.k === 'who') setMsg('地図の赤い線が、いま下っている川。名前の立て札の流れへ進もう。', true);
-  else if (C.hint) setMsg('<b>正しい答え</b>の流れへ、舟を指で下へおしてね。立て札をタップしてもいいよ。', true);
 };
-const clearSigns = () => { const b = $k('kawaSigns'); if (b) { b.innerHTML = ''; b.style.display = ''; } if (C) C.signs = []; };
+const clearSigns = () => { const b = $k('kawaSigns'); if (b) { b.innerHTML = ''; b.style.display = ''; } if (C) { C.signs = []; C.sel = -1; } };
+// 札は、流れの数で横を等分した幅いっぱい。分かれ目のすぐ下に、門のようにならべる
+const signTop = g => g.yF + Math.max(30, 0.09 * U);
+const colX = (g, j) => (j + 0.5) / g.k * W;
+const laneOfX = (g, x) => clamp(Math.floor(x / (W / g.k)), 0, g.k - 1);
 const placeSigns = () => {
-  const g = curG(); if (!g || !C.signs.length) return;
+  const g = curG(), f = curF(); if (!g || !C.signs.length) return;
+  const cw = W / g.k, y = signTop(g) - C.camY, picking = C.state === 'choose' || C.state === 'tut';
+  const call = !touchedK && C.sel < 0 && C.state === 'choose' && !g.rev;
   C.signs.forEach((b, j) => {
-    const x = g.lanes[j] * W - C.sw / 2, y = g.yS - C.camY - 23;
-    b.style.transform = 'translate(' + Math.round(clamp(x, 4, W - C.sw - 4)) + 'px,' + Math.round(y) + 'px)';
-    b.style.visibility = y < -60 || y > H + 10 ? 'hidden' : 'visible';
-    b.classList.toggle('kawaHot', C.state === 'choose' && C.hot === j);
+    const w = Math.round(cw - 6) + 'px'; if (b.style.width !== w) b.style.width = w;
+    b.style.transform = 'translate(' + Math.round(j * cw + 3) + 'px,' + Math.round(y) + 'px)';
+    b.style.visibility = y < -90 || y > H + 10 ? 'hidden' : 'visible';
+    const sel = picking && C.sel === j;
+    b.classList.toggle('kawaSel', sel); if (b.getAttribute('aria-pressed') !== String(sel)) b.setAttribute('aria-pressed', String(sel));
+    b.classList.toggle('kawaAns', !!g.rev && j === f.ans && picking);
+    b.classList.toggle('kawaCall', call && !b.disabled);
   });
 };
-const commit = (j, byTap) => {
+// 立て札か流れの水をタップしたとき
+const onLaneTap = j => {
+  if (!C) return;
+  touchedK = true;
+  if (C.state === 'tut') { endTut(); return; }
+  if (justEndedTut()) return;
+  const g = curG(); if (!g || !C.signs.length || g.res >= 0 || g.wl >= 0 || g.dis.includes(j)) return;
+  if (C.state !== 'choose' && C.state !== 'flow') return;
+  ac();
+  if (C.sel === j) {   // 同じ札（流れ）をもう一度 → 決まる
+    if (performance.now() - C.selAt < 300) return;   // 1回のタップが2回とどいても、決めない
+    if (C.state === 'choose') commit(j); else C.queued = j;   // まだ流れてくるとちゅうなら、着いたら進む
+    return;
+  }
+  C.sel = j; C.selAt = performance.now(); C.queued = -1;
+  sfx('tap'); setAct();
+};
+const markOk = j => { C.signs.forEach((b, k) => { b.classList.remove('kawaSel', 'kawaAns', 'kawaCall'); if (k === j) b.classList.add('kawaOk'); else b.disabled = true; }); };
+const commit = j => {
   if (!C || C.state !== 'choose') return;
   const g = curG(), f = curF();
   if (g.dis.includes(j)) return;
-  C.drag = null; C.hot = -1;
+  C.drag = null; C.sel = -1; C.queued = -1;
+  if (!SV.tut) { SV.tut = 1; saveK(); }   // 自分で決められたら、見本はもういらない
   const ok = j === f.ans;
   ac();
+  C.goX0 = C.boat.x; C.goY0 = C.boat.y;
+  hideTip();
   if (ok) {
     g.res = j; C.state = 'go'; C.goJ = j;
-    C.signs.forEach((b, k) => { if (k === j) b.classList.add('kawaOk'); else b.disabled = true; });
+    markOk(j);
     S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); showCombo();
     sfx('ok', S.combo);
     burst(C.boat.x, C.boat.y, ['#ffe27a', '#7fe3a8', '#fff', '#ff9db0'], reducedK() ? 6 : 22);
@@ -22558,23 +22708,40 @@ const commit = (j, byTap) => {
     if (f.zk) { const fresh = zkAdd(f.zk[0], f.zk[1], f.zk[2]); if (fresh) C.newZk = (C.newZk || 0) + 1; }
     if (f.c) SV.seen[f.c] = (SV.seen[f.c] || 0) + 1;
     S.mem.push({ f, course: C.course });
-    C.hint = false;
   } else {
-    g.wl = j; C.state = 'go'; C.goJ = j; S.misses++; S.combo = 0; showCombo();
-    C.signs[j].classList.add('kawaNg');
-    sfx('tap');
+    g.wl = j; C.state = 'go'; C.goJ = j;
+    if (!g.wn) S.misses++;   // 1つの分かれ道で数えるまちがいは1回まで
+    g.wn = (g.wn || 0) + 1;
+    S.combo = 0; showCombo();
+    C.signs[j].classList.remove('kawaSel'); C.signs[j].classList.add('kawaNg');
+    sfx('tap'); setMsg('', false);
   }
+  setAct();
   C.boat.vy = 0;
 };
+// 2回外れたら、アプリが正しい流れへ舟を進める（自分で答えたのではないので、図鑑にはのせない）
+const assistGo = () => {
+  const g = curG(), f = curF(), j = f.ans;
+  g.res = j; g.asst = true; C.state = 'go'; C.goJ = j; C.sel = -1; C.queued = -1;
+  C.goX0 = C.boat.x; C.goY0 = C.boat.y;
+  markOk(j); showTip('こっちの流れだよ。<br>いっしょに進もう。'); C.tipAuto = true;
+  setMsg('<b>◯</b> ' + escK(f.why));
+  if (f.c) SV.seen[f.c] = (SV.seen[f.c] || 0) + 1;
+  S.mem.push({ f, course: C.course });
+  setAct();
+};
+// ちがう流れ：流された先を地図で約2秒見せて、自動でもどる（タップすれば、すぐもどる）。2回目は短く
 const showWrong = () => {
   const f = curF(), g = curG();
   const o = f.opts[g.wl], w = (f.wrong && f.wrong[o]) || { t: 'ちがう流れ', s: '' };
   const b = $k('kawaBan');
+  C.wrongDur = g.wn >= 2 ? 1.2 : 2.0;
   b.className = 'kawaBan kawaWrong'; b.hidden = false;
   $k('kawaSigns').style.display = 'none';   // 札のうしろから立て札がのぞかないように（もどるときに出す）
   const hasMap = !!(w.r || w.l || w.p);
-  b.innerHTML = '<p class="kawaBk">' + (w.kanji ? 'あれれ？' : 'ざぶーん！ちがう流れに入っちゃった') + '</p><p class="kawaBt">' + (w.kanji ? '字がちがうよ' : 'ここは　' + escK(w.t)) + '</p>' +
-    (hasMap ? '<canvas id="kawaBanCv"></canvas>' : '') + '<p class="kawaBs">' + escK(w.s) + '</p><button class="kawaB" data-go="1">もどって、もう一度</button>';
+  b.innerHTML = '<p class="kawaBk">' + (w.kanji ? 'あれれ？' : 'ざぶーん！<wbr>ちがう流れに入っちゃった') + '</p><p class="kawaBt">' + (w.kanji ? '字がちがうよ' : 'ここは　' + escK(w.t)) + '</p>' +
+    (hasMap ? '<canvas id="kawaBanCv"></canvas>' : '') + '<p class="kawaBs">' + escK(w.s) + '</p><div class="kawaBar2"><i style="animation-duration:' + C.wrongDur + 's"></i></div>';
+  fitBan(b);
   if (hasMap) {
     const c = C.course, o2 = {};
     if (w.r) o2.r2 = w.r; if (w.l) o2.l2 = w.l; if (w.p) o2.p2 = w.p;
@@ -22582,8 +22749,26 @@ const showWrong = () => {
     o2.wide = true;
     drawBanMap(o2);
   }
-  setMsg(escK(w.s));
+  setMsg('', false);
   sfx('ng');
+};
+// ヒント：押すたびに一段ずつ（考えること1行→2つにしぼる→答えを光らせる）。まちがいには数えない
+const useHint = () => {
+  if (!C || C.state !== 'choose') return;
+  const g = curG(), f = curF(); if (!g || g.rev || g.res >= 0) return;
+  touchedK = true; ac(); sfx('tap');
+  S.hints++;
+  const left = () => f.opts.map((o, j) => j).filter(j => !g.dis.includes(j));
+  g.hl = (g.hl || 0) + 1;
+  if (g.hl === 2 && left().length <= 2) g.hl = 3;   // もう2つなら、つぎは答えを光らせる
+  const h1 = 'ヒント：' + escK(f.h || '問いのことばを、ゆっくり読もう。');
+  if (g.hl === 1) showTip(h1);
+  else if (g.hl === 2) {
+    const ws = left().filter(j => j !== f.ans), j = ws[Math.floor(Math.random() * ws.length)];
+    g.dis.push(j); C.signs[j].disabled = true; if (C.sel === j) C.sel = -1;
+    showTip(h1 + '<br>2つにしぼったよ。');
+  } else { g.rev = true; showTip('ヒント：光っている流れが答えだよ。'); }
+  setAct();
 };
 
 /* ---------- 指 ---------- */
@@ -22591,14 +22776,31 @@ const ptK = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX -
 const onDown = e => {
   if (!C) return;
   ac();
+  if (C.state === 'intro') { touchedK = true; banGo(); return; }   // はじめの札のあいだに舟（川）をさわっても始まる
+  if (C.state === 'wrong') { banGo(); return; }   // 流された先は、タップすればすぐもどる
   if (C.state === 'flow' || C.state === 'choose' || C.state === 'drop') {
     try { cv.setPointerCapture(e.pointerId); } catch (er) {}
     const p = ptK(e);
-    C.drag = { id: e.pointerId, x: p.x, y: p.y, y0: p.y, by0: C.boat.y };
-  } else if (C.state === 'wrong') banGo();
+    C.drag = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, by0: C.boat.y, moved: false, inChoose: C.state === 'choose' };
+  }
 };
-const onMove = e => { if (!C || !C.drag || C.drag.id !== e.pointerId) return; const p = ptK(e); C.drag.x = p.x; C.drag.y = p.y; };
-const onUp = e => { if (!C || !C.drag || C.drag.id !== e.pointerId) return; C.drag = null; C.hot = -1; };
+const onMove = e => {
+  const d = C && C.drag; if (!d || d.id !== e.pointerId) return;
+  const p = ptK(e); d.x = p.x; d.y = p.y;
+  if (!d.moved && Math.hypot(p.x - d.x0, p.y - d.y0) > 10) { d.moved = true; touchedK = true; }
+};
+// 指を離したとき：動かさなければタップ（流れの水ならえらぶ）。舟を分かれ目の先までおして離したときだけ決まる
+const onUp = e => {
+  const d = C && C.drag; if (!d || d.id !== e.pointerId) return;
+  C.drag = null;
+  if (e.type !== 'pointerup') return;   // とちゅうで止められた指（pointercancel）では決めない
+  const g = curG();
+  if (!d.moved) {
+    if (g && C.signs.length && (C.state === 'choose' || C.state === 'flow')) { const wy = C.camY + d.y; if (wy >= g.yF - 0.02 * U && wy <= g.yE + 0.25 * U) onLaneTap(laneOfX(g, d.x)); }
+    return;
+  }
+  if (d.inChoose && C.state === 'choose' && g && C.sel >= 0 && C.boat.y >= g.yF + 0.06 * U) commit(C.sel);
+};
 
 /* ---------- つぶ ---------- */
 const burst = (x, y, cols, n) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 180; C.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 0.7 + Math.random() * 0.5, t: 0, c: cols[i % cols.length], r: 2 + Math.random() * 3 }); } };
@@ -22607,13 +22809,21 @@ const splash = (x, y, n) => { for (let i = 0; i < n; i++) { const a = -Math.PI /
 /* ---------- 動き ---------- */
 const speed = () => 0.42 * U * (1 + Math.min(0.4, (S ? S.combo : 0) * 0.08));
 const riverEdges = y => { const c = cxAt(y) * W, w = wAt(y) * W; return [c - w / 2 + 18, c + w / 2 - 18]; };
+// 舟が分かれ道の池に着いたとき
+const enterChoose = () => {
+  C.state = 'choose';
+  if (C.queued >= 0) { const j = C.queued; C.queued = -1; commit(j); return; }   // とちゅうで2回タップしていたら、そのまま進む
+  if (C.tipAuto) { hideTip(); C.tipAuto = false; }
+  if (!SV.tut && C.sel < 0) { startTut(); return; }   // 初めての1回だけ、見本
+  setAct();
+};
 const step = dt => {
   const b = C.boat;
   C.t += dt;
-  if (C.state !== 'intro' && C.state !== 'goal' && !menuOpenK) S.el += dt;
+  if (C.state !== 'intro' && C.state !== 'goal' && C.state !== 'tut' && !menuOpenK) S.el += dt;   // 見本のあいだは時間に数えない
   // 次の分かれ道の立て札
   const g = curG();
-  if (g && !C.signs.length && b.y > g.yP - 1.25 * U && C.state !== 'intro') makeSigns();
+  if (g && !C.signs.length && b.y > g.yP - 1.25 * U && C.state !== 'intro' && C.state !== 'drop') makeSigns();
   if (C.state === 'drop') {
     const s0 = C.L.segs[0];
     b.vy += 1500 * dt; b.y += b.vy * dt * (U / 400);
@@ -22622,7 +22832,7 @@ const step = dt => {
     let v = speed() * (segAt(b.y).t === 'rapid' ? 1.8 : 1);
     if (g && b.y > g.yP - 0.6 * U) v *= clamp((g.yP - b.y) / (0.6 * U), 0.12, 1);
     b.y += v * dt;
-    if (g && b.y >= g.yP) { b.y = g.yP; C.state = 'choose'; }
+    if (g && b.y >= g.yP) { b.y = g.yP; enterChoose(); }
     const [l, r] = riverEdges(b.y);
     const tx = C.drag ? C.drag.x : cxAt(b.y + 0.05 * U) * W;
     const nx = b.x + (tx - b.x) * Math.min(1, dt * (C.drag ? 9 : 2.2));
@@ -22630,25 +22840,28 @@ const step = dt => {
     b.x = clamp(nx, l, r);
     if (segAt(b.y).t === 'dam' && !C.damDone) { const s = segAt(b.y); if (b.y > s.wall) { C.damDone = true; splash(b.x, b.y, reducedK() ? 6 : 24); sfx('drop'); b.sq = 0.35; } }
     if (!g && b.y >= C.L.goalY) { b.y = C.L.goalY; reachGoal(); }
-  } else if (C.state === 'choose') {
-    const span = 0.9 * W, left = W / 2 - span / 2;
-    if (C.drag) {
-      const tx = clamp(C.drag.x, left + 20, left + span - 20);
-      const ty = clamp(C.camY + C.drag.y, g.yP - 0.06 * U, g.yF + 0.1 * U);
-      b.x += (tx - b.x) * Math.min(1, dt * 10); b.y += (ty - b.y) * Math.min(1, dt * 10);
-      // どの流れかは指の位置で決める（舟は少しおくれてついてくるので、ななめに動かしても指の側に入る）
-      C.hot = 0; for (let j = 1; j < g.k; j++) if (Math.abs(g.lanes[j] * W - tx) < Math.abs(g.lanes[C.hot] * W - tx)) C.hot = j;
-      if (g.dis.includes(C.hot)) C.hot = -1;
-      if (b.y > g.yF + 0.035 * U && C.hot >= 0) commit(C.hot, false);
+  } else if (C.state === 'choose' || C.state === 'tut') {
+    if (C.state === 'tut') { C.tutT += dt; if (C.tutT >= TUT_T) endTut(); else tutFx(); }
+    const d = C.drag;
+    if (C.state === 'choose' && d && d.moved && d.inChoose) {
+      // 指で舟を動かす形：動かしているあいだは、指の下の流れが光るだけ（決まるのは離したとき）
+      const tx = clamp(d.x, 20, W - 20), ty = clamp(d.by0 + (d.y - d.y0), g.yP - 0.06 * U, g.yF + 0.14 * U);
+      b.x += (tx - b.x) * Math.min(1, dt * 12); b.y += (ty - b.y) * Math.min(1, dt * 12);
+      const j = laneOfX(g, tx);
+      if (!g.dis.includes(j) && C.sel !== j) { C.sel = j; C.selAt = performance.now(); setAct(); }
+    } else if (C.sel >= 0) {   // えらんだ流れの入口へ動いて待つ（まだ決まらない）
+      const tx = lerp(W / 2, colX(g, C.sel), 0.55), ty = g.yF - 0.03 * U;
+      b.x += (tx - b.x) * Math.min(1, dt * 7); b.y += (ty - b.y) * Math.min(1, dt * 7);
     } else {
       b.y += (g.yP - b.y) * Math.min(1, dt * 5);
       b.x += (W / 2 + Math.sin(C.t * 1.3) * 6 - b.x) * Math.min(1, dt * 1.5);
     }
-    b.tilt = Math.sin(C.t * 2) * 0.05;
+    b.tilt = C.sel >= 0 ? clamp((colX(g, C.sel) - W / 2) / W, -0.25, 0.25) : Math.sin(C.t * 2) * 0.05;
   } else if (C.state === 'go') {
     const j = C.goJ;
     b.y += Math.max(speed() * 1.6, 0.6 * U) * dt;
-    const lx = laneAt(g, j, b.y);
+    // 入口で待っていた所から、その流れへなめらかに入る（まん中へもどってから曲がらない）
+    const lx = b.y < g.yD ? lerp(C.goX0 / W, g.lanes[j], ss((b.y - C.goY0) / Math.max(1, g.yD - C.goY0))) : laneAt(g, j, b.y);
     if (lx !== null) { const nx = lx * W; b.tilt = clamp((nx - b.x) / 40, -0.4, 0.4); b.x += (nx - b.x) * Math.min(1, dt * 12); }
     if (g.res === j && b.y >= g.yE) { resolveFork(); }
     else if (g.wl === j && b.y >= g.yD + 0.18 * U) { C.state = 'wrong'; C.wrongT = 0; showWrong(); }
@@ -22656,15 +22869,23 @@ const step = dt => {
     C.wrongT += dt;
     if (C.wrongT < 1.2) { b.y += 0.25 * U * dt * (1 - C.wrongT / 1.2); const lx = laneAt(g, g.wl, b.y); if (lx !== null) b.x += (lx * W - b.x) * Math.min(1, dt * 4); }
     b.spin += dt * (reducedK() ? 2 : 9) * Math.max(0.15, 1 - C.wrongT / 2);
+    if (C.wrongT >= C.wrongDur) banGo();   // 待たせずに、自分でもどる
   } else if (C.state === 'back') {
     C.backT += dt / 0.45;
     const t = ss(C.backT);
     b.x = lerp(C.backFrom.x, W / 2, t); b.y = lerp(C.backFrom.y, g.yP, t) - Math.sin(t * Math.PI) * 0.12 * U;
     b.spin = b.spin * (1 - t);
     if (C.backT >= 1) {
-      b.spin = 0; g.dis.push(g.wl);
+      b.spin = 0; if (!g.dis.includes(g.wl)) g.dis.push(g.wl);
       const sb = C.signs[g.wl]; if (sb) { sb.disabled = true; sb.classList.remove('kawaNg'); }
       g.wl = -1; C.state = 'choose'; splash(b.x, b.y, 8);
+      if (g.wn >= 2) assistGo();
+      else {   // 正しい流れが光る。のこりが1つなら、もうえらんでおく
+        g.rev = true;
+        const left = curF().opts.map((o, k) => k).filter(k => !g.dis.includes(k));
+        if (left.length === 1) { C.sel = left[0]; C.selAt = performance.now(); }
+        showTip('光っている流れが答えだよ。'); setAct();
+      }
     }
   } else if (C.state === 'goal') {
     b.y += (C.L.goalY - b.y) * Math.min(1, dt * 2);
@@ -22688,12 +22909,18 @@ const step = dt => {
   C.parts = C.parts.filter(p => p.t < p.life);
   // カメラ
   let by = 0.5;
-  if (C.state === 'choose' || (C.state === 'flow' && g && b.y > g.yP - 0.7 * U)) { const f = curF(); by = f && f.k === 'who' ? 0.56 : 0.4; }
+  if (C.state === 'choose' || C.state === 'tut' || (C.state === 'flow' && g && b.y > g.yP - 0.7 * U)) {
+    const f = curF(), tp = $k('kawaTip');
+    by = f && f.k === 'who' ? 0.56 : 0.4;
+    if (!tp.hidden) by = Math.max(by, (tp.offsetTop + tp.offsetHeight + 46) / H);   // ヒントなどの札の下に、ねこの舟が見えるように
+    by = Math.min(by, (H - (signTop(g) - g.yP) - 64) / H);   // 立て札は、いつも図の中に（せまい画面ではこちらを先に）
+  }
   else if (C.state === 'go' || C.state === 'wrong' || C.state === 'back') by = curF() && curF().k === 'who' ? 0.5 : 0.42;
-  else if (C.state === 'drop' || C.state === 'intro') by = 0.4;
+  else if (C.state === 'intro') by = Math.max(46, 0.13 * H) / H;   // 札は下。舟は上に見せておく
+  else if (C.state === 'drop') by = 0.4;
   C.by += (by - C.by) * Math.min(1, dt * 3);
   // 分かれ道で答えをえらぶあいだは、カメラを池にとめる（舟を追うと、指の位置と舟が追いかけっこになり、少しおしただけで進んでしまう）
-  const target = Math.max(0, (C.state === 'choose' && g ? g.yP : b.y) - C.by * H);
+  const target = Math.max(0, ((C.state === 'choose' || C.state === 'tut') && g ? g.yP : b.y) - C.by * H);
   C.camY += (target - C.camY) * Math.min(1, dt * (C.state === 'drop' ? 3 : 6));
 };
 const resolveFork = () => {
@@ -22722,6 +22949,7 @@ const reachGoal = () => {
   b.innerHTML = '<p class="kawaBk">ゴール！' + (C.newZk ? '　図鑑に' + C.newZk + 'つのった' : '') + '</p><p class="kawaBt">' + (c.kind === 'mix' ? escK(c.title) : escK(c.title) + '<small>' + escK(c.yomi) + '</small>') + '</p>' +
     (c.map ? '<canvas id="kawaBanCv"></canvas>' : '') + '<p class="kawaBs">' + escK(R ? R.fact : L ? L.x : 'ここまでの問題、よくがんばったね。') + '</p>' +
     '<button class="kawaB" data-go="1">' + (last ? 'けっかを見る' : 'つぎへ') + '</button>' + (sec ? '<div class="kawaBar2"><i style="animation-duration:' + sec + 's"></i></div>' : '');
+  fitBan(b);
   if (c.map) drawBanMap(c.map.r ? { r: c.map.r, wide: true } : { l: c.map.l, wide: true });
   setQ($k('kawaNo').innerHTML, 'ゴール！', true);
   if (sec) C.goalTimer = setTimeout(() => { if (C && C.state === 'goal' && !menuOpenK) banGo(); }, sec * 1000);
@@ -22757,8 +22985,8 @@ const flowLines = (pts, t, sp) => {
   ctx.restore();
 };
 const drawPlate = (P, text, x, y) => {
-  ctx.save(); ctx.font = '900 13px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';
-  const w = Math.min(ctx.measureText(text).width + 14, 0.42 * W), h = 22;
+  ctx.save(); ctx.font = '900 15px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';   // 図の字も14px以上
+  const w = Math.min(ctx.measureText(text).width + 14, 0.46 * W), h = 24;
   const bx = clamp(x - w / 2, 4, W - w - 4);
   ctx.fillStyle = '#6b4520'; ctx.fillRect(bx + w / 2 - 2, y, 4, 16);
   ctx.fillStyle = '#fffbe9'; ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 2;
@@ -22767,10 +22995,12 @@ const drawPlate = (P, text, x, y) => {
   ctx.fillText(text, bx + w / 2, y - h / 2 + 1, w - 8);
   ctx.restore();
 };
+const rrect = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
 const catImg = () => { const im = document.querySelector('#headCat img.photo'); return im && im.complete && im.naturalWidth ? im : null; };
+const BOAT_S = 1.25;   // 見た目だけ大きく（当たりの大きさは前のまま）
 const drawBoat = (x, y) => {
   const b = C.boat;
-  ctx.save(); ctx.translate(x, y); ctx.rotate(b.tilt + b.spin);
+  ctx.save(); ctx.translate(x, y); ctx.scale(BOAT_S, BOAT_S); ctx.rotate(b.tilt + b.spin);
   const sq = b.sq ? 1 + Math.sin(b.sq * 18) * b.sq * 0.25 : 1; ctx.scale(sq, 2 - sq);
   // 波
   ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(0, 12, 34, 8, 0, 0, Math.PI * 2); ctx.fill();
@@ -22852,6 +23082,13 @@ const draw = () => {
       lanes.push({ pts, g, j });
     }
   }
+  // えらんだ流れは黄色く、答えを見せる流れはオレンジに光る
+  { const g0 = curG(), f0 = curF(), picking = C.state === 'choose' || C.state === 'tut';
+    for (const l of lanes) {
+      if (l.g !== g0 || !picking || l.g.res >= 0) continue;
+      if (l.g.rev && f0 && l.j === f0.ans) strokePath(l.pts, reducedK() ? 26 : 22 + Math.sin(C.t * 6) * 6, 'rgba(255,150,30,.85)');
+      if (C.sel === l.j) strokePath(l.pts, 18, 'rgba(255,236,110,.95)');
+    } }
   for (const p of main) strokePath(p, 10, P.bank);
   for (const l of lanes) strokePath(l.pts, 8, P.bank);
   for (const p of main) strokePath(p, 0, P.water);
@@ -22910,26 +23147,21 @@ const draw = () => {
     if (p.txt) { ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.font = '900 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(p.txt, p.x, p.y - cam); ctx.globalAlpha = 1; continue; }
     ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y - cam, p.r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
   }
-  // 指のヒント（さいしょの分かれ道）
-  if (C.hint && C.state === 'choose' && !C.drag) {
-    const f = curF(), g = curG(), tx = g.lanes[f.ans] * W, k = (C.t % 1.6) / 1.6;
-    ctx.save(); ctx.globalAlpha = 0.9 * Math.sin(k * Math.PI);
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(lerp(C.boat.x, tx, ss(k)), lerp(C.boat.y, g.yF + 0.06 * U, ss(k)) - cam, 12, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  }
-  // 地図（名前を答える問い）・小さな地図
-  const f = curF(), g = curG();
+  // 地図（名前を答える問い）・小さな地図。ヒントの札が上に出ているときは、その下に描く
+  const f = curF(), g = curG(), tip = $k('kawaTip'), top0 = tip.hidden ? 6 : tip.offsetTop + tip.offsetHeight + 6;
+  const picking = C.state === 'choose' || C.state === 'tut';
   if (f && f.k === 'who' && g && g.res < 0 && C.boat.y > g.yP - 1.1 * U) {
-    const mh = Math.min(0.42 * H, 0.75 * W);
-    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(6, 9, W - 12, mh); ctx.restore();
-    drawMap(ctx, 6, 6, W - 12, mh, { r: f.map.r, wide: true });
-    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '700 10px sans-serif'; ctx.textAlign = 'right'; ctx.fillText('位置は概略', W - 10, 6 + mh - 5); ctx.restore();
-  } else if (C.course.map && C.state !== 'intro' && !(f && f.k === 'who' && g && g.res < 0)) {
-    const ms = Math.min(92, 0.28 * W), mx = W - ms - 6;
+    const mh = Math.max(70, Math.min(Math.min(0.42 * H, 0.75 * W) - (top0 - 6), C.boat.y - cam - 46 - top0));   // 舟（ねこの頭）にかからない高さまで
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(6, top0 + 3, W - 12, mh); ctx.restore();
+    drawMap(ctx, 6, top0, W - 12, mh, { r: f.map.r, wide: true });
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'right'; ctx.fillText('位置は概略', W - 10, top0 + mh - 6); ctx.restore();
+  } else if (C.course.map && C.state !== 'intro' && !(f && f.k === 'who' && g && g.res < 0) && (!picking || (g && g.hl >= 1 && f.hm))) {
+    // えらぶあいだは出さない（その問いで使わないので）。地図を見るヒントを押したら出す
+    const ms = picking ? Math.min(130, 0.4 * W) : Math.min(92, 0.28 * W), mx = W - ms - 6, my = top0;   // 上の札が出ているときは、その下に
     const prog = clamp((C.boat.y - C.L.segs[0].y0) / (C.L.seaY - C.L.segs[0].y0), 0, 1);
-    ctx.save(); ctx.globalAlpha = 0.95; drawMap(ctx, mx, 6, ms, ms, C.course.map.r ? { r: C.course.map.r, dot: prog, others: false, wide: true } : { l: C.course.map.l, others: false, wide: true }); ctx.restore();
-    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.strokeRect(mx, 6, ms, ms);
-  } else if (C.course.kind === 'mix' && C.lastShow && C.state !== 'intro') {
+    ctx.save(); ctx.globalAlpha = 0.95; drawMap(ctx, mx, my, ms, ms, C.course.map.r ? { r: C.course.map.r, dot: prog, others: false, wide: true } : { l: C.course.map.l, others: false, wide: true }); ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.strokeRect(mx, my, ms, ms);
+  } else if (C.course.kind === 'mix' && C.lastShow && C.state !== 'intro' && !(g && g.res < 0 && C.signs.length)) {   // 前の答えの地図は、つぎの問いが出たらしまう
     const ms = Math.min(92, 0.28 * W), mx = W - ms - 6, o = Object.assign({ others: false, wide: true }, C.lastShow);
     drawMap(ctx, mx, 6, ms, ms, o);
     ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.strokeRect(mx, 6, ms, ms);
@@ -22949,10 +23181,11 @@ const stopLoop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
 /* ---------- 段のはじまりと終わり ---------- */
 const startRun = no => {
   closeSheet();
-  S = { no, courses: buildStage(no, Math.random, { recent: SV.recent, seen: SV.seen }), ci: 0, el: 0, misses: 0, combo: 0, maxCombo: 0, fish: 0, mem: [] };
+  S = { no, courses: buildStage(no, Math.random, { recent: SV.recent, seen: SV.seen }), ci: 0, el: 0, misses: 0, hints: 0, combo: 0, maxCombo: 0, fish: 0, mem: [] };
   $k('kawaDan').textContent = '段階' + no;
   setFish(false); showCombo();
   for (const c of S.courses) if (c.kind !== 'mix') SV.recent = SV.recent.filter(x => x !== c.id).concat([c.id]).slice(-8);
+  fitInfo();
   startCourse(0);
 };
 const memLine = c => {
@@ -22968,7 +23201,8 @@ const memLine = c => {
   return fs.map(f => escK(f.q) + '→<b>' + escK(f.opts[f.ans]) + '</b>').join('<br>');
 };
 const finishRun = () => {
-  const stars = S.misses === 0 ? 3 : S.misses <= 2 ? 2 : 1;
+  // 段階は落とさない（海まで来ればクリア）。差は★で：まちがい0回・ヒントなしで★3、まちがい2回までで★2
+  const stars = S.misses === 0 && S.hints === 0 ? 3 : S.misses <= 2 ? 2 : 1;
   const k = String(S.no), b = SV.best[k];
   const sec = Math.round(S.el * 10) / 10;
   const firstClear = !b;
@@ -22977,13 +23211,13 @@ const finishRun = () => {
   if (opened) SV.open = S.no + 1;
   SV.fish += S.fish;
   saveK();
-  C = null; clearSigns(); hideBan();
+  clearSigns(); C = null; hideBan(); hideTip(); $k('kawaAct').hidden = true; $k('kawaMsg').hidden = false;
   const sh = $k('kawaSh'); sh.hidden = false; menuOpenK = true;
   const st = STAGES[S.no - 1];
   sh.scrollTop = 0;
-  sh.innerHTML = '<h3>段階' + S.no + '「' + escK(st.name) + '」クリア！</h3><p class="kawaSub">' + (opened ? 'つぎの段階がひらいたよ。' : firstClear ? 'はじめてのクリア！' : 'もう1回で、まちがい0回をめざそう。') + '</p>' +
+  sh.innerHTML = '<h3>段階' + S.no + '「' + escK(st.name) + '」<wbr>クリア！</h3><p class="kawaSub">' + (opened ? 'つぎの段階がひらいたよ。' : firstClear ? 'はじめてのクリア！' : '') + (stars < 3 ? 'まちがい0回・ヒントなしで★3。' : '') + '</p>' +
     '<div class="kawaStars" aria-label="ほし' + stars + 'つ">' + '★'.repeat(stars) + '<span>' + '★'.repeat(3 - stars) + '</span></div>' +
-    '<div class="kawaRes"><div><small>まちがい</small><b>' + S.misses + '</b></div><div><small>れんぞく</small><b>' + S.maxCombo + '</b></div><div><small>さかな</small><b>' + S.fish + '</b></div><div><small>時間</small><b>' + Math.round(S.el) + '秒</b></div></div>' +
+    '<div class="kawaRes"><div><small>まちがい</small><b>' + S.misses + '</b></div><div><small>ヒント</small><b>' + S.hints + '</b></div><div><small>れんぞく</small><b>' + S.maxCombo + '</b></div><div><small>さかな</small><b>' + S.fish + '</b></div></div>' +
     '<p class="kawaZh">おぼえること</p><ul class="kawaMem">' + S.courses.map(c => '<li>' + memLine(c) + '</li>').join('') + '</ul>' +
     '<div class="kawaRow">' + (S.no < 5 && SV.open > S.no ? '<button class="kawaB" data-act="next">つぎの段階へ</button>' : '') + '<button class="kawaB' + (S.no < 5 && SV.open > S.no ? ' kawaG' : '') + '" data-act="again">もう1回</button></div>' +
     '<div class="kawaRow"><button class="kawaB kawaG" data-act="menu">段階をえらぶ</button><button class="kawaB kawaG" data-act="zukan">図鑑</button></div>';
@@ -22998,18 +23232,19 @@ const showMenu = () => {
   const sh = $k('kawaSh'); sh.hidden = false; menuOpenK = true;
   const running = !!(C && S);
   sh.scrollTop = 0;
-  sh.innerHTML = '<h3>ねこの川くだり</h3><p class="kawaSub">ねこの舟で川を下って、日本の川と湖をおぼえよう。これまでにとったさかな：' + SV.fish + '</p>' +
+  const go = SV.best[String(SV.open)] ? 0 : SV.open;   // つぎに遊ぶ段階（まだクリアしていない）を光らせる
+  sh.innerHTML = '<h3>ねこの川くだり</h3><p class="kawaSub">ねこの舟で川を下って、日本の川と湖をおぼえよう。' + (SV.fish > 0 ? 'これまでにとったさかな：' + SV.fish : '') + '</p>' +
     (running ? '<div class="kawaRow" style="margin:0 0 10px"><button class="kawaB" data-act="resume">つづける</button></div>' : '') +
     STAGES.map(s => {
       const b = SV.best[String(s.no)], lock = s.no > SV.open;
-      return '<button type="button" class="kawaSt" data-stage="' + s.no + '"' + (lock ? ' disabled' : '') + '><i>' + s.no + '</i><span><b>' + escK(s.name) + '</b><small>' + (lock ? '前の段階をクリアするとひらくよ' : escK(s.sub)) + '</small></span>' + (b ? '<em>' + '★'.repeat(b.s) + '</em>' : '') + '</button>';
+      return '<button type="button" class="kawaSt' + (lock ? ' kawaLock' : '') + (s.no === go && !running ? ' kawaStGo' : '') + '" data-stage="' + s.no + '"' + (lock ? ' disabled' : '') + '><i>' + s.no + '</i><span><b>' + escK(s.name) + '</b>' + (lock ? (s.no === SV.open + 1 ? '<small>前の段階をクリアするとひらくよ</small>' : '') : '<small>' + escK(s.sub) + '</small>') + '</span>' + (b ? '<em>' + '★'.repeat(b.s) + '</em>' : '') + '</button>';
     }).join('') +
     '<div class="kawaRow"><button class="kawaB kawaG" data-act="zukan">図鑑</button><button class="kawaB kawaG" data-act="how">あそびかた</button></div>';
 };
 const showHow = () => {
   const sh = $k('kawaSh'); sh.hidden = false; menuOpenK = true;
   sh.scrollTop = 0;
-  sh.innerHTML = '<h3>あそびかた</h3><ol class="kawaHow"><li>ねこの舟は、山から海へ川を下るよ。指で左右に動かして、さかなをとろう。</li><li>分かれ道では、上に出る問いの答えの流れへ、舟を指で下へおしてね。立て札をタップしてもいいよ。</li><li>ちがう流れに入ると、ちがう川に流されるよ。どの川だったかを見たら、すぐもどって、もう一度。</li><li>まちがい0回でほし3つ。クリアすると、つぎの段階がひらくよ。</li><li>正しく答えたことは、図鑑にのるよ。</li></ol>' +
+  sh.innerHTML = '<h3>あそびかた</h3><ol class="kawaHow"><li>ねこの舟で、山から海まで川を下るよ。指で舟を左右に動かすと、さかながとれるよ。</li><li>分かれ道では、上の問いの答えの立て札をタップ。その流れが光って、舟が入口で待つよ。</li><li>もう一度タップするか「この流れへ！」で進むよ。ほかの札をタップすれば、えらび直せるよ。</li><li>ちがう流れに入ると、流された先を地図で見て、すぐもどるよ。光っている流れが答え。</li><li>こまったら「ヒント」。押すたびに、少しずつ助けるよ。</li><li>海まで下れば、つぎの段階がひらくよ。まちがい0回・ヒントなしで★3。</li><li>正しく答えたことは、図鑑にのるよ。</li></ol>' +
     '<p class="kawaNote">地図の海岸線は、Natural Earth（パブリックドメイン）をもとにした概略図。川の道すじと湖の位置も概略です。</p>' +
     '<div class="kawaRow"><button class="kawaB" data-act="menu">もどる</button></div>';
 };
@@ -23067,30 +23302,46 @@ const onSheet = e => {
 const openK = () => {
   ensureView();
   SV = loadK();
+  touchedK = false;
   view.hidden = false;
   renderMute();
-  S = null; C = null; clearSigns(); hideBan(); setDots();
+  S = null; C = null; clearSigns(); hideBan(); hideTip(); setDots(); fitInfo();
+  $k('kawaAct').hidden = true; $k('kawaMsg').hidden = false; $k('kawaSkip').hidden = true; $k('kawaFg').hidden = true;
   setQ('川くだり', '段階をえらんでね'); setMsg(''); setFish(false); showCombo();
   $k('kawaDan').textContent = '段階';
+  resize();
   requestAnimationFrame(() => { resize(); });
-  showMenu();
+  // 初めて開いたら（記録がない）、段階1にそのまま入る
+  if (!SV.tut && SV.open === 1 && !Object.keys(SV.best).length) startRun(1); else showMenu();
   startLoop();
 };
 const closeK = () => {
   if (!view) return;
   if (C && C.goalTimer) clearTimeout(C.goalTimer);
-  stopLoop(); view.hidden = true; S = null; C = null; menuOpenK = false;
-  clearSigns(); hideBan();
+  stopLoop(); view.hidden = true; clearSigns(); S = null; C = null; menuOpenK = false;
+  hideBan(); hideTip();
+  $k('kawaAct').hidden = true; $k('kawaMsg').hidden = false; $k('kawaSkip').hidden = true; $k('kawaFg').hidden = true;
   const sh = $k('kawaSh'); sh.hidden = true; sh.innerHTML = '';
 };
-(window.NekoPlay = window.NekoPlay || []).push({ id: 'kawa', title: 'ねこの川くだり', sub: '日本の川と湖', icon: '🛶', open: () => openK() });
+// おさいふ（あそぶのﾊﾑｺｲﾝ）用：クリアした段階の id。基準はこれまでと同じ「最後のコースまでくだった」（best[n].s が1〜3）。
+// ★の付け方（ヒントを使うと★3にならない）と記録の欄（tut）が変わったので、決まりどおり登録に足す。読めない記録は例外を投げる
+const clearedK = () => {
+  const raw = localStorage.getItem(KEY);
+  if (raw == null) return [];
+  const o = JSON.parse(raw);
+  const best = o && typeof o === 'object' && o.best && typeof o.best === 'object' ? o.best : {};
+  return ['1', '2', '3', '4', '5'].filter(k => { const b = best[k]; return !!b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3; });
+};
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'kawa', title: 'ねこの川くだり', sub: '日本の川と湖', icon: '🛶', open: () => openK(), cleared: clearedK });
 if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
   window.__kawaOpen = openK;
   window.__kawaState = () => {
     const g = C && curG(), f = C && curF();
     return { st: C ? C.state : (S ? 'sheet' : 'none'), sheet: !$k('kawaSh').hidden, no: S && S.no, ci: S && S.ci, nc: S && S.courses.length, fi: C && C.fi, nf: C && C.course.forks.length,
       q: f && f.q, opts: f && f.opts, ans: f && f.ans, k: f && f.k, dis: g ? g.dis.slice() : [], misses: S && S.misses, combo: S && S.combo, fish: S && S.fish, el: S && S.el,
-      boat: C && { x: C.boat.x, y: C.boat.y - C.camY }, lanes: g && g.lanes.map(x => x * W), hot: C && C.hot, drag: C && C.drag && { x: C.drag.x, y: C.drag.y }, forkY: g && g.yF - C.camY, poolY: g && g.yP - C.camY, W, H, U };
+      boat: C && { x: C.boat.x, y: C.boat.y - C.camY }, lanes: g && g.lanes.map(x => x * W), touched: touchedK, sel: C && C.sel, queued: C && C.queued, hl: g ? (g.hl || 0) : null, rev: g ? !!g.rev : null, wn: g ? (g.wn || 0) : null, res: g ? g.res : null, asst: g ? !!g.asst : null, hints: S && S.hints,
+      tut: SV && SV.tut, tutT: C && C.tutT, act: !$k('kawaAct').hidden, goTxt: $k('kawaGo').textContent, goDis: $k('kawaGo').disabled, hintHidden: $k('kawaHintB').hidden, tip: $k('kawaTip').hidden ? '' : $k('kawaTip').textContent,
+      drag: C && C.drag && { x: C.drag.x, y: C.drag.y, moved: C.drag.moved }, forkY: g && g.yF - C.camY, poolY: g && g.yP - C.camY, signY: g && signTop(g) - C.camY, W, H, U };
   };
 }
 })();
