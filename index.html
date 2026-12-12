@@ -1754,108 +1754,143 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .cutGo .playIc{width:22px;height:22px;flex:none}
 </style>
 <style id="tanteiCss">
-/* ---------- ねこ探偵（国語の抜き出し）：自分の全画面の層。ids・classes・keyframes は "tantei" で始まる ---------- */
-.tanteiV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* ---------- ねこ探偵（国語の抜き出し）第3版：自分の全画面の層。ids・classes・keyframes は "tantei" で始まる ----------
+   子どもが読む字は16px以上。本文は20px（行の間を広く）。 */
+.tanteiV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tanteiV[hidden]{display:none!important}
+.tanteiV button{touch-action:manipulation}
 .tanteiIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
-.tanteiBar{display:flex;align-items:center;gap:8px;min-height:48px;flex:none}
-.tanteiIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
+.tanteiBar{display:flex;align-items:center;gap:6px;min-height:46px;flex:none}
+.tanteiIc{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
 .tanteiIc svg{width:24px;height:24px}
-.tanteiTitle{flex:1;min-width:0;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tanteiBookB{flex:none;height:40px;border-radius:20px;background:#ffe27a;color:#5a3a00;font-weight:900;font-size:15px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep)}
+.tanteiTitle{flex:1;min-width:0;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.tanteiTitle small{display:block;font-size:16px;color:#cdd9ff;line-height:1.2;font-weight:900}
+.tanteiBookB{flex:none;height:42px;border-radius:21px;background:#ffe27a;color:#5a3a00;font-weight:900;font-size:16px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep)}
+.tanteiBookB[hidden],.tanteiHintB[hidden]{display:none}
 .tanteiBookB svg{width:20px;height:20px;fill:#e0406a}
-.tanteiBump{animation:tanteiBumpK .5s cubic-bezier(.2,.9,.3,1.5)}
-@keyframes tanteiBumpK{30%{transform:scale(1.25)}to{transform:none}}
-.tanteiPlay{flex:1;min-height:0;display:flex;flex-direction:column}
+.tanteiHintB{flex:none;height:42px;min-width:72px;border-radius:21px;background:#fff4c2;color:#5a3a00;font-weight:900;font-size:16px;padding:0 12px;box-shadow:0 3px 0 var(--deep);white-space:nowrap}
+.tanteiHintB:disabled{background:rgba(255,255,255,.16);color:#e8edff;box-shadow:none}
+.tanteiPlay{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .tanteiPlay[hidden]{display:none!important}
-.tanteiCard{position:relative;flex:none;background:var(--paper);color:var(--ink);border-radius:16px;padding:7px 12px 9px;margin:4px 0 8px;box-shadow:0 3px 0 var(--deep)}
-.tanteiCardTop{display:flex;align-items:center;gap:6px;margin-bottom:2px}
-.tanteiNo{border-radius:10px;background:var(--rule);color:var(--ink);font-weight:900;font-size:12.5px;line-height:1;padding:5px 8px;white-space:nowrap}
-.tanteiCombo{border-radius:10px;background:#ff9db0;color:#5a1020;font-weight:900;font-size:12.5px;line-height:1;padding:5px 8px;white-space:nowrap;animation:tanteiPopK .4s cubic-bezier(.2,.9,.3,1.5)}
+.tanteiCard{position:relative;flex:none;background:var(--paper);color:var(--ink);border-radius:16px;padding:7px 12px 8px;margin:4px 0 7px;box-shadow:0 3px 0 var(--deep)}
+.tanteiCombo{position:absolute;left:10px;top:-11px;z-index:1;border-radius:10px;background:#ff9db0;color:#5a1020;font-weight:900;font-size:16px;line-height:1;padding:3px 8px;white-space:nowrap;animation:tanteiPopK .4s cubic-bezier(.2,.9,.3,1.5)}
 .tanteiCombo[hidden]{display:none}
 @keyframes tanteiPopK{from{transform:scale(.4)}to{transform:none}}
-.tanteiQ{margin:0;font-weight:700;font-size:14.5px;line-height:1.5;text-wrap:pretty}
-.tanteiSlot{margin:6px 0 0;padding:5px 8px;border-radius:10px;background:var(--rule);font-size:14.5px;line-height:1.55;font-weight:700}
-.tanteiSlot small{display:block;font-size:11.5px;color:var(--sub);font-weight:700;line-height:1.3}
+.tanteiQ{margin:0;font-weight:700;font-size:16px;line-height:1.5;text-wrap:pretty}
+.tanteiSlot{margin:5px 0 0;padding:3px 8px;border-radius:10px;background:var(--rule);font-size:16px;line-height:1.5;font-weight:700;box-sizing:border-box}
+.tanteiSlot small{display:inline-block;margin-right:6px;font-size:16px;color:var(--sub);font-weight:900}
 .tanteiSlot mark{background:#ffe27a;color:#18213a;border-radius:4px;padding:0 2px}
 .tanteiBlank{color:var(--sub)}
 .tanteiStamp{position:absolute;right:10px;top:-10px;width:78px;height:78px;border-radius:50%;border:4px solid #e0406a;color:#e0406a;background:rgba(255,253,247,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:16px;line-height:1.15;transform:rotate(-14deg);pointer-events:none;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .tanteiStamp[hidden]{display:none}
 .tanteiStampGo{animation:tanteiStampK .42s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes tanteiStampK{from{transform:rotate(-14deg) scale(2.2);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
-.tanteiDoc{position:relative;flex:1;min-height:110px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 14px 26px;touch-action:manipulation;overscroll-behavior:contain}
-.tanteiTxt{font-size:18px;line-height:2.1;font-weight:500;line-break:strict;word-break:normal;letter-spacing:.02em}
+/* 本文と解答らん：右に本文（縦書き。横にだけスクロールする）、左に解答らん（縦のマス） */
+.tanteiDocW{position:relative;z-index:2;flex:1;min-height:120px;display:flex;gap:6px}
+.tanteiAns{flex:none;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;background:var(--paper);color:var(--ink);border-radius:14px;padding:8px 5px;overflow:hidden;font-size:16px;line-height:1.55;font-weight:900}
+.tanteiAg{margin:0 0 0 4px}
+.tanteiAg:last-child{margin-left:0}
+.tanteiAl{color:var(--sub);font-size:16px;font-weight:900;margin-bottom:3px;letter-spacing:.02em}
+.tanteiAlC{display:block;margin:0 0 0 2px}
+.tanteiSq{display:inline-block;width:24px;height:24px;margin:1px 0;border:1.5px solid var(--sub);border-radius:2px;box-sizing:border-box;text-align:center;line-height:21px;font-style:normal;font-size:16px;font-weight:900;color:var(--ink);background:transparent;vertical-align:middle}
+.tanteiSq.tanteiFill{background:#fff4c2;border-color:#e0a000;color:#18213a}
+.tanteiSq.tanteiOver{background:#ffd2da;border-color:#e0406a;border-style:dashed}
+.tanteiSq.tanteiFill.tanteiDone{background:#bff0cf;border-color:#3f9a63}
+.tanteiDocB{position:relative;flex:1;min-width:0;display:flex}
+.tanteiDoc{position:relative;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 10px 8px;touch-action:pan-x;overscroll-behavior:contain;scrollbar-width:none}
+.tanteiDoc::-webkit-scrollbar{display:none}
+.tanteiTxt{-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;min-width:100%;height:100%;font-size:20px;line-height:2.05;font-weight:500;line-break:strict;word-break:normal;letter-spacing:.08em}
 .tanteiPara{margin:0;text-indent:1em}
 .tanteiC{border-radius:3px;transition:background-color .12s}
-.tanteiMk{box-shadow:inset 0 -3px 0 #ff9db0;font-weight:900}
-.tanteiHint{background:rgba(124,192,255,.24)}
-.tanteiSel{background:#ffe27a;color:#18213a}
-.tanteiS{box-shadow:inset 3px 0 0 #e0406a}
-.tanteiE{box-shadow:inset -3px 0 0 #e0406a}
-.tanteiS.tanteiE{box-shadow:inset 3px 0 0 #e0406a,inset -3px 0 0 #e0406a}
+/* ――線：字の右に線（試験の傍線と同じ）。下線の位置の指定はブラウザでちがうので、背景の線で引く（えらんだ色とも重なる） */
+.tanteiC.tanteiMk{background-image:linear-gradient(to left,var(--tanteiMk,#e0406a) 2px,transparent 2px);font-weight:900;border-radius:0}
+.tanteiHint{background:rgba(124,192,255,.3)}
+.tanteiDemoSel{background:rgba(255,226,122,.75)}
+.tanteiDemoS{box-shadow:inset 0 3px 0 #e0406a}
+.tanteiDemoE{box-shadow:inset 0 -3px 0 #e0406a}
+.tanteiDemoS.tanteiDemoSel{box-shadow:inset 0 3px 0 #e0406a}
+.tanteiSel{background:#ffe27a;color:#18213a;border-radius:0}
+.tanteiS{box-shadow:inset 0 3px 0 #e0406a}
+.tanteiE{box-shadow:inset 0 -3px 0 #e0406a}
+.tanteiS.tanteiE{box-shadow:inset 0 3px 0 #e0406a,inset 0 -3px 0 #e0406a}
+.tanteiP{outline:3px solid #e0406a;outline-offset:1px;animation:tanteiPK 1s ease-in-out infinite}
+@keyframes tanteiPK{50%{outline-color:rgba(224,64,106,.25)}}
+.tanteiAim{outline:3px solid #1d3cb4;outline-offset:1px;background:#d7e3ff;color:#18213a}
+.tanteiMk3{border-radius:50%;outline:3px solid #e0406a;outline-offset:1px;background:#ffd2da;color:#8a1020}
+.tanteiCue{position:absolute;top:50%;width:18px;height:40px;margin-top:-20px;border-radius:9px;background:rgba(29,60,180,.85);color:#fff;font-size:10px;line-height:40px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.tanteiCueL{left:-10px}
+.tanteiCueR{right:-10px}
+.tanteiMoreL .tanteiCueL,.tanteiMoreR .tanteiCueR{opacity:1}
+.tanteiDocB::before,.tanteiDocB::after{content:"";position:absolute;top:0;bottom:0;width:20px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.tanteiDocB::before{left:0;border-radius:16px 0 0 16px;background:linear-gradient(90deg,var(--paper),rgba(255,255,255,0))}
+.tanteiDocB::after{right:0;border-radius:0 16px 16px 0;background:linear-gradient(270deg,var(--paper),rgba(255,255,255,0))}
+.tanteiMoreL::before,.tanteiMoreR::after{opacity:1}
 .tanteiRing{animation:tanteiRingK 1s ease-in-out 3;background:#ffd2da;color:#8a1020;outline:2px solid #e0406a}
 @keyframes tanteiRingK{50%{outline-color:transparent;background:transparent}}
-.tanteiAns{outline:2px dashed #e0406a;outline-offset:-1px;animation:tanteiAnsK 1.1s ease-in-out infinite}
+.tanteiRev{outline:2px dashed #e0406a;outline-offset:-1px;animation:tanteiAnsK 1.1s ease-in-out infinite}
 @keyframes tanteiAnsK{50%{outline-color:transparent}}
 .tanteiGot{background:#bff0cf;color:#0b3d1e}
 .tanteiGot.tanteiHead{background:#8be0a8;font-weight:900}
-.tanteiH{position:absolute;width:34px;height:34px;border-radius:50%;background:#e0406a;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:grid;place-items:center;z-index:3;touch-action:none;padding:0;opacity:.95}
-.tanteiH[hidden]{display:none}
-.tanteiH::before{content:"";position:absolute;inset:-8px;border-radius:50%}
-.tanteiH svg{width:18px;height:18px;fill:#fff;pointer-events:none}
-.tanteiHe svg{transform:rotate(180deg)}
-.tanteiDragging .tanteiH{opacity:.55}
 .tanteiFx{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
 .tanteiPaw{position:absolute;width:16px;height:16px;opacity:0;transform:rotate(var(--r)) scale(.3);animation:tanteiPawK .35s forwards cubic-bezier(.2,.9,.3,1.4)}
 .tanteiPaw svg{width:16px;height:16px;fill:#e0406a;display:block}
 @keyframes tanteiPawK{to{opacity:.85;transform:rotate(var(--r)) scale(1)}}
 .tanteiShake{animation:tanteiShakeK .38s}
 @keyframes tanteiShakeK{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
-.tanteiMsg{flex:none;margin:6px 2px 0;min-height:21px;font-weight:700;font-size:14.5px;line-height:1.42;text-wrap:pretty}
-.tanteiMsg:empty{min-height:21px}
-.tanteiNgM{color:#ffd2da}
-.tanteiNgM::before{content:"";display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border:3px solid #ff9db0;border-radius:3px;transform:rotate(45deg) scale(.8)}
-.tanteiOkM{color:#ffe27a}
-.tanteiMasu{flex:none;margin:6px 0 0;display:flex;flex-direction:column;gap:4px}
-.tanteiRow{display:flex;align-items:center;gap:6px;min-height:28px}
-.tanteiLab{flex:none;width:58px;font-size:11.5px;font-weight:900;line-height:1.2;color:#cdd9ff;white-space:pre-line}
-.tanteiSqs{display:flex;flex-wrap:wrap;gap:2px;flex:1;min-width:0}
-.tanteiSq{width:var(--sq);height:var(--sq);border:1.5px solid rgba(255,255,255,.7);border-radius:3px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:calc(var(--sq)*.6);line-height:1;color:#18213a;background:rgba(255,255,255,.08)}
-.tanteiSq.tanteiFill{background:#fffdf7}
-.tanteiSq.tanteiOver{background:#ffd2da;border-color:#ff9db0;border-style:dashed}
-.tanteiSq.tanteiFill.tanteiDone{background:#bff0cf;border-color:#8be0a8}
-.tanteiMore{font-style:normal;font-weight:900}
-.tanteiSt{flex:none;font-size:12.5px;font-weight:900;color:#ffd2da;white-space:nowrap}
-.tanteiSt.tanteiPit{color:#8be0a8}
-.tanteiDock{flex:none;display:flex;gap:8px;padding:8px 0 max(12px,env(safe-area-inset-bottom));align-items:stretch}
-.tanteiNg{flex:none;width:80px;display:flex;flex-direction:column;align-items:center;gap:1px}
-.tanteiNg small{font-size:11px;font-weight:900;line-height:1.2;color:#cdd9ff}
+/* 本文の下の、1行の案内 */
+.tanteiGuide{flex:none;margin:5px 2px 0;height:24px;font-weight:900;font-size:16px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff4c2}
+.tanteiDock{flex:none;display:flex;gap:6px;padding:4px 0 max(10px,env(safe-area-inset-bottom));align-items:flex-end}
+.tanteiNg{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tanteiNg small{font-size:16px;font-weight:900;line-height:1.2;color:#cdd9ff}
 .tanteiNg span{display:flex;gap:4px}
-.tanteiNg button{width:38px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:15px;display:grid;place-items:center}
-.tanteiNg button:active,.tanteiGo:active,.tanteiCase:active,.tanteiWide:active{transform:translateY(2px)}
-.tanteiGo{flex:1;min-width:0;min-height:58px;border-radius:18px;background:#ffcf3f;color:#5a3a00;font-size:18px;font-weight:900;box-shadow:0 3px 0 var(--deep);white-space:nowrap;padding:0 6px;transition:transform .08s}
+.tanteiNg button{width:44px;height:46px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:18px;display:grid;place-items:center}
+.tanteiNg button:disabled{opacity:.35}
+.tanteiNg button:active,.tanteiGo:active,.tanteiCase:active,.tanteiWide:active,.tanteiResB:active{transform:translateY(2px)}
+.tanteiGo{flex:1;min-width:0;height:54px;border-radius:18px;background:#ffcf3f;color:#5a3a00;font-size:17px;font-weight:900;box-shadow:0 3px 0 var(--deep);white-space:nowrap;padding:0 4px;letter-spacing:-.02em;transition:transform .08s}
 .tanteiGo:disabled{background:rgba(255,255,255,.18);color:#e8edff;box-shadow:none}
-.tanteiGo.tanteiNext{background:#8be0a8;color:#0b3d1e}
+/* 答え合わせ・ヒントのカード：下から出る。本文の上の部分は見えたまま */
+.tanteiRes{position:absolute;left:-2px;right:-2px;bottom:0;z-index:6;max-height:64%;overflow-y:auto;background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;padding:12px 16px max(12px,env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.3);animation:tanteiResK .22s cubic-bezier(.2,.9,.3,1.2)}
+.tanteiRes[hidden]{display:none}
+@keyframes tanteiResK{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.tanteiResT{margin:0 0 4px;font-size:19px;font-weight:900;line-height:1.35}
+.tanteiResM{margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.6;text-wrap:pretty}
+.tanteiResB{display:block;width:100%;min-height:52px;border-radius:16px;background:#ffcf3f;color:#5a3a00;font-size:17px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tanteiResok{border-top:6px solid #3f9a63}
+.tanteiResok .tanteiResT{color:#1f7a45}
+.tanteiResok .tanteiResB{background:#8be0a8;color:#0b3d1e}
+.tanteiResng{border-top:6px solid #e0406a}
+.tanteiResng .tanteiResT{color:#c0284f}
+.tanteiReshint{border-top:6px solid #ffcf3f}
+.tanteiReshint .tanteiResT{color:#8a5a00}
+/* 指のお手本 */
+.tanteiHand{position:fixed;left:0;top:0;z-index:8;width:40px;height:46px;pointer-events:none;transition:transform .7s cubic-bezier(.4,.1,.3,1);filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.tanteiHand[hidden]{display:none}
+.tanteiHand svg{width:100%;height:100%;display:block}
+.tanteiHand path{fill:#fff;stroke:#3d4352;stroke-width:2;stroke-linejoin:round}
+.tanteiRip{position:absolute;left:-4px;top:-21px;width:44px;height:44px;border-radius:50%;border:4px solid #ffb000;opacity:0;pointer-events:none}
+.tanteiTapK .tanteiRip{animation:tanteiRipK .6s ease-out}
+.tanteiTapK svg{animation:tanteiPressK .6s ease-out}
+@keyframes tanteiRipK{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.2)}}
+@keyframes tanteiPressK{35%{transform:scale(.86)}}
 .tanteiSheet{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0 max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
 .tanteiSheet[hidden]{display:none!important}
 .tanteiPaper{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 14px;margin:4px 0 10px;box-shadow:0 3px 0 var(--deep)}
 .tanteiHero{display:flex;align-items:center;gap:12px}
-.tanteiHero b{display:block;font-size:17px;font-weight:900;line-height:1.35}
-.tanteiHero small{display:block;font-size:13px;font-weight:700;color:var(--sub);line-height:1.45;margin-top:2px}
+.tanteiHero b{display:block;font-size:18px;font-weight:900;line-height:1.35}
+.tanteiHero small{display:block;font-size:16px;font-weight:700;color:var(--sub);line-height:1.45;margin-top:2px}
 .tanteiHeroCat,.tanteiBigCat{flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2);background:#ffe3ea}
 .tanteiNoCat{display:grid;place-items:center}
 .tanteiNoCat svg{width:60%;height:60%;fill:#e0406a}
-.tanteiHow{margin:0 0 10px;padding:8px 12px 8px 32px;border-radius:14px;background:rgba(255,255,255,.12);font-size:13.5px;font-weight:700;line-height:1.6}
-.tanteiHow svg{width:15px;height:15px;fill:#ff9db0;vertical-align:-2px}
-.tanteiCase{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border-radius:16px;background:#ffe27a;color:#1d3cb4;min-height:62px;box-shadow:0 3px 0 var(--deep);transition:transform .08s}
+.tanteiHow{margin:0 0 10px;padding:8px 12px 8px 32px;border-radius:14px;background:rgba(255,255,255,.12);font-size:16px;font-weight:700;line-height:1.6}
+.tanteiCase{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border-radius:16px;background:#ffe27a;color:#1d3cb4;min-height:64px;box-shadow:0 3px 0 var(--deep);transition:transform .08s}
 .tanteiCase.tanteiLock{background:rgba(255,255,255,.14);color:#e8edff;box-shadow:none}
-.tanteiCaseNo{flex:none;font-size:12px;font-weight:900;background:#fff;color:#1d3cb4;border-radius:10px;padding:4px 7px;white-space:nowrap}
+.tanteiCaseNo{flex:none;font-size:16px;font-weight:900;background:#fff;color:#1d3cb4;border-radius:10px;padding:3px 7px;white-space:nowrap}
 .tanteiLock .tanteiCaseNo{background:rgba(255,255,255,.2);color:#e8edff}
 .tanteiCaseT{flex:1;min-width:0}
-.tanteiCaseT b{display:block;font-size:17px;font-weight:900;line-height:1.3}
-.tanteiCaseT small{display:block;font-size:12.5px;font-weight:700;line-height:1.35;opacity:.85}
+.tanteiCaseT b{display:block;font-size:18px;font-weight:900;line-height:1.3}
+.tanteiCaseT small{display:block;font-size:16px;font-weight:700;line-height:1.35;opacity:.9}
 .tanteiCaseR{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
-.tanteiCaseR small{font-size:11.5px;font-weight:700;white-space:nowrap}
+.tanteiCaseR small{font-size:16px;font-weight:700;white-space:nowrap}
 .tanteiStars{white-space:nowrap;font-size:16px;letter-spacing:1px}
 .tanteiStars i{font-style:normal;color:rgba(0,0,0,.18)}
 .tanteiStars i.on{color:#e0406a}
@@ -1863,45 +1898,56 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .tanteiWide svg{width:18px;height:18px;fill:#ffe27a;flex:none}
 .tanteiWide.tanteiMain{background:#ffcf3f;color:#5a3a00;box-shadow:0 3px 0 var(--deep);font-size:17px;min-height:58px}
 .tanteiH3{margin:0;font-size:20px;font-weight:900;line-height:1.3}
-.tanteiSub{margin:2px 0 8px;font-size:13px;font-weight:700;color:var(--sub)}
-.tanteiRuleNo{margin:0;font-size:12.5px;font-weight:900;color:#e0406a}
-.tanteiRuleK{margin:10px 0 4px;font-size:13px;font-weight:900;color:#e0406a}
-.tanteiRuleL{margin:0;padding-left:20px;font-size:15px;font-weight:700;line-height:1.6}
+.tanteiSub{margin:2px 0 8px;font-size:16px;font-weight:700;color:var(--sub)}
+.tanteiRuleNo{margin:0;font-size:16px;font-weight:900;color:#e0406a}
+.tanteiRuleK{margin:10px 0 4px;font-size:16px;font-weight:900;color:#e0406a}
+.tanteiRuleL{margin:0;padding-left:20px;font-size:16px;font-weight:700;line-height:1.6}
 .tanteiRuleL li{margin:2px 0}
-.tanteiBookS{margin:10px 0 4px;font-size:13px;font-weight:900;color:var(--sub)}
+.tanteiNote{margin:10px 0 0;padding:6px 10px;border-radius:12px;background:var(--rule);font-size:16px;font-weight:900;line-height:1.5}
+.tanteiBookS{margin:10px 0 4px;font-size:16px;font-weight:900;color:var(--sub)}
 .tanteiBookG{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.tanteiEv{border-radius:12px;border:2px dashed var(--rule);padding:6px 8px;min-height:52px}
-.tanteiEv small{display:block;font-size:11px;font-weight:900;color:var(--sub)}
-.tanteiEv b{display:block;font-size:14px;font-weight:900;line-height:1.35;word-break:break-all}
+.tanteiEv{border-radius:12px;border:2px dashed var(--rule);padding:6px 8px;min-height:56px}
+.tanteiEv small{display:block;font-size:16px;font-weight:900;color:var(--sub)}
+.tanteiEv b{display:block;font-size:16px;font-weight:900;line-height:1.35;word-break:break-all}
 .tanteiEvGot{border:2px solid #e0406a;background:rgba(224,64,106,.07)}
 .tanteiDoneP{text-align:center}
 .tanteiDoneT{margin:0;font-size:26px;font-weight:900;color:#e0406a;line-height:1.3}
 .tanteiDoneCat{position:relative;display:inline-block;margin:6px 0 2px}
 .tanteiBigCat{width:96px;height:96px}
-.tanteiDoneCat em{position:absolute;left:78px;top:-4px;background:#ffcf3f;color:#5a3a00;font-style:normal;font-weight:900;font-size:14px;border-radius:12px;padding:3px 8px;white-space:nowrap;transform:rotate(8deg)}
+.tanteiDoneCat em{position:absolute;left:78px;top:-4px;background:#ffcf3f;color:#5a3a00;font-style:normal;font-weight:900;font-size:16px;border-radius:12px;padding:3px 8px;white-space:nowrap;transform:rotate(8deg)}
 .tanteiDoneP .tanteiStars{font-size:28px;display:block}
-.tanteiDoneN{margin:4px 0;font-size:13.5px;font-weight:700;color:var(--sub)}
+.tanteiDoneN{margin:4px 0;font-size:16px;font-weight:700;color:var(--sub)}
 .tanteiDoneN span{white-space:nowrap}
-.tanteiNew{margin:0 0 4px;font-size:14px;font-weight:900;color:#e0406a}
-.tanteiDoneEv{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:6px 0 2px;font-size:14px;font-weight:900}
+.tanteiNew{margin:0 0 4px;font-size:16px;font-weight:900;color:#e0406a}
+.tanteiDoneEv{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:6px 0 2px;font-size:16px;font-weight:900}
 .tanteiDoneEv span{background:rgba(224,64,106,.08);border-radius:8px;padding:2px 6px}
 .tanteiDoneP .tanteiRuleL,.tanteiDoneP .tanteiRuleK{text-align:left}
-.tanteiAllDone{margin:0 0 10px;font-size:14.5px;font-weight:900;text-align:center;color:#ffe27a}
-.tanteiLoupe{position:fixed;z-index:4;background:#fffdf7;color:#18213a;border-radius:14px;padding:6px 10px;font-size:26px;font-weight:700;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;border:2px solid #e0406a}
+.tanteiAllDone{margin:0 0 10px;font-size:16px;font-weight:900;text-align:center;color:#ffe27a}
+.tanteiLoupe{position:fixed;z-index:7;background:#fffdf7;color:#18213a;border-radius:14px;padding:6px 10px;font-size:26px;font-weight:700;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;border:2px solid #1d3cb4}
 .tanteiLoupe[hidden]{display:none}
 .tanteiLs{background:#ffe27a}
-.tanteiLi{outline:2px solid #e0406a;border-radius:3px}
-.tanteiConf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.tanteiLi{outline:3px solid #1d3cb4;border-radius:3px;background:#d7e3ff}
+.tanteiConf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .tanteiConf i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:tanteiConfK 2.4s ease-in forwards}
 @keyframes tanteiConfK{to{transform:translate(var(--x),105vh) rotate(540deg)}}
-@media (max-width:359px){.tanteiTxt{font-size:17px}.tanteiNg{width:76px}.tanteiNg button{width:36px}.tanteiGo{font-size:16.5px}}
-@media (max-height:620px){.tanteiCard{padding:5px 10px 7px;margin:2px 0 6px}.tanteiQ{font-size:14px;line-height:1.45}.tanteiSlot{font-size:14px;margin-top:4px;padding:3px 8px}.tanteiDock{padding-top:6px}.tanteiGo{min-height:52px}.tanteiNg button{height:40px}}
+/* せまい画面（幅320など）：左右の余白を少しへらして、▲▼（44px）と「これが証拠！」を1列に入れる */
+@media (max-width:359px){.tanteiV{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.tanteiGo{font-size:16px}.tanteiHintB{min-width:64px;padding:0 10px}.tanteiBar{gap:5px}}
+/* 低い画面：本文の箱（縦書きの行の長さ）をできるだけ高くとる。字の大きさは変えない */
+@media (max-height:700px){.tanteiBar{min-height:44px}.tanteiIc{width:40px;height:40px}.tanteiCard{padding:6px 10px 7px;margin:3px 0 6px}
+.tanteiQ{line-height:1.45}.tanteiSlot{line-height:1.45;margin-top:4px}.tanteiDoc{padding:8px 8px 6px}.tanteiAns{padding:6px 4px}
+.tanteiGuide{margin-top:4px}.tanteiDock{padding-bottom:max(8px,env(safe-area-inset-bottom))}.tanteiGo{height:50px}}
+@media (max-height:520px){.tanteiBar{min-height:42px}.tanteiTitle{line-height:1.15}.tanteiTitle small{line-height:1.15}.tanteiCard{margin:2px 0 5px;padding:5px 5px 6px}
+.tanteiQ{line-height:1.4}.tanteiSlot{line-height:1.4;padding:2px 6px;overflow:hidden}.tanteiSq{width:21px;height:21px;line-height:18px}.tanteiAns{padding:5px 3px}.tanteiTxt{line-height:1.95;letter-spacing:.05em}.tanteiGuide{margin-top:3px;height:22px;line-height:22px}
+.tanteiNg small{line-height:1.1}.tanteiNg button{height:44px}.tanteiGo{height:48px}.tanteiDock{padding-top:2px;padding-bottom:max(6px,env(safe-area-inset-bottom))}}
 @media (prefers-color-scheme:dark){
-.tanteiHint{background:rgba(124,192,255,.2)}
+.tanteiHint{background:rgba(124,192,255,.26)}
 .tanteiSel{background:#ffcf3f;color:#18213a}
 .tanteiGot{background:#2f6e48;color:#f3f0e6}
 .tanteiGot.tanteiHead{background:#3f9a63;color:#fff}
 .tanteiRing{background:#5a2430;color:#ffd2da}
+.tanteiMk3{background:#5a2430;color:#ffd2da;outline-color:#ff9db0}
+.tanteiAim{background:#2b3f86;color:#fff;outline-color:#9db8ff}
 .tanteiSlot mark{background:#ffcf3f}
 .tanteiStamp{background:rgba(37,44,68,.94);border-color:#ff9db0;color:#ff9db0}
 .tanteiStars i{color:rgba(255,255,255,.2)}
@@ -1909,9 +1955,19 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .tanteiEvGot{border-color:#ff9db0;background:rgba(255,157,176,.1)}
 .tanteiRuleNo,.tanteiRuleK,.tanteiNew,.tanteiDoneT{color:#ff9db0}
 .tanteiDoneEv span{background:rgba(255,157,176,.12)}
-.tanteiMk{box-shadow:inset 0 -3px 0 #ff9db0}
+.tanteiV{--tanteiMk:#ff9db0}
+.tanteiSq.tanteiFill{background:#ffcf3f;border-color:#ffcf3f}
+.tanteiSq.tanteiFill.tanteiDone{background:#3f9a63;border-color:#8be0a8;color:#fff}
+.tanteiSq.tanteiOver{background:#5a2430;border-color:#ff9db0;color:#ffd2da}
+.tanteiResok .tanteiResT{color:#8be0a8}
+.tanteiResng .tanteiResT{color:#ff9db0}
+.tanteiReshint .tanteiResT{color:#ffe27a}
+.tanteiCue{background:rgba(255,157,176,.85);color:#18213a}
+.tanteiDocB::before{background:linear-gradient(90deg,var(--paper),rgba(0,0,0,0))}
+.tanteiDocB::after{background:linear-gradient(270deg,var(--paper),rgba(0,0,0,0))}
 }
-@media (prefers-reduced-motion:reduce){.tanteiPaw,.tanteiStampGo,.tanteiCombo,.tanteiBump,.tanteiShake,.tanteiRing,.tanteiAns{animation:none!important}.tanteiPaw{opacity:.85;transform:rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.tanteiPaw,.tanteiStampGo,.tanteiCombo,.tanteiShake,.tanteiRing,.tanteiRev,.tanteiP,.tanteiRes,.tanteiTapK .tanteiRip,.tanteiTapK svg{animation:none!important}
+.tanteiPaw{opacity:.85;transform:rotate(var(--r))}.tanteiHand{transition:transform .25s}}
 </style>
 <style id="jidaiCss">
 /* ---------- time-travel history game (ねこのタイムトラベル): its own full-screen layer, ids, classes and keyframes start with "jtr" ---------- */
@@ -8350,6 +8406,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 44, d: '12/13', t: '一歩ずつ：解けたら「解けた！」', s: '一歩ずつで最後まで解くと、猫と紙ふぶきで「解けた！」が出るよ。式がどう短くなったかと、□に答えを入れた確かめ算も見られるよ。もどったら、見つけた答えが小さく出ているよ。' },
   { id: 45, d: '12/13', t: 'ねこの川くだり：さかな図鑑と★名物', s: '川の上流・中流・下流で、とれるさかながかわるよ。さかな図鑑と、分かれ道の手がかりになる★名物もできたよ。' },
   { id: 46, d: '12/13', t: '地層ストン：崖のなぞ', s: '「断層としゅう曲」と「できる順番」が、崖のなぞになったよ。下の地層をおしたり引っぱったりして、上の崖と同じ形にしよう。' },
+  { id: 47, d: '12/13', t: 'ねこ探偵：本文が縦書きに', s: '本文が試験と同じ縦書きになったよ。はじめの字とおわりの字をタップしてえらび、▲▼で1字ずつ直せるよ。こまったら「ヒント」を押してね。事件は12、証拠は60にふえたよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -18883,9 +18940,9 @@ window.__playPay = { collect, check, gameOn };   // 確かめるときだけ使�
 </script>
 <script id="tanteiJs">
 {
-/* ---------- ねこ探偵（2026-12-12）：国語の「ぬき出し」を、指で証拠をかこんで練習するゲーム ----------
-   自分の全画面の層（ids・classes は "tantei" で始まる）。記録は tangocho-tantei-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
-   文章はすべてこのゲームのために書いたもの。ﾊﾑｺｲﾝは出さない。外への通信・外からの読みこみはしない。 */
+/* ---------- ねこ探偵（2026-12-13、v3：本文を縦書きに・はじめとおわりをタップしてえらぶ・事件12・証拠60）：国語の「ぬき出し」を、指で証拠をかこんで練習するゲーム ----------
+   自分の全画面の層（ids・classes は "tantei" で始まる）。記録は tangocho-tantei-v1 だけ（v1 と同じ形。今までの記録はそのまま使う）。入口は「あそぶ」（window.NekoPlay）。
+   文章はすべてこのゲームのために書いたもの。ﾊﾑｺｲﾝはゲームの中では出さない（おさいふへは cleared() で事件の key を返す）。外への通信・外からの読みこみはしない。 */
 /* ---------- ねこ探偵：問題を読みとる・判定する（画面にはさわらない） ---------- */
 const TK = {};
 TK.find = (arr, str) => {
@@ -18977,23 +19034,26 @@ TK.judge = (Q, s, e) => {
   return { code: 'edge', msg: p.join('') };
 };
 /* ---------- ねこ探偵：事件（段階）と証拠（問題）。文章はすべてこのゲームのために書いたもの ----------
+   事件は、画面に出す順（やさしい形から入試の形へ）にならべる。key は記録とおさいふの段階の id（あとで変えない）。
+   key 0〜4 は第1版からの事件（記録の best の番号）。5 からは第3版でふえた事件。
    kind: 'sent' … 一文（またはひと続きの文）を全部かこむ。答えは「はじめの head 字」
          'n'    … ちょうど n 字をかこむ（マスの数）
          'ends' … 部分をかこむ。答えは「はじめとおわりの n 字」。len があれば全体の字数も決まっている
    ans: 文の番号の [はじめ, おわり]（0から）か、本文の言葉（本文に1回だけ）
    slot: 当てはめて読む文。＿ のところに、えらんだ字が入る
-   traps: [文の番号か言葉, 一言]  よくある取りちがえへの一言
+   traps: [文の番号か言葉, 一言]  よくある取りちがえへの一言（字数が決まった問題では、同じ字数のものだけ）
    msgs: sEarly / sLate / eEarly / eLate / mid / away を問題ごとに変えるとき
-   where: 場所がちがうときに出す、探す手がかり */
+   mark: [――線を引く言葉, 文の番号]
+   where: 探す手がかり（ヒント1と、場所がちがうときに出す） */
 const STAGES = [
   {
-    name: '一文をかこめ', sub: '文のはじまりとおわり',
+    key: 0, name: '一文をかこめ', sub: '文のはじまりとおわり',
     rule: ['一文は、前の「。」のすぐ次から、「。」まで。', '「はじめの五字」は、まず文を全部かこんでから、先頭にもどって数える。'],
     list: [
       {
         id: 'a1', kind: 'sent', head: 5, ans: [3, 3],
         p: [['ねこのひげは、ただの飾りではない。', 'ひげの根もとには神経が集まっていて、わずかな空気の動きも感じとることができる。', 'そのため、ねこは暗い場所でも、物にぶつからずに歩ける。', 'ひげは、ねこにとって目と同じくらい大切な道具なのだ。']],
-        q: '筆者は、ひげがねこにとってどんなものだとまとめていますか。それが書かれた一文を探し、はじめの五字を書きましょう。',
+        q: '筆者は、ひげがねこにとってどんなものだとまとめていますか。それが書かれた一文を探し、はじめの五字をぬき出しなさい。',
         traps: [[[0, 0], 'それは「何ではないか」を言った文。「何なのか」をまとめた文を探そう。']],
         where: '「ひげは」で始まる文を、一つずつ読んでみよう。',
         why: '「〜なのだ」とまとめている最後の文。「ひげは、」の「、」も一字に数えるよ。'
@@ -19001,7 +19061,7 @@ const STAGES = [
       {
         id: 'a2', kind: 'sent', head: 5, ans: [2, 2],
         p: [['リレーの順番を決める話し合いで、ユイはアンカーに手をあげなかった。', '走るのがきらいなわけではない。', 'けれども、最後に抜かれてみんなをがっかりさせるのが、何よりこわかった。', 'ユイはうつむいたまま、だれかが手をあげるのを待っていた。']],
-        q: 'ユイがアンカーに手をあげなかった本当のわけが分かる一文を探し、はじめの五字を書きましょう。',
+        q: 'ユイがアンカーに手をあげなかった本当のわけが分かる一文を探し、はじめの五字をぬき出しなさい。',
         traps: [[[1, 1], 'それは「わけではない」こと。本当のわけは、そのあとの文に書いてあるよ。']],
         msgs: { mid: 'その言葉は、証拠の文の中にあるね。でも、文の頭の「けれども、」も、その文の一部。前の「。」のすぐ次からかこもう。' },
         where: 'ユイが「こわかった」ことを探してみよう。',
@@ -19010,7 +19070,7 @@ const STAGES = [
       {
         id: 'a3', kind: 'sent', head: 5, ans: [3, 3],
         p: [['町の図書館では、毎月、本の福袋を貸し出している。', '中身は見えず、表には「雨の日に読みたい本」のように、ひと言だけ書いてある。', '自分では選ばないような本に出会えるので、思いがけずお気に入りが見つかったという人が多い。', 'つまり福袋は、本と人とを偶然に出会わせるしかけなのだ。']],
-        q: '筆者は、「本の福袋」の役わりを、短くまとめています。その一文を探し、はじめの五字を書きましょう。',
+        q: '筆者は、「本の福袋」の役わりを短くまとめています。その一文を探し、はじめの五字をぬき出しなさい。',
         traps: [[[2, 2], 'それは、福袋を借りた人に起きたこと。役わりを、短くまとめた文を探そう。']],
         where: '前に書いたことをまとめる言葉を探してみよう。',
         why: '「つまり」は、前に書いたことをまとめる合図。まとめの文は「つまり」からかこもう。'
@@ -19018,21 +19078,29 @@ const STAGES = [
       {
         id: 'a4', kind: 'sent', head: 5, ans: [3, 3],
         p: [['「もう一回だけ。」と言って、ソウタは紙ひこうきをまた投げた。', 'ひこうきは、さっきよりも少しだけ遠くまで飛んで、花だんのふちに落ちた。', 'ソウタは走っていって拾い上げると、つばさの先をほんの少し折り曲げて、また投げた。', 'うまく飛ばない理由を、自分の手で一つずつ確かめたかったのだ。', '夕方、ひこうきはとうとう、校庭のはしまで飛んだ。']],
-        q: 'ソウタが、つばさの先を少し折り曲げて、また紙ひこうきを投げたのはなぜですか。それが分かる一文を探し、はじめの五字を書きましょう。',
+        q: 'ソウタが、つばさの先を少し折り曲げて、また紙ひこうきを投げたのはなぜですか。それが分かる一文を探し、はじめの五字をぬき出しなさい。',
         traps: [[[0, 0], 'それは、ソウタが言ったことと、したこと。なぜそうしたのかを説明している文を探そう。'], [[2, 2], 'それは、ソウタがしたこと。なぜそうしたのかを説明している文を探そう。']],
         where: '「〜のだ」と、わけを説明している文を探してみよう。',
         why: '「〜たかったのだ」と、わけを説明している文。「自分の手で」から写すと、文のとちゅうになってしまうよ。'
+      },
+      {
+        id: 'a5', kind: 'sent', head: 5, ans: [3, 3],
+        p: [['雨上がりの朝、庭のアジサイの葉に、カタツムリが何びきもいた。', 'カタツムリは、体がかわくと生きていけない。', 'だから、晴れた日は、うずまきのからの中にこもって、じっとしている。', '雨がふると外に出てくるのは、しめった空気の中なら、体がかわく心配がないからだ。']],
+        q: 'カタツムリが雨の日に外に出てくるのはなぜですか。そのわけが書かれた一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[1, 1], 'それは、カタツムリの体のこと。雨の日に「外に出てくる」わけを書いた文を探そう。'], [[2, 2], 'それは、晴れた日のようす。雨の日のことを書いた文を探そう。']],
+        where: '「〜からだ」で終わる文を見てみよう。',
+        why: '「〜のは、〜からだ」は、わけを説明する形。文は「雨がふると」から始まる。「しめった空気の中なら」から写すと、文のとちゅうになるよ。'
       }
     ]
   },
   {
-    name: 'マスぴったり', sub: '字数と、当てはめて読む',
+    key: 1, name: 'マスぴったり', sub: '字数と、当てはめて読む',
     rule: ['マスの数が字数。「、」「。」や小さい「っ」「ゅ」も一字。', 'えらんだら、（　）に当てはめて読んでみる。つながらなければ、場所がちがう。'],
     list: [
       {
         id: 'b1', kind: 'n', n: 11, ans: 'カラスやヘビなどの天敵',
         p: [['ツバメは、春になると南の国から日本へわたってくる。', '人の家ののき下に巣を作ることが多いのは、カラスやヘビなどの天敵が、人のいる場所には近づきにくいからだ。', '人間を用心棒のようにして、ひなを守っているともいえる。', '秋になると、ツバメはまた南の国へわたっていく。']],
-        q: 'ツバメがのき下に巣を作るわけを、次のようにまとめました。（　）に入る言葉を、本文から十一字でぬき出しましょう。',
+        q: 'ツバメがのき下に巣を作るわけを、次のようにまとめました。（　）に入る言葉を、本文中から十一字でぬき出しなさい。',
         slot: '人のいる場所には、＿が近づきにくいから。',
         where: '「巣」という言葉が出てくる文を見てみよう。',
         why: '「天敵」だけでは二字。どんな天敵かを表す「カラスやヘビなどの」までふくめて十一字。当てはめると、ぴったりつながるね。'
@@ -19040,7 +19108,7 @@ const STAGES = [
       {
         id: 'b2', kind: 'n', n: 9, ans: 'きゅうりやなすなど',
         p: [['おばあちゃんの家の台所には、古いぬか床のつぼがある。', '毎朝、おばあちゃんは手でぬかをかき混ぜて、きゅうりやなすなどの夏野菜をつけこむ。', '手にぬかのにおいがついても、ちっともいやそうではない。', '「この子は生きているからね。」と、つぼに話しかけることさえある。']],
-        q: 'おばあちゃんが毎朝つけこむものを、次のようにまとめました。（　）に入る言葉を、本文から九字でぬき出しましょう。',
+        q: 'おばあちゃんが毎朝つけこむものを、次のようにまとめました。（　）に入る言葉を、本文中から九字でぬき出しなさい。',
         slot: '＿の夏野菜',
         where: '「毎朝」と書いてある文を見てみよう。',
         why: '「など」までで九字。「の」は（　）のあとにもう書いてあるから写さない。小さい「ゅ」も一字だよ。'
@@ -19048,7 +19116,7 @@ const STAGES = [
       {
         id: 'b3', kind: 'n', n: 9, ans: '教室で図かんを読む',
         p: [['休み時間になると、兄のレンはすぐに外へ出て、校庭でボールをける。', 'いつもだれよりも汗だくになって、チャイムが鳴るまでもどってこない。', '弟のカイは、そんな兄とはちがって、教室で図かんを読むのが好きだ。', '虫や星の名前を、もういくつも覚えている。']],
-        q: '弟のカイは、休み時間をどのように過ごすのが好きですか。（　）に入る言葉を、本文から九字でぬき出しましょう。',
+        q: '弟のカイは、休み時間をどのように過ごすのが好きですか。（　）に入る言葉を、本文中から九字でぬき出しなさい。',
         slot: 'カイは、休み時間に＿のが好きだ。',
         traps: [['校庭でボールをける', 'それは兄のレンのこと。当てはめると文はつながるけれど、問題は「弟のカイ」。カイのことが書いてある文を探そう。']],
         where: '「弟のカイ」が出てくる文を見てみよう。',
@@ -19057,30 +19125,137 @@ const STAGES = [
       {
         id: 'b4', kind: 'n', n: 20, ans: '本を読んだり、外の景色をながめたりできる',
         p: [['父の会社までは、電車で一時間かかる。', '父は毎朝、その電車にゆられて会社へ向かう。', 'わたしが「大変じゃない？」と聞くと、父は笑って答えた。'], ['「本を読んだり、外の景色をながめたりできるから、けっこう楽しいよ。」']],
-        q: '父は、電車に乗っている時間をどう思っていますか。（　）に入る言葉を、本文から二十字でぬき出しましょう。',
+        q: '父は、電車に乗っている時間をどう思っていますか。（　）に入る言葉を、本文中から二十字でぬき出しなさい。',
         slot: '＿から、けっこう楽しい。',
         where: '父が答えた言葉の中を見てみよう。',
         why: 'せりふの中からぬき出す問題。「読んだり、」の「、」も一マス使うよ。「から」は（　）のあとにあるので入れない。'
+      },
+      {
+        id: 'b5', kind: 'n', n: 10, ans: '平たくてつるつるした',
+        p: [['日曜日、わたしは弟と二人で、近所の川原へ石を拾いに行った。', '弟は、平たくてつるつるした石ばかりを、ポケットいっぱいに集めていた。', 'わたしが「どうするの。」と聞くと、弟は「水切りの練習に使うんだ。」と胸をはった。']],
+        q: '弟が集めていたのは、どんな石ですか。（　）に入る言葉を、本文中から十字でぬき出しなさい。',
+        slot: '弟は、＿石を集めていた。',
+        where: '弟が「集めていた」と書いてある文を見てみよう。',
+        why: '「石ばかりを」の前が、石のようす。（　）のあとに「石」があるから、「石」は入れないよ。'
       }
     ]
   },
   {
-    name: '指示語のさす先', sub: 'それ・これ・こんな',
+    key: 5, name: '文のさかい', sub: '「」と「！」に気をつける',
+    rule: ['会話の「」のあとに「と言った」などが続くときは、そこまでで一文。', '「！」「？」も、文の終わりのしるし。', 'かぎかっこ（「」）も一字に数える。'],
+    list: [
+      {
+        id: 'f1', kind: 'sent', head: 5, ans: [1, 1],
+        p: [['放課後、サトシは図書室で、ずっと読みたかった本をやっと見つけた。', '「これ、借りてもいいですか。」とサトシがたずねると、司書の先生は笑ってうなずいた。', 'サトシは本をかかえて、走るように家へ帰った。']],
+        q: 'サトシが、本を借りてもよいか先生にたずねたことが書かれた一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[2, 2], 'それは、借りたあとのこと。先生にたずねたことが書かれた文を探そう。']],
+        msgs: { eEarly: 'はじめはぴったり！でも、かぎの中の「。」で文は終わらないよ。「〜うなずいた。」まで続いている。' },
+        where: 'かぎかっこ（「」）の中の言葉に注目しよう。',
+        why: '会話の「」のあとに「と〜」と続くときは、そこまでで一文。かぎの中の「。」では、文は終わらないよ。'
+      },
+      {
+        id: 'f2', kind: 'sent', head: 5, ans: [1, 1],
+        p: [['カラスは、とてもかしこい鳥だといわれる。', 'たとえば、かたいクルミを道路に置き、通りかかった車にひかせて、からを割って、中身を食べることがある。', 'また、人の顔を見分けて、いやなことをした人を覚えているという研究もある。', 'このように、カラスは、生きるためにさまざまなかしこさを見せるのである。']],
+        q: 'カラスが、えさを手に入れるためにくふうしている例が書かれた一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[2, 2], 'それも、カラスのかしこさの例。でも、えさを手に入れるくふうではないね。'], [[3, 3], 'それは、例をまとめた筆者の考え。くふうの「例」が書かれた文を探そう。']],
+        msgs: { mid: 'その言葉は、証拠の文の中にあるね。でも、文の頭の「たとえば、」も、その文の一部。前の「。」のすぐ次からかこもう。' },
+        where: '「たとえば」は、例を書きはじめる合図。',
+        why: '「たとえば、」から、例の文が始まる。「かたいクルミを」から写すと、文のとちゅうになってしまうよ。「、」も一字。'
+      },
+      {
+        id: 'f3', kind: 'sent', head: 5, ans: [1, 1],
+        p: [['「やった！」'], ['ゴールのテープを切ったとたん、ハルカは思わず両手をつき上げた。', '何度も転んだ練習の日々が、頭の中にうかんでは消えた。', 'ハルカは、ゴールの向こうで手をふる母のところへかけ出した。']],
+        q: 'ゴールしたとたんに、ハルカがとった動作が書かれた一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[3, 3], 'それは、ゴールしたあとにしたこと。ゴールした、そのときの動作が書かれた文を探そう。'], [[0, 0], '「やった！」は、ハルカのさけび声。ハルカの「動作」が書かれた文を探そう。']],
+        msgs: { sEarly: 'はじめが少し前から。「やった！」は、それだけで一つの文。「！」も、文の終わりのしるしだよ。' },
+        where: '「とたん」という言葉を探してみよう。',
+        why: '「やった！」は「！」で終わる一つの文。次の「ゴールのテープを」から、新しい文が始まっている。'
+      },
+      {
+        id: 'f4', kind: 'sent', head: 5, ans: [1, 2],
+        p: [['チョウは、花のみつをすうために、ストローのような長い口をもっている。', 'ふだんは、その口をくるくると丸めている。', 'みつをすうときだけ、のばして花のおくへさしこむのだ。', 'このように、チョウの口は、べんりなしくみになっている。']],
+        q: 'チョウの口が、ふだんと、みつをすうときとで、どうちがうかが書かれたひと続きの二文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[3, 3], 'それは、筆者のまとめの一文。ふだんのようすと、みつをすうときのようすを、それぞれ書いた二文を探そう。']],
+        where: '「ふだんは」で始まる文から読んでみよう。',
+        why: '「ふだんは〜」の文と「みつをすうときだけ〜」の文が、ひと続き。二文をまとめてかこんでから、先頭にもどって五字。「、」も一字だよ。'
+      },
+      {
+        id: 'f5', kind: 'sent', head: 6, ans: [2, 2],
+        p: [['帰り道、ナナはずっとだまっていた。', '昼休みに、親友のアヤとけんかをしてしまったのだ。', '「あした、自分から先にあやまろう。」と決めたのは、家の門の前まで来たときだった。', 'そう決めると、少しだけ足が軽くなった。']],
+        q: 'ナナが、アヤにあやまろうと決めたことが書かれた一文を探し、はじめの六字をぬき出しなさい。',
+        traps: [[[3, 3], 'それは、決めたあとの気持ち。決めたことそのものが書かれた文を探そう。'], [[1, 1], 'それは、けんかをしたこと。あやまろうと決めたことが書かれた文を探そう。']],
+        msgs: { eEarly: 'はじめはぴったり！でも、かぎの中の「。」で文は終わらないよ。「〜ときだった。」まで続いている。' },
+        where: '心の中の言葉も、かぎかっこで書くことがあるよ。',
+        why: '「」のあとに「と決めたのは」と続くので、文は「ときだった。」まで。かぎかっこも一字に数えて、はじめの六字。'
+      }
+    ]
+  },
+  {
+    key: 6, name: 'はじめとおわり', sub: '部分をかこんで、両はしを数える',
+    rule: ['かこむ所を全部決めてから、はじめとおわりの字を数える。', '例をまとめた文や、筆者の考えの文は、例に入れない。', '字数が決まっていれば、マスの数で確かめる。'],
+    list: [
+      {
+        id: 'g1', kind: 'ends', n: 5, ans: [1, 2],
+        p: [['昔の人は、季節の変わり目を、身のまわりの生き物で知った。', 'たとえば、ツバメが来るのを見て、春が来たと感じた。', 'また、セミの声が聞こえなくなると、夏の終わりを知った。', 'カレンダーがなくても、生き物たちが季節を教えてくれたのである。']],
+        q: '昔の人が、生き物で季節を知った例が書かれているひと続きの二文を探し、はじめとおわりの五字をぬき出しなさい。',
+        msgs: { sEarly: 'はじめが少し前から。最初の文は、例ではなく、まとめて言った文だよ。', eLate: 'おわりが少し後ろまで。最後の文は、例をまとめた文だよ。', eEarly: 'おわりが少し前で止まっているよ。例は、まだ続いている。' },
+        where: '「たとえば」と「また」に注目しよう。',
+        why: '「たとえば」「また」は、例をならべる合図。例は二つの文。まとめの文は入れないよ。'
+      },
+      {
+        id: 'g2', kind: 'ends', n: 3, len: 28, ans: '手のひらにずしりと重く、太陽の熱でほんのりあたたかかった',
+        p: [['夏休みの最後の日、ぼくはおじいちゃんの畑で、トマトをもいだ。', '真っ赤に実ったトマトは、手のひらにずしりと重く、太陽の熱でほんのりあたたかかった。', 'その場でかぶりつくと、あまずっぱい汁が口いっぱいに広がった。']],
+        q: '手にとったときのトマトのようすを表している二十八字の部分を探し、はじめとおわりの三字をぬき出しなさい。',
+        msgs: { sEarly: 'はじめが少し前から。「真っ赤に実った」は、目で見たようす。手にとったときのようすは、そのあとだよ。' },
+        where: '「手のひら」という言葉を探してみよう。',
+        why: '「ずしりと重く」と「ほんのりあたたかかった」の二つが、手にとったときのようす。「、」も一字に数えて二十八字。'
+      },
+      {
+        id: 'g3', kind: 'ends', n: 4, len: 37, ans: '目の不自由な人が、足のうらや、つえの先で感じとって、安全に歩けるようにする',
+        p: [['駅のホームには、点字ブロックという黄色いでこぼこの板がしいてある。', 'これは、目の不自由な人が、足のうらや、つえの先で感じとって、安全に歩けるようにするためのものだ。', 'ブロックの上に荷物を置いたり、立ち止まったりすると、その人の通り道をふさいでしまう。']],
+        q: '点字ブロックは、何のためにしいてあるのですか。「ため。」に続くように、本文中から三十七字で探し、はじめとおわりの四字をぬき出しなさい。',
+        slot: '＿ため。', slotL: '「ため。」に続けると',
+        msgs: { sEarly: 'はじめが少し前から。「これは、」は入れないよ。「ため。」に続けて読んでみよう。', eLate: 'おわりが少し後ろまで。「ため」の前で止めよう。' },
+        where: '「ため」という言葉を探そう。',
+        why: '「〜ためのものだ」の「ため」の前までが、しいてあるわけ。当てはめると「安全に歩けるようにするため。」とつながるね。'
+      },
+      {
+        id: 'g4', kind: 'ends', n: 5, ans: [1, 3],
+        p: [['そのころ、わたしには毎朝の楽しみがあった。'], ['家を出ると、まず角のパン屋さんの前で立ち止まる。', 'やき上がったばかりのパンのにおいを、胸いっぱいにすいこむのだ。', 'それから、川ぞいの道を通って、カモの親子が泳いでいるかどうかを確かめる。'], ['この楽しみがあったから、わたしは遠い学校まで、毎日歩いて通うことができた。']],
+        q: '「毎朝の楽しみ」の中身が書かれている部分を探し、はじめとおわりの五字をぬき出しなさい。',
+        msgs: { sEarly: 'はじめが少し前から。最初の段落は、楽しみの中身ではなく、楽しみが「あった」と言っているだけだよ。', eLate: 'おわりが少し後ろまで。最後の段落は、楽しみがあったからできたこと。', eEarly: 'おわりが少し前で止まっているよ。楽しみは、まだ続いている。' },
+        where: 'まん中の段落を、はじめから読んでみよう。',
+        why: '楽しみの中身は、パン屋さんのにおいと、カモの親子。まん中の段落の三つの文を全部かこむよ。'
+      },
+      {
+        id: 'g5', kind: 'ends', n: 3, ans: 'おしりをふる時間の長さで',
+        p: [['ミツバチは、えさのある花を見つけると、巣にもどって仲間にその場所を伝える。', '巣の中で、おしりをふりながら、八の字をえがくようにおどるのである。', '体の向きで花のある方角を、おしりをふる時間の長さで花までのきょりを知らせているという。', 'ことばを使わなくても、ミツバチはおどりで大切なことを伝え合っているのだ。']],
+        q: 'ミツバチは、花までのきょりを、どのようにして仲間に知らせていますか。それが書かれた部分を探し、はじめとおわりの三字をぬき出しなさい。',
+        slot: '＿花までのきょりを知らせる。', slotL: '当てはめると',
+        traps: [['体の向きで', 'それは、花のある「方角」の知らせ方。「きょり」の知らせ方を探そう。']],
+        msgs: { eEarly: 'おわりが少し前で止まっているよ。（　）に当てはめて、つながるか読んでみよう。' },
+        where: '「きょり」という言葉が出てくる文を見よう。',
+        why: '体の向きで「方角」、おしりをふる時間の長さで「きょり」。二つの組み合わせを取りちがえないようにしよう。'
+      }
+    ]
+  },
+  {
+    key: 2, name: '指示語のさす先', sub: 'それ・これ・こんな',
     rule: ['指示語は、ふつう前に出てきたことをさす。', 'さす言葉を指示語のところに入れて読み、意味が通るか確かめる。', '「こんな」「次の」は、あとのことをさすこともある。'],
     list: [
       {
         id: 'c1', kind: 'n', n: 9, ans: '羽をいためたスズメ', mark: ['それ', 2],
         p: [['休み時間、ケンタは校庭のすみで、羽をいためたスズメを見つけた。', 'そっと両手ですくい上げると、スズメは小さくふるえていた。', 'ケンタはそれを先生に見せようと、急いで職員室へ向かった。']],
-        q: '「それ」がさしているものを、本文から九字でぬき出しましょう。',
-        slot: 'ケンタは＿を先生に見せようと、急いで職員室へ向かった。', slotL: '「それ」に入れて読むと',
+        q: '――線「それ」が指しているものを、本文中から九字でぬき出しなさい。',
+        slot: 'ケンタは＿を先生に見せようと、急いで職員室へ向かった。', slotL: '「それ」に入れると',
         traps: [['小さくふるえていた', 'それはスズメのようす。先生に「見せよう」としたものは何かな。「それ」に入れて読んでみよう。']],
         where: '「それ」より前に出てきたものを探そう。',
         why: '指示語は、ふつう前に出てきたものをさす。入れて読むと「羽をいためたスズメを先生に見せよう」で、意味が通るね。'
       },
       {
-        id: 'c2', kind: 'ends', n: 5, ans: [1, 3], mark: ['こんな', 0],
+        id: 'c2', kind: 'ends', n: 5, ans: [1, 3], mark: ['こんな光景', 0],
         p: [['先日、近所の公園で、こんな光景を見かけた。'], ['ベンチにすわったおじいさんが、となりの小さな女の子に、さか上がりのこつを教えていた。', '女の子は何度も鉄棒にとびついては、足をけり上げていた。', 'そして、ついにくるりと回れたとき、二人は顔を見合わせて大笑いした。'], ['人に何かを教えることは、教わる人だけでなく、教える人のこともうれしくするのだと思う。']],
-        q: '「こんな光景」とは、どんな光景ですか。それが書かれている部分を探し、はじめとおわりの五字をぬき出しましょう（「、」「。」も一字に数えます）。',
+        q: '――線「こんな光景」とは、どんな光景ですか。それが書かれている部分を探し、はじめとおわりの五字をぬき出しなさい。',
         msgs: { eLate: 'おわりが少し後ろまで行きすぎ。最後の文は、見た光景ではなく、筆者の考えだよ。', eEarly: 'おわりが少し前で止まっているよ。見た光景は、まだ続いている。', sEarly: 'はじめが少し前から。「こんな光景」の文そのものは入れないよ。' },
         where: '「こんな」は、あとのことをさすこともあるよ。',
         why: '「こんな」は、あとに書くことをさしている。見た光景は、次の段落の三つの文。おわりの五字には「。」も入るよ。'
@@ -19088,29 +19263,84 @@ const STAGES = [
       {
         id: 'c3', kind: 'n', n: 18, ans: 'その日にあったことを一人一つずつ話す', mark: ['これ', 2],
         p: [['ぼくの家では、夕食のあと、その日にあったことを一人一つずつ話すことにしている。', '話すのは、どんなに小さなことでもいい。', 'はじめはめんどうだと思っていたが、今ではこれが一日の楽しみになっている。']],
-        q: '「これ」がさしている内容を、「〜こと」に続くように、本文から十八字でぬき出しましょう。',
-        slot: '今では、＿ことが一日の楽しみになっている。', slotL: '「これ」に入れて読むと',
+        q: '――線「これ」が指している内容を、「〜こと」に続くように、本文中から十八字でぬき出しなさい。',
+        slot: '今では、＿ことが一日の楽しみになっている。', slotL: '「これ」に入れると',
         where: 'ぼくの家で「することにしている」ことを探そう。',
         why: '「これ」は、家で決めていることをさす。「〜こと」に続くように「話す」で止めると十八字。'
       },
       {
         id: 'c4', kind: 'n', n: 14, ans: '取りこわしの話が持ち上がった', mark: ['それ', 3],
         p: [['駅前の古い時計台は、百年前に町の人たちのお金で建てられた。', '今では待ち合わせの目印として、町の人に親しまれている。', 'ところが、去年の台風で時計が止まってしまい、取りこわしの話が持ち上がった。', 'それを知った小学生たちは、「時計台をなくさないで。」と、市にお願いの手紙を書いた。']],
-        q: '「それ」がさしている内容を、本文から十四字でぬき出しましょう。',
-        slot: '＿ことを知った小学生たちは、市にお願いの手紙を書いた。', slotL: '「それ」に入れて読むと',
+        q: '――線「それ」が指している内容を、本文中から十四字でぬき出しなさい。',
+        slot: '＿ことを知った小学生たちは、市にお願いの手紙を書いた。', slotL: '「それ」に入れると',
         where: '小学生たちが「なくさないで」とお願いしたわけを考えよう。',
         why: '小学生たちは「なくさないで」とお願いした。だから、知ったのは「取りこわしの話が持ち上がった」こと。すぐ前の「時計が止まってしまい」だけでは、お願いのわけにならないね。'
+      },
+      {
+        id: 'c5', kind: 'n', n: 15, ans: 'こんこんと水がわき出る小さな泉', mark: ['そこ', 2],
+        p: [['町はずれの森に、大きなクスノキが一本立っている。', 'その根もとには、こんこんと水がわき出る小さな泉がある。', '夏になると、町の子どもたちは、そこに集まって足を水にひたす。']],
+        q: '――線「そこ」が指している場所を、本文中から十五字でぬき出しなさい。',
+        slot: '町の子どもたちは、＿に集まって足を水にひたす。', slotL: '「そこ」に入れると',
+        where: '足を水にひたせる場所はどこかな。',
+        why: '足を水にひたせるのは、水のある所。「そこ」に入れると「小さな泉に集まって足を水にひたす」で、意味が通るね。'
       }
     ]
   },
   {
-    name: '気持ちと理由の証拠', sub: '本当の気持ち・わけ',
+    key: 7, name: '理由をつかめ', sub: 'から・ので・ため・なぜなら',
+    rule: ['「から」「ので」「ため」「なぜなら」は、わけを表す合図。', 'わけを答えるときは、合図の言葉の前まで。', '（　）に当てはめて、つながるか読む。'],
+    list: [
+      {
+        id: 'h1', kind: 'n', n: 19, ans: 'ねぼうして、集合時間におくれそうだった',
+        p: [['ユウトは、朝ごはんを食べずに家を飛び出した。', 'ねぼうして、集合時間におくれそうだったので、急がなければならなかったのだ。', '駅に着くと、みんなはもうそろっていた。']],
+        q: 'ユウトが朝ごはんを食べずに家を飛び出したのはなぜですか。「から。」に続くように、本文中から十九字でぬき出しなさい。',
+        slot: '＿から。',
+        where: '「ので」という言葉を探そう。「ので」の前が、わけだよ。',
+        why: '「〜ので」の前が理由。「ので」は入れずに、「から。」に続けて読むと、ぴったりつながるね。'
+      },
+      {
+        id: 'h2', kind: 'n', n: 15, ans: '積もった雪が自然にすべり落ちる',
+        p: [['冬になると、雪の多い地方では、家の屋根にたくさんの雪が積もる。', 'そのため、雪の多い地方には、屋根のかたむきを急にした家が見られる。', '屋根が急だと、積もった雪が自然にすべり落ちるからである。', '雪の重みで家がこわれるのをふせぐ、昔からのちえなのだ。']],
+        q: '雪の多い地方で、屋根のかたむきを急にするとよいのはなぜですか。（　）に入る言葉を、本文中から十五字でぬき出しなさい。',
+        slot: '屋根を急にすると、＿ので、家がこわれにくいから。',
+        where: '「〜からである」で終わる文を見てみよう。',
+        why: '「〜からである」の文が、屋根を急にするわけ。雪が積もること（一つ目の文）は雪の多い地方のようすで、急にするとよいわけそのものではないね。'
+      },
+      {
+        id: 'h3', kind: 'n', n: 13, ans: 'ハムスターのモモが元気ない',
+        p: [['「ぼく、きょうはサッカーの練習を休む。」', '朝ごはんのとき、弟のタクミが急にそう言い出した。', 'あんなに楽しみにしていた練習なのに、どうしたのだろう。', 'わけを聞くと、タクミは小さな声で答えた。', '「ハムスターのモモが元気ないから、そばにいてあげたいんだ。」']],
+        q: 'タクミが、サッカーの練習を休むと言ったのはなぜですか。（　）に入る言葉を、本文中から十三字でぬき出しなさい。',
+        slot: '＿ので、そばにいてあげたいと思ったから。',
+        where: 'タクミが答えた言葉の中で、「から」を探そう。',
+        why: 'わけは、タクミの答えの「〜から」の前。せりふの中からぬき出すときも、かぎかっこは入れないよ。'
+      },
+      {
+        id: 'h4', kind: 'sent', head: 5, ans: [2, 2],
+        p: [['星は、昼間も空にかがやいている。', 'それでも、昼間の空に星はほとんど見えない。', 'なぜなら、太陽の光で空全体が明るくなり、星の弱い光がかき消されてしまうからだ。', '月の出ていない、暗い夜ほど、星がよく見えるのも同じわけである。']],
+        q: '昼間に星が見えないわけが書かれた一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[1, 1], 'それは、星が見えないというようす。見えない「わけ」が書かれた文を探そう。'], [[3, 3], 'それは、暗い夜のこと。昼間に見えないわけを書いた文を探そう。']],
+        msgs: { mid: 'その言葉は、証拠の文の中にあるね。でも、文の頭の「なぜなら、」も、その文の一部。前の「。」のすぐ次からかこもう。' },
+        where: '「見えない」と書いた文の、次の文を見よう。',
+        why: '「なぜなら〜からだ」は、わけを答える形。「太陽の光で」から写すと、文のとちゅうになってしまうよ。'
+      },
+      {
+        id: 'h5', kind: 'n', n: 6, ans: 'たまごを産む',
+        p: [['その日、わたしは、いつもより一本早いバスに乗った。'], ['前の晩、となりの席のマオから電話があった。', '飼っているインコが、あすの朝早く、たまごを産むかもしれないのだという。', '「見に来ない？」とさそわれて、わたしはすぐに行くと答えた。'], ['バスの窓から見える空は、まだうす暗かった。']],
+        q: '「わたし」が、いつもより一本早いバスに乗ったのはなぜですか。（　）に入る言葉を、本文中から六字でぬき出しなさい。',
+        slot: 'マオのインコが、＿ところを見に行くため。',
+        where: 'まん中の段落の、マオからの電話の話を読もう。',
+        why: '早いバスに乗ったわけは、前の晩の電話の中にある。「〜のだという」は、マオから聞いた話を伝える言い方だよ。'
+      }
+    ]
+  },
+  {
+    key: 3, name: '気持ちと理由の証拠', sub: '本当の気持ち・わけ',
     rule: ['気持ちの証拠は、外から見える行動より、心の中が書かれた文。', 'だれの気持ちかを確かめる。', '「〜からだ」「〜のだ」は、わけを説明する合図。'],
     list: [
       {
         id: 'd1', kind: 'n', n: 17, ans: 'とちゅうから歩いてしまったくやしさ',
         p: [['マラソン大会の朝、ミサキは校門の前で、ふと足を止めた。', '去年の大会で、とちゅうから歩いてしまったくやしさを思い出したのだ。', 'すると、後ろから来たアオイが、だまってミサキの背中をぽんとたたいた。', 'ミサキは小さくうなずいて、門の中へ入っていった。']],
-        q: 'ミサキが校門の前で足を止めたのはなぜですか。（　）に入る言葉を、本文から十七字でぬき出しましょう。',
+        q: 'ミサキが校門の前で足を止めたのはなぜですか。（　）に入る言葉を、本文中から十七字でぬき出しなさい。',
         slot: '＿を思い出したから。',
         where: '足を止めた文の、すぐ次の文を見てみよう。',
         why: '「〜のだ」は、前のことのわけを説明する言い方。足を止めたわけは、すぐ次の文にあるね。'
@@ -19118,7 +19348,7 @@ const STAGES = [
       {
         id: 'd2', kind: 'sent', head: 5, ans: [3, 4],
         p: [['クラスで劇をすることになり、主役にはミクが選ばれた。', 'わたしは、だれよりも大きな拍手を送った。', '休み時間には、セリフを覚えるのを手伝うとまで言った。', 'でも、本当はわたしも主役をやりたかった。', '手をあげる勇気が出なかった自分が、くやしくてたまらなかったのだ。', '家に帰ると、わたしは台本を何度も読み返した。']],
-        q: '「わたし」の本当の気持ちが書かれている、ひと続きの二文を探し、はじめの五字を書きましょう。',
+        q: '「わたし」の本当の気持ちが書かれている、ひと続きの二文を探し、はじめの五字をぬき出しなさい。',
         traps: [[[1, 2], 'それは、みんなの前で「わたし」がしたこと（行動）。心の中の、本当の気持ちを探そう。'], [[1, 1], 'それは、「わたし」がしたこと（行動）。心の中の、本当の気持ちを探そう。'], [[5, 5], 'それは、家に帰ってからしたこと（行動）。心の中の、本当の気持ちを探そう。']],
         msgs: { mid: 'その言葉は、証拠の文の中にあるね。でも、文の頭の「でも、」もその文の一部。前の「。」のすぐ次からかこもう。' },
         where: '「本当は」という言葉を探してみよう。',
@@ -19127,7 +19357,7 @@ const STAGES = [
       {
         id: 'd3', kind: 'sent', head: 6, ans: [4, 4],
         p: [['「みんな、集合！」', 'キャプテンのリョウが声をはりあげると、一年生たちはボールを置いて、急いで集まってきた。', 'リョウは、自分が一年生だったころのことを思い出していた。', 'あのころは、先ぱいに声をかけられるだけで、体がかたくなったものだ。', 'だから今は、一年生がのびのびとプレーできるチームにしたいと思っている。']],
-        q: 'リョウは、キャプテンとしてどんなチームにしたいと思っていますか。それが書かれた一文を探し、はじめの六字を書きましょう。',
+        q: 'リョウは、キャプテンとしてどんなチームにしたいと思っていますか。それが書かれた一文を探し、はじめの六字をぬき出しなさい。',
         traps: [[[0, 0], 'それはリョウが言った言葉。リョウが心の中で思っていることが書いてある文を探そう。'], [[3, 3], 'それは、一年生だったころの思い出。「今」の思いを探そう。']],
         msgs: { mid: 'その言葉は、証拠の文の中にあるね。でも、文の頭の「だから今は、」もその文の一部。前の「。」のすぐ次からかこもう。' },
         where: '「〜と思っている」と書いてある文を探してみよう。',
@@ -19136,22 +19366,174 @@ const STAGES = [
       {
         id: 'd4', kind: 'n', n: 2, ans: '信頼',
         p: [['転校していく親友のカナに、わたしは手紙を書いた。', '書きながら、カナがいなくなるさびしさと、新しい学校でうまくやれるだろうかという心配が、かわるがわるわき上がってきた。', 'それでも最後には、「向こうでも、カナらしくね。」と書いた。', 'カナなら、きっとだいじょうぶだという信頼が、わたしの中にあったからだ。']],
-        q: '最後に「向こうでも、カナらしくね。」と書けたのは、「わたし」の中にどんな気持ちがあったからですか。本文から二字でぬき出しましょう。',
+        q: '最後に「向こうでも、カナらしくね。」と書けたのは、「わたし」の中にどんな気持ちがあったからですか。本文中から二字でぬき出しなさい。',
         slot: 'カナを＿する気持ちがあったから。',
         traps: [['心配', '「心配」は、書いているとちゅうの気持ち。最後に書けたわけを、「〜からだ」の文で探そう。']],
         where: '「〜からだ」で終わる文を見てみよう。',
         why: '「〜からだ」はわけを表す。最後に書けたのは、カナを信じる「信頼」があったから。'
+      },
+      {
+        id: 'd5', kind: 'sent', head: 5, ans: [3, 3],
+        p: [['算数のテストが返ってきた。', 'ケイは、点数を見るのがこわくて、しばらく紙をうら返したままにしていた。', 'おそるおそる表に返すと、思っていたよりずっといい点だった。', '胸のおくでかたまっていたものが、すうっととけていくような気がした。', 'ケイは、テストを大事にランドセルにしまった。']],
+        q: '点数を見たケイの、安心した気持ちを、たとえを使って表している一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[1, 1], 'それは、点数を見る前の、こわい気持ち。点数を見たあとの気持ちを探そう。'], [[4, 4], 'それは、ケイがしたこと（行動）。心の中が書かれた文を探そう。'], [[2, 2], 'それは、点数がどうだったかを書いた文。気持ちをたとえで表した文を探そう。']],
+        where: '「〜ような気がした」という言葉を探そう。',
+        why: '「かたまっていたものが、とけていく」は、心配が消えて安心した気持ちのたとえ。「ような」は、たとえの合図だよ。'
       }
     ]
   },
   {
-    name: '名探偵のまとめ', sub: 'これまでのきまりを全部使う',
+    key: 8, name: '気持ちを表す言葉', sub: '心の中を表す言葉',
+    rule: ['気持ちの言葉は、「〜気持ち」「〜がこみ上げる」などの近くにある。', '一つの場面に二つの気持ちがあるときは、いつの気持ちかを確かめる。', '体の動き（胸をなでおろす・顔が熱くなる）も、気持ちを表す。'],
+    list: [
+      {
+        id: 'i1', kind: 'n', n: 5, ans: 'ほこらしい',
+        p: [['運動会のリレーで、兄のクラスが一位になった。', 'アンカーの兄がゴールしたとき、ぼくは自分が走ったわけでもないのに、なんだかほこらしい気持ちになった。', '家に帰ってからも、兄の走る姿が何度も目にうかんだ。']],
+        q: '兄がゴールしたときの「ぼく」の気持ちを表す言葉を、本文中から五字でぬき出しなさい。',
+        slot: 'ぼくは、＿気持ちになった。',
+        where: '「気持ちになった」という言葉の前を見よう。',
+        why: '家族やなかまのことを、自分のことのようにうれしく思う気持ちが「ほこらしい」。「なんだか」は、気持ちではなく、ようすをそえる言葉だよ。'
+      },
+      {
+        id: 'i2', kind: 'n', n: 4, ans: 'さびしさ',
+        p: [['引っこしの前の日、わたしは、からっぽになった自分の部屋に立っていた。', 'かべに残った画びょうのあとを見ていると、この部屋ですごした日々が思い出されて、さびしさがこみ上げてきた。', 'けれど、新しい町でどんな友だちに会えるのだろうと考えると、わくわくする気持ちもあった。']],
+        q: 'この部屋ですごした日々を思い出したときの「わたし」の気持ちを表す言葉を、本文中から四字でぬき出しなさい。',
+        slot: '日々を思い出して、＿がこみ上げてきた。',
+        traps: [['わくわく', 'それは、新しい町のことを考えたときの気持ち。部屋ですごした日々を思い出したときの気持ちを探そう。']],
+        where: '「思い出されて」のあとを見よう。',
+        why: '一つの場面に、ちがう気持ちが二つ書かれることがある。「思い出」のときの気持ちと、「新しい町」のときの気持ちを分けて読もう。'
+      },
+      {
+        id: 'i3', kind: 'n', n: 8, ans: '胸をなでおろした',
+        p: [['なくしたと思っていた家のかぎが、ランドセルの底から出てきた。', 'ミナトは、思わず胸をなでおろした。', 'これで、お母さんにしかられずにすむ。']],
+        q: 'かぎが見つかったときのミナトの気持ちを、体の部分を使った言い方で表している言葉を、本文中から八字でぬき出しなさい。',
+        slot: 'ほっとして、＿。',
+        traps: [['しかられずにすむ', 'それは、ミナトが考えたこと。気持ちを「体の部分」を使って表した言葉を探そう。']],
+        where: '体の一部を使った言い方を探そう。',
+        why: '「胸をなでおろす」は、心配がなくなってほっとすることを、体の部分を使って表した言い方だよ。'
+      },
+      {
+        id: 'i4', kind: 'n', n: 5, ans: 'はずかしさ',
+        p: [['音楽の時間、ソラはリコーダーのテストで、いちばんかんたんなところをまちがえてしまった。', 'みんなの前でまちがえたはずかしさで、顔がかっと熱くなった。', 'ソラは下を向いたまま、席にもどった。', '後ろの席のトモが、「ぼくも前に同じところでまちがえたよ。」と小さな声で言ってくれた。']],
+        q: 'ソラの顔が熱くなったのは、どんな気持ちからですか。本文中から五字でぬき出しなさい。',
+        slot: '＿のために、顔が熱くなった。',
+        where: '「顔がかっと熱くなった」の前を見よう。',
+        why: '顔が熱くなるのは、はずかしいときによく起きること。体のようすと気持ちの言葉は、近くに書かれていることが多いよ。'
+      },
+      {
+        id: 'i5', kind: 'n', n: 4, ans: 'うきうき',
+        p: [['新しいピアノの曲は、指の動きがむずかしくて、ハナはいらいらしていた。', '何度ひいても、同じところでつっかえてしまうのだ。', 'ところが、先生に言われたとおり、ゆっくりひいてみると、指が少しずつ動くようになってきた。', '「できるかもしれない。」', 'あせっていた気持ちは、いつのまにか、うきうきした気持ちに変わっていた。']],
+        q: 'ゆっくりひいてみたあとのハナの気持ちを表す言葉を、本文中から四字でぬき出しなさい。',
+        slot: 'ハナは、＿した気持ちになった。',
+        traps: [['いらいら', 'それは、ゆっくりひいてみる前の気持ち。「ところが」のあとで、気持ちがどう変わったかを探そう。']],
+        where: '「変わっていた」という言葉を探そう。',
+        why: '「ところが」から話の流れが変わる。気持ちが「〜から〜に変わった」と書いてあるところを、見のがさないようにしよう。'
+      }
+    ]
+  },
+  {
+    key: 9, name: '対になる言葉', sub: 'くらべて読む',
+    rule: ['「いっぽう」「〜が、」「〜ではなく」は、くらべる合図。', 'くらべている二つを、同じ形で読む。', 'だれのこと、何のことかを取りちがえない。'],
+    list: [
+      {
+        id: 'j1', kind: 'n', n: 19, ans: 'ほとんど真後ろまで見わたすことができる',
+        p: [['人間の目は、顔の前の方に二つならんでいる。', 'そのため、物までのきょりをつかむのは得意だが、見わたせるはんいはせまい。', 'いっぽう、ウマの目は顔の横についている。', 'きょりをつかむのは苦手だが、ほとんど真後ろまで見わたすことができる。']],
+        q: '人間の目は、物までのきょりをつかむのが得意です。それに対して、ウマの目が得意なことは何ですか。本文中から十九字でぬき出しなさい。',
+        slot: 'ウマの目は、＿。',
+        where: '「いっぽう」は、くらべる合図。そのあとを見よう。',
+        why: '「〜は得意だが、〜」と「〜は苦手だが、〜」が対になっている。人間とウマを、同じ形でくらべて読もう。'
+      },
+      {
+        id: 'j2', kind: 'n', n: 9, ans: 'すぐに相手にとどく',
+        p: [['昔、手紙は、相手にとどくまで何日もかかるものだった。', 'だから人々は、一字一字ていねいに書き、返事が来るのを楽しみに待った。', '今では、メールを使えば、思ったことがすぐに相手にとどく。', 'べんりになったかわりに、返事を待つ楽しみは、少なくなったのかもしれない。']],
+        q: '昔の手紙は、相手にとどくまで何日もかかりました。それに対して、今のメールはどうですか。（　）に入る言葉を、本文中から九字でぬき出しなさい。',
+        slot: 'メールなら、思ったことが＿。',
+        where: '「今では」から始まる文を見よう。',
+        why: '「昔は〜」と「今では〜」がくらべられている。「何日もかかる」と反対なのが「すぐに相手にとどく」だね。'
+      },
+      {
+        id: 'j3', kind: 'n', n: 11, ans: 'じっくり考えてから話す',
+        p: [['ふたごの姉のアオイと妹のミドリは、顔はそっくりなのに、性格は正反対だ。', 'アオイは考えるより先に口が動くが、ミドリは、じっくり考えてから話す。', 'だから、クラスで意見を言うときも、アオイはまっ先に手をあげ、ミドリは最後に手をあげる。']],
+        q: '妹のミドリが話すときのようすを表している部分を、本文中から十一字でぬき出しなさい。',
+        slot: 'ミドリは、＿。',
+        traps: [['考えるより先に口が動く', 'それは、姉のアオイのこと。当てはめると文はつながるけれど、問題は妹のミドリだよ。']],
+        where: '「〜が、」の前と後で、だれのことかを分けて読もう。',
+        why: '「Ａは〜が、Ｂは〜」の形で、二人がくらべられている。だれのことかを取りちがえないようにしよう。'
+      },
+      {
+        id: 'j4', kind: 'n', n: 14, ans: '頭を整理するための大切な時間',
+        p: [['勉強のとちゅうで休けいをとると、なまけているように思われるかもしれない。', 'しかし、休けいは、時間のむだではなく、頭を整理するための大切な時間である。', '少し休んでから問題にもどると、さっきは気づかなかった解き方が見つかることもある。']],
+        q: '筆者は、休けいをどのような時間だと考えていますか。本文中から十四字でぬき出しなさい。',
+        slot: '休けいは、＿である。',
+        where: '「〜ではなく、〜」の形を探そう。',
+        why: '「Ａではなく、Ｂ」の形では、筆者が言いたいのはＢのほう。「時間のむだ」は、筆者の考えとは反対のことだね。'
+      },
+      {
+        id: 'j5', kind: 'n', n: 2, ans: '中身',
+        p: [['店にならんだリンゴの中から、母は、いちばん形の悪いリンゴを選んだ。', 'わたしがふしぎに思っていると、母は「見た目より、中身のほうが大事なのよ。」と言った。', '家で切ってみると、そのリンゴは、みつがたっぷり入っていて、とてもあまかった。']],
+        q: '母の言葉の中で、「見た目」と対になる意味で使われている言葉を、本文中から二字でぬき出しなさい。',
+        slot: '見た目より、＿のほうが大事。',
+        where: '母が言った言葉の中を見よう。',
+        why: '「Ａより、Ｂのほうが」の形で、ＡとＢがくらべられている。「見た目」と対になるのは「中身」だね。'
+      }
+    ]
+  },
+  {
+    key: 10, name: '筆者の考え', sub: '説明文のまとめと例',
+    rule: ['筆者の考えは「〜と思う」「〜のだ」の文に多い。', '問いかけの文の答えは、あとの文にある。', '「たとえば」は例、「このように」はまとめの合図。'],
+    list: [
+      {
+        id: 'k1', kind: 'sent', head: 5, ans: [3, 3],
+        p: [['あなたは、一日にどれくらい「ありがとう」と言っているだろうか。'], ['店でおつりを受け取ったとき、ドアを開けて待ってもらったとき、わたしたちは、小さな「ありがとう」をくり返している。', 'ある調べでは、お礼を言われた人だけでなく、言った人の気分もよくなることが分かったそうだ。'], ['「ありがとう」は、相手と自分の両方の心をあたためる、ふしぎな言葉なのだと思う。']],
+        q: '筆者が「ありがとう」をどんな言葉だと考えているかが書かれた一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[0, 0], 'それは、読む人への問いかけ。筆者の考えが書かれた文を探そう。'], [[2, 2], 'それは、調べで分かったこと。筆者が「〜と思う」と考えを書いた文を探そう。'], [[1, 1], 'それは、「ありがとう」を言う場面の例。筆者の考えが書かれた文を探そう。']],
+        where: '「〜と思う」で終わる文を探そう。',
+        why: '説明文では、筆者の考えは「〜と思う」「〜のだ」などの形で、最後の段落に書かれることが多いよ。'
+      },
+      {
+        id: 'k2', kind: 'ends', n: 5, ans: [1, 2],
+        p: [['身のまわりには、生き物の体のしくみをまねて作られた物がたくさんある。'], ['たとえば、服などに使われる、くっついたりはがしたりできるテープは、ゴボウの実のとげをまねて作られた。', 'また、ある新幹線の先頭の形は、水にとびこむときに水しぶきをほとんど立てないカワセミのくちばしを、ヒントにしている。'], ['生き物の体には、人間が思いつかないような、すぐれたしくみがかくされているのである。']],
+        q: '生き物の体のしくみをまねて作られた物の例が書かれているひと続きの二文を探し、はじめとおわりの五字をぬき出しなさい。',
+        traps: [[[3, 3], 'それは、例から分かる筆者の考え。物の「例」が書かれた所を探そう。']],
+        msgs: { sEarly: 'はじめが少し前から。最初の段落は、例ではなく、これから話すことをまとめて言った文だよ。', eLate: 'おわりが少し後ろまで。最後の段落は、例から分かる筆者の考えだよ。', eEarly: 'おわりが少し前で止まっているよ。例は「また」のあとにも続いている。' },
+        where: '「たとえば」「また」に注目しよう。',
+        why: '説明文は「まとめ→例→考え」の形が多い。例は「たとえば」から始まり、「また」で二つめの例が続く。'
+      },
+      {
+        id: 'k3', kind: 'n', n: 17, ans: 'まだ食べられるのに捨てられてしまう',
+        p: [['「フードロス」とは、まだ食べられるのに捨てられてしまう食べ物のことである。', '日本では、毎日、一人がおにぎり一つ分ほどの食べ物を捨てている計算になるという。', '買いすぎない、作りすぎない、残さないといった小さな心がけが、フードロスをへらす第一歩になる。']],
+        q: '「フードロス」とは、どのような食べ物のことですか。「食べ物」に続くように、本文中から十七字でぬき出しなさい。',
+        slot: '＿食べ物のこと。',
+        where: '「〜とは、〜のことである」の形を探そう。',
+        why: '「Ａとは、Ｂのことである」は、言葉の意味を説明する形。Ｂの部分が答えだよ。'
+      },
+      {
+        id: 'k4', kind: 'sent', head: 5, ans: [2, 2],
+        p: [['なぜ、秋になると木の葉は赤や黄色に色づくのだろうか。'], ['葉が緑色に見えるのは、葉の中に緑色のつぶがたくさんあるからだ。', '秋になって気温が下がると、このつぶがこわれ、もともと葉にふくまれていた黄色が見えてくるのである。', 'また、葉の中に、新しく赤い色のもとが作られる木もある。'], ['こうして、山は、赤や黄色にそまっていくのだ。']],
+        q: '秋に葉が黄色くなるわけを説明した一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[0, 0], 'それは、問いかけの文。問いの答えが書かれた文を探そう。'], [[3, 3], 'それは、赤くなるわけ。「黄色」になるわけを書いた文を探そう。'], [[4, 4], 'それは、まとめの文。黄色くなるわけそのものを説明した文を探そう。']],
+        msgs: { mid: 'その言葉は、証拠の文の中にあるね。でも、はじめが文のとちゅう。文は「秋になって」から始まっているよ。' },
+        where: '「黄色」という言葉が出てくる文を探そう。',
+        why: '問いかけの答えは、次の段落にある。黄色は、もともと葉にふくまれていた色が見えてくるから。赤は新しく作られるので、わけがちがうね。'
+      },
+      {
+        id: 'k5', kind: 'ends', n: 5, ans: [0, 2], mark: ['このように', 3],
+        p: [['ダンゴムシは、かべにぶつかると、右、左、右、左と、交互に曲がる。', 'こうすると、同じところをぐるぐる回らずに、前へ進み続けることができる。'], ['また、ダンゴムシは、てきにおそわれると、体を丸めて、かたい背中で身を守る。'], ['このように、小さなダンゴムシにも、生きのびるためのくふうがある。']],
+        q: '――線「このように」がまとめている、ダンゴムシのくふうが書かれている部分を探し、はじめとおわりの五字をぬき出しなさい。',
+        msgs: { eLate: 'おわりが少し後ろまで。「このように」の文は、くふうをまとめた文だよ。', eEarly: 'おわりが少し前で止まっているよ。くふうは、次の段落にも書かれている。' },
+        where: '「このように」より前の段落を、全部見てみよう。',
+        why: '「このように」は、前に書いたことをまとめる言葉。くふうは、曲がり方と体の丸め方の二つ。段落をまたいでかこむよ。'
+      }
+    ]
+  },
+  {
+    key: 4, name: '名探偵のまとめ', sub: 'これまでのきまりを全部使う',
     rule: ['一文は「。」の次から「。」まで。とちゅうから写さない。', 'マスに当てはめて読む。だれのことかも確かめる。', 'たとえをぬき出すときは、字数を見て、合図（まるで・ように）を入れるかどうか決める。例を探すときは、「こうした」でまとめる文は入れない。'],
     list: [
       {
         id: 'e1', kind: 'sent', head: 5, ans: [3, 3],
         p: [['ペンギンは鳥なのに、空を飛ぶことができない。', 'そのかわり、つばさをひれのように使って、水の中をすばやく泳ぐ。', 'えさになる魚をとるには、空よりも海のほうが都合がよかったのだろう。', '長い時間をかけて、ペンギンの体は、飛ぶことより泳ぐことに合った形に変わってきたのである。']],
-        q: 'ペンギンの体がどのように変わってきたかを、筆者がまとめている一文を探し、はじめの五字を書きましょう。',
+        q: 'ペンギンの体がどのように変わってきたかを、筆者がまとめている一文を探し、はじめの五字をぬき出しなさい。',
         msgs: { mid: 'その言葉は、証拠の文の中にあるね。でも、はじめが文のとちゅう。文は、前の「。」のすぐ次から始まっているよ。' },
         where: '「変わってきた」と書いてある文を探してみよう。',
         why: '「ペンギンの体は」は文のとちゅう。文は「長い時間をかけて、」から始まっている。'
@@ -19159,7 +19541,7 @@ const STAGES = [
       {
         id: 'e2', kind: 'n', n: 7, ans: '空の上のようす',
         p: [['雪の結晶は、空の高いところで、小さなちりを中心に水蒸気がこおりついてできる。', '結晶の形は、六角形の板のようなものや、木の枝のようなものなど、さまざまだ。', '形を決めるのは、空の上の気温と、空気にふくまれる水蒸気の量である。', 'だから、地上に落ちてきた雪の形を調べれば、空の上のようすを知ることができる。']],
-        q: '雪の形を調べると、何が分かるのですか。（　）に入る言葉を、本文から七字でぬき出しましょう。',
+        q: '雪の形を調べると、何が分かるのですか。（　）に入る言葉を、本文中から七字でぬき出しなさい。',
         slot: '落ちてきた雪の形から、＿が分かる。',
         traps: [['空の高いところ', 'それは、結晶ができる場所。雪の形を「調べれば」分かることを、終わりのほうの文で探そう。']],
         where: '「調べれば」と書いてある文を見てみよう。',
@@ -19168,15 +19550,15 @@ const STAGES = [
       {
         id: 'e3', kind: 'ends', n: 3, len: 16, ans: '分厚いガラスのかべが目の前にある',
         p: [['新しいクラスになったばかりのころ、わたしは自分からなかなか話しかけられなかった。', 'みんなの輪に入ろうとするたびに、まるで分厚いガラスのかべが目の前にあるかのように、足が止まってしまうのだ。', 'そんなわたしに、となりの席のエミが「消しゴム、かしてくれる？」と声をかけてくれた。', 'その一言で、かべは少しだけうすくなった気がした。']],
-        q: '「わたし」がみんなの輪に入れないようすを、たとえで表している十六字を探し、はじめとおわりの三字をぬき出しましょう。',
+        q: '「わたし」がみんなの輪に入れないようすを、たとえで表している十六字を探し、はじめとおわりの三字をぬき出しなさい。',
         msgs: { sEarly: 'はじめが少し前から。「まるで」は、たとえが始まる合図の言葉。十六字に合うのは、合図のあとの、たとえの中身だよ。', eLate: 'おわりが少し後ろまで。十六字なら、「かのように」の手前で止まるよ。' },
         where: '「まるで」という言葉を探してみよう。',
         why: '「まるで」と「かのように」は、たとえをはさむ合図。中身の十六字は、その間にある。'
       },
       {
-        id: 'e4', kind: 'ends', n: 4, ans: [1, 2], mark: ['こうした', 3],
+        id: 'e4', kind: 'ends', n: 4, ans: [1, 2], mark: ['こうした暮らしの工夫', 3],
         p: [['江戸時代の人々は、こわれた道具をすぐには捨てなかった。', '割れた茶わんは、うるしでつなぎ合わせて使った。', '穴のあいたなべは、町を回る職人に直してもらった。', 'こうした暮らしの工夫から、物を最後まで大切に使う心が伝わってくる。']],
-        q: '「こうした暮らしの工夫」の例が書かれている部分を探し、はじめとおわりの四字をぬき出しましょう（「、」「。」も一字に数えます）。',
+        q: '――線「こうした暮らしの工夫」の例が書かれている部分を探し、はじめとおわりの四字をぬき出しなさい。',
         msgs: { sEarly: 'はじめが少し前から。最初の文は、例ではなく、例をまとめて言った文だよ。', eLate: 'おわりが少し後ろまで。「こうした」の文は、例をまとめた文だよ。', eEarly: 'おわりが少し前で止まっているよ。例は、まだ続いている。' },
         where: '「こうした」より前にある、工夫の例を探そう。',
         why: '「こうした」は、前の例をまとめてさす。例は茶わんとなべの二つの文。おわりの四字は「。」もふくめて数える。'
@@ -19184,42 +19566,108 @@ const STAGES = [
       {
         id: 'e5', kind: 'n', n: 13, ans: '毎晩おそくまで練習していた',
         p: [['ピアノの発表会で、妹のリナは、まちがえずに最後までひききった。', '大きな拍手に、リナはほっとしたように笑った。', 'その笑顔を見て、ぼくは自分のことのようにうれしくなった。', 'リナが毎晩おそくまで練習していたのを、ぼくはだれよりも近くで見てきたからだ。']],
-        q: '「ぼく」が、自分のことのようにうれしくなったのはなぜですか。（　）に入る言葉を、本文から十三字でぬき出しましょう。',
+        q: '「ぼく」が、自分のことのようにうれしくなったのはなぜですか。（　）に入る言葉を、本文中から十三字でぬき出しなさい。',
         slot: 'リナが＿のを、そばでずっと見てきたから。',
         where: '「〜からだ」で終わる文を見てみよう。',
         why: 'わけは「〜からだ」の文にある。「ほっとしたように笑った」はリナのようすで、「ぼく」がうれしくなったわけではないね。'
       }
     ]
+  },
+  {
+    key: 11, name: '入試にちょうせん', sub: '長い文章で、全部のきまりを使う',
+    rule: ['問題の言葉（具体的に・たとえて・ひと続きの二文）を、まず読む。', '段落ごとに、何が書いてあるかを考えてから探す。', 'かこんだら、問題に当てはめて読み直す。'],
+    list: [
+      {
+        id: 'l1', kind: 'sent', head: 5, ans: [7, 8],
+        p: [['六年生の最後の音楽会で、わたしたちのクラスは合唱をすることになった。', 'わたしは、ピアノのばんそうに立候補した。', '小さいころからピアノを習っていたけれど、大勢の前でひくのは初めてだった。'], ['本番の前の日、音楽室で練習していると、担任の先生が入ってきた。', '「失敗してもいいよ。みんなの歌をいちばん近くで聞けるのは、ばんそうの人だけなんだから。」', '先生はそれだけ言うと、静かに音楽室を出ていった。'], ['わたしは、楽ふから顔を上げた。', 'うまくひかなければと、そればかり考えていたことに気づいたのだ。', 'みんなの歌を聞きながらひけばいいと思うと、こわばっていた指から、すっと力がぬけた。']],
+        q: '先生の言葉を聞いた「わたし」の、気持ちの変化が書かれているひと続きの二文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[6, 6], 'それは、「わたし」がしたこと（行動）。心の中の変化が書かれた文を探そう。'], [[6, 7], 'はじめが少し前から。「楽ふから顔を上げた」は行動。心の中が書かれた二文を探そう。'], [[4, 4], 'それは、先生の言葉。それを聞いた「わたし」の心の中を探そう。'], [[2, 2], 'それは、本番の前の「わたし」のこと。先生の言葉を聞いたあとの変化を探そう。']],
+        where: '最後の段落の「気づいたのだ」に注目しよう。',
+        why: '「〜ことに気づいたのだ」で、考え方が変わったことが分かる。次の文の「力がぬけた」まで、ひと続きの二文で気持ちの変化が書かれているよ。'
+      },
+      {
+        id: 'l2', kind: 'ends', n: 5, ans: [2, 4],
+        p: [['わたしたちがふだん食べている米は、田んぼで育てられている。', '田んぼは、米を作るだけの場所だと思われがちだが、実はそれだけではない。'], ['田んぼには、雨の水を一時的にためておくはたらきがある。', '大雨がふっても、水がいっきに川へ流れこまないので、こう水をふせぐことにつながる。', 'また、田んぼの水には、オタマジャクシやヤゴ、メダカなど、たくさんの生き物がすんでいる。'], ['田んぼは、米を育てながら、町を守り、生き物のすみかにもなっているのである。']],
+        q: '田んぼには、米を作るほかに、どんなはたらきがありますか。それが具体的に書かれている部分を探し、はじめとおわりの五字をぬき出しなさい。',
+        traps: [[[5, 5], 'それは、はたらきをまとめた文。「具体的に」書かれている所を探そう。']],
+        msgs: { sEarly: 'はじめが少し前から。最初の段落は、「それだけではない」と、これから話すことを予告している所だよ。', eLate: 'おわりが少し後ろまで。最後の段落は、はたらきをまとめた筆者の考えだよ。', eEarly: 'おわりが少し前で止まっているよ。はたらきは「また」のあとにも続いている。' },
+        where: '「それだけではない」と書いたあとの段落を見よう。',
+        why: '「具体的に」と言われたら、まとめの文ではなく、くわしく書いた段落をかこむ。はたらきは、水をためることと、生き物のすみかになることの二つ。'
+      },
+      {
+        id: 'l3', kind: 'n', n: 16, ans: '父さんがとなりで笑っているような',
+        p: [['祖父の家の物置には、古い木のつりざおが一本、大切にしまわれている。', '祖父が子どものころ、自分の父親に作ってもらったものだそうだ。'], ['夏休み、ぼくは祖父と川へつりに出かけた。', '新しいつりざおのほうが軽くて使いやすいのに、祖父はいつも古いほうを使う。', 'ぼくがわけを聞くと、祖父は川の流れを見つめたまま言った。', '「これを持っていると、父さんがとなりで笑っているような気がするんだよ。」'], ['その日、ぼくは一ぴきもつれなかったけれど、なぜか少しも残念ではなかった。']],
+        q: '祖父が、新しいつりざおではなく、古いつりざおを使うのはなぜですか。（　）に入る言葉を、本文中から十六字でぬき出しなさい。',
+        slot: '古いつりざおを持っていると、＿気がするから。',
+        where: '祖父が答えた言葉の中を見よう。',
+        why: '「わけを聞くと」のあとの祖父の言葉に、理由がある。かぎかっこの中から、（　）に合う形でぬき出そう。'
+      },
+      {
+        id: 'l4', kind: 'ends', n: 4, len: 31, ans: '土地の高さや川の流れ、道路などを、決まった記号でくわしく表した', mark: ['これ', 2],
+        p: [['地図には、大きく分けて二つの種類がある。'], ['一つは、土地の高さや川の流れ、道路などを、決まった記号でくわしく表した地図である。', 'これは、山登りや、土地のようすを調べるときに役に立つ。'], ['もう一つは、目的に合わせて、伝えたいことだけをえらび出して、見やすく表した地図である。', 'たとえば、駅までの道順だけをかいた案内図や、天気予報で使う天気図がそうだ。', '必要なことだけがかかれているので、ひと目で分かりやすい。']],
+        q: '――線「これ」が指すのは、どのような地図ですか。「地図」に続く三十一字の部分を探し、はじめとおわりの四字をぬき出しなさい。',
+        slot: '＿地図', slotL: '「地図」に続けると',
+        traps: [['目的に合わせて、伝えたいことだけをえらび出して、見やすく表した', 'それは、もう一つの地図のこと。「これ」より前に書かれた地図を探そう。']],
+        msgs: { sEarly: 'はじめが少し前から。「一つは、」は入れないよ。「地図」に続けて読んでみよう。', eLate: 'おわりが少し後ろまで。「地図」の前で止めよう。' },
+        where: '「これ」の、すぐ前の文を見よう。',
+        why: '「これ」は、すぐ前の文の地図をさす。「地図」に続けると「〜くわしく表した地図」となって、意味が通るね。'
+      },
+      {
+        id: 'l5', kind: 'sent', head: 5, ans: [7, 7],
+        p: [['転校してきて一か月がたっても、ぼくには、まだ話せる友だちがいなかった。', '休み時間になると、本を読んでいるふりをして、ひとりで時間がすぎるのを待っていた。'], ['ある日の帰り道、急に雨がふり出した。', 'かさを持っていなかったぼくが、店ののき下で立ちつくしていると、同じクラスのカズキが走ってきた。', '「入れよ。家、同じ方向だろ。」', 'カズキはそう言って、ぼくの頭の上に、青いかさを差し出した。'], ['二人で歩く帰り道は、雨の音がやけににぎやかに聞こえた。', 'かさをたたく雨の音が、まるでぼくらの話にあいづちを打ってくれているようだった。']],
+        q: '「ぼく」の気持ちが明るくなったことを、雨の音をたとえて表している一文を探し、はじめの五字をぬき出しなさい。',
+        traps: [[[6, 6], 'それも雨の音のことだね。でも、問題は「たとえて」表した文。「まるで〜ようだ」の文を探そう。'], [[1, 1], 'それは、カズキと話す前の「ぼく」のようす。']],
+        msgs: { mid: 'その言葉は、証拠の文の中にあるね。でも、はじめが文のとちゅう。文は「かさをたたく」から始まっているよ。' },
+        where: '「まるで」という言葉を探そう。',
+        why: '気持ちは、景色や音のようすで表されることもある。「まるで〜ようだった」はたとえの合図。雨の音が、二人の話を楽しくもり上げているように感じたんだね。'
+      }
+    ]
   }
 ];
-/* ---------- ねこ探偵の画面（ids・classes は "tantei" で始まる。記録は tangocho-tantei-v1 だけ） ---------- */
+/* ---------- ねこ探偵の画面（第3版。ids・classes は "tantei" で始まる。記録は tangocho-tantei-v1 だけ） ----------
+   本文は縦書き（右の行から左へ）。えらび方は「はじめの字をタップ→おわりの字をタップ」。はじめ・おわりは▲▼で1字ずつ動かせる。
+   字に指を置いたまま上下に動かすと、えらぶ字を拡大鏡で見ながら決められる（はなした字に決まる）。横に動かすと本文の横のスクロール。
+   文の区切りへの自動の吸いつきはしない（「文のさかい」を自分で見るのが練習なので）。 */
 const SKEY = 'tangocho-tantei-v1';
-const NS = STAGES.length, ALL = [].concat(...STAGES.map(S => S.list.map(P => P.id)));
+const NS = STAGES.length, KEYS = STAGES.map(S => S.key), ALL = [].concat(...STAGES.map(S => S.list.map(P => P.id)));
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $t = id => document.getElementById(id);
 const reducedMo = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-/* ---------- 記録 ---------- */
+/* ---------- 記録：best は事件の key（0〜4 は第1版からの事件、5 からは第3版でふえた事件）。open は第1版の「ひらいた所まで」をそのまま残す ---------- */
 const loadSt = () => {
   let o = {};
   try { const x = JSON.parse(localStorage.getItem(SKEY)); if (isObj(x)) o = x; } catch (e) {}
   const best = {};
-  if (isObj(o.best)) for (let i = 0; i < NS; i++) {
-    const b = o.best[i];
-    if (isObj(b) && [1, 2, 3].includes(b.s)) best[i] = { s: b.s, sec: Number.isFinite(b.sec) && b.sec > 0 ? Math.round(b.sec) : 0, n: Number.isInteger(b.n) && b.n > 0 ? b.n : 1 };
+  if (isObj(o.best)) for (const k of KEYS) {
+    const b = o.best[k];
+    if (isObj(b) && [1, 2, 3].includes(b.s)) best[k] = { s: b.s, sec: Number.isFinite(b.sec) && b.sec > 0 ? Math.round(b.sec) : 0, n: Number.isInteger(b.n) && b.n > 0 ? b.n : 1 };
   }
   return {
     v: 1,
-    open: Number.isInteger(o.open) ? clamp(o.open, 0, NS - 1) : 0,
+    open: Number.isInteger(o.open) ? clamp(o.open, 0, 4) : 0,
     best,
     got: Array.isArray(o.got) ? [...new Set(o.got.filter(id => ALL.includes(id)))] : [],
-    seen: o.seen === true
+    seen: o.seen === true,
+    tut: o.tut === 1 ? 1 : 0
   };
 };
 let st = loadSt();
 const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+/* 事件がひらいているか：画面の順で最初の事件、クリアした事件、前の事件をクリアした事件、第1版でひらいていた事件（一度ひらいた事件は閉じない） */
+const isOpen = i => i === 0 || !!st.best[KEYS[i]] || !!st.best[KEYS[i - 1]] || (KEYS[i] <= 4 && KEYS[i] <= st.open);
+/* おさいふ（あそぶのﾊﾑｺｲﾝ）用：クリアした事件の key。基準は第1版と同じ「事件の証拠をぜんぶ見つけておわった」（best[key].s が1〜3）。
+   key 0〜4 は、おさいふの表（TABLE.tantei）と同じ答えになる。ふえた事件（5〜）も同じ基準。読めない記録は例外を投げる（払わない） */
+const clearedKeys = () => {
+  const raw = localStorage.getItem(SKEY);
+  if (raw == null) return [];
+  const o = JSON.parse(raw);
+  if (!isObj(o)) return null;
+  const best = isObj(o.best) ? o.best : {};
+  return KEYS.slice().sort((a, b) => a - b).map(String).filter(k => isObj(best[k]) && (best[k].s === 1 || best[k].s === 2 || best[k].s === 3));
+};
 
 /* ---------- 音：ページの中で作る。アプリの消音（#mute）に従う ---------- */
 let lmute = false, actx = null;
@@ -19243,12 +19691,15 @@ const sfx = (k, n) => {
   else if (k === 'ok') { const up = Math.min(n || 0, 6) * 40; [523, 659, 784].forEach((f, i) => tone(f + up, i * 0.07, 0.16, 'triangle', 0.09)); }
   else if (k === 'stamp') { tone(330, 0, 0.12, 'square', 0.05); tone(990, 0.08, 0.22, 'sine', 0.08); }
   else if (k === 'ng') tone(330, 0, 0.18, 'triangle', 0.07, 250);
+  else if (k === 'hint') { tone(660, 0, 0.1, 'sine', 0.06); tone(880, 0.08, 0.14, 'sine', 0.06); }
   else if (k === 'solve') [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.1, 0.28, 'triangle', 0.09));
   else if (k === 'nudge') tone(700, 0, 0.04, 'sine', 0.04);
 };
 const SPK_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SPK_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const PAW = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="10.4" rx="2.2" ry="2.8"/><ellipse cx="9.6" cy="6.4" rx="2.2" ry="2.9"/><ellipse cx="14.4" cy="6.4" rx="2.2" ry="2.9"/><ellipse cx="18.4" cy="10.4" rx="2.2" ry="2.8"/></svg>';
+// 指のお手本の指（図形でかいた手袋の指。指先は左上の (18,1)）
+const HAND = '<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M14 5a4 4 0 0 1 8 0v14.5l1.8-.2a3.8 3.8 0 0 1 4.3 3.3l1.6-.2a3.8 3.8 0 0 1 4.3 3.4l.5-.1a3.5 3.5 0 0 1 3.9 3.5V36c0 5.5-4.5 10-10 10h-5.6c-3 0-5.8-1.5-7.5-4L5 32.4a3.3 3.3 0 0 1 4.9-4.5L14 31.5z"/></svg>';
 
 /* ---------- ねこの写真：アプリの見出しの実写の写真を借りる（なければ肉球） ---------- */
 const catSrc = () => {
@@ -19268,25 +19719,33 @@ const build = () => {
     '<div class="tanteiIn">' +
       '<div class="tanteiBar"><button class="tanteiIc" id="tanteiX" aria-label="もどる">×</button>' +
         '<b class="tanteiTitle" id="tanteiTitle">ねこ探偵</b>' +
+        '<button class="tanteiHintB" id="tanteiHintB" hidden>ヒント</button>' +
         '<button class="tanteiBookB" id="tanteiBookB" aria-label="探偵手帳">' + PAW + '<span id="tanteiBookN">0</span></button>' +
         '<button class="tanteiIc" id="tanteiMu" aria-label="音を消す"></button></div>' +
       '<div class="tanteiPlay" id="tanteiPlay" hidden>' +
-        '<div class="tanteiCard" id="tanteiCard"><div class="tanteiCardTop"><span class="tanteiNo" id="tanteiNo"></span><span class="tanteiCombo" id="tanteiCombo" hidden></span></div>' +
+        '<div class="tanteiCard" id="tanteiCard"><span class="tanteiCombo" id="tanteiCombo" hidden></span>' +
           '<p class="tanteiQ" id="tanteiQ"></p><p class="tanteiSlot" id="tanteiSlot" hidden></p>' +
           '<div class="tanteiStamp" id="tanteiStamp" hidden aria-hidden="true"><span>証拠</span><span>ゲット</span></div></div>' +
-        '<div class="tanteiDoc" id="tanteiDoc" aria-label="本文。字をタップしてえらぶ"><div class="tanteiTxt" id="tanteiTxt"></div>' +
-          '<button class="tanteiH tanteiHs" id="tanteiHs" aria-label="はじめのつまみ" hidden>' + PAW + '</button>' +
-          '<button class="tanteiH tanteiHe" id="tanteiHe" aria-label="おわりのつまみ" hidden>' + PAW + '</button><div class="tanteiFx" id="tanteiFx"></div></div>' +
-        '<p class="tanteiMsg" id="tanteiMsg" role="status" aria-live="polite"></p>' +
-        '<div class="tanteiMasu" id="tanteiMasu"></div>' +
-        '<div class="tanteiDock">' +
-          '<div class="tanteiNg"><small>はじめ</small><span><button data-nd="s-1" aria-label="はじめを1字前へ">◀</button><button data-nd="s1" aria-label="はじめを1字後ろへ">▶</button></span></div>' +
-          '<button class="tanteiGo" id="tanteiGo">これが証拠！</button>' +
-          '<div class="tanteiNg"><small>おわり</small><span><button data-nd="e-1" aria-label="おわりを1字前へ">◀</button><button data-nd="e1" aria-label="おわりを1字後ろへ">▶</button></span></div>' +
+        // 左に解答らん（試験の答えのマスと同じ縦のマス）、右に本文（縦書き。横にスクロールする）
+        '<div class="tanteiDocW" id="tanteiDocW">' +
+          '<div class="tanteiAns" id="tanteiAns" aria-label="解答らん"></div>' +
+          '<div class="tanteiDocB" id="tanteiDocB">' +
+            '<div class="tanteiDoc" id="tanteiDoc" aria-label="本文（縦書き）。はじめの字とおわりの字をタップしてえらぶ"><div class="tanteiTxt" id="tanteiTxt"></div><div class="tanteiFx" id="tanteiFx"></div></div>' +
+            '<span class="tanteiCue tanteiCueL" aria-hidden="true">◀</span><span class="tanteiCue tanteiCueR" aria-hidden="true">▶</span>' +
+          '</div>' +
         '</div>' +
+        '<p class="tanteiGuide" id="tanteiGuide" role="status" aria-live="polite"></p>' +
+        '<div class="tanteiDock">' +
+          '<div class="tanteiNg"><small>はじめ</small><span><button data-nd="s-1" aria-label="はじめを1字前へ">▲</button><button data-nd="s1" aria-label="はじめを1字後ろへ">▼</button></span></div>' +
+          '<button class="tanteiGo" id="tanteiGo">これが証拠！</button>' +
+          '<div class="tanteiNg"><small>おわり</small><span><button data-nd="e-1" aria-label="おわりを1字前へ">▲</button><button data-nd="e1" aria-label="おわりを1字後ろへ">▼</button></span></div>' +
+        '</div>' +
+        // 答え合わせ・ヒントのカード（下から出る。ボタンでとじる）
+        '<div class="tanteiRes" id="tanteiRes" hidden role="dialog" aria-live="polite"><p class="tanteiResT" id="tanteiResT"></p><p class="tanteiResM" id="tanteiResM"></p><button class="tanteiResB" id="tanteiResB"></button></div>' +
       '</div>' +
       '<div class="tanteiSheet" id="tanteiSheet" hidden></div>' +
     '</div>' +
+    '<div class="tanteiHand" id="tanteiHand" hidden aria-hidden="true">' + HAND + '<i class="tanteiRip"></i></div>' +
     '<div class="tanteiLoupe" id="tanteiLoupe" hidden aria-hidden="true"></div>' +
     '<div class="tanteiConf" id="tanteiConf" aria-hidden="true"></div>';
   document.body.appendChild(V);
@@ -19295,8 +19754,10 @@ const build = () => {
 
 /* ---------- 状態 ---------- */
 let view = 'menu';           // menu / rule / play / done / book
-let si = 0, k = 0, cur = null, sel = null, pending = false, locked = false;
-let stMiss = 0, combo = 0, maxCombo = 0, gotNow = [], tAcc = 0, tStart = 0, spans = [];
+let si = 0, k = 0, cur = null, sel = null, pending = false, locked = false, res = null;
+let stMiss = 0, stHint = 0, combo = 0, maxCombo = 0, gotNow = [], tAcc = 0, tStart = 0, spans = [];
+let gest = null;             // 本文の上の指の動き（タップ・ねらって決める・横のスクロールを見分ける）
+let demo = null;             // 指のお手本（はじめての証拠で1回）
 const nowSec = () => (tAcc + (tStart ? performance.now() - tStart : 0)) / 1000;
 const pauseT = () => { if (tStart) { tAcc += performance.now() - tStart; tStart = 0; } };
 const runT = () => { if (!tStart && view === 'play') tStart = performance.now(); };
@@ -19305,10 +19766,12 @@ const renderMute = () => { const m = muted(), b = $t('tanteiMu'); if (!b) return
 const renderBookN = () => { $t('tanteiBookN').textContent = st.got.length + '/' + ALL.length; };
 const show = which => {
   view = which;
-  $t('tanteiPlay').hidden = which !== 'play' && which !== 'done';
+  $t('tanteiPlay').hidden = which !== 'play';
   $t('tanteiSheet').hidden = which === 'play';
+  $t('tanteiHintB').hidden = which !== 'play';
+  $t('tanteiBookB').hidden = which === 'play';
   if (which === 'play') runT(); else pauseT();
-  $t('tanteiTitle').textContent = which === 'play' || which === 'done' || which === 'rule' ? '事件' + (si + 1) + '　' + STAGES[si].name : 'ねこ探偵';
+  if (which !== 'play') $t('tanteiTitle').innerHTML = which === 'rule' ? '<small>事件' + (si + 1) + '</small>' + esc(STAGES[si].name) : 'ねこ探偵';
 };
 
 /* ---------- メニュー（事件ファイル） ---------- */
@@ -19316,10 +19779,10 @@ const fmtSec = s => { s = Math.round(s); return s >= 60 ? Math.floor(s / 60) + '
 const stars = n => '<span class="tanteiStars" aria-label="星' + n + 'つ">' + [1, 2, 3].map(i => '<i class="' + (i <= n ? 'on' : '') + '">★</i>').join('') + '</span>';
 const openMenu = () => {
   const sh = $t('tanteiSheet');
-  sh.innerHTML = '<div class="tanteiPaper tanteiHero">' + catHTML('tanteiHeroCat') + '<div><b>事件ファイル</b><small>文章の中から、問題に合う「証拠」を見つけて、指でかこもう。</small></div></div>' +
-    '<ol class="tanteiHow"><li>はじめの字をタップ</li><li>おわりの字をタップ</li><li>' + PAW + 'のつまみや◀▶で、1字ずつ直せる</li><li>「これが証拠！」をおす</li></ol>' +
+  sh.innerHTML = '<div class="tanteiPaper tanteiHero">' + catHTML('tanteiHeroCat') + '<div><b>事件ファイル</b><small>文章の中から、問題に合う「証拠」を見つけて、ぬき出そう。</small></div></div>' +
+    '<ol class="tanteiHow"><li>文章は縦書き。右の行から読むよ</li><li>はじめの字をタップ、おわりの字をタップ</li><li>▲▼で、はじめとおわりを1字ずつ直せる</li><li>「これが証拠！」をおす</li><li>句読点（、。）やかぎかっこも一字に数えるよ</li></ol>' +
     STAGES.map((S, i) => {
-      const b = st.best[i], open = i <= st.open;
+      const b = st.best[S.key], open = isOpen(i);
       return '<button type="button" class="tanteiCase' + (open ? '' : ' tanteiLock') + '" data-st="' + i + '"' + (open ? '' : ' aria-disabled="true"') + '>' +
         '<span class="tanteiCaseNo">事件' + (i + 1) + '</span><span class="tanteiCaseT"><b>' + esc(S.name) + '</b><small>' + esc(open ? S.sub : '前の事件を解決するとひらくよ') + '</small></span>' +
         '<span class="tanteiCaseR">' + (b ? stars(b.s) + '<small>' + fmtSec(b.sec) + '</small>' : open ? '<small>まだ</small>' : '<small>🔒</small>') + '</span></button>';
@@ -19346,7 +19809,8 @@ const openRule = i => {
   si = i;
   const S = STAGES[i], sh = $t('tanteiSheet');
   sh.innerHTML = '<div class="tanteiPaper tanteiRuleP"><p class="tanteiRuleNo">事件' + (i + 1) + '</p><h3 class="tanteiH3">' + esc(S.name) + '</h3><p class="tanteiSub">' + esc(S.sub) + '　・証拠' + S.list.length + 'こ</p>' +
-    '<p class="tanteiRuleK">探偵のきまり</p><ul class="tanteiRuleL">' + S.rule.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></div>' +
+    '<p class="tanteiRuleK">探偵のきまり</p><ul class="tanteiRuleL">' + S.rule.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+    '<p class="tanteiNote">字数を数えるときは、句読点（、。）やかぎかっこ（「」）も一字に数えます。</p></div>' +
     '<button type="button" class="tanteiWide tanteiMain" id="tanteiStart">事件ファイルをひらく</button>' +
     '<button type="button" class="tanteiWide" id="tanteiRuleBack">事件をえらぶ</button>';
   show('rule');
@@ -19355,29 +19819,30 @@ const openRule = i => {
 
 /* ---------- 事件をはじめる・証拠を1つ出す ---------- */
 const startStage = () => {
-  k = 0; stMiss = 0; combo = 0; maxCombo = 0; gotNow = []; tAcc = 0; tStart = 0;
+  k = 0; stMiss = 0; stHint = 0; combo = 0; maxCombo = 0; gotNow = []; tAcc = 0; tStart = 0;
   show('play');
   loadPuzzle();
 };
 const loadPuzzle = () => {
   const S = STAGES[si], P = S.list[k];
-  cur = { Q: TK.prep(P), miss: 0, revealed: false, done: false };
-  sel = null; pending = false; locked = false;
-  $t('tanteiNo').textContent = '証拠' + (k + 1) + '/' + S.list.length;
+  stopDemo(false);
+  cur = { Q: TK.prep(P), miss: 0, hint: 0, revealed: false, done: false };
+  sel = null; pending = false; locked = false; gest = null; res = null;
+  $t('tanteiRes').hidden = true;
+  $t('tanteiTitle').innerHTML = '<small>事件' + (si + 1) + '</small>証拠' + (k + 1) + '/' + S.list.length;
   $t('tanteiQ').textContent = P.q;
   $t('tanteiStamp').hidden = true;
   renderCombo();
   renderDoc();
-  renderSlot(); renderMasu(); renderGo();
-  const first = si === 0 && k === 0;
-  msg(first ? 'まず、証拠の文の「はじめの字」をタップしよう。' : '', '');
-  $t('tanteiDoc').scrollTop = 0;
+  renderSlot(true); renderAns(); renderGo(); renderNudge(); renderHintB();
+  guide(G.start);
   $t('tanteiFx').innerHTML = '';
-  posHandles();
+  layoutDoc();
+  if (!st.tut) after(500, runDemo);
 };
 const renderCombo = () => { const c = $t('tanteiCombo'); c.hidden = combo < 2; c.textContent = 'れんぞく×' + combo; };
 
-/* 本文：字を1つずつ span にする（段落は字下げ） */
+/* 本文：字を1つずつ span にする（段落は字下げ）。――線の言葉は、字の右に線を引く */
 const renderDoc = () => {
   const Q = cur.Q; let h = '';
   for (let i = 0; i < Q.text.length; i++) {
@@ -19391,158 +19856,274 @@ const renderDoc = () => {
 const paintSel = () => {
   for (let i = 0; i < spans.length; i++) {
     const on = !!sel && i >= sel.s && i <= sel.e, c = spans[i].classList;
-    c.toggle('tanteiSel', on); c.toggle('tanteiS', !!sel && i === sel.s); c.toggle('tanteiE', !!sel && i === sel.e);
+    c.toggle('tanteiSel', on); c.toggle('tanteiS', !!sel && i === sel.s); c.toggle('tanteiE', !!sel && i === sel.e && !pending);
+    c.toggle('tanteiP', !!sel && pending && i === sel.s);
   }
 };
-const clearMarks = () => { for (const sp of spans) sp.classList.remove('tanteiRing', 'tanteiHint', 'tanteiAns'); };
 
-/* 当てはめて読む文 */
-const renderSlot = () => {
+/* 低い画面（高さ520px以下。CSSの @media (max-height:520px) と同じ）。本文の箱を広くするため、当てはめる文と解答らんを小さくする */
+const lowH = () => matchMedia('(max-height:520px)').matches;
+/* 当てはめて読む文。fix のときは、いちばん長くなるとき（字数いっぱい＋「…」）の高さを先に測り、1問のあいだ箱の高さを変えない。
+   低い画面では、見出しを出さず、箱の高さは（　　）のときの高さのまま。入りきらない分は「…」でちぢめる */
+const renderSlot = fix => {
   const P = cur.Q, el = $t('tanteiSlot');
-  if (!P.slot) { el.hidden = true; return; }
-  const [a, b] = P.slot.split('＿'), got = sel ? TK.str(P, sel.s, sel.e) : '';
+  if (!P.slot) { el.hidden = true; el.style.minHeight = ''; el.style.height = ''; return; }
+  const [a, b] = P.slot.split('＿'), cap = P.len || (P.A[1] - P.A[0] + 1), low = lowH();
+  const put = g => (low ? '' : '<small>' + esc(P.slotL || '当てはめると') + '</small>') + esc(a) + g + esc(b);
+  const mk = t => '<mark>' + esc(t) + '</mark>', blank = '<span class="tanteiBlank">（　　）</span>';
   el.hidden = false;
-  el.innerHTML = '<small>' + esc(P.slotL || '当てはめて読むと') + '</small>' + esc(a) + (got ? '<mark>' + esc(got) + '</mark>' : '<span class="tanteiBlank">（　　）</span>') + esc(b);
+  if (fix) {
+    el.style.minHeight = ''; el.style.height = '';
+    if (low) { el.innerHTML = put(blank); el.style.height = el.offsetHeight + 'px'; }
+    else { el.innerHTML = put(mk('国'.repeat(cap + 1))); el.style.minHeight = el.offsetHeight + 'px'; }
+  }
+  let got = sel && !pending ? TK.str(P, sel.s, sel.e) : '';
+  if (got.length > cap) got = got.slice(0, cap) + '…';
+  el.innerHTML = put(got ? mk(got) : blank);
+  if (low && got) for (let k = got.length - 1; k > 0 && el.scrollHeight > el.clientHeight + 1; k--) el.innerHTML = put(mk(got.slice(0, k) + '…'));
 };
-/* マス目 */
-const renderMasu = () => {
-  const Q = cur.Q, B = TK.boxes(Q, sel ? sel.s : null, sel ? sel.e : null), box = $t('tanteiMasu');
-  const len = sel ? sel.e - sel.s + 1 : 0;
-  const rows = Q.kind === 'sent' ? [['はじめの\n' + TK.kan(Q.head) + '字', Q.head, B[0]]] : Q.kind === 'ends' ? [['はじめ', Q.n, B[0]], ['おわり', Q.n, B[1]]] : [[TK.kan(Q.n) + '字', Q.n, B[0]]];
-  let status = '';
-  if (!sel) status = '';
-  else if (Q.len) status = len === Q.len ? 'ぴったり' : len < Q.len ? 'あと' + (Q.len - len) + '字' : (len - Q.len) + '字多い';
-  else status = len + '字をかこんだ';
-  const W = box.clientWidth || 300;
-  box.innerHTML = rows.map(([lab, n, ch], r) => {
-    // 6マスまでは、右の「○字をかこんだ」の幅も引いて、1行に収まる大きさにする（幅320で5マス目だけ次の行に落ちないように）
-    const shown = Math.min(Math.max(n, ch.length), n + 6), stW = status ? status.length * 12.5 + 8 : 0;
-    const sq = shown <= 6 ? clamp(Math.floor((W - 64 - stW) / shown) - 3, 18, 30) : clamp(Math.floor((W - 64) / Math.min(shown, 12)) - 3, 18, 30);
-    let s = '';
-    for (let i = 0; i < shown; i++) s += '<i class="tanteiSq' + (i >= n ? ' tanteiOver' : ch[i] ? ' tanteiFill' : '') + (cur.done ? ' tanteiDone' : '') + '" style="--sq:' + sq + 'px">' + (ch[i] ? esc(ch[i]) : '') + '</i>';
-    if (ch.length > shown) s += '<i class="tanteiMore">…</i>';
-    return '<div class="tanteiRow"><small class="tanteiLab">' + esc(lab) + '</small><span class="tanteiSqs">' + s + '</span>' + (r === rows.length - 1 && status ? '<small class="tanteiSt' + (status === 'ぴったり' ? ' tanteiPit' : '') + '">' + status + '</small>' : '') + '</div>';
+/* 解答らん：試験の答えのマスと同じく、縦のマス。一文の問題は「はじめの○字」、○字の問題は○マス、はじめとおわりの問題は2列。
+   マスの数は1問のあいだ変わらない（多くかこんだ分は、最後のマスを赤くする） */
+const renderAns = () => {
+  const Q = cur.Q, on = sel && !pending, B = TK.boxes(Q, on ? sel.s : null, on ? sel.e : null), box = $t('tanteiAns');
+  // 一文の問題の見出しは「はじめの五字」。低い画面で見出しとマスが1列に入らないときは「はじめ」にして、マスを1列にそろえる
+  // 見出しとマスが1列に入らず、マスだけなら入るときは、見出しを右の列に分けて、マスを1列にそろえる
+  const sq = lowH() ? 23 : 26, room = box.clientHeight ? box.clientHeight - 14 : 999, fit = (lab, n) => lab.length * 17 + 4 + n * sq <= room;
+  const sLab = Q.kind === 'sent' ? (fit('はじめの' + TK.kan(Q.head) + '字', Q.head) ? 'はじめの' + TK.kan(Q.head) + '字' : 'はじめ') : '';
+  const groups = Q.kind === 'sent' ? [[sLab, Q.head, B[0]]] : Q.kind === 'ends' ? [['はじめ', Q.n, B[0]], ['おわり', Q.n, B[1]]] : [[TK.kan(Q.n) + '字', Q.n, B[0]]];
+  const over = on && Q.kind === 'n' && sel.e - sel.s + 1 > Q.n;
+  box.innerHTML = groups.map(([lab, n, ch]) => {
+    let s = '<span class="tanteiAl' + (!fit(lab, n) && n * sq <= room ? ' tanteiAlC' : '') + '">' + esc(lab) + '</span>';
+    for (let i = 0; i < n; i++) s += '<i class="tanteiSq' + (ch[i] ? ' tanteiFill' : '') + (cur.done ? ' tanteiDone' : '') + (over && i === n - 1 ? ' tanteiOver' : '') + '">' + (ch[i] ? esc(ch[i]) : '') + '</i>';
+    return '<div class="tanteiAg">' + s + '</div>';
   }).join('');
 };
 const renderGo = () => {
   const g = $t('tanteiGo'), Q = cur.Q;
-  g.classList.remove('tanteiNext');
-  if (cur.done) { g.disabled = false; g.classList.add('tanteiNext'); g.textContent = k + 1 < STAGES[si].list.length ? 'つぎの証拠へ' : '事件解決へ！'; return; }
-  if (!sel) { g.disabled = true; g.textContent = 'これが証拠！'; return; }
+  if (cur.done || !sel || pending) { g.disabled = true; g.textContent = 'これが証拠！'; return; }
   const len = sel.e - sel.s + 1;
   if (Q.len && len !== Q.len) { g.disabled = true; g.textContent = len < Q.len ? 'あと' + (Q.len - len) + '字' : (len - Q.len) + '字多い'; return; }
   g.disabled = false; g.textContent = 'これが証拠！';
 };
-const msg = (t, kind) => { const m = $t('tanteiMsg'); m.textContent = t || ''; m.className = 'tanteiMsg' + (kind === 'ng' ? ' tanteiNgM' : kind === 'ok' ? ' tanteiOkM' : ''); };
+const renderNudge = () => {
+  const off = !sel || cur.done || locked, n = spans.length;
+  V.querySelectorAll('[data-nd]').forEach(b => {
+    const c = b.dataset.nd;
+    b.disabled = off || (c === 's-1' && sel.s <= 0) || (c === 's1' && sel.s >= sel.e) || (c === 'e-1' && sel.e <= sel.s) || (c === 'e1' && sel.e >= n - 1);
+  });
+};
+const renderHintB = () => {
+  const b = $t('tanteiHintB');
+  b.disabled = !cur || cur.done || cur.revealed || cur.hint >= 3;
+  b.textContent = cur && cur.hint ? 'ヒント' + cur.hint : 'ヒント';
+  b.setAttribute('aria-label', cur && cur.hint ? 'ヒント（' + cur.hint + 'つ目まで見た。3つまで）' : 'ヒント（3つまで。まちがいには数えない）');
+};
+/* 本文の下の、1行の案内 */
+const G = {
+  start: 'はじめの字をタップしよう', end: 'つぎは、おわりの字をタップ', len: '▲▼でマスの数に合わせよう', ok: 'よければ「これが証拠！」',
+  fix: 'えらび直すか、▲▼で直そう', reveal: '点線の所をかこもう', aim: 'はなすと、その字に決まるよ', demo1: 'はじめの字をタップして', demo2: 'おわりの字をタップ', demo3: 'ためしてみよう！', done: '証拠ゲット！'
+};
+const guide = t => { const m = $t('tanteiGuide'); m.textContent = t || ''; };
+const guideSel = () => {
+  if (!sel || pending) { guide(G.end); return; }
+  guide(cur.revealed ? G.reveal : cur.Q.len && sel.e - sel.s + 1 !== cur.Q.len ? G.len : G.ok);
+};
 
-/* つまみの位置 */
-const posHandles = () => {
-  const hs = $t('tanteiHs'), he = $t('tanteiHe');
-  // はじめの字だけえらんだあいだは出さない（つまみが次の行の字にかぶって、おわりの字のタップを横取りしないように）
-  if (!sel || !spans.length || cur.done || pending) { hs.hidden = he.hidden = true; return; }
-  const doc = $t('tanteiDoc'), D = doc.getBoundingClientRect(), a = spans[sel.s].getBoundingClientRect(), b = spans[sel.e].getBoundingClientRect();
-  hs.hidden = he.hidden = false;
-  hs.style.left = (a.left - D.left + doc.scrollLeft - 17) + 'px'; hs.style.top = (a.top - D.top + doc.scrollTop - 30) + 'px';
-  he.style.left = (b.right - D.left + doc.scrollLeft - 17) + 'px'; he.style.top = (b.bottom - D.top + doc.scrollTop - 2) + 'px';
+/* 縦書きの本文の高さを箱に合わせる（1問のあいだは箱の高さを変えないので、行の長さも変わらない）。keep がなければ右はし＝文章のはじめを見せる */
+const layoutDoc = keep => {
+  const doc = $t('tanteiDoc'), txt = $t('tanteiTxt');
+  if (!doc || !txt || !doc.clientHeight) return;
+  const cs = getComputedStyle(doc), h = doc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  txt.style.height = Math.max(60, Math.floor(h)) + 'px';
+  if (!keep) doc.scrollLeft = doc.scrollWidth;
+  cueDoc();
+};
+/* 「つづき」の印：左に続きがあるとき左に、右（前の行）がかくれているとき右に */
+const cueDoc = () => {
+  const doc = $t('tanteiDoc'), w = $t('tanteiDocB'), max = doc.scrollWidth - doc.clientWidth;
+  w.classList.toggle('tanteiMoreL', doc.scrollLeft > 2);
+  w.classList.toggle('tanteiMoreR', doc.scrollLeft < max - 2);
+};
+/* i 番目の字が箱の外なら、横にスクロールして真ん中に見せる */
+const seeChar = i => {
+  const sp = spans[i]; if (!sp) return;
+  const doc = $t('tanteiDoc'), D = doc.getBoundingClientRect(), r = sp.getBoundingClientRect();
+  if (r.left < D.left + 12 || r.right > D.right - 12) doc.scrollLeft += (r.left + r.width / 2) - (D.left + D.width / 2);
+  cueDoc();
 };
 const setSel = (s, e) => {
   if (s > e) { const t = s; s = e; e = t; }
   s = clamp(s, 0, spans.length - 1); e = clamp(e, 0, spans.length - 1);
   sel = { s, e };
-  paintSel(); renderSlot(); renderMasu(); renderGo(); posHandles();
+  paintSel(); renderSlot(); renderAns(); renderGo(); renderNudge();
 };
-/* 指の位置にいちばん近い字（同じ行を先にえらぶ） */
+/* 指の位置にいちばん近い字：字の真ん中までの近さで決める（横＝行のちがいは4倍に数えて、同じ行＝縦の列を先にえらぶ）。
+   行と行のすき間も、近いほうの字に当たる */
 const nearest = (x, y) => {
   let best = -1, bd = 1e9;
   for (let i = 0; i < spans.length; i++) {
     const r = spans[i].getBoundingClientRect();
-    const dy = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0, dx = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
-    const d = dy * 4 + dx;
+    const d = Math.abs(x - (r.left + r.width / 2)) * 4 + Math.abs(y - (r.top + r.height / 2));
     if (d < bd) { bd = d; best = i; }
   }
   return best;
 };
 
-/* ---------- 指の操作 ---------- */
-let drag = null, scrollRaf = 0;
-const loupe = (on, x, y) => {
+/* ---------- 指の操作 ----------
+   本文の上：動かさずにはなすとタップ（はじめの字→おわりの字の2回でえらぶ。3回目からは、またはじめの字）。
+   指を置いて縦（行にそって）に動かすと、拡大鏡でえらぶ字を見ながら動かせる。はなした字に決まる（タップと同じ）。
+   横に動かすと、本文の横のスクロール（ブラウザにまかせる。touch-action:pan-x）。 */
+let scrollRaf = 0;
+const loupe = (on, x, y, i) => {
   const L = $t('tanteiLoupe');
-  if (!on || !sel) { L.hidden = true; return; }
-  const i = drag && drag.which === 's' ? sel.s : sel.e, a = Math.max(0, i - 3), b = Math.min(spans.length - 1, i + 3);
+  if (!on || i == null || i < 0) { L.hidden = true; return; }
+  const a = Math.max(0, i - 3), b = Math.min(spans.length - 1, i + 3);
   let h = '';
-  for (let j = a; j <= b; j++) h += '<span class="' + (j >= sel.s && j <= sel.e ? 'tanteiLs' : '') + (j === i ? ' tanteiLi' : '') + '">' + esc(cur.Q.text[j]) + '</span>';
+  for (let j = a; j <= b; j++) h += '<span class="' + (sel && !pending && j >= sel.s && j <= sel.e ? 'tanteiLs' : '') + (j === i ? ' tanteiLi' : '') + '">' + esc(cur.Q.text[j]) + '</span>';
   L.innerHTML = h; L.hidden = false;
   const w = L.offsetWidth || 180;
   L.style.left = clamp(x - w / 2, 6, innerWidth - w - 6) + 'px';
   L.style.top = Math.max(6, y - 104) + 'px';
 };
+/* ねらっている指が本文の箱の左右のはしに来たら、こえた分に応じてゆっくり横にスクロールする */
 const edgeScroll = () => {
   scrollRaf = 0;
-  if (!drag) return;
-  const doc = $t('tanteiDoc'), D = doc.getBoundingClientRect();
-  // えらぶ点（指からつかんだ時のずれを足した所）が本文の箱の上下の端をこえたときだけ、こえた分に応じてゆっくり動かす
-  const qy = drag.y + drag.dy;
+  if (!gest || gest.mode !== 'aim') return;
+  const doc = $t('tanteiDoc'), D = doc.getBoundingClientRect(), m = 12, x = gest.x;
   let v = 0;
-  if (qy < D.top + 6) v = -clamp(Math.round((D.top + 6 - qy) / 3) + 2, 2, 9);
-  else if (qy > D.bottom - 6) v = clamp(Math.round((qy - D.bottom + 6) / 3) + 2, 2, 9);
-  if (v) { const before = doc.scrollTop; doc.scrollTop += v; if (doc.scrollTop !== before) moveTo(drag.x, drag.y); scrollRaf = requestAnimationFrame(edgeScroll); }
-  else scrollRaf = 0;
+  if (x < D.left + m) v = -clamp(Math.round((D.left + m - x) / 3) + 2, 2, 9);
+  else if (x > D.right - m) v = clamp(Math.round((x - D.right + m) / 3) + 2, 2, 9);
+  if (!v) return;
+  const before = doc.scrollLeft; doc.scrollLeft += v;
+  if (doc.scrollLeft !== before) aimTo();
+  scrollRaf = requestAnimationFrame(edgeScroll);
 };
-const moveTo = (x, y) => {
-  const i = nearest(x + drag.dx, y + drag.dy);
-  if (i < 0 || !sel) return;
-  let s = sel.s, e = sel.e;
-  if (drag.which === 's') { if (i > e) { s = e; e = i; drag.which = 'e'; } else s = i; }
-  else { if (i < s) { e = s; s = i; drag.which = 's'; } else e = i; }
-  if (s !== sel.s || e !== sel.e) { setSel(s, e); if (!(drag.n++ % 2)) sfx('nudge'); }
-  loupe(true, x, y);
+const stopScroll = () => { if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = 0; } };
+const aimMark = i => { for (const sp of spans) sp.classList.remove('tanteiAim'); if (i != null && spans[i]) spans[i].classList.add('tanteiAim'); };
+const aimTo = () => {
+  const i = nearest(gest.x, gest.y); if (i < 0) return;
+  if (i !== gest.i) { gest.i = i; aimMark(i); sfx('nudge'); }
+  loupe(true, gest.x, gest.y, i);
 };
-const hDown = which => ev => {
-  if (locked || cur.done || !sel) return;
-  ev.preventDefault(); ev.stopPropagation();
-  try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (e) {}
-  // つかんだ時の「字の真ん中」と指のずれを覚える（はじめのつまみは字の上、おわりのつまみは字の下にあるので、どちらでも同じ字のまま動き出すように）
-  const r = spans[which === 's' ? sel.s : sel.e].getBoundingClientRect();
-  drag = { which, id: ev.pointerId, x: ev.clientX, y: ev.clientY, n: 0, dx: r.left + r.width / 2 - ev.clientX, dy: r.top + r.height / 2 - ev.clientY };
-  pending = false;
-  V.classList.add('tanteiDragging');
-  loupe(true, ev.clientX, ev.clientY);
+const tapAt = i => {
+  if (locked || cur.done || i < 0) return;
+  ac(); sfx('tick');
+  for (const sp of spans) sp.classList.remove('tanteiRing');
+  if (!sel || !pending) { pending = true; setSel(i, i); guide(G.end); }
+  else { pending = false; setSel(sel.s, i); guideSel(); }
 };
-const hMove = ev => {
-  if (!drag || ev.pointerId !== drag.id) return;
+const gDown = ev => {
+  if (demo) stopDemo(true);
+  if (locked || cur.done || gest || res) return;
+  if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+  const i0 = nearest(ev.clientX, ev.clientY);
+  if (i0 < 0) return;
+  // 字から遠い所（本文の左の空いた所など）に置いた指では、えらばない（横のスクロールはブラウザにまかせる）
+  const r0 = spans[i0].getBoundingClientRect();
+  if (Math.max(r0.left - ev.clientX, ev.clientX - r0.right, 0) > 20 || Math.max(r0.top - ev.clientY, ev.clientY - r0.bottom, 0) > 48) return;
+  gest = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, x: ev.clientX, y: ev.clientY, i0, i: null, mode: 'wait', mouse: ev.pointerType === 'mouse' };
+};
+const gMove = ev => {
+  if (!gest || ev.pointerId !== gest.id) return;
+  gest.x = ev.clientX; gest.y = ev.clientY;
+  if (gest.mode === 'wait') {
+    const dx = gest.x - gest.x0, dy = gest.y - gest.y0;
+    if (Math.hypot(dx, dy) < 8) return;
+    // 横に動いたら、ブラウザの横のスクロールにまかせる。縦に動いたら（マウスは向きを問わず）、えらぶ字をねらう
+    if (!gest.mouse && Math.abs(dy) < Math.abs(dx)) { gest.mode = 'pan'; return; }
+    gest.mode = 'aim';
+    try { $t('tanteiDoc').setPointerCapture(gest.id); } catch (e) {}
+    V.classList.add('tanteiAiming'); guide(G.aim);
+  }
+  if (gest.mode !== 'aim') return;
   ev.preventDefault();
-  drag.x = ev.clientX; drag.y = ev.clientY;
-  moveTo(ev.clientX, ev.clientY);
+  aimTo();
   if (!scrollRaf) scrollRaf = requestAnimationFrame(edgeScroll);
 };
-const hUp = ev => {
-  if (!drag || ev.pointerId !== drag.id) return;
-  drag = null; V.classList.remove('tanteiDragging'); loupe(false);
-  if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = 0; }
-  if (sel) msg(hintNow(), '');
+const gEnd = ev => {
+  if (!gest || ev.pointerId !== gest.id) return;
+  const Gs = gest; gest = null;
+  stopScroll(); V.classList.remove('tanteiAiming'); loupe(false); aimMark(null);
+  if (ev.type !== 'pointerup') { if (Gs.mode === 'aim') guideSel(); return; }   // とちゅうでブラウザに取られた：えらばない
+  if (Gs.mode === 'wait') tapAt(Gs.i0);
+  else if (Gs.mode === 'aim') { if (Gs.i != null) tapAt(Gs.i); else guideSel(); }
 };
-const hintNow = () => '';
-const tapDoc = ev => {
-  if (locked || cur.done || drag) return;
-  if (ev.target.closest('.tanteiH')) return;
-  const sp = ev.target.closest('.tanteiC');
-  const i = sp ? +sp.dataset.i : nearest(ev.clientX, ev.clientY);
-  if (i < 0) return;
-  ac(); sfx('tick');
-  clearMarks();
-  if (!sel || !pending) { pending = true; setSel(i, i); msg('つぎに「おわりの字」をタップしよう。', ''); }
-  else { pending = false; setSel(sel.s, i); msg(cur.Q.len && sel.e - sel.s + 1 !== cur.Q.len ? 'マスの数とくらべよう。' + PAWTXT + 'のつまみや◀▶で、1字ずつ直せるよ。' : 'よければ「これが証拠！」。' + PAWTXT + 'のつまみや◀▶で、1字ずつ直せるよ。', ''); }
-};
-const PAWTXT = '肉球';
 const nudge = code => {
-  if (locked || cur.done || !sel) return;
+  if (locked || cur.done || !sel || res) return;
+  if (demo) stopDemo(true);
   let s = sel.s, e = sel.e;
   if (code === 's-1') s--; else if (code === 's1') s++; else if (code === 'e-1') e--; else if (code === 'e1') e++;
   if (s < 0 || e >= spans.length || s > e) return;
-  pending = false; ac(); sfx('nudge'); clearMarks();
+  pending = false; ac(); sfx('nudge');
+  for (const sp of spans) sp.classList.remove('tanteiRing');
   setSel(s, e);
-  const sp = spans[code[0] === 's' ? s : e];
-  if (sp && sp.scrollIntoView) { const D = $t('tanteiDoc').getBoundingClientRect(), r = sp.getBoundingClientRect(); if (r.top < D.top || r.bottom > D.bottom) sp.scrollIntoView({ block: 'nearest' }); posHandles(); }
+  seeChar(code[0] === 's' ? s : e);
+  guideSel();
+};
+
+/* ---------- 答え合わせ・ヒントのカード ---------- */
+const showRes = (kind, title, body, btn, then) => {
+  res = { kind, then };
+  const r = $t('tanteiRes');
+  r.className = 'tanteiRes tanteiRes' + kind;
+  $t('tanteiResT').textContent = title; $t('tanteiResM').textContent = body; $t('tanteiResB').textContent = btn;
+  r.hidden = false; r.scrollTop = 0;
+  renderHintB();
+};
+const closeRes = () => {
+  if (!res) return;
+  const f = res.then; res = null;
+  $t('tanteiRes').hidden = true;
+  sfx('tick');
+  renderHintB();
+  if (f) f();
+};
+/* ヒント（3段。まちがいには数えない）：1 探す手がかり、2 答えのある文をうすく光らせる、3 答えのはじめの字に丸 */
+const useHint = () => {
+  if (!cur || cur.done || cur.revealed || cur.hint >= 3 || res || locked) return;
+  if (demo) stopDemo(true);
+  ac(); sfx('hint');
+  cur.hint++; stHint++;
+  const Q = cur.Q, P = STAGES[si].list[k];
+  let t = '';
+  if (cur.hint === 1) t = P.where || '問題の言葉を、もう一度読んでみよう。';
+  else if (cur.hint === 2) { paintHint(); t = '青くなった所の中に、証拠があるよ。'; seeChar(Q.sents[Q.hintS[0]][0]); }
+  else { spans[Q.A[0]].classList.add('tanteiMk3'); t = '丸をつけた字から、証拠が始まるよ。おわりはどこまでか、文を読んで決めよう。'; seeChar(Q.A[0]); }
+  showRes('hint', 'ヒント' + cur.hint + '（3つまで）', t, 'さがす', () => guideSel());
+};
+const paintHint = () => { const Q = cur.Q; for (let s = Q.hintS[0]; s <= Q.hintS[1]; s++) for (let i = Q.sents[s][0]; i <= Q.sents[s][1]; i++) spans[i].classList.add('tanteiHint'); };
+
+/* ---------- 指のお手本（はじめての証拠で1回。どこかをさわると止まる） ---------- */
+const runDemo = () => {
+  if (st.tut || demo || view !== 'play' || !cur || cur.done || sel || res || !spans.length) return;
+  const s0 = cur.Q.sents[0], i1 = Math.min(s0[0] + 1, spans.length - 1), i2 = Math.min(Math.max(i1 + 1, Math.min(i1 + 5, s0[1] - 1)), spans.length - 1);
+  const hand = $t('tanteiHand'), timers = [];
+  demo = { timers, i1, i2 };
+  const at = (ms, f) => timers.push(setTimeout(() => { if (demo) f(); }, reducedMo() ? Math.min(ms, ms / 3) : ms));
+  const point = i => { const r = spans[i].getBoundingClientRect(); hand.style.transform = 'translate(' + Math.round(r.left + r.width / 2 - 18) + 'px,' + Math.round(r.top + r.height / 2 - 1) + 'px)'; };
+  const tapFx = () => { hand.classList.remove('tanteiTapK'); void hand.offsetWidth; hand.classList.add('tanteiTapK'); };
+  const D = $t('tanteiDoc').getBoundingClientRect();
+  hand.style.transition = 'none';
+  hand.style.transform = 'translate(' + Math.round(D.right - 30) + 'px,' + Math.round(D.bottom + 10) + 'px)';
+  hand.hidden = false; void hand.offsetWidth;
+  hand.style.transition = '';
+  guide(G.demo1);
+  at(80, () => point(i1));
+  at(900, () => { tapFx(); spans[i1].classList.add('tanteiDemoS'); });
+  at(1700, () => { guide(G.demo2); point(i2); });
+  at(2500, () => { tapFx(); for (let i = i1; i <= i2; i++) spans[i].classList.add('tanteiDemoSel'); spans[i2].classList.add('tanteiDemoE'); });
+  at(3300, () => { const g = $t('tanteiGo').getBoundingClientRect(); hand.style.transform = 'translate(' + Math.round(g.left + g.width / 2 - 18) + 'px,' + Math.round(g.top + g.height / 2 - 1) + 'px)'; guide('そして「これが証拠！」'); });
+  at(4300, () => { tapFx(); });
+  at(5200, () => stopDemo(true));
+};
+const stopDemo = done => {
+  if (!demo) return;
+  for (const t of demo.timers) clearTimeout(t);
+  demo = null;
+  const hand = $t('tanteiHand'); if (hand) { hand.hidden = true; hand.classList.remove('tanteiTapK'); }
+  for (const sp of spans) sp.classList.remove('tanteiDemoS', 'tanteiDemoSel', 'tanteiDemoE');
+  if (done && !st.tut) { st.tut = 1; saveSt(); }
+  if (cur && view === 'play' && !res) { if (sel) guideSel(); else guide(done ? G.demo3 : G.start); }
 };
 
 /* ---------- 判定のあと ---------- */
@@ -19551,8 +20132,8 @@ const fxPaw = (i, cls, delay, rot) => {
   const doc = $t('tanteiDoc'), D = doc.getBoundingClientRect(), r = spans[i].getBoundingClientRect(), p = document.createElement('i');
   p.className = 'tanteiPaw ' + (cls || '');
   p.innerHTML = PAW;
-  p.style.left = (r.left - D.left + doc.scrollLeft + r.width / 2 - 8) + 'px';
-  p.style.top = (r.top - D.top + doc.scrollTop + r.height - 6) + 'px';
+  p.style.left = (r.left - D.left + doc.scrollLeft + r.width / 2 - 8 + (rot > 180 ? 6 : -6)) + 'px';
+  p.style.top = (r.top - D.top + doc.scrollTop + r.height / 2 - 8) + 'px';
   p.style.setProperty('--r', (rot || 0) + 'deg');
   p.style.animationDelay = (reducedMo() ? 0 : delay) + 'ms';
   $t('tanteiFx').appendChild(p);
@@ -19563,14 +20144,15 @@ const solve = () => {
   if (!cur.revealed) { combo++; maxCombo = Math.max(maxCombo, combo); } else combo = 0;
   if (!st.got.includes(P.id)) { st.got.push(P.id); saveSt(); }
   if (!gotNow.includes(P.id)) gotNow.push(P.id);
-  clearMarks();
+  for (const sp of spans) sp.classList.remove('tanteiRing', 'tanteiRev', 'tanteiMk3', 'tanteiP');
   for (let i = a; i <= b; i++) spans[i].classList.add('tanteiGot');
-  hideHandles();
-  // 足あと：えらんだ所を、ねこが歩いていく
+  renderNudge(); renderHintB(); guide(G.done);
+  seeChar(a);
+  // 足あと：えらんだ所を、ねこが歩いていく（縦書きなので下向きに）
   const len = b - a + 1, step = Math.max(1, Math.ceil(len / 22));
   let n = 0;
   for (let i = a; i <= b; i += step, n++) {
-    fxPaw(i, 'tanteiWalk', n * 55, n % 2 ? 14 : -14);
+    fxPaw(i, 'tanteiWalk', n * 55, n % 2 ? 194 : 166);
     if (!reducedMo() && n % 2 === 0) { const nn = n; setTimeout(() => sfx('paw', nn / 2), nn * 55); }
   }
   const walkMs = reducedMo() ? 0 : n * 55;
@@ -19583,54 +20165,52 @@ const solve = () => {
       if (Q.kind === 'ends') for (let i = b - Q.n + 1; i <= b; i++) spans[i] && spans[i].classList.add('tanteiHead');
     });
   }
+  renderSlot(); renderAns(); renderGo();
   after(walkMs + backMs + 120, () => {
     sfx('ok', combo); sfx('stamp');
     const s = $t('tanteiStamp'); s.hidden = false; s.classList.remove('tanteiStampGo'); void s.offsetWidth; s.classList.add('tanteiStampGo');
-    renderCombo(); renderBookN(); bump($t('tanteiBookB'));
-    renderMasu(); renderGo();
+    renderCombo(); renderBookN();
+    locked = false;
+    const last = k + 1 >= STAGES[si].list.length;
+    showRes('ok', cur.revealed ? '見つけたね！' : combo >= 3 ? 'すごい、' + combo + 'れんぞく！' : '証拠ゲット！', P.why, last ? '事件解決へ！' : 'つぎの証拠へ', next);
   });
-  msg((cur.revealed ? '見つけたね！' : combo >= 3 ? 'すごい、' + combo + 'れんぞく！' : '証拠ゲット！') + P.why, 'ok');
-  renderSlot(); renderMasu(); renderGo();
-  $t('tanteiGo').disabled = true;
-  after(walkMs + backMs + 160, () => { locked = false; renderGo(); });
 };
-const bump = el => { if (reducedMo() || !el) return; el.classList.remove('tanteiBump'); void el.offsetWidth; el.classList.add('tanteiBump'); };
-const hideHandles = () => { $t('tanteiHs').hidden = $t('tanteiHe').hidden = true; };
 const shakeDoc = () => { if (reducedMo()) return; const d = $t('tanteiDoc'); d.classList.remove('tanteiShake'); void d.offsetWidth; d.classList.add('tanteiShake'); };
+// まちがいの型の見出し（場所ちがい・文のとちゅうから・文のさかい・取りちがえ）
+const missTitle = j => j.code === 'away' ? '場所がちがうみたい' : j.code === 'trap' ? 'ひっかけに注意' : j.code === 'mid' ? '文のとちゅうからだよ'
+  : cur.Q.byS && ['eEarly', 'eLate', 'short2'].includes(j.code) ? '文のさかいを見よう' : 'おしい！';
 const miss = j => {
   const Q = cur.Q;
   if (!cur.revealed) { cur.miss++; stMiss++; }
   combo = 0; renderCombo();
   sfx('ng'); shakeDoc();
-  clearMarks();
+  for (const sp of spans) sp.classList.remove('tanteiRing');
   if (j.code === 'mid' && j.ring >= 0 && spans[j.ring]) spans[j.ring].classList.add('tanteiRing');
   let t = j.msg;
   if (cur.miss >= 2 || cur.revealed) {
-    for (let s = Q.hintS[0]; s <= Q.hintS[1]; s++) for (let i = Q.sents[s][0]; i <= Q.sents[s][1]; i++) spans[i].classList.add('tanteiHint');
-    if (!cur.revealed && cur.miss === 2) t += '　青くなった所の中を探してみよう。';
+    paintHint();
+    if (!cur.revealed && cur.miss === 2) { t += '　青くなった所の中を探してみよう。'; seeChar(Q.sents[Q.hintS[0]][0]); }
   }
   if (cur.miss >= 3 && !cur.revealed) {
     cur.revealed = true;
-    for (let i = Q.A[0]; i <= Q.A[1]; i++) spans[i].classList.add('tanteiAns');
-    t = j.msg + '　点線で光った所が証拠。指でかこんでみよう。';
-    const sp = spans[Q.A[0]]; if (sp && sp.scrollIntoView) sp.scrollIntoView({ block: 'nearest' });
+    for (let i = Q.A[0]; i <= Q.A[1]; i++) spans[i].classList.add('tanteiRev');
+    t = j.msg + '　点線で光った所が証拠。その所をかこんでみよう。';
+    seeChar(Q.A[0]);
   } else if (cur.revealed) {
-    for (let i = Q.A[0]; i <= Q.A[1]; i++) spans[i].classList.add('tanteiAns');
+    for (let i = Q.A[0]; i <= Q.A[1]; i++) spans[i].classList.add('tanteiRev');
   }
-  msg(t, 'ng');
   pending = false;
-  posHandles();
+  paintSel(); renderNudge();
+  showRes('ng', missTitle(j), t, 'もう一度', () => { guide(cur.revealed ? G.reveal : G.fix); });
 };
 const submit = () => {
-  if (locked || !cur) return;
-  if (cur.done) { next(); return; }
-  if (!sel) return;
+  if (locked || !cur || res || cur.done || !sel || pending) return;
+  if (demo) stopDemo(true);
   ac();
   const j = TK.judge(cur.Q, sel.s, sel.e);
   if (j.ok) solve(); else miss(j);
 };
 const next = () => {
-  sfx('tick');
   if (k + 1 < STAGES[si].list.length) { k++; loadPuzzle(); return; }
   finish();
 };
@@ -19638,14 +20218,13 @@ const next = () => {
 /* ---------- 事件解決 ---------- */
 const finish = () => {
   pauseT();
-  const sec = Math.max(1, Math.round(nowSec())), S = STAGES[si];
+  const sec = Math.max(1, Math.round(nowSec())), S = STAGES[si], key = S.key;
   const nstar = stMiss === 0 ? 3 : stMiss <= 2 ? 2 : 1;
-  const old = st.best[si], wasOpen = st.open;
+  const old = st.best[key], wasOpen = si + 1 < NS && isOpen(si + 1);
   const fast = !old || nstar > old.s || (nstar === old.s && (!old.sec || sec < old.sec));
-  st.best[si] = { s: Math.max(nstar, old ? old.s : 0), sec: old && old.s > nstar ? old.sec : fast ? sec : old.sec, n: (old ? old.n : 0) + 1 };
-  if (si + 1 < NS) st.open = Math.max(st.open, si + 1);
+  st.best[key] = { s: Math.max(nstar, old ? old.s : 0), sec: old && old.s > nstar ? old.sec : fast ? sec : old.sec, n: (old ? old.n : 0) + 1 };
   saveSt();
-  const opened = st.open > wasOpen;
+  const opened = si + 1 < NS && !wasOpen && isOpen(si + 1);
   const sh = $t('tanteiSheet');
   sh.innerHTML = '<div class="tanteiPaper tanteiDoneP"><p class="tanteiDoneT">事件解決！</p>' +
     '<div class="tanteiDoneCat">' + catHTML('tanteiBigCat') + '<em>' + (nstar === 3 ? '名探偵！' : nstar === 2 ? 'いい推理！' : 'よく見つけた！') + '</em></div>' + stars(nstar) +
@@ -19656,8 +20235,8 @@ const finish = () => {
     (si + 1 < NS ? '<button type="button" class="tanteiWide tanteiMain" id="tanteiNextSt">' + (opened ? '新しい事件がひらいた！つぎの事件へ' : 'つぎの事件へ') + '</button>' : '<p class="tanteiAllDone">ぜんぶの事件を解決したよ。証拠を全部集めると、名探偵！</p>') +
     '<button type="button" class="tanteiWide" id="tanteiAgain">もう一回</button>' +
     '<button type="button" class="tanteiWide" id="tanteiToMenu">事件をえらぶ</button>';
-  view = 'done';
-  $t('tanteiPlay').hidden = true; $t('tanteiSheet').hidden = false;
+  show('done');
+  $t('tanteiTitle').textContent = 'ねこ探偵';
   sh.scrollTop = 0;
   sfx('solve');
   if (!reducedMo() && (nstar === 3 || opened)) confetti();
@@ -19678,23 +20257,24 @@ const confetti = () => {
 const wire = () => {
   $t('tanteiX').addEventListener('click', () => close());
   $t('tanteiMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('tick'); });
-  $t('tanteiBookB').addEventListener('click', () => { if (view === 'play') return; openBook(); });
+  $t('tanteiBookB').addEventListener('click', () => { if (view === 'play') return; ac(); sfx('tick'); openBook(); });
+  $t('tanteiHintB').addEventListener('click', useHint);
   $t('tanteiGo').addEventListener('click', submit);
-  $t('tanteiTxt').addEventListener('click', tapDoc);
+  $t('tanteiResB').addEventListener('click', closeRes);
+  const doc = $t('tanteiDoc');
+  doc.addEventListener('pointerdown', gDown);
+  doc.addEventListener('pointermove', gMove);
+  doc.addEventListener('pointerup', gEnd);
+  doc.addEventListener('pointercancel', gEnd);
+  // 字をねらっているあいだは、iPhone の画面のスクロールを止める（横のスクロールは、横へ動かしたときだけブラウザにまかせる）
+  doc.addEventListener('touchmove', e => { if (gest && gest.mode === 'aim') e.preventDefault(); }, { passive: false });
+  V.addEventListener('pointerdown', () => { if (demo) stopDemo(true); }, true);
   V.querySelectorAll('[data-nd]').forEach(b => b.addEventListener('click', () => nudge(b.dataset.nd)));
-  for (const [id, w] of [['tanteiHs', 's'], ['tanteiHe', 'e']]) {
-    const h = $t(id);
-    h.addEventListener('pointerdown', hDown(w));
-    h.addEventListener('pointermove', hMove);
-    h.addEventListener('pointerup', hUp);
-    h.addEventListener('pointercancel', hUp);
-    h.addEventListener('click', e => e.stopPropagation());
-  }
-  $t('tanteiDoc').addEventListener('scroll', () => { if (!drag) posHandles(); }, { passive: true });
+  doc.addEventListener('scroll', () => { cueDoc(); if (demo) stopDemo(true); }, { passive: true });
   $t('tanteiSheet').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     ac();
-    if (b.dataset.st != null) { const i = +b.dataset.st; if (i <= st.open) { sfx('tick'); openRule(i); } return; }
+    if (b.dataset.st != null) { const i = +b.dataset.st; if (isOpen(i)) { sfx('tick'); openRule(i); } return; }
     const id = b.id;
     if (id === 'tanteiToBook') { sfx('tick'); openBook(); }
     else if (id === 'tanteiBookBack' || id === 'tanteiRuleBack' || id === 'tanteiToMenu') { sfx('tick'); openMenu(); }
@@ -19702,7 +20282,7 @@ const wire = () => {
     else if (id === 'tanteiAgain') { sfx('tick'); openRule(si); }
     else if (id === 'tanteiNextSt') { sfx('tick'); openRule(Math.min(si + 1, NS - 1)); }
   });
-  addEventListener('resize', () => { if (view === 'play' && cur) { renderMasu(); posHandles(); } });
+  addEventListener('resize', () => { if (view === 'play' && cur) { if (demo) stopDemo(false); renderSlot(true); renderAns(); layoutDoc(true); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && V && !V.hidden) { e.stopPropagation(); close(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseT(); else if (V && !V.hidden) runT(); });
   const mu = document.getElementById('mute');
@@ -19720,19 +20300,22 @@ const openGame = () => {
 };
 const close = () => {
   if (!V) return;
-  pauseT(); drag = null; loupe(false);
-  V.classList.remove('tanteiDragging');
+  pauseT(); gest = null; stopScroll(); loupe(false); stopDemo(false);
+  V.classList.remove('tanteiAiming');
   $t('tanteiConf').innerHTML = '';
   V.hidden = true;
   view = 'menu';
 };
 
-(window.NekoPlay = window.NekoPlay || []).push({ id: 'tantei', title: 'ねこ探偵', sub: '文章から証拠をぬき出そう', icon: '🔍', open: () => openGame() });
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'tantei', title: 'ねこ探偵', sub: '文章から証拠をぬき出そう', icon: '🔍', open: () => openGame(), cleared: clearedKeys });
+// 手元の試験のときだけ：事件 i の証拠 j をすぐひらく（画面の並びを全部の証拠で見るため）
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiJump = (i, j) => { if (!V || V.hidden) return false; si = i; startStage(); k = j; loadPuzzle(); return true; };
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiState = () => ({
-  view, si, k, id: cur ? STAGES[si].list[k].id : null, kind: cur ? cur.Q.kind : null, A: cur ? cur.Q.A : null,
-  sel, pending, locked, done: cur ? cur.done : false, miss: cur ? cur.miss : 0, revealed: cur ? cur.revealed : false,
-  stMiss, combo, n: spans.length, got: st.got.length, open: st.open, len: cur ? cur.Q.len : 0, traps: cur ? cur.Q.traps.map(t => t.r) : [],
-  sents: cur ? cur.Q.sents : []
+  view, si, key: STAGES[si].key, k, id: cur ? STAGES[si].list[k].id : null, kind: cur ? cur.Q.kind : null, A: cur ? cur.Q.A : null,
+  sel, pending, locked, done: cur ? cur.done : false, miss: cur ? cur.miss : 0, hint: cur ? cur.hint : 0, revealed: cur ? cur.revealed : false,
+  res: res ? res.kind : null, demo: !!demo, tut: st.tut, stMiss, stHint, combo, n: spans.length, got: st.got.length, len: cur ? cur.Q.len : 0,
+  traps: cur ? cur.Q.traps.map(t => t.r) : [], sents: cur ? cur.Q.sents : [], hintS: cur ? cur.Q.hintS : null, byS: cur ? cur.Q.byS : false,
+  open: STAGES.map((S, i) => isOpen(i)), keys: KEYS, NS, total: ALL.length
 });
 }
 </script>
