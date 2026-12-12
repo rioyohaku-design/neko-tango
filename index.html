@@ -4441,6 +4441,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
 </script>
 <script id="gyakuJs">
 // ---------- 一歩ずつ逆算（gyakuJs）：逆算の式を、本人が一つ計算するたびに書き換える。補助輪の共通部品（NekoHojo）にさしこむ部分 ----------
+// ・第2版（12/12）：計算の画面の「計算」「長い計算」（□のない式）にも「一歩ずつ」を出す。くくりを1つ計算するたびに、答えが式に入って短くなり、最後は1つの数になる。
+//   「計算のくふう」には出さない（まとめ方を考える問題なので、順に計算する練習にしない）。
 // ・外側の画面・ヒント→お手本・1つもどる・ここまで・キーの受け取り・練習の記録は、共通部品がする。ここは式と答える所と判定だけ。
 // ・計算は本体の Calc（本体の1行 window.__nekoGy が渡す）を使う。ここには問題を作る機能も、別の計算機能も置かない。
 // ・式は、計算の画面では問題の p.text（エンジンの検査用の文字列）から、解き直しでは要約の「…＝…」から組み立てる。
@@ -4553,13 +4555,49 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (!x || (ans && !C.same(x, ans))) return null;
     return { tree, rhs, ans: x, total: ops(tree) };
   };
+  // □のない計算（計算の画面の「計算」「長い計算」）：くくりを1つずつ計算して、式が1つの数になるまで。rhs はない（plain）
+  const evalAll = tree => {
+    let t = tree, g = 0;
+    while (t.k === 'op' && g++ < 40) {
+      const u = ready(t)[0]; if (!u) return null;
+      const v = run(u.a, u.op, u.b);
+      if (!v || v.d > 100000) return null;
+      t = replace(t, u, autoNode(v, u.a, u.b));
+    }
+    return t.k === 'num' ? t.v : null;
+  };
+  const makePlain = (tree, ans) => {
+    if (!tree || !ans || holes(tree) !== 0 || tree.k !== 'op' || ops(tree) < 2 || ops(tree) > 12) return null;
+    const x = evalAll(tree);
+    if (!x || !C.same(x, ans)) return null;
+    return { tree, rhs: null, ans: x, total: ops(tree), plain: true };
+  };
+  // 「どこから計算する？」のまちがいの選び：となりの数どうしだけれど、先に計算すると答えが変わる組（2＋3×4 の「2＋3」、(1＋2)×3 の「2×3」、8−2−1 の「2−1」）
+  const lastLeaf = t => (t.k === 'op' ? lastLeaf(t.b) : t), firstLeaf = t => (t.k === 'op' ? firstLeaf(t.a) : t);
+  const lastPar = t => { let u = t; while (u.b.k === 'op') u = u.b; return u; }, firstPar = t => { let u = t; while (u.a.k === 'op') u = u.a; return u; };
+  const fakesOf = tree => {
+    const out = [], walk = t => {
+      if (t.k !== 'op') return;
+      walk(t.a); walk(t.b);
+      if (t.a.k !== 'op' && t.b.k !== 'op') return;
+      const lp = t.a.k === 'op' ? lastPar(t.a) : null, fp = t.b.k === 'op' ? firstPar(t.b) : null;
+      const pa = !!lp && par(t.a, t.op, false), pb = !!fp && par(t.b, t.op, true);
+      const ha = !!lp && PREC[lp.op] > PREC[t.op], hb = !!fp && PREC[fp.op] > PREC[t.op];
+      const la = !!lp && PREC[lp.op] === PREC[t.op] && (lp.op === '-' || lp.op === '/');
+      // why：その組を選んだときの一言（かっこ・かけ算わり算が先・同じなかまは左から）
+      if (pa || pb || ha || hb || la) out.push({ t: N(t.op, lastLeaf(t.a), firstLeaf(t.b)), why: pa || pb ? 'かっこの中を先に計算しよう。' : ha || hb ? 'たし算・ひき算より、かけ算・わり算が先だよ。' : '同じなかまの計算は、左から順にするよ。' });
+    };
+    walk(tree);
+    return out;
+  };
   const probCache = new WeakMap();
   // 計算の画面の問題（Calc.genGyakusan が作った p）
   const probOfCalc = p => {
-    if (!p || typeof p !== 'object' || p.kind !== 'gyaku' || typeof p.text !== 'string' || !p.ans) return null;
+    if (!p || typeof p !== 'object' || (p.kind !== 'gyaku' && p.kind !== 'keisan') || typeof p.text !== 'string' || !p.ans) return null;   // 計算のくふう（kufu）は、まとめ方を考える問題なので出さない
     if (probCache.has(p)) return probCache.get(p);
     const h = hook(); if (!h) return null; C = h.Calc;
-    const k = p.text.indexOf('='), P = k > 0 ? makeProblem(tryParse(p.text.slice(0, k)), tryParse(p.text.slice(k + 1)), p.ans) : null;
+    const k = p.text.indexOf('=');
+    const P = p.kind === 'keisan' ? (k < 0 ? makePlain(tryParse(p.text), p.ans) : null) : k > 0 ? makeProblem(tryParse(p.text.slice(0, k)), tryParse(p.text.slice(k + 1)), p.ans) : null;
     probCache.set(p, P);
     return P;
   };
@@ -4617,8 +4655,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     return walk(t, '', '');
   };
   const fT = t => { const w = (u, l, r) => { if (u.k !== 'op') return l + leafT(u) + r; const a = par(u.a, u.op, false) ? w(u.a, l + '(', ')') : w(u.a, l, ''), b = par(u.b, u.op, true) ? w(u.b, '(', ')' + r) : w(u.b, '', r); return a + SYM[u.op] + b; }; return w(t, '', ''); };
-  const eqH = (t, rhs, focus, fresh) => fH(t, focus, fresh) + '<span class="gyNw">' + EQ + (fresh && rhs === fresh ? '<span class="gyFr">' + leafH(rhs) + '</span>' : leafH(rhs)) + '</span>';
-  const eqT = (t, rhs) => fT(t) + '＝' + leafT(rhs);
+  const eqH = (t, rhs, focus, fresh) => fH(t, focus, fresh) + '<span class="gyNw">' + EQ + (!rhs ? '<span class="gyQm">？</span>' : fresh && rhs === fresh ? '<span class="gyFr">' + leafH(rhs) + '</span>' : leafH(rhs)) + '</span>';
+  const eqT = (t, rhs) => fT(t) + '＝' + (rhs ? leafT(rhs) : '？');
   const mathH = h => '<div class="gyEq">' + h + '</div>';
   const mH = (x, c, y) => '<span class="gyNw">' + nmH(x) + opH(c) + nmH(y) + '</span>';
   const fracH = v => (v.d === 1 ? nmH(v.n) : nmH(C.frH(v.n, v.d)));
@@ -4723,7 +4761,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const errs = [];   // 試験用：さしこむ部分の中で起きたエラー（共通部品は飲みこむので、ここに残す）
   const guard = (name, f, dflt) => { try { return f(); } catch (e) { if (LOCAL) errs.push(name + '：' + (e && e.message)); return dflt; } };
   const gs = new WeakMap();   // 問題（共通部品に渡す item）→ この問題の進み具合
-  const kindsOf = Pb => { const nU = getPath(Pb.tree).length, nW = Pb.total - nU, k = []; for (let i = 0; i < nW; i++) k.push('where', 'calc'); for (let i = 0; i < nU; i++) k.push('last', 'inv', 'calc'); return k; };
+  // □のない計算は「どこ→計算」の2段を、くくりの数より1つ少なく。最後の1つは選ぶものがないので「計算」だけ
+  const kindsOf = Pb => { if (Pb.plain) { const k = []; for (let i = 1; i < Pb.total; i++) k.push('where', 'calc'); k.push('calc'); return k; } const nU = getPath(Pb.tree).length, nW = Pb.total - nU, k = []; for (let i = 0; i < nW; i++) k.push('where', 'calc'); for (let i = 0; i < nU; i++) k.push('last', 'inv', 'calc'); return k; };
   // n 段目に入る前の式（0 から本人の選びと入れた形で作り直す。1つもどると n が減るので、そのまま合う）
   const stateAt = (G, n) => {
     let z = { tree: G.P.tree, rhs: G.P.rhs, focus: null, fresh: null, trail: [] };
@@ -4732,15 +4771,20 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       if (kd === 'where') { const rs = ready(z.tree); z = Object.assign({}, z, { focus: rs[G.acts[k] || 0] || rs[0], fresh: null }); }
       else if (kd === 'last') z = Object.assign({}, z, { focus: z.tree, fresh: null });
       else if (kd === 'calc') {
-        const cl = calcOf(z, z.focus), raw = G.raw[k], out = raw ? inputNode(raw, cl.v) : autoNode(cl.v, cl.a, cl.b), w = applyStep(z, z.focus, out);
-        z = { tree: w.tree, rhs: w.rhs, focus: null, fresh: out, trail: z.trail.concat({ calc: N(cl.c, cl.a, cl.b), out, known: cl.known, focus: z.focus, tree: w.tree, rhs: w.rhs }) };
+        const f = z.focus || ready(z.tree)[0] || z.tree;   // □のない計算の最後の1つは、選ぶ段がないので、残った計算そのもの
+        const cl = calcOf(z, f), raw = G.raw[k], out = raw ? inputNode(raw, cl.v) : autoNode(cl.v, cl.a, cl.b), w = applyStep(z, f, out);
+        z = { tree: w.tree, rhs: w.rhs, focus: null, fresh: out, trail: z.trail.concat({ calc: N(cl.c, cl.a, cl.b), out, known: cl.known, focus: f, tree: w.tree, rhs: w.rhs }) };
       }
     }
+    if (n < G.kinds.length && G.kinds[n] === 'calc' && !z.focus && z.tree.k === 'op') z = Object.assign({}, z, { focus: ready(z.tree)[0] || z.tree });
     return z;
   };
   const optionsAt = (z, kd) => {
-    const out = [], push = (h, ok, act) => { if (!out.find(o => o.h === h)) out.push({ h, ok, act }); };
-    if (kd === 'where') {
+    const out = [], push = (h, ok, act, why) => { if (!out.find(o => o.h === h)) out.push({ h, ok, act, why }); };
+    if (kd === 'where' && !holeIn(z.tree)) {
+      ready(z.tree).forEach((u, i) => push(fH(u), true, i));
+      for (const f of fakesOf(z.tree)) { if (out.length >= 4) break; push(fH(f.t), false, null, f.why); }
+    } else if (kd === 'where') {
       const list = ready(z.tree);
       list.forEach((u, i) => push(fH(u), true, i));
       const path = getPath(z.tree), inner = path[path.length - 1];
@@ -4778,12 +4822,18 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const isLast = (G, k) => k === G.kinds.length - 1;
   // 段の文（共通部品が読むたびに作る）
   const textOf = (G, k, what) => {
-    const kd = G.kinds[k], z = stateAt(G, k);
+    const kd = G.kinds[k], z = stateAt(G, k), plain = !!G.P.plain;
+    if (plain && kd === 'where') {   // □のない計算の「どこから計算する？」。まちがいの選びが作れないとき（8×2÷4 など、どこからでも同じ）は、つぎの所を見せるだけ
+      const one = optionsAt(z, 'where').length === 1;
+      if (what === 'q') return one ? 'つぎは、ここを計算しよう。' : 'どこから計算する？';
+      if (what === 'h') return one ? '同じなかまの計算は、左から順にするよ。' : 'かっこの中が先。次に、かけ算・わり算。たし算・ひき算はそのあとだよ。同じなかまどうしは左から。';
+      if (what === 'model') { const rs = ready(z.tree); return '先に計算できるのは「' + fT(rs[0]) + '」' + (rs.length > 1 ? 'や「' + fT(rs[1]) + '」' : '') + '。かっこの中や、かけ算・わり算が先だよ。'; }
+    }
     if (what === 'q') {
       if (kd === 'where') return '□がわからなくても、先に計算できるのはどこ？';
       if (kd === 'last') return z.tree.a.k === 'hole' || z.tree.b.k === 'hole' ? '□といっしょに計算しているのはどれ？' : '最後にする計算はどれ？';
       if (kd === 'inv') return '黄色のところをもどす式はどれ？';
-      return isLast(G, k) ? 'あと一歩。□はいくつ？' : '計算すると、いくつ？';
+      return isLast(G, k) ? (plain ? 'あと一歩。答えはいくつ？' : 'あと一歩。□はいくつ？') : '計算すると、いくつ？';
     }
     if (what === 'h') {
       if (kd === 'where') return 'かっこの中や、かけ算・わり算で、数だけの組をさがそう。';
@@ -4819,19 +4869,20 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const r = pv(G.P.tree), ok = !!r && C.same(r.v, G.P.rhs.v);
     return ok ? '□に' + leafT(x) + 'を入れて計算すると、最後は' + leafT(r) + '。' + (leafT(r) !== leafT(G.P.rhs) ? leafT(G.P.rhs) + 'と同じだから、' : '') + '右の数とぴったりだね。' : '□に入れて計算すると、右の数と合わないね。';
   };
+  const finalOf = G => { const z = stateAt(G, G.kinds.length); return G.P.plain ? z.tree : z.rhs; };   // 見つけた数（□のない計算は、式が1つの数になったもの）
   const finOf = (G, o) => {
     const f = {};
-    Object.defineProperty(f, 'title', { enumerable: true, get: () => guard('fin', () => '□＝' + leafT(stateAt(G, G.kinds.length).rhs), '') });
+    Object.defineProperty(f, 'title', { enumerable: true, get: () => guard('fin', () => (G.P.plain ? '答え＝' : '□＝') + leafT(finalOf(G)), '') });
     Object.defineProperty(f, 'lines', { enumerable: true, get: () => guard('fin', () => {
-      const x = stateAt(G, G.kinds.length).rhs, v = x.v, L = [proofOf(G, x)];
-      if (o.calc) { L.push('もどったら、見つけた□を答えに入れてね。'); if (v.d !== 1 && isTerm(v)) L.push('答えは、小数でも分数でも入れられるよ（' + decS(v) + '＝' + valT(v) + '）。'); }
+      const x = finalOf(G), v = x.v, L = [G.P.plain ? 'くくりを1つずつ計算して、式が1つの数になったね。' : proofOf(G, x)];
+      if (o.calc) { L.push(G.P.plain ? 'もどったら、この答えを入れてね。' : 'もどったら、見つけた□を答えに入れてね。'); if (v.d !== 1 && isTerm(v)) L.push('答えは、小数でも分数でも入れられるよ（' + decS(v) + '＝' + valT(v) + '）。'); }
       return L;
     }, ['']) });
     return f;
   };
   const makeItem = (Pb, o) => {
     const G = { P: Pb, kinds: kindsOf(Pb), acts: [], raw: [], buf: null, small: null, split: {}, tip: null, o };
-    const item = { id: o.id, group: 'gyaku', ref: o.ref, goal: '□にあてはまる数を求めよう', given: '', q: '□にあてはまる数を求めましょう。', start: o.start, link: [], steps: G.kinds.map((kd, k) => stepOf(G, k)), fin: finOf(G, o) };
+    const item = { id: o.id, group: 'gyaku', ref: o.ref, goal: Pb.plain ? '式を計算しよう' : '□にあてはまる数を求めよう', given: '', q: Pb.plain ? '次の計算をしましょう。' : '□にあてはまる数を求めましょう。', start: o.start, link: [], steps: G.kinds.map((kd, k) => stepOf(G, k)), fin: finOf(G, o) };
     gs.set(item, G);
     return item;
   };
@@ -4920,7 +4971,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const clear = () => { G.acts.length = k + 1; G.raw.length = k + 1; for (const j of Object.keys(G.split)) if (+j > k) delete G.split[j]; };
     if (kd !== 'calc') {
       const o = optionsAt(z, kd)[Number(v)];
-      if (!o || !o.ok) return { ok: false, say: kd === 'inv' ? why(z.focus) : kd === 'where' ? 'そこにはまだ□があるね。数字だけで計算できるところを見つけよう。' : 'そこはもう少しあとで見よう。□に数を入れたとき、いちばん最後の計算をさがそう。' };
+      if (!o || !o.ok) return { ok: false, say: kd === 'inv' ? why(z.focus) : kd === 'where' && G.P.plain ? 'そこはまだ先だよ。' + ((o && o.why) || 'かっこの中や、かけ算・わり算から計算しよう。') : kd === 'where' ? 'そこにはまだ□があるね。数字だけで計算できるところを見つけよう。' : 'そこはもう少しあとで見よう。□に数を入れたとき、いちばん最後の計算をさがそう。' };
       clear(); G.acts[k] = kd === 'where' ? o.act : undefined;
       return { ok: true };
     }
@@ -4934,15 +4985,17 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (isLast(G, k)) G.done = true;
     return { ok: true };
   };
-  let lastG = null;
+  let lastG = null, titleNow = null;
   const gOf = it => { const G = it && gs.get(it); if (G) lastG = G; return G; };
   const PLUG = {
     name: 'gyaku', subject: '算数',
     // go・back：となりの題材のおわりの画面のボタンの文（共通部品の第3版）。entry：見出しと、逆算だけの回の入口の文（第2版では使われない）
     groups: [{ id: 'gyaku', name: '逆算', go: '逆算の問題に進む', back: '逆算の問題に戻る' }],
-    entry: { title: '一歩ずつ逆算', note: '計算するたびに式が書き換わる練習' },
+    // 見出しは、計算の画面から□のない計算を開いているあいだだけ「一歩ずつ計算」（共通部品は開くたびに entry.title を読む）
+    entry: { get title() { return titleNow || '一歩ずつ逆算'; }, note: '計算するたびに式が書き換わる練習' },
     board: ctx => guard('board', () => {
       const G = gOf(ctx.item); if (!G) return '';
+      if (ctx.fin && G.P.plain) { const x = finalOf(G); return '<div class="gyBd"><p class="gyLab">答え</p><div class="gyEq gyMain"><span class="gyFr">' + leafH(x) + '</span></div><p class="gyLab">はじめの式</p><div class="gyEq gySubEq">' + fH(G.P.tree) + '<span class="gyNw">' + EQ + '<span class="gyFr">' + leafH(x) + '</span></span></div></div>'; }
       if (ctx.fin) { const x = stateAt(G, G.kinds.length).rhs; return '<div class="gyBd"><p class="gyLab">見つけた答え</p><div class="gyEq gyMain">' + SQ + EQ + '<span class="gyFr">' + leafH(x) + '</span></div><p class="gyLab">元の式に入れると</p><div class="gyEq gySubEq">' + eqH(fillHole(G.P.tree, x), G.P.rhs, null, x) + '</div></div>'; }
       const n = ctx.n, kd = G.kinds[n], z = stateAt(G, n), focus = kd === 'inv' || kd === 'calc' ? z.focus : null;
       return '<div class="gyBd"><p class="gyLab">' + (n === 0 ? '問題の式' : 'いまの式') + '</p><div class="gyEq gyMain" aria-label="' + esc(eqT(z.tree, z.rhs)) + '">' + eqH(z.tree, z.rhs, focus, z.fresh) + '</div></div>';
@@ -5008,18 +5061,20 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       const x = now(), Pb = x && probOfCalc(x.p), h = hojo(); if (!Pb || !h || !canOpen()) return;
       const c = x.c, p = x.p;
       const item = makeItem(Pb, {
-        id: 'gyaku-calc', calc: true, ref: '計算と逆算　' + (p.label || '逆算'), start: '計算するたびに、式が短くなっていくよ。',
+        id: 'gyaku-calc', calc: true, ref: '計算と逆算　' + (p.label || (Pb.plain ? '計算' : '逆算')), start: '計算するたびに、式が短くなっていくよ。',
         onHelp: () => { if (c.state === 'input' && c.list[c.i] === p) c.tries = Math.max(1, Number(c.tries) || 0); }
       });
       const G = gs.get(item);
+      titleNow = Pb.plain ? '一歩ずつ計算' : null;
       // from：閉じるボタンが「もとの画面にもどる」になる。foot：下の一言（統合役の決めた文）。どちらも共通部品の第3版
       const ok = h.open({ items: [item], plug: 'gyaku', from: 'calc', foot: 'いっしょに解いた問題は、1回目の正解には数えないよ。', onClose: () => {
+        titleNow = null;
         upd();
         const bub = $g('cBubble');
-        if (bub && c.state === 'input' && c.list[c.i] === p && G.done) bub.textContent = '一歩ずつで見つけた□を、答えに入れてね';
+        if (bub && c.state === 'input' && c.list[c.i] === p && G.done) bub.textContent = Pb.plain ? '一歩ずつで出た答えを、入れてね' : '一歩ずつで見つけた□を、答えに入れてね';
         try { go.focus({ preventScroll: true }); } catch (e) {}
       } });
-      if (!ok) { if (!unlocked()) { lockedNo = true; go.hidden = true; } return; }   // 開けなかったときは、数え方を何も変えない
+      if (!ok) { titleNow = null; if (!unlocked()) { lockedNo = true; go.hidden = true; } return; }   // 開けなかったときは、数え方を何も変えない
     });
     upd();
     // 共通部品や鍵を開けたあとのデータがあとから来たときにも、ボタンを出しなおす
@@ -5035,6 +5090,14 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     else if (kd) opts = optionsAt(z, kd).map(o => o.ok);
     return { n, total: G.kinds.length, kind: kd, eq: eqT(z.tree, z.rhs), want, opts, small: G.small ? (G.small.i + '/' + G.small.z.parts.length) : null, done: !!G.done, errs: errs.slice(), trail: z.trail.map(t => eqT(t.calc, t.out) + ' → ' + eqT(t.tree, t.rhs)) };
   };
+  // 確かめるときだけ（手元のサーバーのとき）：計算の画面の問題 p から式を組めるか、最後まで解いて答えと合うか、「どこ」の選びがいくつ出るか
+  if (LOCAL) window.__gyProbe = p => guard('probe', () => {
+    const Pb = probOfCalc(p); if (!Pb) return null;
+    const G = { P: Pb, kinds: kindsOf(Pb), acts: [], raw: [], o: {} }, where = [];
+    for (let k = 0; k < G.kinds.length; k++) if (G.kinds[k] === 'where') where.push(optionsAt(stateAt(G, k), 'where').filter(o => !o.ok).length);
+    const fin = finalOf(G);
+    return { plain: !!Pb.plain, total: Pb.total, steps: G.kinds.length, wrongOpts: where, ok: !!fin && C.same(fin.v, Pb.ans), errs: errs.slice() };
+  }, 'err');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', calcInit); else calcInit();
 })();
 </script>
@@ -7894,6 +7957,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 32, d: '12/12', t: 'タイムトラベル：まちがえても最後まで行けばクリア', s: 'まちがいが少ないと★がふえるよ。同じ段階を2回やると、つぎの段階もひらくよ。まちがえたあとは、画面のどこをタップしても次へ進むよ。' },
   { id: 33, d: '12/12', t: '地層ストン：まちがえても最後まで行けるよ', s: 'どの問いにもヒントボタンがついたよ。海の深さ・できる順番・かぎ層・断層も、指で動かして答えるよ。' },
   { id: 34, d: '12/12', t: '逆算：くくりを1つずつ計算できるよ', s: '計算と逆算で「一歩ずつ」を押すと、くくりを1つずつ計算できるよ。答えが式に入って、式がどんどん短くなるよ。指で書ける計算スペースもあるよ。' },
+  { id: 35, d: '12/12', t: '計算にも「一歩ずつ」が出るよ', s: '計算と逆算の「計算」「長い計算」でも、「一歩ずつ」を押すと、くくりを1つずつ計算できるよ。答えが式に入って、式がどんどん短くなるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
