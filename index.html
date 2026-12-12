@@ -2840,7 +2840,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (max-width:359px){.biyonRow{font-size:13.5px;gap:2px 10px}.biyonOpen{font-size:13.5px}}
 </style>
 <style id="kagamiCss">
-/* ---------- 鏡でピカッ（第2版）：自分の全画面の層（ids・classes は "kagami" で始まる） ---------- */
+/* ---------- 鏡でピカッ（第3版）：自分の全画面の層（ids・classes は "kagami" で始まる） ---------- */
 .kagamiV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:keep-all;overflow-wrap:break-word;line-break:strict;overflow:hidden}
 .kagamiV[hidden]{display:none!important}
 .kagamiIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
@@ -2848,10 +2848,10 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kagamiIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
 .kagamiIc svg{width:24px;height:24px}
 .kagamiTitle{flex:1;font-weight:900;font-size:20px;white-space:nowrap;overflow:hidden}
-.kagamiLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:15px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none;white-space:nowrap}
+.kagamiLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none;white-space:nowrap}
 .kagamiLv svg{width:14px;height:14px}
 .kagamiLv:active,.kagamiB:active{transform:translateY(2px)}
-.kagamiStat{display:flex;align-items:center;gap:8px;min-height:32px;margin:6px 0;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden}
+.kagamiStat{display:flex;align-items:center;gap:8px;min-height:32px;margin:4px 0 6px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden}
 .kagamiStat span[hidden]{display:none}
 .kagamiStat .kagamiCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px}
 .kagamiStat .kagamiCb.pop{animation:kagamiPop .3s cubic-bezier(.2,.9,.3,1.4)}
@@ -2867,18 +2867,19 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kagamiStage.fever{box-shadow:0 0 0 3px #ffcf3f,inset 0 0 22px 3px rgba(255,207,63,.5);animation:kagamiFev .55s ease-in-out infinite alternate}
 @keyframes kagamiFev{from{box-shadow:0 0 0 3px #ffcf3f,inset 0 0 16px 2px rgba(255,207,63,.35)}to{box-shadow:0 0 0 5px #ffe27a,inset 0 0 30px 6px rgba(255,207,63,.65)}}
 .kagamiStage.rare{box-shadow:0 0 0 3px #fff3a8,inset 0 0 24px 4px rgba(255,214,90,.55)}
-.kagamiQ{position:absolute;left:0;right:0;top:0;z-index:2;margin:0;padding:8px 12px 7px;font-weight:900;font-size:15px;line-height:1.45;color:var(--ink);background:var(--rule);border-bottom:2px solid rgba(127,127,127,.18);text-wrap:pretty;pointer-events:none;word-break:normal}
-.kagamiQ[hidden]{display:none}
-.kagamiQ.rare{background:linear-gradient(90deg,#fff3a8,#ffe27a);color:#5a3a00}
-.kagamiInfo{position:relative;height:70px;flex:none;display:flex;align-items:center;padding:4px 2px 0;overflow:hidden}
-.kagamiMsg{flex:1;margin:0;font-weight:700;font-size:15px;line-height:1.4;text-wrap:pretty}
-.kagamiMsg b{display:block;font-size:19px;line-height:1.3;font-weight:900;color:#ffe27a}
-.kagamiMsg b.no{color:#ffb3a3}
-.kagamiMsg small{display:block;font-size:14px;line-height:1.4;opacity:.95;word-break:normal}
+.kagamiAsk{line-break:strict;flex:none;margin:0 0 8px;padding:7px 12px 6px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 rgba(10,18,54,.25)}
+.kagamiAsk[hidden]{display:none!important}
+.kagamiGoal{margin:0;font-weight:900;font-size:16px;line-height:1.4;color:var(--sub);white-space:nowrap;overflow:hidden}
+.kagamiGoal b{display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:7px;padding:0 6px;margin-right:6px;line-height:1.35}
+.kagamiQ{margin:2px 0 0;font-weight:900;font-size:20px;line-height:1.38;word-break:normal;text-wrap:pretty}
+.kagamiMsg{margin:4px 0 0;font-weight:700;font-size:16px;line-height:1.45;min-height:2.9em;word-break:normal;text-wrap:pretty;color:var(--sub)}
+.kagamiMsg .ok{color:#12804d;font-weight:900}
+.kagamiMsg .no{color:var(--red);font-weight:900}
+.kagamiMsg .hint{color:#1d3cb4;font-weight:900}
 .kagamiDock{display:flex;gap:8px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
 .kagamiDock:empty::before{content:"";flex:1;min-height:58px}
 .kagamiB{flex:1;min-width:0;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 6px;transition:transform .08s;white-space:nowrap}
-.kagamiB small{font-size:13px;font-weight:700}
+.kagamiB small{font-size:16px;font-weight:700}
 .kagamiB svg{width:28px;height:28px}
 .kagamiB.main{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900}
 .kagamiB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
@@ -2886,56 +2887,59 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kagamiB:disabled{opacity:.45}
 .kagamiPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
 .kagamiPanel[hidden]{display:none!important}
-.kagamiCard{position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:kagamiIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+.kagamiCard{line-break:strict;word-break:normal;position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:kagamiIn .35s cubic-bezier(.2,.9,.3,1.25) both}
 @keyframes kagamiIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 .kagamiCard h3{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.35;color:var(--ink)}
-.kagamiCard h3 em{font-style:normal;display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:15px;vertical-align:2px}
-.kagamiCard p{margin:0 0 8px;font-weight:700;font-size:15px;line-height:1.55}
-.kagamiNote{margin:0 0 8px;font-weight:700;font-size:13px;line-height:1.55;color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
-.kagamiBest{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-weight:900;font-size:15px}
+.kagamiCard h3 em{font-style:normal;display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:16px;vertical-align:1px}
+.kagamiCard p{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55}
+.kagamiNote{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55;color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
+.kagamiBest{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-weight:900;font-size:16px;flex-wrap:wrap}
 .kagamiBest .kagamiStars{margin-left:auto}
-.kagamiTry{display:block;width:100%;margin:10px 0 0;min-height:44px;border-radius:12px;background:var(--rule);color:var(--ink);font-weight:900;font-size:15px;padding:6px 10px}
+.kagamiTry{display:block;width:100%;margin:10px 0 0;min-height:44px;border-radius:12px;background:var(--rule);color:var(--ink);font-weight:900;font-size:16px;padding:6px 10px}
 .kagamiStars{display:inline-flex;gap:1px;vertical-align:-3px}
 .kagamiStars svg{width:20px;height:20px}
 .kagamiRes{text-align:center}
 .kagamiRes h3{font-size:24px;color:var(--red);margin-bottom:2px}
 .kagamiRes .kagamiStars svg{width:30px;height:30px}
 .kagamiTop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.kagamiRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:15px}
+.kagamiRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:16px}
 .kagamiRow span{white-space:nowrap}
-.kagamiNew{display:inline-block;background:#ffe27a;color:#5a3a00;font-size:14px;font-weight:900;border-radius:8px;padding:1px 8px;margin:2px 0 4px}
+.kagamiNew{display:inline-block;background:#ffe27a;color:#5a3a00;font-size:16px;font-weight:900;border-radius:8px;padding:1px 8px;margin:2px 0 4px}
 .kagamiMemo{text-align:left;background:var(--rule);border-radius:12px;padding:8px 10px;margin:0 0 6px}
-.kagamiMemo b{display:block;font-size:14px;font-weight:900;color:var(--red)}
-.kagamiMemo span{display:block;font-weight:700;font-size:14px;line-height:1.6}
+.kagamiMemo b{display:block;font-size:16px;font-weight:900;color:var(--red)}
+.kagamiMemo span{display:block;font-weight:700;font-size:16px;line-height:1.55}
+.kagamiTtl{margin:8px 0 0;font-weight:900;font-size:16px;line-height:1.45}
+.kagamiTtl b{display:block;color:var(--red);font-size:17px}
+.kagamiTtl span{display:block;color:var(--sub)}
 .kagamiTest{list-style:none;margin:0 0 8px;padding:0;text-align:left}
-.kagamiTest li{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px solid var(--rule);font-weight:700;font-size:14px;line-height:1.35}
+.kagamiTest li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:4px 2px;border-bottom:1px solid var(--rule);font-weight:700;font-size:16px;line-height:1.3}
 .kagamiTest li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:16px;background:var(--rule);color:var(--sub)}
 .kagamiTest li i.o{background:#5fd39a;color:#0b3b22}
 .kagamiTest li i.x{background:#ffb3a3;color:#5a1008}
-.kagamiTest li span{flex:1;min-width:0}
-.kagamiTest li small{flex:none;margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap}
+.kagamiTest li span{flex:1 1 150px;min-width:0}
+.kagamiTest li small{flex:none;margin-left:auto;font-size:16px;color:var(--sub);white-space:nowrap}
 .kagamiSh{position:fixed;inset:0;z-index:6;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
 .kagamiSh[hidden]{display:none!important}
-.kagamiShIn{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.kagamiShIn{line-break:strict;word-break:normal;background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .kagamiShTop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .kagamiShTop b{flex:1;font-size:20px;font-weight:900}
 .kagamiShTop .kagamiIc{background:var(--rule);color:var(--ink)}
 .kagamiGo{background:var(--rule);border-radius:14px;padding:8px 12px;margin:0 0 10px}
 .kagamiGo b{display:block;font-size:17px;font-weight:900;color:var(--red)}
-.kagamiGo small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.kagamiGo small{display:block;font-size:16px;font-weight:700;color:var(--sub)}
 .kagamiList{display:flex;flex-direction:column;gap:8px}
 .kagamiList button{display:flex;align-items:center;gap:10px;min-height:58px;border-radius:14px;background:var(--rule);color:var(--ink);padding:6px 12px;text-align:left;font-weight:900;font-size:16px;line-height:1.3}
 .kagamiList button:active{transform:translateY(2px)}
 .kagamiList button[aria-current=true]{outline:3px solid var(--red);outline-offset:-3px}
 .kagamiList .kagamiNo{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:17px}
 .kagamiList .kagamiTx{flex:1;min-width:0}
-.kagamiList small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.kagamiList small{display:block;font-size:16px;font-weight:700;color:var(--sub)}
 .kagamiList .kagamiStars svg{width:18px;height:18px}
-.kagamiList .kagamiOk{flex:none;font-size:12px;font-weight:900;background:#5fd39a;color:#0b3b22;border-radius:8px;padding:1px 6px}
-@media (prefers-color-scheme:dark){.kagamiList .kagamiNo{background:#fff;color:#101b4d}.kagamiQ.rare{color:#5a3a00}}
+.kagamiList .kagamiOk{display:inline-block;margin-left:6px;font-size:16px;font-weight:900;background:#5fd39a;color:#0b3b22;border-radius:8px;padding:0 6px;line-height:1.35;white-space:nowrap}
+@media (prefers-color-scheme:dark){.kagamiList .kagamiNo{background:#fff;color:#101b4d}.kagamiMsg .ok{color:#7be3a8}.kagamiMsg .hint{color:#a9bcff}}
 @media (prefers-reduced-motion:reduce){.kagamiCats img{transition:none}.kagamiCard{animation:none}.kagamiStage.shake{animation:none}.kagamiStat .kagamiCb.pop{animation:none}.kagamiStage.fever{animation:none}}
-@media (max-width:359px){.kagamiRes h3{font-size:21px}.kagamiRes .kagamiStars svg{width:26px;height:26px}.kagamiMemo span{font-size:13.5px}.kagamiCard{padding:12px 12px 10px}.kagamiBar{gap:6px}.kagamiTitle{font-size:17px}.kagamiLv{padding:0 10px;font-size:14px}.kagamiStat{font-size:14px;gap:6px}.kagamiMsg b{font-size:17px}.kagamiMsg small{font-size:13px}.kagamiB{font-size:17px}.kagamiB.pika{font-size:19px}.kagamiB.pika:disabled{font-size:14px}.kagamiCats{gap:3px}.kagamiCats img{width:21px;height:21px}.kagamiDock{gap:6px}.kagamiCard p{font-size:14px}.kagamiQ{font-size:14px;padding:7px 10px 6px}}
-@media (max-height:620px){.kagamiTest li{padding:3px 2px;font-size:13px}.kagamiTest{margin-bottom:4px}.kagamiRes h3{margin-bottom:0}.kagamiRes .kagamiStars svg{width:24px;height:24px}.kagamiRow{margin:2px 0 4px}.kagamiNew{margin:0 0 2px}.kagamiMemo{padding:6px 9px;margin-bottom:0}.kagamiMemo span{line-height:1.5}}
+@media (max-width:359px){.kagamiRes h3{font-size:21px}.kagamiRes .kagamiStars svg{width:26px;height:26px}.kagamiCard{padding:12px 12px 10px}.kagamiBar{gap:6px}.kagamiTitle{font-size:16px}.kagamiLv{padding:0 8px;gap:2px}.kagamiLv svg{width:12px;height:12px}.kagamiStat{gap:6px}.kagamiB{font-size:17px}.kagamiB.pika{font-size:19px}.kagamiCats{gap:3px}.kagamiCats img{width:21px;height:21px}.kagamiDock{gap:6px}.kagamiAsk{padding:6px 10px 5px}.kagamiQ{font-size:19px}}
+@media (max-height:620px){.kagamiTest li{padding:2px 2px}.kagamiDock{padding-top:8px}.kagamiAsk{margin-bottom:6px}.kagamiTest{margin-bottom:4px}.kagamiRes h3{margin-bottom:0}.kagamiRes .kagamiStars svg{width:24px;height:24px}.kagamiRow{margin:2px 0 4px}.kagamiNew{margin:0 0 2px}.kagamiMemo{padding:6px 9px;margin-bottom:0}.kagamiMemo span{line-height:1.5}}
 .kagamiNw{white-space:nowrap}
 </style>
 <style id="kanjinCss">
@@ -8043,6 +8047,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 36, d: '12/12', t: 'おうちの人に送る記録が見やすくなった', s: 'あそぶでもらったﾊﾑｺｲﾝは、「■宿題」ではなく「■あそぶ」の行に、ゲームごとにまとめて出るよ。' },
   { id: 37, d: '12/12', t: 'ねこ銭湯：おふろ係になって注文どおりに', s: 'はじめに、おふろ係のしごとが出るよ。猫の注文がいつも上に見えて、ヒントボタンもついたよ。まちがえても、もう1回ためせるよ。' },
   { id: 38, d: '12/12', t: '地層ストン：海の深さは「いっしょに」から', s: '海の深さの問題が「いっしょに」から始まるよ。何を聞かれているかが大きい字で出るよ。字も大きくなったよ。' },
+  { id: 39, d: '12/12', t: '鏡でピカッ：問いが図の上に出るよ', s: '問いが図の上に出るよ。角度も図に出るから、計算して当てられるよ。ヒントのボタンもできたよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -28872,10 +28877,10 @@ readColors();
 </script>
 <script id="kagamiJs">
 {
-/* ---------- 鏡でピカッ（第2版・2026-12-12）：暗い部屋にかくれた猫を、鏡と懐中電灯を指で動かして光で見つけるゲーム ----------
+/* ---------- 鏡でピカッ（第3版a・2026-12-12）：暗い部屋にかくれた猫を、鏡と懐中電灯を指で動かして光で見つけるゲーム（角度が図に出る形） ----------
    自分の全画面の層（ids・classes は "kagami" で始まる）。記録は tangocho-kagami-v1 だけ（前の版の欄も読む）。入口は「あそぶ」（window.NekoPlay）。
    ﾊﾑｺｲﾝは出さない。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
-/* ---------- 鏡でピカッ（第2版）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
+/* ---------- 鏡でピカッ（第3版）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
    座標は「上から見た図」の 300×300。x は右、y は上（数学の向き）。角はすべて度。
    鏡は { c: 中心, a: 鏡の面の向き, h: 長さの半分 }。第2版の鏡は両面ではね返す（ます目の鏡と同じ）。
    かべは { x0, y0, x1, y1 } の四角。猫は { c, r, k }（k は写真の名前）。光は猫・かべ・部屋のはしで止まる。 */
@@ -28898,6 +28903,7 @@ const mirror = (cx, cy, a, h) => ({ c: [cx, cy], a, h });
 const ends = m => [add(m.c, mul(dirv(m.a), -m.h)), add(m.c, mul(dirv(m.a), m.h))];
 const nrm = m => dirv(m.a + 90);
 const cat = (x, y, k, r) => ({ c: [x, y], r: r || 15, k });
+const polar = (P, r, deg) => add(P, mul(dirv(deg), r));   // the point r away from P, deg from the right (whole degrees keep every angle on screen a whole number)
 
 /* ---------- 言葉（ここだけ直せば全部かわる） ---------- */
 const W = { normal: '鏡に垂直な線', inc: '入射角', ref: '反射角', surf: '鏡の面との角' };
@@ -29059,20 +29065,33 @@ const STAGES = [
   { n: 5, t: '鏡にうつる猫はどこ？', p: '鏡の中の猫（像）が、どこに見えるかよそうしよう。', memo: ['像は鏡の向こう側', '鏡までと同じきょりの所にできる'] }
 ];
 
-// 段階1：その場で光る部屋4つと、よそうする部屋1つ
+// 段階1：その場で光る部屋4つと、よそうする部屋1つ。懐中電灯と猫は、鏡の回る中心から見て「整数の角」の所に置く（図の角度が整数になる）
+// tg：図に書く「猫（次の鏡）までの角」{ at: 角の頂点, from: 光の来る所（'S'＝懐中電灯）, dir: 測りはじめの向き（垂直な線など）, to: 猫・鏡の中心, w: 「猫」「鏡」 }
+const half = a => a / 2;
 const st1 = (rnd, ks) => {
-  const r1 = { st: 1, id: '1a', kind: 'aim', live: true, q: '鏡のはしを指でなぞって回そう。猫に光を当ててね', demo: true,
-    S: [36, 236], aim: [150, 70], mirrors: [mirror(150, 70, 0, 48)], cats: [cat(...pickR(rnd, [[250, 232], [262, 206], [232, 256]]), ks[0])], ctl: [{ k: 'rot', m: [0], p: [150, 70], v: 0, lo: -80, hi: 80 }] };
+  const P1 = [150, 70], th1 = pickR(rnd, [45, 55, 65]), A1 = 125 - th1;
+  const r1 = { st: 1, id: '1a', kind: 'aim', live: true, q: '鏡を回して、猫に光を当てよう', demo: true,
+    S: polar(P1, 200, 125), aim: P1, mirrors: [mirror(150, 70, 0, 48)], cats: [cat(...polar(P1, 180, th1), ks[0])], ctl: [{ k: 'rot', m: [0], p: P1, v: 0, lo: -80, hi: 80 }],
+    tg: [{ at: P1, from: 'S', to: 0, w: '猫' }],
+    hint: ['入射角と反射角が同じになる向きをさがそう', '光の来る向きから猫まで' + A1 + '°。入射角は半分の' + half(A1) + '°', 'うすい鏡と同じ向きに回そう'] };
   r1.ctl[0].v = startOf(r1, [32, -32, 40, -40]);
-  const r2 = { st: 1, id: '1b', kind: 'aim', live: true, q: 'こんどは反対から。鏡を回して、猫に当てよう',
-    S: [266, 228], aim: [150, 78], mirrors: [mirror(150, 78, 0, 48)], cats: [cat(...pickR(rnd, [[46, 196], [60, 168], [40, 230]]), ks[1])], ctl: [{ k: 'rot', m: [0], p: [150, 78], v: 0, lo: -80, hi: 80 }] };
+  const P2 = [150, 78], th2 = pickR(rnd, [120, 130, 140]), A2 = th2 - 50;
+  const r2 = { st: 1, id: '1b', kind: 'aim', live: true, q: '反対からも。鏡を回して猫に当てよう',
+    S: polar(P2, 190, 50), aim: P2, mirrors: [mirror(150, 78, 0, 48)], cats: [cat(...polar(P2, 175, th2), ks[1])], ctl: [{ k: 'rot', m: [0], p: P2, v: 0, lo: -80, hi: 80 }],
+    tg: [{ at: P2, from: 'S', to: 0, w: '猫' }],
+    hint: ['入射角と反射角が同じになる向きをさがそう', '光の来る向きから猫まで' + A2 + '°。入射角は半分の' + half(A2) + '°', 'うすい鏡と同じ向きに回そう'] };
   r2.ctl[0].v = startOf(r2, [-34, 34, 50, -50]);
-  const yc = pickR(rnd, [176, 204, 232]);
-  const r3 = { st: 1, id: '1c', kind: 'aim', live: true, q: '懐中電灯をつかんで、上下に動かそう。猫に当ててね',
-    aim: [150, 56], mirrors: [mirror(150, 56, 0, 56)], cats: [cat(270, yc, ks[2])], ctl: [{ k: 'rail', x: 26, v: 110, lo: 104, hi: 284 }] };
+  const M3 = [150, 56], th3 = pickR(rnd, [40, 45, 50]), A3 = 90 - th3;
+  const r3 = { st: 1, id: '1c', kind: 'aim', live: true, q: '懐中電灯を上下に動かして、猫に当てよう',
+    aim: M3, mirrors: [mirror(150, 56, 0, 56)], cats: [cat(...polar(M3, 165, th3), ks[2])], ctl: [{ k: 'rail', x: 26, v: 110, lo: 104, hi: 284 }],
+    tg: [{ at: M3, dir: 90, to: 0, w: '猫' }],
+    hint: ['反射角は、垂直な線と猫の間の角になるよ', '垂直な線から猫まで' + A3 + '°。入射角も' + A3 + '°にしよう', 'うすい懐中電灯の所へ動かそう'] };
   r3.ctl[0].v = startOf(r3, [104, 284, 120, 270]);
-  const r4 = { st: 1, id: '1d', kind: 'aim', live: true, q: '猫が2ひき！鏡を回して、両方に光を当てよう',
-    S: [30, 168], aim: [152, 62], mirrors: [mirror(152, 62, 0, 48)], cats: [cat(262, 152, ks[3]), cat(196, 268, ks[0])], ctl: [{ k: 'rot', m: [0], p: [152, 62], v: 0, lo: -80, hi: 80 }] };
+  const P4 = [152, 62];
+  const r4 = { st: 1, id: '1d', kind: 'aim', live: true, q: '鏡を回して、猫2ひきに順に当てよう',
+    S: polar(P4, 160, 140), aim: P4, mirrors: [mirror(152, 62, 0, 48)], cats: [cat(...polar(P4, 140, 40), ks[3]), cat(...polar(P4, 205, 80), ks[0])], ctl: [{ k: 'rot', m: [0], p: P4, v: 0, lo: -80, hi: 80 }],
+    tg: [{ at: P4, from: 'S', to: 0, w: '猫' }, { at: P4, from: 'S', to: 1, w: '猫' }],
+    hint: ['入射角と反射角が同じになる向きをさがそう', '猫まで100°と60°。入射角は50°と30°', 'うすい鏡と同じ向きに回そう'] };
   r4.ctl[0].v = startOf(r4, [-36, -28, 40], 0);
   if (sols(r4, 1).some(s => s[0] === r4.ctl[0].v)) r4.ctl[0].v = -36;
   // よそう：光は鏡の面と ts°で当たる。反射角は（90−ts）°。鏡の面との角を反射角と思うと、ts°の所をえらぶ
@@ -29082,9 +29101,11 @@ const st1 = (rnd, ks) => {
   const trap = side < 0 ? 90 - ts : 90 + ts;                 // ts° from the dashed line (the surface angle taken for the angle of reflection)
   const third = (ok + trap) / 2;                             // between them (15° or 20° from each: near, but the cats do not touch)
   const cands = shuffleR(rnd, [{ a: ok, ok: true }, { a: trap, j: 'surf' }, { a: third, j: 'miss' }]);
-  const r5 = { st: 1, id: '1e', kind: 'pick', pre: 'first', ts, q: '光は鏡の面と' + ts + '°で当たるよ。はね返って、どの猫に当たる？',
+  const r5 = { st: 1, id: '1e', kind: 'pick', pre: 'first', ts, q: '光は鏡の面と' + ts + '°。はね返って、どの猫に当たる？',
     S: S5, aim: M, mirrors: [mirror(150, 46, 0, 70)], ctl: [],
-    cats: cands.map((c, i) => cat(...add(M, mul(dirv(c.a), 150)), ks[(i + 1) % 4], 13)), cand: cands.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), why: 'surf' };
+    cats: cands.map((c, i) => cat(...add(M, mul(dirv(c.a), 150)), ks[(i + 1) % 4], 13)), cand: cands.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), why: 'surf',
+    catTag: cands.map(c => Math.round(Math.abs(90 - c.a)) + '°'), tagRef: 'normal',
+    hint: ['反射角は、鏡に垂直な線から測るよ', '入射角は90°' + MINUS + ts + '°' + EQ + (90 - ts) + '°。反射角も' + (90 - ts) + '°', '光る線の先の猫だよ'] };
   return [r1, r2, r3, r4, r5];
 };
 
@@ -29097,30 +29118,36 @@ const GRID_ROOMS = [
   { torch: { c: 4, r: 0, dx: -1, dy: 0 }, cat: { c: 0, r: 3 }, walls: [[2, 0], [3, 2], [1, 2]], n: 3, q: 'さいごの部屋。鏡3まいで、猫にとどけよう' }
 ];
 const flipRoom = (o, f) => !f ? o : { torch: { c: G.cols - 1 - o.torch.c, r: o.torch.r, dx: -o.torch.dx, dy: o.torch.dy }, cat: { c: G.cols - 1 - o.cat.c, r: o.cat.r }, walls: o.walls.map(w => [G.cols - 1 - w[0], w[1]]), n: o.n, q: o.q };
-const gridTask = (o, id, k, f) => Object.assign({ st: 2, id, kind: 'grid', k }, JSON.parse(JSON.stringify(flipRoom(o, f))));
+const GRID_HINT = ['ななめの鏡で、光は直角に曲がるよ', '光の通る道を光らせたよ。どこで曲げる？', 'うすい鏡の所に置いてみよう'];
+const gridTask = (o, id, k, f) => Object.assign({ st: 2, id, kind: 'grid', k, hint: GRID_HINT }, JSON.parse(JSON.stringify(flipRoom(o, f))));
 const st2 = (rnd, ks) => GRID_ROOMS.map((o, i) => gridTask(o, '2' + 'abcde'[i], ks[i % 4], rnd() < .5));
 
 // 段階3：潜望鏡・直角の2枚の鏡
 const st3 = (rnd, ks) => {
-  const r1 = { st: 3, id: '3a', kind: 'aim', live: true, q: '上の鏡を回して、かべの向こうの猫に光をとどけよう',
+  const r1 = { st: 3, id: '3a', kind: 'aim', live: true, q: '上の鏡を回して、かべの向こうの猫へ', tg: [{ at: [96, 236], from: [96, 60], to: 0, w: '猫' }],
+    hint: ['入射角と反射角が同じになる向きは？', '光の来る向きから猫まで90°。入射角は45°', 'うすい鏡と同じ向きに回そう'],
     S: [28, 60], d: 0, mirrors: [mirror(96, 60, 45, 30), mirror(96, 236, 45, 30)], walls: [{ x0: 150, y0: 0, x1: 172, y1: 190 }], cats: [cat(258, 236, ks[0])],
     ctl: [{ k: 'rot', m: [1], p: [96, 236], v: -70, lo: -84, hi: 40 }] };
   r1.ctl[0].v = startOf(r1, [-70, -60, 30]);
-  const r2 = { st: 3, id: '3b', kind: 'aim', q: '2まいの鏡を回して、ねらいが決まったらピカッ！',
+  const r2 = { st: 3, id: '3b', kind: 'aim', q: '鏡2まいの向きを決めて、ピカッ！', tg: [{ at: [100, 248], from: 'S', to: [100, 52], w: '鏡' }, { at: [100, 52], from: [100, 248], to: 0, w: '猫' }],
+    hint: ['鏡ごとに、入射角＝反射角で考えよう', 'どちらの鏡も光を90°曲げる。入射角は45°', 'うすい鏡と同じ向きにしてピカッ！'],
     S: [28, 248], d: 0, mirrors: [mirror(100, 248, 0, 30), mirror(100, 52, 0, 30)], walls: [{ x0: 150, y0: 104, x1: 172, y1: 300 }], cats: [cat(258, 52, ks[1])],
     ctl: [{ k: 'rot', m: [0], p: [100, 248], v: -15, lo: -85, hi: 85 }, { k: 'rot', m: [1], p: [100, 52], v: 20, lo: -85, hi: 85 }] };
-  const V = [222, 168], L = 64;
-  const r3 = { st: 3, id: '3c', kind: 'aim', live: true, q: '直角に組んだ2まいの鏡。回して、光を猫にもどそう', corner: V,
-    S: [30, 140], d: 0, mirrors: [mirror(...add(V, mul(dirv(135), L / 2)), 135, L / 2), mirror(...add(V, mul(dirv(225), L / 2)), 225, L / 2)], cats: [cat(46, 196, ks[2])],
+  const V = [222, 168], L = 100;   // the light comes 50 from the corner: the two places it hits are far apart (their angle numbers do not touch)
+  const r3 = { st: 3, id: '3c', kind: 'aim', live: true, q: '直角の2まいの鏡を回して、猫に当てよう', corner: V,
+    hint: ['直角の2まいの鏡で、光はどうもどる？', '光は、来た向きと平行に逆向きにもどるよ', 'うすい鏡と同じ向きに回そう'],
+    S: [30, 118], d: 0, mirrors: [mirror(...add(V, mul(dirv(135), L / 2)), 135, L / 2), mirror(...add(V, mul(dirv(225), L / 2)), 225, L / 2)], cats: [cat(46, 218, ks[2])],
     ctl: [{ k: 'rot', m: [0, 1], p: V, v: 38, lo: -60, hi: 60 }] };
   r3.ctl[0].v = startOf(r3, [44, -44, 38, -38]);
-  const r4 = { st: 3, id: '3d', kind: 'aim', q: '光を右へ送って、上の段の猫までもどそう。決まったらピカッ！',
+  const r4 = { st: 3, id: '3d', kind: 'aim', q: '鏡2まいで、上の段の猫に当てよう', tg: [{ at: [254, 56], from: 'S', to: [254, 232], w: '鏡' }, { at: [254, 232], from: [254, 56], to: 0, w: '猫' }],
+    hint: ['鏡ごとに、入射角＝反射角で考えよう', 'どちらの鏡も光を90°曲げる。入射角は45°', 'うすい鏡と同じ向きにしてピカッ！'],
     S: [28, 56], d: 0, mirrors: [mirror(254, 56, 0, 30), mirror(254, 232, 0, 30)], walls: [{ x0: 0, y0: 120, x1: 206, y1: 138 }], cats: [cat(44, 232, ks[3])],
     ctl: [{ k: 'rot', m: [0], p: [254, 56], v: 15, lo: -85, hi: 85 }, { k: 'rot', m: [1], p: [254, 232], v: -15, lo: -85, hi: 85 }] };
   // よそう：直角の2枚の鏡から、光はどこにもどる？（2枚とも当たる向きの中からえらぶ）
-  const yt = 140, yok = 2 * V[1] - yt;
+  const yt = 118, yok = 2 * V[1] - yt;
   const cands = shuffleR(rnd, [{ y: yok, ok: true }, { y: yok + 36, j: 'par' }, { y: yok - 36, j: 'par' }]);
-  const r5 = { st: 3, id: '3e', kind: 'pick', pre: 'first', corner: V, q: '直角の2まいの鏡。光は、どの猫の所にもどる？',
+  const r5 = { st: 3, id: '3e', kind: 'pick', pre: 'first', corner: V, q: '直角の2まいの鏡。光はどの猫にもどる？',
+    hint: ['直角の2まいの鏡で、光はどうもどる？', '光は、来た向きと平行に逆向きにもどるよ', '光る線の先の猫だよ'],
     S: [30, yt], d: 0, mirrors: r3.mirrors.map(m => ({ c: m.c.slice(), a: m.a, h: m.h })), ctl: [{ k: 'rot', m: [0, 1], p: V, v: 0, lo: 0, hi: 0 }],
     cats: cands.map((c, i) => cat(46, c.y, ks[(i + 1) % 4], 13)), cand: cands.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), why: 'ret' };
   const okI = r5.cand.findIndex(c => c.ok);
@@ -29138,12 +29165,15 @@ const st4 = (rnd, ks) => {
   const onArc = (a, k, r) => cat(...add(M, mul(dirv(a), ARC)), k, r || 13);
   const base = (o) => Object.assign({ st: 4, S, aim: M, mirrors: [mirror(150, 36, 0, 44)], arc: { c: M, r: ARC, ph0 } }, o);
   const sgnOpen = ph0 < 90 ? 1 : -1;
-  const r1 = base({ id: '4a', kind: 'aim', live: true, q: '鏡を回して、光を猫に当てよう。光はどれだけ動くかな？', cats: [onArc(ph0 + sgnOpen * 40, ks[0], 14)], ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: -60, hi: 60 }], turnShow: sgnOpen * 20 });
+  const r1 = base({ id: '4a', kind: 'aim', live: true, q: '鏡を回して猫に当てよう。光は何°動く？', cats: [onArc(ph0 + sgnOpen * 40, ks[0], 14)], ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: -60, hi: 60 }], turnShow: sgnOpen * 20,
+    hint: ['鏡を回すと、光は何倍動くかな', '光は鏡の2倍動く。光40°なら、鏡は20°', 'うすい鏡と同じ向きに回そう'] });
   // よそう：鏡を d°回す。候補は d°（鏡と同じだけ）・2d°（正しい）・3d°（となり）
   const pickRoom = (id, d, k) => {
     const list = [{ a: ph0 + 2 * d, ok: true }, { a: ph0 + d, j: 'once' }, { a: ph0 + 3 * d, j: 'over' }];
     const cands = shuffleR(rnd, list);
-    return base({ id, kind: 'pick', pre: 'full', turn: d, q: '鏡を' + (d > 0 ? '左回り' : '右回り') + 'に' + Math.abs(d) + '°回すよ。光はどの猫に当たる？',
+    return base({ id, kind: 'pick', pre: 'full', turn: d, q: '鏡を' + (d > 0 ? '左回り' : '右回り') + 'に' + Math.abs(d) + '°回すよ。どの猫に当たる？',
+      catTag: cands.map(c => Math.round(Math.abs(c.a - ph0)) + '°'), tagRef: 'start',
+      hint: ['鏡を回すと、光は何倍回るかな', '鏡' + Math.abs(d) + '°なら、光は2倍の' + 2 * Math.abs(d) + '°回る', '光る線の先の猫だよ'],
       cats: cands.map((c, i) => onArc(c.a, ks[(i + k) % 4])), cand: cands.map(c => ({ ok: !!c.ok, j: c.j || 'miss' })), ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: Math.min(0, d), hi: Math.max(0, d) }], why: 'turn' });
   };
   const fits = d => inR(ph0 + d) && inR(ph0 + 2 * d) && inR(ph0 + 3 * d);
@@ -29151,25 +29181,41 @@ const st4 = (rnd, ks) => {
   const d2 = choose([15, -15]), d3 = choose([20, -20]), d4 = choose([18, -18]);   // the cats are |d|° apart on the arc (15° ＝ 37, enough for a finger)
   const r2 = pickRoom('4b', d2, 1), r3 = pickRoom('4c', d3, 2), r4 = pickRoom('4d', d4, 3);
   const ds = pickR(rnd, [15, -15, 20, -20].filter(d => ph0 + 2 * d >= 18 && ph0 + 2 * d <= 162));
-  const r5 = base({ id: '4e', kind: 'aim', q: '鏡をどれだけ回せば猫に当たる？決まったらピカッ！', cats: [onArc(ph0 + 2 * ds, ks[0], 15)], ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: -60, hi: 60 }], turnShow: ds });
+  const r5 = base({ id: '4e', kind: 'aim', q: '猫に当てるには、鏡を何°回す？', cats: [onArc(ph0 + 2 * ds, ks[0], 15)], ctl: [{ k: 'rot', m: [0], p: M, v: 0, lo: -60, hi: 60 }], turnShow: ds, wantL: 2 * ds,
+    hint: ['光を何°動かしたいか、図で見よう', '光' + 2 * Math.abs(ds) + '°なら、鏡はその半分の' + Math.abs(ds) + '°', 'うすい鏡と同じ向きにしてピカッ！'] });
   return [r1, r2, r3, r4, r5];
 };
 
 // 段階5：鏡（x＝150 の線）にうつる像。方眼は30ごと
 const st5 = (rnd, ks) => {
   const gy = pickR(rnd, [90, 150]), gx = pickR(rnd, [210, 240]);
-  const r1 = { st: 5, id: '5a', kind: 'imgdrag', live: true, q: '猫を指で動かそう。鏡の中の猫（像）を、わくに入れてね', k: ks[0], goal: [gx, gy], ctl: [{ k: 'cat', v: [60, 240] }] };
+  const r1 = { st: 5, id: '5a', kind: 'imgdrag', live: true, q: '猫を動かして、像をわくに入れよう', k: ks[0], goal: [gx, gy], ctl: [{ k: 'cat', v: [60, 240] }],
+    hint: ['像は、鏡までと同じきょりの向こう側', 'わくは鏡から' + (gx - MX) / 30 + 'ます。猫も鏡から' + (gx - MX) / 30 + 'ますへ', '光る点に猫を動かそう'] };
   const k2 = pickR(rnd, [2, 3]), y2 = pickR(rnd, [210, 240]);
   const c2 = [MX - 30 * k2, y2], cs2 = shuffleR(rnd, [{ p: imgX(c2), ok: true }, { p: [MX + 30 * (k2 - 1), y2], j: 'near' }, { p: [MX + 30 * (k2 + 1), y2], j: 'far' }]);
-  const r2 = { st: 5, id: '5b', kind: 'imgpick', q: '鏡の中の猫は、どこに見える？', k: ks[1], obj: c2, eye: [60, 60], cand: cs2.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })) };
+  const r2 = { st: 5, id: '5b', kind: 'imgpick', q: '鏡の中の猫（像）は、どこに見える？', k: ks[1], obj: c2, eye: [60, 60], cand: cs2.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })),
+    hint: ['像は、猫から鏡に垂直な線の先にできる', '猫は鏡まで' + k2 + 'ます。像も鏡から' + k2 + 'ます', '光るわくだよ'] };
   const c3 = [90, 210], cs3 = shuffleR(rnd, [{ p: imgX(c3), ok: true }, { p: [MX + 60, 180], j: 'eye' }, { p: [MX + 90, 210], j: 'far' }]);
-  const r3 = { st: 5, id: '5c', kind: 'imgpick', q: '見る人の場所がかわったよ。鏡の中の猫は、どこに見える？', k: ks[2], obj: c3, eye: [60, 60], cand: cs3.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })) };
-  const r4 = { st: 5, id: '5d', kind: 'img3', q: '直角の2まいの鏡。鏡の中の猫を3びき、タップで見つけよう', k: ks[3], obj: [90, 180], corner: [150, 120] };
+  const r3 = { st: 5, id: '5c', kind: 'imgpick', q: '見る人が動いたよ。像はどこに見える？', k: ks[2], obj: c3, eye: [60, 60], cand: cs3.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })),
+    hint: ['見る人がどこにいても、像は動かないよ', '猫は鏡まで2ます。像も鏡から2ます', '光るわくだよ'] };
+  const r4 = { st: 5, id: '5d', kind: 'img3', q: '直角の2まいの鏡。像を3びき見つけよう', k: ks[3], obj: [90, 180], corner: [150, 120],
+    hint: ['鏡1まいずつで1ぴきずつ、2まいで1ぴき', '猫から鏡に垂直な線をのばしてみよう', '光る所をタップしよう'] };
   const c5a = [60, 180], c5b = [90, 180], cs5 = shuffleR(rnd, [{ p: imgX(c5b), ok: true }, { p: [MX + 30, 180], j: 'two' }, { p: imgX(c5a), j: 'stay' }]);
-  const r5 = { st: 5, id: '5e', kind: 'imgmove', q: '猫が鏡に1ます近づくよ。像はどこに動く？', k: ks[0], obj: c5a, to: c5b, eye: [60, 60], cand: cs5.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })) };
+  const r5 = { st: 5, id: '5e', kind: 'imgmove', q: '猫が鏡に1ます近づく。像はどこへ？', k: ks[0], obj: c5a, to: c5b, eye: [60, 60], cand: cs5.map(c => ({ p: c.p, ok: !!c.ok, j: c.j })),
+    hint: ['猫が近づくと、像も近づくよ', '猫が1ます近づけば、像も1ます近づく', '光るわくだよ'] };
   return [r1, r2, r3, r4, r5];
 };
 
+// 答えの形：鏡・懐中電灯の向き（ピカッの部屋は5°の目の上、光が見える部屋はまん中）。ます目は鏡の置き方
+const answerOf = t => {
+  if (t.kind === 'grid') return gridSolve(t, t.n)[0] || null;
+  if (t.kind !== 'aim' || !t.ctl.length) return null;
+  const ss = sols(t, 0);
+  if (!ss.length) return null;
+  if (!t.live) { const f = ss.filter(x => x.every(v => v % FSTEP === 0)); if (f.length) return f[Math.floor(f.length / 2)]; }
+  if (t.ctl.length === 1) return ss[Math.floor(ss.length / 2)];
+  return ss[Math.floor(ss.length / 2)];
+};
 const build = (n, rnd) => { const ks = shuffleR(rnd, CATK); return [st1, st2, st3, st4, st5][n - 1](rnd, ks); };
 // 力だめし：段階1〜5から1部屋ずつ（ヒントなし。どれも1回だけ）
 const tryout = rnd => {
@@ -29179,9 +29225,9 @@ const tryout = rnd => {
 };
 
 return { R2D, add, sub, mul, dot, cross, dirv, angOf, n180, dist, angBetween, rotP, PW, PH, mirror, ends, nrm, W, MINUS, EQ,
-  trace, sceneOf, run, litCat, sols, G, cellC, cellAt, inGrid, TRAY, gridRun, gridSolve, MX, imgX, imgsCorner, viewPath, STAGES, build, tryout, CATK, ARC, FSTEP, startOf };
+  trace, sceneOf, run, litCat, sols, answerOf, polar, G, cellC, cellAt, inGrid, TRAY, gridRun, gridSolve, MX, imgX, imgsCorner, viewPath, STAGES, build, tryout, CATK, ARC, FSTEP, startOf };
 })();
-/* ---------- 鏡でピカッ（第2版）：画面（自分の全画面の層。記録は tangocho-kagami-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
+/* ---------- 鏡でピカッ（第3版）：画面（自分の全画面の層。記録は tangocho-kagami-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
    暗い部屋（ねこの家）に、写真の猫がかくれている。鏡・懐中電灯・猫は指でつかんで動かす。絵は canvas に図形で描く（猫は写真だけ）。
    音はページの中で作り、アプリの消音に従う。外への通信はしない。 */
 const { W: WD, MINUS, EQ, PW, PH, add, sub, mul, dot, dirv, angOf, n180, dist, G } = KG;
@@ -29200,12 +29246,12 @@ const readRec = () => {
 const st = Object.assign({}, readRec() || {});
 st.v = 2;
 if (!isObj(st.s2)) st.s2 = {};
-for (const k of Object.keys(st.s2)) if (!(+k >= 1 && +k <= NST && s123(st.s2[k]))) delete st.s2[k];
+for (const k of Object.keys(st.s2)) if (+k >= 1 && +k <= NST && !s123(st.s2[k])) delete st.s2[k];   // a bad value of a stage 1〜5 goes; other keys stay (the next version may add stages)
 if (!(Number.isInteger(st.n2) && st.n2 >= 0)) st.n2 = 0;
 if (!(Number.isInteger(st.op2) && st.op2 >= 0)) st.op2 = 0;
 if (!(Number.isInteger(st.kira) && st.kira >= 0)) st.kira = 0;
 if (!isObj(st.dm2)) st.dm2 = {};
-if (!isObj(st.t2)) st.t2 = null; else for (const k of Object.keys(st.t2)) if (!(+k >= 1 && +k <= NST && typeof st.t2[k] === 'boolean')) delete st.t2[k];
+if (!isObj(st.t2)) st.t2 = null; else for (const k of Object.keys(st.t2)) if (+k >= 1 && +k <= NST && typeof st.t2[k] !== 'boolean') delete st.t2[k];
 if (!(Number.isInteger(st.sel) && st.sel >= 0 && st.sel <= NST)) st.sel = 1;
 const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
 // クリアした段階（おさいふが読む）：前の版の star・best と、第2版の s2。段階の id は前と同じ '1'〜'5'
@@ -29251,19 +29297,20 @@ const JOKE_RES = { 3: ['ピカピカのパーフェクト！', '猫たち、大�
 const TITLES = [[0, '光みならい'], [3, '懐中電灯係'], [6, '垂直な線の番人'], [9, '反射名人'], [12, '鏡はかせ'], [15, '光の王さま']];
 const starSum = () => Object.values(st.s2).reduce((a, v) => a + v, 0);
 const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
+// 理由（言う行に出す。320幅でも2行におさまる長さ）
 const why = {
-  surf: ts => WD.ref + 'は' + WD.normal + 'から測るよ。鏡の面と' + ts + '°なら、' + WD.ref + 'は90°' + MINUS + ts + '°' + EQ + (90 - ts) + '°',
-  aim: () => WD.inc + EQ + WD.ref + '。' + WD.normal + 'をはさんで、同じ角ではね返るよ',
-  turn: d => '鏡を' + Math.abs(d) + '°回すと、はね返る光は2倍の' + 2 * Math.abs(d) + '°回るよ',
-  half: d => 'はね返る光は鏡の2倍回るよ。光を' + 2 * Math.abs(d) + '°動かすなら、鏡は' + Math.abs(d) + '°',
-  ret: () => '直角の2まいの鏡ではね返った光は、来た向きと平行に、逆向きにもどるよ',
-  grid: () => 'ななめの鏡で、光は直角に曲がるよ。かべのない道を考えよう',
-  gridOut: () => '光が部屋の外へ。置いた鏡をタップすると、向き（／と＼）が変わるよ',
-  peri: () => 'それぞれの鏡で' + WD.inc + EQ + WD.ref + '。かべの向こうへは、2まいの鏡で光を2回曲げよう',
-  imgPos: k => '像は鏡の向こう側の、鏡までと同じきょりの所。鏡まで' + k + 'ますなら、像も鏡の向こう' + k + 'ます',
-  imgEye: () => '像の場所は、見る人がどこにいても変わらないよ。猫から' + WD.normal + 'をのばした先',
-  imgMove: () => '猫が1ます近づくと、像も1ます近づくよ。猫と像の間は2ます短くなる',
-  img3: () => '1まいの鏡で1ぴきずつ、2まいの鏡で1ぴき。像は全部で3びき'
+  surf: ts => WD.ref + 'は90°' + MINUS + ts + '°' + EQ + (90 - ts) + '°。' + WD.normal + 'から測るよ',
+  aim: () => WD.inc + EQ + WD.ref + '。' + WD.normal + 'をはさんで同じ角',
+  turn: d => '鏡を' + Math.abs(d) + '°回すと、光は2倍の' + 2 * Math.abs(d) + '°回るよ',
+  half: d => '光を' + 2 * Math.abs(d) + '°動かすなら、鏡はその半分の' + Math.abs(d) + '°',
+  ret: () => '直角の2まいの鏡では、光は来た向きと平行にもどる',
+  grid: () => 'かべにぶつかった。かべのない道を考えよう',
+  gridOut: () => '光が外へ。置いた鏡はタップで向きが変わる',
+  peri: () => '鏡ごとに' + WD.inc + EQ + WD.ref + '。光を2回曲げよう',
+  imgPos: k => '像は鏡の向こう。鏡まで' + k + 'ますなら、向こうも' + k + 'ます',
+  imgEye: () => '像の場所は、見る人がどこにいても変わらない',
+  imgMove: () => '猫が1ます近づくと、像も1ます近づく',
+  img3: () => '1まいの鏡で1ぴきずつ、2まいで1ぴき。全部で3びき'
 };
 
 /* ---------- 画面の層 ---------- */
@@ -29282,16 +29329,15 @@ root.innerHTML =
     '<div class="kagamiBar"><button class="kagamiIc" id="kagamiX" aria-label="もどる">×</button><b class="kagamiTitle">鏡でピカッ</b>' +
       '<button class="kagamiLv" id="kagamiLv" aria-label="段階をえらぶ"></button><button class="kagamiIc" id="kagamiMu"></button></div>' +
     '<div class="kagamiStat"><span id="kagamiSA"></span><span class="kagamiCb" id="kagamiSC" hidden></span><span class="kagamiCats" id="kagamiCats" aria-hidden="true"></span></div>' +
+    '<div class="kagamiAsk" id="kagamiAsk" hidden><p class="kagamiGoal" id="kagamiGoal"></p><p class="kagamiQ" id="kagamiQ"></p><p class="kagamiMsg" id="kagamiMsg" role="status" aria-live="polite"></p></div>' +
     '<div class="kagamiStage" id="kagamiStage"><canvas id="kagamiCv" role="img" aria-label="暗い部屋の図（上から見た図）"></canvas>' +
-      '<p class="kagamiQ" id="kagamiQ" hidden></p>' +
       '<div class="kagamiPanel" id="kagamiPanel" hidden></div></div>' +
-    '<div class="kagamiInfo"><p class="kagamiMsg" id="kagamiMsg" role="status" aria-live="polite"></p></div>' +
     '<div class="kagamiDock" id="kagamiDock"></div>' +
     '<div class="kagamiSh" id="kagamiSh" hidden><div class="kagamiShIn" id="kagamiShIn"></div></div>' +
   '</div>';
 document.body.appendChild(root);
 const $k = id => document.getElementById(id);
-const cv = $k('kagamiCv'), stage = $k('kagamiStage'), qEl = $k('kagamiQ');
+const cv = $k('kagamiCv'), stage = $k('kagamiStage'), qEl = $k('kagamiQ'), askEl = $k('kagamiAsk');
 const g = cv.getContext('2d');
 
 /* ---------- 音：ページの中で作る。アプリの消音に従う ---------- */
@@ -29354,7 +29400,7 @@ const COL = {
 /* ---------- 大きさ：図は 300×300 を形のまま（縦横同じ倍率）で置く。角度が見たとおりになるように ---------- */
 let W = 300, H = 300, DPR = 1, sc = 1, ox = 0, oy = 0, qh = 0;
 const fit = () => {
-  qh = qEl.hidden ? 0 : qEl.offsetHeight;
+  qh = 0;   // the question is above the picture (not on it)
   const aw = W - 6, ah = H - qh - 6;
   sc = Math.max(.3, Math.min(aw / PW, ah / PH));
   ox = (W - PW * sc) / 2; oy = qh + (H - qh - PH * sc) / 2;
@@ -29383,17 +29429,29 @@ const T = () => R && R.t;
 const setPhase = ph => { if (R) R.phase = ph; };
 
 /* ---------- 描く道具 ---------- */
-const fz = k => Math.round(clamp(13 * sc * (k || 1), 12, 17 * (k || 1)));
+const FZMIN = 14;   // 図の中の数字・ラベルは14px以上
+const fz = k => Math.max(FZMIN, Math.round(Math.min(13 * sc * (k || 1), 18 * (k || 1))));
 const font = (px, w) => (w || 900) + ' ' + px + 'px ' + COL.font;
 const line = (a, b, col, w, dash) => { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); g.restore(); };
-const label = (txt, p, col, k, align, bg) => {
-  g.save(); g.font = font(fz(k || 1)); g.textAlign = align || 'center'; g.textBaseline = 'middle';
-  const w = g.measureText(txt).width, s = fz(k || 1);
-  let x = X(p[0]), y = Y(p[1]);
-  const lx = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
-  const dx = clamp(lx, 4, W - w - 4) - lx; x += dx; y = clamp(y, qh + s * .7, H - s * .7);
-  g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = bg || 'rgba(12,17,32,.85)'; g.strokeText(txt, x, y);
-  g.fillStyle = col; g.fillText(txt, x, y); g.restore();
+// labels: each frame keeps the boxes it drew; opt.skip: not drawn where it would cover another (the protractor numbers), opt.nudge: moved a little until it is free
+let LB = [], LBlast = [], fontMin = 99, FP = [], PN = 0;   // PN: protractors in this frame   // FP: where the fans were drawn in this frame (the flash does not draw them twice)
+const blockAt = (p, r) => LB.push({ x: X(p[0]) - r * sc, y: Y(p[1]) - r * sc, w: 2 * r * sc, h: 2 * r * sc, t: '(猫)', o: true });   // a cat: labels go around it
+const boxHit = b => LB.some(o => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h);
+const label = (txt, p, col, k, align, bg, opt) => {
+  opt = opt || {};
+  const s = Math.max(opt.min || 0, fz(k || 1));
+  g.save(); g.font = font(s); g.textAlign = 'left'; g.textBaseline = 'middle';
+  const w = g.measureText(txt).width;
+  const x0 = X(p[0]), y0 = Y(p[1]);
+  const place = (dx, dy) => { let x = align === 'left' ? x0 : align === 'right' ? x0 - w : x0 - w / 2; x = clamp(x + dx, 4, W - w - 4); const y = clamp(y0 + dy, s * .7, H - s * .7); return { x: x - 2, y: y - s * .62, w: w + 4, h: s * 1.24, tx: x, ty: y }; };
+  let b = place(0, 0);
+  if (opt.nudge && boxHit(b)) { for (const [dx, dy] of [[0, -s], [0, s], [s * 1.2, 0], [-s * 1.2, 0], [0, -2 * s], [0, 2 * s], [s * 1.2, -s], [-s * 1.2, s]]) { const c = place(dx, dy); if (!boxHit(c)) { b = c; break; } } }
+  if (opt.skip && boxHit(b)) { g.restore(); return false; }
+  LB.push({ x: b.x, y: b.y, w: b.w, h: b.h, t: txt, s, k: opt.k || '' });
+  fontMin = Math.min(fontMin, s);
+  g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = bg || 'rgba(12,17,32,.85)'; g.strokeText(txt, b.tx, b.ty);
+  g.fillStyle = col; g.fillText(txt, b.tx, b.ty); g.restore();
+  return true;
 };
 const star4 = (x, y, s) => { g.beginPath(); g.moveTo(x, y - s); g.quadraticCurveTo(x, y, x + s, y); g.quadraticCurveTo(x, y, x, y + s); g.quadraticCurveTo(x, y, x - s, y); g.quadraticCurveTo(x, y, x, y - s); g.fill(); };
 const roomDraw = () => {
@@ -29473,31 +29531,32 @@ const segsCut = (segs, len) => {   // the part of the light from the start, len 
 };
 const normalDraw = (P, n, len, txt) => {
   line(add(P, mul(n, -6)), add(P, mul(n, len || 70)), COL.normal, 2, [5, 5]);
-  if (txt) label(txt, add(P, mul(n, (len || 70) + 12)), COL.normal, .82);
+  if (txt) label(txt, add(P, mul(n, (len || 70) + 12)), COL.normal, 1, 'center', null, { nudge: true });
 };
 // the fans of the angle of incidence (orange) and reflection (blue), measured from the dashed line
-const fanDraw = (h, alpha, nums) => {
+const fanDraw = (h, alpha, nums, glow) => {
   const P = h.P, n = h.n, r = 30;
+  FP.push(P);
   const aN = angOf(n), aI = angOf(mul(h.uin, -1)), aO = angOf(h.uout);
   const fan = (a1, a2, col, val) => {
     let d = n180(a2 - a1); const st0 = a1;
-    g.save(); g.globalAlpha = alpha; g.fillStyle = col; g.globalAlpha = alpha * .38;
+    g.save(); g.fillStyle = col; g.globalAlpha = alpha * (glow ? .55 : .38);
     g.beginPath(); g.moveTo(X(P[0]), Y(P[1]));
     for (let k = 0; k <= 16; k++) { const a = st0 + d * k / 16, q = add(P, mul(dirv(a), r)); g.lineTo(X(q[0]), Y(q[1])); }
-    g.closePath(); g.fill(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath();
+    g.closePath(); g.fill(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = glow ? 3.5 : 2.5; g.beginPath();
     for (let k = 0; k <= 16; k++) { const a = st0 + d * k / 16, q = add(P, mul(dirv(a), r)); k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }
     g.stroke(); g.restore();
-    if (nums) { g.save(); g.globalAlpha = alpha; label(Math.round(val) + '°', add(P, mul(dirv(st0 + d / 2), r + 14)), col, .95); g.restore(); }
+    if (nums) { g.save(); g.globalAlpha = alpha; label(Math.round(val) + '°', add(P, mul(dirv(st0 + d / 2), r + 14)), col, 1, 'center', null, { nudge: true }); g.restore(); }
   };
   g.save(); g.globalAlpha = alpha; normalDraw(P, n, 46); g.restore();
   fan(aN, aI, COL.inc, h.inc); fan(aN, aO, COL.ref, h.ref);
 };
-const arcLabel = (c, a1, a2, r, col, txt, inside) => {   // an angle arc with words (only in the answer)
+const arcLabel = (c, a1, a2, r, col, txt, inside) => {   // an angle arc with words
   const d = n180(a2 - a1);
   g.save(); g.strokeStyle = col; g.lineWidth = 3; g.beginPath();
   for (let k = 0; k <= 24; k++) { const a = a1 + d * k / 24, q = add(c, mul(dirv(a), r)); k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }
   g.stroke(); g.restore();
-  label(txt, add(c, mul(dirv(a1 + d / 2), r + (inside ? -18 : 16))), col, .9);
+  label(txt, add(c, mul(dirv(a1 + d / 2), r + (inside ? -18 : 16))), col, 1, 'center', null, { nudge: true });
 };
 const handDraw = (p, alpha, press) => {   // a see-through finger (the demo), its tip at p
   const x = X(p[0]), y = Y(p[1]);
@@ -29523,70 +29582,163 @@ const eyeDraw = p => {   // the one who looks (an eye)
 };
 
 /* ---------- 部屋ごとの絵 ---------- */
-const ctlVals = (t, now) => {   // the poses on screen (the demo and the turn move them for a while)
+const ctlVals = (t, now) => {   // the poses on screen (the demo and the turns move them for a while)
   const v = t.ctl.map(c => c.v);
   if (R.demo && R.demo.ci != null && t.ctl[R.demo.ci] && t.ctl[R.demo.ci].k !== 'cat') v[R.demo.ci] = demoPose(now);
   if (R.anim && R.anim.k === 'turn') { const u = ease(clamp((now - R.anim.t0) / R.anim.dur, 0, 1)); v[0] = R.anim.from + (R.anim.to - R.anim.from) * u; }
+  if (R.anim && R.anim.k === 'pose') { const u = ease(clamp((now - R.anim.t0) / R.anim.dur, 0, 1)); R.anim.from.forEach((f, i) => { v[i] = f + (R.anim.to[i] - f) * u; }); }
   if (R.turned != null) v[0] = R.turned;
   return v;
 };
-const liveOn = t => !!(t.live || R.helped);
-const showNormal = t => !t.test && (t.st === 1 || t.st === 4 || R.helped);
+const liveOn = t => !!t.live;
+const COLT = '#8ee6a8';   // the angle to the cat (green)
+const glowOn = lv => R && R.hint >= lv && R.phase === 'play';
+// 分度器：鏡の回る中心のまわりに、10°ごとの目もりと30°ごとの数字（数字はほかの字と重なる所には出さない）。半円は、あいている側に
+// mode 'abs'：鏡の面の向き（0〜180°）／'turn'：はじめの向きから回した角（0〜90〜0）
+const protDraw = (p, h, mode, nums) => {
+  const up = p[1] + h + 40 <= PH, r0 = h + 5, ph = d => up ? d : 180 + d;
+  g.save(); g.strokeStyle = 'rgba(255,255,255,.34)'; g.lineWidth = 1.4;
+  g.beginPath(); for (let d = 0; d <= 180; d += 3) { const q = add(p, mul(dirv(ph(d)), r0)); d ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); } g.stroke();
+  for (let d = 0; d <= 180; d += 10) { const L = d % 30 === 0 ? 9 : 5, a = add(p, mul(dirv(ph(d)), r0)), b = add(p, mul(dirv(ph(d)), r0 + L)); g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); }
+  g.restore();
+  for (let d = 0; d <= 180; d += 30) nums.push({ p: add(add(p, mul(dirv(ph(d)), r0 + 17)), d % 180 ? [0, 0] : mul(dirv(ph(90)), 9)), t: (mode === 'turn' ? Math.min(d, 180 - d) : d) + '°', key: d % 90 === 0 });
+  return up;
+};
+const mirAng = a => ((Math.round(a) % 180) + 180) % 180;
+// 図に書く「猫（次の鏡）までの角」：光の来る向き（または垂直な線）から、猫の向きまで
+const tgDraw = (t, s, tg, k) => {
+  const P = tg.at, toP = typeof tg.to === 'number' ? s.cats[tg.to].c : tg.to;
+  if (typeof tg.to === 'number' && R.lit[tg.to]) return;
+  const a0 = tg.dir != null ? tg.dir : angOf(sub(tg.from === 'S' ? s.S : tg.from, P)), a1 = angOf(sub(toP, P)), d = n180(a1 - a0);
+  const m = t.mirrors.length ? t.mirrors[0].h : 40, r = Math.min(dist(P, toP) - 26, m + 34 + k * 18), glow = glowOn(2);
+  g.save(); g.strokeStyle = COLT; g.lineWidth = glow ? 4 : 2.2; g.setLineDash(glow ? [] : [5, 4]); if (glow) { g.shadowColor = COLT; g.shadowBlur = 10; }
+  g.beginPath(); for (let i = 0; i <= 30; i++) { const q = add(P, mul(dirv(a0 + d * i / 30), r)); i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); } g.stroke(); g.restore();
+  line(P, add(P, mul(dirv(a1), r + 6)), 'rgba(142,230,168,.45)', 1.5, [2, 5]);
+  label(tg.w + 'まで' + Math.round(Math.abs(d)) + '°', add(P, mul(dirv(a0 + d / 2), r + 15)), COLT, 1, 'center', null, { nudge: true });
+};
+// 光が当たる所の角：垂直な線と、入射角（だいだい）・反射角（水色）の弧。nums：数字も書く
+const hitsShown = (t, tr, segs) => {
+  if (!tr.hits.length || !segs || !segs.length) return [];
+  if (segs === tr.segs) return tr.hits;
+  return tr.hits.filter(h => segs.some(sg => dist(sg[1], h.P) < .5));
+};
 const drawAim = (t, now) => {
   const vals = ctlVals(t, now), s = KG.sceneOf(t, vals), tr = KG.trace(s.S, s.d, s);
+  const playing = R.phase === 'play', nums = [];
   for (const w of s.walls) wallDraw(w);
+  let hj = null;
   if (t.arc) {   // stage 4: the wall where the light lands, and where it was at the start
     g.save(); g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 2; g.setLineDash([3, 6]); g.beginPath();
     for (let a = 8; a <= 172; a += 2) { const q = add(t.arc.c, mul(dirv(a), t.arc.r)); a === 8 ? g.moveTo(X(q[0]), Y(q[1])) : g.lineTo(X(q[0]), Y(q[1])); }
     g.stroke(); g.restore();
     const p0 = add(t.arc.c, mul(dirv(t.arc.ph0), t.arc.r));
-    g.save(); g.fillStyle = 'rgba(255,224,102,.55)'; g.beginPath(); g.arc(X(p0[0]), Y(p0[1]), 4.5 * sc, 0, 7); g.fill(); g.restore();
-    label('はじめ', add(p0, mul(dirv(t.arc.ph0), 16)), COL.sub, .78);
+    g.save(); g.fillStyle = 'rgba(255,224,102,.75)'; g.beginPath(); g.arc(X(p0[0]), Y(p0[1]), 4.5 * sc, 0, 7); g.fill(); g.restore();
+    hj = add(p0, mul(dirv(t.arc.ph0), 17));   // its word is written after the cats (it moves off a cat)
   }
   if (t.ctl.some(c => c.k === 'rail')) railDraw(t.ctl.find(c => c.k === 'rail'));
+  // 分度器（1まいの鏡を回す部屋と、段階4のよそう）
+  const prot = [];
+  if (!t.corner && t.kind === 'aim') t.ctl.forEach(c => { if (c.k === 'rot' && c.m.length === 1) prot.push({ c, up: protDraw(c.p, t.mirrors[c.m[0]].h, t.st === 4 ? 'turn' : 'abs', nums) }); });
+  if (t.kind === 'pick' && t.turn != null) prot.push({ c: { p: t.aim, m: [0] }, up: protDraw(t.aim, t.mirrors[0].h, 'turn', nums) });
+  PN = prot.length;
   // which light to show
   let segs = null, alpha = 1;
-  const playing = R.phase === 'play';
   if (liveOn(t) || t.pre === 'full' || R.phase === 'won' || R.phase === 'review') segs = tr.segs;
   else if (R.anim && R.anim.k === 'beam') segs = segsCut(R.anim.segs, segsLen(R.anim.segs) * clamp((now - R.anim.t0) / R.anim.dur, 0, 1));
-  else if (playing && R.shot) { segs = R.shot; alpha = .45; }
+  else if ((playing || R.phase === 'wait') && R.shot) { segs = R.shot; alpha = .45; }
   else segs = tr.segs.slice(0, 1);
-  if (R.anim && R.anim.k === 'turn') segs = tr.segs;
+  if (R.anim && (R.anim.k === 'turn' || R.anim.k === 'pose')) segs = R.anim.k === 'pose' ? tr.segs.slice(0, 1) : tr.segs;
   const lit = R.lit || [];
+  s.cats.forEach(c => blockAt(c.c, c.r + 2));
   s.cats.forEach((c, i) => {
-    const isSel = t.kind === 'pick' && R.sel === i;
-    catDraw(c, !!lit[i], { t0: R.litAt && R.litAt[i], rare: R.rare && (t.kind === 'pick' ? t.cand[i].ok : i === 0) && !lit[i], ring: isSel ? COL.sel : (t.kind === 'pick' && R.phase === 'review' && t.cand[i].ok ? COL.ok : null), dim: t.kind === 'pick' ? .6 : .72 });
-    if (isSel && !lit[i]) label('よそう', add(c.c, [0, c.r + 12]), COL.sel, .78);
-    if (t.kind === 'pick' && R.phase === 'review' && R.sel === i && !t.cand[i].ok) { g.save(); g.strokeStyle = COL.no; g.lineWidth = 3; const x = X(c.c[0]), y = Y(c.c[1]), q = c.r * sc * .7; g.beginPath(); g.moveTo(x - q, y - q); g.lineTo(x + q, y + q); g.moveTo(x + q, y - q); g.lineTo(x - q, y + q); g.stroke(); g.restore(); }
+    const isSel = t.kind === 'pick' && R.sel === i, okC = t.kind === 'pick' && t.cand[i].ok;
+    const ring = isSel ? COL.sel : (t.kind === 'pick' && (R.phase === 'review' || glowOn(3)) && okC ? COL.ok : null);
+    catDraw(c, !!lit[i], { t0: R.litAt && R.litAt[i], rare: R.rare && (t.kind === 'pick' ? okC : i === 0) && !lit[i], ring, dim: t.kind === 'pick' ? .6 : .72 });
+    if (t.catTag) label(t.catTag[i], add(c.c, [0, -(c.r + 13)]), glowOn(2) ? COL.sel : COL.ink, 1, 'center', null, { nudge: true });
+    if (isSel && !lit[i]) { if (t.corner) label('よそう', add(c.c, [c.r + 5, 0]), COL.sel, 1, 'left');   /* the cats stand in a column: beside it */ else label('よそう', add(c.c, [0, c.r + 13]), COL.sel, 1, 'center', null, { nudge: true }); }
+    if (t.kind === 'pick' && R.phase === 'review' && R.sel === i && !okC) { g.save(); g.strokeStyle = COL.no; g.lineWidth = 3; const x = X(c.c[0]), y = Y(c.c[1]), q = c.r * sc * .7; g.beginPath(); g.moveTo(x - q, y - q); g.lineTo(x + q, y + q); g.moveTo(x + q, y - q); g.lineTo(x - q, y + q); g.stroke(); g.restore(); }
   });
+  if (hj) label('はじめ', hj, COL.sub, 1, 'center', null, { nudge: true });
+  if (playing || R.phase === 'wait') for (const n of nums) if (n.key) { label(n.t, n.p, 'rgba(255,255,255,.62)', 1, 'center', null, { k: 'prot' }); n.done = true; }   // 遊んでいる間、分度器の0°・90°・180°はいつも（答えを見ている間は角の数字を先に）
+  // ヒント3：答えの向きを光らせる（うすい鏡・懐中電灯と、答えの光の道）
+  if (glowOn(3)) {
+    if (t.kind === 'aim' && R.ans) {
+      const sa = KG.sceneOf(t, R.ans), ta = KG.trace(sa.S, sa.d, sa);
+      g.save(); g.globalAlpha = .55; g.setLineDash([6, 6]); beamDraw(ta.segs, .5, false); g.restore();
+      t.ctl.forEach((c, i) => { if (c.k === 'rot') for (const j of c.m) ghostMirror(sa.mirrors[j]); else if (c.k === 'rail') { g.save(); g.globalAlpha = .45; torchDraw(sa.S, sa.d, true); g.restore(); } });
+    } else if (t.kind === 'pick') {
+      const okI = t.cand.findIndex(c => c.ok), h = tr.hits[0], from = h ? h.P : t.aim, to = s.cats[okI].c;
+      line(from, to, 'rgba(255,224,102,.8)', 3, [8, 6]);
+    }
+  }
   beamDraw(segs, alpha, R.fever);
   const canGrab = playing && !R.demo;
   s.mirrors.forEach((m, i) => mirrorDraw(m, canGrab && t.ctl.some(c => c.k === 'rot' && c.m.includes(i)), false));
   if (t.corner) { const V = t.corner; g.save(); g.fillStyle = 'rgba(207,234,255,.9)'; g.beginPath(); g.arc(X(V[0]), Y(V[1]), 3 * sc, 0, 7); g.fill(); g.restore(); }
   torchDraw(s.S, s.d, true);
-  // the dashed line square to the mirror at the first bounce (the place the light meets the mirror)
-  if (showNormal(t) && tr.hits.length && (playing || R.anim)) {
-    const h = tr.hits[0]; normalDraw(h.P, h.n, 64, !st.dm2.nl && t.id === '1a' ? WD.normal : '');
-  } else if (showNormal(t) && !tr.hits.length && t.aim && (playing || R.anim) && s.mirrors[0]) {
-    const m = s.mirrors[0]; let n = KG.nrm(m); if (dot(n, sub(s.S, m.c)) < 0) n = mul(n, -1); normalDraw(m.c, n, 64);
-  }
-  if (t.ts && (playing || R.phase === 'anim')) {   // stage 1 room 5: the angle between the light and the mirror surface (given in the question)
+  // 問いの数字は、図のその場所にも
+  if (t.ts && (playing || R.phase === 'anim')) {   // 1e: the angle between the light and the mirror surface
     const m = s.mirrors[0], P = m.c, a1 = angOf(sub(s.S, P)), a2 = a1 < 90 ? 0 : 180;
-    arcLabel(P, a2, a1, 40, COL.inc, '鏡の面と' + t.ts + '°');
+    arcLabel(P, a2, a1, 44, COL.inc, '鏡の面と' + t.ts + '°');
+    let n = KG.nrm(m); if (dot(n, sub(s.S, P)) < 0) n = mul(n, -1);
+    normalDraw(P, n, 70, glowOn(2) ? WD.normal : '');
+    if (glowOn(2)) arcLabel(P, angOf(n), a1, 28, COL.inc, '入射角' + (90 - t.ts) + '°', true);
   }
+  if (t.kind === 'pick' && t.turn != null && playing) {   // 4b〜4d: which way and how far the mirror will turn
+    const M = t.aim, h = t.mirrors[0].h, far = t.S[0] > M[0] ? 180 : 0, sg = far === 180 ? -1 : 1;
+    const d = t.turn, rr = h - 7;   // the arc inside the protractor near the mirror's end (clear of its knob and of the 0° number), the words under the mirror
+    g.save(); g.strokeStyle = COL.ref; g.lineWidth = 3; g.beginPath();
+    for (let k = 0; k <= 16; k++) { const q = add(M, mul(dirv(far + d * k / 16), rr)); k ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }
+    g.stroke(); g.restore();
+    arrowHead(add(M, mul(dirv(far + d), rr)), far + d + (d > 0 ? 90 : -90), COL.ref);
+    label((d > 0 ? '左回り' : '右回り') + Math.abs(d) + '°', add(M, add(mul(dirv(far), h * .55), [0, -22])), COL.ref, 1, 'center', null, { nudge: true });
+  }
+  // 光が当たる所：垂直な線・入射角と反射角の弧と数字（よそうの部屋は、答え合わせまで出さない）
+  if (!(t.kind === 'pick' && (playing || R.phase === 'anim')) && !(R.anim && R.anim.k === 'beam')) {
+    const hs = hitsShown(t, tr, segs);
+    hs.forEach((h, i) => fanDraw(h, 1, true, glowOn(2)));
+  }
+  // 猫（次の鏡）までの角
+  if ((playing || R.phase === 'anim' || R.phase === 'wait') && t.tg) t.tg.forEach((tg, k) => tgDraw(t, s, tg, k));
+  // 段階4：光をどれだけ動かすか（4e）・いま鏡と光がどれだけ回ったか（4a）
+  if (t.st === 4 && t.kind === 'aim') {
+    const M = t.aim, A = t.arc;
+    if (t.wantL != null && playing) { const c = s.cats[0].c; arcLabel(M, A.ph0, angOf(sub(c, M)), A.r - 24, glowOn(2) ? COL.sel : COLT, '光' + Math.abs(t.wantL) + '°', true); }
+    const v = vals[0];
+    if (Math.abs(v) >= 1 && (playing || R.phase === 'anim')) {
+      const far = t.S[0] > M[0] ? 180 : 0;
+      arcLabel(M, far, far + v, t.mirrors[0].h + 2, COL.ref, '鏡' + Math.abs(Math.round(v)) + '°');
+      if (t.live && tr.hits.length) arcLabel(M, A.ph0, angOf(tr.hits[0].uout), A.r - 44, COL.sel, '光' + Math.abs(Math.round(2 * v)) + '°', true);
+    }
+  }
+  // 鏡の向き（「鏡40°」）
+  if (t.st !== 4) prot.forEach(o => {
+    const m = s.mirrors[o.c.m[0]], a = mirAng(m.a), ph = o.up ? 180 + a : a;   // the end away from the protractor, a little off the mirror on that side
+    label('鏡' + a + '°', add(o.c.p, add(mul(dirv(ph), m.h * .6), [0, o.up ? -18 : 18])), COL.mirror, 1, 'center', null, { nudge: true });
+  });
   // fans: a moment after each bounce (with the numbers: this is the answer)
   if (R.flash) {
     const u = (now - R.flash.t0) / R.flash.dur;
     if (u >= 1) R.flash = null;
-    else { const a = u < .8 ? 1 : (1 - u) / .2; for (const h of R.flash.hits) fanDraw(h, a, R.flash.nums); }
+    else { const a = u < .8 ? 1 : (1 - u) / .2; for (const h of R.flash.hits) if (!FP.some(q => dist(q, h.P) < .5)) fanDraw(h, a, R.flash.nums); }
   }
-  if (R.turnArc && (R.phase === 'won' || R.phase === 'review' || R.phase === 'play')) {   // stage 4: how far the mirror and the light turned
+  if (R.turnArc && (R.phase === 'won' || R.phase === 'review')) {   // stage 4: how far the mirror and the light turned
     const A = R.turnArc, M = t.aim;
-    const far = t.S[0] > M[0] ? 180 : 0;   // the mirror's end away from the flashlight (the angle fans stay near the dashed line)
+    const far = t.S[0] > M[0] ? 180 : 0;
     arcLabel(M, far, far + A.m, t.mirrors[0].h + 8, COL.ref, '鏡' + Math.abs(Math.round(A.m)) + '°');
     arcLabel(M, A.l0, A.l1, t.arc.r - 22, COL.sel, '光' + Math.abs(Math.round(n180(A.l1 - A.l0))) + '°', true);
   }
   if (R.demo && R.demo.ci != null) drawDemoHand(t, s, now);
+  for (const n of nums) if (!n.done) label(n.t, n.p, 'rgba(255,255,255,.62)', 1, 'center', null, { skip: true, k: 'prot' });   // 分度器の数字は最後に（重なる所は出さない）
+};
+const ghostMirror = m => {
+  const [a, b] = KG.ends(m);
+  g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(255,224,102,.9)'; g.lineWidth = 4 * sc; g.setLineDash([7, 6]); g.shadowColor = COL.sel; g.shadowBlur = 10;
+  g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); g.restore();
+};
+const arrowHead = (p, deg, col) => {
+  const u = dirv(deg), n = [-u[1], u[0]], L = 9 / Math.max(.6, sc), t1 = add(p, add(mul(u, -L), mul(n, L * .6))), t2 = add(p, add(mul(u, -L), mul(n, -L * .6)));
+  g.save(); g.fillStyle = col; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(t1[0]), Y(t1[1])); g.lineTo(X(t2[0]), Y(t2[1])); g.closePath(); g.fill(); g.restore();
 };
 const drawGrid = (t, now) => {
   const gp = R.gp, x0 = G.x0, y0 = G.y0, cs = G.c;
@@ -29598,27 +29750,37 @@ const drawGrid = (t, now) => {
   // the tray
   g.save(); g.fillStyle = COL.tray; const tx = X(30), ty = Y(60), tw = 240 * sc, th = 52 * sc;
   g.beginPath(); if (g.roundRect) g.roundRect(tx, ty, tw, th, 12 * sc); else g.rect(tx, ty, tw, th); g.fill(); g.restore();
-  label('トレー', [44, 54], COL.sub, .72, 'left');
+  label('トレー（鏡' + t.n + 'まい）', [44, 54], COL.sub, 1, 'left');
   const slots = KG.TRAY(t.n);
   for (let i = 0; i < gp.tray; i++) gridMirrorDraw(slots[i], 1, true);
   const placed = gp.placed;
   const r0 = KG.gridRun(t, placed);
   let segs = null, alpha = 1;
-  if (R.helped || R.phase === 'won' || R.phase === 'review') segs = r0.segs;
+  if (R.phase === 'won' || R.phase === 'review') segs = r0.segs;
   else if (R.anim && R.anim.k === 'beam') segs = segsCut(R.anim.segs, segsLen(R.anim.segs) * clamp((now - R.anim.t0) / R.anim.dur, 0, 1));
-  else if (R.phase === 'play' && R.shot) { segs = R.shot; alpha = .45; }
+  else if ((R.phase === 'play' || R.phase === 'wait') && R.shot) { segs = R.shot; alpha = .45; }
   else segs = r0.segs.slice(0, 1);
   const cp = KG.cellC(t.cat.c, t.cat.r);
+  if (glowOn(2) && R.ans) {   // ヒント2：答えの光が通るます目を光らせる
+    const ra = KG.gridRun(t, R.ans), cells = new Set();
+    for (const sg of ra.segs) { const n = Math.max(1, Math.round(dist(sg[0], sg[1]) / (G.c / 2))); for (let i = 0; i <= n; i++) { const c = KG.cellAt(add(sg[0], mul(sub(sg[1], sg[0]), i / n))); if (c) cells.add(c.join()); } }
+    g.save(); g.fillStyle = 'rgba(255,224,102,.13)'; for (const k of cells) { const [c, r] = k.split(',').map(Number); const q = KG.cellC(c, r); g.fillRect(X(q[0] - G.c / 2 + 3), Y(q[1] + G.c / 2 - 3), (G.c - 6) * sc, (G.c - 6) * sc); } g.restore();
+  }
   catDraw({ c: cp, r: 18, k: t.k }, !!(R.lit && R.lit[0]), { t0: R.litAt && R.litAt[0], rare: R.rare && !(R.lit && R.lit[0]) });
+  if (glowOn(3) && R.ans) for (const key of Object.keys(R.ans)) { const [c, r] = key.split(',').map(Number); ghostMirror(KG.mirror(...KG.cellC(c, r), R.ans[key] === 1 ? 45 : -45, 19)); }
   beamDraw(segs, alpha, R.fever);
   for (const key of Object.keys(placed)) { const [c, r] = key.split(',').map(Number); gridMirrorDraw(KG.cellC(c, r), placed[key], R.phase === 'play'); }
   const tp = KG.cellC(t.torch.c, t.torch.r), td = angOf([t.torch.dx, t.torch.dy]);
   torchDraw(add(tp, mul([t.torch.dx, t.torch.dy], 13)), td, true);
   if (finger && finger.kind === 'piece') gridMirrorDraw(finger.pos, finger.m, true, true);
+  if (!(R.anim && R.anim.k === 'beam')) {   // 光が当たる鏡：垂直な線と45°の弧
+    const shown = segs === r0.segs ? r0.bounces : r0.bounces.filter(b => segs && segs.some(sg => dist(sg[1], b.P) < .5));
+    shown.forEach(b => fanDraw({ P: b.P, n: b.n, uin: b.din, uout: b.dout, inc: 45, ref: 45 }, 1, true, glowOn(2)));
+  }
   if (R.flash) {
     const u = (now - R.flash.t0) / R.flash.dur;
     if (u >= 1) R.flash = null;
-    else { const a = u < .8 ? 1 : (1 - u) / .2; for (const h of R.flash.hits) fanDraw(h, a, R.flash.nums); }
+    else { const a = u < .8 ? 1 : (1 - u) / .2; for (const h of R.flash.hits) if (!FP.some(q => dist(q, h.P) < .5)) fanDraw(h, a, R.flash.nums); }
   }
   if (R.demo && R.demo.kind === 'grid') drawDemoHand(t, null, now);
 };
@@ -29641,6 +29803,17 @@ const drawImg = (t, now) => {
   g.restore();
   const objP = t.kind === 'imgdrag' ? t.ctl[0].v : t.kind === 'imgmove' ? (R.walked ? t.to : walkPos(t, now)) : t.obj;
   const cObj = { c: objP, r: 13, k: t.k };
+  if (glowOn(2)) {   // ヒント2：猫から鏡に垂直な線（と、ますの数）
+    if (t.kind === 'img3') { line(objP, [corner[0], objP[1]], 'rgba(255,224,102,.7)', 2, [5, 5]); line(objP, [objP[0], corner[1]], 'rgba(255,224,102,.7)', 2, [5, 5]); }
+    else if (t.kind === 'imgdrag') { const gl = t.goal; line([MX, gl[1]], gl, 'rgba(255,224,102,.7)', 2, [5, 5]); label((gl[0] - MX) / 30 + 'ます', [(gl[0] + MX) / 2, gl[1] - 24], COL.sel, 1, 'center', null, { nudge: true }); }   /* under the line: 「わく」 is above the frame */
+    else { line(objP, [MX, objP[1]], 'rgba(255,224,102,.7)', 2, [5, 5]); label(Math.round((MX - objP[0]) / 30) + 'ます', [(objP[0] + MX) / 2, objP[1] + 22], COL.sel, 1, 'center', null, { nudge: true }); }
+  }
+  if (glowOn(3)) {   // ヒント3：答えの所を光らせる
+    const ring = p => { g.save(); g.strokeStyle = COL.sel; g.lineWidth = 3.5; g.shadowColor = COL.sel; g.shadowBlur = 10; g.setLineDash([5, 4]); g.beginPath(); g.arc(X(p[0]), Y(p[1]), 18 * sc, 0, 7); g.stroke(); g.restore(); };
+    if (t.kind === 'img3') KG.imgsCorner(t.obj, corner[0], corner[1]).forEach((p, i) => { if (!R.found.includes(i)) ring(p); });
+    else if (t.kind === 'imgdrag') ring([2 * MX - t.goal[0], t.goal[1]]);
+    else if (t.cand && (t.kind === 'imgpick' || R.walked)) ring(t.cand.find(c => c.ok).p);
+  }
   if (t.kind === 'imgdrag') {
     const gl = t.goal;
     g.save(); g.strokeStyle = R.lit && R.lit[0] ? COL.beam : COL.sel; g.lineWidth = 2.5; g.setLineDash([6, 5]); g.strokeRect(X(gl[0]) - 19 * sc, Y(gl[1]) - 19 * sc, 38 * sc, 38 * sc); g.restore();
@@ -29659,6 +29832,7 @@ const drawImg = (t, now) => {
     const okP = t.cand.find(c => c.ok).p;
     // before the walk: the image where it was (it fades while the cat walks)
     if (t.kind === 'imgmove' && !R.walked) { const u = R.anim && R.anim.k === 'walk' ? clamp((now - R.anim.t0) / R.anim.dur, 0, 1) : 0; catDraw({ c: KG.imgX(t.obj), r: 13, k: t.k }, false, { alpha: 1 - u, dim: .35, dash: true }); }
+    if (t.kind === 'imgmove' && R.phase !== 'won' && R.phase !== 'review') { arrowDraw(add(t.obj, [-2, 24]), add(t.to, [6, 24])); label('1ます', [(t.obj[0] + t.to[0]) / 2, t.obj[1] + 42], COL.sel, 1, 'center', null, { nudge: true }); }
     if (R.walked || t.kind === 'imgpick') t.cand.forEach((c, i) => {
       const sel = R.sel === i, x = X(c.p[0]), y = Y(c.p[1]), r = 14 * sc;
       g.save(); g.strokeStyle = sel ? COL.sel : COL.cand; g.lineWidth = sel ? 3 : 2; g.setLineDash([4, 4]); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.setLineDash([]);
@@ -29672,7 +29846,7 @@ const drawImg = (t, now) => {
       if (u2 > 0) { const e2 = add(eye, mul(sub(vp.P, eye), u2)); line(eye, e2, 'rgba(255,255,255,.7)', 2); if (u2 >= 1) line(vp.P, okP, 'rgba(255,255,255,.55)', 2, [6, 6]); }
       if (u3 > 0) { const segs = segsCut([[objP, vp.P], [vp.P, eye]], (dist(objP, vp.P) + dist(vp.P, eye)) * u3); beamDraw(segs, 1, R.fever); }
       if (u3 >= .55) fanDraw({ P: vp.P, n: dot(vp.n, sub(eye, vp.P)) < 0 ? mul(vp.n, -1) : vp.n, uin: mul(sub(vp.P, objP), 1 / dist(vp.P, objP)), uout: mul(sub(eye, vp.P), 1 / dist(eye, vp.P)), inc: vp.inc, ref: vp.ref }, 1, true);
-      if (ans >= 1) { const k = Math.round((MX - objP[0]) / 30); label(k + 'ます', [(objP[0] + MX) / 2, objP[1] - 22], COL.sub, .8); label(k + 'ます', [(okP[0] + MX) / 2, okP[1] - 22], COL.sub, .8); }
+      if (ans >= 1) { const k = Math.round((MX - objP[0]) / 30); label(k + 'ます', [(objP[0] + MX) / 2, objP[1] + 24], COL.sub, .8, 'center', null, { nudge: true }); label(k + 'ます', [(okP[0] + MX) / 2, okP[1] + 24], COL.sub, .8, 'center', null, { nudge: true }); }
     }
     eyeDraw(eye);
     catDraw(cObj, true, {});
@@ -29706,19 +29880,19 @@ const drawDemoHand = (t, s, now) => {
   if (d.kind === 'rot') {
     const c = t.ctl[0], m = s.mirrors[c.m[0]], piv = c.p, ends = KG.ends(m);
     const tip = ends.reduce((b, e) => (e[1] > b[1] ? e : b), ends[0]);   // the upper end of the mirror
-    if (d.still) { const n = sub(tip, piv), L = Math.hypot(n[0], n[1]), tg = [-n[1] / L, n[0] / L]; arrowDraw(add(tip, mul(tg, -22)), add(tip, mul(tg, 22))); label('鏡のはしを指でなぞって回そう', [150, 286], COL.ink, .9); return; }
+    if (d.still) { const n = sub(tip, piv), L = Math.hypot(n[0], n[1]), tg = [-n[1] / L, n[0] / L]; arrowDraw(add(tip, mul(tg, -22)), add(tip, mul(tg, 22))); label('鏡のはしを指でなぞって回そう', [150, 286], COL.ink, .9, 'center', null, { min: 16 }); return; }
     handDraw(tip, .6 * fade, true);
   } else if (d.kind === 'rail') {
     const c = t.ctl[0], S = [c.x, d.still ? c.v : demoPose(now)];
-    if (d.still) { arrowDraw([c.x + 20, c.v - 26], [c.x + 20, c.v + 26]); label('懐中電灯をつかんで上下に動かそう', [150, 286], COL.ink, .9); return; }
+    if (d.still) { arrowDraw([c.x + 20, c.v - 26], [c.x + 20, c.v + 26]); label('懐中電灯をつかんで上下に動かそう', [150, 286], COL.ink, .9, 'center', null, { min: 16 }); return; }
     handDraw(add(S, [-10, 0]), .6 * fade, true);
   } else if (d.kind === 'drag') {
     const p0 = t.ctl[0].v, p = d.still ? p0 : add(p0, [Math.round(Math.sin(Math.PI * u) * 2) * 30, 0]);
-    if (d.still) { arrowDraw(add(p0, [18, 0]), add(p0, [66, 0])); label('猫をつかんで動かそう', [150, 286], COL.ink, .9); return; }
+    if (d.still) { arrowDraw(add(p0, [18, 0]), add(p0, [66, 0])); label('猫をつかんで動かそう', [150, 286], COL.ink, .9, 'center', null, { min: 16 }); return; }
     handDraw(p, .6 * fade, true);
   } else if (d.kind === 'grid') {
     const from = KG.TRAY(t.n)[0], to = gridDemoCell(t), m = ease(clamp((u - .1) / .55, 0, 1)), p = add(from, mul(sub(to, from), m));
-    if (d.still) { arrowDraw(add(from, [0, 24]), add(to, [0, -24])); label('トレーの鏡を、ます目に運ぼう', [150, 286], COL.ink, .9); return; }
+    if (d.still) { arrowDraw(add(from, [0, 24]), add(to, [0, -24])); label('トレーの鏡を、ます目に運ぼう', [150, 286], COL.ink, .9, 'center', null, { min: 16 }); return; }
     gridMirrorDraw(p, 1, false, true); handDraw(p, .6 * fade, u > .1 && u < .75);
   }
 };
@@ -29733,7 +29907,7 @@ const drawFx = now => {
     if (u < 0) continue;
     if (f.k === 'txt') {
       g.save(); g.globalAlpha = u < .75 ? 1 : 1 - (u - .75) / .25;
-      const s = f.big ? fz(1.6) : fz(1.1); g.font = font(s);
+      const s = Math.max(16, f.big ? fz(1.6) : fz(1.2)); g.font = font(s);
       g.textAlign = 'center'; g.textBaseline = 'middle';
       const w = g.measureText(f.txt).width, x = clamp(X(f.x), w / 2 + 6, W - w / 2 - 6), y = clamp(Y(f.y) - (f.big ? 0 : u * 18 * sc), qh + s, H - s);
       g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = 'rgba(12,17,32,.9)'; g.strokeText(f.txt, x, y);
@@ -29756,6 +29930,7 @@ const drawFx = now => {
 const draw = now => {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.clearRect(0, 0, W, H);
+  LB = []; FP = []; PN = 0; fontMin = 99;
   const sh = now - shakeT < 300 && !reducedMo() ? Math.sin((now - shakeT) / 18) * 4 * (1 - (now - shakeT) / 300) : 0;
   roomDraw();
   if (sh) g.translate(sh, 0);
@@ -29766,8 +29941,9 @@ const draw = now => {
   else drawImg(t, now);
   drawFx(now);
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
-  g.font = font(Math.max(11, Math.round(11 * sc)), 700); g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillStyle = COL.sub;
+  g.font = font(FZMIN, 700); g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillStyle = COL.sub;
   g.fillText('上から見た図', W - 8, H - 5);
+  LBlast = LB.slice(); LBlast.min = fontMin; LBlast.pn = PN;
 };
 const idleDraw = now => {   // behind the cards: a mirror and a light that sways a little, and a cat it finds now and then
   const th = reducedMo() ? 0 : 14 * Math.sin(now / 1500);
@@ -29790,16 +29966,22 @@ const kick = () => { if (!raf && open && !document.hidden) raf = requestAnimatio
 /* ---------- 下の文・上の数・猫の窓 ---------- */
 let msgKey = '';
 const nw = x => esc(x).replace(/[0-9°−＋＝×]{3,}/g, m => '<span class="kagamiNw">' + m + '</span>');   // a sum like 90°−40°＝50° is not cut at the end of a line
-const setMsg = (b, s, no) => {
-  const h = (b ? '<b' + (no ? ' class="no"' : '') + '>' + esc(b) + '</b>' : '') + (s ? '<small>' + nw(s) + '</small>' : '');
+// 言う行（問いの下。ヒント・理由・式はここだけ）。kind：ok / no / hint
+const setMsg = (txt, kind) => {
+  const h = txt ? '<span class="' + (kind || '') + '">' + nw(txt) + '</span>' : '';
   if (h !== msgKey) { $k('kagamiMsg').innerHTML = h; msgKey = h; }
 };
-const setQ = txt => {
-  const was = qEl.hidden;
-  qEl.hidden = !txt; qEl.innerHTML = txt ? nw(txt) : '';
-  cv.setAttribute('aria-label', txt ? '上から見た図：' + txt : '暗い部屋の図（上から見た図）');
-  if (was !== qEl.hidden || txt) fit();
+const GOAL = { aim: '猫に光が当たれば正解', grid: '猫に光が当たれば正解', pick: '猫に光が当たれば正解', imgdrag: '像がわくに入れば正解', imgpick: '像の場所を当てれば正解', imgmove: '像の場所を当てれば正解', img3: '像を3びき見つければ正解' };
+// 問いの箱：役目の行・問い・言う行。部屋ごとに1回だけ置く（部屋の中で高さが変わらないように）
+const setAsk = t => {
+  const was = askEl.hidden;
+  askEl.hidden = !t;
+  if (t) { $k('kagamiGoal').innerHTML = '<b>光係</b>' + esc(GOAL[t.kind] || ''); qEl.innerHTML = nw(t.q); }
+  else { qEl.innerHTML = ''; $k('kagamiGoal').innerHTML = ''; setMsg(''); }
+  cv.setAttribute('aria-label', t ? '上から見た図：' + t.q : '暗い部屋の図（上から見た図）');
+  if (was !== askEl.hidden || t) resize();
 };
+const setQ = txt => { if (!txt) setAsk(null); };
 const statSet = (id, h) => { const el = $k(id); if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; el.hidden = !h; } };
 let lastCombo = 0;
 const drawStat = () => {
@@ -29835,12 +30017,14 @@ const setDock = kind => {
   else if (R.phase !== 'play') d.innerHTML = '';
   else {
     const demoB = !t.test && demoKind(t) ? btn('demo', 'ghost', 'お手本', !!R.demo) : '';
-    if (t.kind === 'aim' || t.kind === 'grid') d.innerHTML = liveOn(t) && t.kind === 'aim' ? demoB : (t.kind === 'grid' ? demoB : '') + btn('fire', 'pika', 'ピカッ！', !!R.demo);
-    else if (t.kind === 'pick' || t.kind === 'imgpick' || t.kind === 'imgmove') d.innerHTML = btn('fire', 'pika', R.sel >= 0 ? 'ピカッ！' : '猫をタップしてよそう', R.sel < 0);
-    else if (t.kind === 'imgdrag') d.innerHTML = demoB;
-    else if (t.kind === 'img3') d.innerHTML = btn('reveal', 'ghost', '答えを見る');
+    const hintB = !t.test && t.hint ? btn('hint', 'ghost', R.hint === 0 || R.hint >= 3 ? 'ヒント' : 'ヒント' + (R.hint + 1), R.hint >= 3 || !!R.demo) : '';
+    const fireB = (txtOk, ready) => btn('fire', 'pika', 'ピカッ！', !ready || !!R.demo);
+    if (t.kind === 'aim') d.innerHTML = liveOn(t) ? demoB + hintB : hintB + fireB(true, true);
+    else if (t.kind === 'grid') d.innerHTML = demoB + hintB + fireB(true, true);
+    else if (t.kind === 'pick' || t.kind === 'imgpick' || t.kind === 'imgmove') d.innerHTML = hintB + fireB(true, R.sel >= 0);
+    else if (t.kind === 'imgdrag') d.innerHTML = demoB + hintB;
+    else if (t.kind === 'img3') d.innerHTML = hintB;
     else d.innerHTML = '';
-    if (t.kind === 'imgpick' || t.kind === 'imgmove') { const b = d.querySelector('[data-a="fire"]'); if (b && R.sel < 0) b.textContent = 'わくをタップしてよそう'; }
   }
 };
 
@@ -29853,13 +30037,13 @@ const showIntro = () => {
       (st.t2 ? '<div class="kagamiBest">前の力だめし：○' + Object.values(st.t2).filter(x => x).length + '/5</div>' : '') + '</div>';
   } else {
     const S = STAGES[n - 1];
-    p.innerHTML = '<div class="kagamiCard"><h3><em>段階' + n + '</em>' + esc(S.t) + '</h3><p>' + esc(S.p) + '</p>' +
+    p.innerHTML = '<div class="kagamiCard"><h3><em>段階' + n + '</em>' + esc(S.t) + '</h3><p>' + esc('きみは、ねこの家の光係。' + S.p) + '</p>' +
       '<div class="kagamiBest">' + (st.s2[n] ? 'クリアずみ' + stars(st.s2[n]) : st.t2 && st.t2[n] ? '力だめしで○。とばしてもいいよ' : 'まだクリアしていない') + '</div>' +
       (st.t2 == null && st.op2 >= 2 ? '<button class="kagamiTry" data-a="try">' + esc('力だめし（ヒントなし）もあるよ') + '</button>' : '') + '</div>';
   }
-  p.hidden = false; lvButton(); setDock('intro');
   const k = starSum(), nx = TITLES.find(t => t[0] > k);
-  setMsg('称号「' + titleOf(k) + '」', '★' + k + '/' + NST * 3 + (nx ? '　あと★' + (nx[0] - k) + 'で「' + nx[1] + '」' : '　いちばん上の称号！'));
+  p.firstChild.insertAdjacentHTML('beforeend', '<div class="kagamiTtl"><b>称号「' + esc(titleOf(k)) + '」</b><span>★' + k + '/' + NST * 3 + (nx ? '　あと★' + (nx[0] - k) + 'で「' + esc(nx[1]) + '」' : '　いちばん上の称号！') + '</span></div>');
+  p.hidden = false; lvButton(); setDock('intro');
   drawStat(); kick();
 };
 const openSheet = () => {
@@ -29868,7 +30052,7 @@ const openSheet = () => {
   el.innerHTML = '<div class="kagamiShTop"><b>段階をえらぶ</b><button class="kagamiIc" id="kagamiShX" aria-label="とじる">×</button></div>' +
     '<div class="kagamiGo"><b>称号「' + titleOf(k) + '」</b><small>★' + k + '/' + NST * 3 + '　キラキラの猫×' + st.kira + '</small>' + (nx ? '<small>あと★' + (nx[0] - k) + 'で「' + nx[1] + '」</small>' : '<small>いちばん上の称号！</small>') + '</div><div class="kagamiList">' +
     STAGES.map(S => '<button data-n="' + S.n + '"' + (S.n === st.sel ? ' aria-current="true"' : '') + '><span class="kagamiNo">' + S.n + '</span><span class="kagamiTx">' + esc(S.t) +
-      '<small>' + (st.s2[S.n] ? 'クリアずみ' : 'まだクリアしていない') + '</small></span>' + (st.t2 && st.t2[S.n] ? '<span class="kagamiOk">力だめし○</span>' : '') + (st.s2[S.n] ? stars(st.s2[S.n]) : '') + '</button>').join('') +
+      '<small>' + (st.s2[S.n] ? 'クリアずみ' : 'まだクリアしていない') + (st.t2 && st.t2[S.n] ? '<span class="kagamiOk">力だめし○</span>' : '') + '</small></span>' + (st.s2[S.n] ? stars(st.s2[S.n]) : '') + '</button>').join('') +
     '<button data-n="0"' + (st.sel === 0 ? ' aria-current="true"' : '') + '><span class="kagamiNo">?</span><span class="kagamiTx">力だめし<small>' + (tst == null ? 'ヒントなしで5部屋。できる段階をさがそう' : '前は○' + tst + '/5') + '</small></span></button>' +
     '</div>';
   $k('kagamiSh').hidden = false;
@@ -29891,7 +30075,7 @@ const startRound = () => {
   stopRound();
   const test = st.sel === 0;
   const rooms = test ? KG.tryout(Math.random) : KG.build(st.sel, Math.random);
-  R = { mode: test ? 'test' : 'stage', n: st.sel, rooms, ri: -1, t: null, phase: 'play', miss: 0, combo: 0, maxC: 0, fever: false, kiraGot: 0, ok: {}, done: rooms.map(() => false) };
+  R = { mode: test ? 'test' : 'stage', n: st.sel, rooms, ri: -1, t: null, phase: 'play', miss: 0, combo: 0, maxC: 0, fever: false, kiraGot: 0, ok: {}, done: rooms.map(() => false), flags: rooms.map(() => ({ miss: false, hint: false })) };
   $k('kagamiPanel').hidden = true; lvButton();
   nextRoom();
   sfx('click');
@@ -29900,29 +30084,39 @@ const nextRoom = () => {
   R.ri++;
   if (R.ri >= R.rooms.length) { endRound(); return; }
   const t = R.t = R.rooms[R.ri];
-  Object.assign(R, { tmiss: 0, helped: false, lit: [], litAt: [], shot: null, anim: null, flash: null, sel: -1, demo: null, found: [], foundAt: [], tapX: null, walked: false, turned: null, turnArc: null, skip: false, touched: false });
+  Object.assign(R, { tmiss: 0, hint: 0, lit: [], litAt: [], shot: null, anim: null, flash: null, sel: -1, demo: null, found: [], foundAt: [], tapX: null, walked: false, turned: null, turnArc: null, skip: false, touched: false, shown: false });
   if (t.kind === 'grid') R.gp = { placed: {}, tray: t.n };
+  R.ans = KG.answerOf(t);
   R.rare = R.mode === 'stage' && !(t.id === '1a' && !st.n2) && Math.random() < FUN.rare;
   setPhase('play'); finger = null;
-  setQ(t.q);
-  if (R.rare) { setMsg('キラキラの猫！', '1回で明るくすると、キラキラがもらえる'); sfx('rare'); }
-  else setMsg('', hintLine(t));
+  setAsk(t);
+  setMsg(sayStart(t));
+  if (R.rare) { popTxt('キラキラの猫！', [150, 250], COL.gold, true); sfx('rare'); }
   setDock(); drawStat(); resize();
   const k = demoKind(t);
   if (t.kind === 'imgmove') later(walk, 500);
   else if (k && !st.dm2[k] && !t.test) later(() => { if (!finger && !R.touched && R.t === t) startDemo(); }, 350);   // a child who already touched the room needs no demo (and it must never start in the middle of a drag)
   kick();
 };
-const hintLine = t => t.kind === 'aim' ? (liveOn(t) ? (t.ctl[0] && t.ctl[0].k === 'rail' ? '光は指に合わせて動くよ' : '光は指に合わせて動くよ。猫に当たると明るくなる') : '光は鏡まで見えるよ。その先は、ピカッで答え合わせ')
-  : t.kind === 'grid' ? '置いた鏡はタップで向きが変わる。できたらピカッ！' : t.kind === 'pick' ? '当たると思う猫をタップして、ピカッ！'
-  : t.kind === 'imgdrag' ? '像は鏡の向こう側に見えるよ' : t.kind === 'img3' ? '鏡の中（青い所）をタップ' : t.kind === 'imgmove' ? '' : 'わくをタップして、ピカッ！';
+// 言う行のはじめの一言（問いと同じことは言わない。どう動かすか・数字の見方）
+const sayStart = t => t.kind === 'aim' ? (liveOn(t) ? (t.ctl[0] && t.ctl[0].k === 'rail' ? '懐中電灯をつかんで、上下に動かそう' : t.st === 4 ? '鏡を回すと、光は鏡の何倍動くかな' : '鏡のはしを指でなぞると、鏡が回るよ') : t.wantL != null ? '鏡を回して、決まったらピカッ！で答え合わせ' : '角度を考えて回し、ピカッ！で答え合わせ')
+  : t.kind === 'grid' ? '鏡を運ぼう。置いた鏡はタップで向きが変わる' : t.kind === 'pick' ? (t.tagRef === 'normal' ? '猫の数字は、垂直な線からの角。猫をタップ' : t.tagRef === 'start' ? '猫の数字は、はじめの所からの角。猫をタップ' : '当たると思う猫をタップして、ピカッ！')
+  : t.kind === 'imgdrag' ? '猫をつかんで動かそう。像も動くよ' : t.kind === 'img3' ? '鏡の中（青い所）をタップしよう' : t.kind === 'imgmove' ? '猫が歩くよ' : 'わくをタップして、ピカッ！';
+// 当たったときの式（言う行に出す）
+const sayHit = (t, tr, short) => {
+  if (t.st === 4 && t.kind === 'aim') { const v = Math.abs(Math.round(t.ctl[0].v)); return '鏡' + v + '°で、光は2倍の' + 2 * v + '°動いた'; }
+  const a = tr.hits.map(h => Math.round(h.inc));
+  if (!a.length) return '';
+  if (a.length === 1) return WD.inc + a[0] + '°' + EQ + WD.ref + a[0] + '°' + (short ? '' : '。光は' + (180 - 2 * a[0]) + '°曲がった');
+  return a.every(x => x === a[0]) ? '2まいとも' + WD.inc + a[0] + '°' + EQ + WD.ref + a[0] + '°' : WD.inc + a.join('°と') + '°。どちらも' + WD.ref + 'と同じ';
+};
 const walk = () => {   // stage 5 room 5: the cat walks one square to the mirror
   const t = T(); if (!t || t.kind !== 'imgmove') return;
-  R.anim = { k: 'walk', t0: performance.now(), dur: reducedMo() ? 1 : 900, done: () => { R.walked = true; setMsg('', 'わくをタップして、ピカッ！'); setDock(); } };
+  R.anim = { k: 'walk', t0: performance.now(), dur: reducedMo() ? 1 : 900, done: () => { R.walked = true; setMsg('わくをタップして、ピカッ！'); setDock(); } };
   setPhase('anim'); setDock(); kick();
 };
-const good = (p, wait) => {   // a room done
-  const first = R.tmiss === 0 && !R.helped;
+const good = (p, wait, say) => {   // a room done
+  const first = R.tmiss === 0;
   if (R.mode === 'test') R.ok[R.t.st] = first;
   R.done[R.ri] = true;
   if (first) {
@@ -29930,23 +30124,27 @@ const good = (p, wait) => {   // a room done
     if (R.mode === 'stage') {
       const w = COMBO_WORD[R.combo];
       if (R.combo === FUN.fever && !R.fever) { R.fever = true; later(() => sfx('fever'), 350); }
-      if (w) later(() => popTxt(w, [150, 250], COL.gold, true), 450);
+      if (w) later(() => popTxt(w, [150, 250], COL.gold, true), 650);
     }
   }
   sfx('ok', R.combo || 1);
-  let sub = '';
-  if (R.rare && first) { R.kiraGot++; st.kira++; saveSt(); sub = 'キラキラの猫をゲット！'; later(() => sfx('rare'), 250); }
+  let kira = false;
+  if (R.rare && first) { R.kiraGot++; st.kira++; saveSt(); kira = true; later(() => sfx('rare'), 250); }
   if (p) sparkAt(p, R.rare ? COL.gold : COL.beam);
-  setMsg(pick(PRAISE), sub);
+  popTxt(kira ? 'キラキラの猫をゲット！' : pick(PRAISE), [150, 268], COL.sel);
+  setMsg(say || '', 'ok');
   setPhase('won'); setDock(); drawStat();
-  later(nextRoom, (wait || 1500) + (sub ? 300 : 0));
+  later(nextRoom, Math.max(wait || 1500, 2300) + (kira ? 300 : 0));   // 式を読む時間
 };
-const missed = (j, reason, p) => {   // a wrong move: a funny line on top, the science below
-  R.miss++; R.tmiss++; R.combo = 0; R.fever = false;
+// まちがい：1部屋で数えるのは1回まで。ふざけた一言は図の上に短く、理由は言う行に
+const missed = (j, reason, p) => {
+  R.tmiss++; R.combo = 0; R.fever = false;
+  if (!R.flags[R.ri].miss) { R.flags[R.ri].miss = true; R.miss++; }
   if (R.mode === 'test') R.ok[R.t.st] = false;
   sfx(j === 'wall' ? 'thud' : 'bad'); shakeT = performance.now();
   if (p) fx.push({ k: 'ring', x: p[0], y: p[1], col: COL.no, t0: performance.now(), dur: 600 });
-  setMsg(joke(j || 'miss'), reason, true);
+  popTxt(joke(j || 'miss'), [150, 268], '#ffb3a3');
+  setMsg(reason, 'no');
   drawStat();
 };
 const review = () => { setPhase('review'); setDock(); };
@@ -29968,36 +30166,63 @@ const runBeam = (segs, bounces, done) => {
   setPhase('anim'); setDock(); sfx('beam'); kick();
 };
 const endOf = e => e.kind === 'wall' ? 'wall' : e.kind === 'edge' ? 'edge' : e.kind === 'out' ? 'out' : 'miss';
+// 2回外れたとき（力だめしは1回）：答えの形に動かして、光を走らせて見せる。部屋の猫は暗いまま（できたことにはしない）
+const showAnswer = t0 => {
+  const t = T(); if (!t || R.shown || (t0 && t !== t0)) return;
+  R.shown = true; R.shot = null;
+  if (t.kind === 'aim' && R.ans) {
+    const from = t.ctl.map(c => c.v), to = R.ans.slice();
+    R.anim = { k: 'pose', from, to, t0: performance.now(), dur: reducedMo() || R.skip ? 1 : 900, done: () => {
+      t.ctl.forEach((c, i) => { c.v = to[i]; });
+      const tr = KG.run(t);
+      runBeam(tr.segs, tr.hits, () => {
+        R.flash = { t0: performance.now(), dur: 2400, hits: tr.hits, nums: true };
+        if (tr.end.kind === 'cat') { R.lit[tr.end.i] = true; R.litAt[tr.end.i] = performance.now(); sparkAt(tr.end.P, COL.beam); }
+        if (t.st === 4 && t.turnShow != null && tr.end.kind === 'cat') R.turnArc = { m: t.ctl[0].v, l0: t.arc.ph0, l1: angOf(sub(tr.end.P, t.aim)) };
+        setMsg('答えはこう。' + sayHit(t, tr), 'ok'); review();
+      });
+    } };
+    setPhase('anim'); setDock(); kick();
+  } else if (t.kind === 'grid' && R.ans) {
+    R.gp.placed = Object.assign({}, R.ans); R.gp.tray = 0;
+    const r = KG.gridRun(t, R.gp.placed);
+    runBeam(r.segs, r.bounces, () => {
+      R.flash = { t0: performance.now(), dur: 2400, hits: r.bounces.map(b => ({ P: b.P, n: b.n, uin: b.din, uout: b.dout, inc: 45, ref: 45 })), nums: true };
+      if (r.end.kind === 'cat') { R.lit[0] = true; R.litAt[0] = performance.now(); }
+      setMsg('答えはこう。ななめの鏡で、光は直角に曲がる', 'ok'); review();
+    });
+  } else review();
+};
+const lockReveal = t => { finger = null; setPhase('wait'); setDock(); later(() => showAnswer(t), 1100); };   // the deciding miss: hands off until the answer is shown
 const fire = () => {
   const t = T(); if (!t || R.phase !== 'play' || R.demo) return;
   if (t.kind === 'aim') {
     const tr = KG.run(t);
     runBeam(tr.segs, tr.hits, () => {
       R.flash = { t0: performance.now(), dur: 2000, hits: tr.hits, nums: true };
-      if (tr.end.kind === 'cat') { lightCat(tr.end.i, tr.end.P); R.shot = null; if (t.st === 4 && t.turnShow != null) R.turnArc = { m: t.ctl[0].v, l0: t.arc.ph0, l1: angOf(sub(tr.end.P, t.aim)) }; good(tr.end.P, 1900); return; }
+      if (tr.end.kind === 'cat') { lightCat(tr.end.i, tr.end.P); R.shot = null; if (t.st === 4 && t.turnShow != null) R.turnArc = { m: t.ctl[0].v, l0: t.arc.ph0, l1: angOf(sub(tr.end.P, t.aim)) }; good(tr.end.P, 1900, sayHit(t, tr)); return; }
       R.shot = tr.segs;
       const j = endOf(tr.end);
-      missed(j, t.st === 4 ? why.half(t.turnShow) : t.st === 3 ? (t.id === '3d' ? why.ret() : why.peri()) : why.aim(), tr.end.P);
-      if (R.tmiss >= 2 && !R.helped && !t.test) { R.helped = true; later(() => { if (R.phase === 'play') setMsg('いっしょにやろう', '光が見えるようにしたよ。光を見ながら動かしてみて'); }, 2000); setDock(); }
-      if (t.test) review();
+      missed(j, t.st === 4 ? why.half(t.turnShow) : t.st === 3 ? (t.id === '3d' ? why.peri() : why.peri()) : why.aim(), tr.end.P);
+      if (R.tmiss >= 2 || t.test) lockReveal(t);
     });
   } else if (t.kind === 'grid') {
     const r = KG.gridRun(t, R.gp.placed);
     runBeam(r.segs, r.bounces, () => {
       R.flash = { t0: performance.now(), dur: 2000, hits: r.bounces.map(b => ({ P: b.P, n: b.n, uin: b.din, uout: b.dout, inc: 45, ref: 45 })), nums: true };
-      if (r.end.kind === 'cat') { lightCat(0, KG.cellC(t.cat.c, t.cat.r)); R.shot = null; good(KG.cellC(t.cat.c, t.cat.r), 1900); return; }
+      if (r.end.kind === 'cat') { lightCat(0, KG.cellC(t.cat.c, t.cat.r)); R.shot = null; good(KG.cellC(t.cat.c, t.cat.r), 1900, 'ななめの鏡で、光は直角に曲がった'); return; }
       R.shot = r.segs;
       missed(r.end.kind === 'wall' ? 'wall' : 'out', r.end.kind === 'wall' ? why.grid() : why.gridOut(), r.end.P);
-      if (R.tmiss >= 2 && !R.helped && !t.test) { R.helped = true; later(() => { if (R.phase === 'play') setMsg('いっしょにやろう', '光が見えるようにしたよ。鏡を動かしてみて'); }, 2000); setDock(); }
-      if (t.test) review();
+      if (R.tmiss >= 2 || t.test) lockReveal(t);
     });
   } else if (t.kind === 'pick') {
     if (R.sel < 0) return;
     const okI = t.cand.findIndex(c => c.ok);
+    const sayOk = t.why === 'surf' ? WD.ref + EQ + '90°' + MINUS + t.ts + '°' + EQ + (90 - t.ts) + '°' : t.why === 'turn' ? '鏡' + Math.abs(t.turn) + '°で、光は2倍の' + 2 * Math.abs(t.turn) + '°回った' : '光は、来た向きと平行にもどった';
     const judge = (tr) => {
       R.flash = { t0: performance.now(), dur: 2400, hits: tr.hits, nums: true };
       if (tr.end.kind === 'cat') lightCat(tr.end.i, tr.end.P);
-      if (R.sel === okI) good(tr.end.P, 2200);
+      if (R.sel === okI) good(tr.end.P, 2200, sayOk);
       else { const c = t.cand[R.sel]; missed(c.j, t.why === 'surf' ? why.surf(t.ts) : t.why === 'turn' ? why.turn(t.turn) : why.ret(), t.cats[R.sel].c); review(); }
     };
     if (t.turn != null) {   // the mirror turns; the light sweeps along the wall
@@ -30013,7 +30238,7 @@ const fire = () => {
     if (R.sel < 0) return;
     R.anim = { k: 'img', t0: performance.now(), dur: reducedMo() || R.skip ? 1 : 1900, done: () => {
       const c = t.cand[R.sel], okP = t.cand.find(x => x.ok).p;
-      if (c.ok) { R.litAt[0] = performance.now(); R.lit[0] = true; setPhase('won'); sfx('hit'); good(okP, 2400); }
+      if (c.ok) { R.litAt[0] = performance.now(); R.lit[0] = true; setPhase('won'); sfx('hit'); good(okP, 2400, t.kind === 'imgmove' ? why.imgMove() : '像は鏡の向こうの、同じきょりの所'); }
       else { const o = t.kind === 'imgmove' ? t.to : t.obj, k = Math.round((KG.MX - o[0]) / 30); missed(c.j, c.j === 'eye' ? why.imgEye() : t.kind === 'imgmove' ? why.imgMove() : why.imgPos(k), c.p); review(); }
     } };
     setPhase('anim'); setDock(); sfx('beam'); kick();
@@ -30028,36 +30253,33 @@ const checkLive = () => {
       lightCat(tr.end.i, tr.end.P);
       R.flash = { t0: performance.now(), dur: 1700, hits: tr.hits, nums: true };
       if (t.st === 4 && t.turnShow != null) R.turnArc = { m: t.ctl[0].v, l0: t.arc.ph0, l1: angOf(sub(tr.end.P, t.aim)) };
-      if (t.cats.every((c, i) => R.lit[i])) { finger = null; good(tr.end.P, 1900); }
-      else { sfx('ok', 1); setMsg((R.lit.filter(x => x).length) + 'ひき目！', 'あと' + (t.cats.length - R.lit.filter(x => x).length) + 'ひき'); }
+      if (t.cats.every((c, i) => R.lit[i])) { finger = null; good(tr.end.P, 1900, t.cats.length > 1 ? '2ひきとも！' + sayHit(t, tr) : sayHit(t, tr)); }
+      else { sfx('ok', 1); setMsg((R.lit.filter(x => x).length) + 'ひき目！' + sayHit(t, tr, true) + '。あと' + (t.cats.length - R.lit.filter(x => x).length) + 'ひき', 'ok'); }
     }
-  } else if (t.kind === 'grid' && R.helped) {
-    const r = KG.gridRun(t, R.gp.placed);
-    if (r.end.kind === 'cat') { lightCat(0, KG.cellC(t.cat.c, t.cat.r)); finger = null; good(KG.cellC(t.cat.c, t.cat.r), 1900); }
   } else if (t.kind === 'imgdrag') {
     const im = KG.imgX(t.ctl[0].v);
-    if (im[0] === t.goal[0] && im[1] === t.goal[1]) { lightCat(0, im); finger = null; setMsg('ぴったり！', '猫と像は、鏡から同じきょり'); good(im, 1900); }
+    if (im[0] === t.goal[0] && im[1] === t.goal[1]) { lightCat(0, im); finger = null; good(im, 1900, '猫と像は、鏡から同じきょり'); }
   }
 };
 const tapAt = pp => {
   const t = T(); if (!t || R.phase !== 'play') return;
   if (t.kind === 'pick') {
     let best = -1, bd = 1e9; t.cats.forEach((c, i) => { const d = dist(c.c, pp); if (d < bd) { bd = d; best = i; } });
-    if (best >= 0 && bd <= 30) { R.sel = best; sfx('click'); setMsg('', 'その猫でいい？ピカッ！で答え合わせ'); setDock(); }
+    if (best >= 0 && bd <= 30) { R.sel = best; sfx('click'); setMsg('その猫でいい？ピカッ！で答え合わせ'); setDock(); }
   } else if (t.kind === 'imgpick' || (t.kind === 'imgmove' && R.walked)) {
     let best = -1, bd = 1e9; t.cand.forEach((c, i) => { const d = dist(c.p, pp); if (d < bd) { bd = d; best = i; } });
-    if (best >= 0 && bd <= 22) { R.sel = best; sfx('click'); setMsg('', 'そこでいい？ピカッ！で答え合わせ'); setDock(); }
+    if (best >= 0 && bd <= 22) { R.sel = best; sfx('click'); setMsg('そこでいい？ピカッ！で答え合わせ'); setDock(); }
   } else if (t.kind === 'img3') {
     const ims = KG.imgsCorner(t.obj, t.corner[0], t.corner[1]);
     let best = -1, bd = 1e9; ims.forEach((p, i) => { const d = dist(p, pp); if (!R.found.includes(i) && d < bd) { bd = d; best = i; } });
     if (best >= 0 && bd <= 24) {
       R.found.push(best); R.foundAt[best] = performance.now(); R.tapX = null; sfx('hit'); sparkAt(ims[best]);
-      if (R.found.length === 3) { R.lit[0] = true; setMsg('3びき見つけた！', why.img3()); good(ims[best], 2200); }
-      else setMsg(['1ぴき目！', '2ひき目！'][R.found.length - 1], 'まだいるかな？');
-    } else if (ims.some((p, i) => R.found.includes(i) && dist(p, pp) <= 24)) setMsg('そこはもう見つけたよ', 'ほかの場所をさがそう');
+      if (R.found.length === 3) { R.lit[0] = true; good(ims[best], 2200, why.img3()); }
+      else setMsg(['1ぴき目！まだいるかな？', '2ひき目！まだいるかな？'][R.found.length - 1], 'ok');
+    } else if (ims.some((p, i) => R.found.includes(i) && dist(p, pp) <= 24)) setMsg('そこはもう見つけたよ。ほかの場所をさがそう');
     else {
       R.tapX = pp; missed('img', why.img3(), pp);
-      if (R.tmiss >= 3) { R.found = R.found.slice(); review(); }
+      if (R.tmiss >= 2) { R.shown = true; setMsg('答えはこう。' + why.img3(), 'ok'); review(); }   // 2回外れたら答えを見せて進む
     }
   }
 };
@@ -30158,7 +30380,7 @@ const endRound = () => {
   setPhase('end'); setQ('');
   stage.classList.remove('fever');
   if (R.mode === 'test') { endTest(); return; }
-  const n = R.n, star = R.miss === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !st.s2[n];
+  const n = R.n, hintN = R.flags.filter(f => f.hint).length, star = R.miss === 0 && hintN === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !st.s2[n];
   const k0 = starSum();
   if (!st.s2[n] || star > st.s2[n]) st.s2[n] = star;
   st.n2++; saveSt();
@@ -30167,10 +30389,11 @@ const endRound = () => {
   p.innerHTML = '<div class="kagamiCard kagamiRes"><h3>クリア！</h3>' +
     '<div class="kagamiTop">' + stars(star) + '</div>' +
     (first ? '<div class="kagamiNew">はじめてのクリア！</div>' : '') +
-    '<div class="kagamiRow"><span>ミス' + R.miss + '回</span><span>さいだい' + R.maxC + 'コンボ</span>' + (R.kiraGot ? '<span>キラキラ×' + R.kiraGot + '</span>' : '') + '</div>' +
-    '<div class="kagamiMemo"><b>' + esc(S.memo[0]) + '</b><span>' + esc(S.memo[1]) + '</span></div></div>';
+    '<div class="kagamiRow"><span>まちがえた部屋' + R.miss + '</span><span>ヒント' + hintN + '</span><span>さいだい' + R.maxC + 'コンボ</span>' + (R.kiraGot ? '<span>キラキラ×' + R.kiraGot + '</span>' : '') + '</div>' +
+    (star < 3 && R.miss === 0 ? '<div class="kagamiNote">ヒントなしでできたら★3</div>' : '') +
+    '<div class="kagamiMemo"><b>' + esc(S.memo[0]) + '</b><span>' + esc(S.memo[1]) + '</span></div>' +
+    '<div class="kagamiTtl"><b>' + esc(up2 ? '称号アップ！「' + titleOf(k1) + '」' : pick(JOKE_RES[star])) + '</b></div></div>';
   p.hidden = false; setDock('result');
-  setMsg(up2 ? '称号アップ！「' + titleOf(k1) + '」' : pick(JOKE_RES[star]), '');
   confetti(star === 3 || up2 ? 90 : 50); sfx('party');
   statSet('kagamiSA', '段階' + n); statSet('kagamiSC', ''); catsBar();
 };
@@ -30183,8 +30406,8 @@ const endTest = () => {
   p.innerHTML = '<div class="kagamiCard kagamiRes"><h3>力だめし　○' + okN + '/5</h3><ul class="kagamiTest">' +
     STAGES.map(S => '<li><i class="' + (st.t2[S.n] ? 'o">○' : 'x">×') + '</i><span>段階' + S.n + '　' + esc(S.t) + '</span><small>' + (st.t2[S.n] ? 'とばしてOK' : 'やってみよう') + '</small></li>').join('') + '</ul>' +
     '<p>' + esc(miss.length ? '段階' + miss[0] + 'から遊んでみよう。どの段階もえらべるよ。' : '全部できた！どの段階でも、★3をねらおう。') + '</p></div>';
+  p.firstChild.insertAdjacentHTML('beforeend', '<div class="kagamiTtl"><b>' + (okN === 5 ? 'パーフェクト！' : okN >= 3 ? 'いい感じ！' : 'ここからのびるよ！') + '</b></div>');
   p.hidden = false; setDock('result');
-  setMsg(okN === 5 ? 'パーフェクト！' : okN >= 3 ? 'いい感じ！' : 'ここからのびるよ！', '');
   confetti(okN === 5 ? 90 : 40); sfx('party');
   lvButton(); statSet('kagamiSA', '力だめし'); statSet('kagamiSC', ''); catsBar();
 };
@@ -30204,7 +30427,7 @@ const onAct = a => {
   else if (a === 'skip') skipAnim();
   else if (a === 'demo') { if (R && R.phase === 'play' && !R.demo) startDemo(); }
   else if (a === 'nextR') nextRoom();
-  else if (a === 'reveal') { const t = T(); if (t && R.phase === 'play') { missed('any', why.img3()); review(); } }
+  else if (a === 'hint') { const t = T(); if (t && R.phase === 'play' && !t.test && t.hint && R.hint < 3 && !R.demo) { R.hint++; R.flags[R.ri].hint = true; setMsg('ヒント' + R.hint + '：' + t.hint[R.hint - 1], 'hint'); sfx('pop'); setDock(); kick(); } }
 };
 // 下のボタンは、指をはなしたときに動かす（鏡を指で動かした直後のタップが、クリックにならないことがあったため）。マウスとキーボードはクリックで
 let dockDown = null, dockUp = 0, downAt = 0;
@@ -30253,8 +30476,12 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   window.__kagamiPlan = (x, y) => { const r = cv.getBoundingClientRect(); return [+(r.left + X(x)).toFixed(2), +(r.top + Y(y)).toFixed(2)]; };
   window.__kagamiState = () => {
     const r = cv.getBoundingClientRect(), sp = p => [Math.round(r.left + X(p[0])), Math.round(r.top + Y(p[1]))];
-    const o = { open, sel: st.sel, rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, sc: +sc.toFixed(3), msg: $k('kagamiMsg').textContent, q: qEl.hidden ? '' : qEl.textContent, demo: !!(R && R.demo), dock: [...$k('kagamiDock').querySelectorAll('button')].map(b => b.textContent + (b.disabled ? '(x)' : '')) };
-    if (R) Object.assign(o, { mode: R.mode, n: R.n, ri: R.ri, rooms: R.rooms.length, miss: R.miss, tmiss: R.tmiss, combo: R.combo, maxC: R.maxC, fever: R.fever, rare: R.rare, helped: !!R.helped, lit: (R.lit || []).map(x => !!x), sel: R.sel, found: (R.found || []).slice(), walked: !!R.walked, anim: R.anim ? R.anim.k : null, done: R.done.slice() });
+    const rc = el => { const b = el.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; };
+    const mEl = $k('kagamiMsg');
+    const o = { open, sel: st.sel, rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, sc: +sc.toFixed(3), msg: mEl.textContent, q: askEl.hidden ? '' : qEl.textContent, goal: askEl.hidden ? '' : $k('kagamiGoal').textContent, demo: !!(R && R.demo), dock: [...$k('kagamiDock').querySelectorAll('button')].map(b => b.textContent + (b.disabled ? '(x)' : '')),
+      ask: askEl.hidden ? null : { box: rc(askEl), q: rc(qEl), msg: rc(mEl), msgOver: mEl.scrollHeight - mEl.clientHeight, qFont: parseFloat(getComputedStyle(qEl).fontSize), msgFont: parseFloat(getComputedStyle(mEl).fontSize), goalFont: parseFloat(getComputedStyle($k('kagamiGoal')).fontSize) }, stage: rc(stage),
+      labels: LBlast.map(b => ({ t: b.t, s: b.s, o: !!b.o, k: b.k || '', r: [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)] })), fontMin: LBlast.min, protN: LBlast.pn || 0 };
+    if (R) Object.assign(o, { mode: R.mode, n: R.n, ri: R.ri, rooms: R.rooms.length, miss: R.miss, tmiss: R.tmiss, combo: R.combo, maxC: R.maxC, fever: R.fever, rare: R.rare, hint: R.hint, shown: !!R.shown, flags: R.flags.map(f => Object.assign({}, f)), lit: (R.lit || []).map(x => !!x), sel: R.sel, found: (R.found || []).slice(), walked: !!R.walked, anim: R.anim ? R.anim.k : null, done: R.done.slice(), ans: R.ans || null });
     const t = T();
     if (t) {
       o.room = { id: t.id, kind: t.kind, live: !!t.live, test: !!t.test, st: t.st };
