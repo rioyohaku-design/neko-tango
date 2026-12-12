@@ -1549,7 +1549,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .chisoTl{position:relative;padding-top:44px;user-select:none;-webkit-user-select:none;touch-action:none}
 .chisoPv{position:absolute;left:0;right:0;top:0;height:38px}
 .chisoTlT{text-align:right;font-size:16px;font-weight:900;color:#d9e4ff;margin-top:3px;line-height:1.2}
-.chisoPc{position:absolute;top:0;left:0;min-height:36px;border:0;border-radius:12px;background:#ffe27a;color:#5a3a00;font:inherit;font-weight:900;font-size:16px;padding:0 12px;box-shadow:0 3px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,226,122,.35);cursor:grab;touch-action:none;transition:left .25s,top .25s;z-index:2;white-space:nowrap}
+.chisoPc{position:absolute;top:0;left:0;min-height:36px;border:0;border-radius:12px;background:#ffe27a;color:#5a3a00;font:inherit;font-weight:900;font-size:16px;padding:0 12px 0 6px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,226,122,.35);cursor:grab;touch-action:none;transition:left .25s,top .25s;z-index:2;white-space:nowrap}
 .chisoPc.drag{transition:none;transform:scale(1.06);z-index:3}
 .chisoPc.put::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#ffe27a}
 .chisoPc.sel{box-shadow:0 0 0 4px #fff}
@@ -1559,7 +1559,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .chisoPc.ng::after{border-top-color:#ff9a9a}
 .chisoPc.now,.chisoEv.now{outline:3px solid #fff;outline-offset:1px}
 .chisoTr{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px;align-items:stretch}
-.chisoEv{background:#fff;color:var(--btn);border-radius:11px;font-weight:900;font-size:16px;line-height:1.25;padding:4px 2px;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 3px 0 var(--deep)}
+.chisoEv{background:#fff;color:var(--btn);border-radius:11px;font-weight:900;font-size:16px;line-height:1.25;padding:4px 2px;min-height:46px;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 3px 0 var(--deep)}
 .chisoGap{display:flex;align-items:center;justify-content:center;margin:0 2px;border:2px dashed rgba(255,255,255,.7);border-radius:9px;color:#ffe27a;font-weight:900;font-size:16px}
 .chisoGap i{font-style:normal}
 .chisoGap.over,.chisoGap.got{background:rgba(255,226,122,.3);border-style:solid;border-color:#ffe27a}
@@ -1567,7 +1567,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .chisoGap.hint{border-style:solid;border-color:#ffb02e;animation:chisoHintP 1s ease-in-out infinite alternate}
 @keyframes chisoHintP{from{box-shadow:0 0 0 2px rgba(255,176,46,.35)}to{box-shadow:0 0 0 6px rgba(255,176,46,.75)}}
 @media (prefers-reduced-motion:reduce){.chisoGap.hint{animation:none;box-shadow:0 0 0 4px rgba(255,176,46,.6)}.chisoPc{transition:none}}
-@media (max-width:359px){.chisoHint{padding:0 8px}.chisoHint i{width:6px;height:6px}.chisoCombo{padding:2px 8px}.chisoDots{gap:3px}.chisoDots i{width:16px;height:16px}.chisoPc{padding:0 10px}}
+@media (max-width:359px){.chisoHint{padding:0 8px}.chisoHint i{width:6px;height:6px}.chisoCombo{padding:2px 8px}.chisoDots{gap:3px}.chisoDots i{width:16px;height:16px}.chisoPc{padding:0 9px 0 4px}}
 /* 絵のボタン（海の深さのいっしょに）：絵と短いことばを組に */
 .chisoCh.pic button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:6px 6px 8px;font-size:18px}
 .chisoCh.pic svg{width:96px;height:56px;flex:none;display:block}
@@ -1576,7 +1576,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (prefers-reduced-motion:reduce){.chisoCh button.hint{animation:none}}
 /* できる順番：狭い画面では、時間の流れをたてに（下が古い） */
 .chisoTl.v .chisoTr{display:flex;flex-direction:column-reverse;gap:4px}
-.chisoTl.v .chisoEv{min-height:36px;padding:4px 10px}
+.chisoTl.v .chisoEv{min-height:36px;padding:4px 10px;flex-direction:row;gap:6px}
 .chisoTl.v .chisoGap{min-height:38px;margin:0 18px}
 .chisoTl.v .chisoPc.put::after{display:none}
 .chisoTl.v .chisoTlT{text-align:center}
@@ -1587,6 +1587,10 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 /* 図鑑：見つけたものは横いっぱいに（2列のままだと、説明が1行7字ほどで「、」だけの行ができる） */
 .chisoZk{grid-auto-flow:row dense}
 .chisoZc:not(.no){grid-column:1/-1}
+.chisoIco{width:32px;height:24px;flex:none;display:block}
+.chisoEv .chisoIco{width:28px;height:21px}
+.chisoPc.ghost{pointer-events:none;opacity:.85;transition:none;z-index:4;box-shadow:0 8px 14px rgba(0,0,0,.3)}
+.chisoCh.pic button:disabled:not(.ok):not(.ng){opacity:.45}
 </style>
 <style id="baibaiCss">
 /* ---------- shop game (ねこのお店・売買損益): its own full-screen layer, ids, classes and keyframes start with "baibai" ---------- */
@@ -8345,6 +8349,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 43, d: '12/13', t: '鏡でピカッ：段階が11になったよ', s: '鏡の面との角、2まいの鏡、像で光の道、合わせ鏡、全身鏡、受験の形の力だめしが増えたよ。新しい形は、はじめに「いっしょに」一歩ずつ。' },
   { id: 44, d: '12/13', t: '一歩ずつ：解けたら「解けた！」', s: '一歩ずつで最後まで解くと、猫と紙ふぶきで「解けた！」が出るよ。式がどう短くなったかと、□に答えを入れた確かめ算も見られるよ。もどったら、見つけた答えが小さく出ているよ。' },
   { id: 45, d: '12/13', t: 'ねこの川くだり：さかな図鑑と★名物', s: '川の上流・中流・下流で、とれるさかながかわるよ。さかな図鑑と、分かれ道の手がかりになる★名物もできたよ。' },
+  { id: 46, d: '12/13', t: '地層ストン：崖のなぞ', s: '「断層としゅう曲」と「できる順番」が、崖のなぞになったよ。下の地層をおしたり引っぱったりして、上の崖と同じ形にしよう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -14441,7 +14446,7 @@ const CHISOCORE = (() => {
     ['age', 'env', 'kfos', 'sea', 'age', 'env'],
     ['order', 'order', 'order'],
     ['key', 'key', 'key'],
-    ['fmake', 'fread', 'fold', 'fmake', 'fread']
+    ['cliff', 'cliff', 'cliff', 'cliff', 'cliff']
   ];
 
   /* ---------- question makers (one function per kind; each returns plain data with the answer) ---------- */
@@ -14628,8 +14633,8 @@ const CHISOCORE = (() => {
     ['dep1', 'fold', 'erode', 'dep2', 'fault']
   ];
   const faultEv = (r, kind) => ({ t: 'fault', x: 38 + r() * 24, y: 26, dip: (56 + r() * 10) * D2R, dir: r() < 0.5 ? 1 : -1, s: (kind === 'reverse' ? -1 : 1) * (5.6 + r() * 1.2) });
-  Q.order = (r, lvl) => {
-    const tpl = TPL[lvl >= 1 && r() < 0.6 ? 4 + Math.floor(r() * 2) : Math.floor(r() * 4)];
+  Q.order = (r, lvl, ti) => {
+    const tpl = TPL[ti != null ? ti : lvl >= 1 && r() < 0.6 ? 4 + Math.floor(r() * 2) : Math.floor(r() * 4)];
     const evs = [], steps = [];   // steps: for each card, the events [from, to)
     const low = colOf(r, 9, GRAINS);
     const faultLast = tpl[tpl.length - 1] === 'fault';
@@ -14659,16 +14664,17 @@ const CHISOCORE = (() => {
     };
     // the clue that decides the order (shown when it is right, and in the explanation)
     const bend = tpl.includes('tilt') ? 'かたむいて' : tpl.includes('fold') ? '曲がって' : '';
-    const clue = fault && faultLast ? (bend ? '下の地層だけが' + bend + 'いる。断層は上の地層まで切っているので、いちばん最後' : '断層が上の地層まで切っている。だから断層は、いちばん最後にできた')
-      : fault ? '断層は不整合面で止まっていて、上の地層はずれていない。だから断層は、けずられる前にできた'
-      : '下の地層だけが' + bend + 'いて、上の地層は水平。' + (bend === 'かたむいて' ? 'かたむいた' : '曲がった') + 'あとに、けずられて、また積もった';
+    // 理由は1行（答え合わせで、アプリが古い順に作ったあとに出す）
+    const clue = fault && faultLast ? '上の地層まで切る断層は、いちばん最後'
+      : fault ? '断層は不整合面で止まる。けずられる前'
+      : '上の地層は水平。' + (bend === 'かたむいて' ? 'かたむいた' : '曲がった') + 'のは、けずられる前';
     const SHORT = { dep1: '下の地層が積もる', tilt: 'かたむく', fold: 'しゅう曲', fault: '断層', erode: '隆起してけずられる', dep2: '沈降して上の地層が積もる' };
     return {
       kind: 'order', tpl: ids.join(','), evs, steps, ans: ids, cards: shuffle(r, ids).map(id => ({ id, text: CARD[id] })), hint,
       fault: fault ? (fault.s > 0 ? 'normal' : 'reverse') : '',
       prompt: 'この地層は、どんな順番でできた？古いできごとから順にタップ', sub: 'カードをタップ',
       ok: clue,
-      why: '正しい順は、' + ids.map(id => SHORT[id]).join('→') + '。' + clue + '。でこぼこの不整合面は、陸になってけずられたしるし。'
+      why: '正しい順は、' + ids.map(id => SHORT[id]).join('→') + '。' + clue + '。' + (bend && fault && faultLast ? (bend === 'かたむいて' ? 'かたむいた' : '曲がった') + 'のは、けずられる前。' : '') + 'でこぼこの不整合面は、陸になってけずられたしるし。'
     };
   };
 
@@ -14740,38 +14746,24 @@ const CHISOCORE = (() => {
     if (extra) evs.push(extra);
     return prep(evs);
   };
-  const FWHY = {
-    normal: '上盤（断層面の上にのっている側）がずり下がっているので正断層。左右に引っぱる力でできる。',
-    reverse: '上盤（断層面の上にのっている側）がずり上がっているので逆断層。左右からおす力でできる。'
-  };
-  Q.fmake = (r, lvl) => {
-    const want = r() < 0.5 ? 'normal' : 'reverse';
-    const f = faultEv(r, want); f.y = 24; f.s = 0;
+  /* 崖のなぞ：上に、できあがった崖（正断層・逆断層・しゅう曲）。下の平らな同じ地層に、おす・引っぱるの力をかけて、同じ形になる力をさがす。
+     名前は、形がそろったあとに出す（askName のときは、そのあとで名前をえらぶ） */
+  const CNAME = { normal: '正断層', reverse: '逆断層', fold: 'しゅう曲' };
+  const CFORCE = { normal: '引っぱる力', reverse: 'おす力', fold: 'おす力' };
+  Q.cliff = (r, lvl, type, askName) => {
+    type = type || pick(r, ['normal', 'reverse', 'fold']);
+    const f = faultEv(r, type === 'reverse' ? 'reverse' : 'normal'); f.y = 24;
+    const fold = { t: 'fold', amp: 5.2 + r() * .8, wl: 70 + r() * 20, ph: Math.PI / 2 + (r() - 0.5) };
+    const evs = blockEvs(r, type === 'fold' ? fold : f);
+    // ためす地層の割れる所：断層の崖は同じ面（ずれ0から）。しゅう曲の崖は、引っぱったときに割れる面
+    const crack = type === 'fold' ? Object.assign(faultEv(r, 'normal'), { y: 24 }) : f;
     return {
-      kind: 'fmake', want, evs: blockEvs(r, f), label: lvl < 2,
-      prompt: (want === 'normal' ? '正断層' : '逆断層') + 'をつくろう', sub: '地層を指で横に動かす。外へ引っぱるか、内へおすか',
-      ok: want === 'normal' ? '左右に引っぱると、上盤がずり下がる。これが正断層' : '左右からおすと、上盤がずり上がる。これが逆断層',
-      why: want === 'normal' ? '正断層は、左右に引っぱる力でできる。上盤（断層面の上にのっている側）がずり下がる。' : '逆断層は、左右からおす力でできる。上盤（断層面の上にのっている側）がずり上がる。'
-    };
-  };
-  Q.fread = (r, lvl) => {
-    const type = r() < 0.5 ? 'normal' : 'reverse', askForce = r() < 0.5;
-    const f = faultEv(r, type); f.y = 24;
-    return {
-      kind: 'fread', type, askForce, evs: blockEvs(r, f), label: lvl < 1,
-      choices: askForce ? ['左右に引っぱる力', '左右からおす力'] : ['正断層', '逆断層'], ans: type === 'normal' ? 0 : 1,
-      prompt: askForce ? 'この断層は、どんな力でできた？' : 'この断層の名前は？', sub: '断層面の上にのっている側（上盤）は、上がった？下がった？',
-      ok: type === 'normal' ? '上盤が下がっている。引っぱる力でできた正断層' : '上盤が上がっている。おす力でできた逆断層',
-      why: FWHY[type]
-    };
-  };
-  Q.fold = (r) => {
-    const f = faultEv(r, 'normal'); f.y = 24; f.s = 0;
-    return {
-      kind: 'fold', evs: blockEvs(r, { t: 'fold', amp: 0, wl: 70 + r() * 20, ph: Math.PI / 2 + (r() - 0.5) }), pull: prep([f])[0],
-      prompt: '地層をしゅう曲させよう', sub: '地層を指で横に動かす。外へ引っぱるか、内へおすか',
-      ok: '左右からおす力で、地層が波のように曲がった。これがしゅう曲',
-      why: 'しゅう曲は、左右からおす力で、地層が波のように曲がったもの。引っぱると、正断層ができる。'
+      kind: 'cliff', type, lvl, ans: type === 'normal' ? 1 : -1, askName: !!askName && type !== 'fold',
+      crack: { x: crack.x, y: crack.y, dip: crack.dip, dir: crack.dir, s: Math.abs(crack.s) }, fold: { amp: fold.amp, wl: fold.wl, ph: fold.ph },
+      evs, choices: ['正断層', '逆断層'], nameAns: type === 'normal' ? 0 : 1,
+      prompt: 'この崖は、どんな力でできた？', sub: '下の地層に、力をかけてみよう',
+      ok: '同じ形になった！' + CFORCE[type] + 'でできた' + CNAME[type],
+      why: { normal: '上盤（断層面の上にのっている側）が下がっている。引っぱる力でできた正断層。', reverse: '上盤（断層面の上にのっている側）が上がっている。おす力でできた逆断層。', fold: '地層が波のように曲がっている。おす力でできたしゅう曲。引っぱると、曲がらずに割れてずれる。' }[type]
     };
   };
 
@@ -14788,12 +14780,14 @@ const CHISOCORE = (() => {
       while (list.length < 6) list.push(earlier.length ? pick(r, earlier) : pick(r, OWN[stage]));
       if (stage >= 1) { const own = list.slice(0, 2), rest = shuffle(r, list.slice(2)); list = own.concat(rest); }
     }
-    const out = [];
-    for (const k of list) { const q = make(k, r, stage >= OWN.length ? 2 : lvl); if (q) out.push(q); }
+    const out = [], lv = stage >= OWN.length ? 2 : lvl;
+    const bag = list.includes('cliff') ? shuffle(r, ['normal', 'reverse', 'fold']).concat(shuffle(r, ['normal', 'reverse', 'fold'])) : [];
+    let nc = 0;
+    for (const k of list) { const q = k === 'cliff' ? Q.cliff(r, lv, bag[nc], nc >= 2 || stage >= OWN.length) : make(k, r, lv); if (k === 'cliff') nc++; if (q) out.push(q); }
     return out;
   };
 
-  return { rng, shuffle, ROCK, GRAINS, LET, prep, at, O, surface, hanging, FOS, ERA, ENV, STAGES, OWN, KINDS, Q, round, springAt, trendOf, TREND, CARD, TPL };
+  return { rng, shuffle, ROCK, GRAINS, LET, prep, at, O, surface, hanging, FOS, ERA, ENV, STAGES, OWN, KINDS, Q, round, springAt, trendOf, TREND, CARD, TPL, CNAME, CFORCE };
 })();
 /* ---------- 地層ストン: the game layer (opened from the app's play menu, window.NekoPlay) ---------- */
 {
@@ -14815,7 +14809,8 @@ const CHISOCORE = (() => {
   // z: ほりだしもの図鑑（見つけたものの id → 見つけた数）。これだけを見なおす（おかしな値でも、ほかの記録は消さない）
   st.z = isObj(st.z) ? Object.fromEntries(Object.entries(st.z).filter(([k, v]) => /^[a-z0-9]{1,12}$/.test(k) && intIn(v, 1, 9999))) : {};
   // t: 見せたお手本の名前（初めての操作のときだけ指で見せる。見せたら、ここに入れて1度だけ書く）。これだけを見なおす
-  st.t = Array.isArray(st.t) ? st.t.filter((x, i, a) => typeof x === 'string' && /^[a-z]{1,8}$/.test(x) && a.indexOf(x) === i).slice(0, 16) : [];
+  //   （v4b の印 readT は大文字が入っていたので、前の見なおしでは開くたびに消えていた。大文字も読む。名前が16をこえたので32まで）
+  st.t = Array.isArray(st.t) ? st.t.filter((x, i, a) => typeof x === 'string' && /^[a-zA-Z]{1,8}$/.test(x) && a.indexOf(x) === i).slice(0, 32) : [];
   // f: 段階ごとの「さいごまでやった回数」（星がつかなくても、同じ段階を2回さいごまでやると、つぎの段階が開く）。これだけを見なおす。
   //   星（star）と星がついた回数（clr）の意味は前のまま（星1つ＝6もんでまちがい2つまで）。だから、あそぶのﾊﾑｺｲﾝの数え方も前のまま
   st.f = arr(st.f, 1e6);
@@ -14935,7 +14930,7 @@ const CHISOCORE = (() => {
     draw(t);
     shake *= .82;
     if (hintReady) renderHint();
-    if (open && (anims.length || parts.length || pops.length || shake > .2 || (coach && !coach.still) || idleOn() || (phase === 'play' && hintN >= 3 && !reducedMo()))) raf = requestAnimationFrame(frame); else lastT = 0;
+    if (open && (anims.length || parts.length || pops.length || shake > .2 || (coach && !coach.still) || idleOn() || (phase === 'play' && hintN >= 3 && !reducedMo()) || (phase === 'play' && sc && sc.live && sc.live()))) raf = requestAnimationFrame(frame); else lastT = 0;
   };
   let hintReady = false;   // ヒントのボタンの出し入れ（下で作る）
   const kick = () => { if (hintReady) renderHint(); if (open && !raf && !document.hidden) raf = requestAnimationFrame(frame); };
@@ -15001,7 +14996,7 @@ const CHISOCORE = (() => {
   /* ---------- お手本：初めての操作のときだけ、半透明の指で約3秒見せる（触るとすぐ消える）。動きを減らす設定では、指は動かさず矢印と一言 ---------- */
   let coach = null, touched = false;
   let hintN = 0, hinted = 0;   // hintN: この問いで出したヒントの段（0〜3）／hinted: この回（6もん）で、自分で押したヒントの数（★3はヒント0のときだけ）
-  const COACH = { sort: 'drag', sortAsk: 'drag', src: 'drag', env: 'drag', kfos: 'drag', sea: 'drag', build: 'stack', age: 'stack', oldest: 'layer', tap: 'layer', read: 'bar', spring: 'line', order: 'slot', key: 'slide', fmake: 'push', fold: 'push', fread: 'push' };
+  const COACH = { sort: 'drag', sortAsk: 'drag', src: 'drag', env: 'drag', kfos: 'drag', sea: 'drag', build: 'stack', age: 'stack', oldest: 'layer', tap: 'layer', read: 'bar', spring: 'line', order: 'slot', key: 'slide', cliff: 'cliff' };
   const fing = $c('chisoFinger'), fingW = $c('chisoFingerW'), inEl = root.querySelector('.chisoIn');
   const placeFinger = p => {
     const r = cv.getBoundingClientRect(), b = inEl.getBoundingClientRect();
@@ -15018,7 +15013,7 @@ const CHISOCORE = (() => {
     const a = kf[i], b = kf[i + 1], k = easeIO(clamp((e - a[0]) / Math.max(1, b[0] - a[0]), 0, 1));
     return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3]];
   };
-  const endCoach = () => { if (!coach) return; coach = null; fing.hidden = true; fing.className = 'chisoFinger'; kick(); };
+  const endCoach = () => { if (!coach) return; coach = null; fing.hidden = true; fing.className = 'chisoFinger'; if (sc && sc.coachEnd) sc.coachEnd(); kick(); };
   const startCoach = again => {
     const id = q && sc && (sc.coachId ? sc.coachId() : COACH[q.kind]);
     if (!id || st.t.includes(id) || !sc || !sc.coach || (touched && !again) || phase !== 'play' || busy) return;
@@ -15031,7 +15026,7 @@ const CHISOCORE = (() => {
     fingW.textContent = plan.word || ''; fing.classList.toggle('up', !!plan.up); fing.hidden = false; coach.p = coachAt(now()); placeFinger(coach.p);
     kick();
   };
-  const tickCoach = t => { if (!coach || coach.still) return; const p = coachAt(t); if (!p) { endCoach(); return; } coach.p = p; placeFinger(p); };
+  const tickCoach = t => { if (!coach || coach.still) return; const p = coachAt(t); if (!p) { endCoach(); return; } coach.p = p; placeFinger(p); if (sc && sc.coachTick) sc.coachTick(p); };
   // えらぶ物を順に軽くタップして見せてから、行き先を指す（どれが答えかは見せない）
   const tapEach = (P, mid, c) => {
     const kf = [[0, P[0][0] + 30, P[0][1] + 44, 0]]; let tt = 0;
@@ -15434,11 +15429,17 @@ const CHISOCORE = (() => {
       case 'env': return [f + 'の化石。そのころは、どんな所？', '化石を、そのころの場所へ動かそう'];
       case 'kfos': return [f + 'の化石から、何が分かる？', '化石を、分かることへ動かそう'];
       case 'sea': return ['海で積もった層。入っていた化石は？', '化石を、層へ動かそう'];
-      case 'order': { const pv = q.ans.filter(id => !['dep1', 'erode', 'dep2'].includes(id)).map(id => '「' + PIV[id] + '」'); return ['この地層は、どんな順番でできた？', pv.length > 1 ? pv.join('と') + 'を、すきまへ動かそう' : pv[0] + 'を、入るすきまへ動かそう']; }
+      case 'order': {
+        if (q.tg === 1) return ['かたむいているのは、下の地層だけ？上の地層も？', 'いっしょに①：光る地層を見よう'];
+        const pv = q.ans.filter(id => !['dep1', 'erode', 'dep2'].includes(id)).map(id => '「' + PIV[id] + '」');
+        if (q.tg === 2) return [pv[0] + 'のカードを、すきまへ動かそう', 'いっしょに②：上の地層が積もる前？あと？'];
+        return ['この崖は、どんな順でできた？', pv.length > 1 ? pv.join('と') + 'を、すきまへ動かそう' : pv[0] + 'を、入るすきまへ動かそう'];
+      }
       case 'key': return ['柱を、地表の標高に合わせよう', '柱のいちばん上が地表。上下に動かそう'];
-      case 'fmake': return [(q.want === 'normal' ? '正断層' : '逆断層') + 'をつくろう', '外へ引っぱるか、内へおすか。地層を横に動かそう'];
-      case 'fold': return ['地層をしゅう曲させよう', '外へ引っぱるか、内へおすか。地層を横に動かそう'];
-      case 'fread': return q.askForce ? ['この断層は、どんな力でできた？', '地層を横に動かして、力をかけよう'] : ['この断層の名前は？', 'はんこをつまんで、断層におそう'];
+      case 'cliff': return q.step === 'name' ? ['同じ形になった！この断層の名前は？', '名前をタップしよう']
+        : q.tg === 1 ? ['上の崖の上盤は、上がった？下がった？', 'いっしょに①：だいだい色の側が上盤']
+        : q.tg === 2 ? ['上盤が' + (q.type === 'normal' ? '下がる' : '上がる') + '力は？下の地層でためそう', 'いっしょに②：力のボタンをタップ']
+        : ['この崖は、どんな力でできた？', '下の地層に、力をかけてためそう'];
     }
     const p = splitP(q.prompt); return [p[1], p[0]];
   };
@@ -15459,10 +15460,9 @@ const CHISOCORE = (() => {
       case 'env': return '示相化石は、そのころの環境を教える';
       case 'kfos': return '時代が分かる化石と、環境が分かる化石';
       case 'sea': return '海にすんでいた生き物をさがそう';
-      case 'order': return q.ans.includes('fault') ? '断層が上の地層まで切っているか見よう' : q.ans.includes('fold') ? '上の地層も曲がっているか見よう' : '上の地層もかたむいているか見よう';
+      case 'order': return q.tg === 1 ? '地層の線が、ななめか水平かを見よう' : q.tg === 2 ? '上の地層は、水平だったね' : q.ans.includes('fault') ? '断層が上の地層まで切っているか見よう' : q.ans.includes('fold') ? '上の地層も曲がっているか見よう' : '上の地層もかたむいているか見よう';
       case 'key': return !askAlt ? '柱のいちばん上を、地表の標高に' : q.mode === 'depth' ? '水平な地層は、どこでも同じ標高' : '火山灰の層の標高をくらべよう';
-      case 'fmake': case 'fread': return '断層面の上にのっている側が上盤';
-      case 'fold': return 'しゅう曲は、地層が波のように曲がる';
+      case 'cliff': return q.step === 'name' ? '正断層と逆断層は、上盤の動きで決まる' : q.tg === 1 ? 'だいだい色の側の地層を、となりとくらべよう' : q.tg === 2 ? 'おすか引っぱるか、両方ためしてもいいよ' : q.type === 'fold' ? '上の崖は、ずれている？曲がっている？' : '上の崖の上盤は、上がった？下がった？';
     }
     return '';
   };
@@ -15471,9 +15471,8 @@ const CHISOCORE = (() => {
     switch (q.kind) {
       case 'src': return q.round ? '水の中でころがると、丸くなる' : 'ころがっていないつぶは、角がとがる';
       case 'kfos': return q.ans === 0 ? '短い間に広くいた生き物は、時代の目印' : 'すめる所が決まった生き物は、環境の目印';
-      case 'fmake': return q.want === 'normal' ? '引っぱると、上盤はずり下がる' : 'おすと、上盤はずり上がる';
-      case 'fold': return '両はしを近づけると、波の形になる';
-      case 'fread': return q.type === 'normal' ? '上盤は、下にずれている' : '上盤は、上にずれている';
+      case 'cliff': return q.step === 'name' ? '上盤が下がるのが正断層、上がるのが逆断層' : q.tg === 1 ? '同じ色の地層を、断層の左右でたどろう' : q.type === 'fold' ? '地層が、波のように曲がっているよ' : q.type === 'normal' ? '上盤は、となりより下がっているよ' : '上盤は、となりより上がっているよ';
+      case 'order': if (q.tg === 1) return '上の地層の線は、水平だよ'; break;
       case 'read': if (q.tg === 1) return '下の層と上の層だけ、くらべよう'; if (q.tg === 2) return q.dir === 'deep' ? 'つぶは細かくなった。細かいつぶは深い海' : 'つぶは大きくなった。大きいつぶは浅い海'; break;
     }
     return 'ちがうものを1つ、うすくしたよ';
@@ -15545,6 +15544,9 @@ const CHISOCORE = (() => {
     q = qs[qi]; q.miss = false; q.fixed = false; hintN = 0; phase = 'play'; skipOff();
     // 海の深さは、段階2の1問めだけ「いっしょに」2歩（つぶ→海）。見終わったら、つぎからは自分で（同じ記録のお手本の印に1つ足す）
     if (q.kind === 'read' && stage === 1 && !st.t.includes('readT') && !qs.some(x => x.tg)) { const g2 = K.Q.read(K.rng(((qi + 1) * 7919 + q.col.length * 131 + (q.ans | 0)) >>> 0), 0); g2.tg = 1; g2.miss = false; g2.fixed = false; qs[qi] = q = g2; }
+    // 段階7の1問めは崖のなぞの「いっしょに」（断層の崖）、段階5の1問めはできる順番の「いっしょに」（かたむく1枚）。見終わったら、つぎからは自分で
+    if (q.kind === 'cliff' && stage === 6 && !st.t.includes('tgcliff') && !qs.some(x => x.tg)) { const r2 = K.rng(((qi + 1) * 104729 + q.evs.length * 977) >>> 0); const g2 = K.Q.cliff(r2, 0, r2() < .5 ? 'normal' : 'reverse', false); g2.tg = 1; g2.miss = false; g2.fixed = false; qs[qi] = q = g2; }
+    if (q.kind === 'order' && stage === 4 && !st.t.includes('tgorder') && !qs.some(x => x.tg)) { const g2 = K.Q.order(K.rng(((qi + 1) * 15485863 + q.evs.length) >>> 0), 0, 0); g2.tg = 1; g2.miss = false; g2.fixed = false; qs[qi] = q = g2; }
     if (q.kind === 'age') q.top = qs.slice(0, qi).filter(x => x.kind === 'age').length % 2 === 1;   // 化石は「いちばん古い」と「いちばん新しい」をかわりばんこに
     sc = (SCENE[q.kind] || SCENE.bins)();
     setAsk(); dockSet(''); if (sc.dock) sc.dock();
@@ -16287,6 +16289,26 @@ const CHISOCORE = (() => {
      すきまへ指で動かして予想する。置き終えると、アプリが古い順に地層をつくって答え合わせ（「スキップ」あり） */
   const FIXED = ['dep1', 'erode', 'dep2'];
   const EVS = { dep1: '下の地層が積もる', erode: '隆起して、けずられる', dep2: '沈降して上の地層が積もる' };
+  // カードの小さな絵（積もる・かたむく・曲がる・ずれる・けずられる・また積もる）
+  const ICO = (() => {
+    const C = ['#d9a640', '#8e8474', '#b9875a'], svg = b => '<svg class="chisoIco" viewBox="0 0 32 24" aria-hidden="true">' + b + '</svg>';
+    const ln = (d, i) => '<path d="' + d + '" fill="none" stroke="' + C[i % 3] + '" stroke-width="4" stroke-linecap="round"/>';
+    return {
+      dep1: svg(ln('M3 20H29', 0) + ln('M3 13H29', 1) + ln('M3 6H29', 2)),
+      tilt: svg(ln('M3 22L29 15', 0) + ln('M3 15.5L29 8.5', 1) + ln('M3 9L29 2', 2)),
+      fold: svg(ln('M2 20Q9 13 16 20T30 20', 0) + ln('M2 13.5Q9 6.5 16 13.5T30 13.5', 1) + ln('M2 7Q9 0 16 7T30 7', 2)),
+      fault: svg(ln('M3 18H12', 0) + ln('M3 11H14', 1) + ln('M3 4H16', 2) + ln('M17 22H29', 0) + ln('M19 15H29', 1) + ln('M21 8H29', 2) + '<path d="M20 1L12 23" stroke="#d62f2f" stroke-width="2.5"/>'),
+      erode: svg(ln('M3 21H29', 0) + ln('M3 14H29', 1) + '<path d="M2 8Q6 3 10 7T18 7T25 6T30 8" fill="none" stroke="#ff4d6d" stroke-width="2.5"/>'),
+      dep2: svg(ln('M3 21H29', 1) + '<path d="M2 15Q6 11 10 14T18 14T25 13T30 15" fill="none" stroke="#ff4d6d" stroke-width="2"/>' + ln('M3 9H29', 0) + ln('M3 3H29', 2))
+    };
+  })();
+  const tiltSvg = only => {   // いっしょに①の絵：下の地層だけかたむいている（only）／上の地層もかたむいている
+    const C = ['#e6c89e', '#bdb3a3', '#f0d98c', '#e6c89e', '#bdb3a3'], ln = (d, i) => '<path d="' + d + '" fill="none" stroke="' + C[i] + '" stroke-width="7" stroke-linecap="butt"/>';
+    let b = '<svg viewBox="0 0 96 56" aria-hidden="true"><rect x="2" y="2" width="92" height="52" rx="5" fill="#3c4a7a"/>';
+    if (only) b += ln('M4 50L92 42', 0) + ln('M4 42L92 34', 1) + ln('M4 34L92 30', 2) + '<path d="M3 28Q15 24 27 28T51 28T75 28T93 27" fill="none" stroke="#ff4d6d" stroke-width="2.5"/>' + ln('M4 20H92', 3) + ln('M4 11H92', 4);
+    else b += ln('M4 51L92 43', 0) + ln('M4 43L92 35', 1) + ln('M4 35L92 27', 2) + '<path d="M3 29L93 21" fill="none" stroke="#ff4d6d" stroke-width="2.5"/>' + ln('M4 25L92 17', 3) + ln('M4 16L92 8', 4);
+    return b + '</svg>';
+  };
   SCENE.order = () => {
     const evs = q.evs, N = evs.length;
     const piv = q.ans.filter(id => !FIXED.includes(id));
@@ -16295,6 +16317,7 @@ const CHISOCORE = (() => {
     const put = piv.map(() => 0);   // 置いたすきま（0：まだ）
     const geo = () => { const s = Math.min((W - 8) / 100, (H - 8) / 58), w = 100 * s, h = 58 * s; return { s, w, h, x: (W - w) / 2, y: (H - h) / 2 }; };
     let cur = { n: N, u: 1 }, build = false, live = false, finished = false, uncL = null, tmr = 0, sel = -1, pd = null;
+    let tgStep = q.tg === 1 ? 1 : q.tg === 2 ? 2 : 0, tgT = now(), ghost = null;   // いっしょに：1 どの地層がかたむいている？（絵の2択）→ 2 カードを動かす
     const envAt = n => { let e = 'sea'; for (let i = 0; i < n; i++) { if (evs[i].t === 'dep') e = 'sea'; else if (evs[i].t === 'erode') e = 'land'; } return e; };
     const durOf = (e, fast) => (e.t === 'dep' ? (e.grp === 1 ? 130 : 220) : e.t === 'erode' ? 850 : e.t === 'fault' ? 600 : 750) * (fast ? .38 : 1);
     const runEv = async (k, fast, gg) => {
@@ -16365,6 +16388,7 @@ const CHISOCORE = (() => {
     const commit = async () => {
       if (busy || finished || !put.every(Boolean)) return;
       busy = true; finished = true; touched = true; endCoach(); const gg = gen;
+      if (q.tg && !st.t.includes('tgorder')) { st.t.push('tgorder'); saveSt(); }   // いっしょには1回だけ
       const ok = put.every((k, i) => k === want[i]);
       dock.querySelectorAll('[data-pv]').forEach((c, i) => c.classList.add(put[i] === want[i] ? 'ok' : 'ng'));
       await wait(ok ? 200 : 650); if (gg !== gen) return;
@@ -16383,17 +16407,26 @@ const CHISOCORE = (() => {
       dock.querySelectorAll('.now').forEach(x => x.classList.remove('now'));
       cur = { n: N, u: 1 }; uncL = unconformity(); sfx('fan'); burst(W / 2, H * .3, 30, SPARK, 5);
       await wait(300); if (gg !== gen) return;
-      judge(ok);
+      if (ok) got(); else judge(false);   // いっしょに①でまちがえていたら、カードが合っていても×1つ（「できた！」）
     };
-    return {
+    const S = {
       down() { return false; }, move() {}, up() {},
-      draw() {
+      draw(t) {
         const G = geo(), qq = live ? 1 : undefined;
         const env = build ? envAt(cur.n) : 'sea';
         g.fillStyle = env === 'sea' ? 'rgba(90,170,250,.42)' : 'rgba(225,240,255,.2)'; rr(G.x, G.y, G.w, G.h, 10); g.fill();
         txt(env === 'sea' ? '海' : '陸', G.x + 14, G.y + 13, { size: 15 });
+        if (!build) txt('なぞの崖', G.x + G.w / 2, G.y > 34 ? G.y - 17 : G.y + 14, { size: 16, plate: '#ffe27a', col: '#5a3a00' });
         const fin = cached('ord-fin', () => secPic(evs, N, 1, G.w, G.h, G.s, 58));
         if (!build) g.drawImage(fin, G.x, G.y, G.w, G.h);
+        if (tgStep === 1 && !build) {   // いっしょに①：下の地層・上の地層を、かわりばんこに光らせる
+          const low = Math.floor((t - tgT) / 1400) % 2 === 0, a = reducedMo() ? .6 : .45 + .25 * Math.sin((t - tgT) / 230);
+          const m = cached('ord-g' + (low ? 1 : 2), () => maskPic(evs, G.w, G.h, G.s, e => e.grp === (low ? 1 : 2), [255, 236, 150, 150]));
+          const dm = cached('ord-d' + (low ? 1 : 2), () => maskPic(evs, G.w, G.h, G.s, e => e.grp !== (low ? 1 : 2), [14, 24, 70, 150]));
+          g.drawImage(dm, G.x, G.y, G.w, G.h);   // 見ないほうの地層は暗く、見るほうは明るく
+          g.save(); g.globalAlpha = a; g.drawImage(m, G.x, G.y, G.w, G.h); g.restore();
+          txt(low ? '下の地層' : '上の地層', G.x + G.w / 2, G.y + (58 - (low ? 15 : 45)) * G.s, { size: 16, plate: '#ffe27a', col: '#5a3a00' });
+        }
         else {
           g.globalAlpha = .26; g.drawImage(fin, G.x, G.y, G.w, G.h); g.globalAlpha = 1;
           const pic = live ? secPic(evs, cur.n, cur.u, G.w, G.h, G.s, 58, 1) : cached('ord-' + cur.n, () => secPic(evs, cur.n, 1, G.w, G.h, G.s, 58));
@@ -16409,13 +16442,31 @@ const CHISOCORE = (() => {
           if (f) { const a = (f.y - 2) / -f.dy, b = (f.y - fTop) / -f.dy; const ax = G.x + (f.x + f.dx * a) * G.s, ay = G.y + (58 - (f.y + f.dy * a)) * G.s, bx = G.x + (f.x + f.dx * b) * G.s, by = G.y + (58 - (f.y + f.dy * b)) * G.s; g.setLineDash([7, 4]); g.strokeStyle = '#ffe27a'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.setLineDash([]); txt('断層', (ax + bx) / 2 + 14, (ay + by) / 2 + 16, { size: 15, al: 'left', plate: '#ffe27a', col: '#5a3a00' }); }
         }
       },
+      live: () => tgStep === 1 && !build,
+      pick: async i => {
+        if (tgStep !== 1 || busy) return;
+        touched = true; endCoach(); const gg = gen;
+        if (i === 0) { sfx('kachi'); markChoice(0, 0); busy = true; await wait(450); if (gg !== gen) return; busy = false; toStep2(); return; }
+        if (retry('おしい！光る地層を、もう一度見よう')) { const b = dock.querySelector('button[data-ch="' + i + '"]'); if (b) { b.classList.add('ng'); setTimeout(() => b.classList.remove('ng'), 600); } tgT = now(); kick(); return; }
+        markChoice(i, 0); busy = true; await wait(900); if (gg !== gen) return; busy = false; toStep2();
+      },
+      coachTick(p) {   // お手本の指といっしょに、カードのかげが動く（指をおしている間）
+        const T = tl(), c = chip(0); if (!T || !c) return;
+        if (!ghost) { ghost = c.cloneNode(true); ghost.classList.add('ghost'); ghost.removeAttribute('data-pv'); T.appendChild(ghost); }
+        const r = cv.getBoundingClientRect(), tr = T.getBoundingClientRect();
+        ghost.style.display = p[2] ? '' : 'none';
+        ghost.style.left = Math.round(r.left + p[0] - tr.left - c.offsetWidth / 2) + 'px'; ghost.style.top = Math.round(r.top + p[1] - tr.top - c.offsetHeight / 2) + 'px';
+      },
+      coachEnd() { if (ghost) { ghost.remove(); ghost = null; } },
       dock() {
-        dockSet('<div class="chisoTl"><div class="chisoPv">' + piv.map((id, i) => '<button type="button" class="chisoPc" data-pv="' + i + '">' + esc(PIV[id]) + '</button>').join('') + '</div>' +
-          '<div class="chisoTr">' + FIXED.map((id, k) => '<span class="chisoEv" data-ev="' + id + '">' + jw(esc(EVS[id])) + '</span><span class="chisoGap" data-gap="' + (k + 1) + '" aria-label="すきま' + (k + 1) + '"><i>？</i></span>').join('') + '</div><div class="chisoTlT">古い→新しい</div></div>');
+        if (tgStep === 1) { picDock(); return; }
+        dockSet('<div class="chisoTl"><div class="chisoPv">' + piv.map((id, i) => '<button type="button" class="chisoPc" data-pv="' + i + '">' + ICO[id] + '<span>' + esc(PIV[id]) + '</span></button>').join('') + '</div>' +
+          '<div class="chisoTr">' + FIXED.map((id, k) => '<span class="chisoEv" data-ev="' + id + '">' + ICO[id] + '<span>' + jw(esc(EVS[id])) + '</span></span><span class="chisoGap" data-gap="' + (k + 1) + '" aria-label="すきま' + (k + 1) + '"><i>？</i></span>').join('') + '</div><div class="chisoTlT">古い→新しい</div></div>');
         const T = tl(); T.addEventListener('pointerdown', onDown); T.addEventListener('pointermove', onMove); T.addEventListener('pointerup', onUp); T.addEventListener('pointercancel', onUp); T.addEventListener('click', onGap);
         requestAnimationFrame(layout); setTimeout(layout, 60);
       },
-      hint: n2 => { layout(); requestAnimationFrame(layout); return n2 === 2 ? 'ちがうすきまを、うすくしたよ' : HINT3; },
+      hint: n2 => { if (tgStep === 1) { if (n2 >= 3) picDock(); return n2 === 2 ? THINK2(q) : HINT3; } layout(); requestAnimationFrame(layout); return n2 === 2 ? 'ちがうすきまを、うすくしたよ' : HINT3; },
+      coachId: () => tgStep === 1 ? null : 'cardmv',
       coach() {
         const c = chip(0), a = gapEl(1), b = gapEl(3); if (!c || !a || !b) return null;
         const r = cv.getBoundingClientRect(), P = el => { const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
@@ -16424,9 +16475,12 @@ const CHISOCORE = (() => {
       },
       hits: () => {
         const r = cv.getBoundingClientRect(), P = el => { if (!el) return null; const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
-        return { pivots: piv.map((_, i) => P(chip(i))), ids: piv.slice(), gaps: [1, 2, 3].map(k => P(gapEl(k))), want: want.join(), put: put.join(), order: q.ans.slice() };
+        return { pivots: piv.map((_, i) => P(chip(i))), ids: piv.slice(), gaps: [1, 2, 3].map(k => P(gapEl(k))), want: want.join(), put: put.join(), order: q.ans.slice(), tg: tgStep, wantB: 0, btn: [0, 1].map(i => P(dock.querySelector('button[data-ch="' + i + '"]'))) };
       }
     };
+    const picDock = () => dockSet('<div class="chisoCh pic">' + [[tiltSvg(true), '下の地層だけ'], [tiltSvg(false), '上の地層も']].map((x, i) => '<button data-ch="' + i + '"' + (hintN >= 3 && i === 0 ? ' class="hint"' : '') + '>' + x[0] + '<span>' + x[1] + '</span></button>').join('') + '</div>');
+    const toStep2 = () => { tgStep = 2; q.tg = 2; hintN = 0; askTip = ''; setAsk(); S.dock(); renderHint(); kick(); setTimeout(() => { if (sc === S && tgStep === 2) startCoach(true); }, 400); };
+    return S;
   };
 
   /* かぎ層: put each column at the height of its ground, then the ash lines up.
@@ -16591,8 +16645,14 @@ const CHISOCORE = (() => {
           g.beginPath(); g.moveTo(x - 9, ty - 6); g.lineTo(x + 9, ty - 6); g.lineTo(x, ty + 8); g.closePath(); g.fillStyle = '#ffe27a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#7a5a00'; g.stroke();
           if (!answered && !ddrag && !dd) glow(x, ty, 10, t);
           for (let d = 0; d <= 25; d += 5) { const y = y0 + d * G.ppm; g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 8, y); g.lineTo(x + 13, y); g.stroke(); }
-          txt('地表から' + dd + 'm', x - 14, ty, { size: 15, al: 'right', plate: 'rgba(255,255,255,.92)', col: '#18213a' });
-          if (answered && cDrop >= 1) { const ps = dd === C.d ? 'ぴったり！' : '本当は' + C.d + 'm', rt = x + 16 + ps.length * 15 > W - 4; txt(ps, rt ? x - 14 : x + 16, ty + (rt ? 24 : 18), { size: 15, al: rt ? 'right' : 'left', col: dd === C.d ? '#ffe27a' : '#ff9a9a', w: 900 }); }
+          if (answered && cDrop >= 1) {   // 答え合わせのあとは、C地点の柱の下に（となりの柱にかからない）
+            //   横は、B地点の柱の右はしより右へ。入りきらないときは、BとCの柱の下はしより下へ
+            const ps = dd === C.d ? 'ぴったり！' : '本当は' + C.d + 'm', L = Math.max(76 + String(dd).length * 9, ps.length * 16 + 8), bR = G.x(1) + G.cw / 2 + 6;
+            const cx = clamp(Math.max(x, bR + L / 2), L / 2 + 4, W - L / 2 - 4), bBot = P[1].col ? G.y(P[1].E) + 25 * G.ppm : 0;
+            const yb = Math.min(Math.max(y0 + 25 * G.ppm, cx - L / 2 < bR ? bBot : 0) + 16, G.bot - 34);
+            txt('地表から' + dd + 'm', cx, yb, { size: 15, plate: 'rgba(255,255,255,.92)', col: '#18213a' });
+            txt(ps, cx, yb + 22, { size: 16, col: dd === C.d ? '#ffe27a' : '#ff9a9a', w: 900 });
+          } else txt('地表から' + dd + 'm', x - 14, ty, { size: 15, al: 'right', plate: 'rgba(255,255,255,.92)', col: '#18213a' });
         }
         if (!all) txt('火山灰＝v', W - 8, G.bot - 10, { size: 14, al: 'right', w: 700 });
       },
@@ -16613,186 +16673,235 @@ const CHISOCORE = (() => {
     };
   };
 
-  /* 断層・しゅう曲: a block of level layers; push or pull it with a finger.
-     読む問い（fread）：力の問いは、その断層に指で力をかけて予想 → 時間をもどして平らにし、その力でずらして答え合わせ。名前の問いは、はんこを断層におして予想 → 平らな地層からその断層ができるのを見て答え合わせ */
-  SCENE.block = () => {
-    const evs = q.evs, N = evs.length, ex = evs[N - 1];
-    const pullEvs = q.kind === 'fold' ? K.prep(evs.slice(0, N - 1).concat([q.pull])) : null;
-    const read = q.kind === 'fread', stampQ = read && !q.askForce;
-    const top0 = stampQ ? 66 : 0;   // 名前の問い：上に、はんこの段
-    const geo = () => { const s = Math.min((W - 64) / 100, (H - 10 - top0) / 58), w = 100 * s, h = 58 * s; return { s, w, h, x: (W - w) / 2, y: top0 + (H - top0 - h) / 2 }; };
-    let amt = read ? 1 : 0;   // -1..1: < 0 pushed, > 0 pulled (fread: 1 = the fault as it is drawn)
-    const fs = read ? ex.s : 0;   // fread: the slip of the drawn fault
-    let drag = null, done = false, made = '', force = 0, stamped = null;
-    const wantF = q.kind === 'fold' ? -1 : q.kind === 'fmake' ? (q.want === 'normal' ? 1 : -1) : (q.type === 'normal' ? 1 : -1);   // 正しい力の向き（1 引っぱる・-1 おす）
-    const STN = { normal: '正断層', reverse: '逆断層' };
-    const stamps = stampQ ? ['normal', 'reverse'].map((k, i) => mkTok({ k, i }, () => [W * (i ? .7 : .3), 34])) : [];
-    const evsNow = () => {
-      if (read) { ex.s = fs * amt; return evs; }
-      if (q.kind === 'fmake') { ex.s = amt * 6.5; return evs; }
-      if (amt >= 0) { pullEvs[N - 1].s = amt * 6.5; return pullEvs; }
-      ex.amp = -amt * 6; return evs;
+  /* 崖のなぞ（段階7）：上に「なぞの崖」（できあがった断面）、下に「ためす地層」（同じ地層で、まだ平ら）。
+     力のボタン（絵）か、地層を指で横に動かして（外へ＝引っぱる、内へ＝おす）、上の崖と同じ形になる力をさがす。
+     同じ形になったら、名前を出す（askName のときは、そのあとで名前をえらぶ）。ちがう形なら、両方のちがう所を光らせて、平らにもどしてもう1回
+     （まちがいは1つまで。2回目は、アプリが正しい力でやって見せる）。上盤・下盤は、色（だいだい・水色）と札。上盤がずれた向きは矢印で見せる。
+     いっしょに（q.tg）：① 上の崖の上盤は、上がった？下がった？（絵の2択。崖の上盤がずれ動いて見える）→ ② ためす地層で、その力をさがす（ためしたちがう力は、まちがいに数えない） */
+  const forceSvg = push => {   // 力のボタンの絵：まん中に地層、両がわに力の向きの矢印（おす →▮←／引っぱる ←▮→）
+    const ar = (x0, x1) => { const d = x1 > x0 ? 1 : -1; return '<path d="M' + x0 + ' 30H' + (x1 - d * 8) + '" stroke="#e8443a" stroke-width="5" stroke-linecap="round"/><path d="M' + x1 + ' 30L' + (x1 - d * 11) + ' 20V40Z" fill="#e8443a"/>'; };
+    return '<svg viewBox="0 0 96 56" aria-hidden="true"><rect x="33" y="12" width="30" height="36" rx="3" fill="#f0d98c" stroke="#5b4632" stroke-width="2"/><rect x="33" y="24" width="30" height="12" fill="#bdb3a3"/>' +
+      (push ? ar(4, 29) + ar(92, 67) : ar(29, 4) + ar(67, 92)) + '</svg>';
+  };
+  const faultSvg = down => {   // 断層の小さな絵：左が下盤（水色）、右が上盤（だいだい）。上盤が下がった（down）／上がった。矢印つき
+    const sx = down ? -2.3 : 2.3, sy = down ? 7.6 : -7.6, xp = y => 50 - 12 * (y - 12) / 40, f1 = v => v.toFixed(1);
+    const fw = (a, b, col) => '<path d="M6 ' + a + 'H' + f1(xp(a)) + 'L' + f1(xp(b)) + ' ' + b + 'H6Z" fill="' + col + '"/>';
+    const hw = (a, b, col) => '<path d="M' + f1(xp(a) + sx) + ' ' + f1(a + sy) + 'H96V' + f1(b + sy) + 'H' + f1(xp(b) + sx) + 'Z" fill="' + col + '"/>';
+    const ay = down ? [20, 38] : [42, 24];
+    return '<svg viewBox="0 0 96 56" aria-hidden="true">' + fw(12, 52, '#cfe6ff') + fw(22, 29, '#86aed3') + fw(36, 43, '#86aed3') +
+      hw(12, 52, '#ffc27a') + hw(22, 29, '#d9893a') + hw(36, 43, '#d9893a') + '<path d="M50 12L38 52" stroke="#d62f2f" stroke-width="2.5"/>' +
+      '<path d="M78 ' + ay[0] + 'V' + ay[1] + '" stroke="#4a2200" stroke-width="4" stroke-linecap="round"/><path d="M78 ' + (ay[1] + (down ? 8 : -8)) + 'L71 ' + ay[1] + 'H85Z" fill="#4a2200"/></svg>';
+  };
+  // ある条件の所だけをうすく塗った絵（上盤・下盤の色、光らせる地層の組）。test(地層, x, y)
+  const maskPic = (evs, w, h, s, test, rgba) => {
+    const pw = Math.max(1, Math.round(w)), ph = Math.max(1, Math.round(h)), c = document.createElement('canvas'); c.width = pw; c.height = ph;
+    const x = c.getContext('2d'), img = x.createImageData(pw, ph), d = img.data;
+    for (let j = 0; j < ph; j++) for (let i = 0; i < pw; i++) {
+      const u = (i + .5) * w / pw / s, v = 58 - (j + .5) * h / ph / s, k = K.at(evs, evs.length, 1, u, v);
+      if (k >= 0 && test(evs[k], u, v)) { const o = (j * pw + i) * 4; d[o] = rgba[0]; d[o + 1] = rgba[1]; d[o + 2] = rgba[2]; d[o + 3] = rgba[3]; }
+    }
+    x.putImageData(img, 0, 0); return c;
+  };
+  SCENE.cliff = () => {
+    const evs = q.evs, N = evs.length, ex = evs[N - 1], isF = q.type !== 'fold', base = evs.slice(0, N - 1), ex0 = { s: ex.s, amp: ex.amp };
+    const crack = K.prep([Object.assign({ t: 'fault' }, q.crack, { s: 0 })])[0], bend = Object.assign({}, q.fold, { t: 'fold', amp: 0 });
+    const trF = base.concat([crack]), trB = base.concat([bend]);
+    let amt = 0, drag = null, made = '', diff = false, same = false, named = false, cU = 1, force = 0, amtW = NaN;   // amtW：前の絵のときの amt（動いている間は、色をぬらず速くかく）
+    let step = q.tg === 1 ? 1 : q.tg === 2 ? 2 : 0;   // 1・2：いっしょに　3：名前をえらぶ
+    const tried = [], ansI = q.ans > 0 ? 1 : 0, wantB = q.type === 'normal' ? 0 : 1;   // 力のボタン：0 おす・1 引っぱる／いっしょに①：0 下がった・1 上がった
+    const geo = () => {
+      const lab = 30, gap = 22;
+      const s1 = Math.min((W - 20) / 100, (H - 2 * lab - gap - 16) / (58 * 1.82)), s2 = Math.min(s1 * .82, (W - 100) / 100);
+      const w1 = 100 * s1, h1 = 58 * s1, w2 = 100 * s2, h2 = 58 * s2, y0 = Math.max(2, (H - (2 * lab + gap + h1 + h2)) / 2);
+      return { s1, w1, h1, x1: (W - w1) / 2, y1: y0 + lab, s2, w2, h2, x2: (W - w2) / 2, y2: y0 + lab + h1 + gap + lab };
     };
-    const fault = () => q.kind === 'fold' ? (amt > 0 ? pullEvs[N - 1] : null) : ex;
-    const inBox = (x, y) => { const G = geo(); return x > G.x - 10 && x < G.x + G.w + 10 && y > G.y - 10 && y < G.y + G.h + 10; };
-    // つくる問い（fmake・fold）：まちがえたら、平らにもどしてもう1回。2回目は、アプリが正しい向きに動かして見せる
-    const commit = async sign => {
-      done = busy = true; const gg = gen, a0 = amt;
-      sfx('rumble'); shake = 9;
-      await play(520, u => { amt = a0 + (sign - a0) * springy(u); }); if (gg !== gen) return;
-      amt = sign; made = q.kind === 'fold' ? (sign < 0 ? 'fold' : 'normal') : sign > 0 ? 'normal' : 'reverse';
-      const ok = sign === wantF;
-      await wait(250); if (gg !== gen) return;
-      if (ok) { got(); return; }
-      if (retry('おしい！' + (sign > 0 ? '引っぱると、正断層になる' : 'おすと、逆断層になる'))) {
-        await wait(450); if (gg !== gen) return;
-        const a1 = amt; await play(360, u => { amt = a1 * (1 - easeOut(u)); }); if (gg !== gen) return;
-        amt = 0; made = ''; done = busy = false; kick(); return;
-      }
-      await wait(300); if (gg !== gen) return;
-      const a2 = amt; sfx('rumble'); shake = 6;
-      await play(650, u => { amt = a2 + (wantF - a2) * easeIO(u); }); if (gg !== gen) return;
-      amt = wantF; made = q.kind === 'fold' ? 'fold' : q.want;
-      await wait(200); if (gg !== gen) return;
-      judge(false);
+    // ためす地層：引っぱると割れ目でずれる（しゅう曲の崖でも、引っぱると割れる）。断層の崖は、おしても割れ目でずれる。しゅう曲の崖は、おすと曲がる
+    const trial = () => {
+      if (amt > 0 || (isF && amt < 0)) { crack.s = amt * q.crack.s; bend.amp = 0; return trF; }
+      if (amt < 0) { bend.amp = -amt * q.fold.amp; crack.s = 0; return trB; }
+      crack.s = 0; bend.amp = 0; return isF ? trF : trB;
     };
-    // 読む問い・力：時間をもどして平らにし、かけた力でもう一度ずらす。ちがう力なら、ちがう断層ができてから、正しいほうへ
-    const readForce = async sign => {
-      done = busy = true; const gg = gen, ok = sign === wantF;
-      await autoRun(async () => {
-        sfx('swish'); await play(560, u => { amt = 1 - easeIO(u); }); if (gg !== gen) return;
-        await wait(150); if (gg !== gen) return;
-        const target = sign * Math.sign(fs); force = sign; sfx('rumble'); shake = 7;
-        await play(650, u => { amt = target * springy(u); }); if (gg !== gen) return;
-        amt = target; made = sign > 0 ? 'normal' : 'reverse';
-        if (!ok) {
-          await wait(600); if (gg !== gen) return;
-          force = wantF; sfx('rumble'); shake = 5; made = '';
-          await play(700, u => { amt = target + (1 - target) * easeIO(u); }); if (gg !== gen) return;
-          amt = 1; made = q.type;
-        }
-      });
-      if (gg !== gen) return;
-      if (ok) bigSton(W / 2, geo().y + geo().h * .3);
-      judge(ok);
+    const cliffE = () => { if (isF) ex.s = ex0.s * cU; else ex.amp = ex0.amp * cU; return evs; };
+    const hwOn = () => isF && (q.lvl < 1 || hintN >= 1 || step === 1 || step === 2 || diff || same);
+    const P = (x, y, s, ux, uy) => [x + ux * s, y + (58 - uy) * s];
+    const blockAt = (E, x, y, w, h, s, key, quick) => {
+      g.fillStyle = 'rgba(225,240,255,.18)'; rr(x, y, w, h, 10); g.fill();
+      g.drawImage(quick ? secPic(E, E.length, 1, w, h, s, 58, 1) : cached(key, () => secPic(E, E.length, 1, w, h, s, 58)), x, y, w, h);
     };
-    // 読む問い・名前：はんこをおす → 平らな地層から、その断層ができるところ（力の矢印つき）
-    const readName = async (k, x, y) => {
-      if (done || busy) return; done = busy = true; touched = true; endCoach(); const gg = gen, ok = k === q.type;
-      const G = geo(); stamped = { k, x: clamp(x, G.x + 40, G.x + G.w - 40), y: clamp(y, G.y + 26, G.y + G.h - 26) };
-      for (const t of stamps) t.live = false;
-      sfx('stamp'); shake = 3;
-      await wait(420); if (gg !== gen) return;
-      await autoRun(async () => {
-        await play(450, u => { amt = 1 - easeIO(u); }); if (gg !== gen) return;
-        force = wantF; sfx('rumble'); shake = 6;
-        await play(750, u => { amt = springy(u); }); if (gg !== gen) return;
-        amt = 1; made = q.type;
-      });
-      if (gg !== gen) return;
-      judge(ok);
+    const tintAt = (E, f, x, y, w, h, s, key) => {
+      g.drawImage(cached(key + 'h', () => maskPic(E, w, h, s, (e, u, v) => K.hanging(f, u, v), [255, 140, 30, 100])), x, y, w, h);
+      g.drawImage(cached(key + 'f', () => maskPic(E, w, h, s, (e, u, v) => !K.hanging(f, u, v), [90, 180, 255, 70])), x, y, w, h);
     };
-    const D = stampQ ? dragger(() => stamps, (x, y) => inBox(x, y) ? 0 : -1, t => readName(t.k, t.x, t.y), null, t => { const G = geo(); readName(t.k, G.x + G.w / 2, G.y + G.h / 2); }) : null;
-    const arrows = (show, k, col) => {
-      const G = geo(), cy = G.y + G.h * .55, len = 24 * k + 6;
-      g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 6; g.lineCap = 'round';
+    const faultLine = (f, x, y, s) => {
+      const a = (f.y - .5) / -f.dy, b = (f.y - 57.5) / -f.dy, A = P(x, y, s, f.x + f.dx * a, f.y + f.dy * a), B = P(x, y, s, f.x + f.dx * b, f.y + f.dy * b);
+      const sl = Math.abs(f.s) > .3;
+      g.setLineDash(sl ? [] : [6, 5]); g.strokeStyle = sl ? '#c0392b' : 'rgba(255,255,255,.9)'; g.lineWidth = sl ? 3 : 2;
+      g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); g.setLineDash([]);
+    };
+    const hwLabels = (f, x, y, s, both) => {   // 上盤・下盤の札（上盤は、ずれたあとの地表より下に）
+      const hx = f.dir > 0 ? 86 : 14, fx = f.dir > 0 ? 14 : 86, topH = Math.min(48, 48 + f.s * f.dy);
+      const p = P(x, y, s, hx, topH / 2 + 3);
+      txt('上盤', p[0], p[1], { size: 15, plate: '#ff9b2e', col: '#3a1d00' });
+      if (both) { const p2 = P(x, y, s, fx, 27); txt('下盤', p2[0], p2[1], { size: 15, plate: '#9fd6ff', col: '#0b2a55' }); }
+    };
+    const slipArrow = (f, x, y, s, sv, t) => {   // 上盤がずれた向き（断層面にそって）
+      const sg = sv > 0 ? 1 : -1, yy = 30, lam = (f.y - yy) / -f.dy, cx = f.x + f.dx * lam + f.nx * 7, cy = yy + f.ny * 7;
+      const A = P(x, y, s, cx - f.dx * sg * 6, cy - f.dy * sg * 6), B = P(x, y, s, cx + f.dx * sg * 6, cy + f.dy * sg * 6), an = Math.atan2(B[1] - A[1], B[0] - A[0]);
+      const k = reducedMo() ? 1 : .75 + .25 * Math.sin(t / 240);
+      g.save(); g.globalAlpha = k; g.strokeStyle = '#ffe27a'; g.fillStyle = '#ffe27a'; g.lineWidth = 5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0] - Math.cos(an) * 8, B[1] - Math.sin(an) * 8); g.stroke();
+      g.beginPath(); g.moveTo(B[0] + Math.cos(an) * 4, B[1] + Math.sin(an) * 4); g.lineTo(B[0] - Math.cos(an - .5) * 13, B[1] - Math.sin(an - .5) * 13); g.lineTo(B[0] - Math.cos(an + .5) * 13, B[1] - Math.sin(an + .5) * 13); g.closePath(); g.fill();
+      g.restore();
+    };
+    const hand = (x, y, sd) => {   // 手（sd：-1 左の手で指は右向き・1 右の手で指は左向き）
+      g.save(); g.translate(x, y); g.scale(-sd, 1); g.fillStyle = '#ffd9b0'; g.strokeStyle = '#7a4a2a'; g.lineWidth = 2;
+      rr(-13, -14, 18, 28, 7); g.fill(); g.stroke();
+      for (let k = 0; k < 4; k++) { rr(3, -13 + k * 6.6, 11, 6, 3); g.fill(); g.stroke(); }
+      g.beginPath(); g.ellipse(-3, -15, 4, 7, -.6, 0, 7); g.fill(); g.stroke(); g.restore();
+    };
+    const arrowsAt = (G, y, show, k, col) => {   // 力の矢印（手の上）。show：1 引っぱる（外向き）・-1 おす（内向き）
+      g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 5; g.lineCap = 'round';
       for (const sd of [-1, 1]) {
-        const x0 = sd < 0 ? G.x - 6 : G.x + G.w + 6, dir = show > 0 ? sd : -sd, xa = x0 + (show > 0 ? 0 : sd * len), xb = xa + dir * len;
-        g.beginPath(); g.moveTo(xa, cy); g.lineTo(xb - dir * 6, cy); g.stroke();
-        g.beginPath(); g.moveTo(xb + dir * 4, cy); g.lineTo(xb - dir * 10, cy - 10); g.lineTo(xb - dir * 10, cy + 10); g.closePath(); g.fill();
+        const xe = sd < 0 ? G.x2 - 4 : G.x2 + G.w2 + 4, len = 16 + 18 * k, xa = show > 0 ? xe : xe + sd * len, xb = show > 0 ? xe + sd * len : xe, d = show > 0 ? sd : -sd;
+        g.beginPath(); g.moveTo(xa, y); g.lineTo(xb - d * 6, y); g.stroke();
+        g.beginPath(); g.moveTo(xb + d * 3, y); g.lineTo(xb - d * 9, y - 8); g.lineTo(xb - d * 9, y + 8); g.closePath(); g.fill();
       }
       g.lineCap = 'butt';
     };
-    return {
-      idle: !stampQ,
-      coachId: () => stampQ ? 'stamp' : 'push',
+    // 下の段：いっしょに①は上盤の絵の2択、ふだんは力のボタン、名前の問いは名前の2択（絵つき）
+    const redock = () => {
+      const want = step === 1 ? wantB : step === 3 ? q.nameAns : ansI;
+      const it = step === 1 ? [[faultSvg(true), '下がった'], [faultSvg(false), '上がった']] : step === 3 ? [[faultSvg(true), '正断層'], [faultSvg(false), '逆断層']] : [[forceSvg(true), 'おす'], [forceSvg(false), '引っぱる']];
+      dockSet('<div class="chisoCh pic">' + it.map((x, i) => '<button data-ch="' + i + '"' + (hintN >= 3 && i === want ? ' class="hint"' : '') + (step === 2 && tried.includes(i) ? ' disabled' : '') + '>' + x[0] + '<span>' + x[1] + '</span></button>').join('') + '</div>');
+    };
+    const flashNg = i => { const b = dock.querySelector('button[data-ch="' + i + '"]'); if (b) { b.classList.add('ng'); setTimeout(() => b.classList.remove('ng'), 600); } };
+    // 崖の上盤を、平らからずらして見せる
+    const slide = async () => { const gg = gen; cU = 0; await wait(300); if (gg !== gen) return; sfx('rumble'); shake = 3; await play(1100, u => { cU = easeIO(u); }); if (gg !== gen) return; cU = 1; };
+    const reset = async gg => { const a0 = amt; sfx('swish'); await play(380, u => { amt = a0 * (1 - easeOut(u)); }); if (gg !== gen) return false; amt = 0; made = ''; diff = false; force = 0; return true; };
+    const toStep2 = () => { step = 2; q.tg = 2; hintN = 0; askTip = ''; setAsk(); redock(); renderHint(); kick(); setTimeout(() => { if (sc === S && step === 2) startCoach(true); }, 400); };
+    const match = async gg => {
+      same = true; diff = false; sfx('kachi');
+      const G = geo(); bigSton(G.x2 + G.w2 / 2, G.y2 + G.h2 * .3);
+      if (q.tg && !st.t.includes('tgcliff')) { st.t.push('tgcliff'); saveSt(); }   // いっしょには1回だけ（つぎからは自分で）
+      if (q.askName) {   // 名前は、形がそろってから
+        await wait(700); if (gg !== gen) return;
+        step = 3; q.step = 'name'; hintN = 0; askTip = ''; setAsk(); redock(); busy = false; renderHint(); kick(); return;
+      }
+      named = true; await wait(450); if (gg !== gen) return;
+      got();
+    };
+    const apply = async sign => {
+      if (busy || same || step === 1 || step === 3) return;
+      busy = true; touched = true; endCoach(); const gg = gen, a0 = amt, i = sign > 0 ? 1 : 0;
+      force = sign; sfx('rumble'); shake = 7;
+      await play(Math.abs(a0) > .3 ? 420 : 760, u => { amt = a0 + (sign - a0) * springy(u); }); if (gg !== gen) return;
+      amt = sign; made = sign > 0 ? 'normal' : isF ? 'reverse' : 'fold';
+      await wait(250); if (gg !== gen) return;
+      if (sign === q.ans) { match(gg); return; }
+      diff = true; sfx('un'); kick();
+      if (step === 2) {   // いっしょに：ためしたちがう力は、まちがいに数えない。そのボタンは押せなくして、もう一つへ
+        tried.push(i); tipAsk('ちがう形になった。もう一つの力もためそう');
+        await wait(1500); if (gg !== gen) return;
+        if (!(await reset(gg))) return; redock(); busy = false; kick(); return;
+      }
+      if (retry('おしい！上の崖と、ちがう形になった')) {
+        await wait(1700); if (gg !== gen) return;
+        if (!(await reset(gg))) return; busy = false; kick(); return;
+      }
+      await wait(1300); if (gg !== gen) return;
+      await autoRun(async () => {
+        if (!(await reset(gg))) return;
+        force = q.ans; sfx('rumble'); shake = 6;
+        await play(760, u => { amt = q.ans * springy(u); }); if (gg !== gen) return;
+        amt = q.ans; made = q.ans > 0 ? 'normal' : isF ? 'reverse' : 'fold'; same = true;
+      });
+      if (gg !== gen) return;
+      named = true; judge(false);
+    };
+    const S = {
+      idle: true,
+      live: () => step === 1 || diff || (hintN >= 1 && !same),
+      coachId: () => step === 1 || step === 3 ? null : 'cliff',
+      dock: redock,
+      pick: async i => {
+        if (busy || (same && step !== 3)) return;
+        touched = true; endCoach(); const gg = gen;
+        if (step === 1) {
+          if (i === wantB) { sfx('kachi'); markChoice(i, wantB); busy = true; await wait(450); if (gg !== gen) return; busy = false; toStep2(); return; }
+          if (retry('おしい！だいだい色の側を、となりとくらべよう')) { flashNg(i); slide(); return; }
+          markChoice(i, wantB); busy = true; await wait(900); if (gg !== gen) return; busy = false; toStep2(); return;
+        }
+        if (step === 3) {
+          if (named) return;
+          if (i === q.nameAns) { markChoice(i, i); named = true; sfx('kachi'); busy = true; await wait(350); if (gg !== gen) return; got(); return; }
+          if (retry('おしい！上盤の動きを、もう一度見よう')) { flashNg(i); return; }
+          markChoice(i, q.nameAns); named = true; busy = true; await wait(500); if (gg !== gen) return; judge(false); return;
+        }
+        if (step === 2 && tried.includes(i)) return;
+        apply(i ? 1 : -1);
+      },
       down(x, y) {
-        if (done || busy) return false;
-        if (stampQ) return D.down(x, y);
-        drag = { x0: x, side: x < W / 2 ? -1 : 1, a0: amt }; return true;
+        if (busy || same || step === 1 || step === 3) return false;
+        const G = geo(); if (!(x > G.x2 - 50 && x < G.x2 + G.w2 + 50 && y > G.y2 - 24 && y < G.y2 + G.h2 + 24)) return false;
+        drag = { x0: x, side: x < G.x2 + G.w2 / 2 ? -1 : 1, a0: amt }; touched = true; endCoach(); return true;
       },
-      move(x, y) {
-        if (stampQ) { D.move(x, y); return; }
+      move(x) {
         if (!drag) return;
-        const v = clamp((read ? 0 : drag.a0) + (x - drag.x0) * drag.side / Math.max(70, W * .22), -1, 1);
-        if (read) { if (Math.round(v * 8) !== Math.round(force * 8)) sfx('tick'); force = v; return; }
-        if (Math.round(v * 8) !== Math.round(amt * 8)) sfx('tick'); amt = v;
+        const v = clamp(drag.a0 + (x - drag.x0) * drag.side / Math.max(70, W * .22), -1, 1);
+        if (step === 2 && Math.abs(v) > .05 && tried.includes(v > 0 ? 1 : 0)) return;   // いっしょに：ためした力には、もう動かない
+        if (Math.round(v * 8) !== Math.round(amt * 8)) sfx('tick');
+        amt = v; force = Math.abs(v) > .05 ? Math.sign(v) : 0;
       },
-      up(x, y) {
-        if (stampQ) { D.up(x, y); return; }
+      up() {
         if (!drag) return; drag = null;
-        if (read) { if (Math.abs(force) >= .4) readForce(force > 0 ? 1 : -1); else { const f0 = force; play(220, u => { force = f0 * (1 - u); }); } return; }
-        if (Math.abs(amt) >= .4) commit(amt > 0 ? 1 : -1); else { const a0 = amt; play(260, u => { amt = a0 * (1 - easeOut(u)); }); }
+        if (Math.abs(amt) >= .4) apply(amt > 0 ? 1 : -1); else { const a0 = amt; play(260, u => { amt = a0 * (1 - easeOut(u)); }).then(() => { if (!busy) force = 0; kick(); }); }
       },
       draw(t) {
-        const G = geo(), moving = !!drag || anims.length > 0;
-        g.fillStyle = 'rgba(225,240,255,.18)'; rr(G.x, G.y, G.w, G.h, 10); g.fill();
-        const E2 = evsNow();
-        const pic = moving ? secPic(E2, N, 1, G.w, G.h, G.s, 58, 1) : cached('blk' + amt.toFixed(3), () => secPic(E2, N, 1, G.w, G.h, G.s, 58));
-        g.drawImage(pic, G.x, G.y, G.w, G.h);
-        const f = fault();
-        if (f && (q.kind !== 'fold' || amt > 0)) {   // the fault plane
-          const a = (f.y - 1) / -f.dy, b = (f.y - 50) / -f.dy;
-          const ax = G.x + (f.x + f.dx * a) * G.s, ay = G.y + (58 - (f.y + f.dy * a)) * G.s, bx = G.x + (f.x + f.dx * b) * G.s, by = G.y + (58 - (f.y + f.dy * b)) * G.s;
-          const slipped = Math.abs(f.s) > .3;
-          g.setLineDash(slipped ? [] : [6, 5]); g.strokeStyle = slipped ? '#c0392b' : 'rgba(255,255,255,.9)'; g.lineWidth = slipped ? 3 : 2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.setLineDash([]);
-          if ((q.label || hintN >= 1) && q.kind !== 'fold') {   // the hanging wall: the side the plane goes down to (ヒントを出したら、いつも見せる)
-            const yy = 30, lam = (f.y - yy) / -f.dy, px = f.x + f.dx * lam + f.dir * 16 + f.s * f.dx;   // it moves with the block
-            const ly = G.y + (58 - yy - f.s * f.dy) * G.s;
-            txt('上盤', G.x + px * G.s, ly, { size: 14, plate: 'rgba(255,255,255,.9)', col: '#c0392b' });
-            if (read && hintN >= 2 && !done) {   // ヒントの2段め：上盤がずれた向き
-              const ux = G.x + px * G.s, uy = ly + (q.type === 'normal' ? 18 : -18);
-              g.save(); g.strokeStyle = '#ffb02e'; g.fillStyle = '#ffb02e'; g.lineWidth = 4; g.beginPath(); g.moveTo(ux, ly + (q.type === 'normal' ? 10 : -10)); g.lineTo(ux, uy + (q.type === 'normal' ? 10 : -10)); g.stroke();
-              const d = q.type === 'normal' ? 1 : -1; g.beginPath(); g.moveTo(ux, uy + 18 * d); g.lineTo(ux - 7, uy + 8 * d); g.lineTo(ux + 7, uy + 8 * d); g.closePath(); g.fill(); g.restore();
-            }
-          }
-        }
-        // the arrows of the force
-        const show = read ? (drag ? (Math.abs(force) > .05 ? Math.sign(force) : 0) : (done ? force : 0)) : (Math.abs(amt) > .05 ? Math.sign(amt) : 0);
-        if (show) {
-          const k = read ? (drag ? Math.min(1, Math.abs(force) * 1.6) : 1) : Math.min(1, Math.abs(amt) * 1.6);
-          arrows(show, k, '#ff5a5a');
-          txt(show > 0 ? '引っぱる' : 'おす', W / 2, G.y + 12, { size: 14, plate: '#ff5a5a', col: '#fff' });
-        } else if (!done && !stampQ) {   // a hint: the block can be moved to the side
-          if (hintN >= 3) arrows(wantF, 1, 'rgba(255,176,46,' + (.45 + .55 * hintA(t)).toFixed(2) + ')');   // ヒントの3段め：正しい力の向きを光らせる
-          else {
-            const cy = G.y + G.h * .55, k = touched || reducedMo() ? .9 : .55 + .45 * Math.sin(t / 360);
-            g.strokeStyle = 'rgba(255,226,122,' + k + ')'; g.fillStyle = 'rgba(255,226,122,' + k + ')'; g.lineWidth = 3;
-            for (const sd of [-1, 1]) {
-              const x0 = sd < 0 ? G.x - 15 : G.x + G.w + 15;
-              g.beginPath(); g.moveTo(x0 - 9, cy); g.lineTo(x0 + 9, cy); g.stroke();
-              for (const d of [-1, 1]) { g.beginPath(); g.moveTo(x0 + d * 13, cy); g.lineTo(x0 + d * 6, cy - 5); g.lineTo(x0 + d * 6, cy + 5); g.closePath(); g.fill(); }
-            }
-          }
-        }
-        if (made) txt(made === 'fold' ? 'しゅう曲' : STN[made], W / 2, G.y + G.h - 14, { size: 18, plate: '#ffe27a', col: '#5a3a00' });
-        // はんこ（名前の問い）
-        const stampAt = (x, y, k, a, s2) => {
-          g.save(); g.translate(x, y); g.rotate(a); g.scale(s2, s2);
-          g.fillStyle = 'rgba(255,255,255,.95)'; rr(-38, -18, 76, 36, 9); g.fill(); g.lineWidth = 3; g.strokeStyle = '#d62f2f'; g.stroke();
-          txt(STN[k], 0, 1, { size: 16, col: '#d62f2f', edge: 'rgba(0,0,0,0)', sw: 0 }); g.restore();
-        };
-        if (stampQ) {
-          for (const tk of stamps) if (tk.live) {
-            placeToks([tk]);
-            if (!tk.drag && !done) glow(tk.x, tk.y, 30, t);
-            if (!done && hintN >= 3 && tk.k === q.type && !tk.drag) hintRing(tk.x, tk.y, 32, t);
-            stampAt(tk.x, tk.y, tk.k, 0, tk.drag ? 1.1 : 1);
-          }
-          if (stamped) { g.save(); g.globalAlpha = .9; stampAt(stamped.x, stamped.y, stamped.k, -.12, 1); g.restore(); }
-          if (!done) txt('おす所', G.x + G.w / 2, G.y - 10, { size: 14, col: (D.hover === 0 ? '#ffe27a' : '#d9deea') });
-        }
+        const G = geo(), moving = !!drag || amt !== amtW; amtW = amt;
+        // 上：なぞの崖
+        txt('なぞの崖', G.x1 + 6, G.y1 - 16, { size: 16, al: 'left', plate: '#ffe27a', col: '#5a3a00' });
+        const CE = cliffE(), cq = cU < 1;
+        blockAt(CE, G.x1, G.y1, G.w1, G.h1, G.s1, 'cl', cq);
+        if (hwOn() && !cq) tintAt(CE, ex, G.x1, G.y1, G.w1, G.h1, G.s1, 'cl');
+        if (isF) { faultLine(ex, G.x1, G.y1, G.s1); if (hwOn()) hwLabels(ex, G.x1, G.y1, G.s1, true); }
+        if (isF && !same && (cq || step === 1 || hintN >= 2 || diff)) slipArrow(ex, G.x1, G.y1, G.s1, ex0.s, t);
+        const cSay = isF ? (q.type === 'normal' ? '上盤が下がっている' : '上盤が上がっている') : '波のように曲がっている';
+        if (same && named) txt(K.CNAME[q.type], G.x1 + G.w1 / 2, G.y1 + G.h1 - 16, { size: 18, plate: '#ffe27a', col: '#5a3a00' });
+        else if (diff || (hintN >= 2 && !same && step !== 1)) txt(cSay, G.x1 + G.w1 / 2, G.y1 + G.h1 - 15, { size: 15, plate: '#ffe27a', col: '#5a3a00' });
+        if (diff || same) { const k = reducedMo() ? 1 : .6 + .4 * Math.sin(t / 200); g.save(); g.globalAlpha = k; g.lineWidth = 4; g.strokeStyle = same ? '#9be38f' : '#ffb02e'; rr(G.x1 - 3, G.y1 - 3, G.w1 + 6, G.h1 + 6, 12); g.stroke(); rr(G.x2 - 3, G.y2 - 3, G.w2 + 6, G.h2 + 6, 12); g.stroke(); g.restore(); }
+        // 下：ためす地層（いっしょに①のあいだは、うすく）
+        txt('ためす地層', G.x2 + 6, G.y2 - 16, { size: 15, al: 'left', col: '#d9e4ff' });
+        g.save(); if (step === 1) g.globalAlpha = .4;
+        const TE = trial();
+        blockAt(TE, G.x2, G.y2, G.w2, G.h2, G.s2, 'tr' + amt.toFixed(3), moving);
+        if (isF && hwOn() && !moving) tintAt(TE, crack, G.x2, G.y2, G.w2, G.h2, G.s2, 'tr' + amt.toFixed(3));
+        if (isF || amt > .02) faultLine(crack, G.x2, G.y2, G.s2);
+        if (isF && hwOn() && step !== 1) hwLabels(crack, G.x2, G.y2, G.s2, false);
+        if ((diff || same) && Math.abs(crack.s) > .3) slipArrow(crack, G.x2, G.y2, G.s2, crack.s, t);
+        if (same) txt('同じ形！', G.x2 + G.w2 / 2, G.y2 + G.h2 - 15, { size: 16, plate: '#9be38f', col: '#123a10' });
+        else if (diff) txt(isF ? (made === 'normal' ? '上盤が下がった' : '上盤が上がった') : (made === 'fold' ? '曲がった' : 'ずれて割れた'), G.x2 + G.w2 / 2, G.y2 + G.h2 - 15, { size: 15, plate: '#ff9a9a', col: '#3a0d0d' });
+        // 手と力の矢印
+        const hy = G.y2 + G.h2 * .55, ak = Math.min(1, Math.abs(amt) * 1.4), off = force < 0 ? 6 - 9 * ak : force > 0 ? 6 + 9 * ak : 6;
+        hand(G.x2 - 16 - off, hy, -1); hand(G.x2 + G.w2 + 16 + off, hy, 1);
+        if (force) { arrowsAt(G, hy - 30, force, ak, '#ff5a5a'); txt(force > 0 ? '引っぱる' : 'おす', G.x2 + G.w2 - 6, G.y2 - 16, { size: 15, al: 'right', plate: '#ff5a5a', col: '#fff' }); }
+        else if (!same && step !== 1 && hintN >= 3) arrowsAt(G, hy - 30, q.ans, 1, 'rgba(255,176,46,' + (.45 + .55 * hintA(t)).toFixed(2) + ')');
+        g.restore();
       },
-      hint: n => n === 2 ? THINK2(q) : HINT3,
+      hint: n2 => { if (n2 === 2 && isF && step !== 3) slide(); redock(); return n2 === 2 ? THINK2(q) : HINT3; },
       coach() {
-        const G = geo(), y = G.y + G.h * .55, x = G.x + G.w * .3;
-        if (stampQ) { const a = [stamps[0].x, stamps[0].y], b = [stamps[1].x, stamps[1].y], mid = [(a[0] + b[0]) / 2, a[1] + 26], c = [G.x + G.w / 2, G.y + G.h / 2]; return { word: 'つまんで、おす', kf: tapEach([a, b], mid, c), arrow: [mid[0], mid[1], c[0], c[1] - 16] }; }
-        return { word: '横に動かす', kf: [[0, x + 30, y + 50, 0], [400, x, y, 0], [560, x, y, 1], [1200, x - 46, y, 1], [2000, x + 46, y, 1], [2500, x, y, 1], [2650, x, y, 0], [2900, x, y, 0]], arrow: [G.x + 16, y + 34, G.x + G.w - 16, y + 34, true] };
+        const b0 = dock.querySelector('button[data-ch="0"]'), b1 = dock.querySelector('button[data-ch="1"]'); if (!b0 || !b1) return null;
+        const r = cv.getBoundingClientRect(), Pp = el => { const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
+        const a = Pp(b0), b = Pp(b1), G = geo(), c = [G.x2 + G.w2 / 2, G.y2 + G.h2 / 2], mid = [(a[0] + b[0]) / 2, a[1] - 46];
+        return { word: 'ボタンで力をかける', up: true, kf: tapEach([a, b], mid, c), arrow: [mid[0], mid[1], c[0], c[1] + 24] };
       },
-      hits: () => { const G = geo(); return { box: [G.x, G.y, G.w, G.h], want: wantF, stamps: stamps.map(t => [t.x, t.y]), stampWant: q.type === 'normal' ? 0 : 1, stampQ, made }; }
+      hits: () => {
+        const G = geo(), r = cv.getBoundingClientRect(), Pp = el => { if (!el) return null; const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
+        return { cliff: [G.x1, G.y1, G.w1, G.h1], box: [G.x2, G.y2, G.w2, G.h2], btn: [0, 1].map(i => Pp(dock.querySelector('button[data-ch="' + i + '"]'))), tg: step === 1 || step === 2 ? step : 0, step, wantB, ansI, nameAns: q.nameAns, askName: q.askName, type: q.type, made, diff, same, tried: tried.slice() };
+      }
     };
+    if (isF && (step === 1 || q.lvl < 1)) slide();
+    return S;
   };
-  SCENE.fmake = SCENE.block; SCENE.fread = SCENE.block; SCENE.fold = SCENE.block;
 
   /* ---------- the sheet: choose a stage / the result of a round ---------- */
   const sheet = $c('chisoSh'), sheetIn = $c('chisoShIn');
