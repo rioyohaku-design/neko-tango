@@ -1925,6 +1925,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .jtrQi{width:34px;height:34px;border-radius:50%;background:#ffcf3f;color:#18213a;display:grid;place-items:center;font-size:21px;font-weight:900;line-height:1}
 .jtrCh button:disabled{opacity:.35}
 .jtrCh button.jtrNo{animation:jtrShake .35s}
+.jtrCh button.jtrAns{border-color:#ffd84a;box-shadow:0 0 0 3px #ffd84a,0 0 14px rgba(255,216,74,.85);animation:jtrAnsGlow .9s ease-in-out infinite alternate}
 .jtrGhost{position:fixed;z-index:60;pointer-events:none;min-width:84px;min-height:50px;border-radius:12px;background:#fffdf7;color:#18213a;border:3px solid #18213a;font-weight:900;font-size:17px;display:grid;place-items:center;padding:0 8px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:translate(-50%,-60%) rotate(-4deg)}
 .jtrMsg{flex:none;min-height:20px;margin:6px 2px max(10px,env(safe-area-inset-bottom));font-size:13px;font-weight:700;line-height:1.4;color:rgba(255,255,255,.92)}
 .jtrSheet{position:absolute;inset:52px 0 0 0;z-index:2;border-radius:16px 16px 0 0;background:rgba(10,20,60,.55);display:flex;align-items:flex-end;justify-content:center;padding:8px 0 max(10px,env(safe-area-inset-bottom))}
@@ -1989,13 +1990,15 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @keyframes jtrPop{from{transform:scale(.4)}to{transform:none}}
 @keyframes jtrTick{from{transform:translateX(-50%) scale(1.12)}to{transform:translateX(-50%)}}
 @keyframes jtrBeat{from{transform:translateY(-50%) scale(1)}to{transform:translateY(-50%) scale(1.12)}}
+@keyframes jtrAnsGlow{from{box-shadow:0 0 0 3px #ffd84a,0 0 6px rgba(255,216,74,.5)}to{box-shadow:0 0 0 3px #ffd84a,0 0 18px rgba(255,216,74,.95)}}
 @keyframes jtrShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes jtrSlide{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 @keyframes jtrStar{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
 @keyframes jtrGlow{from{box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 3px rgba(255,207,63,.55)}to{box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 6px rgba(255,207,63,.95)}}
 @media (max-height:620px){.jtrCard{min-height:52px;padding:5px 10px;margin:6px 0 6px}.jtrCard b{font-size:16px}.jtrCard small{font-size:12px}.jtrGo,.jtrStep,.jtrCh button{min-height:50px}.jtrMap{height:22px;margin:2px 0 5px}.jtrBar{min-height:46px}}
+@media (max-height:480px){.jtrCard small{font-size:11px;line-height:1.35}}   /* 高さ460：いちばん長い説明（遣唐使）でも下のボタンが画面に入るように */
 @media (prefers-color-scheme:dark){.jtrStage{background:#0e1846}.jtrCard.jtrOk{background:#1f4a33;color:#e8f7ec}.jtrCard.jtrOk small{color:#bfe8cc}.jtrCard.jtrNg{background:#4a3f1c;color:#f3f0e6}.jtrCard.jtrNg small{color:#e6dcc0}.jtrLearn{background:#4a3f1c;color:#f3f0e6}.jtrLearn b{color:#ffcf3f}.jtrStars s{color:#5d6884}}
-@media (prefers-reduced-motion:reduce){.jtrCombo.jtrPopped,.jtrSign.jtrTick,.jtrCh button.jtrNo,.jtrCard.jtrIn2,.jtrStars i{animation:none}.jtrRew .jtrFx,.jtrFfw .jtrFx{animation:none}.jtrPop{transition:none}.jtrCh.jtrGlow button:not(:disabled){animation:none;box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 5px rgba(255,207,63,.95)}}
+@media (prefers-reduced-motion:reduce){.jtrCh button.jtrAns,.jtrCombo.jtrPopped,.jtrSign.jtrTick,.jtrCh button.jtrNo,.jtrCard.jtrIn2,.jtrStars i{animation:none}.jtrRew .jtrFx,.jtrFfw .jtrFx{animation:none}.jtrPop{transition:none}.jtrCh.jtrGlow button:not(:disabled){animation:none;box-shadow:0 3px 0 rgba(0,0,0,.3),0 0 0 5px rgba(255,207,63,.95)}}
 </style>
 <style id="shashinCss">
 /* ---------- ねこ写真館 (場合の数): its own full-screen layer, ids and classes start with "shk" ---------- */
@@ -6034,6 +6037,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   { id: 29, d: '12/12', t: 'ねこ銭湯がやさしくなった', s: '段階1は、長さか太さの片方だけを変える注文から始まるよ。ためした電熱線は表にブロックで残るよ。温度の問いは、はじめは「いっしょに」一歩ずつ。同じ段階を2回やると、つぎの段階もひらくよ。' },
   { id: 30, d: '12/12', t: '地層ストン：つぶを動かして積もらせよう', s: '問いが上に大きく出るよ。つぶを枠へ動かすと、海の底に地層が積もるよ。積む問題は、1つ予想すると一気にストンと積もるよ。' },
   { id: 31, d: '12/12', t: '鏡でピカッ：鏡を指で動かして猫を見つけよう', s: '鏡のはしを指でつかんで回したり、ます目に運んだりできるよ。光が猫に当たると、暗い部屋にかくれた猫がぱっと明るくなるよ。' },
+  { id: 32, d: '12/12', t: 'タイムトラベル：まちがえても最後まで行けばクリア', s: 'まちがいが少ないと★がふえるよ。同じ段階を2回やると、つぎの段階もひらくよ。まちがえたあとは、画面のどこをタップしても次へ進むよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -16712,6 +16716,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiState =
    初めてのときだけ、半透明の指で動かし方を約3秒見せる（動きを減らす設定では矢印と一言）。「初めて」は今の記録から決める（記録には何も足さない）。
    悩ませる（12-12の3版）：段階1の札は4枚、全部となりの時代から。まだつないでいない時代の景色は霧で隠し、まちがえたら次の時代だけ晴らす。
    景色にも同じ絵がある乗客は、答えるまで絵を伏せる。中国の線の「そのころ日本は」は、もう一度乗ってきたときの手助けにする。
+   まちがえても止めない（12-12の4版）：段階は落とさず、最後まで来ればいつも「クリア！」（★はまちがいの数）。★2か、2回最後まで来ると次がひらく。
+   1問でまちがいに数えるのは1回まで（段階1は2回まちがえたらアプリが進める。もう一度乗ってきた乗客のまちがいは数えない）。まちがえたあとは0.8秒で答えの駅へ、どこをタップしても次へ。
    ids, classes and keyframes start with "jtr". */
 /* 時代の駅（日本）。y0・y1 は、中国の線をならべるためだけに使う（画面には出さない）。
    区切りの年に説が分かれるもの（鎌倉の始まりなど）は、画面に年を出さない。 */
@@ -16895,6 +16901,7 @@ const STAGES = [
   { n: '近現代の年', d: '年の線で、できごとの年ぴったりにとめよう', mode: 'yr', learn: '1941年は太平洋戦争の始まり、1945年は終わり。1923年は関東大震災、1936年は二・二六事件' },
   { n: 'ごちゃまぜ', d: '時代・中国の線・年の線が、まざって出るよ', mode: 'mix', learn: '時代の順番、決め手、中国の国、年を、つなげて考えられたね' }
 ];
+const ARRIVE_MS = 1100, MISS_NEXT_MS = 3000;   // 段階1で駅に着いてから次の問いまで／まちがえた説明から次の乗客まで（どこをタップしても先へ）
 const clearMiss = n => n === 1 ? 5 : 3;   // まちがいこの回数までならクリア（0回で★3）。段階1は札が4枚で1問に3回まちがえることもあるので5回
 const Y0 = 1850, Y1 = 2020;   // 年の線のはじめと終わり
 
@@ -16919,9 +16926,12 @@ const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 const load = () => {
   let o = {};
   try { const x = JSON.parse(localStorage.getItem(SKEY)); if (isObj(x)) o = x; } catch (e) {}
-  const st = { v: 1, open: clamp(Math.floor(+o.open || 1), 1, STAGES.length), best: {}, got: {} };
+  const st = { v: 1, open: clamp(Math.floor(+o.open || 1), 1, STAGES.length), best: {}, got: {}, fin: {} };
   if (isObj(o.best)) for (const k in o.best) { const b = o.best[k]; if (isObj(b) && +k >= 1 && +k <= STAGES.length) st.best[k] = { s: clamp(Math.floor(+b.s || 0), 0, 3), t: Math.max(0, +b.t || 0) }; }
   if (isObj(o.got)) for (const k in o.got) if (byId[k]) st.got[k] = 1;
+  // fin：段階を最後まで来た回数（4版で足した欄。2回で次の段階もひらく）。前の版で記録のある段階は「1回来た」と数える
+  if (isObj(o.fin)) for (const k in o.fin) if (+k >= 1 && +k <= STAGES.length && String(Math.floor(+k)) === k) { const f = Math.floor(+o.fin[k] || 0); if (f > 0) st.fin[k] = Math.min(f, 9999); }
+  for (const k in st.best) if (!st.fin[k]) st.fin[k] = 1;
   return st;
 };
 let st = load();
@@ -17703,7 +17713,7 @@ const setCard = (icon, title, sub, cls) => {
   card.className = 'jtrCard' + (cls ? ' ' + cls : '');
   $('jtrCi').innerHTML = icon || '';
   $('jtrCn').textContent = title; $('jtrCs').textContent = sub || '';
-  $('jtrCc').textContent = stage === 1 ? Math.min(placed, 16) + '/16' : (done + 1 > total ? total : done + 1) + '/' + total;
+  $('jtrCc').textContent = 'のこり' + (stage === 1 ? Math.max(0, ERAS.length - placed) + '駅' : (queue.length + (phase === 'play' ? 1 : 0)) + '人');   // まちがいの数は出さない
 };
 const msg = s => { $('jtrMsg').textContent = s || ''; };
 const comboEl = () => $('jtrCombo');
@@ -17716,7 +17726,7 @@ const renderDan = () => { $('jtrDan').innerHTML = '段階' + stage + '<small>' +
 
 const start = n => {
   stage = clamp(n, 1, Math.min(st.open, STAGES.length));
-  phase = 'idle'; clearTimeout(explainTimer); travel = null; stopHint(); setAim('');
+  phase = 'idle'; clearTimeout(explainTimer); clearTimeout(arriveTimer); travel = null; stopHint(); setAim('');
   closeSheet();
   untouched = true; fogX = null; fogLift = false;
   misses = 0; combo = 0; maxCombo = 0; done = 0; requeued = new Set(); newGot = []; yrFlags = []; parts.length = 0;
@@ -17740,12 +17750,13 @@ const start = n => {
   kick();
 };
 const nextPassenger = first => {
-  clearTimeout(explainTimer);
+  clearTimeout(explainTimer); actAt = performance.now();
   if (!queue.length) { finish(); return; }
   cur = queue.shift();
   tries = 0;
   const go = () => {
     const it = cur.it, hid = hideIc(it), again = requeued.has(it.id);   // again：まちがえて、もう一度乗ってきた
+    cur.again = again;
     curIcon = iconCanvas(hid ? 'q:' : it.ic);
     phase = 'play';
     helpOn = again && cur.m === 'cn' && !!it.jh;
@@ -17772,7 +17783,7 @@ const nextPassenger = first => {
 };
 const correct = () => {
   const it = cur.it, tg = target(cur);
-  phase = 'explain';
+  phase = 'explain'; explainAt = performance.now();
   done++;
   if (tries === 0) { combo++; maxCombo = Math.max(maxCombo, combo); }
   renderCombo();
@@ -17782,14 +17793,16 @@ const correct = () => {
   if (!st.got[it.id]) { st.got[it.id] = 1; newGot.push(it.id); save(); }
   if (cur.m === 'yr') yrFlags.push({ y: it.y, ok: tries === 0 });
   if ([3, 5, 8, 12].includes(combo) && tries === 0) { sfx('combo'); catPop(combo >= 8 ? 'すごすぎる！' : combo >= 5 ? 'すごい！' : 'その調子！'); }
+  else if (cur.again) catPop('こんどはピタリ！');   // もう一度乗ってきた乗客を当てたら、猫が少しほめる
+  // 見出しは前の版と同じ「せいかい！」（長くすると、幅320・高さ460で下のボタンが画面の外に出る）。ほめる言葉は猫と下の行に出す
   setCard(iconHTML(it.ic), 'せいかい！' + tg.label, it.n + '：' + it.k, 'jtrOk');
-  msg('');
+  msg(cur.again ? 'こんどはピタリ！' : '');
   renderGo();
   explainTimer = setTimeout(() => { if (phase === 'explain' && !sheetOpen()) nextPassenger(); }, 2600);
 };
 const miss = s => {
-  const it = cur.it, tg = target(cur);
-  phase = 'travel'; misses++; combo = 0; tries++; renderCombo();
+  const it = cur.it, tg = target(cur), again = !!cur.again;
+  phase = 'travel'; if (!again) misses++; combo = 0; tries++; renderCombo();   // もう一度乗ってきた乗客のまちがいは数えない
   if (!requeued.has(it.id)) { requeued.add(it.id); queue.push({ it, m: cur.m }); total++; }
   const back = tg.x < s.x;
   const stepGap = mode === 'yr' ? Math.abs(it.y - s.y) : Math.abs(stList.findIndex(x => x.key === tg.key) - stList.indexOf(s));
@@ -17798,26 +17811,27 @@ const miss = s => {
   setTimeout(() => sfx(back ? 'rew' : 'ffw'), 160);
   $('jtrFx').textContent = back ? '⏪もっと昔へ' : '⏩もっと先へ';
   stageEl.classList.add(back ? 'jtrRew' : 'jtrFfw');
-  setCard(iconHTML(it.ic), (near ? 'おしい！' : '') + (back ? 'もっと昔へもどるよ' : 'もっと先へ進むよ'), fullLabel(s) + 'ではなかった。', 'jtrNg');
+  setCard(iconHTML(it.ic), (near ? 'おしい！' : '') + (back ? 'もっと昔へもどるよ' : 'もっと先へ進むよ'), 'こたえの駅へ行くよ。', 'jtrNg');
   renderGo();
   travelTo(tg.x, {
-    fx: true, ease: easeIO, dur: clamp(Math.abs(tg.x - cam) / 1400, 0.7, 2.0) * 1000,
+    fx: true, ease: easeIO, dur: clamp(Math.abs(tg.x - cam) / 2600, 0.45, 0.8) * 1000,   // 待たせない：答えの駅へは0.8秒まで
     done: () => {
       sfx('arrive');
-      phase = 'explain';
+      phase = 'explain'; explainAt = performance.now();
       const diff = mode === 'yr' ? Math.abs(it.y - s.y) : 0;
-      const pre = mode === 'yr' ? s.y + '年より' + diff + '年' + (back ? '前' : 'あと') + '。' : '';
-      setCard(iconHTML(it.ic), (near ? 'おしい！' : '') + 'こたえは' + tg.label, pre + it.n + '：' + it.k, 'jtrNg');
+      // 説明は短く1行。くわしい説明は、当てたとき（もう一度乗ってきたとき）に出る
+      setCard(iconHTML(it.ic), (near ? 'おしい！' : '') + 'こたえは' + tg.label, mode === 'yr' ? s.y + '年より' + diff + '年' + (back ? '前' : 'あと') + '。つぎはいけるよ' : 'つぎはいけるよ！', 'jtrNg');
       if (cur.m === 'yr') yrFlags.push({ y: it.y, ok: false });
       if (cur.m === 'cn' && it.jh) helpOn = true;   // 説明として、そのころの日本の時代を黄色で見せる
-      msg('この乗客は、あとでもう一度乗ってくるよ。');
+      msg(again ? '' : 'この乗客は、あとでもう一度乗ってくるよ。');
       renderGo();
+      explainTimer = setTimeout(() => { if (phase === 'explain' && !sheetOpen()) nextPassenger(); }, MISS_NEXT_MS);
     }
   });
 };
 const onGo = () => {
-  ac();
-  if (phase === 'explain') { sfx('pick'); nextPassenger(); return; }
+  ac(); actAt = performance.now();
+  if (phase === 'explain') { if (performance.now() - explainAt < EXPLAIN_MIN_MS) return; sfx('pick'); nextPassenger(); return; }
   if (phase !== 'play' || drag) return;
   const s = nearest(travel ? travel.to : cam);
   if (travel) { travel = null; cam = s.x; }
@@ -17828,7 +17842,9 @@ const onGo = () => {
 };
 
 /* ---------- stage 1: build the line in order ---------- */
-let placed = 1, chDrag = null;
+let placed = 1, chDrag = null, chMissQ = 0, arriveTimer = 0;   // chMissQ：いまの問いでまちがえた回数
+let actAt = 0, doneAt = 0, explainAt = 0;   // 押してすぐのタップ（同じ指）で先へ飛ばないための時刻／終わりの画面を出した時刻／説明を出した時刻
+const TAP_GUARD_MS = 350, SHEET_GUARD_MS = 700, EXPLAIN_MIN_MS = 600;   // 説明（こたえ）は、出てから0.6秒は次へ進めない（続けてのタップで見ないまま飛ばさない）
 const askNext = () => {
   if (placed >= ERAS.length) { finish(); return; }
   phase = 'choose';
@@ -17838,7 +17854,7 @@ const askNext = () => {
   const cand = [ans];
   for (const i of [ans - 1, ans + 1, ans + 2, ans - 2, ans + 3, ans - 3]) if (cand.length < 4 && i >= 0 && i < ERAS.length) cand.push(i);
   const list = shuffle(cand);
-  fogLift = false;
+  fogLift = false; chMissQ = 0; clearTimeout(arriveTimer); actAt = performance.now();
   $('jtrCh').innerHTML = list.map(i => '<button type="button" data-era="' + i + '"' + (ERAS[i].n.length > 3 ? ' class="jtrLong"' : '') + '>' + esc(ERAS[i].n) + '<small>時代</small></button>').join('');
   setCard('🚉', 'つぎの駅は？', 'つぎの時代の札を、線路へ引っぱろう', reduced() ? '' : 'jtrIn2');
   msg('タップでもいいよ。');
@@ -17848,7 +17864,7 @@ const askNext = () => {
 };
 const choose = (i, btn) => {
   if (phase !== 'choose') return;
-  ac();
+  ac(); actAt = performance.now();
   untouched = false; $('jtrCh').classList.remove('jtrGlow');
   const ans = placed;
   if (i === ans) {
@@ -17859,23 +17875,36 @@ const choose = (i, btn) => {
     sfx('whistle');
     lastNear = null;
     travelTo(eraX(ans), {
-      dur: 900, ease: easeIO,
+      dur: 700, ease: easeIO,
       done: () => {
         sfx('ok', combo); stampPop(ERAS[ans].n, '#d23a3a'); burst(vw / 2, trackY - 40, 18);
         if ([3, 5, 8, 12].includes(combo)) { sfx('combo'); catPop(combo >= 8 ? 'すごすぎる！' : combo >= 5 ? 'すごい！' : 'その調子！'); }
         setCard('🚉', ERAS[ans].n + '時代の駅に着いた！', ERAS[ans].k, 'jtrOk');
         phase = 'arrived';
-        setTimeout(() => { if (stage === 1 && phase === 'arrived' && !sheetOpen()) askNext(); }, 1400);
+        clearTimeout(arriveTimer);
+        arriveTimer = setTimeout(() => { if (stage === 1 && phase === 'arrived' && !sheetOpen()) askNext(); }, ARRIVE_MS);
       }
     });
     $('jtrCh').querySelectorAll('button').forEach(b => { b.disabled = true; });
   } else {
-    misses++; combo = 0; renderCombo(); sfx('miss');
-    if (btn) { btn.disabled = true; btn.classList.remove('jtrNo'); void btn.offsetWidth; btn.classList.add('jtrNo'); }
+    chMissQ++;
+    if (chMissQ === 1) misses++;   // 1問でまちがいに数えるのは1回まで
+    combo = 0; renderCombo(); sfx('miss');
+    if (btn) btn.disabled = true;   // ゆらさない。押した札をうすくするだけ
     $('jtrCh').querySelectorAll('button').forEach(b => { b.dataset.tried = '1'; });
+    if (chMissQ >= 2) {   // 2回まちがえたら、アプリが正しい札を光らせて進める（3回目は選ばせない）
+      const ok = $('jtrCh').querySelector('button[data-era="' + ans + '"]');
+      $('jtrCh').querySelectorAll('button').forEach(b => { if (b !== ok) b.disabled = true; });
+      if (ok) ok.classList.add('jtrAns');
+      setCard('🚉', 'こたえは' + ERAS[ans].n + '時代', 'つぎはいけるよ！', 'jtrNg');
+      msg('');
+      clearTimeout(explainTimer);
+      explainTimer = setTimeout(() => { if (stage === 1 && phase === 'choose' && placed === ans) choose(ans, ok); }, reduced() ? 500 : 900);
+      return;
+    }
     const later = i > ans;
-    if (i === ans - 1) setCard('🚉', '⏪' + ERAS[i].n + '時代は、いまいる駅', 'そのすぐ次の時代は？', 'jtrNg');
-    else setCard('🚉', (later ? '⏩' : '⏪') + ERAS[i].n + '時代は、' + (later ? 'もっと先の駅' : 'もう通りすぎた駅'), 'いまは' + ERAS[ans - 1].n + '時代。そのすぐ次の時代は？', 'jtrNg');
+    if (i === ans - 1) setCard('🚉', '⏪' + ERAS[i].n + '時代は、いまいる駅', 'おしい！そのすぐ次の時代は？', 'jtrNg');
+    else setCard('🚉', (later ? '⏩' : '⏪') + ERAS[i].n + '時代は、' + (later ? 'もっと先の駅' : 'もう通りすぎた駅'), 'おしい！いまは' + ERAS[ans - 1].n + '時代。そのすぐ次は？', 'jtrNg');
     if (!fogLift) { fogLift = true; msg('霧が少し晴れたよ。右の景色が、つぎの時代のヒント。'); }
   }
 };
@@ -17903,32 +17932,46 @@ const chUp = e => {
 };
 const chCancel = () => { if (chDrag && chDrag.ghost) chDrag.ghost.remove(); chDrag = null; if (stageEl) stageEl.classList.remove('jtrDrop'); };
 
+/* ---------- どこをタップしても先へ（ボタン・地図・シートの上はそれぞれのまま） ---------- */
+const tapOn = e => {
+  if (!root || sheetOpen() || e.target.closest('button, .jtrMap, .jtrSheet, .jtrCh')) return;
+  if (performance.now() - actAt < TAP_GUARD_MS) return;   // 札やボタンを押した同じタップでは飛ばさない
+  if (phase === 'explain') { if (performance.now() - explainAt >= EXPLAIN_MIN_MS) { sfx('pick'); nextPassenger(); } }
+  else if (phase === 'travel' && travel) travel.t0 = performance.now() - travel.dur;   // 動きを飛ばして、すぐ着く
+  else if (phase === 'arrived' && stage === 1) askNext();
+  else if (phase === 'choose' && chMissQ >= 2) { const ok = $('jtrCh').querySelector('button[data-era="' + placed + '"]'); choose(placed, ok); }
+};
+
 /* ---------- the end of a game ---------- */
 const finish = () => {
-  phase = 'done'; clearTimeout(explainTimer);
+  phase = 'done'; clearTimeout(explainTimer); clearTimeout(arriveTimer); doneAt = performance.now();
   const t = Math.round(elapsed() * 10) / 10;
-  const lim = clearMiss(stage), clear = misses <= lim, stars = misses === 0 ? 3 : clear ? 2 : 1;
+  // 段階は落とさない。最後まで来れば、いつも「クリア！」。★はまちがいの数（0回で★3、lim回まで★2、それより多いと★1）。best.s の意味は前の版と同じ
+  const lim = clearMiss(stage), good = misses <= lim, stars = misses === 0 ? 3 : good ? 2 : 1;
   const prev = st.best[stage];
   let rec = false;
-  if (!prev || stars > prev.s || (stars === prev.s && clear && (!prev.t || t < prev.t))) { st.best[stage] = { s: stars, t: clear ? t : (prev ? prev.t : 0) }; rec = true; }
-  let opened = false;
-  if (clear && stage < STAGES.length && st.open < stage + 1) { st.open = stage + 1; opened = true; }
+  if (!prev || stars > prev.s || (stars === prev.s && good && (!prev.t || t < prev.t))) { st.best[stage] = { s: stars, t: good ? t : (prev ? prev.t : 0) }; rec = true; }
+  st.fin[stage] = Math.min(9999, (st.fin[stage] || 0) + 1);
+  let opened = false, byTwo = false;   // 次の段階は、★2以上か、同じ段階を2回最後まで来たらひらく
+  if (stage < STAGES.length && st.open < stage + 1 && (good || st.fin[stage] >= 2)) { st.open = stage + 1; opened = true; byTwo = !good; }
   save();
-  sfx(clear ? 'clear' : 'miss');
-  if (clear) { burst(vw / 2, vh * 0.3, 60); catPop(stars === 3 ? 'かんぺき！' : 'クリア！'); }
+  sfx('clear');
+  burst(vw / 2, vh * 0.3, 60); catPop(stars === 3 ? 'かんぺき！' : 'クリア！');
+  const nextOpen = stage < STAGES.length && st.open >= stage + 1;
   const S = STAGES[stage - 1];
   const starHTML = [1, 2, 3].map(i => i <= stars ? '<i style="animation-delay:' + (i * 0.18) + 's">★</i>' : '<s>★</s>').join('');
   const gotList = newGot.map(id => byId[id]).filter(Boolean);
-  showSheet('<h3>' + (clear ? 'クリア！' : 'もう少し！') + '</h3>' +
+  showSheet('<h3>クリア！</h3>' +
     '<div class="jtrStars" aria-label="星' + stars + 'つ">' + starHTML + '</div>' +
     '<div class="jtrStat"><span><b>' + t.toFixed(1) + '秒</b>かかった時間</span><span><b>' + misses + '回</b>まちがい</span><span><b>' + maxCombo + '</b>さいだいれんぞく</span></div>' +
     '<p class="jtrLearn"><b>おぼえたこと</b><br>' + esc(S.learn) + '</p>' +
-    (opened ? '<p class="jtrLead">段階' + (stage + 1) + '「' + esc(STAGES[stage].n) + '」がひらいたよ！</p>' : '') +
-    (!clear ? '<p>まちがい' + lim + '回まででクリア。もう一度やると、まちがえた乗客がまた乗ってくるよ。</p>' : '') +
+    (opened ? '<p class="jtrLead">' + (byTwo ? '2回最後まで来たので、' : '') + '段階' + (stage + 1) + '「' + esc(STAGES[stage].n) + '」がひらいたよ！</p>' : '') +
+    (!nextOpen && stage < STAGES.length ? '<p>★2つ（まちがい' + lim + '回まで）か、もう1回最後まで来ると、段階' + (stage + 1) + 'がひらくよ。</p>' : '') +
     (gotList.length ? '<p>スタンプ帳に' + gotList.length + 'こ入ったよ：' + gotList.slice(0, 6).map(x => esc(x.n)).join('・') + (gotList.length > 6 ? 'など' : '') + '</p>' : '') +
-    (rec && clear ? '<p>この段階の、いちばんよい記録になったよ。</p>' : '') +
-    '<div class="jtrBtns"><button type="button" class="jtrB jtrSub" data-act="again">もう1回</button>' +
-    (clear && stage < STAGES.length ? '<button type="button" class="jtrB" data-act="next">段階' + (stage + 1) + 'へ</button>' : '<button type="button" class="jtrB" data-act="list">段階をえらぶ</button>') + '</div>' +
+    (rec && good ? '<p>この段階の、いちばんよい記録になったよ。</p>' : '') +
+    '<div class="jtrBtns">' + (nextOpen ? '<button type="button" class="jtrB jtrSub" data-act="again">もう1回</button><button type="button" class="jtrB" data-act="next">段階' + (stage + 1) + 'へ</button>' :
+      stage < STAGES.length ? '<button type="button" class="jtrB jtrSub" data-act="list">段階をえらぶ</button><button type="button" class="jtrB" data-act="again">もう1回</button>' :
+        '<button type="button" class="jtrB jtrSub" data-act="again">もう1回</button><button type="button" class="jtrB" data-act="list">段階をえらぶ</button>') + '</div>' +
     '<div class="jtrBtns"><button type="button" class="jtrB jtrSub" data-act="book">スタンプ帳を見る</button></div>');
   lastResultHTML = $('jtrBox').innerHTML;
 };
@@ -17939,8 +17982,8 @@ const showSheet = html => { $('jtrSheet').classList.remove('jtrShort'); $('jtrBo
 const closeSheet = () => { $('jtrSheet').hidden = true; if (phase === 'arrived') askNext(); };
 const stageRows = () => STAGES.map((S, i) => {
   const n = i + 1, lock = n > st.open, b = st.best[n];
-  const right = lock ? '🔒' : b && b.s >= 2 ? '★'.repeat(b.s) + '<small>' + b.t.toFixed(1) + '秒</small>' : b ? '★<small>まだクリアしていない</small>' : '<small>まだ</small>';
-  return '<button type="button" class="jtrRow' + (n === stage ? ' jtrCur' : '') + '" data-stage="' + n + '"' + (lock ? ' disabled' : '') + '><b>' + n + '</b><span><b>' + esc(S.n) + '</b><small>' + esc(lock ? '前の段階をクリアするとひらくよ' : S.d) + '</small></span><em>' + right + '</em></button>';
+  const right = lock ? '🔒' : b && b.s >= 2 ? '★'.repeat(b.s) + '<small>' + b.t.toFixed(1) + '秒</small>' : b ? '★<small>' + (st.fin[n] || 1) + '回やった</small>' : '<small>まだ</small>';
+  return '<button type="button" class="jtrRow' + (n === stage ? ' jtrCur' : '') + '" data-stage="' + n + '"' + (lock ? ' disabled' : '') + '><b>' + n + '</b><span><b>' + esc(S.n) + '</b><small>' + esc(lock ? '前の段階で★2つか、2回最後まで来るとひらくよ' : S.d) + '</small></span><em>' + right + '</em></button>';
 }).join('');
 const gotCount = () => ITEMS.filter(x => st.got[x.id]).length;
 const firstTime = () => st.open <= 1 && !Object.keys(st.best).length && !gotCount();
@@ -17957,7 +18000,7 @@ const showStart = () => {
   showSheet('<h3><em aria-hidden="true">🚂</em>ねこのタイムトラベル</h3>' +
     '<p class="jtrLead">乗客を、正しい時代の駅でおろそう。ちがう駅だと、列車が正しい駅まで巻きもどるよ。</p>' +
     stageRows() +
-    '<p>まちがい3回まで（段階1は5回まで）でクリア。クリアすると次の段階がひらくよ。</p>' +
+    '<p>最後まで来ればクリア。まちがいが少ないと★がふえるよ。★2つか、2回最後まで来ると、次の段階がひらくよ。</p>' +
     '<div class="jtrBtns"><button type="button" class="jtrB jtrSub" data-act="book">スタンプ帳（' + gotCount() + '/' + ITEMS.length + '）</button><button type="button" class="jtrB" data-act="go">スタート</button></div>');
 };
 const showList = () => {
@@ -17986,6 +18029,7 @@ const onSheet = e => {
   const row = t.closest('[data-stage]'); if (row && !row.disabled) { sfx('pick'); start(+row.dataset.stage); return; }
   const er = t.closest('[data-era-row]'); if (er) { const i = +er.dataset.eraRow; bookOpen = bookOpen === i ? -1 : i; const y = $('jtrBox').scrollTop; showBook(true); $('jtrBox').scrollTop = y; return; }
   const a = t.closest('[data-act]'); if (!a) return;
+  if (phase === 'done' && performance.now() - doneAt < SHEET_GUARD_MS && (a.dataset.act === 'again' || a.dataset.act === 'next' || a.dataset.act === 'list')) return;   // 連打で、出たばかりの終わりの画面のボタンを押さない
   const act = a.dataset.act; sfx('pick');
   if (act === 'go') start(Math.min(st.open, Math.max(1, firstUnclear())));
   else if (act === 'again') start(stage);
@@ -17997,7 +18041,7 @@ const onSheet = e => {
 };
 let lastResultHTML = '';
 const finishAgain = () => { if (lastResultHTML) showSheet(lastResultHTML); else showStart(); };
-const firstUnclear = () => { for (let n = 1; n <= STAGES.length; n++) { const b = st.best[n]; if (!b || b.s < 2) return n; } return STAGES.length; };
+const firstUnclear = () => { for (let n = 1; n <= STAGES.length; n++) { const b = st.best[n]; if ((!b || b.s < 2) && !((st.fin[n] || 0) >= 2)) return n; } return STAGES.length; };   // ★2か2回来た段階は、すんだと見る
 
 /* ---------- open / close ---------- */
 const renderMute = () => { const m = muted(); $('jtrMu').innerHTML = m ? SPK_OFF : SPK_ON; $('jtrMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
@@ -18032,6 +18076,7 @@ const build = () => {
   $('jtrDan').addEventListener('click', () => { sfx('pick'); showList(); });
   $('jtrBk').addEventListener('click', () => { sfx('pick'); openBook(); });
   $('jtrGo').addEventListener('click', onGo);
+  root.addEventListener('click', tapOn);
   $('jtrPv').addEventListener('click', () => stepBy(-1));
   $('jtrNx').addEventListener('click', () => stepBy(1));
   $('jtrSheet').addEventListener('click', onSheet);
@@ -18080,7 +18125,7 @@ const openGame = () => {
 };
 const closeGame = () => {
   if (!root) return;
-  clearTimeout(explainTimer); clearTimeout(popTimer);
+  clearTimeout(explainTimer); clearTimeout(arriveTimer); clearTimeout(popTimer);
   stopHint(); travel = null; drag = null; chCancel();
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
   lastT = 0; phase = 'idle';
@@ -18098,10 +18143,19 @@ window.__jidaiState = () => ({
   idx: stList.indexOf(nearest(travel ? travel.to : cam)), tidx: cur ? stList.findIndex(s => s.key === target(cur).key) : -1, travel: !!travel, drag: !!drag,
   hint: hint ? hint.kind + (hint.still ? '／矢印' : '／指') : null, glow: untouched, aim: !!root && !$('jtrAim').hidden ? aimText : '',
   fog: fogX == null ? null : hideFrom + (fogLift ? 1 : 0), qi: !!root && !!$('jtrCi').querySelector('.jtrQi'), ic: cur ? cur.it.ic : null, help: helpOn,
+  fin: Object.assign({}, st.fin), best: JSON.parse(JSON.stringify(st.best)), open2: st.open, card: !!root && $('jtrCn').textContent, cc: !!root && $('jtrCc').textContent, chMissQ,
   again: !!cur && requeued.has(cur.it.id), flagHid: phase === 'play' && !!cur && cur.m === 'yr' && yrFlags.some(f => f.y === cur.it.y), lim: clearMiss(stage)
 });
 window.__jidaiTarget = () => cur ? target(cur).x : null;
-(window.NekoPlay = window.NekoPlay || []).push({ id: 'jidai', title: 'ねこのタイムトラベル', sub: '時代の駅で乗客をおろそう', icon: '🚂', open: () => openGame() });
+const cleared = () => {   // ★2以上（まちがいが段階の回数まで）の段階の id。2回最後まで来てひらいただけの段階は返さない。読めないときは例外か null（払わない）
+  const raw = localStorage.getItem(SKEY);
+  if (raw == null) return [];
+  const o = JSON.parse(raw);
+  if (!isObj(o)) return null;
+  const best = isObj(o.best) ? o.best : {};
+  return ['1', '2', '3', '4', '5'].filter(k => isObj(best[k]) && Math.min(3, Math.max(0, Math.floor(+best[k].s || 0))) >= 2);
+};
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'jidai', title: 'ねこのタイムトラベル', sub: '時代の駅で乗客をおろそう', icon: '🚂', open: () => openGame(), cleared });
 })();
 </script>
 <script id="shashinJs">
