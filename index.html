@@ -2292,7 +2292,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (max-height:520px){.kawaBan{top:6px;left:6px;right:6px;max-height:calc(100% - 12px);padding:8px 12px}.kawaBan .kawaBk{font-size:12.5px}.kawaBan .kawaBt{font-size:18px}.kawaBan .kawaBs{font-size:13px;line-height:1.4;margin-top:4px}.kawaBan .kawaB{min-height:44px;margin-top:6px;font-size:16px}.kawaBan .kawaBar2{margin-top:5px}}
 @media (prefers-reduced-motion:reduce){.kawaBan,.kawaCombo.kawaPopped,.kawaQ.kawaPop{animation:none}}
 </style>
-<style id="sentoCss">
+<style id="sentoCss" data-v="2">
 /* ---------- ねこ銭湯: its own full-screen layer, ids and classes start with "snt" ---------- */
 .sntV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sntV[hidden]{display:none!important}
@@ -2313,6 +2313,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .sntDots i.p{background:#ffcf3f}
 .sntDots i.o{background:#9fd7ff}
 .sntDots i.c{box-shadow:0 0 0 2px #fff}
+.sntDots i.x{background:#e8604c}
 .sntStage{position:relative;flex:1 1 auto;min-height:150px;border-radius:18px;overflow:hidden;background:#cfe8f5}
 .sntStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .sntStage.shake{animation:sntShake .4s}
@@ -2358,6 +2359,9 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .sntAsk .cold{color:#a9dcff}
 .sntSub{margin:2px 0 0;font-size:13px;line-height:1.5;color:#dfe6ff}
 .sntSub b{color:#fff}
+.sntSub .ok{color:#9ff0bf;font-weight:900}
+/* what is the same in this experiment (電圧が同じ / 電流が同じ), in front of the question */
+.sntTag{display:inline-block;font-size:12px;font-weight:900;line-height:1.5;padding:0 7px;margin:0 6px 0 0;border-radius:8px;background:#ffe27a;color:#4a3300;vertical-align:2px}
 .sntCtl{flex:none;display:flex;flex-direction:column;gap:6px;padding:4px 0 0}
 .sntRow{display:flex;align-items:center;gap:6px}
 .sntRow>span{flex:none;width:58px;font-size:13px;font-weight:900;line-height:1.25;color:#dfe6ff}
@@ -2400,6 +2404,42 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .sntList button small{display:block;font-size:12px;color:var(--sub);font-weight:700}
 .sntList button .sntStars{margin-left:auto}
 .sntList button .sntStars svg{width:20px;height:20px}
+.sntUdeB{display:block;width:100%;text-align:left;border-radius:14px;background:var(--btn);color:#fff;padding:9px 12px;margin:0 0 10px;min-height:52px;box-shadow:0 3px 0 var(--deep)}
+.sntUdeB b{font-size:16px}
+.sntUdeB small{display:block;font-size:12px;font-weight:700;opacity:.92}
+/* うでだめし: one chip for each stage */
+.sntCard .sntUde{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sntUde span{display:inline-flex;align-items:center;gap:3px;border-radius:10px;padding:3px 8px;font-size:13px;font-weight:900;background:var(--rule);color:var(--ink)}
+.sntUde span b{font-size:15px}
+.sntUde span.g{background:#2fb36b;color:#fff}
+.sntPass{display:inline-block;border-radius:10px;padding:2px 9px;font-size:13px;font-weight:900;background:#2fb36b;color:#fff}
+/* the stage list on short screens: all seven and うでだめし without scrolling */
+@media (max-height:620px){.sntShIn{max-height:96%;padding-top:10px}.sntShTop{margin-bottom:6px}.sntList{gap:5px}.sntList button{min-height:46px;padding:5px 10px}.sntList button b{font-size:15px}.sntUdeB{min-height:44px;padding:6px 12px;margin-bottom:7px}}
+@media (max-height:500px){.sntShTop .sntIc{width:38px;height:38px}.sntList{gap:4px}.sntList button{min-height:40px;padding:3px 10px}.sntList button b{font-size:14px}.sntList button small{font-size:11px}.sntUdeB{min-height:40px;padding:4px 12px;margin-bottom:6px}.sntUdeB b{font-size:15px}}
+/* an order or ためしてみよう: the controls come right under the picture, the words under them */
+.sntIn.setm .sntCtl{order:1;padding:6px 0 0}
+.sntIn.setm .sntInfo{order:2}
+.sntIn.setm .sntDock{order:3}
+.sntRef{display:block;font-size:12px;color:#cfd9ff}
+/* the controls glow until the first touch; the one the app moves to the answer flashes */
+.sntCtl.hot .sntSeg{animation:sntGlow 1.5s ease-in-out infinite}
+.sntSeg.ans{animation:sntAns .6s ease-out}
+.sntStat .sntUdeP{margin-left:auto;min-height:30px;border-radius:15px;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:900;padding:0 10px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.sntStat .sntUdeP small{font-size:11px;font-weight:700;opacity:.85}
+.sntSw.small{flex:.7}
+@media (max-width:360px){.sntStat .sntUdeP{flex-direction:column;gap:0;line-height:1.1;padding:2px 10px}.sntStat .sntUdeP small{font-size:10px}}
+/* the finger demo (once) and, with less motion, the tip */
+.sntHand{position:absolute;left:0;top:0;width:40px;height:46px;z-index:20;pointer-events:none;transform-origin:19px 2px;opacity:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.sntHand[hidden]{display:none}
+.sntHand svg{width:100%;height:100%;display:block}
+.sntHand path{fill:#fff;stroke:#3d4352;stroke-width:2;stroke-linejoin:round}
+.sntTip{position:absolute;z-index:20;pointer-events:none;background:#fff;color:var(--btn);font-weight:900;font-size:14px;line-height:1.3;border-radius:12px;padding:6px 10px;box-shadow:0 3px 8px rgba(0,0,0,.3);white-space:nowrap}
+.sntTip[hidden]{display:none}
+.sntTip i{position:absolute;left:var(--ax,50%);bottom:-7px;margin-left:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:7px solid #fff}
+.sntDemoT{box-shadow:0 0 0 3px #ffe27a!important}
+@media (prefers-reduced-motion:reduce){.sntCtl.hot .sntSeg{animation:none;box-shadow:0 0 0 2px rgba(255,226,122,.9)}.sntSeg.ans{animation:none}}
+@keyframes sntGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,226,122,0)}50%{box-shadow:0 0 0 3px rgba(255,226,122,.85)}}
+@keyframes sntAns{0%{box-shadow:0 0 0 0 rgba(159,240,191,0)}30%{box-shadow:0 0 0 4px rgba(159,240,191,.95)}100%{box-shadow:0 0 0 0 rgba(159,240,191,0)}}
 @keyframes sntPop{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
 @keyframes sntShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes sntBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
@@ -2411,7 +2451,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @keyframes sntCardIn{from{transform:translateY(16px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-color-scheme:dark){.sntStage{background:#1b3550}.sntCh{background:#f3f0e6;color:#101b4d}.sntSeg button[aria-pressed=true]{color:#101b4d}.sntSeg .sntKnob{background:#f3f0e6}.sntB.main{background:#f3f0e6;color:#101b4d}.sntLv{background:#f3f0e6;color:#101b4d}}
 @media (max-height:620px){.sntInfo{min-height:52px}.sntHead{font-size:12px;line-height:1.45}.sntAsk{font-size:15px}.sntSub{font-size:12px}.sntSeg button{min-height:36px}.sntB{min-height:48px}.sntCh{min-height:40px;font-size:14px}.sntCh.long{font-size:12.5px}.sntStage{min-height:120px}}
-@media (max-height:500px){.sntV{padding-top:max(4px,env(safe-area-inset-top))}.sntBar{min-height:40px}.sntIc{width:40px;height:40px}.sntLv{min-height:40px}.sntStat{min-height:24px;margin:0 0 3px}.sntHead{font-size:11.5px;line-height:1.4}.sntSub{font-size:11.5px;line-height:1.4}.sntInfo{padding-top:4px;min-height:44px}.sntCh{min-height:36px;padding:4px 6px}.sntChs{gap:5px}.sntSeg button{min-height:34px}.sntB{min-height:44px}.sntDock{padding-top:6px}.sntStage{min-height:96px}.sntCard{padding:10px 12px}.sntCard p{font-size:13px}.sntCard .sntMemo{font-size:12.5px;line-height:1.45;padding:6px 9px}.sntCard .sntRes{margin:3px 0}.sntAsk{font-size:14px;line-height:1.35}.sntCard .sntPhoto{display:none}.sntCard h3{font-size:16px;margin-bottom:2px}.sntStars svg{width:22px;height:22px}.sntCard .sntNums{font-size:12px}.sntList button{min-height:46px;padding:6px 10px}.sntShTop{margin-bottom:4px}}
+@media (max-height:500px){.sntDock{padding-bottom:max(8px,env(safe-area-inset-bottom))}.sntDock .sntB.ghost:only-child{min-height:34px;font-size:14px;min-width:80px}.sntV{padding-top:max(4px,env(safe-area-inset-top))}.sntBar{min-height:40px}.sntIc{width:40px;height:40px}.sntLv{min-height:40px}.sntStat{min-height:24px;margin:0 0 3px}.sntHead{font-size:11px;line-height:1.33}.sntSub{font-size:11px;line-height:1.33}.sntInfo{padding-top:2px;min-height:44px}.sntCh{min-height:34px;padding:3px 6px}.sntChs{gap:4px}.sntSeg button{min-height:34px}.sntB{min-height:44px}.sntDock{padding-top:6px}.sntStage{min-height:96px}.sntCard{padding:10px 12px}.sntCard p{font-size:13px}.sntCard .sntMemo{font-size:12.5px;line-height:1.45;padding:6px 9px}.sntCard .sntRes{margin:3px 0}.sntAsk{font-size:14px;line-height:1.3}.sntCard .sntPhoto{display:none}.sntCard h3{font-size:16px;margin-bottom:2px}.sntStars svg{width:22px;height:22px}.sntCard .sntNums{font-size:12px}.sntList button{min-height:46px;padding:6px 10px}.sntShTop{margin-bottom:4px}}
 @media (max-width:360px){.sntCard{padding:12px}.sntCard h3{font-size:18px}.sntCard p{font-size:14px;line-height:1.5}.sntCard .sntMemo{font-size:13px;line-height:1.5;margin-top:6px}.sntCard .sntMemo b{font-size:13px}.sntStars svg{width:26px;height:26px}.sntCard .sntPhoto{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){.sntCat .sntCatC,.sntCat.wait .sntCatC,.sntCat.peek .sntCatC,.sntCat.hot .sntCatC,.sntCat.cold .sntCatC,.sntCat.yay .sntCatC{animation:none}.sntStage.shake{animation:none}.sntCb.pop{animation:none}.sntFx.on{animation:none;opacity:1}.sntCard{animation:none}.sntCat{transition:none}}
 </style>
@@ -5746,6 +5786,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     { id: 21, d: '12/12', t: 'あそぶ：びよーん実験室ができた', s: '「あそぶ」に、ばね・ふり子・浮力の実験ゲームが入ったよ。目もりを指で合わせて「つるす！」「ゆらす！」「しずめる！」。5つの段階があるよ。' },
   { id: 22, d: '12/12', t: 'あそぶ：鏡でピカッがふえた', s: '懐中電灯と鏡を指で動かして、光を的に当てよう。入射角と反射角は、鏡に垂直な線から測るよ。力だめしと5つの段階。' },
   { id: 23, d: '12/12', t: 'ためる目標にAMPTAKの1月のグッズ', s: '池袋のお店で1月に売る、AMPTAKxCOLORSの「カラフル・ポップシティ」のグッズを入れたよ。おさいふの「ためる目標」で「ほしい！」を押すと、目標にできるよ。' },
+  { id: 24, d: '12/12', t: 'ねこ銭湯：ためしてみようと新しい段階', s: '「ねこ銭湯」が、まず電熱線をさわって「ためしてみよう」から始まるようになったよ。注文は温度計のブロックで「あと何℃」が見える。電熱線を1本ずつ入れかえる段階と、直列でくらべる段階もふえた。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -19504,7 +19545,7 @@ if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
 }
 })();
 </script>
-<script id="sentoJs">
+<script id="sentoJs" data-v="2">
 {
 /* ---------- ねこ銭湯: the science (pure; test\test_core.js runs this same code in node) ----------
    One rule set for every stage (as the textbook puts it):
@@ -19577,6 +19618,8 @@ const SC = (() => {
     link: { lab: '電熱線のつなぎ方', v: ['ser', 'par'], t: v => v === 'ser' ? '直列' : '並列' },
     sw: { lab: '左には', v: [0, 1] },   // which of the two wires goes into the left tub (labels from the task)
     m: { lab: '水', v: [50, 100, 150, 200], t: v => v + 'g' },
+    mL: { lab: '左の水', v: [50, 100, 200], t: v => v + 'g' },
+    mR: { lab: '右の水', v: [50, 100, 200], t: v => v + 'g' },
     t: { lab: '時間', v: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], t: v => v + '分' }
   };
   const optsOf = (k, f) => (k.opts && k.opts[f]) || OPTS[f].v;
@@ -19584,7 +19627,7 @@ const SC = (() => {
   const expOf = (k, sel) => {
     const v = Object.assign({}, k.fix, sel || {});
     const wires = k.mode === 'two' ? (v.sw ? [k.pair[1], k.pair[0]] : [k.pair[0], k.pair[1]]) : [{ L: v.L, S: v.S }];
-    const tubs = wires.map(() => ({ m: v.m, T0: k.T0 }));
+    const tubs = wires.map((w, i) => ({ m: v.mL !== undefined ? (i ? v.mR : v.mL) : v.m, T0: k.T0 }));
     return { cfg: { wires, link: v.link || 'ser', n: v.n || 1, bm: v.bm || 'ser' }, r0: k.r0, I0: k.I0, t: v.t, tubs, v };
   };
   const allSel = k => {
@@ -19608,8 +19651,13 @@ const SC = (() => {
     { n: 4, t: '水の量と時間', p: '水の量と温める時間を変えよう。',
       memo: ['水の量と時間', '発熱量は時間に比例。同じ発熱量なら、上昇温度は水の量に反比例（水が半分なら2倍上がる）。'] },
     { n: 5, t: '実験レポート', p: '実験の結果を読んで、電流と温度をよそうしよう。答えたら、本当に実験して確かめるよ。',
-      memo: ['じゅんばんに考える', '長さ・太さ→電気抵抗→電流→発熱量→水の量→上昇温度。最後にはじめの温度を足す。直列の2本は、発熱量を電気抵抗の比で分ける。'] }
+      memo: ['じゅんばんに考える', '長さ・太さ→電気抵抗→電流→発熱量→水の量→上昇温度。最後にはじめの温度を足す。直列の2本は、発熱量を電気抵抗の比で分ける。'] },
+    { n: 6, t: '1本ずつ入れかえる', p: '乾電池・水の量・時間は同じまま。電熱線だけを1本ずつ入れかえて、上がった分をくらべよう。温度計には、はじめの温度と上がった分が色を分けて残るよ。',
+      memo: ['電圧が同じとき', '同じ乾電池に1本ずつつなぐと、どの電熱線にも同じ電圧がかかる。電気抵抗が大きいほど電流が小さく、上がる温度は電気抵抗に反比例。何℃になったかは「はじめの温度＋上がった分」。'] },
+    { n: 7, t: '直列でくらべる', p: '電熱線2本を直列につないで、2つの湯ぶねへ。どの電熱線でも同じなのは電流？電圧？先にえらんでから考えよう。',
+      memo: ['電流が同じとき', '直列はどの電熱線にも同じ電流が流れるので、上がる温度は電気抵抗に比例（2倍・3倍）。並列や1本ずつは電圧が同じなので反比例（2分の1・3分の1）。まず、どちらが同じかを見る。'] }
   ];
+  const ORDER = [1, 2, 3, 4, 6, 7, 5];
 
   // a "set" task: the kid moves the free controls until the bath is just right
   // o: { st, mode, fix, free, ans, opts?, pair?, names?, lo?, hi? } → adds T0, goal, ref
@@ -19625,14 +19673,17 @@ const SC = (() => {
   const refOne = (wire, n, t, m) => run({ cfg: { wires: [wire], n, bm: 'ser' }, r0: R0, I0, t, tubs: [{ m, T0: fr(0) }] }).up[0];
 
   // stage 1: one wire, 乾電池1個, 水100g, 3分 → 6 × 太さ ÷ 長さ (2, 3, 4, 9, 12, 18 are each one setting)
-  const s1set = ans => mkSet({ st: 1, fix: { n: 1, bm: 'ser', m: 100, t: 3, L: 10, S: 1 }, free: ['L', 'S'], ans, ref: '基準（10cm・0.1mm²）なら3分で6℃上がる' });
+  // refUp / refLab / refTxt: the yardstick drawn beside the thermometer as blocks (the picture only; the answer does not change)
+  const s1set = ans => mkSet({ st: 1, fix: { n: 1, bm: 'ser', m: 100, t: 3, L: 10, S: 1 }, free: ['L', 'S'], ans, ref: '基準（10cm・0.1mm²）なら3分で6℃上がる',
+    refUp: refOne(W10, 1, 3, 100), refLab: '基準', refTxt: 'ブロック1つ＝基準（10cm・0.1mm²）で上がる分' });
   const S1_SETS = [{ L: 10, S: 3 }, { L: 30, S: 1 }, { L: 10, S: 2 }, { L: 20, S: 3 }, { L: 30, S: 2 }, { L: 20, S: 1 }];
   // stage 2: 乾電池 (wire and time fixed unless L is free)
   const s2set = (fix, free, ans) => {
     const f = Object.assign({ m: 100, n: 1, bm: 'ser', S: 1 }, fix);
     const ref = free.indexOf('L') >= 0 ? '基準（10cm）に乾電池1個なら' + f.t + '分で' + tC(refOne(W10, 1, f.t, 100)) + '上がる'
       : '乾電池1個なら' + f.t + '分で' + tC(refOne({ L: f.L, S: f.S }, 1, f.t, 100)) + '上がる';
-    return mkSet({ st: 2, fix: f, free, ans, ref });
+    const refUp = free.indexOf('L') >= 0 ? refOne(W10, 1, f.t, 100) : refOne({ L: f.L, S: f.S }, 1, f.t, 100);
+    return mkSet({ st: 2, fix: f, free, ans, ref, refUp, refLab: '1個', refTxt: free.indexOf('L') >= 0 ? 'ブロック1つ＝10cmに乾電池1個で上がる分' : 'ブロック1つ＝乾電池1個で上がる分' });
   };
   // stage 3: two wires in two tubs
   const PAIRS = {
@@ -19650,7 +19701,8 @@ const SC = (() => {
   // stage 4: water and time (基準の電熱線)
   const s4set = (fix, free, ans, opts) => {
     const f = Object.assign({ L: 10, S: 1, n: 1, bm: 'ser' }, fix);
-    return mkSet({ st: 4, fix: f, free, ans, opts, ref: (f.n > 1 ? '乾電池' + f.n + '個を直列にして、' : '') + '水100gなら1分で' + tC(refOne(W10, f.n, 1, 100)) + '上がる' });
+    return mkSet({ st: 4, fix: f, free, ans, opts, ref: (f.n > 1 ? '乾電池' + f.n + '個を直列にして、' : '') + '水100gなら1分で' + tC(refOne(W10, f.n, 1, 100)) + '上がる',
+      refUp: refOne(W10, f.n, 1, 100), refLab: '1分', refTxt: 'ブロック1つ＝1分で上がる分（水100g）' });
   };
 
   // a "guess" task: pick one answer, then the experiment runs and shows it
@@ -19667,7 +19719,7 @@ const SC = (() => {
         : (f.k === 'L' && /倍/.test(t)) ? '長いと電気抵抗は大きい。でも電熱線1本では、電流が小さくなる分、発熱量はへるよ'
           : (f.k === 'S' && !/倍/.test(t)) ? '太いほど電流が流れやすい。電流が大きいほど発熱量は多いよ'
             : (f.k === 'L' ? '長さが' + f.to + '倍なら、電流は' + amt : '太さが' + f.to + '倍なら、電流は' + f.to + '倍') }));
-    return mkGuess({ st: 1, q: '乾電池1個・水100g・3分のまま。電熱線の' + what + '、上昇温度は？', choices,
+    return mkGuess({ st: 1, head: '乾電池1個・水100g・3分のまま', q: '電熱線の' + what + '、上昇温度は？', choices,
       show: [ex1(W10, 3, 100), ex1(w, 3, 100)], wires: [W10, w], showLab: ['10cm・0.1mm²', wname(w)],
       hint: f.k === 'L' ? '長いと電流は流れやすい？流れにくい？電流が小さいと発熱量は？' : '太いと電流は流れやすい？流れにくい？' });
   };
@@ -19676,7 +19728,7 @@ const SC = (() => {
     { t: '反比例する', ok: true, why: '抵抗1・2・3で、上昇温度は' + ups.join('・') + '。抵抗が2倍・3倍で、上昇温度は2分の1・3分の1' },
     { t: '抵抗2倍・3倍で4倍・9倍になる', ok: false, why: '4倍・9倍になるのは、同じ電熱線で乾電池を直列に2個・3個にしたとき' },
     { t: '関係はない', ok: false, why: '抵抗が変わると電流が変わり、発熱量も変わるよ' }];
-  const s1rel = () => mkGuess({ st: 1, q: '乾電池1個・水100g・3分で、長さ10cm・20cm・30cmの電熱線（太さは同じ）をくらべる。電気抵抗と上昇温度の関係は？',
+  const s1rel = () => mkGuess({ st: 1, head: '乾電池1個・水100g・3分。長さ10cm・20cm・30cmの電熱線（太さは同じ）をくらべる', q: '電気抵抗と上昇温度の関係は？',
     choices: REL(['6℃', '3℃', '2℃']), show: [ex1(W10, 3, 100), ex1(W20, 3, 100), ex1(W30, 3, 100)], wires: [W10, W20, W30], showLab: ['抵抗1', '抵抗2', '抵抗3'], table: true,
     hint: '長いほど電流はどうなる？電流が小さいと発熱量は？' });
   const s2guess = () => {
@@ -19708,7 +19760,7 @@ const SC = (() => {
     const choices = opts.map(t => ({ t: '上昇温度は' + t, ok: t === f.ans,
       why: t === f.ans ? (f.t2 ? '発熱量は時間に比例。3分で3倍' : '同じ発熱量なら、上昇温度は水の量に反比例。' + (f.m2 === 40 ? '100÷40＝2.5倍' : f.m2 === 200 ? '水が2倍なら半分' : '水が半分なら2倍'))
         : f.t2 ? '時間が3倍なら発熱量も3倍。それがそのまま上昇温度になるよ' : '水が少ないほど、同じ熱でよく温まる（反比例）' }));
-    return mkGuess({ st: 4, q: '同じ電熱線・乾電池1個のまま。' + f.q + '、上昇温度は？', choices,
+    return mkGuess({ st: 4, head: '同じ電熱線・乾電池1個のまま', q: f.q + '、上昇温度は？', choices,
       show: f.t2 ? [ex1(W10, 1, 100), ex1(W10, 3, 100)] : [ex1(W10, 2, 100), ex1(W10, 2, f.m2)], wires: [W10, W10], showLab: f.t2 ? ['1分', '3分'] : ['100g', f.m2 + 'g'],
       hint: f.t2 ? '発熱量は時間とどんな関係？' : '水が少ないと、温まりやすい？温まりにくい？' });
   };
@@ -19770,7 +19822,7 @@ const SC = (() => {
     const head = '同じ材質・同じ太さの電熱線A（10cm）・C（20cm）・D（30cm）。Aだけを電源につなぐと' + aC(p.IA) + '流れ、水100gが' + p.tA + '分で' + p.dA + '℃上がった。';
     const mkc = (right, slips, fmt, why) => [{ t: fmt(right), ok: true, why }].concat(slips.map(d => ({ t: fmt(d[0]), ok: false, why: d[1] })));
     const e1 = w => ex1(w, p.tA, 100, q.rA, p.IA, p.T0);
-    const t1 = mkGuess({ st: 5, head, q: 'A・C・Dを1本ずつつないで、水100gを' + p.tA + '分温める。電気抵抗と上昇温度の関係は？',
+    const t1 = mkGuess({ st: 5, head, pre: COND('one'), q: 'A・C・Dを1本ずつつないで、水100gを' + p.tA + '分温める。電気抵抗と上昇温度の関係は？',
       choices: REL([1, 2, 3].map(i => tC(fr(p.dA, i)))), show: [e1(W10), e1(W20), e1(W30)], wires: [W10, W20, W30], showLab: ['A', 'C', 'D'], table: true,
       hint: '長いと電流は？電流が小さいと発熱量は？' });
     const t2 = mkGuess({ st: 5, head, q: p.T0 + '℃の水100gを、' + NM[p.q] + 'だけで' + p.T + '分温めると何℃？',
@@ -19780,7 +19832,7 @@ const SC = (() => {
     const t3 = mkGuess(Object.assign({ st: 5, head, q: NM[x] + 'と' + NM[y] + 'を直列にして、同じ電源につなぐ。電流計は何A？',
       choices: mkc(q.a3, q.d3, v => aC(v), '直列の電気抵抗は' + x + '＋' + y + '＝' + xy + '（Aを1として）。電流は' + aC(p.IA) + '÷' + xy + '＝' + aC(q.a3)),
       show: [q.es], ampOnly: true, hint: '直列の電気抵抗は足し算。Aの何倍になる？' }, sh));
-    const t4 = mkGuess(Object.assign({ st: 5, head, q: '直列のまま、' + NM[x] + 'と' + NM[y] + 'をそれぞれ' + p.T0 + '℃の水' + p.m + 'gに入れて' + p.T2 + '分。' + NM[x] + 'の方は何℃？',
+    const t4 = mkGuess(Object.assign({ st: 5, head, pre: COND('ser'), q: '直列のまま、' + NM[x] + 'と' + NM[y] + 'をそれぞれ' + p.T0 + '℃の水' + p.m + 'gに入れて' + p.T2 + '分。' + NM[x] + 'の方は何℃？',
       choices: mkc(q.a4, q.d4x, v => tC(v), '全体の発熱量はAの' + xy + '分の1。' + NM[x] + 'の分は' + x + '：' + y + 'のうちの' + x + '。水' + p.m + 'gで' + tC(q.r4.up[0]) + '上がって' + tC(q.a4)),
       show: [q.es], focus: 0, hint: '直列は同じ電流。発熱量は電気抵抗の比' + x + '：' + y + 'で分かれるよ' }, sh));
     const t5 = mkGuess(Object.assign({ st: 5, head, q: '同じ実験で、' + NM[y] + 'の方は何℃？',
@@ -19788,6 +19840,186 @@ const SC = (() => {
       show: [q.es], focus: 1, hint: NM[y] + 'の電気抵抗は' + y + '。直列では電気抵抗が大きい方が…？' }, sh));
     return [t1, t2, t3, t4, t5];
   };
+
+  /* ---------- helpers for the answer and its slips ---------- */
+  // each ends within mx places, all different, above 0 (and below 100 for temperatures)
+  const niceOf = (ans, slips, mx, temp) => {
+    const ok = v => dec(v, mx) !== null && num(v) > 0 && (!temp || num(v) < 100);
+    if (!ok(ans)) return false;
+    const seen = [dec(ans, mx)];
+    for (const d of slips) { const t = dec(d[0], mx); if (!ok(d[0]) || seen.indexOf(t) >= 0) return false; seen.push(t); }
+    return true;
+  };
+  const mkc2 = (right, why, slips, fmt) => [{ t: fmt(right), ok: true, why }].concat(slips.map(d => ({ t: fmt(d[0]), ok: false, why: d[1] })));
+  // 2 → 2倍, 3/2 → 1.5倍, 1/3 → 3分の1, 2/3 → 3分の2
+  const bai = f => f[1] === 1 ? f[0] + '倍' : num(f) > 1 && dec(f, 1) !== null ? dec(f, 1) + '倍' : f[1] + '分の' + f[0];
+
+  /* ---------- first: which is the same for every wire ----------
+     one at a time on the same battery, or side by side (並列): the 電圧 → the heat goes as 1 ÷ 電気抵抗 (反比例)
+     in series (直列): the 電流 → the heat goes as 電気抵抗 (比例) */
+  const CW = {
+    one: { V: 'どの電熱線も、同じ電源に1本ずつつなぐ。かかる電圧は同じ', I: '電流は電熱線ごとにちがう（長いほど小さい）。同じ電源につなぐので、同じなのは電圧' },
+    par: { V: '並列は、どの電熱線も乾電池に直接つながる。かかる電圧は同じ', I: '並列では、電気抵抗が小さい方に大きい電流が流れる。同じなのは電圧' },
+    ser: { I: '直列は1本の道。どの電熱線にも同じ電流が流れる', V: '直列は1本の道なので、どの電熱線にも同じ電流が流れる。同じなのは電流' }
+  };
+  const COND = how => {
+    const same = how === 'ser' ? 'I' : 'V';
+    return { how, same, tag: same === 'V' ? '電圧が同じ' : '電流が同じ', q: 'まず：この実験で、どの電熱線でも同じなのは？',
+      choices: shuffle([{ t: '電圧が同じ', ok: same === 'V', why: CW[how].V }, { t: '電流が同じ', ok: same === 'I', why: CW[how].I }]) };
+  };
+
+  /* ---------- stage 6: one wire at a time on the same battery (電圧が同じ) ----------
+     A 10cm・C 20cm・D 30cm (all 0.1mm²), 乾電池1個, 水100g: A goes up 2℃ a minute, C 1℃, D 2/3℃.
+     The thermometer keeps はじめ and 上がった分 apart (split). */
+  const NMW = { 10: 'A', 20: 'C', 30: 'D' };
+  const wOf = x => ({ L: 10 * x, S: 1 });
+  const nmOf = x => NMW[10 * x];
+  const ex6 = (x, t, T0, m) => ({ cfg: { wires: [wOf(x)], n: 1, bm: 'ser' }, r0: R0, I0, t, tubs: [{ m: m || 100, T0: fr(T0) }] });
+  const LAB6 = { L: v => NMW[v] + '・' + v + 'cm' };
+  const s6set = (t, L) => mkSet({ st: 6, fix: { n: 1, bm: 'ser', m: 100, t, L: 10, S: 1 }, free: ['L'], ans: { L }, split: true, labs: LAB6,
+    ref: 'A（10cm）なら' + t + '分で' + tC(refOne(W10, 1, t, 100)) + '上がる' });
+  const s6rel = () => {
+    const t = pick([3, 6, 9]), T0 = pick([15, 16, 18, 22, 24]);
+    return mkGuess({ st: 6, pre: COND('one'), split: true,
+      head: 'A（10cm）・C（20cm）・D（30cm）を1本ずつ、同じ乾電池1個につないで、水100gを' + t + '分温める', q: '電気抵抗と上がった温度の関係は？',
+      choices: REL([1, 2, 3].map(x => tC(fr(2 * t, x)))), show: [1, 2, 3].map(x => ex6(x, t, T0)), showLab: ['A', 'C', 'D'], table: true,
+      hint: '電気抵抗が大きいと、電流は？電流が小さいと、発熱量は？' });
+  };
+  const S6 = [];
+  for (const t of [3, 6, 9]) for (const x of [2, 3]) for (const T0 of [12, 14, 15, 16, 18, 22, 24, 25, 26]) S6.push({ t, x, T0 });
+  const s6vmake = p => {
+    const T0 = fr(p.T0), upA = fr(2 * p.t), upX = fr(2 * p.t, p.x), X = nmOf(p.x), ans = add(T0, upX);
+    const slips = [[add(T0, upA), 'それはAのまま' + p.t + '分温めた温度。' + X + 'は電気抵抗' + p.x + '倍で、上がる温度は' + p.x + '分の1'],
+      [upX, 'それは上がった分だけ。はじめの' + p.T0 + '℃を足そう'],
+      [add(T0, mul(upA, fr(p.x))), '電気抵抗が大きい方が多く発熱するのは、電流が同じ直列のとき。電圧が同じなら、上がる温度は' + p.x + '分の1']];
+    return niceOf(ans, slips, 1, true) ? { p, ans, slips, upA, upX, X } : null;
+  };
+  const s6smake = p => {
+    const T0 = fr(p.T0), upA = fr(2 * p.t), upX = fr(2 * p.t, p.x), X = nmOf(p.x), fin = add(T0, upX);
+    const slips = [[sub(fin, upA), 'それはAの上がり方で引いた温度。' + X + 'は上がる温度が' + p.x + '分の1で' + tC(upX)],
+      [fin, 'それは温めたあとの温度。上がった分を引こう'],
+      [add(fin, upX), '上がった分は、足すのではなく引くよ']];
+    return niceOf(T0, slips, 1, true) ? { p, ans: T0, fin, slips, upA, upX, X } : null;
+  };
+  let S6V = null, S6S = null;
+  // the real test's 20℃ start (Dで24℃・Aのままで32℃) stays out
+  const s6vpool = () => S6V || (S6V = S6.filter(p => p.T0 !== 20 && s6vmake(p)));
+  const s6spool = () => S6S || (S6S = S6.filter(p => s6smake(p)));
+  const s6val = p => {
+    const q = s6vmake(p || pick(s6vpool())), P = q.p;
+    return mkGuess({ st: 6, pre: COND('one'), split: true,
+      head: 'はじめ' + P.T0 + '℃の水100g。A（10cm）で' + P.t + '分温めると' + tC(q.upA) + '上がった', q: '同じ乾電池で' + q.X + '（' + 10 * P.x + 'cm）に入れかえて' + P.t + '分。何℃になる？',
+      choices: mkc2(q.ans, q.X + 'は電気抵抗' + P.x + '倍。電圧が同じなので電流は' + P.x + '分の1、上がる温度も' + P.x + '分の1で' + tC(q.upX) + '。はじめの' + P.T0 + '℃を足して' + tC(q.ans), q.slips, v => tC(v)),
+      show: [ex6(1, P.t, P.T0), ex6(P.x, P.t, P.T0)], showLab: ['A', q.X],
+      hint: '電圧が同じとき、電気抵抗が' + P.x + '倍なら電流は？上がった分に、はじめの温度を足すのをわすれずに' });
+  };
+  const s6start = p => {
+    const q = s6smake(p || pick(s6spool())), P = q.p;
+    return mkGuess({ st: 6, pre: COND('one'), split: true, hideStart: true,
+      head: 'A（10cm）で' + P.t + '分温めると' + tC(q.upA) + '上がる。同じ乾電池で' + q.X + '（' + 10 * P.x + 'cm）を' + P.t + '分つないだら、水は' + tC(q.fin) + 'になった', q: 'はじめの水温は何℃？',
+      choices: mkc2(q.ans, q.X + 'は上がる温度が' + P.x + '分の1で' + tC(q.upX) + '。' + tC(q.fin) + 'から' + tC(q.upX) + 'を引いて' + tC(q.ans), q.slips, v => tC(v)),
+      show: [ex6(1, P.t, P.T0), ex6(P.x, P.t, P.T0)], showLab: ['A', q.X],
+      hint: q.X + 'は、Aの何分の1上がる？なった温度から、上がった分を引こう' });
+  };
+
+  /* ---------- stage 7: two wires in series (電流が同じ), then side by side to compare ---------- */
+  const ex2 = (x, y, link, t, T0, m) => ({ cfg: { wires: [wOf(x), wOf(y)], link, n: 1, bm: 'ser' }, r0: R0, I0, t, tubs: [{ m, T0: fr(T0) }, { m, T0: fr(T0) }] });
+  const nm2 = (x, y) => [nmOf(x) + '（' + 10 * x + 'cm）', nmOf(y) + '（' + 10 * y + 'cm）'];
+  const twoOf = (x, y) => ({ pair: [wOf(x), wOf(y)], names: nm2(x, y), two: true });
+  // series pairs whose two tubs come out in whole or one-decimal degrees
+  const S7P = [{ x: 1, y: 2, t: 9, m: 100 }, { x: 1, y: 2, t: 9, m: 50 }, { x: 1, y: 3, t: 8, m: 100 }, { x: 1, y: 3, t: 8, m: 50 }, { x: 2, y: 3, t: 10, m: 50 }];
+  const s7rel = () => {
+    const P = pick(S7P), flip = Math.random() < .5, a = flip ? P.y : P.x, b = flip ? P.x : P.y, T0 = pick([16, 18, 22, 24]);
+    const e = ex2(a, b, 'ser', P.t, T0, P.m), r = run(e), k = bai(fr(P.y, P.x));
+    const choices = [
+      { t: '比例する', ok: true, why: '直列は同じ電流。電気抵抗' + a + '：' + b + 'で、上がった温度も' + tC(r.up[0]) + '：' + tC(r.up[1]) + '。電気抵抗が' + k + 'なら、上がる温度も' + k },
+      { t: '反比例する', ok: false, why: '反比例になるのは、電圧が同じとき（1本ずつや並列）。直列は電流が同じ' },
+      { t: '抵抗2倍・3倍で4倍・9倍になる', ok: false, why: '4倍・9倍になるのは、同じ電熱線で乾電池を直列に2個・3個にしたとき' },
+      { t: '関係はない', ok: false, why: '電気抵抗が大きい方が、発熱量が多いよ' }];
+    return mkGuess(Object.assign({ st: 7, pre: COND('ser'),
+      head: nmOf(a) + '（' + 10 * a + 'cm）と' + nmOf(b) + '（' + 10 * b + 'cm）を直列にして、それぞれ水' + P.m + 'gの湯ぶねに入れ、' + P.t + '分温める', q: '電気抵抗と上がった温度の関係は？',
+      choices, show: [e], hint: '直列では、どちらにも同じ電流が流れるよ。電流が同じなら、電気抵抗が大きい方が…？' }, twoOf(a, b)));
+  };
+  // set: both tubs the same temperature by the water — the wire that heats twice as much gets twice the water
+  const S7SET = [
+    { pair: [{ L: 10, S: 1 }, { L: 20, S: 1 }], short: ['A', 'C'], nm: ['A（10cm）', 'C（20cm）'], t: 9 },
+    { pair: [{ L: 10, S: 1 }, { L: 10, S: 2 }], short: ['細い', '太い'], nm: ['細い0.1mm²', '太い0.2mm²'], t: 9 }];
+  const s7set = () => {
+    const P = pick(S7SET), sw = Math.random() < .5 ? 1 : 0;
+    const base = { st: 7, mode: 'two', pair: P.pair, names: P.nm, short: P.short, same: true, tubName: ['', ''],
+      fix: { n: 1, bm: 'ser', t: P.t, link: 'ser', sw, mL: 100, mR: 100 }, free: ['mL', 'mR'], r0: R0, I0, T0: fr(0) };
+    const sols = allSel(base).filter(s => { const r = run(expOf(base, s)); return eq(r.up[0], r.up[1]); });
+    const r100 = run(expOf(base, { mL: 100, mR: 100 })).up;
+    return mkSet(Object.assign(base, { ans: pick(sols), lo: 38, hi: 44, ref: '水100gずつなら、左＋' + tC(r100[0]) + '・右＋' + tC(r100[1]) }));
+  };
+  const S7V = [];
+  for (const P of S7P) for (const known of [0, 1]) for (const flip of [0, 1]) for (const T0 of [14, 16, 18, 22, 24, 25]) S7V.push(Object.assign({ known, flip, T0 }, P));
+  const s7vmake = p => {
+    const a = p.flip ? p.y : p.x, b = p.flip ? p.x : p.y, e = ex2(a, b, 'ser', p.t, p.T0, p.m), r = run(e);
+    const kx = p.known ? b : a, ky = p.known ? a : b, ux = r.up[p.known], uy = r.up[1 - p.known], T0 = fr(p.T0), ans = add(T0, uy);
+    const slips = [[add(T0, mul(ux, fr(kx, ky))), 'それは反比例で考えた温度。反比例になるのは電圧が同じとき。直列は電流が同じなので比例'],
+      [add(T0, ux), '直列でも、電気抵抗がちがえば発熱量はちがう。電気抵抗が大きい方が多い'],
+      [uy, 'それは上がった分だけ。はじめの' + p.T0 + '℃を足そう']];
+    return niceOf(ans, slips, 1, true) ? { p, a, b, e, kx, ky, ux, uy, ans, slips } : null;
+  };
+  let S7VOK = null;
+  const s7vpool = () => S7VOK || (S7VOK = S7V.filter(p => s7vmake(p)));
+  const s7val = p => {
+    const q = s7vmake(p || pick(s7vpool())), X = nmOf(q.kx), Y = nmOf(q.ky);
+    return mkGuess(Object.assign({ st: 7, pre: COND('ser'),
+      head: 'はじめ' + q.p.T0 + '℃。' + X + '（' + 10 * q.kx + 'cm）と' + Y + '（' + 10 * q.ky + 'cm）を直列にして、同じ量の水で温めたら、' + X + 'の湯ぶねは' + tC(q.ux) + '上がった', q: Y + 'の湯ぶねは何℃になる？',
+      choices: mkc2(q.ans, '直列は同じ電流なので、上がる温度は電気抵抗に比例。' + Y + 'は' + X + 'の' + bai(fr(q.ky, q.kx)) + 'で' + tC(q.uy) + '。はじめの' + q.p.T0 + '℃を足して' + tC(q.ans), q.slips, v => tC(v)),
+      show: [q.e], hint: '直列では電流が同じ。電気抵抗が大きい方が、上がる温度は大きい？小さい？' }, twoOf(q.a, q.b)));
+  };
+  const S7Q = [];
+  for (const pr of [[1, 2], [1, 3], [2, 3]]) for (const t of [3, 6, 9]) for (const m of [100, 200]) for (const known of [0, 1]) for (const flip of [0, 1]) for (const T0 of [14, 16, 18, 22, 24])
+    S7Q.push({ x: pr[0], y: pr[1], t, m, known, flip, T0 });
+  const s7qmake = p => {
+    const a = p.flip ? p.y : p.x, b = p.flip ? p.x : p.y, e = ex2(a, b, 'par', p.t, p.T0, p.m), r = run(e);
+    const kx = p.known ? b : a, ky = p.known ? a : b, ux = r.up[p.known], uy = r.up[1 - p.known], T0 = fr(p.T0), ans = add(T0, uy);
+    const slips = [[add(T0, mul(ux, fr(ky, kx))), 'それは直列のときの考え方。並列は電圧が同じなので、電気抵抗が大きい方が上がる温度は小さい'],
+      [add(T0, ux), '並列でも、電気抵抗がちがえば電流がちがうよ。電気抵抗が大きいほど電流は小さい'],
+      [uy, 'それは上がった分だけ。はじめの' + p.T0 + '℃を足そう']];
+    return niceOf(ans, slips, 1, true) ? { p, a, b, e, kx, ky, ux, uy, ans, slips } : null;
+  };
+  let S7QOK = null;
+  const s7qpool = () => S7QOK || (S7QOK = S7Q.filter(p => s7qmake(p)));
+  const s7par = p => {
+    const q = s7qmake(p || pick(s7qpool())), X = nmOf(q.kx), Y = nmOf(q.ky);
+    return mkGuess(Object.assign({ st: 7, pre: COND('par'),
+      head: 'こんどは' + X + '（' + 10 * q.kx + 'cm）と' + Y + '（' + 10 * q.ky + 'cm）を並列にして、同じ量の水で温めた。はじめ' + q.p.T0 + '℃。' + X + 'の湯ぶねは' + tC(q.ux) + '上がった', q: Y + 'の湯ぶねは何℃になる？',
+      choices: mkc2(q.ans, '並列は電圧が同じなので、上がる温度は電気抵抗に反比例。' + Y + 'は' + X + 'の' + bai(fr(q.kx, q.ky)) + 'で' + tC(q.uy) + '。はじめの' + q.p.T0 + '℃を足して' + tC(q.ans), q.slips, v => tC(v)),
+      show: [q.e], hint: '並列では電圧が同じ。電気抵抗が大きいほど、電流は？' }, twoOf(q.a, q.b)));
+  };
+  // 直列 (①) and then 並列 (②), as a test puts it: 電気抵抗が2倍・3倍になると、上がる温度は？
+  const K4 = how => {
+    const ser = how === 'ser';
+    return [
+      { t: '2倍・3倍になる', ok: ser, why: ser ? '直列は同じ電流なので、上がる温度は電気抵抗に比例' : 'それは直列（電流が同じ）のとき。並列は電圧が同じ' },
+      { t: '4倍・9倍になる', ok: false, why: '4倍・9倍になるのは、同じ電熱線で乾電池を直列に2個・3個にしたとき' },
+      { t: '2分の1・3分の1になる', ok: !ser, why: ser ? 'それは並列（電圧が同じ）のとき。直列は電流が同じ' : '並列は電圧が同じなので、電気抵抗が大きいほど電流が小さく、上がる温度は反比例' },
+      { t: '4分の1・9分の1になる', ok: false, why: ser ? '電流が同じなら、電気抵抗が大きいほど発熱量は多いよ' : '電圧が同じなら、電気抵抗が2倍で電流は2分の1。上がる温度も2分の1だよ' }];
+  };
+  const s7kumi = () => {
+    const T0 = pick([16, 18, 22, 24]);
+    return mkGuess(Object.assign({ st: 7, pre: { q: 'まず：直列のとき、電気抵抗が2倍・3倍になると、上がる温度は？', choices: shuffle(K4('ser')), tagPre: '直列は' },
+      q: 'では、並列のとき、電気抵抗が2倍・3倍になると、上がる温度は？', choices: K4('par'),
+      show: [ex2(1, 2, 'ser', 9, T0, 100), ex2(1, 2, 'par', 9, T0, 100)], showLab: ['直列', '並列'],
+      hint: '並列のとき、どの電熱線でも同じなのは電圧。電圧が同じなら、電気抵抗が大きいほど電流は？' }, twoOf(1, 2)));
+  };
+
+  /* ---------- うでだめし: one question for each stage, no hints; what is right can be skipped ---------- */
+  const u3 = () => {
+    const P = PAIRS.A, e = link => ({ cfg: { wires: P.pair, link, n: 1, bm: 'ser' }, r0: R0, I0, t: P.t, tubs: [{ m: P.m, T0: fr(30) }, { m: P.m, T0: fr(30) }] });
+    return mkGuess({ st: 3, head: '短い電熱線（10cm）と長い電熱線（20cm）を、2つの湯ぶねに1本ずつ', q: '直列のときと並列のときで、熱くなるのはどっち？',
+      choices: [{ t: '直列は長い方、並列は短い方', ok: true, why: '直列は電流が同じなので電気抵抗が大きい長い方、並列は電圧が同じなので電気抵抗が小さい短い方が熱くなる' },
+        { t: '直列も並列も長い方', ok: false, why: '並列では、電気抵抗が小さい短い方に大きい電流が流れるよ' },
+        { t: '直列も並列も短い方', ok: false, why: '直列では、どちらにも同じ電流。電気抵抗が大きい長い方が発熱量が多いよ' },
+        { t: '直列は短い方、並列は長い方', ok: false, why: '反対！直列は電気抵抗が大きい方、並列は電気抵抗が小さい方が熱くなる' }],
+      show: [e('ser'), e('par')], showLab: ['直列', '並列'], pair: P.pair, names: P.nm, two: true });
+  };
+  const udeRound = () => [[1, s1guess()], [2, s2guess()], [3, u3()], [4, s4guess()], [6, s6val()], [7, s7val()], [5, s5tasks()[3]]]
+    .map(([id, k], i) => Object.assign(k, { ude: id, qi: i }));
 
   /* ---------- a round: five tasks ---------- */
   const round = st => {
@@ -19800,11 +20032,14 @@ const SC = (() => {
     else if (st === 4) a = [s4set({ t: 6, m: 100 }, ['m'], pick([{ m: 200 }, { m: 150 }, { m: 50 }])), s4set({ m: 100, t: 1 }, ['t'], { t: pick([4, 5, 6, 7, 8, 9]) }),
       (([m, t]) => s4set({ m, t: 1 }, ['t'], { t }))(pick([[50, 3], [50, 4], [200, 7], [200, 9]])),
       s4set({ n: 2, m: 100, t: 1 }, ['m', 't'], pick([{ m: 200, t: 3 }, { m: 200, t: 5 }, { m: 200, t: 7 }]), { m: [50, 100, 200] }), s4guess()];
+    else if (st === 6) a = [s6set(6, pick([10, 20, 30])), s6rel(), s6val(), s6set(pick([3, 9]), pick([10, 20, 30])), s6start()];
+    else if (st === 7) a = [s7rel(), s7set(), s7val(), s7par(), s7kumi()];
     else a = s5tasks();
     return a.map((k, i) => Object.assign(k, { qi: i }));
   };
 
-  return { fr, add, sub, mul, div, eq, num, lt, dec, show, ratio, R, wname, circuit, rise, run, OPTS, optsOf, expOf, allSel, hit, STAGES, round, s5all, s5make, s5pool, s5tasks, real, PAIRS, tC, aC, R0, I0 };
+  return { fr, add, sub, mul, div, eq, num, lt, dec, show, ratio, R, wname, circuit, rise, run, OPTS, optsOf, expOf, allSel, hit, STAGES, ORDER, round, s5all, s5make, s5pool, s5tasks, real, PAIRS, tC, aC, R0, I0,
+    COND, niceOf, bai, NMW, s6set, s6rel, s6val, s6start, s6vpool, s6spool, s6vmake, s6smake, s7rel, s7set, s7val, s7par, s7kumi, s7vpool, s7qpool, s7vmake, s7qmake, S7SET, u3, udeRound };
 })();
 
 /* ---------- ねこ銭湯: the game layer (opened from the app's play menu, window.NekoPlay) ----------
@@ -19812,18 +20047,38 @@ const SC = (() => {
    The bath, wires and batteries are drawn on a canvas; the cat is the app's real kitten photo (#headCat), never a drawing.
    Sounds are made in the page and follow the app's mute switch. */
 const SKEY = 'tangocho-sento-v1';
-const NST = 5;
+const ORDER = SC.ORDER;   // stage ids in the order on the screen (6 and 7 came later and sit before the report, 5)
+const STG = id => SC.STAGES.find(S => S.n === id);
+const posOf = id => ORDER.indexOf(id) + 1;   // the number the kid sees: 段階1…7
 const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
 const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return isObj(o) ? o : {}; } catch (e) { return {}; } };
-// lv: highest stage open / sel: stage on screen / star: { stage: 1…3 } / n: rounds played to the end / pita: tasks done just right at the first go
+// lv: highest of stages 1–5 open (as the first version kept it) / sel: stage id on screen / star: { id: 1…3 } / pass: { id: 1 } right in うでだめし
+// ude: { n: うでだめし done } / n: rounds played to the end / pita: tasks done just right at the first go
 const st = Object.assign({ v: 1 }, loadSt());
-if (!(Number.isInteger(st.lv) && st.lv >= 1 && st.lv <= NST)) st.lv = 1;
-if (!(Number.isInteger(st.sel) && st.sel >= 1 && st.sel <= st.lv)) st.sel = st.lv;
+if (!(Number.isInteger(st.lv) && st.lv >= 1 && st.lv <= 5)) st.lv = 1;
 if (!isObj(st.star)) st.star = {};
-for (const k of Object.keys(st.star)) if (!(+k >= 1 && +k <= NST && [1, 2, 3].indexOf(st.star[k]) >= 0)) delete st.star[k];
+for (const k of Object.keys(st.star)) if (!(ORDER.indexOf(+k) >= 0 && [1, 2, 3].indexOf(st.star[k]) >= 0)) delete st.star[k];
+if (!isObj(st.pass)) st.pass = {};
+for (const k of Object.keys(st.pass)) if (!(ORDER.indexOf(+k) >= 0 && st.pass[k] === 1)) delete st.pass[k];
+if (st.ude !== undefined && !(isObj(st.ude) && Number.isInteger(st.ude.n) && st.ude.n >= 0)) delete st.ude;
 if (!(Number.isInteger(st.n) && st.n >= 0)) st.n = 0;
 if (!(Number.isInteger(st.pita) && st.pita >= 0)) st.pita = 0;
+// tut: the finger demos already seen (sw: 長さ→スイッチ, n: 乾電池, link: つなぎ方, m: 水と時間, mL: 左右の水, ch: 答えをえらぶ, pre: 電圧か電流か)
+const TUTS = ['sw', 'n', 'link', 'm', 'mL', 'ch', 'pre'];
+if (st.tut !== undefined) { const t = {}; if (isObj(st.tut)) for (const k of TUTS) if (st.tut[k] === 1) t[k] = 1; if (Object.keys(t).length) st.tut = t; else delete st.tut; }
+// open: the first stage, one played or passed, one the first version had opened, or the one after a cleared (★2) or passed stage
+const isOpen = id => {
+  const i = ORDER.indexOf(id); if (i < 0) return false;
+  if (i === 0 || st.pass[id] || st.star[id] || (id <= 5 && id <= st.lv)) return true;
+  const p = ORDER[i - 1]; return (st.star[p] || 0) >= 2 || !!st.pass[p];
+};
+// keep lv as the first version would read it (stages 1–5, in their own order)
+const syncLv = () => { let l = 1; while (l < 5 && isOpen(l + 1)) l++; if (l > st.lv) st.lv = l; };
+if (!(Number.isInteger(st.sel) && isOpen(st.sel))) st.sel = ORDER.filter(isOpen).pop();
+const nextOf = id => ORDER[ORDER.indexOf(id) + 1];
 const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+const tutSeen = k => !!(st.tut && st.tut[k]);
+const tutDone = k => { if (!k || tutSeen(k)) return; st.tut = st.tut || {}; st.tut[k] = 1; saveSt(); };
 const reducedMo = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -19855,6 +20110,8 @@ root.innerHTML =
     '<div class="sntCtl" id="sntCtl"></div>' +
     '<div class="sntDock" id="sntDock"></div>' +
     '<div class="sntSh" id="sntSh" hidden><div class="sntShIn" id="sntShIn"></div></div>' +
+    '<div class="sntHand" id="sntHand" hidden aria-hidden="true"><svg viewBox="0 0 40 46"><path d="M15 4a4 4 0 0 1 8 0v15l2-.3a4 4 0 0 1 4.6 3.1l.1.5 1.7-.2a4 4 0 0 1 4.4 3.5v.3l.6-.1a3.6 3.6 0 0 1 4 3.6V36c0 5.5-4.5 10-10 10h-6c-3 0-5.7-1.5-7.4-3.9L5.5 32.6a3.4 3.4 0 0 1 5-4.6L15 32z"/></svg></div>' +
+    '<div class="sntTip" id="sntTip" hidden aria-hidden="true"></div>' +
   '</div>';
 document.body.appendChild(root);
 const $s = id => document.getElementById(id);
@@ -19950,9 +20207,13 @@ const waterCol = (T, a) => {
 
 /* ---------- the scene: what is on the canvas ---------- */
 let W = 0, H = 0, DPR = 1, LY = null;
-const SCN = { hide: [], mode: 'one', wires: [{ L: 10, S: 1 }], link: 'ser', n: 1, bm: 'ser', m: [100], T: [20], T0: [20], goal: null, names: null, tubName: null,
+const SCN = { split: false, curNm: null, qStart: false, tlo: 10, thi: 50, hide: [], blk: null, refUp: 0, refLab: '', ghost: null, pulse: 0, wlab: false, mode: 'one', wires: [{ L: 10, S: 1 }], link: 'ser', n: 1, bm: 'ser', m: [100], T: [20], T0: [20], goal: null, names: null, tubName: null,
   on: false, amp: null, ampShown: false, P: [0], u: 0, tmin: 3, hi: 60, labels: null };
 let parts = [];
+// the thermometers of a split task (stage 6): one for each wire A・C・D; each keeps はじめ (blue) and 上がった分 (red) apart and stays after its run
+let TH = [];   // [{ nm, T0, fin }]
+const TNM = ['A', 'C', 'D'];
+const thPut = (nm, T0, fin) => { TH = TH.filter(c => c.nm !== nm); TH.push({ nm, T0, fin }); };
 const resize = () => {
   const r = stageEl.getBoundingClientRect();
   DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -19970,8 +20231,18 @@ const layout = () => {
     o.ar = sm ? 13 : 17; o.ax = o.bx + o.bw + 26 + o.ar; o.ay = o.by + o.bh / 2; o.xr = o.ax + o.ar + 10;
     o.cr = sm ? 12 : 15; o.cx = W - 24; o.cy = o.by + o.cr + 1;
     o.tx = W - 22; o.tt = o.cy + o.cr + (sm ? 5 : 8); o.tb = H - (sm ? 14 : 22);
+    o.catR = W - 46;
+    if (SCN.split) {
+      // three thermometers side by side (A・C・D); the battery a little narrower so the waiting cat still fits
+      o.bw = clamp(W * .28, 84, 132); o.ax = o.bx + o.bw + 26 + o.ar; o.xr = o.ax + o.ar + 10;
+      o.txs = [W - 80, W - 56, W - 32]; o.tx = o.txs[2]; o.catR = o.txs[0] - 10;
+    } else if (SCN.blk) {
+      // blocks beside the thermometer: the yardstick (基準) and the bracket to the goal, or the columns of ためしてみよう
+      o.bw = clamp(W * .28, 84, 132); o.ax = o.bx + o.bw + 26 + o.ar; o.xr = o.ax + o.ar + 10;
+      o.tx = W - 26; o.rc = [W - 114, W - 96]; o.fr = [W - 88, W - 44]; o.cols = [W - 114, W - 44]; o.catR = W - 120;
+    }
     const y0 = Math.max(o.by + o.bh + (sm ? 26 : 32), H * .40);
-    o.tubs = [{ x0: P, x1: W - 58, y0, y1: H - 6 }];
+    o.tubs = [{ x0: P, x1: SCN.split ? W - 106 : SCN.blk ? W - 122 : W - 58, y0, y1: H - 6 }];
     // the + wire must not come down in line with the left end of the shortest coil (it would look joined to it)
     const tb = o.tubs[0], len10 = Math.max(26, ((tb.x1 - tb.x0) - 34) * .8 / 3);
     o.xr = Math.max(o.xr, tb.x1 - 18 - len10 + 26);
@@ -19989,7 +20260,7 @@ const layout = () => {
     const w = SCN.wires[i] || SCN.wires[0];
     const room = (b.x1 - b.x0) - 34;
     const len = Math.max(26, room * (SCN.mode === 'one' ? .8 : .74) * w.L / 30);
-    b.cy = b.y1 - (sm ? 14 : 20);
+    b.cy = b.y1 - (sm ? 16 : 24);
     b.c1 = SCN.mode === 'one' ? b.x1 - 18 : (b.x0 + b.x1) / 2 + len / 2;
     b.c0 = b.c1 - len;
   });
@@ -20097,6 +20368,123 @@ const drawThermo = () => {
   g.fillStyle = '#e8604c'; g.fillRect(x - 3, Y(T), 6, bot - 4 - Y(T));
   g.beginPath(); g.arc(x, bot, 9, 0, 7); g.fill();
 };
+const r1 = v => String(Math.round(v * 10) / 10);
+const drawThermoSplit = () => {
+  const o = LY, lo = SCN.tlo, hi = SCN.thi, top = o.tt, bot = o.tb;
+  const Y = T => lerp(bot - 8, top + 4, clamp((T - lo) / (hi - lo), 0, 1));
+  const t0 = Math.ceil(lo / 10) * 10;
+  font(9, 700); g.fillStyle = COL.ink; g.textAlign = 'left'; g.textBaseline = 'middle';
+  for (let T = t0; T <= hi; T += 10) g.fillText(String(T), o.txs[2] + 9, Y(T));
+  o.txs.forEach((x, i) => {
+    const nm = TNM[i], cur = SCN.curNm === nm;
+    g.fillStyle = COL.face; rr(x - 6, top, 12, bot - top, 6); g.fill(); g.strokeStyle = COL.wire; g.lineWidth = 1.5; g.stroke();
+    g.fillStyle = COL.ink; for (let T = t0; T <= hi; T += 10) g.fillRect(x - 6, Y(T), 3, 1);
+    let c = null;
+    if (A && cur) c = { T0: SCN.T0[0], T: SCN.T[0] };
+    else { const d = TH.find(q => q.nm === nm); if (d) c = { T0: d.T0, T: d.fin }; else if (cur && !SCN.qStart) c = { T0: SCN.T0[0], T: SCN.T0[0] }; }
+    if (c) {
+      // はじめ (blue), then 上がった分 (red) on top of it
+      g.fillStyle = '#4f9fe0'; g.fillRect(x - 3, Y(c.T0), 6, bot - 4 - Y(c.T0));
+      if (c.T > c.T0) { g.fillStyle = '#e8604c'; g.fillRect(x - 3, Y(c.T), 6, Y(c.T0) - Y(c.T)); }
+      if (c.T - c.T0 >= .05) {
+        font(9, 900); g.textAlign = 'center'; g.textBaseline = 'bottom';
+        const tx = '＋' + r1(c.T - c.T0);
+        g.lineWidth = 3; g.strokeStyle = COL.dark ? 'rgba(10,18,40,.7)' : 'rgba(255,255,255,.85)'; g.strokeText(tx, x, Y(c.T) - 2);
+        g.fillStyle = '#e8604c'; g.fillText(tx, x, Y(c.T) - 2);
+      }
+    }
+    g.fillStyle = c ? '#4f9fe0' : (COL.dark ? '#596079' : '#b9b19c'); g.beginPath(); g.arc(x, bot, 9, 0, 7); g.fill();
+    if (cur) { g.strokeStyle = COL.dot; g.lineWidth = 2.5; g.stroke(); }
+    font(10, 900); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(nm, x, bot + .5);
+  });
+  // はじめ: a dashed line at the start temperature (the same for every wire in one task)
+  const showStart = !(SCN.qStart && !A && !TH.length);
+  if (showStart) {
+    const y = Y(SCN.T0[0]);
+    g.save(); g.setLineDash([3, 3]); g.strokeStyle = '#2f7fc4'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(o.txs[0] - 9, y); g.lineTo(o.txs[2] + 7, y); g.stroke(); g.restore();
+    if (!SCN.goal) {
+      font(9, 900); g.textAlign = 'right'; g.textBaseline = 'middle';
+      g.lineWidth = 3; g.strokeStyle = COL.dark ? 'rgba(10,18,40,.7)' : 'rgba(255,255,255,.85)'; g.strokeText('はじめ', o.txs[0] - 10, y);
+      g.fillStyle = COL.dark ? '#9fd0ff' : '#1f6fb4'; g.fillText('はじめ', o.txs[0] - 10, y);
+    }
+  }
+  if (SCN.goal) {
+    const gy = Y(SCN.goal[0]);
+    g.fillStyle = 'rgba(47,179,107,.85)'; g.fillRect(o.txs[0] - 9, gy - 2, o.txs[2] - o.txs[0] + 18, 4);
+    font(11, 900); const tx = SCN.goalTxt ? SCN.goalTxt[0] : ''; const tw = g.measureText(tx).width + 8;
+    g.fillStyle = '#2fb36b'; rr(o.txs[0] - 12 - tw, gy - 9, tw, 18, 6); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tx, o.txs[0] - 12 - tw / 2, gy + .5);
+  }
+};
+// blocks beside the thermometer (one tub: the orders of stages 1・2・4, and ためしてみよう)
+// the scale is zoomed to the part that matters (SCN.tlo…SCN.thi); one block = the yardstick (SCN.refUp ℃)
+const drawThermoBlk = () => {
+  const o = LY, x = o.tx, top = o.tt, bot = o.tb, lo = SCN.tlo, hi = SCN.thi, ref = SCN.refUp > 0 ? SCN.refUp : 6;
+  const Y = T => lerp(bot - 8, top + 4, clamp((T - lo) / (hi - lo), 0, 1));
+  const say = (tx, tx0, ty, col) => { g.lineWidth = 3; g.strokeStyle = COL.dark ? 'rgba(10,18,40,.75)' : 'rgba(255,255,255,.9)'; g.strokeText(tx, tx0, ty); g.fillStyle = col; g.fillText(tx, tx0, ty); };
+  const orange = COL.dark ? '#ffd08a' : '#a85a06', blue = COL.dark ? '#9fd0ff' : '#1f6fb4', green = COL.dark ? '#8ff0b8' : '#1d8a4f';
+  // the tube, a tick every 5℃
+  g.fillStyle = COL.face; rr(x - 6, top, 12, bot - top, 6); g.fill(); g.strokeStyle = COL.wire; g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = COL.ink; for (let T = Math.ceil(lo / 5) * 5; T <= hi; T += 5) g.fillRect(x + 2, Y(T), T % 10 ? 3 : 5, 1);
+  const T = Math.min(100, SCN.T[0]), T0 = SCN.T0[0], y0 = Y(T0);
+  g.fillStyle = '#e8604c'; g.fillRect(x - 3, Y(T), 6, bot - 4 - Y(T)); g.beginPath(); g.arc(x, bot, 9, 0, 7); g.fill();
+  if (T > hi + 1e-9) { g.beginPath(); g.moveTo(x - 6, top - 1); g.lineTo(x, top - 9); g.lineTo(x + 6, top - 1); g.closePath(); g.fill(); }
+  // a stack of blocks from the start line: each block is the yardstick; a last part of a block shows the whole block dashed
+  const stack = (x0, x1, up, fill, line) => {
+    for (let d = 0, k = 0; d < up - 1e-9 && k < 80; k++) {
+      const e = Math.min(up, d + ref), ya = Y(T0 + e), yb = Y(T0 + d);
+      g.fillStyle = fill; rr(x0, ya + 1, x1 - x0, Math.max(1, yb - ya - 2), 3); g.fill();
+      if (e - d < ref - 1e-9) { const yw = Y(T0 + d + ref); g.save(); g.setLineDash([3, 2]); g.strokeStyle = line; g.lineWidth = 1.2; rr(x0 + .5, yw + 1, x1 - x0 - 1, Math.max(1, yb - yw - 2), 3); g.stroke(); g.restore(); }
+      d = e;
+    }
+  };
+  // the start line
+  const lx0 = SCN.blk === 'tame' ? o.cols[0] - 3 : o.rc[0] - 3;
+  g.save(); g.setLineDash([3, 3]); g.strokeStyle = '#2f7fc4'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx0, y0); g.lineTo(x + 7, y0); g.stroke(); g.restore();
+  // its label goes under the line when the wire's name is in the way (narrow screens)
+  font(10, 900); g.textAlign = 'right';
+  const wl = LY.wl, hit = wl && wl[1] > lx0 - 2 - g.measureText(r1(T0) + '℃').width - 3 && y0 + 7 > wl[2] && y0 - 7 < wl[3];
+  if (hit) { g.textBaseline = 'top'; say(r1(T0) + '℃', lx0 - 2, Math.max(wl[3] + 1, y0 + 3), blue); } else { g.textBaseline = 'middle'; say(r1(T0) + '℃', lx0 - 2, y0, blue); }
+  if (SCN.blk === 'tame') {
+    // ためしてみよう: one column for each setting tried (the first is the yardstick), with a little wire under it
+    const cols = (R && R.tame && R.tame.cols) || [], cur = R && R.tame ? R.tame.cur : -1;
+    cols.forEach((c, i) => {
+      const cx0 = o.cols[0] + i * 18, cx1 = cx0 + 14, cm = (cx0 + cx1) / 2;
+      if (c.up > 0) stack(cx0, cx1, c.up, c.base ? '#ffb347' : '#e8604c', c.base ? '#d98a1a' : '#b3412f');
+      if (i === cur && !A) { g.strokeStyle = COL.dot; g.lineWidth = 2; rr(cx0 - 2, Y(T0 + c.up) - 1, 18, y0 - Y(T0 + c.up) + 2, 4); g.stroke(); }
+      font(9, 900); g.textAlign = 'center'; g.textBaseline = 'bottom';
+      if (c.up > 0) say('＋' + r1(c.up), cm, Y(T0 + c.up) - 1, c.base ? orange : (COL.dark ? '#ffb3a3' : '#c0392b'));
+      const mw = 4 + c.L / 10 * 3.4, lw = .8 + c.S * 1.3;
+      g.strokeStyle = COL.ink; g.lineCap = 'round'; g.lineWidth = lw; g.beginPath(); g.moveTo(cm - mw / 2, y0 + 8); g.lineTo(cm + mw / 2, y0 + 8); g.stroke(); g.lineCap = 'butt';
+      if (c.base) { font(8, 900); g.textBaseline = 'top'; say('基準', cm, y0 + 13, orange); }
+    });
+    return;
+  }
+  // an order: the yardstick (基準 ＋6℃) as one block, and the bracket from now to the goal with the yardstick's groups dashed inside
+  const [rx0, rx1] = o.rc, [fx0, fx1] = o.fr, gT = SCN.goal ? SCN.goal[0] : T0, gy = Y(gT);
+  stack(rx0, rx1, ref, '#ffb347', '#d98a1a');
+  font(9, 900); g.textAlign = 'center'; g.textBaseline = 'bottom'; say('＋' + r1(ref) + '℃', (rx0 + rx1) / 2, Y(T0 + ref) - 1, orange);
+  g.textBaseline = 'top'; say(SCN.refLab || '基準', (rx0 + rx1) / 2, y0 + 3, orange);
+  g.fillStyle = 'rgba(47,179,107,.14)'; g.fillRect(fx0, gy, fx1 - fx0, y0 - gy);
+  g.save(); g.setLineDash([4, 3]); g.strokeStyle = '#2fb36b'; g.lineWidth = 1.5; g.strokeRect(fx0 + .5, gy + .5, fx1 - fx0 - 1, Math.max(1, y0 - gy - 1));
+  for (let k = 1; k < 60 && T0 + k * ref < gT - 1e-9; k++) { const yy = Y(T0 + k * ref); g.beginPath(); g.moveTo(fx0 + 3, yy); g.lineTo(fx1 - 3, yy); g.stroke(); }
+  g.restore();
+  // the kid's own try stays as a grey outline while the app shows the answer
+  const bx0 = fx0 + 8, bx1 = fx1 - 8;
+  if (SCN.ghost != null && SCN.ghost > 0) { const yg = Y(T0 + SCN.ghost); g.save(); g.setLineDash([2, 2]); g.strokeStyle = COL.dark ? '#c9d3e8' : '#5d6475'; g.lineWidth = 1.5; rr(bx0 - 3, yg, bx1 - bx0 + 6, y0 - yg, 3); g.stroke(); g.restore(); }
+  const upNow = T - T0;
+  if (upNow > 1e-9) stack(bx0, bx1, upNow, '#e8604c', '#b3412f');
+  // かっこ on the right, and the goal line across to the thermometer
+  g.strokeStyle = '#2fb36b'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(fx1 + 1, gy); g.lineTo(fx1 + 6, gy); g.lineTo(fx1 + 6, y0); g.lineTo(fx1 + 1, y0); g.stroke();
+  g.fillStyle = 'rgba(47,179,107,.9)'; g.fillRect(fx1 + 6, gy - 1.5, x + 9 - fx1 - 6, 3);
+  // 40℃ over the bracket, and あと18℃ over that
+  const fm = (fx0 + fx1) / 2;
+  const topOf = u => u > 1e-9 ? Y(T0 + Math.ceil(u / ref - 1e-9) * ref) : y0;
+  const ty = Math.min(gy, topOf(upNow), SCN.ghost > 0 ? Y(T0 + SCN.ghost) : y0);
+  font(11, 900); g.textAlign = 'center'; g.textBaseline = 'bottom'; say(r1(gT) + '℃', fm, ty - 2, green);
+  const pill = 'あと' + r1(gT - T0) + '℃'; font(10, 900); const pw = g.measureText(pill).width + 10;
+  g.fillStyle = '#2fb36b'; rr(fm - pw / 2, ty - 32, pw, 17, 8); g.fill(); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(pill, fm, ty - 23.5);
+};
 const drawTubs = now => {
   LY.tubs.forEach((b, i) => {
     const T = Math.min(100, SCN.T[i] == null ? 20 : SCN.T[i]);
@@ -20113,15 +20501,21 @@ const drawTubs = now => {
     g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(b.x0 + 10, b.sy + 6, (b.x1 - b.x0) * .3, 3);
     g.restore();
     // the wire (coil) under the water: thicker for a thicker wire, glowing with the heat
+    // big enough to see the length and the thickness change; the stronger the current, the brighter it glows
     const w = SCN.wires[i] || SCN.wires[0], p = SCN.on ? clamp(Math.sqrt(SCN.P[i] || 0) / 2, .18, 1) : 0;
-    const steps = Math.max(4, Math.round(w.L / 10 * 5)), lw = 1.2 + 1.5 * w.S;
-    g.save();
-    if (p > 0) { g.shadowColor = 'rgba(255,120,40,' + (.4 + .5 * p) + ')'; g.shadowBlur = 6 + 12 * p; }
-    g.strokeStyle = p > 0 ? 'rgb(255,' + Math.round(lerp(190, 90, p)) + ',' + Math.round(lerp(80, 30, p)) + ')' : (COL.dark ? '#b8ad9e' : '#7a6f62');
-    g.lineWidth = lw; g.lineCap = 'round'; g.beginPath();
+    const ca = LY.sm ? 8 : 13, steps = Math.max(4, Math.round(w.L / 10 * 4)), lw = LY.sm ? 1.8 + 1.9 * w.S : 2.2 + 2.6 * w.S;
     const len = b.c1 - b.c0;
-    for (let k = 0; k <= steps * 8; k++) { const u = k / (steps * 8), x = b.c0 + u * len, y = b.cy + Math.sin(u * steps * Math.PI * 2) * 6; k ? g.lineTo(x, y) : g.moveTo(x, y); }
-    g.stroke(); g.restore();
+    const coil = () => { g.beginPath(); for (let k = 0; k <= steps * 6; k++) { const u = k / (steps * 6), x = b.c0 + u * len, y = b.cy + Math.sin(u * steps * Math.PI * 2) * ca; k ? g.lineTo(x, y) : g.moveTo(x, y); } };
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    const fl = SCN.pulse ? clamp(1 - (now - SCN.pulse) / 500, 0, 1) : 0;
+    if (p > 0 || fl > 0) {
+      // a soft halo round the coil (the current), or a short flash when the wire was changed
+      g.strokeStyle = p > 0 ? 'rgba(255,140,40,' + (.18 + .3 * p) + ')' : 'rgba(255,226,122,' + (.55 * fl) + ')';
+      g.lineWidth = lw + (p > 0 ? 8 + 14 * p : 10); coil(); g.stroke();
+    }
+    if (p > 0) { g.strokeStyle = 'rgba(255,200,90,' + (.35 + .3 * p) + ')'; g.lineWidth = lw + 3 + 4 * p; coil(); g.stroke(); }
+    g.strokeStyle = p > 0 ? 'rgb(255,' + Math.round(lerp(200, 80, p)) + ',' + Math.round(lerp(90, 30, p)) + ')' : (COL.dark ? '#c9bdad' : '#6f6458');
+    g.lineWidth = lw; coil(); g.stroke(); g.restore();
     // the front edge
     g.fillStyle = COL.rim; rr(b.x0 - 2, b.y0 - 3, b.x1 - b.x0 + 4, 9, 4); g.fill();
     g.fillStyle = COL.woodL; g.fillRect(b.x0 + 4, b.y0 - 2, b.x1 - b.x0 - 8, 2);
@@ -20132,17 +20526,28 @@ const drawTubWords = () => {
     const T = Math.min(100, SCN.T[i] == null ? 20 : SCN.T[i]), w = SCN.wires[i] || SCN.wires[0];
     // what the wire is
     font(10, 900); g.fillStyle = COL.dark ? '#f3f0e6' : '#18213a'; g.textAlign = 'center'; g.textBaseline = 'top';
-    const lab = (SCN.names ? SCN.names[i] + '・' : '') + '抵抗' + SC.ratio(SC.R(w));
+    const lab = SCN.wlab ? SC.wname(w) : (SCN.names ? SCN.names[i] + '・' : SCN.split && w.S === 1 && SC.NMW[w.L] ? SC.NMW[w.L] + '・' : '') + '抵抗' + SC.ratio(SC.R(w));
     g.lineWidth = 3; g.strokeStyle = COL.dark ? 'rgba(10,18,40,.55)' : 'rgba(255,255,255,.8)';
-    const lx = clamp((b.c0 + b.c1) / 2, b.x0 + 50, b.x1 - 50), mw = b.x1 - b.x0 - 16;
-    g.strokeText(lab, lx, b.cy + 8, mw); g.fillText(lab, lx, b.cy + 8, mw);
+    const lx = clamp((b.c0 + b.c1) / 2, b.x0 + 50, b.x1 - 50), mw = b.x1 - b.x0 - 16, ly = b.cy - (LY.sm ? 7 : 11) - 14;
+    if (SCN.wlab) font(LY.sm ? 11 : 12, 900);
+    g.strokeText(lab, lx, ly, mw); g.fillText(lab, lx, ly, mw);
+    if (i === 0) { const lw2 = Math.min(mw, g.measureText(lab).width) / 2; LY.wl = [lx - lw2, lx + lw2, ly, ly + 14]; }
+    font(10, 900);
     // the temperature in the water
     font(SCN.mode === 'one' ? 16 : 15, 900); g.textAlign = 'left'; g.textBaseline = 'top';
-    const txt = SCN.on && SCN.hide && SCN.hide.indexOf(i) >= 0 ? '？℃' : SCN.Ttxt && SCN.Ttxt[i] ? SCN.Ttxt[i] : (Math.round(T * 10) / 10).toFixed(1).replace(/\.0$/, '') + '℃';
-    g.lineWidth = 3; g.strokeStyle = COL.dark ? 'rgba(10,18,40,.6)' : 'rgba(255,255,255,.75)'; g.strokeText(txt, b.x0 + 12, Math.min(b.sy + 6, b.y1 - 24));
-    g.fillStyle = COL.dark ? '#fff' : '#18213a'; g.fillText(txt, b.x0 + 12, Math.min(b.sy + 6, b.y1 - 24));
-    font(10, 900); g.textAlign = 'right';
-    g.fillStyle = COL.dark ? '#dfe6ff' : '#3d4352'; g.fillText('水' + (SCN.m[i] || 100) + 'g', b.x1 - 10, Math.max(b.y0 + 10, Math.min(b.sy + 8, b.cy - 24)));
+    const txt = (SCN.on && SCN.hide && SCN.hide.indexOf(i) >= 0) || (SCN.qStart && !SCN.on && !SCN.Ttxt) ? '？℃' : SCN.Ttxt && SCN.Ttxt[i] ? SCN.Ttxt[i] : (Math.round(T * 10) / 10).toFixed(1).replace(/\.0$/, '') + '℃';
+    const ty = Math.min(b.sy + 6, b.y1 - 24, ly - 19);
+    g.lineWidth = 3; g.strokeStyle = COL.dark ? 'rgba(10,18,40,.6)' : 'rgba(255,255,255,.75)'; g.strokeText(txt, b.x0 + 12, ty);
+    g.fillStyle = COL.dark ? '#fff' : '#18213a'; g.fillText(txt, b.x0 + 12, ty);
+    // split (stage 6): after a run, the start and the rise under the temperature
+    if (SCN.split && SCN.Ttxt && !LY.sm && ty + 38 < b.cy) {
+      const sub = 'はじめ' + r1(SCN.T0[i]) + '℃＋' + r1(SCN.T[i] - SCN.T0[i]) + '℃';
+      font(10, 900); g.lineWidth = 3; g.strokeText(sub, b.x0 + 12, ty + 19); g.fillStyle = COL.dark ? '#cfe6ff' : '#1f5f9c'; g.fillText(sub, b.x0 + 12, ty + 19);
+    }
+    font(10, 900); g.fillStyle = COL.dark ? '#dfe6ff' : '#3d4352';
+    // with the blocks beside the tub, the water amount goes under the temperature (the start line's label sits at the tub's right edge)
+    if (SCN.blk) { g.textAlign = 'left'; g.fillText('水' + (SCN.m[i] || 100) + 'g', b.x0 + 13, ty + (SCN.mode === 'one' ? 21 : 20)); }
+    else { g.textAlign = 'right'; g.fillText('水' + (SCN.m[i] || 100) + 'g', b.x1 - 10, Math.max(b.y0 + 10, Math.min(b.sy + 8, b.cy - 24))); }
   });
 };
 const drawPlanks = () => {
@@ -20200,11 +20605,11 @@ const frame = now => {
   if (W > 1 && LY) {
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
     flowT += dt * (SCN.on ? 30 + 18 * clamp(SCN.ampRel || 1, 0, 6) : 0);
-    drawWall(); drawTubs(now); drawWires(); drawTubWords(); drawPlanks(); drawBattery(); drawAmm(); drawClock(); if (SCN.mode === 'one') drawThermo();
+    drawWall(); drawTubs(now); drawWires(); drawTubWords(); drawPlanks(); drawBattery(); drawAmm(); drawClock(); if (SCN.mode === 'one') { if (SCN.split && LY.txs) drawThermoSplit(); else if (SCN.blk && LY.rc) drawThermoBlk(); else drawThermo(); }
     spawn(dt); drawParts(dt);
     if (flash > 0) { g.fillStyle = 'rgba(255,214,120,' + (flash * .35) + ')'; g.fillRect(0, 0, W, H); flash = Math.max(0, flash - dt * 1.6); }
   }
-  raf = requestAnimationFrame(frame);
+  if (!raf) raf = requestAnimationFrame(frame);   // one frame booked at a time (a kick() while drawing must not book a second)
 };
 const kick = () => { if (!raf && open) { lastNow = 0; raf = requestAnimationFrame(frame); } };
 let flash = 0;
@@ -20223,7 +20628,7 @@ const placeCat = instant => {
   if (!LY) return;
   const two = SCN.mode === 'two', waiting = !((catAt.how === 'bath' || catAt.how === 'edge') && catAt.tub >= 0);
   // waiting: top-right, between the ammeter's wire and the clock / thermometer, small enough to keep off them
-  const room = two ? Math.min(W - LY.xr - 12, LY.tubs[0].y0 - 40) : Math.min(W - 46 - LY.xr - 6, LY.tubs[0].y0 - 30);
+  const room = two ? Math.min(W - LY.xr - 12, LY.tubs[0].y0 - 40) : Math.min(LY.catR - LY.xr - 6, LY.tubs[0].y0 - 30);
   const cs = waiting ? Math.round(clamp(Math.min(catSize(), room), 38, 76)) : catSize();
   catEl.style.setProperty('--cs', cs + 'px');
   let x, y, clip = 0;
@@ -20236,7 +20641,7 @@ const placeCat = instant => {
   } else {
     const b = LY.tubs[0];
     if (two) { x = W - cs - 6; y = 8; }
-    else { x = LY.xr + 6 + Math.max(0, (W - 46 - LY.xr - 6 - cs) / 2); y = 8; }
+    else { x = LY.xr + 6 + Math.max(0, (LY.catR - LY.xr - 6 - cs) / 2); y = 8; }
   }
   if (instant) { catEl.style.transition = 'none'; void catEl.offsetWidth; }
   catEl.style.left = Math.round(x) + 'px'; catEl.style.top = Math.round(y) + 'px';
@@ -20278,7 +20683,7 @@ let R = null, A = null, timers = [];
 const later = (f, ms) => { const t = setTimeout(() => { timers = timers.filter(x => x !== t); f(); }, ms); timers.push(t); return t; };
 const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 const OPT = SC.OPTS;
-const optLabel = (k, f, v) => f === 'sw' ? k.names[v] : OPT[f].t(v);
+const optLabel = (k, f, v) => f === 'sw' ? k.names[v] : k.labs && k.labs[f] ? k.labs[f](v) : OPT[f].t(v);
 const fixText = k => {
   const v = k.fix, out = [];
   if (k.free.indexOf('L') < 0 && k.free.indexOf('S') < 0 && k.mode === 'one') out.push(SC.wname({ L: v.L, S: v.S }));
@@ -20286,7 +20691,8 @@ const fixText = k => {
   else if (k.free.indexOf('S') < 0 && k.mode === 'one') out.push('太さ' + SC.dec(SC.fr(v.S, 10), 1) + 'mm²');
   if (k.free.indexOf('n') < 0 && k.free.indexOf('bm') < 0) out.push('乾電池' + v.n + '個' + (v.n > 1 ? '（' + (v.bm === 'ser' ? '直列' : '並列') + '）' : ''));
   else if (k.free.indexOf('n') < 0) out.push('乾電池' + v.n + '個');
-  if (k.free.indexOf('m') < 0) out.push('水' + v.m + 'g' + (k.mode === 'two' ? 'ずつ' : ''));
+  if (k.free.indexOf('m') < 0 && k.free.indexOf('mL') < 0) out.push('水' + v.m + 'g' + (k.mode === 'two' ? 'ずつ' : ''));
+  if (k.same) out.push('直列');
   if (k.free.indexOf('t') < 0) out.push(v.t + '分');
   return out.join('・');
 };
@@ -20306,12 +20712,14 @@ const ampMaxOf = es => { let m = 0; for (const e of es) m = Math.max(m, SC.num(S
 const hiOf = es => { let m = 0; for (const e of es) for (const f of SC.run(e).fin) m = Math.max(m, SC.num(f)); return m > 60 ? 100 : 60; };
 
 const renderStat = () => {
-  if (!R) { $s('sntStat').innerHTML = '<span class="sntQn">段階' + st.sel + '：' + escH(SC.STAGES[st.sel - 1].t) + '</span>'; return; }
-  const dots = R.ks.map((k, i) => '<i class="' + (R.marks[i] === 'p' ? 'p' : R.marks[i] === 'o' ? 'o' : '') + (i === R.i ? ' c' : '') + '"></i>').join('');
-  $s('sntStat').innerHTML = '<span class="sntQn">おきゃくさん' + Math.min(R.i + 1, 5) + '／5</span>' + (R.combo >= 2 ? '<span class="sntCb' + (R.cbPop ? ' pop' : '') + '">' + R.combo + 'コンボ！</span>' : '') + '<span class="sntDots" aria-hidden="true">' + dots + '</span>';
+  if (R && R.tame) { $s('sntStat').innerHTML = '<span class="sntQn">ためしてみよう</span><button type="button" class="sntUdeP" data-a="ude">うでだめし<small>できる段階をとばす</small></button>'; return; }
+  if (!R) { $s('sntStat').innerHTML = '<span class="sntQn">段階' + posOf(st.sel) + '：' + escH(STG(st.sel).t) + '</span>'; return; }
+  const n = R.ks.length;
+  const dots = R.ks.map((k, i) => '<i class="' + (R.marks[i] || '') + (i === R.i ? ' c' : '') + '"></i>').join('');
+  $s('sntStat').innerHTML = '<span class="sntQn">' + (R.ude ? 'うでだめし' : 'おきゃくさん') + Math.min(R.i + 1, n) + '／' + n + '</span>' + (R.combo >= 2 ? '<span class="sntCb' + (R.cbPop ? ' pop' : '') + '">' + R.combo + 'コンボ！</span>' : '') + '<span class="sntDots" aria-hidden="true">' + dots + '</span>';
   R.cbPop = false;
 };
-const lvButton = () => { $s('sntLv').innerHTML = '段階' + st.sel + DOWN; };
+const lvButton = () => { $s('sntLv').innerHTML = '段階' + posOf(st.sel) + DOWN; };
 const dock = h => { $s('sntDock').innerHTML = h; };
 const B = (a, cls, txt, sub) => '<button type="button" class="sntB ' + cls + '" data-a="' + a + '">' + txt + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
 const swBtn = () => '<button type="button" class="sntB sntSw" data-a="go" id="sntGo"><i aria-hidden="true"></i>スイッチ</button>';
@@ -20327,78 +20735,128 @@ const renderCtl = () => {
   if (k.kind === 'set') {
     el.innerHTML = k.free.map(f => {
       const vs = SC.optsOf(k, f), cur = R.sel[f];
-      const lab = f === 'sw' ? '左には' : OPT[f].lab;
+      const lab = f === 'sw' ? '左には' : OPT[f].lab;   // (stage 6 shows A・C・D on the stops)
       return '<div class="sntRow"><span>' + escH(lab) + '</span><div class="sntSeg' + (vs.length > 5 ? ' dense' : '') + '" data-k="' + f + '" role="radiogroup" aria-label="' + escH(lab) + '"><i class="sntKnob"></i>' +
         vs.map((v, i) => '<button type="button" role="radio" data-i="' + i + '" aria-checked="' + (v === cur) + '" aria-pressed="' + (v === cur) + '">' + escH(f === 't' ? String(v) : optLabel(k, f, v)) + '</button>').join('') + '</div></div>';
     }).join('');
-    placeKnobs();
+    placeKnobs(true);
   } else {
-    const long = k.choices.some(c => c.t.length > 11);
-    el.innerHTML = '<div class="sntChs' + (k.choices.length === 2 ? '' : '') + '">' + k.choices.map((c, i) => '<button type="button" class="sntCh' + (long ? ' long' : '') + '" data-c="' + i + '">' + escH(c.t) + '</button>').join('') + '</div>';
+    const chs = R.step === 'pre' ? k.pre.choices : k.choices, long = chs.some(c => c.t.length > 11);
+    el.innerHTML = '<div class="sntChs">' + chs.map((c, i) => '<button type="button" class="sntCh' + (long ? ' long' : '') + '" data-c="' + i + '">' + escH(c.t) + '</button>').join('') + '</div>';
   }
 };
-const placeKnobs = () => {
+// first: a new row puts its knob in place without sliding in from the left
+const placeKnobs = first => {
   for (const seg of $s('sntCtl').querySelectorAll('.sntSeg')) {
     const b = seg.querySelector('button[aria-pressed=true]'), kn = seg.querySelector('.sntKnob');
     if (!b || !kn) continue;
+    if (first) kn.style.transition = 'none';
     kn.style.width = b.offsetWidth + 'px'; kn.style.transform = 'translateX(' + (b.offsetLeft - 3) + 'px)';
+    if (first) { void kn.offsetWidth; kn.style.transition = ''; }
   }
 };
-const busy = () => !!A || (R && (R.phase === 'react' || R.phase === 'done' || R.phase === 'reveal'));
+const busy = () => !!A || (R && (R.phase === 'react' || R.phase === 'done' || R.phase === 'reveal' || R.phase === 'answer' || R.phase === 'run'));
 const choose = (f, i) => {
   if (!R || !R.k || R.k.kind !== 'set' || busy()) return;
   const v = SC.optsOf(R.k, f)[i];
   if (v === undefined || R.sel[f] === v) return;
-  R.sel[f] = v; sfx('click', i);
-  const seg = $s('sntCtl').querySelector('.sntSeg[data-k="' + f + '"]');
-  if (seg) { seg.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-pressed', String(j === i)); b.setAttribute('aria-checked', String(j === i)); }); placeKnobs(); }
-  showSet();
+  R.sel[f] = v; sfx('click', i); touched();
+  markSeg(f);
+  showSet(); SCN.pulse = performance.now();
 };
+const markSeg = f => {
+  const seg = $s('sntCtl').querySelector('.sntSeg[data-k="' + f + '"]'), i = SC.optsOf(R.k, f).indexOf(R.sel[f]);
+  if (seg) { seg.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-pressed', String(j === i)); b.setAttribute('aria-checked', String(j === i)); }); placeKnobs(); }
+};
+// the first touch in a task: the finger goes away and the controls stop glowing
+const touched = () => { demoEnd(); $s('sntCtl').classList.remove('hot'); };
 // the set-task scene for the current choice (the water goes back to where it started)
+const setExtra = k => { const sw = R.sel.sw !== undefined ? R.sel.sw : k.fix.sw; return { names: k.mode === 'two' ? [0, 1].map(i => k.short[(sw ? 1 - i : i)]) : null, planks: k.mode === 'two' ? k.tubName.map((n, i) => n + goalTxt(k)[i]) : null }; };
 const showSet = () => {
   const k = R.k, e = SC.expOf(k, R.sel);
-  setScene(e, { names: k.mode === 'two' ? [0, 1].map(i => k.short[(R.sel.sw ? 1 - i : i)]) : null, planks: k.mode === 'two' ? k.tubName.map((n, i) => n + goalTxt(k)[i]) : null });
-  SCN.goal = k.mode === 'one' ? k.goal.map(SC.num) : null; SCN.goalTxt = goalTxt(k);
+  setScene(e, setExtra(k));
+  SCN.goal = k.mode === 'one' && !k.tame ? k.goal.map(SC.num) : null; SCN.goalTxt = k.tame ? [] : goalTxt(k);
+  if (SCN.split) SCN.curNm = SC.NMW[e.v.L];
   catMood('wait');
   kick();
 };
 // the words above the controls for a set task
+const CTL_NAME = { L: '長さ', S: '太さ', n: '乾電池の数', bm: 'つなぎ方', link: 'つなぎ方', sw: '左に入れる電熱線', m: '水の量', t: '時間', mL: '左右の水の量', mR: '左右の水の量' };
+const doText = k => {
+  const a = []; for (const f of k.free) { const n = k.split && f === 'L' ? '電熱線' : CTL_NAME[f]; if (a.indexOf(n) < 0) a.push(n); }
+  return (a.length > 2 ? a.join('・') : a.join('と')) + 'をえらんで、スイッチ';
+};
 const setAsk = () => {
-  const k = R.k, gt = goalTxt(k), T0 = SC.tC(k.T0);
-  const h = k.mode === 'one' ? '<span class="g">' + gt[0] + '</span>にしよう（いま' + T0 + '）'
-    : '左を<span class="g">' + gt[0] + '</span>の' + k.tubName[0] + '、右を<span class="g">' + gt[1] + '</span>の' + k.tubName[1] + 'に（いま' + T0 + '）';
-  ask('', h, escH(fixText(k)) + '。めやす：' + escH(k.ref) + '。');
+  const k = R.k, gt = goalTxt(k);
+  const h = k.mode === 'one' ? '<span class="g">' + gt[0] + '</span>にしよう'
+    : k.same ? '両方を<span class="g">' + gt[0] + '</span>にしよう'
+      : '左を<span class="g">' + gt[0] + '</span>の' + k.tubName[0] + '、右を<span class="g">' + gt[1] + '</span>の' + k.tubName[1] + 'に';
+  ask('', h, escH(doText(k)) + '。' + (k.refTxt ? '<span class="sntRef">' + escH(k.refTxt) + '</span>' : k.ref ? '<span class="sntRef">めやす：' + escH(k.ref) + '</span>' : ''));
+};
+// the blocks' scale: from a little under the start to over the goal and the yardstick
+const blkRange = (T0, top) => { const lo = Math.max(0, Math.floor((T0 - 3) / 5) * 5); let hi = Math.ceil((top + 4) / 5) * 5; if (hi - lo < 25) hi = lo + 25; SCN.tlo = lo; SCN.thi = hi; };
+const setMode = on => { root.firstChild.classList.toggle('setm', !!on); };
+// which finger demo belongs to a set task's controls
+const tutKeyOf = k => { const f = k.free, has = x => f.indexOf(x) >= 0; return has('n') || has('bm') ? 'n' : has('link') ? 'link' : has('m') || has('t') ? 'm' : has('mL') ? 'mL' : has('L') || has('S') ? 'sw' : null; };
+// the split thermometers' scale: from a little under the coolest start to over the hottest end
+const thRange = es => {
+  let lo = 1e9, hi = 0;
+  for (const e of es) { const r = SC.run(e); e.tubs.forEach((b, i) => { lo = Math.min(lo, SC.num(b.T0)); hi = Math.max(hi, SC.num(r.fin[i])); }); }
+  SCN.tlo = Math.max(0, Math.floor((lo - 4) / 10) * 10); SCN.thi = Math.max(SCN.tlo + 40, Math.ceil((hi + 3) / 10) * 10);
+};
+// what the condition step settled, shown in front of the question (電圧が同じ / 電流が同じ / 直列は2倍・3倍になる)
+const condOf = k => k.pre ? (k.pre.tag || (k.pre.tagPre + k.pre.choices.find(c => c.ok).t)) : '';
+const GUESS_SUB = () => R.ude ? 'ヒントなしで、えらんでね。えらぶと実験で確かめるよ。' : '<b>よそうして</b>えらぶと、実験で確かめるよ。';
+const askGuess = sub => {
+  const k = R.k, hd = k.head ? escH(k.head + (/[。！？]$/.test(k.head) ? '' : '。')) : '';
+  if (R.step === 'pre') {
+    // the question stays above the condition, so the kid can see what the experiment is
+    const ctx = k.pre.how ? escH(k.q) : '';
+    ask(hd + (hd && ctx ? '<br>' : '') + ctx, escH(k.pre.q), sub !== undefined ? sub : k.pre.how ? '答えの前に、電圧と電流のどちらが同じかを見よう。' : '');
+  } else ask(hd, (k.pre ? '<span class="sntTag">' + escH(condOf(k)) + '</span>' : '') + escH(k.q), sub !== undefined ? sub : GUESS_SUB());
 };
 const loadTask = () => {
   clearTimers(); A = null; humOff();
   const k = R.k = R.ks[R.i];
   R.tries = 0; R.phase = k.kind === 'set' ? 'set' : 'guess'; R.picked = -1; R.missed = false;
+  R.step = k.pre ? 'pre' : 'main'; R.preOk = null; R.mainOk = null;
+  TH = []; SCN.split = !!k.split; SCN.qStart = !!k.hideStart; SCN.curNm = null; SCN.ghost = null;
+  SCN.blk = k.kind === 'set' && k.mode === 'one' && !k.split && k.refUp ? 'order' : null;
+  SCN.refUp = k.refUp ? SC.num(k.refUp) : 0; SCN.refLab = k.refLab || ''; SCN.wlab = k.kind === 'set' && k.st === 1;
+  setMode(k.kind === 'set');
   if (k.kind === 'set') {
     R.sel = {}; for (const f of k.free) R.sel[f] = k.fix[f] !== undefined ? k.fix[f] : SC.optsOf(k, f)[0];
     if (SC.hit(k, R.sel)) { const others = SC.allSel(k).filter(s => !SC.hit(k, s)); R.sel = Object.assign({}, pickOne(others)); }
     const all = SC.allSel(k).map(s => SC.expOf(k, s));
-    SCN.ampMax = ampMaxOf(all); SCN.hi = hiOf(all);
+    SCN.ampMax = ampMaxOf(all); SCN.hi = hiOf(all); if (SCN.split) thRange(all);
+    if (SCN.blk) blkRange(SC.num(k.T0), Math.max(SC.num(k.goal[0]), SC.num(k.T0) + SCN.refUp));
     showSet(); setAsk();
     dock(swBtn());
+    renderCtl(); $s('sntCtl').classList.add('hot');
+    const tk = tutKeyOf(k); later(() => demoFor(tk), 400);
   } else {
     const e0 = k.show[0];
-    SCN.ampMax = ampMaxOf(k.show); SCN.hi = hiOf(k.show);
+    SCN.ampMax = ampMaxOf(k.show); SCN.hi = hiOf(k.show); if (SCN.split) thRange(k.show);
     setScene(e0, { names: k.two ? k.names : null });
     SCN.goal = null;
+    if (SCN.split && k.showLab) SCN.curNm = k.showLab[0];
     catMood('wait');
-    ask(k.head ? escH(k.head) : '', escH(k.q), '<b>よそうして</b>えらぶと、実験で確かめるよ。');
-    dock(B('hint', 'ghost', 'ヒント'));
+    askGuess();
+    dock(R.ude ? B('quitUde', 'ghost', 'やめる') : B('hint', 'ghost', 'ヒント'));
+    renderCtl(); $s('sntCtl').classList.remove('hot');
+    later(() => demoFor(R.step === 'pre' ? 'pre' : 'ch'), 400);
   }
-  renderCtl(); renderStat(); kick();
+  renderStat(); kick();
 };
 // run one experiment on the scene (the minutes go by fast)
 const heat = (e, extra, done) => {
   setScene(e, extra);
   SCN.hide = (extra && extra.hide) || [];
+  if (SCN.split && extra && extra.nm) SCN.curNm = extra.nm;
   const res = SC.run(e);
   const ampRel = SC.num(res.c.It);
   SCN.P = res.c.P.map(SC.num); SCN.on = true; SCN.ampShown = true; SCN.amp = SC.num(res.amp); SCN.ampTxt = SC.aC(res.amp); SCN.ampRel = ampRel;
-  const dur = reducedMo() ? 500 : clamp(900 + 130 * e.t, 1100, 2400);
+  const dur = reducedMo() ? (extra && extra.quick ? 350 : 500) : extra && extra.quick ? 1200 : clamp(900 + 130 * e.t, 1100, 2400);
   A = { res, t0: performance.now(), dur, done, lastT: SCN.T0.map(Math.floor) };
   humOn(ampRel); sfx('sw');
   catMood('wait', -1, 'sntCat peek');
@@ -20409,22 +20867,26 @@ const stepAnim = now => {
   const u = clamp((now - A.t0) / A.dur, 0, 1);
   SCN.u = u;
   SCN.T = A.res.fin.map((f, i) => SCN.hide.indexOf(i) >= 0 ? SCN.T0[i] : Math.min(100, lerp(SCN.T0[i], SC.num(f), u)));
+  if (R && R.tame && R.tame.live >= 0) R.tame.cols[R.tame.live].up = Math.max(0, SCN.T[0] - SCN.T0[0]);
   const T = Math.floor(SCN.T[0]);
   if (T > A.lastT[0]) { A.lastT[0] = T; if (Math.random() < .5) sfx('tick', T - 20); }
   if (Math.random() < .05) sfx('blub');
   if (u >= 1) {
     SCN.on = false; humOff();
     SCN.Ttxt = A.res.fin.map((f, i) => SCN.hide.indexOf(i) >= 0 ? '？℃' : SC.num(f) >= 100 ? '100℃' : SC.tC(f));
+    if (SCN.split && SCN.curNm) thPut(SCN.curNm, SCN.T0[0], Math.min(100, SC.num(A.res.fin[0])));
     const d = A.done; A = null; if (d) d(); kick();
   }
 };
 const go = () => {
   if (!R || !R.k || R.k.kind !== 'set' || busy()) return;
+  touched();
+  if (R.tame) { goTame(); return; }
   const k = R.k, e = SC.expOf(k, R.sel);
   R.tries++;
   const sw = $s('sntGo'); if (sw) { sw.classList.add('on'); sw.disabled = true; }
   $s('sntCtl').querySelectorAll('button').forEach(b => { b.disabled = true; });
-  heat(e, { names: SCN.names, planks: SCN.planks }, () => react(e));
+  heat(e, { names: SCN.names, planks: SCN.planks, nm: SCN.split ? SC.NMW[e.v.L] : null }, () => react(e));
   SCN.goal = k.mode === 'one' ? k.goal.map(SC.num) : null; SCN.goalTxt = goalTxt(k);
 };
 const SUCCESS = ['ごくらく〜♪', 'いい湯だにゃ〜', 'ぴったり！', 'とろける〜♪', 'ほっこり〜'];
@@ -20440,13 +20902,9 @@ const lesson = (k, e, res) => {
     const hot = SC.lt(res.up[1], res.up[0]) ? 0 : 1;
     return (v.link === 'ser' ? '直列：同じ電流なので、電気抵抗が大きい' : '並列：電流が大きい（電気抵抗が小さい）') + nm[hot] + '方が熱い（左＋' + up[0] + '・右＋' + up[1] + '）。';
   }
+  if (k.st === 6) return SC.NMW[v.L] + '（' + v.L + 'cm）：電気抵抗' + SC.ratio(SC.R({ L: v.L, S: v.S })) + '、電流' + a + '。はじめ' + SC.tC(k.T0) + '＋' + up[0] + '＝' + SC.tC(res.fin[0]) + '。';
+  if (k.st === 7) return '直列なので、どちらにも同じ電流' + a + '。水' + v.mL + 'g・' + v.mR + 'gで、左＋' + up[0] + '・右＋' + up[1] + '。';
   return '水' + v.m + 'g・' + v.t + '分で＋' + up[0] + '。' + (v.n > 1 ? '（乾電池2個の直列で発熱量4倍）' : '');
-};
-const hintOf = (k, e, hot) => {
-  if (k.st === 1) return hot ? '電流を小さくしよう。長くする？細くする？' : '電流を大きくしよう。短くする？太くする？';
-  if (k.st === 2) return hot ? '乾電池をへらすか、並列にしてみよう。' + (k.free.indexOf('L') >= 0 ? '電熱線を長くしても電流は小さくなるよ。' : '') : '直列にすると電圧が上がって、電流が大きくなるよ。' + (k.free.indexOf('L') >= 0 ? '電熱線を短くしても電流は大きくなるよ。' : '');
-  if (k.st === 4) return hot ? '水をふやすか、時間を短くしよう。' : '水をへらすか、時間を長くしよう。';
-  return '';
 };
 const react = e => {
   const k = R.k, res = SC.run(e);
@@ -20464,17 +20922,26 @@ const react = e => {
     if (big && !reducedMo()) flash = 1;
     sfx('yay', R.combo || 1);
     fx(pickOne(SUCCESS), 'yay' + (big ? ' big' : ''), perfect ? (R.combo >= 2 ? R.combo + 'れんぞく！いっぱつ！' : 'いっぱつ！') : R.tries + '回目でぴったり');
-    ask('', '<span class="ok">ぴったり！' + (k.mode === 'one' ? SC.tC(k.goal[0]) : '') + '</span>' + (perfect ? 'いっぱつ！' : ''), escH(ln));
+    ask('', '<span class="ok">ぴったり！' + (k.mode === 'one' ? SC.tC(k.goal[0]) : '') + '</span>' + (perfect ? 'いっぱつ！' : ''), escH(ln + blkWords(res)));
     R.phase = 'done';
-    dock(B('next', 'main', R.i >= 4 ? 'けっかを見る' : 'つぎのおきゃくさん'));
+    dock(B('next', 'main', R.i >= R.ks.length - 1 ? 'けっかを見る' : 'つぎのおきゃくさん'));
     renderStat();
     return;
   }
-  // not yet: the cat jumps out or shivers; try again straight away
+  // not this time: the cat jumps out or shivers, then the app shows the answer
   if (R.tries === 1) { R.combo = 0; }
   const boil = res.fin.some(f => SC.num(f) >= 100);
   let tub = 0, hot;
-  if (k.mode === 'two') {
+  if (k.mode === 'two' && k.same) {
+    // both tubs should end at the same temperature
+    const want = goalTxt(k)[0], got = res.fin.map(f => SC.tC(f)), even = Math.abs(diff[0] - diff[1]) < 1e-9;
+    if (diff[0] > 0 && diff[1] > 0) { hot = true; tub = diff[0] >= diff[1] ? 0 : 1; }
+    else if (diff[0] < 0 && diff[1] < 0) { hot = false; tub = diff[0] <= diff[1] ? 0 : 1; }
+    else { tub = diff[0] > 0 ? 0 : 1; hot = true; }
+    const head = even ? (hot ? 'そろったけど、あつすぎ！' : 'そろったけど、ぬるい！') : 'そろわない！';
+    const hint = even ? '水が多いほど、上がり方は小さいよ。' : '発熱量が2倍の方は、水も2倍にすると同じだけ上がるよ。';
+    ask('', '<span class="' + (hot ? 'hot' : 'cold') + '">' + head + '</span>左' + got[0] + '・右' + got[1], 'ねらいは両方' + want + '。' + escH(ln) + escH(hint));
+  } else if (k.mode === 'two') {
     const order = (SC.num(res.up[0]) > SC.num(res.up[1])) === k.hotLeft;
     tub = Math.abs(diff[0]) >= Math.abs(diff[1]) ? 0 : 1; hot = diff[tub] > 0;
     if (!order) {
@@ -20489,41 +20956,113 @@ const react = e => {
   } else {
     hot = diff[0] > 0;
     const d = SC.tC(SC.fr(Math.round(Math.abs(diff[0]) * 10), 10));
-    ask('', '<span class="' + (hot ? 'hot' : 'cold') + '">' + (boil ? 'ふっとうしちゃった！' : hot ? 'あつすぎ！' + d + 'オーバー' : 'ぬるい！あと' + d) + '</span>', escH(ln) + (boil ? '水は100℃でふっとうするよ。' : '') + escH(hintOf(k, e, hot)));
+    ask('', '<span class="' + (hot ? 'hot' : 'cold') + '">' + (boil ? 'ふっとうしちゃった！' : hot ? 'あつすぎ！' + d + 'オーバー' : 'ぬるい！あと' + d) + '</span>', escH(ln + blkWords(res)) + (boil ? '水は100℃でふっとうするよ。' : ''));
   }
   catMood('edge', tub, 'sntCat ' + (hot ? 'hot' : 'cold'));
   if (hot) { puff(tub); sfx('hot'); fx(boil ? 'ふっとう！' : pickOne(HOTW), 'hot'); if (!reducedMo()) { stageEl.classList.remove('shake'); void stageEl.offsetWidth; stageEl.classList.add('shake'); } }
   else { puff(tub, true); sfx('cold'); fx(pickOne(COLDW), 'cold'); }
+  R.marks[R.i] = 'o';
   renderStat();
-  later(() => {
+  later(() => showAnswer(res), reducedMo() ? 400 : 1300);
+};
+// ＋18℃ is 3 blocks (the yardstick 基準 ＋6℃): said after a run of an order with blocks
+const blkWords = res => {
+  if (SCN.blk !== 'order' || !(SCN.refUp > 0) || !R.k.refUp) return '';
+  const f = SC.div(res.up[0], R.k.refUp), n = SC.num(f);
+  // never a rounded number: 4/3 is 「1こと3分の1」, not 1.3; 「つ」 counts up to 9, then 「10こ分」
+  const w = f[1] === 1 ? f[0] + (f[0] < 10 ? 'つ分' : 'こ分') : f[0] === 1 && f[1] === 2 ? '半分' : n < 1 ? f[1] + '分の' + f[0]
+    : SC.dec(f, 1) ? SC.dec(f, 1) + 'こ分' : Math.floor(n) + 'こと' + f[1] + '分の' + (f[0] % f[1]);
+  return 'ブロック' + w + '。';
+};
+// the setting that was right, in words (長さ10cm・太さ0.3mm² / 並列・左に短い10cm …)
+const ansText = k => k.free.filter(f => f !== 'mR').map(f => {
+  if (f === 'sw') return '左に' + k.names[k.ans.sw];
+  if (f === 'mL') return '左' + k.ans.mL + 'g・右' + k.ans.mR + 'g';
+  return (k.split && f === 'L' ? '' : { L: '長さ', S: '太さ', n: '乾電池', m: '水' }[f] || '') + optLabel(k, f, k.ans[f]);
+}).join('・');
+// a miss: the app moves the controls to the answer one by one, then runs it once, quickly (the kid's try stays grey)
+const showAnswer = res0 => {
+  const k = R && R.k; if (!k || R.phase !== 'react') return;
+  R.phase = 'answer'; catMood('wait');
+  if (SCN.blk === 'order') SCN.ghost = SC.num(res0.up[0]);
+  ask('', 'こたえを見てみよう', '');
+  const fs = k.free.filter(f => R.sel[f] !== k.ans[f]);
+  let j = 0;
+  const step = () => {
     if (!R || R.k !== k) return;
-    R.phase = 'set';
-    renderCtl();
-    dock(swBtn());
-    catMood('wait');
-  }, reducedMo() ? 300 : 1100);
+    if (j < fs.length) {
+      const f = fs[j++]; R.sel[f] = k.ans[f]; markSeg(f); sfx('click', SC.optsOf(k, f).indexOf(k.ans[f]));
+      const seg = $s('sntCtl').querySelector('.sntSeg[data-k="' + f + '"]'); if (seg) { seg.classList.remove('ans'); void seg.offsetWidth; seg.classList.add('ans'); }
+      showSet(); SCN.pulse = performance.now();
+      later(step, reducedMo() ? 120 : 480); return;
+    }
+    const e = SC.expOf(k, R.sel), x = setExtra(k);
+    heat(e, { names: x.names, planks: x.planks, nm: SCN.split ? SC.NMW[e.v.L] : null, quick: true }, () => answered(e));
+    SCN.goal = k.mode === 'one' ? k.goal.map(SC.num) : null; SCN.goalTxt = goalTxt(k);
+  };
+  later(step, reducedMo() ? 100 : 300);
+};
+const answered = e => {
+  const k = R.k, res = SC.run(e), last = R.i >= R.ks.length - 1;
+  const hotTub = k.mode === 'two' ? (k.hotLeft ? 0 : 1) : 0;
+  R.phase = 'done';
+  catMood('bath', hotTub); splash(hotTub); sfx('ok');
+  ask('', 'こたえは<span class="ok">' + escH(ansText(k)) + '</span>', escH(lesson(k, e, res) + blkWords(res)));
+  dock(B('next', 'main', last ? 'けっかを見る' : 'つぎのおきゃくさん'));
+  renderStat();
 };
 
 /* ---------- guess tasks ---------- */
+// what one experiment of a guess task showed (only what the question asks)
+const outText = (k, j, r, e) => {
+  const lab = k.showLab ? k.showLab[j] + '：' : '';
+  if (k.ampOnly) return '電流' + SC.aC(r.amp);
+  if (k.focus !== undefined) return (k.focus ? '右' : '左') + SC.tC(r.fin[k.focus]);
+  if (r.up.length > 1) return lab + (k.show.length > 1 ? '左＋' + SC.tC(r.up[0]) + '・右＋' + SC.tC(r.up[1]) : '左' + SC.tC(r.fin[0]) + '・右' + SC.tC(r.fin[1]));
+  if (k.table) return lab + '＋' + SC.tC(r.up[0]);
+  if (k.split) return lab + SC.tC(e.tubs[0].T0) + '＋' + SC.tC(r.up[0]) + '＝' + SC.tC(r.fin[0]);
+  if (k.show.length > 1) return lab + '＋' + SC.tC(r.up[0]);
+  return SC.tC(r.fin[0]);
+};
+const PREH = {
+  one: '電熱線は1本ずつ、同じ電源につなぐよ。電源が同じなら、何が同じ？',
+  par: '並列は、どの電熱線も乾電池に直接つながっているよ',
+  ser: '直列は1本の道。電気の通り道が分かれていないよ'
+};
+// the condition step: pick 電圧 or 電流 first (in うでだめし, one pick; the right one is shown and the question goes on)
+const pickPre = i => {
+  const k = R.k, c = k.pre.choices[i]; if (!c) return;
+  touched();
+  const bs = $s('sntCtl').querySelectorAll('.sntCh'), right = k.pre.choices.find(x => x.ok);
+  R.preOk = !!c.ok;
+  if (!c.ok) { R.missed = true; if (!R.ude) R.combo = 0; }
+  bs.forEach((b, j) => { b.disabled = true; if (k.pre.choices[j].ok) b.classList.add('ok'); else if (j === i) b.classList.add('ng'); });
+  sfx(c.ok ? (R.ude ? 'ok' : 'pop') : 'bad');
+  if (!c.ok && !R.ude) { fx('おしい！', 'cold'); catMood('wait', -1, 'sntCat cold'); }
+  R.phase = 'run';
+  if (!R.ude) askGuess(c.ok ? '<span class="ok">そう！</span>' + escH(c.why) + '。' : '<span class="hot">おしい！</span>' + escH(c.why) + '。');
+  renderStat();
+  later(() => {
+    if (!R || R.k !== k) return;
+    R.step = 'main'; R.phase = 'guess'; renderCtl(); catMood('wait');
+    askGuess(R.ude ? (c.ok ? '<span class="ok">○</span>' : '<span class="hot">×</span>こたえは「' + escH(right.t) + '」。') + 'つぎに答えをえらんでね。'
+      : c.ok ? '<span class="ok">そう！</span>' + escH(c.why) + '。' : '同じなのは「' + escH(right.t.replace('が同じ', '')) + '」。' + escH(right.why) + '。');
+    later(() => demoFor('ch'), 300);
+  }, c.ok ? (reducedMo() ? 300 : 700) : 1500);   // a wrong pick: time to read why (not motion), also with less motion
+};
 const pickChoice = i => {
   if (!R || !R.k || R.k.kind !== 'yoso' || R.phase !== 'guess' || A) return;
+  if (R.step === 'pre') { pickPre(i); return; }
   const k = R.k, c = k.choices[i]; if (!c) return;
+  touched();
   const bs = $s('sntCtl').querySelectorAll('.sntCh');
-  if (!c.ok) {
-    // not this one: say why, and pick again straight away (it is no longer いっぱつ)
-    if (!R.missed) { R.missed = true; R.combo = 0; }
-    if (bs[i]) { bs[i].classList.add('ng'); bs[i].disabled = true; }
-    sfx('bad'); fx('おしい！', 'cold'); catMood('wait', -1, 'sntCat cold');
-    ask(k.head ? escH(k.head) : '', escH(k.q), '<span class="hot">おしい！</span>' + escH(c.why) + '。もう一度えらんでね。');
-    renderStat();
-    later(() => { if (R && R.k === k && R.phase === 'guess') catMood('wait'); }, 900);
-    return;
-  }
+  // one pick only: right or not, the experiment runs and shows the answer (no picking again and again)
+  R.mainOk = !!c.ok;
+  if (!c.ok) { R.missed = true; if (!R.ude) R.combo = 0; if (bs[i]) bs[i].classList.add('ng'); }
   R.picked = i; R.phase = 'run';
   bs.forEach((b, j) => { b.disabled = true; if (j !== i && !b.classList.contains('ng')) b.classList.add('dim'); });
   sfx('pop');
-  dock(B('hint', 'ghost', 'ヒント'));
-  $s('sntDock').querySelector('button').disabled = true;
+  if (!R.ude) { dock(B('hint', 'ghost', 'ヒント')); $s('sntDock').querySelector('button').disabled = true; }
   // run every experiment of the task, one after another, and list what came out
   // (only what the question asks: the current alone, or one of the two tubs — the other one is the next question)
   const hide = k.ampOnly ? [0, 1] : k.focus !== undefined ? [1 - k.focus] : [];
@@ -20532,100 +21071,241 @@ const pickChoice = i => {
     if (!R || R.k !== k) return;
     if (j >= k.show.length) { reveal(out); return; }
     const e = k.show[j];
-    heat(e, { names: k.two ? k.names : null, hide }, () => {
-      const r = SC.run(e);
-      out.push(k.ampOnly ? '電流' + SC.aC(r.amp) : k.focus !== undefined ? (k.focus ? '右' : '左') + SC.tC(r.fin[k.focus])
-        : k.show.length > 1 || k.table ? (k.showLab ? k.showLab[j] + '：' : '') + '＋' + SC.tC(r.up[0]) : r.up.length > 1 ? '左' + SC.tC(r.fin[0]) + '・右' + SC.tC(r.fin[1]) : SC.tC(r.fin[0]));
+    heat(e, { names: k.two ? k.names : null, hide, nm: k.split && k.showLab ? k.showLab[j] : null }, () => {
+      out.push(outText(k, j, SC.run(e), e));
       later(() => one(j + 1), j + 1 < k.show.length ? 450 : 200);
     });
-    ask(k.head ? escH(k.head) : '', escH(k.q), out.length ? escH(out.join('、')) : '実験中…');
+    askGuess(out.length ? escH(out.join('、')) : '実験中…');
   };
   one(0);
 };
 const reveal = out => {
-  const k = R.k, c = k.choices[R.picked], first = !R.missed;
+  const k = R.k, okI = k.choices.findIndex(c => c.ok), c = k.choices[okI], res = out.join('、');
   R.phase = 'reveal';
-  if (first) { R.perf++; R.combo++; R.cbPop = true; R.maxC = Math.max(R.maxC, R.combo); R.marks[R.i] = 'p'; } else { R.combo = 0; R.marks[R.i] = 'o'; }
   const bs = $s('sntCtl').querySelectorAll('.sntCh');
   bs.forEach((b, j) => { b.classList.remove('dim'); if (k.choices[j].ok) b.classList.add('ok'); else if (!b.classList.contains('ng')) b.classList.add('dim'); });
-  const res = out.join('、');
-  const tub = k.focus || 0;
-  catMood('bath', tub); splash(tub, first && R.combo >= 3); later(() => cheer(tub, R ? Math.max(1, R.combo) : 1), 200);
-  if (first && R.combo >= 3 && !reducedMo()) flash = 1;
-  if (first) { sfx('yay', R.combo); fx(pickOne(['ピタリ！', 'よそう的中！']), 'yay', R.combo >= 2 ? R.combo + 'れんぞく！' : ''); }
-  else { sfx('ok'); fx('正解！', 'yay'); }
-  ask(res ? '実験の結果：' + escH(res) : '', '<span class="ok">' + (first ? 'ピタリ！' : '正解！') + '</span>' + escH(c.t), escH(c.why) + '。');
-  dock(B('next', 'main', R.i >= 4 ? 'けっかを見る' : 'つぎへ'));
+  const tub = k.focus || 0, last = R.i >= R.ks.length - 1;
+  if (R.ude) {
+    const pass = R.preOk !== false && R.mainOk;
+    R.marks[R.i] = pass ? 'p' : 'x';
+    if (pass) { catMood('bath', tub); splash(tub); sfx('ok'); fx('正解！', 'yay'); }
+    else { catMood('wait'); sfx('cold'); }
+    ask(res ? '実験の結果：' + escH(res) : '', pass ? '<span class="ok">正解！</span>' + escH(c.t) : '<span class="hot">ざんねん</span>答えは「' + escH(c.t) + '」',
+      R.preOk === false && R.mainOk ? '答えは合っていたけど、電圧と電流のどちらが同じかで×。' + escH(c.why) + '。' : escH(c.why) + '。');
+    dock(B('quitUde', 'ghost', 'やめる') + B('next', 'main', last ? 'けっかを見る' : 'つぎへ'));
+    renderStat();
+    return;
+  }
+  const first = !R.missed;
+  if (!first) {
+    R.combo = 0; R.marks[R.i] = 'o';
+    catMood('wait'); sfx('cold');
+    ask(res ? '実験の結果：' + escH(res) : '', (k.pre ? '<span class="sntTag">' + escH(condOf(k)) + '</span>' : '') + '<span class="hot">おしい！</span>こたえは「' + escH(c.t) + '」',
+      R.preOk === false && R.mainOk ? '答えは合っていたよ。同じなのは「' + escH(k.pre.choices.find(x => x.ok).t.replace('が同じ', '')) + '」。' + escH(c.why) + '。' : escH(c.why) + '。');
+    dock(B('next', 'main', last ? 'けっかを見る' : 'つぎへ'));
+    renderStat();
+    return;
+  }
+  R.perf++; R.combo++; R.cbPop = true; R.maxC = Math.max(R.maxC, R.combo); R.marks[R.i] = 'p';
+  catMood('bath', tub); splash(tub, R.combo >= 3); later(() => cheer(tub, R ? Math.max(1, R.combo) : 1), 200);
+  if (R.combo >= 3 && !reducedMo()) flash = 1;
+  sfx('yay', R.combo); fx(pickOne(['ピタリ！', 'よそう的中！']), 'yay', R.combo >= 2 ? R.combo + 'れんぞく！' : '');
+  ask(res ? '実験の結果：' + escH(res) : '', (k.pre ? '<span class="sntTag">' + escH(condOf(k)) + '</span>' : '') + '<span class="ok">ピタリ！</span>' + escH(c.t), escH(c.why) + '。');
+  dock(B('next', 'main', last ? 'けっかを見る' : 'つぎへ'));
   renderStat();
 };
 const hint = () => {
-  if (!R || !R.k || R.k.kind !== 'yoso' || R.phase !== 'guess') return;
-  const sub = $s('sntSub'); sub.innerHTML = '<b>ヒント：</b>' + escH(R.k.hint || ''); sfx('pop');
+  if (!R || !R.k || R.k.kind !== 'yoso' || R.phase !== 'guess' || R.ude) return;
+  const k = R.k, h = R.step === 'pre' ? (k.pre.how ? PREH[k.pre.how] : k.hint) : k.hint;
+  $s('sntSub').innerHTML = '<b>ヒント：</b>' + escH(h || ''); sfx('pop');
+};
+
+/* ---------- ためしてみよう (stage 1, before the customers): change the wire, and see the blocks pile up ---------- */
+const TAMEK = () => ({ kind: 'set', tame: true, st: 1, mode: 'one', r0: SC.R0, I0: SC.I0, fix: { n: 1, bm: 'ser', m: 100, t: 3, L: 10, S: 1 }, free: ['L', 'S'], T0: SC.fr(20), goal: [], ans: {} });
+const tameUp = (k, sel) => SC.num(SC.run(SC.expOf(k, sel)).up[0]);
+const startTame = () => {
+  closeSheet(); $s('sntPanel').hidden = true; clearTimers(); A = null; humOff(); demoEnd(true);
+  const k = TAMEK();
+  R = { st: 1, ks: SC.round(1), i: 0, perf: 0, combo: 0, maxC: 0, marks: [], t0: Date.now(), k, phase: 'set', sel: { L: 10, S: 1 }, tries: 0,
+    tame: { cols: [{ L: 10, S: 1, up: tameUp(k, { L: 10, S: 1 }), base: true }], cur: 0, live: -1, runs: 0, fL: false, fS: false } };
+  TH = []; SCN.split = false; SCN.qStart = false; SCN.curNm = null; SCN.ghost = null;
+  SCN.blk = 'tame'; SCN.refUp = R.tame.cols[0].up; SCN.refLab = '基準'; SCN.wlab = true; SCN.ampMax = 2; SCN.hi = 60;
+  blkRange(20, 38);
+  setMode(true);
+  showSet(); tameAsk(); tameDock();
+  renderCtl(); $s('sntCtl').classList.add('hot'); renderStat(); lvButton(); kick(); sfx('pop');
+  later(() => demoFor('sw'), 450);
+};
+const tameAsk = (h, sub) => ask('', h || '長さや太さを変えて、スイッチ', sub || '上がった分が、温度計の横にブロックで積まれるよ。左はしは基準（10cm・0.1mm²）。');
+const tameDock = () => {
+  const T = R.tame, can = T.runs > 0 || tutSeen('sw'), both = T.fL && T.fS;
+  dock((can ? B('cust', both ? 'main' : 'ghost', 'おきゃくさんへ') : '') + swBtn());
+  if (both) { const sw = $s('sntGo'); if (sw) sw.classList.add('small'); }
+};
+const goTame = () => {
+  const k = R.k, T = R.tame, L = R.sel.L, S = R.sel.S, e = SC.expOf(k, R.sel);
+  let idx = T.cols.findIndex(c => c.L === L && c.S === S);
+  if (idx < 0) { if (T.cols.length >= 4) T.cols.splice(1, 1); T.cols.push({ L, S, up: 0 }); idx = T.cols.length - 1; }
+  T.cur = idx; T.live = idx; T.cols[idx].up = 0;
+  R.phase = 'run'; R.tries++;
+  const sw = $s('sntGo'); if (sw) { sw.classList.add('on'); sw.disabled = true; }
+  $s('sntCtl').querySelectorAll('button').forEach(b => { b.disabled = true; });
+  heat(e, { nm: null }, () => tameDone(e, idx));
+};
+const tameDone = (e, idx) => {
+  const T = R.tame, c = T.cols[idx], res = SC.run(e);
+  c.up = SC.num(res.up[0]); T.live = -1; T.runs++;
+  // what the kid can now see: two columns that differ only in the length, or only in the thickness
+  const pair = same => T.cols.some(a => T.cols.some(b => same(a, b)));
+  const gotL = pair((a, b) => a.S === b.S && a.L < b.L), gotS = pair((a, b) => a.L === b.L && a.S < b.S);
+  const newL = gotL && !T.fL, newS = gotS && !T.fS;
+  T.fL = T.fL || gotL; T.fS = T.fS || gotS;
+  R.phase = 'set';
+  const line = '長いと…' + (T.fL ? '<b>ゆっくり</b>' : '？') + '　太いと…' + (T.fS ? '<b>はやい</b>' : '？');
+  if (newL || newS) {
+    sfx('yay', 1); fx('見つけた！', 'yay'); catMood('bath', 0); splash(0);
+    tameAsk('<span class="ok">見つけた！</span>' + (newL ? '長いと、ゆっくり温まる' : '太いと、はやく温まる'), line + (T.fL && T.fS ? '。おきゃくさんをよぼう！' : ''));
+  } else {
+    sfx('ok'); catMood('wait');
+    tameAsk(escH(SC.wname(c)) + 'で<span class="g">＋' + r1(c.up) + '℃</span>', line + (T.fL && T.fS ? '' : '。長さか太さの、どちらか1つだけを変えてみよう。'));
+  }
+  renderCtl(); tameDock(); kick();
+};
+const endTame = () => {
+  if (!R || !R.tame) return;
+  tutDone('sw'); demoEnd(true); clearTimeout(fxTimer); $s('sntFx').className = 'sntFx';
+  R.tame = null; R.t0 = Date.now(); R.k = null; R.sel = null;
+  loadTask(); sfx('pop');
+};
+
+/* ---------- the finger: shows the move once (the first time), then never again (tut) ---------- */
+let demo = null;
+const DEMO_TIP = { sw: '長さをえらんで、スイッチ', n: '乾電池をえらんで、スイッチ', link: 'つなぎ方をえらんで、スイッチ', m: '水の量や時間をえらんで、スイッチ', mL: '水の量をえらんで、スイッチ', ch: '答えを1つえらぼう', pre: 'まず、どちらかをえらぼう' };
+const demoTargets = key => {
+  if (key === 'ch' || key === 'pre') { const c = $s('sntCtl').querySelector('.sntCh:not([disabled])'); return c ? [c] : null; }
+  const seg = $s('sntCtl').querySelector('.sntSeg'), sw = $s('sntGo');
+  if (!seg || !sw) return null;
+  const b = seg.querySelector('button[aria-pressed=false]');
+  return b ? [b, sw] : [sw];
+};
+const demoFor = key => {
+  if (!key || !open || demo || tutSeen(key) || !R || !$s('sntPanel').hidden || !$s('sntSh').hidden) return;
+  if (key === 'ch' || key === 'pre' ? !(R.phase === 'guess') : !(R.phase === 'set')) return;
+  const tg = demoTargets(key); if (!tg) return;
+  const box = root.firstChild.getBoundingClientRect();
+  const at = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; };
+  if (reducedMo()) {
+    // no moving finger: an arrow and a word, until the first touch
+    const tip = $s('sntTip'), r = tg[0].getBoundingClientRect();
+    tip.innerHTML = escH(DEMO_TIP[key] || '') + '<i></i>';
+    tip.hidden = false;
+    const tw = tip.offsetWidth, th = tip.offsetHeight, cx = r.left + r.width / 2 - box.left;
+    tip.style.left = Math.round(clamp(cx - tw / 2, 4, box.width - tw - 4)) + 'px'; tip.style.top = Math.round(r.top - box.top - th - 8) + 'px';
+    tip.style.setProperty('--ax', Math.round(cx - clamp(cx - tw / 2, 4, box.width - tw - 4)) + 'px');
+    demo = { key, tip: true };
+    return;
+  }
+  const hand = $s('sntHand'), P0 = at(tg[0]), P1 = tg[1] ? at(tg[1]) : null;
+  const T = (p, sc, op, off) => ({ transform: 'translate(' + Math.round(p[0] - 19) + 'px,' + Math.round(p[1] - 2) + 'px) scale(' + sc + ')', opacity: op, offset: off });
+  const kf = P1 ? [T([P0[0] + 34, P0[1] + 44], 1, 0, 0), T(P0, 1, .85, .14), T(P0, .82, .85, .22), T(P0, 1, .85, .3), T(P1, 1, .85, .62), T(P1, .82, .85, .7), T(P1, 1, .85, .78), T(P1, 1, 0, 1)]
+    : [T([P0[0] + 34, P0[1] + 44], 1, 0, 0), T(P0, 1, .85, .3), T(P0, .82, .85, .45), T(P0, 1, .85, .6), T(P0, 1, 0, 1)];
+  const dur = P1 ? 3200 : 2000;
+  hand.hidden = false;
+  let an = null;
+  try { an = hand.animate(kf, { duration: dur, easing: 'ease-in-out', fill: 'forwards' }); } catch (e) { hand.hidden = true; return; }
+  // the button under the finger lights up for a moment (it is not pressed: nothing changes)
+  const lit = (el, t) => later(() => { if (demo && demo.anim === an) { el.classList.add('sntDemoT'); later(() => el.classList.remove('sntDemoT'), 320); } }, t);
+  lit(tg[0], dur * (P1 ? .2 : .42)); if (tg[1]) lit(tg[1], dur * .68);
+  demo = { key, anim: an };
+  an.onfinish = () => { if (demo && demo.anim === an) demoEnd(); };
+};
+// stop the finger (or the tip); it counts as seen, unless only the screen changed (quiet)
+const demoEnd = quiet => {
+  if (!demo) return;
+  const d = demo; demo = null;
+  if (d.anim) { try { d.anim.cancel(); } catch (e) {} }
+  $s('sntHand').hidden = true; $s('sntTip').hidden = true;
+  root.querySelectorAll('.sntDemoT').forEach(b => b.classList.remove('sntDemoT'));
+  if (!quiet) tutDone(d.key);
 };
 
 /* ---------- start / finish ---------- */
+// entering a stage: stage 1 starts with ためしてみよう (not when the kid plays it again straight away)
+const enterStage = again => { if (st.sel === 1 && !again) startTame(); else startRound(); };
 const startRound = () => {
-  closeSheet(); $s('sntPanel').hidden = true;
+  closeSheet(); $s('sntPanel').hidden = true; demoEnd(true);
   R = { st: st.sel, ks: SC.round(st.sel), i: 0, perf: 0, combo: 0, maxC: 0, marks: [], t0: Date.now() };
+  loadTask(); lvButton(); sfx('pop');
+};
+// うでだめし: one question for each stage, in the order on the screen, no hints
+const startUde = () => {
+  closeSheet(); $s('sntPanel').hidden = true; demoEnd(true);
+  if (!st.ude) { st.ude = { n: 0 }; saveSt(); }
+  R = { ude: true, ks: SC.udeRound(), i: 0, perf: 0, combo: 0, maxC: 0, marks: [], t0: Date.now() };
   loadTask(); sfx('pop');
 };
 const nextTask = () => {
   if (!R || (R.phase !== 'done' && R.phase !== 'reveal')) return;
   R.i++;
-  if (R.i >= R.ks.length) { finish(); return; }
+  if (R.i >= R.ks.length) { if (R.ude) finishUde(); else finish(); return; }
   loadTask(); sfx('pop');
 };
 const finish = () => {
   const s = R.st, perf = R.perf, star = perf >= 5 ? 3 : perf >= 3 ? 2 : 1, clear = star >= 2;
-  const before = st.lv;
+  const nx = nextOf(s), wasOpen = nx ? isOpen(nx) : true;
   st.n++; st.pita += perf;
   if (!st.star[s] || st.star[s] < star) st.star[s] = star;
-  if (clear && s < NST && st.lv < s + 1) st.lv = s + 1;
-  saveSt();
-  const opened = st.lv > before;
-  const S = SC.STAGES[s - 1];
-  R.phase = 'end';
+  syncLv(); saveSt();
+  const opened = !!nx && !wasOpen && isOpen(nx);
+  const S = STG(s);
+  R.phase = 'end'; setMode(false); demoEnd(true);
   $s('sntCtl').innerHTML = '';
-  ask('', clear ? '<span class="ok">段階' + s + 'クリア！</span>' : 'おつかれさま！', clear ? (opened ? '段階' + (s + 1) + 'がひらいたよ。' : '') : 'いっぱつでぴったりが3人以上で、つぎの段階がひらくよ。');
+  ask('', clear ? '<span class="ok">段階' + posOf(s) + 'クリア！</span>' : 'おつかれさま！',
+    clear ? (opened ? '段階' + posOf(nx) + 'がひらいたよ。' : '') : nx && !isOpen(nx) ? 'いっぱつでぴったりが3人以上で、つぎの段階がひらくよ。' : 'いっぱつでぴったりが3人以上で、クリアだよ。');
   const p = $s('sntPanel');
   p.innerHTML = '<div class="sntCard">' + (catSrc ? '<div class="sntPhoto"><img src="' + escH(catSrc) + '" alt=""></div>' : '') +
-    '<h3><em>段階' + s + '</em>' + (clear ? 'クリア！' : 'ゴール！') + '</h3>' +
+    '<h3><em>段階' + posOf(s) + '</em>' + (clear ? 'クリア！' : 'ゴール！') + '</h3>' +
     '<div class="sntRes">' + stars(star) + '</div>' +
-    '<div class="sntNums"><span>いっぱつ・ピタリ：' + perf + '／5</span><span>さいこう：' + R.maxC + 'コンボ</span></div>' +
+    '<div class="sntNums"><span>いっぱつ・ピタリ：' + perf + '／' + R.ks.length + '</span><span>さいこう：' + R.maxC + 'コンボ</span></div>' +
     '<div class="sntMemo"><b>わかったこと：' + escH(S.memo[0]) + '</b>' + escH(S.memo[1]) + '</div></div>';
   p.hidden = false;
   if (clear) { sfx('party'); catMood('bath', 0); splash(0, true); cheer(0, 6); if (!reducedMo()) flash = 1; }
-  dock(clear && s < NST && st.lv > s ? B('start', 'ghost', 'もう1回') + B('next2', 'main', '段階' + (s + 1) + 'へ') : B('sheet', 'ghost', '段階をえらぶ') + B('start', 'main', 'もう1回'));
+  dock(clear && nx && isOpen(nx) ? B('start', 'ghost', 'もう1回') + B('next2', 'main', '段階' + posOf(nx) + 'へ') : B('sheet', 'ghost', '段階をえらぶ') + B('start', 'main', 'もう1回'));
   renderStat(); lvButton();
 };
-const showIntro = () => {
-  clearTimers(); A = null; humOff(); R = null;
-  const S = SC.STAGES[st.sel - 1];
-  // a calm scene behind the card
-  const demo = { 1: { L: 10, S: 1 }, 2: { L: 10, S: 1 }, 3: null, 4: { L: 10, S: 1 }, 5: null }[st.sel];
-  if (demo) setScene({ cfg: { wires: [demo], n: st.sel === 2 ? 2 : 1, bm: 'ser' }, t: 3, tubs: [{ m: 100, T0: SC.fr(38) }] });
-  else setScene({ cfg: { wires: [{ L: 10, S: 1 }, { L: 20, S: 1 }], link: st.sel === 3 ? 'par' : 'ser', n: 1, bm: 'ser' }, t: 9, tubs: [{ m: 100, T0: SC.fr(38) }, { m: 100, T0: SC.fr(40) }] });
-  SCN.goal = null; SCN.planks = null; SCN.hi = 60; SCN.ampMax = 2;
-  catMood('wait');
-  const p = $s('sntPanel');
-  p.innerHTML = '<div class="sntCard"><h3><em>段階' + S.n + '</em>' + escH(S.t) + '</h3><p>' + escH(S.p) + '</p>' +
-    (S.n < 5 ? '<p>ねこが入るお湯を、ちょうどいい温度にしてね。スイッチを入れると、何分かが一気にすぎるよ。いっぱつでぴったりなら、コンボ！</p>' : '<p>答えをえらぶと、本当に実験して確かめるよ。わからないときは「ヒント」。</p>') +
-    (st.star[S.n] ? '<div class="sntRes">' + stars(st.star[S.n]) + '</div>' : '') + '</div>';
-  p.hidden = false;
+const finishUde = () => {
+  const ids = R.ks.map(k => k.ude), ok = ids.filter((id, i) => R.marks[i] === 'p');
+  for (const id of ok) st.pass[id] = 1;
+  st.ude = { n: ((st.ude && st.ude.n) || 0) + 1 };
+  syncLv();
+  // start from the first stage on the screen that was not right (the report, if all were)
+  const todo = ORDER.filter(id => !st.pass[id] && isOpen(id));
+  st.sel = todo.length ? todo[0] : ORDER[ORDER.length - 1];
+  saveSt();
+  R.phase = 'end'; setMode(false); demoEnd(true);
   $s('sntCtl').innerHTML = '';
-  ask('', 'ねこ銭湯へようこそ', '電熱線・乾電池・水の量で、お湯の温まり方が変わるよ。');
-  dock(B('sheet', 'ghost', '段階をえらぶ') + B('start', 'main', 'スタート'));
-  renderStat(); lvButton(); kick();
+  const skip = ok.map(posOf).sort((a, b) => a - b);
+  ask('', '<span class="ok">うでだめし、おわり！</span>' + ok.length + '／' + ids.length + '問',
+    skip.length ? '○の段階はとばしてOK。つぎは段階' + posOf(st.sel) + 'から。' : '段階' + posOf(st.sel) + 'から、ヒントつきでやってみよう。');
+  const p = $s('sntPanel');
+  p.innerHTML = '<div class="sntCard">' + (catSrc ? '<div class="sntPhoto"><img src="' + escH(catSrc) + '" alt=""></div>' : '') +
+    '<h3><em>うでだめし</em>けっか</h3>' +
+    '<div class="sntUde">' + ORDER.map(id => { const i = ids.indexOf(id), g = R.marks[i] === 'p'; return '<span class="' + (g ? 'g' : 'b') + '">段階' + posOf(id) + '<b>' + (g ? '○' : '△') + '</b></span>'; }).join('') + '</div>' +
+    '<p>' + (skip.length ? '○の段階（' + skip.join('・') + '）は、とばしても先がひらいているよ。△の段階は、ヒントつきでたしかめよう。' : 'ヒントつきの段階で、ひとつずつたしかめよう。') + '</p></div>';
+  p.hidden = false;
+  sfx(ok.length ? 'party' : 'ok');
+  dock(B('sheet', 'ghost', '段階をえらぶ') + B('intro', 'main', '段階' + posOf(st.sel) + 'へ'));
+  renderStat(); lvButton();
 };
-
 /* ---------- the stage list ---------- */
 const openSheet = () => {
   const el = $s('sntShIn');
-  el.innerHTML = '<div class="sntShTop"><b>段階をえらぶ</b><button type="button" class="sntIc" id="sntShX" aria-label="とじる">×</button></div><div class="sntList">' +
-    SC.STAGES.map(S => {
-      const lock = S.n > st.lv;
-      return '<button type="button" data-n="' + S.n + '"' + (lock ? ' disabled' : '') + (S.n === st.sel ? ' aria-current="true"' : '') + '><span><b>段階' + S.n + '　' + escH(S.t) + '</b><small>' +
-        (lock ? '前の段階をクリアするとひらくよ' : st.star[S.n] ? 'クリアした段階' : 'まだクリアしていない') + '</small></span>' + (st.star[S.n] ? stars(st.star[S.n]) : '') + '</button>';
+  el.innerHTML = '<div class="sntShTop"><b>段階をえらぶ</b><button type="button" class="sntIc" id="sntShX" aria-label="とじる">×</button></div>' +
+    '<button type="button" class="sntUdeB" data-ude="1"><b>うでだめし</b><small>ヒントなしで7問。できた段階はとばせるよ</small></button><div class="sntList">' +
+    ORDER.map(id => {
+      const S = STG(id), lock = !isOpen(id);
+      return '<button type="button" data-n="' + id + '"' + (lock ? ' disabled' : '') + (id === st.sel ? ' aria-current="true"' : '') + '><span><b>段階' + posOf(id) + '　' + escH(S.t) + '</b><small>' +
+        (lock ? '前の段階をクリアするとひらくよ' : st.star[id] ? 'クリアした段階' : st.pass[id] ? 'うでだめしで○' : 'まだクリアしていない') + '</small></span>' + (st.star[id] ? stars(st.star[id]) : '') + '</button>';
     }).join('') + '</div>';
   $s('sntSh').hidden = false;
 };
@@ -20654,19 +21334,27 @@ $s('sntDock').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b || b.disabled) return;
   const a = b.dataset.a;
   if (a === 'go') go();
-  else if (a === 'start') startRound();
+  else if (a === 'start') enterStage(true);
+  else if (a === 'cust') endTame();
   else if (a === 'next') nextTask();
   else if (a === 'hint') hint();
   else if (a === 'sheet') openSheet();
-  else if (a === 'next2') { if (st.sel < st.lv) { st.sel++; saveSt(); } showIntro(); }
+  else if (a === 'next2') { const nx = nextOf(st.sel); if (nx && isOpen(nx)) { st.sel = nx; saveSt(); } enterStage(); }
+  else if (a === 'intro') enterStage();
+  else if (a === 'ude') startUde();
+  else if (a === 'quitUde') enterStage();
 });
+$s('sntStat').addEventListener('click', e => { const b = e.target.closest('button[data-a="ude"]'); if (b) startUde(); });
+// a touch anywhere stops the finger (and counts it as seen)
+root.addEventListener('pointerdown', () => { if (demo) demoEnd(); }, true);
 $s('sntX').addEventListener('click', () => closeSento());
 $s('sntMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (muted()) humOff(); else sfx('pop'); });
 $s('sntLv').addEventListener('click', () => openSheet());
 $s('sntSh').addEventListener('click', e => {
   if (e.target.id === 'sntSh' || e.target.closest('#sntShX')) { closeSheet(); return; }
+  if (e.target.closest('button[data-ude]')) { startUde(); return; }
   const b = e.target.closest('button[data-n]'); if (!b || b.disabled) return;
-  st.sel = +b.dataset.n; saveSt(); closeSheet(); showIntro(); sfx('pop');
+  st.sel = +b.dataset.n; saveSt(); closeSheet(); enterStage(); sfx('pop');
 });
 cv.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (!$s('sntSh').hidden) closeSheet(); else closeSento(); } });
@@ -20683,22 +21371,34 @@ if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); 
 /* ---------- open / close ---------- */
 const openSento = () => {
   open = true; root.hidden = false; readColors(); renderMute(); lvButton(); loadCat();
-  resize(); showIntro(); kick();
+  resize(); enterStage(); kick();
 };
 const closeSento = () => {
-  clearTimers(); A = null; humOff(); R = null; parts = [];
+  clearTimers(); A = null; humOff(); demoEnd(true); R = null; parts = [];
   open = false; root.hidden = true; closeSheet();
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
 };
 (window.NekoPlay = window.NekoPlay || []).push({ id: 'sento', title: 'ねこ銭湯', sub: '電流と発熱', icon: '♨️', open: () => openSento() });
 // for checking only, and only on a page served from this computer (it can see the answers)
 if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) window.__sentoState = () => {
-  const o = { open, stage: st.sel, rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, busy: !!A };
+  const o = { open, stage: st.sel, pos: posOf(st.sel), rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, busy: !!A,
+    order: ORDER.slice(), opened: ORDER.filter(isOpen), panel: $s('sntPanel').hidden ? '' : $s('sntPanel').textContent,
+    split: SCN.split, qStart: SCN.qStart, curNm: SCN.curNm, TH: TH.map(c => ({ nm: c.nm, T0: c.T0, fin: c.fin })), tlo: SCN.tlo, thi: SCN.thi,
+    blk: SCN.blk, refUp: SCN.refUp, refLab: SCN.refLab, ghost: SCN.ghost, T: SCN.T.slice(), T0: SCN.T0.slice(), wlab: SCN.wlab, wires: SCN.wires.map(w => ({ L: w.L, S: w.S })),
+    parts: parts.length, setm: root.firstChild.classList.contains('setm'), hot: $s('sntCtl').classList.contains('hot'),
+    demo: demo ? { key: demo.key, tip: !!demo.tip } : null, hand: !$s('sntHand').hidden, tip: $s('sntTip').hidden ? '' : $s('sntTip').textContent,
+    tame: R && R.tame ? JSON.parse(JSON.stringify(R.tame)) : null, head: $s('sntHead').hidden ? '' : $s('sntHead').textContent,
+    lay: LY ? { tx: LY.tx, rc: LY.rc || null, fr: LY.fr || null, cols: LY.cols || null, tt: LY.tt, tb: LY.tb, tub: LY.tubs.map(b => [b.x0, b.x1, b.y0, b.y1, b.c0, b.c1, b.cy]) } : null };
   if (R) {
     const k = R.k;
-    Object.assign(o, { i: R.i, perf: R.perf, combo: R.combo, maxC: R.maxC, tries: R.tries, kind: k && k.kind, sel: R.sel, marks: R.marks.slice() });
-    if (k && k.kind === 'set') { o.ans = k.ans; o.free = k.free.slice(); o.opts = {}; for (const f of k.free) o.opts[f] = SC.optsOf(k, f); o.goal = k.goal.map(x => SC.tC(x)); }
-    if (k && k.kind === 'yoso') { o.okIndex = k.choices.findIndex(c => c.ok); o.missed = !!R.missed; o.hide = SCN.hide.slice(); o.ttxt = SCN.Ttxt ? SCN.Ttxt.slice() : null; o.ng = Array.from(document.querySelectorAll('#sntCtl .sntCh')).map(b => b.classList.contains('ng')); }
+    Object.assign(o, { ude: !!R.ude, n: R.ks.length, i: R.i, perf: R.perf, combo: R.combo, maxC: R.maxC, tries: R.tries, kind: k && k.kind, sel: R.sel, marks: R.marks.slice(), st: k && k.st, udeId: k && k.ude });
+    if (k && k.kind === 'set') { o.ans = k.ans; o.free = k.free.slice(); o.opts = {}; for (const f of k.free) o.opts[f] = SC.optsOf(k, f); o.goal = k.goal.map(x => SC.tC(x)); o.same = !!k.same; }
+    if (k && k.kind === 'yoso') {
+      o.step = R.step; o.hasPre = !!k.pre; o.preOk = R.preOk; o.mainOk = R.mainOk; o.cond = k.pre ? condOf(k) : '';
+      o.okIndex = (R.step === 'pre' ? k.pre.choices : k.choices).findIndex(c => c.ok);
+      o.missed = !!R.missed; o.hide = SCN.hide.slice(); o.ttxt = SCN.Ttxt ? SCN.Ttxt.slice() : null; o.ng = Array.from(document.querySelectorAll('#sntCtl .sntCh')).map(b => b.classList.contains('ng'));
+      o.chs = Array.from(document.querySelectorAll('#sntCtl .sntCh')).map(b => b.textContent);
+    }
   }
   o.cat = { src: catSrc, cls: catEl.className, left: catEl.style.left, top: catEl.style.top };
   o.ask = $s('sntAsk').textContent; o.sub = $s('sntSub').textContent;
