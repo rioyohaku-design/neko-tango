@@ -10730,6 +10730,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 65, d: '12/13', t: '地層ストン：式は自分で立てる', s: '地層ストンの標高や深さを出す段で、式を先に見せないようにしたよ。柱の横の「10m下」の矢印を見て、自分で式を立ててみよう。ヒントは、光る→意味→記号→式の順に出るよ。' },
   { id: 66, d: '12/13', t: '算数の「ひとつずつ」：式は自分で作る', s: '算数の「いっしょに解こう」で、式が先に出なくなったよ。数の札と＋−×÷をならべて、自分で式を作ってから計算しよう。こまったら「ヒント」を押すと、図の見る所が光るよ。押すたびに、少しずつ教えてくれるよ。' },
   { id: 67, d: '12/13', t: '食塩水ラボ：お客さんとメモ', s: 'ねこの食塩水ラボに、猫のお客さんが注文しに来るようになったよ。先に「何gでぴったり？」を数で答えると、ラボがその量でためしてくれるよ。当たると大当たり！お客さんがふえると、お店が屋台から食堂へ大きくなるよ。計算の回には「メモ」があって、指で書けるよ。' },
+  { id: 68, d: '12/13', t: 'くるっと体積工房：式は自分で作る', s: 'くるっと体積工房の「いっしょに回す」で、紙に式が先に出なくなったよ。円柱や円すいが「3.14の何個分か」を、数の札と＋−×÷で自分で式にしてから計算しよう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -41433,7 +41434,7 @@ readColors();
 })();
 </script>
 <script id="hktJs">
-// KAITEN-INDEX v1
+// KAITEN-INDEX v2
 {
 /* ---------- 回転体の体積（2026-12-12・ご家庭確認済みの第3版） ----------
    補助輪の共通部品（NekoHojo 第3版）のさしこむ部分「hkt」と、立体図形のカード2枚からの入口（window.HktCard）。
@@ -41654,13 +41655,14 @@ const hpaper = (it, n) => {
   const h = it.hkt, r = h.r, base = r * r, cyl = base * h.H, cone = base * h.b / 3, tot = cyl + cone, ans = +(tot * 3.14).toFixed(6);
   const a = (x, y, cls) => '<div class="hktTake' + (x === '円すい' ? ' hktTakeCone' : x === '底の円' ? ' hktTakeDisk' : '') + (cls ? ' ' + cls : '') + '"><strong>' + x + '</strong><span>' + y + '</span></div>';
   let o = '';
-  if (n === 14) o = a('底の円', hpretty(r + '×' + r + '×3.14') + 'cm²');
+  // 計算する場面（14・16・18・20・23）では、答える前の紙に式を書かない（「？」）。本人が式を組み立てて答えたら、次の場面で結果の行になる（12/13の決まり）
+  if (n === 14) o = a('底の円', hpretty('？×3.14') + 'cm²');
   if (n >= 15 && n <= 18) o = a('底の円', hpretty(base + '×3.14') + 'cm²');
-  if (n >= 16) o += a('円柱', hpretty(n === 16 ? base + '×' + h.H + '×3.14' : cyl + '×3.14') + 'cm³');
-  if (n >= 18) o += a('円すい', hpretty(n === 18 ? base + '×' + h.b + '÷3×3.14' : cone + '×3.14') + 'cm³');
-  if (n === 20) o += a('全体', hpretty('（' + cyl + '＋' + cone + '）×3.14') + 'cm³', 'hktSum');
+  if (n >= 16) o += a('円柱', hpretty((n === 16 ? '？' : cyl) + '×3.14') + 'cm³');
+  if (n >= 18) o += a('円すい', hpretty((n === 18 ? '？' : cone) + '×3.14') + 'cm³');
+  if (n === 20) o += a('全体', hpretty('？×3.14') + 'cm³', 'hktSum');
   if (n === 21 || n === 22) o += a('ねこの答え', hktEsc(tot + 'cm³　？'), 'hktSum');
-  if (n >= 23) o += a('全体', hpretty(tot + '×3.14' + (n === 24 ? '＝' + ans : '')) + 'cm³', 'hktSum');
+  if (n >= 23) o += a('全体', n === 23 ? '？cm³' : hpretty(tot + '×3.14＝' + ans) + 'cm³', 'hktSum');
   return o ? '<div class="hktSolves">' + o + '</div>' : '';
 };
 
