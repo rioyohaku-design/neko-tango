@@ -496,7 +496,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .r2where small{margin-left:6px;font-weight:700}
 .r2q{margin:0;font-weight:700;font-size:18px;line-height:1.7}
 .r2sum{margin:8px 0 0;font-weight:700;font-size:15px;line-height:1.7;color:var(--sub)}
-.r2fig{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--sub)}
+.r2fig{margin:8px 0 0;padding:7px 10px;border-radius:10px;font-size:13px;font-weight:700;line-height:1.5;color:var(--ink);background:rgba(255,184,28,.16);border:1.5px solid rgba(214,140,0,.5)}.r2fig b{display:block;font-size:15px;font-weight:900}.r2fig .k{display:inline-block}.r2pp{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:900;font-style:normal;line-height:1.5;white-space:nowrap;vertical-align:1px;color:#fff;background:#2f55d4}.r2pp[hidden]{display:none}.r2sum .k{display:inline-block}
 .cans .unit{font-size:20px}
 .r2a{margin:0 0 2px;font-weight:900;font-size:13px;color:var(--sub)}
 .r2pts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
@@ -544,6 +544,30 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 /* 絵のカードは、短い選択肢を2列にして、絵に高さを回す（375×667で絵が約100pxしかなかったため） */
 .choices.two{grid-template-columns:1fr 1fr}
 .choices.two button{padding:8px 10px;gap:6px}
+/* 段階カード（nst-v2）：カードの「ひとつずつ解く」「少し助けて」。段は補助輪の共通部品（#hitoView）で解く */
+.nst-w{align-self:stretch;flex:none;text-align:left}
+.nst-w[hidden]{display:none}
+.nst-cap{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub);line-height:1.45}
+.nst-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--sub)}
+.nst-row button{font:inherit;font-size:14px;font-weight:900;color:#8a5a00;background:#fff8e1;border:2px solid #c98a00;border-radius:999px;padding:5px 15px;cursor:pointer}
+.choices .nst-go{justify-content:center;font-size:17px;font-weight:900}
+/* 共通部品の画面の中（さしこむ部分 sansu-steps）：表・線分図と、わかったこと。紙は暗い画面でも明るいまま */
+#hitoView .hsan-st{display:flex;flex-direction:column;gap:8px;width:100%}
+#hitoView .hsan-st-tbl{border-collapse:collapse;margin:0 auto;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#1c2a4a}
+#hitoView .hsan-st-tbl th,#hitoView .hsan-st-tbl td{border:1.5px solid #6a7ba3;padding:2px 9px;text-align:center;min-width:2.6em;line-height:1.4}
+#hitoView .hsan-st-tbl th{font-size:13px;color:#3054a9;font-weight:800}
+#hitoView .hsan-st-tbl i{font-style:normal;color:#8a97b8}
+#hitoView .hsan-st-new{background:#fff3c4}
+#hitoView .hsan-st-bars{display:flex;flex-direction:column;gap:5px}
+#hitoView .hsan-st-bar{display:flex;align-items:center;gap:6px}
+#hitoView .hsan-st-bar>span{flex:none;width:3.2em;font-size:12.5px;font-weight:800;color:#3054a9;text-align:right;line-height:1.2}
+#hitoView .hsan-st-trk{position:relative;flex:1;height:26px}
+#hitoView .hsan-st-seg{position:absolute;top:0;bottom:0;border:2px solid #1c2a4a;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;font-style:normal;white-space:nowrap;overflow:hidden;background:#fff;color:#1c2a4a}
+#hitoView .hsan-st-seg.red{background:#ffd6cc}
+#hitoView .hsan-st-seg.hsan-st-new{background:#fff3c4}
+#hitoView .hsan-st-cap{font-size:13px;font-weight:700;color:#3e5481;text-align:center;border-radius:6px}
+#hitoView .hsan-st-done{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:left}
+#hitoView .hsan-st-done li{font-size:14px;font-weight:700;line-height:1.45;padding:3px 9px;border-left:4px solid #3c8a5a;background:#eef3ea;border-radius:4px 8px 8px 4px;color:#1c2a4a;word-break:break-word}
 .zoomv{position:fixed;inset:0;z-index:72;background:rgba(6,10,28,.95);touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .zoomv img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;background:#fff;will-change:transform}
 .zoomv .zx{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:52px;height:52px;border-radius:50%;background:rgba(10,16,40,.78);box-shadow:0 0 0 2px rgba(255,255,255,.9);color:#fff;font-size:30px;font-weight:900;line-height:1;z-index:2}
@@ -1231,7 +1255,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .pgUseL em.sub{font-size:13px;font-weight:700}
 </style>
 <style id="memoCss">
-/* ---------- 指で書けるメモ（memoJs の NekoMemo、nmemo-v2）。名前は nmemo- で始める。今は計算と逆算の画面にだけ付けている ---------- */
+/* ---------- 指で書けるメモ（memoJs の NekoMemo、nmemo-v3）。名前は nmemo- で始める。「計算と逆算」「自力でもう一度」「算数のカード」の画面に付けている ---------- */
 .nmemo-btn{flex:none;min-width:66px;min-height:52px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font-weight:900;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .nmemo-btn b{display:flex;align-items:center;gap:3px;font-size:16px;font-weight:900}
 .nmemo-btn svg{width:17px;height:17px;flex:none}
@@ -1245,11 +1269,12 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .nmemo-tl svg{width:20px;height:20px;flex:none}
 .nmemo-tl:disabled{opacity:.4}
 .nmemo-tl[aria-pressed=true]{background:#fff;color:#1d3cb4}
-/* 数のキーをしまっているあいだ、キーの場所に出す道具の列（ペン・けしゴム・もどす・ぜんぶけす・答えを入れる） */
+/* 広く書いているあいだ、答えの場所に出す道具の列（ペン・けしゴム・もどす・ぜんぶけす・答えへ） */
 .nmemo-tools.nmemo-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:5px;flex:1;margin:0}
 .nmemo-dock .nmemo-tl{min-width:0;min-height:52px;padding:3px 2px;font-size:clamp(9.5px,3vw,11.5px);white-space:normal;word-break:keep-all;overflow-wrap:normal;text-align:center}
 .nmemo-tl.nmemo-k{box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
 .nmemo-tucked{display:none!important}
+.nmemo-host{display:flex;flex-direction:column}
 .nmemo-card{position:relative}
 .nmemo-card.nmemo-fill{flex:1 0 auto}
 .nmemo-card.nmemo-on{outline:3px solid rgba(31,79,216,.4);outline-offset:-3px}
@@ -1258,6 +1283,29 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .nmemo-cv{--nmemo-ink:#1f4fd8;position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;display:block;border-radius:inherit;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:crosshair}
 .nmemo-cv.nmemo-erase{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='12.5' fill='rgba(255,255,255,.35)' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E") 14 14,cell}
 .nmemo-cv.nmemo-rest{pointer-events:none;cursor:default}
+/* 答えの欄の説明：キーをしまっているあいだは「答えを入れる」のことを言う */
+.nmemo-hm{display:none}
+.nmemo-wide .nmemo-hk{display:none}
+.nmemo-wide .nmemo-hm{display:inline}
+/* 自力でもう一度：メモを開いているあいだは、問題の下の「…はじめから自分で解いてね。」と分数の入れ方をしまって、書く所を空ける。
+   広く書く形と答えを入れる形で同じにしておく（形を切りかえても、えらぶ答えなどの場所が動かず、上に書いた印がずれない） */
+#r2v .nmemo-on .r2sum,#r2v .nmemo-on #r2Ans .ph small{display:none}
+/* 算数のカード：メモを出しているあいだは、問題を上によせて書く所を空け、えらぶ答えが短いときは2列にして紙を広くする（memoJs が nmemo-c2 をつける）。
+   広く書いているあいだ、カードの下の答えの場所は見えないまま高さを残し、その上に道具の列を重ねる（カードの大きさを変えない）。
+   答えの面が出ているあいだは、書いたものをかくす（答えと説明を読めるように） */
+#play{position:relative}
+#play .stage.nmemo-host{flex-direction:row}
+#play .wrap.nmemo-card{border-radius:20px}
+#play .wrap.nmemo-fill{flex:0 1 auto}
+#play .nmemo-on .face.front>.qt{margin-top:0}
+#play.nmemo-open .choices{gap:6px}
+#play.nmemo-open .choices.nmemo-c2{grid-template-columns:1fr 1fr}
+#play.nmemo-open .choices button{min-height:44px;padding:6px 10px;gap:6px}
+#play .dock.nmemo-tucked:not([hidden]){display:flex!important;visibility:hidden}
+#play>#pMemoDock{position:absolute;left:0;right:0;bottom:0}
+#play .nmemo-cv.nmemo-off{visibility:hidden}
+/* 算数のカード：字の下に書く所がない長い問題は、メモを出しているあいだ、字の下に空きを足す（カードの表を動かして字の下に書ける。memoJs が nmemo-tall をつける） */
+#play .nmemo-on .face.front.nmemo-tall::after{content:"";display:block;flex:none;height:60%}
 @media (prefers-color-scheme:dark){.nmemo-cv{--nmemo-ink:#8fd3ff}.nmemo-card.nmemo-on{outline-color:rgba(143,211,255,.45)}}
 </style>
 <style id="heartCss">
@@ -3670,8 +3718,8 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
         <button class="link" id="addRow">＋行を足す</button>
         <div class="erow fixed"><span>単元ジャンル5つごと</span><input id="tgYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="単元ジャンル5つの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>解き直しの動画（カードまでおわったら入る）</span><input id="vidYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直しの動画1本の金額（ハムコイン）"><span></span></div>
-        <div class="erow fixed"><span>解き直し1問ごと（白紙の分もふくむ）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（ハムコイン）"><span></span></div>
-        <div class="erow fixed"><span>そのうち、白紙でもう一度できたら</span><input id="redo2YenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="白紙でもう一度できたときの金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>解き直し1問ごと（自力の分もふくむ）</span><input id="redoYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="解き直し1問の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>そのうち、自力でもう一度できたら</span><input id="redo2YenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="自力でもう一度できたときの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>あそぶ<span class="playNw">（段階クリア1つ）</span></span><input id="playYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="あそぶの段階クリア1つの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>計算と逆算（1日1回）</span><input id="calcYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算と逆算の1日1回の金額（ハムコイン）"><span></span></div>
@@ -3732,13 +3780,13 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     <div class="wrap">
       <div class="ring" aria-hidden="true"></div>
       <div class="card" id="card" role="button" tabindex="0" aria-label="カードをめくる">
-        <div class="face front"><span class="hole"></span><span class="tag" id="fTag"></span><span class="pre" id="fPre" hidden></span><div class="fig" id="fFig" hidden></div><span class="qt" id="fText"></span></div>
+        <div class="face front"><span class="hole"></span><span class="tag" id="fTag"></span><span class="pre" id="fPre" hidden></span><div class="fig" id="fFig" hidden></div><span class="qt" id="fText"></span><div class="nst-w" id="nstBox" hidden></div></div>
         <div class="face back"><span class="hole"></span><span class="tag">こたえ</span><span class="qt" id="bText"></span><div class="fig" id="bFig" hidden></div><span class="why" id="bWhy"></span></div>
       </div>
       <button class="more" id="bMore" hidden>▼　したにつづく</button>
     </div>
   </div>
-  <div class="cheer"><span id="playCat"></span><span class="bubble" id="bubble">考えてから、カードをタップ</span></div>
+  <div class="cheer"><span id="playCat"></span><span class="bubble" id="bubble">考えてから、カードをタップ</span><button class="nmemo-btn" id="pMemo" type="button" hidden aria-pressed="false" aria-label="メモ。紙がないときは、メモに書いてもいいよ"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.7 18.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>メモ</b><small>紙がないとき</small></button></div>
   <div class="dock" id="dockFlip"><button class="btn ghost hint" id="hintBtn" hidden>ヒント</button><button class="btn main" id="flipBtn">めくる</button></div>
   <div class="dock" id="dockJudge" hidden>
     <button class="btn ghost" id="missBtn">まちがえた</button>
@@ -3746,6 +3794,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   </div>
   <div class="dock" id="dockChoice" hidden><div class="choices" id="choices"></div></div>
   <div class="dock" id="dockNext" hidden><button class="btn main" id="nextBtn">つぎへ</button></div>
+  <div class="dock" id="pMemoDock" hidden></div>
 </section>
 
 <section class="view" id="done" hidden>
@@ -3798,20 +3847,21 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
   </div>
   <div class="scroll" id="r2Scroll">
     <div class="cbox">
-      <p class="ctype">白紙でもう一度</p>
+      <p class="ctype">自力でもう一度<span class="r2pp" id="r2PaperTag" hidden>紙で解こう</span></p>
       <div id="r2Q"></div>
       <div class="cans" id="r2Ans" hidden></div>
       <div id="r2Res"></div>
     </div>
   </div>
-  <div class="cheer"><span id="r2Cat"></span><span class="bubble" id="r2Bubble">紙に解いてから、答えを入れてね</span></div>
+  <div class="cheer"><span id="r2Cat"></span><span class="bubble" id="r2Bubble">メモか紙に解いてから、答えを入れてね</span><button class="nmemo-btn" id="r2Memo" type="button" aria-pressed="false" aria-label="メモ。紙がないときは、メモに書いてもいいよ"></button></div>
+  <div class="dock" id="r2MemoDock" hidden></div>
   <div class="dock" id="r2KeysDock" hidden><div class="keys" id="r2Keys">
     <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="del" aria-label="1文字けす">⌫</button>
     <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="/" aria-label="分の（分数）">分の<small>分数</small></button>
     <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="と">と<small>帯分数</small></button>
     <button data-key="0">0</button><button data-key=".">.<small>小数</small></button><button class="go" data-key="go">こたえる</button>
   </div></div>
-  <div class="dock" id="r2SelfDock" hidden><button class="btn main" id="r2Show">紙に書けたので、答えを見る</button></div>
+  <div class="dock" id="r2SelfDock" hidden><button class="btn main" id="r2Show">書けたので、答えを見る</button></div>
   <div class="dock" id="r2JudgeDock" hidden><button class="btn ghost" id="r2No">書けなかった</button><button class="btn main" id="r2Yes" disabled>ぜんぶ書けた</button></div>
   <div class="dock" id="r2EndDock" hidden><button class="btn ghost" id="r2Vid" hidden>動画をもう一度見る</button><button class="btn main" id="r2Back">もどる</button></div>
 </section>
@@ -5970,7 +6020,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const groups = redoGroups();
     if (!groups.length) { $('pRedo').innerHTML = '<p class="msg">解き直しはまだありません。</p>'; return; }
     const y2 = redo2Now();
-    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + ym(redoYen - y2 + vidYen) + '</b>' + (y2 ? '。つぎの日から、白紙でもう一度できたら<b>+' + ym(y2) + '</b>' : '') + '</p>' + blankBoxH();
+    let h = '<p class="lead">動画を見て、カードまでおわらせると<b>+' + ym(redoYen - y2 + vidYen) + '</b>' + (y2 ? '。つぎの日から、自力でもう一度できたら<b>+' + ym(y2) + '</b>' : '') + '</p>' + blankBoxH();
     const bp = blankInfo().plan;
     const itemBtn = it => {
       const p = redoP[it.id] || {}, w = !p.d2 && bp[it.id];
@@ -5999,7 +6049,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (!it.vid) { startRedoCards(); return; }
     $('vTitle').textContent = x.g.subject + '　' + it.label + (it.title ? '　' + it.title : '');
     const sum = it.summary || (it.card && it.card.q) || '';
-    $('vSum').innerHTML = esc(sum) + (it.figure ? '<small>図は問題用紙で見てね</small>' : '');
+    $('vSum').innerHTML = esc(sum) + (it.figure ? '<small>図は、動画か問題用紙で見てね</small>' : '');
     $('vSum').hidden = !sum;
     const pr = redoP[it.id] || {}, watched = !!pr.w;
     setWatch(watched ? 1 : pr.dur ? Math.min(1, rgLen(pr.rg) / pr.dur) : 0, watched);
@@ -6069,7 +6119,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     startSession({ kind: 'redo', cards, ordered: true });
   };
 
-  /* ---------- 白紙でもう一度（解き直しの2段階目） ---------- */
+  /* ---------- 自力でもう一度（解き直しの2段階目）。記録のキー（d2・a2・n2・r2・y2、帳簿の redo2）と、関数の名前（blank…）は前のまま ---------- */
   // 1段階目（動画→カード）がおわった日の次の日から、解き直しのタブの上に出す。動画もヒントもなしで、紙に解いてから答えを入れる。
   // 正しければ卒業（redoP[id].d2・y2）。まちがえたら、その日はおわり（a2・n2）で、次の日にまた出す。1日に出すのは R2_DAY 問まで、古いものから。
   // ごほうびは1問の合計を変えない：2段階目の分（redo2Yen）を1段階目のおわりに r2 として取っておき、卒業で入れる。
@@ -6077,7 +6127,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const R2_DAY = 3;
   const dayStart = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };   // dayKey は「2026-12-9」の形なので、前後は日の始まりの時刻でくらべる
   const redo2Now = () => Math.max(0, Math.min(redo2Yen, redoYen));
-  const r2Keep = p => (p && p.d2 ? Number(p.y2) || 0 : redo2Now());   // 1段階目のときに、白紙の分として取っておく額（卒業ずみなら、もう入った額）
+  const r2Keep = p => (p && p.d2 ? Number(p.y2) || 0 : redo2Now());   // 1段階目のときに、自力の分として取っておく額（卒業ずみなら、もう入った額）
   const r1Yen = p => Math.max(0, redoYen - r2Keep(p));   // 1段階目に入る分（動画の分はべつ）
   const r2Wait = p => !!(p && p.d && typeof p.r2 === 'number' && !p.d2);
   const blankInfo = () => {
@@ -6087,16 +6137,16 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const due = wait.filter(x => { const p = redoP[x.it.id]; return dayStart(p.d) < t0 && !(p.a2 && dayStart(p.a2) === t0) && !(window.NekoHojo && window.NekoHojo.heldToday(x.it.id)); })
       .sort((a, b) => redoP[a.it.id].d - redoP[b.it.id].d);
     const room = Math.max(0, R2_DAY - tried.length);
-    // いつ白紙で出すか。now＝きょう出ている、tmr＝あした出る、seq＝1日3問のじゅんばんで、あしたより先かもしれない。
+    // いつ自力で出すか。now＝きょう出ている、tmr＝あした出る、seq＝1日3問のじゅんばんで、あしたより先かもしれない。
     // あしたの3問は、そのとき残っている中の古い3問。きょうの分をやらなくても出る分だけを tmr にする（うそにならないように）
     const today = due.slice(0, room), plan = {}, q = wait.slice().sort((a, b) => redoP[a.it.id].d - redoP[b.it.id].d);
     today.forEach(x => { plan[x.it.id] = 'now'; });
     q.forEach((x, k) => { if (!plan[x.it.id]) plan[x.it.id] = k < R2_DAY ? 'tmr' : 'seq'; });
     return { wait, due, today, tried, later: wait.filter(x => dayStart(redoP[x.it.id].d) >= t0).length, plan, tmrN: Math.min(R2_DAY, q.length) };
   };
-  // 子どもに見せる状態の言い方（「白紙まち」とは書かない）
-  const R2ST = { now: 'きょう<br>白紙で', tmr: 'あした<br>白紙で', seq: 'じゅんばんに<br>白紙で' };
-  const R2TX = { now: 'きょう白紙で', tmr: 'あした白紙で', seq: 'じゅんばんに白紙で' };
+  // 子どもに見せる状態の言い方（「自力まち」とは書かない）
+  const R2ST = { now: 'きょう<br>自力で', tmr: 'あした<br>自力で', seq: 'じゅんばんに<br>自力で' };
+  const R2TX = { now: 'きょう自力で', tmr: 'あした自力で', seq: 'じゅんばんに自力で' };
   const r2Cnt = (xs, bare) => {
     const bp = blankInfo().plan, n = {};
     xs.forEach(x => { const k = bp[x.it.id] || 'seq'; n[k] = (n[k] || 0) + 1; });
@@ -6106,22 +6156,24 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const blankBoxH = () => {
     const bi = blankInfo();
     if (!bi.wait.length && !bi.tried.length) return '';
-    const btn = (x, st, attr) => '<button class="item' + (attr ? ' r2' : ' done') + '" ' + (attr || 'data-item="' + esc(x.it.id) + '"') + '><span class="il">' + esc(x.it.label) + '<small>' + esc(examName(x.g)) + '</small></span><span class="st r2s">' + st + '</span></button>';
+    const btn = (x, st, attr) => '<button class="item' + (attr ? ' r2' : ' done') + '" ' + (attr || 'data-item="' + esc(x.it.id) + '"') + '><span class="il">' + esc(x.it.label) + (attr && r2Paper(x.g, x.it) ? '<em class="r2pp">紙で解こう</em>' : '') + '<small>' + esc(examName(x.g)) + '</small></span><span class="st r2s">' + st + '</span></button>';
     const kp = (...a) => a.map(s => '<span class="k">' + s + '</span>').join('');   // 折れるのは、ことばの区切りだけ（「1日3問」を「1」と「日3問」に分けない）
-    // きょうやる問題があるときは、やること①②③と問題のボタンを先に出す（幅320でも、タブを開いた最初の画面にボタンが入るように）。「白紙で」の意味は、ボタンのすぐ下
-    const def = '<p class="r2def">' + kp('<b>白紙で</b>＝', '動画もカードも見ないで、', '何も書いていない紙に、', 'はじめから解くこと') + '</p>';
-    let h = '<div class="r2box"><p class="sec">白紙でもう一度<small>できたら卒業</small></p>';
-    if (bi.today.length) h += '<p class="r2now">きょうやる白紙：' + bi.today.length + '問</p>' +
-      '<ol class="r2steps"><li><b>①</b><span>紙とえんぴつを出す</span></li><li><b>②</b><span>' + kp('下のボタンで', '問題を見る') + '</span></li><li><b>③</b><span>' + kp('何も見ないで解いて、', '答え合わせ') + '</span></li></ol>' +
+    // きょうやる問題があるときは、やること①②③と問題のボタンを先に出す（幅320でも、タブを開いた最初の画面にボタンが入るように）。「自力で」の意味は、ボタンのすぐ下
+    const def = '<p class="r2def">' + kp('<b>自力で</b>＝', '動画もカードも見ないで、', 'はじめから', '自分で解くこと') + '</p>';
+    const np = bi.today.filter(x => r2Paper(x.g, x.it)).length;   // きょうの問題のうち、紙で解く問題の数（手順の①に「紙とえんぴつを出す」を出す）
+    let h = '<div class="r2box"><p class="sec">自力でもう一度<small>できたら卒業</small></p>';
+    if (bi.today.length) h += '<p class="r2now">きょう自力でやる問題：' + bi.today.length + '問</p>' +
+      '<ol class="r2steps">' + (np ? '<li><b>①</b><span>' + (np === bi.today.length ? '紙とえんぴつを出す' : kp('「紙で解こう」の問題は、', '紙とえんぴつを出す')) + '</span></li><li><b>②</b><span>' + kp('下のボタンで', '問題を見る') + '</span></li><li><b>③</b><span>' + kp('何も見ないで解いて、', '答え合わせ') + '</span></li>'
+        : '<li><b>①</b><span>' + kp('下のボタンで', '問題を見る') + '</span></li><li><b>②</b><span>' + kp('何も見ないで、', 'メモか紙に解く') + '</span></li><li><b>③</b><span>答え合わせ</span></li>') + '</ol>' +
       '<div class="items">' + bi.today.map(x => btn(x, R2ST.now, 'data-blank="' + esc(x.it.id) + '"')).join('') + '</div>' + def.replace('r2def', 'r2def r2def2');
-    else h += def + '<p class="r2now">' + (bi.tried.length ? kp('きょうの白紙は、', 'おわり！') : kp('きょうは、', '白紙でやることはないよ。')) + '</p>';
-    if (bi.tried.length) h += '<p class="r2sub">きょうやった白紙</p><div class="items">' + bi.tried.map(x => btn(x, redoP[x.it.id].d2 ? '◎ 卒業' : R2ST[bi.plan[x.it.id]] || R2ST.seq)).join('') + '</div>';
+    else h += def + '<p class="r2now">' + (bi.tried.length ? kp('きょうの自力は、', 'おわり！') : kp('きょうは、', '自力でやる問題はないよ。')) + '</p>';
+    if (bi.tried.length) h += '<p class="r2sub">きょう自力でやった問題</p><div class="items">' + bi.tried.map(x => btn(x, redoP[x.it.id].d2 ? '◎ 卒業' : R2ST[bi.plan[x.it.id]] || R2ST.seq)).join('') + '</div>';
     const rest = bi.wait.filter(x => bi.plan[x.it.id] !== 'now').length, tm = new Date(dayStart(Date.now()) + 36 * 3600e3);
     if (!bi.today.length && bi.wait.length) h += '<p class="r2lead">' + kp('つぎは、', 'あした（' + (tm.getMonth() + 1) + '月' + tm.getDate() + '日）。', bi.tmrN + '問出るよ。') + '</p>';
-    else if (rest) h += '<p class="r2lead">' + kp('このあと白紙でやる問題は、', 'あと' + rest + '問。', '1日' + R2_DAY + '問ずつ、', '古いものから出るよ。') + '</p>';
+    else if (rest) h += '<p class="r2lead">' + kp('このあと自力でやる問題は、', 'あと' + rest + '問。', '1日' + R2_DAY + '問ずつ、', '古いものから出るよ。') + '</p>';
     return h + '</div>';
   };
-  window.__nekoBlank = () => r2Cnt(blankInfo().wait);   // 「どこまでやった？」の送る文が使う（白紙でやる問題を、いつ出るかで数える）
+  window.__nekoBlank = () => r2Cnt(blankInfo().wait);   // 「どこまでやった？」の送る文が使う（自力でやる問題を、いつ出るかで数える）
   // 数字だけの答え（単位つきもふくむ）なら { v, unit }。「26通り」は 26 と「通り」。比・時こく・答えが2つ以上のものは null
   const r2Num = a => {
     const t = String(a == null ? '' : a).trim().replace(/[\s　]+/g, '');
@@ -6155,7 +6207,19 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     out.long = true;   // 記述（ことばがちがっても、同じ意味ならOK）
     return out;
   };
-  let r2 = null;   // { g, it, mode, buf, num, pts, on, state: input|check|pass|fail, counted }
+  // 紙で解く問題か（true）、アプリで解く問題か（false）。分け方は、ここ1か所で決める（変えるときは、ここだけ直す）。
+  // 紙：図のいる問題・記述（自分で丸をつける形で、答えが長いもの。データに大事なところ pts があっても、記述かどうかは答えの文で決める）・
+  //     算数の計算と逆算でない問題（文章題・図形・回転体など）・理科の計算。
+  // アプリ（メモでも紙でもよい）：算数の計算と逆算・社会と理科の記号をえらぶ問題と語句を書く問題。算数の計算と逆算は、見出し（title）で見分ける
+  const R2_APP_SANSU = /計算|逆算|かけ算|わり算/, R2_NOT_APP = /得点|時計算/;
+  const r2Paper = (g, it) => {
+    const m = r2Mode(it), t = String(it.title || '');
+    if (it.figure || (m === 'self' && r2Pts({ answer: it.answer }).long)) return true;
+    if (g.subject === '算数') return !(R2_APP_SANSU.test(t) && !R2_NOT_APP.test(t));
+    if (g.subject === '理科') return m === 'num' || /計算/.test(t);
+    return false;
+  };
+  let r2 = null;   // { g, it, mode, buf, num, pts, on, state: input|check|pass|fail, counted, paper }
   const r2Docks = which => { for (const id of ['r2KeysDock', 'r2SelfDock', 'r2JudgeDock', 'r2EndDock']) $(id).hidden = id !== which; };
   const r2Say = (t, mood, bounce) => { $('r2Bubble').textContent = t; setCat('r2Cat', mood || 'norm', bounce); };
   const r2AnsH = live => '<span class="lab">答え</span>' + inputH(r2.buf, live) + (r2.num.unit ? '<span class="unit">' + esc(r2.num.unit) + '</span>' : '');
@@ -6171,10 +6235,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (!ui.mute) ac();
     const it = x.it, hj = (window.NekoHojo && window.NekoHojo.r2(it)) || null, mode = (hj && hj.mode) || r2Mode(it);
     r2 = { g: x.g, it, mode, buf: '', num: mode === 'num' ? r2Num(it.answer) : null, pts: mode === 'self' ? ((hj && hj.pts) || r2Pts(it)) : [], on: [], state: 'input', counted: false };
+    r2.paper = r2Paper(x.g, it); $('r2PaperTag').hidden = !r2.paper;   // 紙で解く問題には、札「紙で解こう」
     $('r2Title').textContent = x.g.subject + '　' + it.label;
     let q = '<p class="r2where">' + esc(examName(x.g)) + '<small>' + esc(x.g.school) + '</small></p>';
-    q += '<p class="r2q">' + esc(it.card && it.card.q ? it.card.q : it.summary ? it.summary : '問題用紙の' + it.label) + '</p><p class="r2sum">白紙の紙に、はじめから解いてね。</p>';
-    if (it.figure) q += '<p class="r2fig">図は問題用紙で見てね</p>';
+    q += '<p class="r2q">' + esc(it.card && it.card.q ? it.card.q : it.summary ? it.summary : '問題用紙の' + it.label) + '</p><p class="r2sum"><span class="k">' + (r2.paper ? '紙に、' : 'メモか紙に、') + '</span><span class="k">はじめから</span><span class="k">自分で解いてね。</span></p>';
+    if (it.figure) q += '<p class="r2fig"><b>この問題には図があるよ。</b><span class="k">図はアプリに出ないので、</span><span class="k">手元の問題用紙の図を見て</span><span class="k">解いてね。</span></p>';
     $('r2Q').innerHTML = q;
     if (window.NekoHojo) window.NekoHojo.r2Q(it, $('r2Q'));   // 補助輪：元の問題文・無印の図・少し助けて（手順データのある問題だけ）
     show('r2v'); r2Draw();
@@ -6200,7 +6265,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (state === 'pass' || state === 'fail') {
       const p = redoP[it.id] || {};
       res.innerHTML += state === 'pass'
-        ? '<p class="r2res">◎ 卒業！</p>' + (r2.got ? '<p class="r2got">+' + ym(r2.got) + '</p>' : '') + '<p class="r2note">' + (r2.got ? 'おこづかいに入れたよ。' : '') + 'この問題は、もう白紙でも解けるね。</p>'
+        ? '<p class="r2res">◎ 卒業！</p>' + (r2.got ? '<p class="r2got">+' + ym(r2.got) + '</p>' : '') + '<p class="r2note">' + (r2.got ? 'おこづかいに入れたよ。' : '') + 'この問題は、もう自分の力で解けるね。</p>'
         : '<p class="r2res">きょうは、ここまで</p><p class="r2note">' + (r2.saveNg ? 'おこづかいの記録ができませんでした。もう一度やると入ります。' : (blankInfo().plan[it.id] === 'seq' ? 'じゅんばんがきたら、もう一度出すよ。' : 'あしたもう一度出すよ。') + (it.vid ? '動画で、とき方をもう一度見ておこう。' : 'カードで、とき方をおさらいしておこう。')) + '</p>';
       $('r2Vid').hidden = state !== 'fail' || r2.saveNg;
       $('r2Vid').textContent = it.vid ? '動画をもう一度見る' : 'カードでおさらい';
@@ -6211,7 +6276,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     else if (mode === 'choice') r2Docks('');
     else if (state === 'check') { r2Docks('r2JudgeDock'); $('r2Yes').disabled = !r2.pts.every((_, k) => r2.on[k]); }
     else r2Docks('r2SelfDock');
-    r2Say(mode === 'self' ? (state === 'check' ? '書けたところを押してね' : '紙に書いてから、答えを見てね') : mode === 'choice' ? '紙に解いてから、えらんでね' : '紙に解いてから、答えを入れてね');
+    r2Say(mode === 'self' ? (state === 'check' ? '書けたところを押してね' : (r2.paper ? '紙に' : 'メモか紙に') + '書いてから、答えを見てね') : (r2.paper ? '紙に' : 'メモか紙に') + (mode === 'choice' ? '解いてから、えらんでね' : '解いてから、答えを入れてね'));
   };
   const r2Key = k => {
     if (!r2 || r2.mode !== 'num' || r2.state !== 'input') return;
@@ -6240,7 +6305,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const p = redoP[id] || {};
     r2.got = 0; r2.saveNg = false;
     if (ok) {
-      const got = p.r2 > 0 ? addReward('解き直し　白紙で　' + g.subject + it.label, p.r2, 'redo2', id) : 0;
+      const got = p.r2 > 0 ? addReward('解き直し　自力で　' + g.subject + it.label, p.r2, 'redo2', id) : 0;
       if (got === null) { r2.saveNg = true; delete p.a2; p.n2 = Math.max(0, (p.n2 || 1) - 1); ok = false; }
       else { p.d2 = Date.now(); p.y2 = got; r2.got = got; }
       redoP[id] = p; saveRedo();
@@ -6270,7 +6335,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const idx = shuffle(ch.map((_, i) => i));
     return [idx.map(i => ch[i]), idx.indexOf(ai)];
   };
-  const deckCards = d => d.cards.map(c => { const [ch, ai] = mixChoices(c); return { id: c.id, tag: d.title + (c.src ? '　' + c.src : ''), front: c.q, back: backOf(c), why: c.why, choices: ch, ai, mix: ch !== c.choices, fig: c.fig, figA: c.fig_a }; });
+  const deckCards = d => d.cards.map(c => { const [ch, ai] = mixChoices(c); return { id: c.id, tag: d.title + (c.src ? '　' + c.src : ''), front: c.q, back: backOf(c), why: c.why, choices: ch, ai, mix: ch !== c.choices, fig: c.fig, figA: c.fig_a, steps: c.steps, board: c.board }; });
   const remix = c => {
     if (!c.mix || !Array.isArray(c.choices) || c.choices.length < 2) return c;
     for (let k = 0; k < 8; k++) { const idx = shuffle(c.choices.map((_, i) => i)), ai = idx.indexOf(c.ai); if (ai !== c.ai) return Object.assign({}, c, { choices: idx.map(i => c.choices[i]), ai }); }
@@ -6506,6 +6571,19 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // 答えの面の説明がカードの下にはみ出しているあいだだけ「したにつづく」を出す。押すと少し下へ送る
   const backFace = () => $('card').querySelector('.face.back');
   const moreCk = () => { const b = backFace(); $('bMore').hidden = !(sess && sess.on && b.scrollHeight - b.clientHeight - b.scrollTop > 8); };
+  // 算数のカードかどうか（指で書けるメモのボタンを出すか）。ここ1か所で決める。
+  // カードに sa（true／false）があれば、それを使う（段階カードなど、あとから作るカードは sa を付ければ決められる）。
+  // ないときは、解き直しのカードは問題の教科で、束のカードは id（「#…」の前）で束を探して、束の group が「算数」・題が「算数」で始まる・
+  // 過去問から作ったカードの ex が「…|算数」なら算数（「算数」の束・間違えた問題の「算数　○年度…」・解いた過去問からの「算数のきまり」・実戦チェックの算数）
+  const saDeck = (d, x) => d.group === '算数' || /^算数/.test(d.title || '') || /\|算数$/.test(x.ex || '');
+  const saCard = c => {
+    if (!c) return false;
+    if (typeof c.sa === 'boolean') return c.sa;
+    if (sess && sess.kind === 'redo') return !!(cur && cur.g && cur.g.subject === '算数');
+    const id = String(c.id || '').replace(/#.*$/, '');
+    for (const d of deckList()) { const x = d.cards.find(y => y.id === id); if (x) return saDeck(d, x); }
+    return false;
+  };
   const renderCard = () => {
     const card = $('card');
     card.classList.add('snap'); card.classList.remove('on');
@@ -6517,18 +6595,23 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     $('bText').className = 'qt ' + sizeOf(c.back); $('bText').textContent = c.back || '';
     $('bWhy').textContent = c.why || '';
     renderFig(c);
+    nstSetup(c);
     $('pos').textContent = sess.i < sess.total ? (sess.i + 1) + ' / ' + sess.total : 'もう一度　のこり' + (sess.q.length - sess.i) + '枚';
     $('meterFill').style.width = (sess.i / sess.q.length * 100) + '%';
     $('hintBtn').hidden = !c.hint;
+    const sa = saCard(c);
+    if ($('pMemo')) $('pMemo').hidden = !sa;
     if (c.choices) {
       $('choices').classList.toggle('two', !!c.fig && (c.choices.length === 2 || c.choices.length === 4) && c.choices.every(t => String(t).length <= 8));
       $('choices').innerHTML = c.choices.map((t, k) => '<button data-k="' + k + '"><b>' + 'アイウエオカ'[k] + '</b><span>' + esc(String(t).replace(/^[アイウエオカ][．.、。:：\s]+/, '')) + '</span></button>').join('');
     }
+    nstAfter(c);
     void card.offsetWidth;
     card.classList.remove('snap');
     sess.seen = false; sess.answered = false;
     setFlip(false);
-    say(c.choices ? 'えらんでタップ' : (sess.kind === 'redo' ? '紙に書いてから、めくってね' : '考えてから、カードをタップ'), 'norm');
+    say(c.choices ? 'えらんでタップ' : (sess.kind === 'redo' ? (sa ? 'メモか紙に書いてから、めくってね' : '紙に書いてから、めくってね') : '考えてから、カードをタップ'), 'norm');
+    if (sess.nst && sess.nst.phase === 'guided') say('下のボタンから、ひとつずつ解こう', 'norm');
   };
   const flip = on => {
     const c = curCard();
@@ -6559,9 +6642,125 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   const advance = () => { sess.i++; sess.on = false; if (sess.i >= sess.q.length) finish(); else renderCard(); };
   const judge = ok => { if (!sess || !sess.seen) return; record(ok); advance(); };
+  /* NST-START 段階カード（nst-v2）。カードに steps があるときは、補助輪の共通部品（NekoHojo 第3版）で1段ずつ解く */
+  const nstHas = c => !!(c && Array.isArray(c.steps) && c.steps.length);
+  const nstH = () => { const H = window.NekoHojo; return H && H.version >= 3 && typeof H.open === 'function' && typeof H.record === 'function' ? H : null; };
+  // 端末の日付（共通部品と同じ、真夜中で区切る）
+  const nstDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  // きのう以前に、いっしょに解こうを最後まで進めたか（そうなら、カードの4択が「まっさら」）
+  const nstSelf = c => { try { const r = nstH().record(c.id); return !!(r && r.f && r.f < nstDay()); } catch (e) { return false; } };
+  const nstLines = s => String(s || '').replace(/([。？])/g, '$1\n').split('\n').filter(Boolean);
+  // 共通部品に渡す問題。最後の1文が「最後に求めるもの」、その前が条件（1文だけなら、最後の「、」で分ける）
+  const nstItem = c => {
+    const lines = nstLines(c.front), q = lines.slice();
+    let goal = lines.pop() || String(c.front || ''), given = lines.join('');
+    if (!given) { const i = goal.lastIndexOf('、'); if (i > 0) { given = goal.slice(0, i + 1); goal = goal.slice(i + 1); } }
+    const n = c.steps.length, help = [];
+    // 少し助けて：とちゅうの段を2つずつに分ける（最後の段はカードの4択と同じなので入れない）
+    for (let i = 0; i < n - 1; i += 2) help.push({ q: String(c.steps[i].q), from: i, to: Math.min(i + 1, n - 2) });
+    return {
+      id: c.id, ref: c.tag || '', goal, given, q: String(c.front || ''), start: 'ひとつずつ考えよう',
+      steps: c.steps.map((x, i) => {
+        const [ch, ai] = mixChoices({ choices: x.choices, answer_index: x.answer_index, a: '' });
+        return { id: 's' + (i + 1), kind: 'pick', q: String(x.q), choices: ch.map(String), ok: ai, wrong: x.miss && typeof x.miss === 'object' ? x.miss : {}, h: String(x.hint || ''), note: String(x.got || '') };
+      }),
+      fin: { title: 'こたえ　' + c.back, lines: c.why ? [String(c.why)] : [] },
+      blank: { q, ask: { kind: 'pick', choices: c.choices.map(t => String(t).replace(/^[アイウエオカ][．.、。:：\s]+/, '')), ok: c.ai }, help },
+      board: c.board && typeof c.board === 'object' ? c.board : null
+    };
+  };
+  // 表・線分図の文字は「4|8@2」の形：はじめは4、2つの段を答えたら8。「@1」だけなら1つ答えるまで空
+  const nstVal = (s, n) => {
+    let v = '', at = 0;
+    for (const p of String(s == null ? '' : s).split('|')) { const m = /^(.*)@(\d+)$/.exec(p), t = m ? m[1] : p, k = m ? +m[2] : 0; if (k <= n) { v = t; at = k; } }
+    return [v, at];
+  };
+  const nstNew = (at, n) => at && at === n ? ' hsan-st-new' : '';
+  const nstBoard = (b, n, E) => {
+    if (!b || typeof b !== 'object') return '';
+    const [cv, ca] = nstVal(b.cap, n), cap = cv ? '<div class="hsan-st-cap' + nstNew(ca, n) + '">' + E(cv) + '</div>' : '';
+    if (b.kind === 'table' && Array.isArray(b.rows)) {
+      const cell = (s, tag) => { const [v, at] = nstVal(s, n), c = nstNew(at, n); return '<' + tag + (c ? ' class="' + c.trim() + '"' : '') + '>' + (v === '?' ? '<i>？</i>' : E(v)) + '</' + tag + '>'; };
+      return '<table class="hsan-st-tbl">' + (Array.isArray(b.head) ? '<tr>' + b.head.map(h => cell(h, 'th')).join('') + '</tr>' : '') +
+        b.rows.map(r => '<tr>' + r.map((s, j) => cell(s, j ? 'td' : 'th')).join('') + '</tr>').join('') + '</table>' + cap;
+    }
+    if (b.kind === 'bar' && Array.isArray(b.bars) && b.bars.length) {
+      const tot = b.bars[0].segs.reduce((a, g) => a + (+g.w || 0), 0) || 1;
+      return '<div class="hsan-st-bars">' + b.bars.filter(r => !(r.at > n)).map(r => {
+        let x = +r.off || 0;
+        const segs = r.segs.map(g => {
+          const [v, at] = nstVal(g.t, n), l = x / tot * 100, w = (+g.w || 0) / tot * 100; x += +g.w || 0;
+          return '<i class="hsan-st-seg' + (g.red ? ' red' : '') + nstNew(at, n) + '" style="left:calc(' + l.toFixed(3) + '% - 1px);width:calc(' + w.toFixed(3) + '% + 2px)">' + E(v) + '</i>';
+        }).join('');
+        return '<div class="hsan-st-bar"><span>' + E(nstVal(r.name, n)[0]) + '</span><div class="hsan-st-trk">' + segs + '</div></div>';
+      }).join('') + '</div>' + cap;
+    }
+    return '';
+  };
+  // さしこむ部分（共通部品の画面の中）。図の場所に、表・線分図と、前の段までの「わかったこと」を出す。
+  // いちばん新しい1行は共通部品が図の下に出すので、ここには入れない。まっさらの図（bare）には何も出さない（段の表が手がかりになるため）
+  (window.NekoHojoQ = window.NekoHojoQ || []).push({
+    name: 'sansu-steps', subject: '算数', entry: { title: 'ひとつずつ解く', note: '考え方を1つずつ答える' },
+    board(ctx) {
+      const it = ctx.item; if (!it || !Array.isArray(it.steps) || ctx.view === 'bare') return '';
+      const n = it.steps.length, k = ctx.fin ? n : Math.max(0, Math.min(n, ctx.n | 0));
+      let h = nstBoard(it.board, k, ctx.esc);
+      // 自分でやってみる・答えたあと（blank）は、共通部品の一行と「ここまでの式」が持つので、一覧は出さない（同じ行が2回出るため）
+      const done = ctx.mode === 'blank' ? [] : it.steps.slice(0, Math.max(0, k - 1)).map(s => s.note).filter(Boolean);
+      if (done.length) h += '<ol class="hsan-st-done">' + done.map(t => '<li>' + ctx.esc(t) + '</li>').join('') + '</ol>';
+      return h ? '<div class="hsan-st">' + h + '</div>' : '';
+    }
+  });
+  const nstSetup = c => {
+    const on = nstHas(c) && !!nstH() && !(sess && sess.nstOff === c.id);
+    if (sess) sess.nst = on ? { phase: nstSelf(c) ? 'self' : 'guided', miss: false, tried: false } : null;
+    $('nstBox').hidden = !on;
+    $('nstBox').innerHTML = '';
+  };
+  // 選択肢を描いたあと：いっしょに解こうの前は、4択の代わりに「ひとつずつ解く」。まっさらは4択のままで「少し助けて」を足す
+  const nstAfter = c => {
+    const st = sess && sess.nst; if (!st || curCard() !== c) return;
+    if (st.phase === 'guided') {
+      $('choices').classList.remove('two');
+      $('choices').innerHTML = '<button type="button" class="nst-go">' + (st.tried ? 'もう一度、ひとつずつ解く' : 'ひとつずつ解く') + '　›</button>';
+      $('nstBox').innerHTML = '<p class="nst-cap">考え方を1つずつ答えて、さいごの答えまで進もう。</p>';
+    } else $('nstBox').innerHTML = '<div class="nst-row"><span>こまったら</span><button type="button" class="nst-help">少し助けて</button></div>';
+  };
+  // カードの答えを決める（今までの choose と同じ流れ：記録→裏へ→つぎへ）
+  const nstFinish = (c, ok) => {
+    sess.answered = true;
+    record(ok);
+    setTimeout(() => { if (sess && sess.answered && curCard() === c) { snd('flip'); setFlip(true); } }, ok ? 450 : 700);
+    docks('dockChoice');
+    setTimeout(() => { if (sess && sess.answered && curCard() === c) docks('dockNext'); }, 300);
+  };
+  const nstClosed = (c, mode, r) => {
+    const st = sess && sess.nst; if (!st || curCard() !== c || sess.answered) return;
+    st.tried = true;
+    // 誤答・ヒント・お手本・少し助けてを使ったら、その時点で苦手に入れる（とちゅうで閉じても残る）
+    if (mode === 'help' || r.help || r.wrong || r.hint || r.model) {
+      if (!st.miss) { st.miss = true; if (sess.kind === 'deck') { rec[c.id] = { r: 'miss', s: 0, t: Date.now() }; persist(); } }
+    }
+    if (mode === 'help' || r.done) { nstFinish(c, !st.miss && !!r.done); return; }
+    nstAfter(c);
+    say(st.miss ? 'だいじょうぶ。もう一度、ひとつずつ解こう' : 'はじめから、もう一度ひとつずつ解こう', 'think');
+  };
+  // 共通部品の下の一言（カードは記録が変わるので、解き直しの「練習だよ」とは変える）
+  const NST_FOOT = { guided: 'まちがえず、ヒントも使わずに最後まで行けたら、このカードは正解。そうでなくても、あとでまた出るよ。', help: '少し助けてを使ったカードは、あとでもう一度出るよ。' };
+  const nstOpen = (c, mode) => {
+    const H = nstH(), st = sess && sess.nst; if (!H || !st || sess.answered) return;
+    let opened = false;
+    try { opened = H.open({ items: [nstItem(c)], plug: 'sansu-steps', from: 'card', record: true, mode, foot: NST_FOOT, onClose: r => nstClosed(c, mode, r || {}) }); } catch (e) { opened = false; }
+    // 共通部品が開けなかったときは、このカードをふつうの4択にもどす
+    if (!opened) { sess.nstOff = c.id; renderCard(); }
+  };
+  $('choices').addEventListener('click', e => { if (!e.target.closest('.nst-go')) return; const c = sess && curCard(); if (c && sess.nst) nstOpen(c, 'guided'); });
+  $('nstBox').addEventListener('click', e => { if (!e.target.closest('.nst-help')) return; e.stopPropagation(); const c = sess && curCard(); if (c && sess.nst) nstOpen(c, 'help'); });
+  /* NST-END */
   const choose = k => {
     if (!sess || sess.answered) return;
     const c = curCard();
+    if (sess.nst && sess.nst.phase === 'guided') return;  // いっしょに解く前は、カードの4択では答えない（キーの1〜4も）
     sess.answered = true;
     const ok = k === c.ai;
     for (const b of $('choices').children) { const j = +b.dataset.k; if (j === c.ai) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); }
@@ -6597,8 +6796,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       $('rewardBox').hidden = false;
       $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
       $('rewardNote').textContent = (got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした。もう一度やると入ります' : (p.y ? 'この問題のおこづかいは、もう入っているよ' : 'よくがんばったね')) +
-        (just && r2Wait(p) ? (blankInfo().plan[it.id] === 'tmr' ? '\nあした白紙でもう一度できたら' : '\n白紙でもう一度できたら') + (p.r2 ? '+' + yen(p.r2) + 'ﾊﾑｺｲﾝ' : '卒業') +
-          (blankInfo().plan[it.id] === 'tmr' ? '' : '\n（白紙は、1日' + R2_DAY + '問ずつ出るよ）') : '');
+        (just && r2Wait(p) ? (blankInfo().plan[it.id] === 'tmr' ? '\nあした自力でもう一度できたら' : '\n自力でもう一度できたら') + (p.r2 ? '+' + yen(p.r2) + 'ﾊﾑｺｲﾝ' : '卒業') +
+          (blankInfo().plan[it.id] === 'tmr' ? '' : '\n（自力でやる問題は、1日' + R2_DAY + '問ずつ出るよ）') : '');
       $('tallyBox').hidden = true;
       const ansT = it.card && KANA1.test(String(it.answer || '').trim()) ? backOf(Object.assign({}, it.card, { a: it.answer })) : it.answer;
       $('missList').innerHTML = it.answer ? '<li><b>' + esc(g.subject + '　' + it.label) + 'の答え</b>' + esc(ansT) + '</li>' : '';
@@ -7025,7 +7224,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       L.push('■解き直し：' + st.redo.length + '問');
       for (const [n, ls] of by) L.push('　' + n + '　' + ls.join('、'));
     } else L.push('■解き直し：なし');
-    if (st.b2.length || st.b2x.length) L.push('■白紙でもう一度：' + (st.b2.length ? 'できた' + st.b2.length + '問（' + st.b2.map(x => x.g.subject + x.it.label).join('、') + '）' : '') + (st.b2x.length ? (st.b2.length ? '・' : '') + 'もう一度' + st.b2x.length + '問（' + r2Cnt(st.b2x, true) + '）' : ''));
+    if (st.b2.length || st.b2x.length) L.push('■自力でもう一度：' + (st.b2.length ? 'できた' + st.b2.length + '問（' + st.b2.map(x => x.g.subject + x.it.label).join('、') + '）' : '') + (st.b2x.length ? (st.b2.length ? '・' : '') + 'もう一度' + st.b2x.length + '問（' + r2Cnt(st.b2x, true) + '）' : ''));
     L.push('■過去問：' + (st.kk.length ? st.kk.join('、') : 'なし'));
     L.push('■おさいふ（1ﾊﾑｺｲﾝ＝1円）：きょう+' + yen(st.yenDay) + 'ﾊﾑｺｲﾝ（いま' + yen(balance()) + 'ﾊﾑｺｲﾝ）');
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
@@ -7067,7 +7266,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     L.push('この1週間' + (logSt.since > now - 7 * 86400000 ? '（計算とカードの回数は' + dLabel(logSt.since) + 'から数えています）' : ''));
     for (let i = 6; i >= 0; i--) {
       const t = now - i * 86400000, x = dayStats(dayKey(t));
-      const it = [['計算', x.cd ? x.cd.sets : 0], ['カード', x.lg.cards || 0], ['解き直し', x.redo.length], ['白紙', x.b2.length], ['過去問', x.kk.length]].filter(a => a[1] > 0);
+      const it = [['計算', x.cd ? x.cd.sets : 0], ['カード', x.lg.cards || 0], ['解き直し', x.redo.length], ['自力', x.b2.length], ['過去問', x.kk.length]].filter(a => a[1] > 0);
       L.push(dLabel(t) + '　' + (it.length ? it.map(a => a[0] + a[1]).join('・') : 'なし'));
     }
     return L.join('\n');
@@ -7172,7 +7371,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   const calcSets = () => Object.values(calcSt.days).reduce((a, d) => a + (Number(d && d.sets) || 0), 0);
   const inputH = (b, live) => {
-    if (!b) return '<span class="ph">下のキーで答えを入れてね' + (calcSets() < 5 ? '<small>2と4分の3は、2→と→4→分の→3の順</small>' : '') + '</span>';
+    if (!b) return '<span class="ph"><span class="nmemo-hk">下のキーで答えを入れてね</span><span class="nmemo-hm">「答えを入れる」でキーが出るよ</span>' + (calcSets() < 5 ? '<small>2と4分の3は、2→と→4→分の→3の順</small>' : '') + '</span>';
     // 入れる順は読む順と同じ：分母→「分の」→分子。b は「2と4/3」（と の後ろが分母、/ の後ろが分子）
     let w = '', den = b, num = null, frac = false;
     if (b.includes('/')) { frac = true; [den, num] = b.split('/'); }
@@ -7586,7 +7785,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       if (k === 'old') return '<li class="out"><span class="d">' + md(x.at) + '</span><span class="n">おこづかいをもらった</span><span class="y">−' + ym(x.yen) + '</span></li>';
       if (k === 'out') return '<li class="out' + (x.voidAt ? ' void' : '') + '"><span class="d">' + md(x.at) + '</span><span class="n">渡した　' + esc(x.memo) + (x.voidAt ? '<small>取り消した</small>' : x.lump ? '<small>あとの「おこづかいをもらった」にふくまれる</small>' : '') + '</span><span class="y">−' + ym(x.yen) + '</span><button class="undo" data-rc="' + esc(x.id) + '">レシート</button></li>';
       const right = ok && canUndo(x) ? '<button class="undo" data-undo="' + esc(x.id) + '">' + (undoArm === x.id ? '消す？' : '取り消し') + '</button>' : '';
-      return '<li><span class="d">' + md(x.at) + '</span><span class="n">' + esc(x.name) + '</span><span class="y">+' + ym(x.yen) + '</span>' + right + '</li>';
+      return '<li><span class="d">' + md(x.at) + '</span><span class="n">' + esc(String(x.name).replace(/^解き直し　\u767d\u7d19で　/, '解き直し　自力で　')) + '</span><span class="y">+' + ym(x.yen) + '</span>' + right + '</li>';
     }).join('');
     $('log').innerHTML = rows || '<li><span class="n">' + (wf === 'out' ? 'まだ渡していません' : 'まだ記録はありません') + '</span></li>';
     $('wMore').hidden = all.length <= wn;
@@ -7622,7 +7821,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if ($('tgYenIn').value.trim() === '' || !Number.isFinite(ty) || ty < 0 || ty > 100000) ty = tgYen;
     let r2y = Math.round(Number($('redo2YenIn').value));
     if ($('redo2YenIn').value.trim() === '' || !Number.isFinite(r2y) || r2y < 0 || r2y > 100000) r2y = redo2Yen;
-    r2y = Math.min(r2y, ry);   // 白紙の分は、解き直し1問の金額の中から
+    r2y = Math.min(r2y, ry);   // 自力の分は、解き直し1問の金額の中から
     let cy = Math.round(Number($('cardYenIn').value));
     if ($('cardYenIn').value.trim() === '' || !Number.isFinite(cy) || cy < 0 || cy > 100000) cy = cardYen;
     const calcB = calcYen; let ccy = Math.round(Number($('calcYenIn').value));
@@ -7728,7 +7927,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     // 解き直し：その問題を「まだ」にもどす（見た動画の記録は残す）
     const rid = e.ref && e.k === 'redo' ? e.ref : !e.k && String(e.name).startsWith('解き直し　') ? (allItems().find(x => '解き直し　' + x.g.subject + x.it.label === e.name && redoP[x.it.id] && redoP[x.it.id].d) || { it: {} }).it.id : null;
     if (rid && redoP[rid]) { const q = redoP[rid]; delete q.d; delete q.y; delete q.r2; delete q.a2; delete q.n2; saveRedo(); }
-    // 白紙でもう一度：卒業の印を消して「白紙まち」にもどす（取っておいた分 r2 はそのまま）
+    // 自力でもう一度：卒業の印を消して「自力まち」にもどす（取っておいた分 r2 はそのまま）
     if (e.k === 'redo2' && e.ref && redoP[e.ref]) { delete redoP[e.ref].d2; delete redoP[e.ref].y2; saveRedo(); }
     renderMoney();
   };
@@ -8532,6 +8731,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 50, d: '12/13', t: 'ねこ探偵：問いを読む・答えのおわり', s: '新しい事件13「探偵メモ」では、本文を読む前に問いを読んで、何を聞いているか・答え方・条件をメモするよ。事件14「答えのおわり」では、問いに合わせて「〜から。」「〜気持ち。」などのおわりをつけて答えるよ。事件13は、最初からえらべるよ。' },
   { id: 51, d: '12/13', t: 'ねこ探偵：どこまでふくめる・札でくみ立てる', s: '新しい事件15「どこまでふくめる」では、「〜から。」に続くように、のような答えの形に合わせて、ぬき出す所を決めるよ。事件16「札でくみ立てる」では、本文の言葉の札をならべて短い答えを書き、答える前に「たしかめ」をするよ。' },
   { id: 52, d: '12/13', t: '地層ストン：段階11・12', s: '地層ストンに段階11・12がふえたよ。崖にかくれた「できごとの順番」を、カードでためして当てよう。' },
+  { id: 53, d: '12/13', t: '「ひとつずつ解く」がふえたよ', s: '比の文章題のカードは、考え方を1つずつ答えながら解けるよ。解き直しの「ひとつずつ図で解く」では、図に数を書きこみながら練習できるよ。「白紙でもう一度」は「自力でもう一度」になって、指で書けるメモと「紙で解こう」の印がついたよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -12702,7 +12902,7 @@ const redoOf = s => {
       const p = redoP[it.id] || {};
       gn++;
       if (p.d) { gd++; if (dayKey(p.d) === tk) today++; }
-      if (p.d2) { bdn++; if (dayKey(p.d2) === tk) btoday++; } else if (p.d && typeof p.r2 === 'number') bw++;   // 白紙でもう一度（2段階目）
+      if (p.d2) { bdn++; if (dayKey(p.d2) === tk) btoday++; } else if (p.d && typeof p.r2 === 'number') bw++;   // 自力でもう一度（2段階目）
       if (it.vid) { vn++; if (p.w || p.d) vdn++; if (p.w && dayKey(p.w) === tk) vtoday++; }
     }
     n += gn; dn += gd;
@@ -13116,7 +13316,7 @@ const renderPg = (first) => {
   // きょう
   // 4つの丸はボタン：押すと全画面を閉じて、そこへ飛ぶ（過去問・解き直し・カードはタブ、計算はそのまま始める）
   const chip = (jump, on, label, cap, aria, goal) => '<button type="button" class="pgT' + (on ? ' on' : '') + (goal && !on ? ' goal' : '') + '" data-pgjump="' + jump + '" aria-label="' + escP(aria) + '"><i aria-hidden="true">' + (on ? '○' : '') + '</i><b>' + label + '</b><span class="pgTc">' + cap + '<em aria-hidden="true">›</em></span></button>';
-  const rdT = [rd.today ? rd.today + '問' : '', rd.btoday ? '白紙' + rd.btoday + '問' : '', rd.vtoday ? '動画' + rd.vtoday + '本' : ''].filter(Boolean), cN = s.CALC_N || 5;
+  const rdT = [rd.today ? rd.today + '問' : '', rd.btoday ? '自力' + rd.btoday + '問' : '', rd.vtoday ? '動画' + rd.vtoday + '本' : ''].filter(Boolean), cN = s.CALC_N || 5;
   const now = new Date();
   h += '<div class="pgBox"><h3>きょう<small>' + (now.getMonth() + 1) + '月' + now.getDate() + '日（' + WDP[now.getDay()] + '）</small></h3><div class="pgToday">' +
     chip('kk', ex.today > 0, '過去問', ex.today ? ex.today + '教科' : '毎日1つ', '過去問のタブを開く。きょうの過去問は' + (ex.today ? ex.today + '教科やった' : 'まだ'), true) +
@@ -13146,7 +13346,7 @@ const renderPg = (first) => {
   if (rd.n) {
     const left = rd.groups.filter(g => g.dn < g.n), fin = rd.groups.length - left.length;
     h += '<div class="pgPair"><span>おわった<b>' + rd.dn + '</b>問</span><span>のこり<b>' + (rd.n - rd.dn) + '</b>問</span></div>' + meter(rd.dn, rd.n);
-    if (rd.bdn || rd.bw) h += '<p class="pgLine"><span>白紙でできた</span><em>' + rd.bdn + '<small>／' + (rd.bdn + rd.bw) + '問</small></em></p>' + meter(rd.bdn, rd.bdn + rd.bw);
+    if (rd.bdn || rd.bw) h += '<p class="pgLine"><span>自力でできた</span><em>' + rd.bdn + '<small>／' + (rd.bdn + rd.bw) + '問</small></em></p>' + meter(rd.bdn, rd.bdn + rd.bw);
     if (rd.vn) h += '<p class="pgLine"><span>解説動画を見た</span><em>' + rd.vdn + '<small>／' + rd.vn + '本</small></em></p>' + meter(rd.vdn, rd.vn, 'v');
     if (left.length) h += '<ul class="pgList">' + left.map(g => '<li><span>' + escP(g.name) + '<small>' + escP(g.short) + '</small></span><em>' + g.dn + '／' + g.n + '</em>' + meter(g.dn, g.n) + '</li>').join('') + '</ul>';
     if (fin) h += '<p class="pgHint">ぜんぶおわった回：' + fin + 'つ</p>';
@@ -13234,7 +13434,7 @@ window.__nekoProgText = () => {
     L.push('■この2週間で過去問をやった日：' + cal.filter(c => c.kk).length + '日');
   }
   if (rd.n) L.push('■解き直し：' + rd.dn + '／' + rd.n + '問' + (rd.n > rd.dn ? '（のこり' + (rd.n - rd.dn) + '問）' : '（ぜんぶおわり）'));
-  if (rd.bdn || rd.bw) L.push('■白紙でできた：' + rd.bdn + '問' + (rd.bw ? '（' + (window.__nekoBlank ? window.__nekoBlank() : 'これから白紙で' + rd.bw + '問') + '）' : ''));
+  if (rd.bdn || rd.bw) L.push('■自力でできた：' + rd.bdn + '問' + (rd.bw ? '（' + (window.__nekoBlank ? window.__nekoBlank() : 'これから自力で' + rd.bw + '問') + '）' : ''));
   if (rd.vn) L.push('■解説動画：' + rd.vdn + '／' + rd.vn + '本');
   if (cd.n) L.push('■カード：○になった' + cd.ok + '枚・苦手' + cd.ng + '枚・まだ' + cd.fresh + '枚（ぜんぶで' + cd.n + '枚）');
   return L.length > 1 ? use + '\n\n' + L.join('\n') : use;
@@ -13253,18 +13453,39 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
 }
 </script>
 <script id="memoJs">
-/* 指で書けるメモ（NekoMemo、nmemo-v2）。NekoMemo.attach({...}) で、ほかの画面にも付けられる。今は計算と逆算の画面にだけ付けている。
+/* 指で書けるメモ（NekoMemo、nmemo-v3）。NekoMemo.attach({...}) で、ほかの画面にも付けられる。いまは「計算と逆算」「自力でもう一度」「算数のカード」の画面に付けている。
    書いたものは、この画面を開いているあいだだけ持つ。端末の保存場所には書かない。外へも送らない。
+   メモを出すと「広く書く」形になる（tuck をしまい、道具の列を出す）。道具の列の右はしで「答えを入れる」形にもどる（書いたものは残る）。
    attach に渡すもの：
      card          書ける紙にする箱。この上に、すき通した canvas を重ねる（問題は見えたまま）
-     button        メモを出す・とじるボタン（キーを出しているときは「書く」になり、押すとキーをしまう）
-     tuck          メモを出しているあいだ、しまっておくもの（数のキー）。しまうと、紙がその分だけ下まで広がる
-     toolsIn       道具の列（ペン・けしゴム・もどす・ぜんぶけす・答えを入れる）を入れる場所。tuck をしまっているあいだだけ出す
+     button        メモを出す・とじるボタン（答えを入れる形のときは「書く」になり、押すと、また広く書ける）
+     tuck          広く書いているあいだ、しまっておくもの（数のキーなど。1つでも、配列でいくつでも）。しまうと、紙がその分だけ下まで広がる
+     toolsIn       道具の列（ペン・けしゴム・もどす・ぜんぶけす・答えへ）を入れる場所。広く書いているあいだだけ出す
+     ownDock       true なら、toolsIn ごと出したりかくしたりする（道具だけを入れる場所のとき）
+     passive       true なら、答えを入れる形のあいだは紙に書けないようにして、紙の上のボタン（えらぶ答えなど）を押せるようにする。指で上下にも動かせる
+     done          道具の列の右はしのボタンの字：{ html: () => 字, aria: () => 読み上げ }。ないときは「答えを入れる」
+     room          問題の文の要素を返す関数（または true）。広く書いているあいだ、問題の字の下に書く所（見えている高さの半分）をかならず空ける。
+                   書く所が見えるところまで下へ動かすが、なるべく問題の文の頭は見えたままにする（長い問題は、文のおわりと書く所を見せる）。
+                   問題の字の下で書きはじめた線は、問題の欄のおわりに合わせて動く（答え合わせで字がふえても、線が字に重ならない）。
+                   下まで書いたら、書いた線の下にも書く所をのばす（2本の指で下へ動かして続けて書ける）。
+                   答えを入れる形にもどすときは、答えの欄が見えるところまで動かす。答えを入れる形でも、書いた線のいちばん下までは紙を残す
+     wideAria      「書く」のボタンの読み上げ。ないときは「キーをしまって、メモを広くする」
+     watch         これらが出たりかくれたり、中身が入れかわったりしたら、ボタンの字と道具を新しくする
      toolsBefore   toolsIn がないとき、道具を置く場所（この要素の前）。どちらもなければ箱の右下
      hideWhileOpen メモを出しているあいだ、かくしておくもの
      clearOn       この中身が入れかわったら、メモを白にもどす（次の問題）。tuck は、またしまう
-     restOn        これが出ているあいだは書くのを休み、下の画面を指で動かせるようにする（書いたものは残す）
-     view          これがかくれたら、メモを白にもどす（画面を出たとき） */
+     restOn        これが出ているあいだは書くのを休み、下の画面を指で動かせるようにする（書いたものは残す）。
+                   true／false を返す関数でもよい（そのときは restSee に、見はる要素をならべる。class か hidden が変わったら見直す）
+     restSee       restOn が関数のとき、見はる要素
+     view          これがかくれたら、メモを白にもどす（画面を出たとき）。メモを出しているあいだ nmemo-open、広く書いているあいだ nmemo-wide がつく
+     pane          紙の中で上下に動く要素（カードの表など）。書いた線は、この中の字といっしょに動く。広く書いているあいだは、2本の指でこの要素を動かす
+     paneEnd       pane の中の、問題の字の要素を返す関数。字の下に書く所（110）がないときは、pane に nmemo-tall をつけて
+                   （memoCss が字の下に空きを足す）、広く書くときに、字のおわりと書く所が見えるところまで pane を動かす。次の問題に進んだときは、
+                   広く書く形にしないで、答えを入れる形で出す（長い問題を、先に指1本で動かして読めるように。「書く」を押すと広く書ける）
+     onLayout      紙の形を決めるたびに、紙の高さをはかる前に呼ぶ関数（メモを出しているかどうかを渡す。えらぶ答えの列の数を決める、など）
+     scale         'width' なら、書いた線を紙の幅に対する割合で持つ。紙の幅が変わったら、線の位置と太さを紙の幅に合わせて描き直す
+                   （方眼の紙など。書いた線が方眼からずれない）。room・pane といっしょには使わない（そのときは、ふだんの持ち方のまま）
+   button がかくれたら（hidden）、メモをとじる。button を出すかどうかは、付けた画面の側で決める（算数のカードのときだけ出す、など） */
 (() => {
   'use strict';
   const IC = {
@@ -13275,7 +13496,17 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
     keys: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h10v4H10z" fill="currentColor"/></svg>'
   };
   const attach = o => {
-    const card = o.card, btn = o.button, tuck = o.tuck || null, LW = 3.2, EW = 26;
+    const card = o.card, btn = o.button, host = card.parentElement, pane = o.pane || null, LW = 3.2, EW = 26;
+    // SC：書いた線を紙の幅に対する割合で持つ（scale: 'width'）。1画ごとに、書いたときの「1px が幅のいくつか」（u）を持ち、太さもいっしょに大きさを合わせる
+    const SC = o.scale === 'width' && !o.room && !pane;
+    // pane のとき、書いた線は pane の中の高さ（いちばん上からの高さ）で持ち、pane が動いた分だけずらして描く
+    const sy = () => (pane ? pane.scrollTop : 0);
+    const restNow = () => (typeof o.restOn === 'function' ? !!o.restOn() : !!o.restOn && !o.restOn.hidden);
+    // pane の中で、字の下の書く所（110）にたりない高さ（いま見えている所で）。pane を動かす前の高さで見るときは、動かした分を足す
+    const lack = () => { const el = pane && o.paneEnd ? o.paneEnd() : null; return el ? el.getBoundingClientRect().bottom - (pane.getBoundingClientRect().bottom - 110) : 0; };
+    const toPane = () => { if (!pane || !open || !wide || rest) return; const d = lack(); if (d > 0) pane.scrollTop += Math.ceil(d); };
+    const tucks = [].concat(o.tuck || []).filter(Boolean), two = tucks.length > 0 || !!o.passive;
+    const doneH = () => (o.done && o.done.html ? o.done.html() : '答えを<wbr>入れる'), doneA = () => (o.done && o.done.aria ? o.done.aria() : 'キーを出して、答えを入れる');
     const cv = document.createElement('canvas');
     cv.className = 'nmemo-cv'; cv.hidden = true;
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'メモ（指で書けるところ）');
@@ -13286,19 +13517,25 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
     const tb = (k, icon, text, aria, cls) => '<button type="button" class="nmemo-tl' + (cls ? ' ' + cls : '') + '" data-nm="' + k + '" aria-label="' + aria + '">' + icon + '<span>' + text + '</span></button>';
     tools.innerHTML = tb('pen', IC.pen, 'ペン', 'ペン') + tb('erase', IC.erase, 'けしゴム', 'けしゴム。なぞった所だけけす')
       + tb('undo', IC.undo, 'もどす', '1つもどす') + tb('clear', IC.clear, 'ぜんぶ<wbr>けす', 'ぜんぶけす')
-      + (tuck ? tb('keys', IC.keys, '答えを<wbr>入れる', 'キーを出して、答えを入れる', 'nmemo-k') : '');
-    const dock = !!o.toolsIn;
+      + (two ? tb('keys', IC.keys, doneH(), doneA(), 'nmemo-k') : '');
+    const dock = !!o.toolsIn, own = dock && !!o.ownDock;
     if (dock) { tools.classList.add('nmemo-dock'); o.toolsIn.insertBefore(tools, o.toolsIn.firstChild); }
     else if (o.toolsBefore) o.toolsBefore.parentNode.insertBefore(tools, o.toolsBefore); else card.appendChild(tools);
     const B = {}; tools.querySelectorAll('[data-nm]').forEach(b => { B[b.dataset.nm] = b; });
-    if (btn.parentNode) btn.parentNode.classList.add('nmemo-row');
+    // ボタンの行：ボタンが出ているときだけ、ボタンを右によせる形にする
+    const row = () => { if (btn.parentNode) btn.parentNode.classList.toggle('nmemo-row', !btn.hidden); };
+    row();
     const ctx = cv.getContext('2d');
     const hideEls = (o.hideWhileOpen || []).filter(Boolean), pts = new Map();
     // S：書いた順の画。ペンは {p:[x,y,x,y…]}、けしゴムは {p:[…], e:1}、「ぜんぶけす」は {c:1}。もどすは1つずつ取る（けしゴムも、ぜんぶけすも、もどせる）
-    // wide：キーをしまって、紙を広げているとき。tool：'pen' か 'erase'
-    let open = false, wide = false, rest = false, tool = 'pen', S = [], cur = null, mode = 0, did = null, t0 = 0, rect = null, lastY = 0, sc = null, hid0 = [], cw = 0, ch = 0, dpr = 0, inkC = '';
+    // room のとき、問題の字の下で書きはじめた画は a:1 で、y を「問題の字のいちばん下（bNow）」からの高さで持つ。
+    // 答え合わせで字がふえて問題の欄がのびても、下に書いた線はいっしょに下へずれて、字に重ならない
+    // wide：広く書いているとき（tuck をしまっている）。tool：'pen' か 'erase'
+    let open = false, wide = false, rest = false, tool = 'pen', S = [], cur = null, mode = 0, did = null, t0 = 0, rect = null, lastY = 0, sc = null, sTop = 0, hid0 = [], cw = 0, ch = 0, dpr = 0, inkC = '', bNow = 0;
     const shown = () => { let i = S.length; while (i-- > 0) if (S[i].c) break; return S.slice(i + 1); };
     const hasInk = () => shown().some(s => !s.e);
+    // 書けるとき：出していて、休んでいなくて、答えを入れる形で紙を止めていないとき
+    const live = () => open && !rest && !(two && !wide && !!o.passive);
     const fit = () => {
       const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
       if (r.width === cw && r.height === ch && d === dpr) return;
@@ -13307,10 +13544,11 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
     };
     // 1画ぶんの描き方：ペンは色の細い線。けしゴムは太くなぞった所を、すき通しにもどす（下の問題の字は消えない）
     const use = it => {
-      ctx.setTransform(dpr || 1, 0, 0, dpr || 1, 0, 0);
+      const k = it && SC ? cw || 1 : 1, w = it && SC ? it.u || 1 / (cw || 1) : 1;
+      ctx.setTransform((dpr || 1) * k, 0, 0, (dpr || 1) * k, 0, ((it && it.a ? bNow : 0) - (it ? sy() : 0)) * (dpr || 1));
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      if (it && it.e) { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = EW; ctx.strokeStyle = ctx.fillStyle = '#000'; }
-      else { ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = LW; ctx.strokeStyle = ctx.fillStyle = inkC || '#1f4fd8'; }
+      if (it && it.e) { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = EW * w; ctx.strokeStyle = ctx.fillStyle = '#000'; }
+      else { ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = LW * w; ctx.strokeStyle = ctx.fillStyle = inkC || '#1f4fd8'; }
     };
     const dot = (x, y) => { ctx.beginPath(); ctx.arc(x, y, ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fill(); };
     // k番目の点までの1こま（となりの点の間の中点をつなぐ曲線）。書いている最中も、あとで描き直すときも同じ線になる
@@ -13330,55 +13568,110 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
     const paint = () => {
       if (!open) return;
       fit(); inkC = getComputedStyle(cv).getPropertyValue('--nmemo-ink').trim() || '#1f4fd8';
+      if (o.room) bNow = natH();
       use(null); ctx.clearRect(0, 0, cw, ch);
       for (const s of shown()) { use(s); whole(s.p); }
       use(null);
     };
+    // 問題の字のいちばん下（紙の上からの高さ）と、空ける書く所の高さ
+    const natH = () => {
+      const t = card.getBoundingClientRect().top; let b = t;
+      for (const el of card.children) { if (el === cv || el === tools) continue; const r = el.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }
+      return b - t + 12;
+    };
     // 書いた線のいちばん下（紙の上からの高さ）
-    const low = () => { let m = 0; for (const s of shown()) if (!s.e) for (let k = 1; k < s.p.length; k += 2) if (s.p[k] > m) m = s.p[k]; return m; };
+    const low = () => { const b = o.room ? natH() : 0; let m = 0; for (const s of shown()) if (!s.e) { const d = s.a ? b : 0; for (let k = 1; k < s.p.length; k += 2) if (s.p[k] + d > m) m = s.p[k] + d; } return m * (SC ? cw || 1 : 1); };
     const upd = () => {
       if (tool === 'erase' && !hasInk()) tool = 'pen';
       B.undo.disabled = !S.length; B.clear.disabled = !shown().length; B.erase.disabled = !hasInk();
       B.pen.setAttribute('aria-pressed', tool === 'pen' ? 'true' : 'false');
       B.erase.setAttribute('aria-pressed', tool === 'erase' ? 'true' : 'false');
       cv.classList.toggle('nmemo-erase', tool === 'erase');
+      if (B.keys) {
+        const h = doneH(), sp = B.keys.querySelector('span');
+        if (sp && sp.innerHTML !== h) sp.innerHTML = h;
+        B.keys.setAttribute('aria-label', doneA());
+      }
     };
     const finish = () => { if (cur && mode === 1) { use(cur); tail(cur.p); use(null); } cur = null; did = null; mode = 0; };
+    const scroller = () => { for (let el = card.parentElement; el; el = el.parentElement) { const oy = getComputedStyle(el).overflowY; if (oy === 'auto' || oy === 'scroll') return el; } return null; };
+    const roomH = () => { const s = scroller(); return Math.max(180, Math.round((s ? s.clientHeight : window.innerHeight) * 0.5)); };
+    // 広く書きはじめるとき：書く所が見えるところまで下へ動かす。書く所は、見えている高さの4わり（少なくとも160）がほしいが、
+    // 問題の文（room に渡した字）の頭が見えるなら、書く所は110まで小さくしてよい。長い問題は、書く所110と、その上に問題の文のおわりを見せる
+    const toRoom = () => {
+      if (!o.room || !open || !wide || rest) return;
+      const s = scroller(); if (!s) return;
+      const sTop = s.getBoundingClientRect().top - s.scrollTop;
+      const top = card.getBoundingClientRect().top - sTop, h = s.clientHeight, end = top + natH();
+      let y = end - (h - Math.max(160, Math.round(h * 0.4)));
+      const keep = typeof o.room === 'function' ? o.room() : o.room instanceof Element ? o.room : null;
+      if (keep && keep.getClientRects().length) y = Math.max(end - (h - 110), Math.min(y, keep.getBoundingClientRect().top - sTop - 8));
+      s.scrollTop = Math.max(0, Math.round(y));
+    };
+    // 答えを入れる形にもどすとき：答えの欄（問題の字のいちばん下のあたり）が見えるところまで動かす
+    const toAns = () => {
+      if (!o.room || !open || wide || rest) return;
+      const s = scroller(); if (!s) return;
+      const top = card.getBoundingClientRect().top - s.getBoundingClientRect().top + s.scrollTop;
+      const end = top + natH(), h = s.clientHeight, span = Math.min(h * 0.6, 260);
+      if (end > s.scrollTop + h) s.scrollTop = Math.round(end - h);
+      else if (end - span < s.scrollTop) s.scrollTop = Math.max(0, Math.round(end - span));
+    };
     const layout = () => {
-      const tucked = open && wide && !!tuck;
-      if (tuck) tuck.classList.toggle('nmemo-tucked', tucked);
-      tools.hidden = !open || (dock && !!tuck && !tucked);
+      const tucked = open && wide && two;
+      tucks.forEach(el => el.classList.toggle('nmemo-tucked', tucked));
+      if (own) { tools.hidden = !(open && wide && !rest); o.toolsIn.hidden = tools.hidden; }
+      else tools.hidden = !open || (dock && tucks.length > 0 && !tucked);
+      if (o.view) { o.view.classList.toggle('nmemo-wide', tucked && tucks.length > 0); o.view.classList.toggle('nmemo-open', open); }
+      if (o.onLayout) o.onLayout(open);
+      if (pane && o.paneEnd) pane.classList.toggle('nmemo-tall', open && lack() + sy() > 0);
+      if (host) host.classList.toggle('nmemo-host', open);
       if (open && rest) {
         // 正解・不正解の表示のあいだ：紙は、問題と答えの高さか、書いた線のいちばん下までの、大きいほう（表示が出る前の高さまで）。
         // 下に出た「とき方」が見えるように、白いところは縮める。書いた線は切らない
-        if (card.classList.contains('nmemo-fill')) {
+        if (o.room) { card.classList.remove('nmemo-fill'); card.style.minHeight = Math.round(Math.max(natH(), low() + 18)) + 'px'; }
+        else if (card.classList.contains('nmemo-fill')) {
           card.classList.remove('nmemo-fill'); card.style.minHeight = '';
           const nat = card.getBoundingClientRect().height;
           card.style.minHeight = Math.max(nat, Math.min(ch || nat, low() + 18)) + 'px';
         }
-      } else { card.style.minHeight = ''; card.classList.toggle('nmemo-fill', open); }
-      cv.classList.toggle('nmemo-rest', rest);
+      } else {
+        card.classList.toggle('nmemo-fill', open);
+        card.style.minHeight = '';
+        // room：広く書くときは問題の下に書く所を空ける。下まで書いたら、書いた線の下にも書く所をのばす。
+        // 答えを入れる形でも、書いた線のいちばん下までは紙を残す（線を切らない）
+        if (open && o.room) card.style.minHeight = Math.round(wide ? Math.max(natH() + roomH(), low() + roomH() * 0.6) : Math.max(natH(), low() + 18)) + 'px';
+      }
+      cv.classList.toggle('nmemo-rest', open && !live());
+      cv.classList.toggle('nmemo-off', open && rest);   // 休んでいるとき（答えを入れる形で紙を止めているときは、つかない）
     };
+    // ボタンの字：とじている「メモ」／広く書いている・休んでいる「とじる」／答えを入れる形「書く」
     const label = () => {
-      const k = !open ? 0 : (tuck && !wide) ? 2 : 1;
+      const k = !open ? 0 : (two && !wide && !rest) ? 2 : 1;
       btn.setAttribute('aria-pressed', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', ['メモ。紙がないときは、メモに書いてもいいよ', 'メモをとじる', 'キーをしまって、メモを広くする'][k]);
+      btn.setAttribute('aria-label', ['メモ。紙がないときは、メモに書いてもいいよ', 'メモをとじる', o.wideAria || 'キーをしまって、メモを広くする'][k]);
       btn.innerHTML = ['<b>' + IC.pen + 'メモ</b><small>紙がないとき</small>', '<b>とじる</b><small>メモ</small>', '<b>' + IC.pen + '書く</b><small>広くする</small>'][k];
     };
-    const reset = () => { S = []; cur = null; did = null; mode = 0; pts.clear(); tool = 'pen'; if (open && tuck) wide = true; label(); layout(); paint(); upd(); };
-    const setRest = v => { if (v === rest) return; finish(); pts.clear(); rest = v; layout(); paint(); upd(); };
+    // 次の問題：白にもどす。休む・休まないを先にそろえて、紙の形を決めなおしてから、広く書く形で出すかを決める（答えの面のあいだの紙の高さが残ったまま、はからないように）
+    const reset = () => {
+      S = []; cur = null; did = null; mode = 0; pts.clear(); tool = 'pen';
+      if (open && two) { rest = restNow() && !(o.view && o.view.hidden); if (rest) wide = false; else { layout(); wide = !(lack() > 0); } }
+      label(); layout(); paint(); upd(); toRoom();
+    };
+    // 休むときは、答えを入れる形にもどす（広く書いたまま答えが出ても、しまったものが出てくるように）
+    const setRest = v => { if (v === rest) return; finish(); pts.clear(); rest = v; if (v) wide = false; label(); layout(); paint(); upd(); };
     const setOpen = v => {
       if (v === open) return;
-      finish(); pts.clear(); open = v; wide = v && !!tuck; tool = 'pen';
+      finish(); pts.clear(); open = v; wide = v && two; tool = 'pen';
       if (v) { hid0 = hideEls.map(el => el.hidden); hideEls.forEach(el => { el.hidden = true; }); }
       else hideEls.forEach((el, i) => { el.hidden = !!hid0[i]; });
       card.classList.toggle('nmemo-on', v); cv.hidden = !v;
-      label(); layout(); paint(); upd();
+      label(); layout(); paint(); upd(); toRoom(); toPane();
     };
-    // キーを出す（答えを入れる）・しまう（広く書く）。書いたものは残る。キーを出したら、ペンにもどす
-    const setWide = v => { if (!open || !tuck || v === wide) return; finish(); pts.clear(); wide = v; tool = 'pen'; label(); layout(); paint(); upd(); };
+    // 答えを入れる形にする・広く書く形にもどす。書いたものは残る。答えを入れる形にしたら、ペンにもどす
+    const setWide = v => { if (!open || !two || v === wide) return; finish(); pts.clear(); wide = v; tool = 'pen'; label(); layout(); paint(); upd(); toRoom(); toAns(); toPane(); };
     btn.addEventListener('click', e => {
-      if (!open) setOpen(true); else if (tuck && !wide) setWide(true); else setOpen(false);
+      if (!open) setOpen(true); else if (two && !wide && !rest) setWide(true); else setOpen(false);
       if (e.detail) btn.blur();
     });
     tools.addEventListener('click', e => {
@@ -13390,12 +13683,11 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
       if (k === 'pen' || k === 'erase') tool = k;
       else if (k === 'undo') { S.pop(); paint(); }
       else if (shown().length) { S.push({ c: 1 }); tool = 'pen'; paint(); }
-      upd();
+      upd(); if (o.room) { layout(); paint(); }
     });
     const avgY = () => { let s = 0; for (const y of pts.values()) s += y; return pts.size ? s / pts.size : 0; };
-    const scroller = () => { for (let el = card.parentElement; el; el = el.parentElement) { const oy = getComputedStyle(el).overflowY; if (oy === 'auto' || oy === 'scroll') return el; } return null; };
     cv.addEventListener('pointerdown', e => {
-      if (!open || rest || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (!live() || (e.pointerType === 'mouse' && e.button !== 0)) return;
       e.preventDefault();
       pts.set(e.pointerId, e.clientY);
       if (mode === 2) { lastY = avgY(); return; }
@@ -13403,60 +13695,114 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
         // 2本目の指：書きはじめてすぐなら、その画は取り消して、2本の指で上下に動かす（あとから手がふれたときは、そのまま書く）
         if (e.pointerType === 'touch' && e.timeStamp - t0 < 300) {
           const i = S.indexOf(cur); if (i >= 0) S.splice(i, 1);
-          cur = null; did = null; mode = 2; sc = scroller(); lastY = avgY(); paint(); upd();
+          cur = null; did = null; mode = 2; sc = pane || scroller(); sTop = sc ? sc.scrollTop : 0; lastY = avgY(); paint(); upd();
         }
         return;
       }
       if (pts.size > 1) return;
       try { cv.setPointerCapture(e.pointerId); } catch (_) {}
       rect = cv.getBoundingClientRect();
-      const x = e.clientX - rect.left, y = e.clientY - rect.top;
-      cur = { p: [x, y] }; if (tool === 'erase') cur.e = 1;
+      const k = SC ? rect.width || 1 : 1, x = (e.clientX - rect.left) / k, y = (e.clientY - rect.top) / k;
+      cur = { p: [x, y + sy()] }; if (tool === 'erase') cur.e = 1; if (SC) cur.u = 1 / k;
+      if (o.room) { bNow = natH(); if (y >= bNow - 4) { cur.a = 1; cur.p[1] = y - bNow; } }
       S.push(cur); mode = 1; did = e.pointerId; t0 = e.timeStamp;
-      use(cur); dot(x, y); use(null); upd();
+      use(cur); dot(cur.p[0], cur.p[1]); use(null); upd();
     });
     const add = (x, y) => {
       const p = cur.p, n = p.length, dx = x - p[n - 2], dy = y - p[n - 1];
-      if (dx * dx + dy * dy < 0.6) return;
+      if (dx * dx + dy * dy < 0.6 * (cur.u || 1) * (cur.u || 1)) return;
       p.push(x, y); seg(p, p.length / 2 - 1);
     };
     cv.addEventListener('pointermove', e => {
       if (pts.has(e.pointerId)) pts.set(e.pointerId, e.clientY);
-      if (mode === 2) { const y = avgY(); if (sc) sc.scrollTop -= y - lastY; lastY = y; return; }
+      // 2本の指：動いた分を小数のまま足していく（1こまごとに丸めると、少しずつずれるので）。pane なら、すぐに線も描き直す
+      if (mode === 2) { const y = avgY(); if (sc) { sTop = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, sTop - (y - lastY))); sc.scrollTop = sTop; if (sc === pane) paint(); } lastY = y; return; }
       if (mode !== 1 || e.pointerId !== did || !cur) return;
       const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
       use(cur);
-      for (const q of list.length ? list : [e]) add(q.clientX - rect.left, q.clientY - rect.top);
+      const oy = (cur.a ? bNow : 0) - sy(), k = SC ? rect.width || 1 : 1;
+      for (const q of list.length ? list : [e]) add((q.clientX - rect.left) / k, (q.clientY - rect.top - oy) / k);
       use(null);
     });
     const end = e => {
       if (!pts.has(e.pointerId) && e.pointerId !== did) return;
       pts.delete(e.pointerId);
       if (mode === 2) { if (!pts.size) mode = 0; else lastY = avgY(); return; }
-      if (mode === 1 && e.pointerId === did) { finish(); upd(); }
+      if (mode === 1 && e.pointerId === did) { finish(); upd(); if (o.room) layout(); }
     };
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(t, end);
     cv.addEventListener('pointerleave', e => { if (mode === 1 && e.pointerId === did && !cv.hasPointerCapture(e.pointerId)) end(e); });
     // 書いているあいだに、画面が動いたり大きくなったりしないように
-    const hold = e => { if (open && !rest) e.preventDefault(); };
+    const hold = e => { if (live()) e.preventDefault(); };
     cv.addEventListener('touchstart', hold, { passive: false });
     cv.addEventListener('touchmove', hold, { passive: false });
     cv.addEventListener('contextmenu', e => e.preventDefault());
     if (o.clearOn) new MutationObserver(() => reset()).observe(o.clearOn, { childList: true });
-    const sync = () => setRest(!!o.restOn && !o.restOn.hidden && !(o.view && o.view.hidden));
-    if (o.restOn) new MutationObserver(sync).observe(o.restOn, { attributes: true, attributeFilter: ['hidden'] });
+    const sync = () => setRest(restNow() && !(o.view && o.view.hidden));
+    if (o.restOn && typeof o.restOn !== 'function') new MutationObserver(sync).observe(o.restOn, { attributes: true, attributeFilter: ['hidden'] });
+    for (const el of (o.restSee || []).filter(Boolean)) new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] });
+    new MutationObserver(() => { row(); if (btn.hidden && open) setOpen(false); }).observe(btn, { attributes: true, attributeFilter: ['hidden'] });
     if (o.view) new MutationObserver(() => { if (o.view.hidden) reset(); sync(); }).observe(o.view, { attributes: true, attributeFilter: ['hidden'] });
+    for (const el of (o.watch || []).filter(Boolean)) new MutationObserver(() => { label(); layout(); upd(); }).observe(el, { attributes: true, attributeFilter: ['hidden'], childList: true });
     if (window.ResizeObserver) new ResizeObserver(() => paint()).observe(card);
-    window.addEventListener('resize', () => paint());
+    if (pane) pane.addEventListener('scroll', () => { if (open) paint(); }, { passive: true });
+    if (o.room) new MutationObserver(() => { if (open) { layout(); paint(); } }).observe(card, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('resize', () => { if (o.room && open) layout(); paint(); });
     const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     if (mq) { if (mq.addEventListener) mq.addEventListener('change', paint); else if (mq.addListener) mq.addListener(paint); }
-    label(); sync(); upd();
+    label(); sync(); layout(); upd();
     return { open: () => setOpen(true), close: () => setOpen(false), clear: reset, isOpen: () => open, isWide: () => wide };
   };
   window.NekoMemo = { attach };
-  // 計算と逆算の画面にだけ付ける：問題の白い箱を紙にする。メモを出したら数のキーをしまい、キーの場所に道具の列を出す
-  const g = id => document.getElementById(id), calc = g('calc'), btn = g('cMemo'), card = calc && calc.querySelector('.cbox');
+  const g = id => document.getElementById(id);
+  // 計算と逆算の画面：問題の白い箱を紙にする。メモを出したら数のキーをしまい、キーの場所に道具の列を出す
+  const calc = g('calc'), btn = g('cMemo'), card = calc && calc.querySelector('.cbox');
   if (card && btn) attach({ view: calc, card, button: btn, tuck: g('cKeys'), toolsIn: g('cKeysDock'), clearOn: g('cQ'), restOn: g('cNextDock') });
+  // 自力でもう一度の画面：答え方は3つ（数を入れる・えらぶ・自分で丸をつける）。メモを出したら、答えのボタンの場所をしまい、そこに道具の列を出す。
+  // 答えを入れる形のあいだは紙を止めて、紙の上の「えらぶ答え」や「書けたところ」を押せるようにする。答えを見るボタンは、アプリのボタンだけ（その日の1回を使うので）
+  const r2v = g('r2v'), r2b = g('r2Memo'), r2c = r2v && r2v.querySelector('.cbox'), r2d = g('r2MemoDock');
+  if (r2c && r2b && r2d) {
+    const vis = id => { const el = g(id); return !!el && !el.hidden; };
+    attach({
+      view: r2v, card: r2c, button: r2b, tuck: [g('r2KeysDock'), g('r2SelfDock'), g('r2JudgeDock')], toolsIn: r2d, ownDock: true, passive: true, room: () => r2v.querySelector('.r2q'),
+      wideAria: 'メモに書く。紙を広くする',
+      done: {
+        html: () => vis('r2KeysDock') ? '答えを<wbr>入れる' : vis('r2SelfDock') ? '書け<wbr>た' : vis('r2JudgeDock') ? '答え<wbr>合わせ' : '答えを<wbr>えらぶ',
+        aria: () => vis('r2KeysDock') ? 'キーを出して、答えを入れる' : vis('r2SelfDock') ? '書けた。答えを見るボタンを出す' : vis('r2JudgeDock') ? '答え合わせにもどる' : 'えらぶ答えを押せるようにする'
+      },
+      watch: [g('r2KeysDock'), g('r2SelfDock'), g('r2JudgeDock')],
+      clearOn: g('r2Q'), restOn: g('r2EndDock')
+    });
+  }
+  // 算数のカードの画面：カードの場所を紙にする。ボタンは算数のカードのときだけ出る（出すかどうかは、本体のカードを出す所 saCard で決める）。
+  // カードの形（4つからえらぶ・めくる・これから入る段階カード）に関係なく、カードの下の答えの場所（.dock）を、広く書いているあいだしまう。
+  // しまった場所は、見えないまま高さを残す（memoCss）。形を切りかえても、カードの大きさが変わらず、書いた線が切れたりずれたりしない。
+  // 答えを入れる形のあいだは紙を止めて、カードをタップしてめくったり、えらぶ答えを押したりできる。答えの面が出ているあいだは、書いたものをかくす。
+  // カードの表は、長い問題だと中で上下に動く（pane）。書いた線は字といっしょに動く。広く書いているあいだは2本の指で、答えを入れる形では指1本で動かせる。
+  // 問題の字（fText）の下に書く所が見えない長い問題は、メモを出しているあいだ字の下に空きを足し（nmemo-tall）、次のカードに進んだとき答えを入れる形で出す（paneEnd）。
+  // えらぶ答えは、短いときだけ2列にする（2列にしてボタンが高くなるときは1列のまま）
+  const play = g('play'), pb = g('pMemo'), pd = g('pMemoDock'), pc = g('card'), pw = pc && pc.parentElement, pf = pc && pc.querySelector('.face.front');
+  if (play && pb && pd && pw && pf) {
+    const pdocks = [...play.children].filter(el => el.classList.contains('dock') && el !== pd);
+    const vis = id => { const el = g(id); return !!el && !el.hidden; };
+    const flip = () => vis('hintBtn') ? 'ヒント・<wbr>めくる' : '書け<wbr>た';
+    const pend = () => { const t = g('fText'); return t && t.getClientRects().length ? t : null; };
+    const chs = g('choices');
+    const cols = v => {
+      if (!chs || !v) return;
+      chs.classList.add('nmemo-c2');
+      if ([...chs.children].some(b => b.getBoundingClientRect().height > 62)) chs.classList.remove('nmemo-c2');
+    };
+    attach({
+      view: play, card: pw, button: pb, tuck: pdocks, toolsIn: pd, ownDock: true, passive: true, pane: pf, paneEnd: pend, onLayout: cols,
+      wideAria: 'メモに書く。紙を広くする',
+      done: {
+        html: () => vis('dockChoice') ? '答えを<wbr>えらぶ' : vis('dockFlip') ? flip() : vis('dockJudge') ? '答え<wbr>合わせ' : '答えに<wbr>もどる',
+        aria: () => vis('dockChoice') ? 'えらぶ答えを出す' : vis('dockFlip') ? (vis('hintBtn') ? 'ヒントとめくるボタンを出す' : '書けた。めくるボタンを出す') : vis('dockJudge') ? '答え合わせにもどる' : '答えのボタンにもどる'
+      },
+      watch: pdocks, clearOn: g('pos'), restOn: () => pc.classList.contains('on'), restSee: [pc]
+    });
+  }
 })();
 </script>
 <script id="heartJs">
