@@ -4482,6 +4482,41 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 /* a short screen: the card after a round (and a tall card before one) also uses the room of the words under the picture */
 @media (max-height:620px){.shokaV:has(#shokaPanel:not([hidden]) .shokaRes) .shokaInfo,.shokaV:has(#shokaPanel:not([hidden]) .shokaRes) .shokaStat,.shokaV:has(#shokaPanel:not([hidden]) .shokaCard.tall) .shokaInfo{display:none}}
 @media (max-width:359px){.shokaTiles{gap:5px}.shokaTiles button{width:40px;height:42px;font-size:19px}.shokaBx{gap:2px}.shokaBx b{width:29px;height:38px;font-size:19px}.shokaAns{gap:4px;min-height:44px}.shokaRec{gap:4px}.shokaRow2 button{min-height:44px}.shokaQ{padding:6px}}
+/* 酵素のはさみ (stage 6): the marks of what the scissors cut, the choices, the scissors card, the table */
+.shokaMk{display:inline-block;flex:none;width:34px;height:18px;line-height:0}
+.shokaMk svg{width:34px;height:18px;display:block}
+.shokaName.ko{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shokaName.ko.one{grid-template-columns:1fr}
+.shokaName.ko.c3 button:nth-child(3){grid-column:1/3}
+.shokaName.ko button{display:flex;align-items:center;justify-content:center;gap:6px;white-space:normal;line-height:1.2;padding:4px 6px;font-size:16px;font-feature-settings:'palt'}
+.shokaName.ko button span{display:block;text-align:left}
+.shokaName.ko button span small{display:block;font-size:16px;font-weight:700}
+.shokaName.ko.one button{justify-content:flex-start;padding:4px 12px;min-height:50px}
+.shokaName.ko.kt button{min-height:44px}
+.shokaKcard h3{margin-bottom:4px}
+.shokaKnk{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-weight:900;font-size:18px;line-height:1.3}
+.shokaKd{line-height:1.5}
+.shokaKbox{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-weight:900;font-size:16px}
+.shokaKbox span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.shokaKgo{display:block;width:100%;min-height:46px;border-radius:16px;background:var(--btn);color:#fff;font-weight:900;font-size:19px;box-shadow:0 4px 0 var(--deep)}
+.shokaKgo:active{transform:translateY(2px)}
+.shokaKt table{width:100%;border-collapse:collapse;table-layout:fixed;font-weight:900;font-size:16px;line-height:1.15;text-align:center}
+.shokaKt caption{font-weight:900;font-size:16px;text-align:left;padding:0 0 4px;color:var(--red)}
+.shokaKt th,.shokaKt td{border:1.5px solid var(--sub);padding:3px 0;font-feature-settings:'palt';letter-spacing:-1px;white-space:nowrap}
+.shokaKt th:first-child{width:36px}
+.shokaKt th.de{background:#fff1a8;color:#5a3a00}
+.shokaKt th.ta{background:#ffd6df;color:#5a1020}
+.shokaKt th.fa{background:#ffd9a0;color:#5a3a00}
+.shokaKt td.no{color:var(--sub);font-weight:700}
+.shokaKt .ask{background:var(--rule);color:var(--sub)}
+.shokaKt .ask.now{background:#ffcf3f;color:#5a3a00}
+.shokaKt .new{background:#c9f2dc;color:#0d5c36;animation:shokaPop .45s cubic-bezier(.2,.9,.3,1.4)}
+.shokaKt .ok{color:#1f9d61}
+.shokaKt .ng{color:#d83a22}
+.shokaKt tr.bi td{text-align:left;padding:3px 6px;font-weight:700}
+.shokaKt tr.bi span{display:inline-block;min-width:3em;text-align:center;font-weight:900;border-radius:6px;padding:0 4px}
+.shokaKt tr.bi span.bl{border-bottom:2px dashed var(--sub)}
+@media (prefers-reduced-motion:reduce){.shokaKt .new{animation:none}}
 </style>
 </head>
 <body>
@@ -8302,7 +8337,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       id: c.id, ref: c.tag || '', goal, given, q: String(c.front || ''), start: 'ひとつずつ考えよう',
       steps: c.steps.map((x, i) => {
         const [ch, ai] = mixChoices({ choices: x.choices, answer_index: x.answer_index, a: '' });
-        return { id: 's' + (i + 1), kind: 'pick', q: String(x.q), choices: ch.map(String), ok: ai, wrong: sqWrong(x, ch), h: String(x.hint || ''), note: String(x.got || '') };
+        // SQ-SHIKI 第2便（sq-v2a）：段の shiki（式の答え）を共通部品の第5版へそのまま渡す。use・ans・mean のそろった shiki のときだけ、部品が
+        // 数の札と＋−×÷で式を組み立てる所を出す（式が合ってから選択肢。ヒントは①見る所→②意味→③記号→④式。①〜③は自力のまま）
+        return { id: 's' + (i + 1), kind: 'pick', q: String(x.q), choices: ch.map(String), ok: ai, wrong: sqWrong(x, ch), h: String(x.hint || ''), note: String(x.got || ''),
+          shiki: x.shiki && typeof x.shiki === 'object' && !Array.isArray(x.shiki) ? x.shiki : null };
       }),
       fin: { title: 'こたえ　' + c.back, lines: c.why ? [String(c.why)] : [] },
       blank: { q, ask: { kind: 'pick', choices: c.choices.map(t => String(t).replace(/^[アイウエオカ][．.、。:：\s]+/, '')), ok: c.ai }, help },
@@ -10731,6 +10769,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 66, d: '12/13', t: '算数の「ひとつずつ」：式は自分で作る', s: '算数の「いっしょに解こう」で、式が先に出なくなったよ。数の札と＋−×÷をならべて、自分で式を作ってから計算しよう。こまったら「ヒント」を押すと、図の見る所が光るよ。押すたびに、少しずつ教えてくれるよ。' },
   { id: 67, d: '12/13', t: '食塩水ラボ：お客さんとメモ', s: 'ねこの食塩水ラボに、猫のお客さんが注文しに来るようになったよ。先に「何gでぴったり？」を数で答えると、ラボがその量でためしてくれるよ。当たると大当たり！お客さんがふえると、お店が屋台から食堂へ大きくなるよ。計算の回には「メモ」があって、指で書けるよ。' },
   { id: 68, d: '12/13', t: 'くるっと体積工房：式は自分で作る', s: 'くるっと体積工房の「いっしょに回す」で、紙に式が先に出なくなったよ。円柱や円すいが「3.14の何個分か」を、数の札と＋−×÷で自分で式にしてから計算しよう。' },
+  { id: 69, d: '12/13', t: '消化モグモグ：はさみを覚えやすく', s: '消化モグモグの段階6「酵素のはさみ」が、覚えやすくなったよ。はさみに切る養分の印がついて、1本ずつ出てくるよ。切ったはさみは表に入って、最後はかくれた所をうめる表のテスト。まちがえたはさみは、次に開いたときの最初にも出るよ。' },
+  { id: 70, d: '12/13', t: 'きょうの算数：式は自分で作る', s: 'きょうの算数の「ひとつずつ」で、式を先に見せないようにしたよ。数の札と＋−×÷をならべて、自分で式を作ってから答えを選ぼう。こまったら「ヒント」で、見る所→意味→記号の順に教えてくれるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -44036,28 +44076,56 @@ const LASTQ = {
   ta: { q: 'タンパク質は、最後に何になった？', c: ['ペプトン', 'アミノ酸', 'ブドウ糖', '尿素'], a: 1, s: 'タンパク質は、アミノ酸まで分解されて吸収される' },
   fa: { q: '脂肪は、最後に何と何になった？', c: ['脂肪酸とモノグリセリド', 'ブドウ糖とアミノ酸', '脂肪酸とアミノ酸', 'グリコーゲン'], a: 0, s: '脂肪は、脂肪酸とモノグリセリドに分解されて吸収される' }
 };
-// the scissors (酵素のはさみ)
+/* ---------- 酵素のはさみ (stage 6): one pair at a time, each with the mark of what it cuts; the cuts fill a table (場所×養分) ---------- */
+// mk: the mark (de = デンプンのくさり, ta = タンパク質の玉, fa = 脂肪, fin = しあげ, drop = 細かくするだけ), nk: the nickname
+// cut / jc: on the scissors card (what it cuts, the juice it is in), tip: a way to remember (our own words)
 const ENZ = {
-  am: { n: 'アミラーゼ', why: 'アミラーゼは、デンプンを切るはさみ' },
-  pe: { n: 'ペプシン', why: 'ペプシンは、胃液の中の、タンパク質を切るはさみ' },
-  tr: { n: 'トリプシン', why: 'トリプシンは、すい液の中の、タンパク質を切るはさみ' },
-  li: { n: 'リパーゼ', why: 'リパーゼは、すい液の中の、脂肪を切るはさみ' },
-  bi: { n: 'たん汁', why: 'たん汁に消化酵素（はさみ）はない' },
-  sk: { n: '小腸の酵素', why: '小腸のかべの消化酵素は、小腸での最後のしあげ' }
+  am: { n: 'アミラーゼ', mk: 'de', nk: 'デンプンばさみ', why: 'アミラーゼは、デンプンを切るはさみ', cut: 'デンプン→麦芽糖', jc: 'だ液とすい液', tip: 'アミラーゼの「アミ」は、デンプンのこと' },
+  pe: { n: 'ペプシン', mk: 'ta', nk: 'タンパク質ばさみ', why: 'ペプシンは、胃液の中の、タンパク質を切るはさみ', cut: 'タンパク質→ペプトン', jc: '胃液', tip: 'ペプシンで、ペプトン。「ペプ」どうし' },
+  tr: { n: 'トリプシン', mk: 'ta', nk: 'タンパク質ばさみ', why: 'トリプシンは、すい液の中の、タンパク質を切るはさみ', cut: 'ペプトン→もっと小さく', jc: 'すい液', tip: '胃はペプシン、すい液はトリプシン' },
+  li: { n: 'リパーゼ', mk: 'fa', nk: '脂肪ばさみ', why: 'リパーゼは、すい液の中の、脂肪を切るはさみ', cut: '脂肪→脂肪酸とモノグリセリド', jc: 'すい液', tip: '脂肪を切るはさみは、すい液のリパーゼだけ' },
+  sk: { n: '小腸の消化酵素', mk: 'fin', nk: 'しあげばさみ', why: '小腸のかべの消化酵素は、小腸での最後のしあげ', cut: '麦芽糖→ブドウ糖、かけら→アミノ酸', jc: '小腸のかべ', l2: '出る所', tip: '吸収できる最後の形に、しあげる' },
+  bi: { n: 'たん汁', mk: 'drop', nk: 'はさみなし', why: 'たん汁に消化酵素（はさみ）はない', cut: '脂肪を細かくするだけ', jc: '十二指腸（肝臓でつくる）', l1: 'すること', l2: '出る所', tip: 'せっけんのように、脂肪を細かくするだけ' }
 };
-const ENZAT = { '胃:tr': 'トリプシンは、すい液のはさみ。胃で出るのは胃液', '十二指腸:pe': 'ペプシンは、胃液のはさみ。十二指腸に出るのはすい液', '小腸:tr': '小腸での最後のしあげは、小腸のかべの消化酵素', '小腸:am': '麦芽糖をブドウ糖にするのは、小腸のかべの消化酵素', '口:pe': 'ペプシンは、胃液の中のはさみ。口で出るのはだ液' };
-// one round: the way through the gut. at: the place, j: the juice there, m: what comes in, c: the four scissors, a: the right one, cut: how it splits, ok: what happened
+const KO = ['am', 'pe', 'tr', 'li', 'sk', 'bi'];   // the order they come in
+// a wrong pair of scissors in that place: why not (the others say what the scissors cut)
+const ENZAT = {
+  '胃:tr': 'トリプシンは、すい液のはさみ。胃で出るのは胃液', '十二指腸:pe': 'ペプシンは、胃液のはさみ。十二指腸に出るのはすい液',
+  '小腸:tr': '小腸での最後のしあげは、小腸のかべの消化酵素', '小腸:am': '麦芽糖をブドウ糖にするのは、小腸のかべの消化酵素', '口:pe': 'ペプシンは、胃液の中のはさみ。口で出るのはだ液',
+  '十二指腸:sk': '小腸の消化酵素は小腸のかべ。十二指腸に出るのはすい液', '口:sk': '口で出るのはだ液。小腸の消化酵素は、小腸のかべ', '胃:sk': '胃で出るのは胃液。小腸の消化酵素は、小腸のかべ',
+  '十二指腸:bi': 'たん汁は、細かくするだけ。切るのは、すい液のはさみ', '小腸:bi': 'たん汁は、十二指腸に出る。それに、はさみではない', '小腸:li': '脂肪を切るのは、十二指腸のすい液のリパーゼ'
+};
+// one cut: at: the place, j: the juice there, nut: what is cut (the column of the table), m: what comes in, a: the right scissors, cut: how it splits, ok: what happened
 const rowOf = (t, n, nm) => ({ k: 'row', u: Array.from({ length: n }, (_, i) => t === 'g' ? 'g' : 'a' + (i % 4)), nm });
 const ENZQ = [
-  { at: '口', j: 'だ液', m: () => [rowOf('g', 6)], c: ['am', 'pe', 'li', 'tr'], a: 'am', cut: 2, out: 'mal', ok: 'だ液のアミラーゼで、デンプンが麦芽糖に' },
-  { at: '胃', j: '胃液', m: () => [rowOf('a', 6)], c: ['am', 'pe', 'tr', 'li'], a: 'pe', cut: 3, out: 'pep', ok: '胃液のペプシンで、タンパク質がペプトンに' },
-  { at: '十二指腸', j: 'たん汁とすい液', m: () => [{ k: 'blob' }], c: ['bi', 'li', 'am', 'pe'], a: 'bi', cut: 'drop', out: 'drop', q: '大きな脂肪のかたまり。まず細かくするのは？', ok: 'たん汁に消化酵素はない。脂肪を細かいつぶにして、分解を助ける' },
-  { at: '十二指腸', j: 'すい液', m: () => [{ k: 'fat', tails: [1, 1, 1] }], c: ['am', 'tr', 'li', 'pe'], a: 'li', cut: 'tails', out: 'f', ok: 'すい液のリパーゼで、脂肪が脂肪酸とモノグリセリドに' },
-  { at: '十二指腸', j: 'すい液', m: () => [rowOf('g', 6)], c: ['tr', 'am', 'li', 'pe'], a: 'am', cut: 2, out: 'mal', ok: 'すい液にもアミラーゼ。デンプンが麦芽糖に' },
-  { at: '十二指腸', j: 'すい液', m: () => [rowOf('a', 4, 'pep')], c: ['pe', 'li', 'tr', 'am'], a: 'tr', cut: 2, out: 'bit', ok: 'すい液のトリプシンで、ペプトンがもっと小さく' },
-  { at: '小腸', j: '小腸のかべの消化酵素', m: () => [rowOf('g', 2), rowOf('g', 2)], c: ['am', 'li', 'pe', 'sk'], a: 'sk', cut: 1, out: 'g', ok: '小腸のかべの消化酵素で、麦芽糖がブドウ糖に' },
-  { at: '小腸', j: '小腸のかべの消化酵素', m: () => [rowOf('a', 2, 'bit'), rowOf('a', 2, 'bit')], c: ['tr', 'sk', 'pe', 'li'], a: 'sk', cut: 1, out: 'a', ok: '小腸のかべの消化酵素で、アミノ酸に' }
+  { id: 'kuchi', at: '口', j: 'だ液', nut: 'de', m: () => [rowOf('g', 6)], a: 'am', cut: 2, out: 'mal', ok: 'だ液のアミラーゼで、デンプンが麦芽糖に' },
+  { id: 'i', at: '胃', j: '胃液', nut: 'ta', m: () => [rowOf('a', 6)], a: 'pe', cut: 3, out: 'pep', ok: '胃液のペプシンで、タンパク質がペプトンに' },
+  { id: 'jam', at: '十二指腸', j: 'すい液', nut: 'de', m: () => [rowOf('g', 6)], a: 'am', cut: 2, out: 'mal', ok: 'すい液にもアミラーゼ。デンプンが麦芽糖に' },
+  { id: 'jtr', at: '十二指腸', j: 'すい液', nut: 'ta', m: () => [rowOf('a', 4, 'pep')], a: 'tr', cut: 2, out: 'bit', ok: 'すい液のトリプシンで、ペプトンがもっと小さく' },
+  { id: 'jli', at: '十二指腸', j: 'すい液', nut: 'fa', m: () => [{ k: 'fat', tails: [1, 1, 1] }], a: 'li', cut: 'tails', out: 'f', ok: 'すい液のリパーゼで、脂肪が脂肪酸とモノグリセリドに' },
+  { id: 'sg', at: '小腸', j: '小腸のかべの消化酵素', nut: 'de', m: () => [rowOf('g', 2), rowOf('g', 2)], a: 'sk', cut: 1, out: 'g', ok: '小腸のかべの消化酵素で、麦芽糖がブドウ糖に' },
+  { id: 'sa', at: '小腸', j: '小腸のかべの消化酵素', nut: 'ta', m: () => [rowOf('a', 2, 'bit'), rowOf('a', 2, 'bit')], a: 'sk', cut: 1, out: 'a', ok: '小腸のかべの消化酵素で、アミノ酸に' },
+  { id: 'jbi', at: '十二指腸', j: 'たん汁とすい液', nut: 'fa', m: () => [{ k: 'blob' }], a: 'bi', cut: 'drop', out: 'drop', q: '大きな脂肪のかたまり。まず細かくするのは？', wr: 'まず、たん汁で細かく。そのあと、リパーゼが切る', ok: 'たん汁に消化酵素はない。脂肪を細かいつぶにして、分解を助ける' }
 ];
+const EQ = {}; ENZQ.forEach(q => { EQ[q.id] = q; });
+const VAR = { am: ['kuchi', 'jam'], pe: ['i'], tr: ['jtr'], li: ['jli'], sk: ['sg', 'sa'], bi: ['jbi'] };   // the cuts of each pair of scissors
+// "このはさみが切るのは？": the three nutrients come in; the right one is cut (only the scissors that cut one nutrient)
+const BQ = { am: { cut: 2, out: 'mal' }, pe: { cut: 2, out: 'pep' }, tr: { cut: 2, out: 'bit' }, li: { cut: 'tails', out: 'f' } };
+const bPieces = () => [rowOf('g', 4), rowOf('a', 4), { k: 'fat', tails: [1, 1, 1] }];
+// the choices: 2 at first, then 3, then 4. While the marks are on the buttons (level 0 and 1) no two have the same mark
+const CONF = { am: ['sk', 'pe', 'li', 'tr'], pe: ['tr', 'am', 'li', 'sk'], tr: ['pe', 'sk', 'li', 'am'], li: ['bi', 'tr', 'am', 'pe'], sk: ['am', 'tr', 'pe', 'li'], bi: ['li', 'am', 'tr', 'pe'] };   // the easiest to mix up first
+const KN = [2, 3, 4, 4];
+const koChoices = (a, lv) => {
+  const out = [a];
+  if (lv >= 2) out.push(CONF[a][0], ...shuffle(CONF[a].slice(1)).slice(0, KN[lv] - 2));
+  else for (const k of shuffle(CONF[a])) if (out.length < KN[lv] && !out.some(o => ENZ[o].mk === ENZ[k].mk)) out.push(k);
+  return shuffle(out);
+};
+// the table: 4 places × 3 nutrients. A cell has the scissors of the cut with the same place and nutrient; the others (and 小腸×脂肪) are ー. たん汁 is on the line under it
+const KT_AT = ['口', '胃', '十二指腸', '小腸'];
+const KT = ['kuchi', 'i', 'jam', 'jtr', 'jli', 'sg', 'sa', 'jbi'];
+const KT_HIDE = 6;   // the table test: 6 of the 8 are hidden, and filled again (only these count as misses)
+const KT_HINT = { '口': '口で出るのは、だ液', '胃': '胃で出るのは、胃液', '十二指腸': '十二指腸のすい液には、はさみが3本。たん汁は、はさみなし', '小腸': '小腸では、かべの消化酵素が最後のしあげ' };
 // absorption (じゅう毛で吸収): r = the blood capillaries, y = the lymph vessel
 const ABS = ['g', 'a', 'f', 'g', 'm', 'a', 'f'];
 const ABSTO = { g: 'r', a: 'r', f: 'y', m: 'y' };
@@ -44163,7 +44231,7 @@ const STAGES = [
     p: '口・胃・十二指腸で、そこに出る消化液をえらぼう。えらぶと、食べ物が進むよ。',
     memo: ['消化液が出る所', '口でだ液、胃で胃液。十二指腸には、肝臓でつくるたん汁と、すい臓でつくるすい液が出る。'] },
   { id: 'koso', kind: 'lab', mode: 'enz', t: '酵素のはさみ', q: ENZQ.length,
-    p: 'その場所に出る消化液の、どのはさみ（消化酵素）で切る？えらぶと、チョキン！',
+    p: '消化酵素は、養分を切るはさみ。1本ずつ出てくるよ。切ると表に入る。最後に、かくれた所をうめる表のテスト。',
     memo: ['消化酵素', 'だ液のアミラーゼ、胃液のペプシン、すい液のアミラーゼ・トリプシン・リパーゼ。たん汁に消化酵素はない。小腸のかべの消化酵素で最後の形になる。'] },
   { id: 'ox', kind: 'ox', t: '分解する？しない？', q: 12,
     p: '消化液が、その養分を分解するか、○×で答えよう。だんだん速くなるよ。後半は表が消えるよ。',
@@ -44194,11 +44262,12 @@ const SIDX = {}; STAGES.forEach((S, i) => { S.n = i + 1; SIDX[S.id] = i; });
 // v: 2 / sel: the id of the stage on screen / best: { id: seconds } (rounds with 2 misses or fewer only) / star: { id: 1…3 } (3 = no miss, 2 = 2 misses or fewer = cleared, 1 = played to the end)
 // n: rounds played to the end / kira: golden rice balls (and bonus questions) caught, all together / col: { what: 1 } made at least once (the picture book)
 // rc: { name question: 0…3 } how far it has climbed / rx: { name question: misses } (missed ones come back more often)
+// kz: { scissors: 0…3 } how far each pair of scissors has climbed (stage 6) / kx: [scissors] missed last time (they come first next time) / kv: 1 = the best time of stage 6 is from the new round
 // Version 1 (stage numbers 1–5) was never published: its stages are dropped; the counts stay.
 const st0 = loadSt();
 const st = st0.v === 2 ? st0 : { v: 2, n: st0.n, kira: st0.kira };
 const okInt = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
-for (const k of ['best', 'star', 'col', 'rc', 'rx']) if (!isObj(st[k])) st[k] = {};
+for (const k of ['best', 'star', 'col', 'rc', 'rx', 'kz']) if (!isObj(st[k])) st[k] = {};
 if (!okInt(st.n, 0, 1e9)) st.n = 0;
 if (!okInt(st.kira, 0, 1e9)) st.kira = 0;
 for (const k of Object.keys(st.best)) if (!(k in SIDX && Number.isFinite(st.best[k]) && st.best[k] > 0)) delete st.best[k];
@@ -44207,6 +44276,9 @@ for (const k of Object.keys(st.col)) if (!(COLS.includes(k) && st.col[k] === 1))
 const RIDS = RECALL.map(r => r.id);
 for (const k of Object.keys(st.rc)) if (!(RIDS.includes(k) && okInt(st.rc[k], 0, 3))) delete st.rc[k];
 for (const k of Object.keys(st.rx)) if (!(RIDS.includes(k) && okInt(st.rx[k], 0, 99))) delete st.rx[k];
+for (const k of Object.keys(st.kz)) if (!(KO.includes(k) && okInt(st.kz[k], 0, 3))) delete st.kz[k];
+st.kx = Array.isArray(st.kx) ? st.kx.filter((k, i, a) => KO.includes(k) && a.indexOf(k) === i).slice(0, KO.length) : [];
+if (st.kv !== 1) { delete st.best.koso; st.kv = 1; }   // stage 6 became longer (12/13): a time from the old round is not a best any more. The star stays
 const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
 // a stage is cleared with 2 misses or fewer (star 2 or 3). The next stage opens then. The wallet uses the same rule (cleared)
 const isClr = id => (st.star[id] || 0) >= 2;
@@ -44970,9 +45042,8 @@ const drawVillus = now => {
   }
 };
 const drawPlace = now => {   // 酵素のはさみ: the place and its juice, at the top
-  const L = R && R.L, q = L && L.q;
-  if (!q) { lbl2('消化酵素のはさみ', 150, 30, 'c', COL.sub); return; }
-  const txt = q.at + '　' + q.j;
+  const L = R && R.L, q = L && L.q, txt = q ? q.at + '　' + q.j : L && L.b ? 'はさみ　' + ENZ[L.b].n : '';
+  if (!txt) { lbl2('消化酵素のはさみ', 150, 30, 'c', COL.sub); return; }
   g.font = font(fz(1.1)); const tw2 = g.measureText(txt).width + 28, x = W / 2 - tw2 / 2, y = Y(12);
   rr(x, y, tw2, 34 * sy, 17 * sy); g.fillStyle = COL.dark ? 'rgba(255,255,255,.1)' : 'rgba(255,207,63,.28)'; g.fill();
   g.fillStyle = COL.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, W / 2, y + 17 * sy);
@@ -45099,7 +45170,7 @@ const setMsg = (b, s, no) => {
 };
 let lastCombo = 0;
 const statSet = (id, h) => { const el = $s(id); if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; el.hidden = !h; } };
-const secs = now => R ? Math.max(0, (Math.min(now, R.tEnd || now) - R.t0) / 1000 + R.pen - R.bonus) : 0;
+const secs = now => R ? Math.max(0, (Math.min(now, R.tEnd || now, R.phase === 'card' ? R.cardT : now) - R.t0) / 1000 + R.pen - R.bonus) : 0;
 const perFood = () => R.S.nut ? 5 : 4;
 const drawStat = now => {
   stage.classList.toggle('fever', !!(R && R.fever && R.phase !== 'end'));
@@ -45107,7 +45178,7 @@ const drawStat = now => {
   if (R && R.phase !== 'end') {
     const S = R.S;
     statSet('shokaSA', S.kind === 'link' ? R.lap + '食目<i>' + clamp(R.fk, 0, perFood()) + '/' + perFood() + '</i>'
-      : S.kind === 'lab' ? (S.mode === 'enz' ? Math.min(R.L.qi + 1, ENZQ.length) + '/' + ENZQ.length + '問' : S.mode === 'abs' ? '運んだ' + R.fk + '/' + ABS.length : (R.L.fi + 1) + 'つ目<i>' + R.L.food.n + '</i>')
+      : S.kind === 'lab' ? (S.mode === 'enz' ? (R.L.test ? '表のテスト<i>' + clamp(R.L.fi + 1, 1, R.L.ft.length) + '/' + R.L.ft.length + '</i>' : 'れんしゅう<i>' + clamp(R.L.pi + 1, 1, R.L.plan.length) + '/' + R.L.plan.length + '</i>') : S.mode === 'abs' ? '運んだ' + R.fk + '/' + ABS.length : (R.L.fi + 1) + 'つ目<i>' + R.L.food.n + '</i>')
       : Math.min(R.qi + 1, R.qs.length) + '/' + R.qs.length + '問');
     statSet('shokaSC', R.combo >= 2 ? R.combo + 'コンボ' : '');
     statSet('shokaST', secs(now).toFixed(1) + '秒');
@@ -45136,7 +45207,8 @@ const showIntro = () => {
   stopRound(); R = null;
   const S = SEL(), b = st.best[S.id];
   const p = $s('shokaPanel');
-  const rec = S.kind === 'recall' ? '<p class="shokaNote">' + jw('おぼえた名前' + RECALL.filter(r => (st.rc[r.id] || 0) >= 3).length + '/' + RECALL.length + '　ヒントなしまで上がると、おぼえたことになるよ') + '</p>' : '';
+  const rec = S.kind === 'recall' ? '<p class="shokaNote">' + jw('おぼえた名前' + RECALL.filter(r => (st.rc[r.id] || 0) >= 3).length + '/' + RECALL.length + '　ヒントなしまで上がると、おぼえたことになるよ') + '</p>'
+    : S.id === 'koso' ? '<p class="shokaNote">' + jw('おぼえたはさみ' + KO.filter(k => koLv(k) >= 3).length + '/' + KO.length + '　れんしゅうのまちがいは、ミスに数えないよ（数えるのは表のテストだけ）') + '</p>' : '';
   p.innerHTML = '<div class="shokaCard' + (rec ? ' tall' : '') + '"><h3><em>段階' + S.n + '</em>' + jw(S.t) + '</h3><p>' + jw(S.p) + '</p>' +
     (S.id === 'michi' ? '<p class="shokaNote">' + jw('図は正面から見た形なので、肝臓は図の左がわ、胃は図の右がわ。') + '</p>' : '') + rec +
     '<div class="shokaBest">' + (b ? 'ベスト' + b.toFixed(1) + '秒' : (S.n < NST && !isClr(S.id) ? jw('ミス2回までで、次の段階がひらくよ') : '')) + (st.star[S.id] ? stars(st.star[S.id]) : '') + '</div></div>';
@@ -45210,7 +45282,7 @@ const startRound = () => {
     setDock('link');
     newFood();
   } else if (S.kind === 'lab') {
-    R.bonusQ = S.mode === 'enz' ? bq(ENZQ.length) : -1;
+    R.bonusQ = S.mode === 'enz' ? bq(ENZQ.length) : -1; R.qn = 0;
     setDock('lab'); labStart();
   } else if (S.kind === 'sort') {
     R.bonusQ = bq(SORT[S.set].bins.length * SORT[S.set].per);
@@ -45477,7 +45549,7 @@ const labStart = () => {
   R.L = { pieces: [], fi: -1, qi: -1, named: false, rows: 1 };
   if (m === 'imi' || m === 'cut') { R.L.foods = LABFOOD[m]; labFood(); }
   else if (m === 'abs') { R.L.pieces = ABS.map(k => k === 'g' || k === 'a' ? rowOf(k, 1) : k === 'f' ? { k: 'tail' } : { k: 'fat', tails: [0, 1, 0] }); R.L.pieces.forEach(P => { P.x = 150; P.y = -40; }); R.L.fatIn = 0; layout(); R.phase = 'play'; setMsg('小さくなった養分が、じゅう毛にとどいた！', 'ブドウ糖・アミノ酸・脂肪酸・モノグリセリドを、管へ運ぼう'); }
-  else enzNext();
+  else koStart();
 };
 const labFood = () => {
   const L = R.L; L.fi++;
@@ -45547,43 +45619,216 @@ const labFoodDone = () => {
   if (m === 'cut') later(() => askChoice(LASTQ[L.food.nut], next), 700);
   else later(next, 900);
 };
-const enzNext = () => {
-  const L = R.L; L.qi++;
-  if (L.qi >= ENZQ.length) { endRound(); return; }
-  const q = ENZQ[L.qi];
-  L.q = q; L.named = false; L.pieces = q.m().map(P => Object.assign(P, { x: 150, y: TRAY.enz[2] })); layout();
-  R.phase = 'play'; R.qi = L.qi;
-  R.q = { bonus: L.qi === R.bonusQ };
-  if (R.q.bonus) { popTxt('ボーナス問題！', BAND[0], 236, COL.gold, false, 1.35); sfx('rare'); }
-  stripOf(q.c.map(k => ENZ[k].n), 'e', 'c2');
-  setMsg(q.q || q.at + 'には、' + q.j + '。どのはさみで切る？', '');
+/* ---------- 酵素のはさみ (stage 6): the round ----------
+   a card for a new pair of scissors → cut with it → mixed with the ones before → the cut goes into the table → the table test (6 hidden places; only these count as misses).
+   A miss in the practice: the scissors come again a little later in the round, and first the next time */
+const koLv = k => st.kz[k] || 0;
+const koUp = k => { st.kz[k] = Math.min(3, koLv(k) + 1); saveSt(); };
+const koDown = k => { st.kz[k] = Math.max(0, koLv(k) - 1); if (!st.kx.includes(k)) st.kx.push(k); saveSt(); };
+const MK = {   // the marks: what the scissors cut (the same shapes as the pieces in the picture)
+  de: '<svg viewBox="0 0 34 18"><path d="M8 9h18" stroke="#5d6884" stroke-width="2"/>' + [6, 17, 28].map(x => '<path d="' + [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 6 + i * Math.PI / 3; return (i ? 'L' : 'M') + (x + Math.cos(a) * 5.5).toFixed(1) + ' ' + (9 + Math.sin(a) * 5.5).toFixed(1); }).join('') + 'Z" fill="#fff1a8" stroke="#c98a00" stroke-width="1.6"/>').join('') + '</svg>',
+  ta: '<svg viewBox="0 0 34 18"><path d="M8 9h18" stroke="#5d6884" stroke-width="2"/>' + [6, 17, 28].map((x, i) => '<circle cx="' + x + '" cy="9" r="5" fill="' + ACOL[i] + '" stroke="' + ACOLD[i] + '" stroke-width="1.6"/>').join('') + '</svg>',
+  fa: '<svg viewBox="0 0 34 18"><path d="M8 7l2 3-2 3 2 3M17 7l2 3-2 3 2 3M26 7l2 3-2 3 2 3" fill="none" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><rect x="2" y="1.5" width="30" height="6" rx="3" fill="#ffe08a" stroke="#c98a00" stroke-width="1.4"/></svg>',
+  fin: '<svg viewBox="0 0 34 18"><path d="' + [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 6 + i * Math.PI / 3; return (i ? 'L' : 'M') + (8 + Math.cos(a) * 5.5).toFixed(1) + ' ' + (11 + Math.sin(a) * 5.5).toFixed(1); }).join('') + 'Z" fill="#fff1a8" stroke="#c98a00" stroke-width="1.6"/><circle cx="24" cy="11" r="5" fill="' + ACOL[1] + '" stroke="' + ACOLD[1] + '" stroke-width="1.6"/><path d="M16 1l1.2 2.6 2.6 1.2-2.6 1.2L16 8.6l-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffcf3f" stroke="#c98a00" stroke-width=".8"/></svg>',
+  drop: '<svg viewBox="0 0 34 18">' + [[6, 10, 4], [15, 6, 3.4], [16, 14, 3], [25, 9, 4], [31, 14, 2.4]].map(c => '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="#ffe08a" stroke="#c98a00" stroke-width="1.4"/>').join('') + '</svg>'
 };
-const enzPick = i => {
-  if (!R || R.phase !== 'play' || R.S.mode !== 'enz') return;
-  const L = R.L, q = L.q, k = q.c[i], b = $s('shokaName').querySelector('[data-e="' + i + '"]');
-  if (k !== q.a) {
-    missed(); setMsg(pick(JOKE_ENZ), ENZAT[q.at + ':' + k] || ENZ[k].why, true);
-    if (b) { b.disabled = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
-    return;
+const mkI = k => '<i class="shokaMk" aria-hidden="true">' + MK[k] + '</i>';
+const koBtn = (k, lv) => lv === 0 ? mkI(ENZ[k].mk) + '<span>' + ENZ[k].nk + '<small>' + ENZ[k].n + '</small></span>' : (lv === 1 ? mkI(ENZ[k].mk) : '') + '<span>' + ENZ[k].n + '</span>';
+const koStart = () => {
+  const L = R.L, plan = [];
+  L.tab = {}; L.miss = {}; L.pi = -1; L.pmiss = 0;
+  for (const k of st.kx.slice(0, 2)) plan.push({ t: 'A', q: VAR[k][0], rev: 1 });   // what was missed last time comes first
+  const intro = (k, q) => { if (koLv(k) === 0) plan.push({ t: 'card', k }); plan.push({ t: 'A', q }); };
+  intro('am', 'kuchi');
+  intro('pe', 'i'); plan.push({ t: 'mix', from: ['am'] });
+  if (koLv('tr') === 0 || koLv('li') === 0) plan.push({ t: 'box' });
+  plan.push({ t: 'A', q: 'jam' }); intro('tr', 'jtr'); intro('li', 'jli');
+  plan.push({ t: 'mix', from: ['pe', 'am'] }, { t: 'mix', from: ['tr', 'li', 'pe'] });
+  intro('sk', 'sg'); plan.push({ t: 'A', q: 'sa' }, { t: 'mix', from: ['am', 'pe', 'tr', 'li'] });
+  intro('bi', 'jbi');
+  L.plan = plan;
+  koNext();
+};
+// a mixed question: the scissors missed in this round first, then the lower levels. Scissors that cut one nutrient are asked the other way round sometimes
+const koMix = from => {
+  const L = R.L, c = from.filter(k => L.miss[k] || koLv(k) < 3).map(k => [k, (L.miss[k] ? -10 : 0) + koLv(k) + Math.random() * .9]).sort((x, y) => x[1] - y[1]);
+  if (!c.length) return null;
+  const k = c[0][0];
+  return BQ[k] && koLv(k) >= 1 && Math.random() < .5 ? { t: 'B', k } : { t: 'A', q: pick(VAR[k]) };
+};
+const koNext = () => {
+  const L = R.L;
+  $s('shokaQ').hidden = true;
+  L.pi++;
+  let sp = L.plan[L.pi];
+  if (!sp) { koFill(); return; }
+  if (sp.t === 'mix') { sp = koMix(sp.from); if (!sp) { L.plan.splice(L.pi, 1); L.pi--; koNext(); return; } L.plan[L.pi] = sp; }
+  L.step = sp;
+  if (sp.t === 'card' || sp.t === 'box') koCard(sp);
+  else if (sp.t === 'B') koAskB(sp.k);
+  else koAskA(EQ[sp.q]);
+};
+const koQ = () => {   // a question starts (the golden rice ball may come)
+  R.phase = 'play'; R.qn++; R.L.tries = 0;
+  R.q = { bonus: R.qn === R.bonusQ };
+  if (R.q.bonus) { popTxt('ボーナス問題！', BAND[0], 236, COL.gold, false, 1.35); sfx('rare'); }
+};
+const koAskA = q => {
+  const L = R.L, lv = koLv(q.a);
+  L.q = q; L.b = null; L.named = false; L.lv = lv;
+  L.pieces = q.m().map(P => Object.assign(P, { x: 150, y: TRAY.enz[2] })); layout();
+  L.ch = koChoices(q.a, lv);
+  koQ();
+  stripOf(L.ch.map(k => koBtn(k, lv)), 'e', 'ko' + (lv === 0 ? ' one' : L.ch.length === 3 ? ' c3' : ''));
+  const ask = q.q || q.at + 'には、' + q.j + '。どのはさみで切る？';
+  if (L.step.rev) setMsg('前にまちがえたはさみ！', ask); else setMsg(ask, '');
+};
+const koAskB = k => {
+  const L = R.L, lv = koLv(k);
+  L.q = null; L.b = k; L.named = false; L.lv = lv;
+  L.pieces = bPieces().map(P => Object.assign(P, { x: 150, y: TRAY.enz[2] })); layout();
+  L.ch = shuffle(NUTS);
+  koQ();
+  stripOf(L.ch.map(n => (lv <= 1 ? mkI(n) : '') + '<span>' + NUT[n] + '</span>'), 'e', 'ko c3');
+  setMsg(ENZ[k].n + 'が切るのは、どれ？', '');
+};
+const koCard = sp => {   // the scissors card (and the toolbox of すい液): over the picture; the clock waits
+  const L = R.L, p = $s('shokaPanel');
+  R.phase = 'card'; R.cardT = performance.now();
+  $s('shokaName').hidden = true; L.pieces = []; L.q = null; L.b = null;
+  if (sp.t === 'box') p.innerHTML = '<div class="shokaCard shokaKcard"><h3><em>道具箱</em>すい液</h3><p>' + jw('すい液は、はさみが3本ぜんぶ入った道具箱。3つの養分すべてにはたらく。') + '</p>' +
+    '<div class="shokaKbox">' + ['am', 'tr', 'li'].map(k => '<span>' + mkI(ENZ[k].mk) + ENZ[k].n + '</span>').join('') + '</div><button class="shokaKgo" data-k="kgo">あけてみる</button></div>';
+  else {
+    const e = ENZ[sp.k];
+    p.innerHTML = '<div class="shokaCard shokaKcard"><h3><em>' + (sp.k === 'bi' ? 'はさみじゃない' : 'はさみ') + '</em>' + e.n + '</h3>' +
+      '<div class="shokaKnk">' + mkI(e.mk) + '<b>' + e.nk + '</b></div>' +
+      '<p class="shokaKd">' + jw((e.l1 || '切る') + '：' + e.cut) + '<br>' + jw((e.l2 || '入っている液') + '：' + e.jc) + '</p>' +
+      '<p class="shokaNote">' + jw('覚え方：' + e.tip) + '</p><button class="shokaKgo" data-k="kgo">' + (sp.k === 'bi' ? 'ためしてみる' : 'チョキンとためす') + '</button></div>';
   }
-  good(); $s('shokaName').hidden = true; R.phase = 'wait';
-  // the cut: rows into pieces of q.cut units, the fat loses its two outer tails, the big lump of fat goes into small drops
+  p.hidden = false; sfx('pop');
+  setMsg(sp.t === 'box' ? 'すい液の道具箱！' : sp.k === 'bi' ? 'はさみじゃない液！' : '新しいはさみ！', 'カードを見たら、ためしてみよう');
+};
+const koCardGo = () => {
+  if (!R || R.phase !== 'card') return;
+  R.t0 += performance.now() - R.cardT; R.phase = 'wait';
+  $s('shokaPanel').hidden = true;
+  koNext();
+};
+// a miss while practising: not counted (only the table test counts), but the scissors come again a little later, and first the next time
+const koMissP = k => {
+  const L = R.L;
+  comboEnd(); sfx('bad'); shakeT = performance.now(); L.pmiss++; L.miss[k] = 1;
+  if (!L.tries++) { koDown(k); L.plan.splice(Math.min(L.pi + 3, L.plan.length), 0, { t: 'A', q: pick(VAR[k]), re: 1 }); }
+};
+const cutPieces = (pieces, q) => {   // rows into pieces of q.cut units, the fat loses its two outer tails, the big lump of fat goes into small drops
   const out = [];
-  for (const P of L.pieces) {
+  for (const P of pieces) {
     if (q.cut === 'drop') { for (let i = 0; i < 7; i++) out.push({ k: 'drop', x: P.x + (i - 3) * 14, y: P.y }); }
     else if (q.cut === 'tails') { out.push({ k: 'tail', x: P.x - SP, y: P.y + 30 }); P.tails = [0, 1, 0]; out.push(P); out.push({ k: 'tail', x: P.x + SP, y: P.y + 30 }); }
     else for (let i = 0; i < P.u.length; i += q.cut) out.push({ k: 'row', u: P.u.slice(i, i + q.cut), x: P.x + (i - P.u.length / 2) * SP, y: P.y, nm: q.out === 'pep' || q.out === 'bit' ? q.out : undefined });
   }
+  return out;
+};
+const koCut = (out, drop) => {
+  const L = R.L;
   L.pieces = out; layout(); L.named = true; L.snipT = performance.now();
-  sfx(q.cut === 'drop' ? 'drip' : 'snip'); later(() => sfx('snip'), 180);
-  popTxt(q.cut === 'drop' ? 'パラパラ！' : 'チョキン！', BAND[0], 236, COL.hl, true);
+  sfx(drop ? 'drip' : 'snip'); later(() => sfx('snip'), 180);
+  popTxt(drop ? 'パラパラ！' : 'チョキン！', BAND[0], 236, COL.hl, true);
   for (const P of out) collect(pieceIs(P));
-  if (R.q.bonus) { gotKira(); setMsg(KIRA + 'ゲット！−1秒', q.ok); } else setMsg(ENZ[k].n + '！', q.ok);
-  later(enzNext, 1900);
+};
+const enzPick = i => {
+  if (!R || R.phase !== 'play' || R.S.mode !== 'enz') return;
+  const L = R.L, btns = [...$s('shokaName').querySelectorAll('button')], b = btns[i];
+  if (L.test) { koTestPick(i); return; }
+  const right = L.b ? L.ch[i] === ENZ[L.b].mk : L.ch[i] === L.q.a, k = L.b || L.q.a;
+  if (!right) {
+    koMissP(k);
+    const w = L.ch[i];
+    setMsg(pick(JOKE_ENZ), L.b ? ENZ[k].why : L.q.wr && w === 'li' ? L.q.wr : ENZAT[L.q.at + ':' + w] || ENZ[w].why, true);
+    if (b) { b.disabled = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
+    return;
+  }
+  good(); $s('shokaName').hidden = true; R.phase = 'wait';
+  if (!L.tries) { koUp(k); if (L.step.rev) { st.kx = st.kx.filter(x => x !== k); saveSt(); } }
+  const kira = R.q.bonus ? (gotKira(), KIRA + 'ゲット！−1秒') : '';
+  if (L.b) {   // the right one of the three is cut, the other two go
+    const P = L.pieces[NUTS.indexOf(ENZ[k].mk)];
+    koCut(cutPieces([P], BQ[k]), false);
+    setMsg(kira || ENZ[k].n + '！', ENZ[k].why);
+    later(koNext, 1900);
+    return;
+  }
+  const q = L.q;
+  koCut(cutPieces(L.pieces, q), q.cut === 'drop');
+  setMsg(kira || ENZ[k].n + '！', q.ok);
+  if (!L.tab[q.id]) { L.tab[q.id] = 1; later(() => koTable(q.id), 1000); later(koNext, 2700); }   // a new place in the table: it comes in
+  else later(koNext, 1900);
+};
+// the table (場所×養分): fresh = the place that has just come in, ask = the place asked in the table test
+const KTN = k => k === 'sk' ? '小腸の<br>消化酵素' : ENZ[k].n;
+const koTable = (fresh, ask) => {
+  const L = R.L, el = $s('shokaQ'), test = !!L.test;
+  const cell = id => {
+    const q = EQ[id], hid = test && L.hide.includes(id), g = L.got && L.got[id];
+    if (hid && !g) return ['ask' + (id === ask ? ' now' : ''), '？'];
+    if (!L.tab[id]) return ['bl', ''];
+    return [(id === fresh ? 'new' : '') + (g === 'ng' ? ' ng' : g ? ' ok' : ''), KTN(q.a)];
+  };
+  let h = '<table>' + (test ? '' : '<caption>' + jw('消化酵素の表（切れたはさみが入る）') + '</caption>') +
+    '<tr><th></th>' + NUTS.map(n => '<th class="' + n + '">' + NUT[n] + '</th>').join('') + '</tr>';
+  for (const at of KT_AT) {
+    h += '<tr><th>' + (at === '十二指腸' ? '十二<br>指腸' : at) + '</th>' + NUTS.map(n => {
+      const q = ENZQ.find(x => x.at === at && x.nut === n && x.a !== 'bi');
+      if (!q) return '<td class="no">ー</td>';
+      const c = cell(q.id); return '<td class="' + c[0] + '">' + c[1] + '</td>';
+    }).join('') + '</tr>';
+  }
+  const c = cell('jbi');
+  h += '<tr class="bi"><td colspan="4"><span class="' + c[0] + '">' + (c[1] || '　　') + '</span>' + jw('：脂肪を細かくするだけ') + '</td></tr></table>';
+  el.innerHTML = '<div class="shokaKt">' + h + '</div>'; el.hidden = false;
+  if (fresh) sfx('lap');
+};
+// the table test: 6 of the 8 hidden (the scissors missed in this round first, then the lower levels); only these count as misses. A miss comes once more at the end (not counted)
+const koFill = () => {
+  const L = R.L;
+  for (const id of KT) L.tab[id] = 1;
+  const w = id => (L.miss[EQ[id].a] ? 10 : 0) + (3 - koLv(EQ[id].a)) + Math.random();
+  L.hide = KT.map(id => [id, w(id)]).sort((x, y) => y[1] - x[1]).slice(0, KT_HIDE).map(x => x[0]);
+  L.ft = KT.filter(id => L.hide.includes(id)).map(id => ({ id })); L.fi = -1; L.got = {}; L.test = true;
+  L.pieces = []; L.q = null; L.b = null; R.phase = 'wait'; $s('shokaName').hidden = true;
+  koTable(null, null);
+  setMsg('表のテスト！', 'かくれた所をうめよう。ミスに数えるのは、ここだけ');
+  sfx('rare'); later(koFillNext, 1700);
+};
+const koFillNext = () => {
+  const L = R.L; L.fi++;
+  const f = L.ft[L.fi];
+  if (!f) { endRound(); return; }
+  const q = EQ[f.id], lv = koLv(q.a);
+  L.fq = f; L.lv = lv; L.ch = koChoices(q.a, lv);
+  R.phase = 'play'; L.tries = 0; R.q = { bonus: false };
+  koTable(null, f.id);
+  stripOf(L.ch.map(k => '<span>' + ENZ[k].n + '</span>'), 'e', 'ko kt' + (L.ch.length === 3 ? ' c3' : ''));
+  setMsg(q.a === 'bi' ? '脂肪を細かくするだけの液は？' : q.at + 'で、' + NUT[q.nut] + 'を切るはさみは？', f.re ? 'もう一度！（ミスに数えない）' : '');
+};
+const koTestPick = i => {
+  const L = R.L, f = L.fq, q = EQ[f.id], k = L.ch[i], btns = [...$s('shokaName').querySelectorAll('button')];
+  R.phase = 'wait';
+  btns.forEach((b, j) => { b.disabled = true; if (L.ch[j] === q.a) b.classList.add('ok'); else if (j === i) b.classList.add('ng'); });
+  if (k === q.a) {
+    good(); if (!f.re) koUp(q.a); L.got[f.id] = 1; koTable(null, null);
+    setMsg('正解！', q.a === 'bi' ? ENZ.bi.why : ENZ[q.a].why); later(() => { $s('shokaName').hidden = true; koFillNext(); }, 1200);
+    return;
+  }
+  if (f.re) { comboEnd(); sfx('bad'); shakeT = performance.now(); L.pmiss++; }
+  else { missed(); koDown(q.a); L.miss[q.a] = 1; L.ft.push({ id: f.id, re: 1 }); }
+  L.got[f.id] = 'ng'; koTable(null, null);
+  setMsg(pick(JOKE_ENZ), (q.wr && k === 'li' ? q.wr : k === 'bi' ? ENZAT['十二指腸:bi'] : ENZAT[q.at + ':' + k] || KT_HINT[q.at]), true);
+  later(() => { $s('shokaName').hidden = true; koFillNext(); }, 2600);
 };
 const labHint = () => {
   const L = R.L, m = R.S.mode, now = performance.now();
-  if (m === 'enz') { if (R.phase !== 'play') return; R.pen += 3; comboEnd(); sfx('pop'); setMsg('ヒント', ENZ[L.q.a].why); return; }
+  if (m === 'enz') { if (R.phase !== 'play') return; R.pen += 3; comboEnd(); sfx('pop'); setMsg('ヒント', L.test ? KT_HINT[EQ[L.fq.id].at] : L.b ? ENZ[L.b].nk + 'だよ' : ENZ[L.q.a].why); return; }
   if (R.phase !== 'play') return;
   if (!R.S.guide) { R.pen += 3; comboEnd(); }
   sfx('pop'); L.hintT = now;
@@ -45929,6 +46174,7 @@ $s('shokaQ').addEventListener('click', e => {
   else if (b.dataset.k === 'back') { if (R.q && !R.q.done && R.q.built.length) { R.q.built.pop(); recRender(); } }
   else if (b.dataset.k === 'go') { if (R.q && !R.q.done) recAnswer(R.q.built.map(i => R.q.tiles[i]).join('')); }
 });
+$s('shokaPanel').addEventListener('click', e => { if (e.target.closest('button[data-k="kgo"]')) koCardGo(); });
 $s('shokaQ').addEventListener('pointerdown', e => { if (e.target.closest('#shokaItem')) sortDown(e); });
 $s('shokaQ').addEventListener('pointermove', sortMove);
 $s('shokaQ').addEventListener('pointerup', sortUp);
@@ -45943,7 +46189,7 @@ document.addEventListener('visibilitychange', () => {
   if (!open) return;
   if (document.hidden) { hidAt = performance.now(); stopBeat(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   else {
-    if (R && R.phase !== 'end' && hidAt) { const d = performance.now() - hidAt; R.t0 += d; if (R.q) R.q.t0 += d; if (A) A.t0 += d; startBeat(); }
+    if (R && R.phase !== 'end' && hidAt) { const d = performance.now() - hidAt; R.t0 += d; if (R.cardT) R.cardT += d; if (R.q) R.q.t0 += d; if (A) A.t0 += d; startBeat(); }
     hidAt = 0; kick();
   }
 });
@@ -45965,7 +46211,7 @@ window.__shokaState = () => {
   const r = cv.getBoundingClientRect(), sp = p => [Math.round(r.left + X(p[0])), Math.round(r.top + Y(p[1]))];
   const o = { open, stage: st.sel, n: SEL().n, kind: SEL().kind, rec: JSON.parse(JSON.stringify(st)), cleared: cleared(), phase: R ? R.phase : 'intro', W, H, sx: +sx.toFixed(3), sy: +sy.toFixed(3), msg: $s('shokaMsg').textContent };
   if (R) Object.assign(o, { rare: R.rare, fever: R.fever, bonusQ: R.bonusQ, bonus: R.bonus, kiraGot: R.kiraGot, cur: R.cur, carry: R.carry, look: R.look, food: R.food && R.food.id, lap: R.lap, k: R.k, fk: R.fk, need: R.need, miss: R.miss, combo: R.combo, maxC: R.maxC, anim: !!A, qi: R.qi, q: R.q && JSON.parse(JSON.stringify(R.q, (k, v) => v instanceof Set ? [...v] : v)), let: R.let, ask: R.ask && R.ask.Q });
-  if (R && R.L) o.lab = { fi: R.L.fi, qi: R.L.qi, mustBounce: !!R.L.mustBounce, pieces: R.L.pieces.filter(P => !P.gone).map(P => ({ is: pieceIs(P), k: P.k, pass: !!P.pass, drag: !!P.drag, n: P.u ? P.u.length : 0, units: P.k === 'row' ? P.u.map((_, i) => sp(unitAt(P, i))) : null, at: sp([P.tx == null ? P.x : P.tx, P.ty == null ? P.y : P.ty]), bonds: bondsOf(P).map(b => ({ i: b.i, at: sp([b.x, b.y]) })) })), wall: sp([150, WALL_Y]), r: sp([100, 300]), y: sp([150, 330]), q: R.L.q && { at: R.L.q.at, a: R.L.q.a, c: R.L.q.c } };
+  if (R && R.L) o.lab = { fi: R.L.fi, qi: R.L.qi, mustBounce: !!R.L.mustBounce, pieces: R.L.pieces.filter(P => !P.gone).map(P => ({ is: pieceIs(P), k: P.k, pass: !!P.pass, drag: !!P.drag, n: P.u ? P.u.length : 0, units: P.k === 'row' ? P.u.map((_, i) => sp(unitAt(P, i))) : null, at: sp([P.tx == null ? P.x : P.tx, P.ty == null ? P.y : P.ty]), bonds: bondsOf(P).map(b => ({ i: b.i, at: sp([b.x, b.y]) })) })), wall: sp([150, WALL_Y]), r: sp([100, 300]), y: sp([150, 330]), q: R.L.q && { id: R.L.q.id, at: R.L.q.at, a: R.L.q.a }, ko: R.S.mode === 'enz' ? { step: R.L.step && R.L.step.t, rev: !!(R.L.step && R.L.step.rev), b: R.L.b, ch: R.L.ch, lv: R.L.lv, test: !!R.L.test, fid: R.L.test && R.L.fq ? R.L.fq.id : null, fre: !!(R.L.test && R.L.fq && R.L.fq.re), hide: R.L.hide, tab: R.L.tab, pmiss: R.L.pmiss, plan: (R.L.plan || []).map(x => x.t + ':' + (x.q || x.k || '') + (x.re ? '+' : '')), pi: R.L.pi } : null };
   if (R && R.S.kind === 'tap' && R.let) { o.letAt = {}; for (const k of ZPARTS) o.letAt[k] = sp(LET[k]); }
   o.at = {}; for (const k of PLACES) o.at[k] = sp(CEN[k]);
   o.at.es = sp(polyAt(TP.es, polyLen(TP.es) * .45)); o.at.du = sp(TP.du[2]); o.at.mn = sp([50, 232]); o.at.li2 = sp([74, 280]);
