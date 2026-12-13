@@ -2937,6 +2937,8 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .kawaZc.kawaZf canvas{width:64px;height:40px;border-radius:10px;background:rgba(80,150,200,.18)}
 .kawaZc.kawaZm i{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffd23f;color:#3a2410;font-style:normal;font-size:22px;font-weight:900}
 .kawaZc.kawaNo2.kawaZm i{background:rgba(128,128,128,.35);color:var(--sub)}
+.kawaZc.kawaZg canvas{background:rgba(80,150,200,.12)}
+.kawaNw{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 7px;border-radius:999px;background:#c2410c;color:#fff;font-size:16px;font-weight:900;line-height:1.4;white-space:nowrap}
 /* とても低い画面：下の行が3行になっても「この流れへ！」が画面の下で切れないように、行をつめる（字は16pxのまま） */
 @media (max-height:520px){.kawaMsg{line-height:1.25}.kawaInfo{padding-top:2px}}
 /* 高さ440px以下：いちばん長い説明（4行）で下の行が画面の外までのびても、「ヒント」「この流れへ！」は行の上に置いて、画面の中に入れる */
@@ -10435,6 +10437,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 61, d: '12/13', t: 'きょうの算数', s: 'カードのいちばん上に「きょうの算数」ができたよ。考え方を1つずつ答えて、1問ごとに+10ﾊﾑｺｲﾝ。1問でやめてもいいよ。ヒントは式を言わずに、考える手がかりだけにしたよ。苦手をたおすと大きいお祝い、解くたびに「算数ねこ図鑑」にねこが来るよ。' },
   { id: 62, d: '12/13', t: '地層ストン：段階10を1つずつ', s: '地層ストンの段階10「地図と柱状図」を、1つずつ考える形にしたよ。地表の高さ・深さ・火山灰の層の高さが、地図の札と小さな表にたまっていくよ。1つの段で答えるのは1つだけ。2地点ずつくらべて、地図に矢印を残そう。' },
   { id: 63, d: '12/13', t: 'あそぶに「消化モグモグ」', s: 'あそぶに「消化モグモグ」がふえたよ。「消化ってなに？」から始めて、食べ物をはさみで切って運んだり、だ液の試験管の表を読んだりするよ。脂肪は最後に何と何になる？も答えられるようになるよ。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ（13段階まで）。' },
+  { id: 64, d: '12/13', t: '川くだり：新しい川と川がつくる地形', s: 'ねこの川くだりに、段階6「新しい川」と段階7「川がつくる地形」がふえたよ。地形を予想して当てると、目の前に地形ができていくよ。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -28870,7 +28873,74 @@ const RIV = {
     w: [[137.62, 36.42], [137.66, 36.57], [137.59, 36.81], [137.43, 36.93]],
     touch: ['富山県', '長野県', '岐阜県'], pref: ['富山県'],
     sea: '富山湾', dam: '黒部ダム', fan: true,
-    fact: '富山県を流れる急な川。上流に黒部ダム、海の近くに大きな扇状地。' }
+    fact: '富山県を流れる急な川。上流に黒部ダム、海の近くに大きな扇状地。' },
+  /* ---- 段階6「新しい川」で足した川（nw: 1）。段階1〜3にもまざる。照らし合わせ：資料/facts_tsuduki_check.md ---- */
+  abukuma: { n: '阿武隈川', y: 'あぶくまがわ', rg: 'th', nw: 1,
+    w: [[139.96, 37.18], [140.21, 37.13], [140.36, 37.40], [140.48, 37.76], [140.78, 37.98], [140.92, 38.05]],
+    pf: [{ q: '上流は、どこの県？', a: '福島県', n: '福島県の山から流れ出し、福島盆地をとおるよ。' }, { q: '下流は、どこの県？', a: '宮城県', n: '宮城県に入り、太平洋にそそぐよ。' }],
+    touch: ['福島県', '宮城県', '山形県'], pref: ['福島県', '宮城県'],
+    bs: ['福島盆地'], sea: '太平洋',
+    fact: '福島県の中通りを北へ流れて福島盆地をとおり、宮城県で太平洋へ。' },
+  omono: { n: '雄物川', y: 'おものがわ', rg: 'th', nw: 1,
+    w: [[140.41, 39.00], [140.50, 39.16], [140.47, 39.34], [140.48, 39.45], [140.30, 39.60], [140.06, 39.70]],
+    pf: [{ q: 'この川が流れるのは？', a: '秋田県', n: '秋田県を流れ、横手盆地をとおって、秋田市で日本海へ。' }],
+    touch: ['秋田県', '山形県'], pref: ['秋田県'],
+    bs: ['横手盆地'], city: '秋田市', sea: '日本海',
+    fact: '秋田県を流れる。横手盆地をとおり、秋田市で日本海へ。' },
+  yoneshiro: { n: '米代川', y: 'よねしろがわ', rg: 'th', nw: 1,
+    w: [[140.94, 40.25], [140.96, 40.14], [140.82, 40.22], [140.57, 40.27], [140.37, 40.22], [140.00, 40.20]],
+    pf: [{ q: '上流は、どこの県？', a: '岩手県', n: '岩手県の八幡平市を流れてから、秋田県に入るよ。' }, { q: '下流は、どこの県？', a: '秋田県', n: '秋田県の大館盆地をとおり、能代市で日本海へ。' }],
+    touch: ['岩手県', '秋田県', '青森県'], pref: ['岩手県', '秋田県'],
+    bs: ['大館盆地'], bsAll: ['花輪盆地', '大館盆地', '鷹巣盆地'], pl: ['能代平野'], city: '能代市', sea: '日本海',
+    fact: '岩手県から秋田県へ流れ、大館盆地をとおって、能代市で日本海へ。' },
+  iwaki: { n: '岩木川', y: 'いわきがわ', rg: 'th', nw: 1,
+    w: [[140.15, 40.44], [140.30, 40.58], [140.46, 40.60], [140.45, 40.81], [140.33, 41.02]],
+    pf: [{ q: 'この川が流れるのは？', a: '青森県', n: '青森県の弘前市をとおり、津軽平野を流れるよ。' }],
+    touch: ['青森県', '秋田県'], pref: ['青森県'],
+    pl: ['津軽平野'], sea: '日本海',
+    fact: '青森県の津軽平野を流れ、十三湖をへて日本海へ。' },
+  ara: { n: '荒川', y: 'あらかわ', rg: 'kt', nw: 1,
+    w: [[138.73, 35.91], [139.09, 35.99], [139.19, 36.12], [139.43, 36.12], [139.60, 35.92], [139.72, 35.79], [139.84, 35.64]],
+    pf: [{ q: '上流は、どこの県？', a: '埼玉県', n: '埼玉県の秩父盆地をとおるよ。' }, { q: '下流は、どこの都道府県？', a: '東京都', n: '東京都を流れ、東京湾にそそぐよ。' }],
+    touch: ['埼玉県', '東京都', '山梨県', '長野県'], pref: ['埼玉県', '東京都'],
+    bs: ['秩父盆地'], sea: '東京湾',
+    fact: '埼玉県の秩父盆地をとおり、東京都で東京湾へ。下流の荒川放水路は、洪水をふせぐために人がほった川。' },
+  sagami: { n: '相模川', y: 'さがみがわ', rg: 'kt', nw: 1,
+    w: [[138.87, 35.42], [138.91, 35.55], [138.94, 35.61], [139.18, 35.63], [139.36, 35.44], [139.37, 35.32]],
+    pf: [{ q: '上流は、どこの県？（ここでは桂川とよぶ）', a: '山梨県', n: '山梨県の山中湖（富士山のふもと）から流れ出し、山梨県では「桂川」とよばれるよ。' }, { q: '下流は、どこの県？', a: '神奈川県', n: '神奈川県に入り、相模湾にそそぐよ。' }],
+    touch: ['山梨県', '神奈川県', '静岡県', '東京都'], pref: ['山梨県', '神奈川県'], nx: ['京都府'],
+    sea: '相模湾',
+    fact: '山梨県の山中湖（富士山のふもと）から流れ出し、神奈川県で相模湾へ。とちゅうに相模湖・津久井湖（ダム湖）がある。' },
+  nagara: { n: '長良川', y: 'ながらがわ', rg: 'cb', nw: 1,
+    w: [[136.84, 36.00], [136.96, 35.75], [136.91, 35.55], [136.79, 35.45], [136.67, 35.15], [136.69, 35.03]],
+    pf: [{ q: '上流は、どこの県？', a: '岐阜県', n: '岐阜県の山から流れ出し、岐阜市をとおるよ。' }, { q: '河口は、どこの県？', a: '三重県', n: '下流は愛知県との境をとおり、三重県の桑名市で揖斐川と合流して伊勢湾へ。' }],
+    touch: ['岐阜県', '三重県', '愛知県'], pref: ['岐阜県', '三重県'],
+    pl: ['濃尾平野'], sea: '伊勢湾',
+    fact: '岐阜市の鵜飼いで知られる。木曽川・揖斐川とあわせて木曽三川。桑名市で揖斐川と合流して伊勢湾へ。' },
+  kuzuryu: { n: '九頭竜川', y: 'くずりゅうがわ', rg: 'cb', nw: 1,
+    w: [[136.83, 35.87], [136.66, 35.88], [136.49, 35.98], [136.50, 36.06], [136.30, 36.10], [136.18, 36.12], [136.14, 36.22]],
+    pf: [{ q: 'この川が流れるのは？', a: '福井県', n: '福井県を流れ、大野盆地をとおって、福井平野から日本海へ。' }],
+    touch: ['福井県', '岐阜県'], pref: ['福井県'],
+    bs: ['大野盆地'], pl: ['福井平野'], city: '坂井市', sea: '日本海',
+    fact: '福井県を流れる。大野盆地をとおり、福井平野から、坂井市の三国で日本海へ。' },
+  gonokawa: { n: '江の川', y: 'ごうのかわ', rg: 'cg', nw: 1,
+    w: [[132.38, 34.79], [132.72, 34.68], [132.85, 34.81], [132.60, 35.10], [132.50, 34.99], [132.22, 35.01]],
+    pf: [{ q: '上流は、どこの県？', a: '広島県', n: '広島県を流れ、三次市で大きな支流を合わせるよ。' }, { q: '下流は、どこの県？', a: '島根県', n: '島根県に入り、江津市で日本海にそそぐよ。' }],
+    touch: ['広島県', '島根県'], pref: ['広島県', '島根県'],
+    city: '江津市', sea: '日本海',
+    fact: '中国地方でいちばん大きい川。広島県から島根県へ流れ、江津市で日本海にそそぐ。' },
+  niyodo: { n: '仁淀川', y: 'によどがわ', rg: 'sk', nw: 1,
+    w: [[133.12, 33.77], [133.10, 33.71], [132.97, 33.62], [133.17, 33.58], [133.43, 33.55], [133.48, 33.46]],
+    pf: [{ q: '上流は、どこの県？', a: '愛媛県', n: '愛媛県の石鎚山から流れ出すよ。上流は「面河川」とよばれるよ。' }, { q: '下流は、どこの県？', a: '高知県', n: '高知県に入り、土佐湾にそそぐよ。' }],
+    touch: ['愛媛県', '高知県'], pref: ['愛媛県', '高知県'],
+    sea: '土佐湾',
+    fact: '愛媛県の石鎚山から流れ出し、高知県で土佐湾へ。水がとてもすんでいることで知られる。' },
+  oyodo: { n: '大淀川', y: 'おおよどがわ', rg: 'ks', nw: 1,
+    w: [[131.08, 31.63], [131.06, 31.72], [131.30, 31.93], [131.45, 31.89]],
+    pf: [{ q: '上流は、どこの県？', a: '鹿児島県', n: '鹿児島県の曽於市から流れ出すよ。' }, { q: '下流は、どこの県？', a: '宮崎県', n: '宮崎県の都城盆地をとおり、宮崎市で日向灘へ。' }],
+    touch: ['鹿児島県', '宮崎県', '熊本県'], pref: ['鹿児島県', '宮崎県'],
+    bs: ['都城盆地'], pl: ['宮崎平野'], city: '宮崎市', sea: '日向灘',
+    fact: '鹿児島県から宮崎県へ流れ、都城盆地・宮崎平野をとおって、宮崎市で日向灘にそそぐ。' }
 };
 
 /* 湖。o: でき方（説が割れるものは書かない）、rk: 面積の順位、p: 都道府県、x: そのほか
@@ -28918,6 +28988,9 @@ const SEA_OK = {
   '駿河湾': ['富山湾', '伊勢湾', '大阪湾', '有明海'],
   '伊勢湾': ['駿河湾', '富山湾', '大阪湾', '有明海'],
   '東京湾': ['駿河湾', '伊勢湾', '大阪湾', '富山湾'],
+  '相模湾': ['駿河湾', '東京湾', '伊勢湾', '富山湾'],
+  '土佐湾': ['駿河湾', '伊勢湾', '相模湾', '有明海'],
+  '日向灘': ['有明海', '八代海', '土佐湾', '伊勢湾'],
   '大阪湾': ['伊勢湾', '駿河湾', '東京湾', '有明海'],
   '紀伊水道': ['伊勢湾', '駿河湾', '有明海', '富山湾'],
   '有明海': ['八代海', '伊勢湾', '大阪湾', '駿河湾'],
@@ -28928,10 +29001,10 @@ const SEA_OK = {
 const PREF_RG = {
   '北海道': 'hk', '青森県': 'th', '岩手県': 'th', '宮城県': 'th', '秋田県': 'th', '山形県': 'th', '福島県': 'th',
   '茨城県': 'kt', '栃木県': 'kt', '群馬県': 'kt', '埼玉県': 'kt', '千葉県': 'kt', '東京都': 'kt', '神奈川県': 'kt',
-  '新潟県': 'cb', '富山県': 'cb', '山梨県': 'cb', '長野県': 'cb', '岐阜県': 'cb', '静岡県': 'cb', '愛知県': 'cb',
+  '新潟県': 'cb', '富山県': 'cb', '福井県': 'cb', '山梨県': 'cb', '長野県': 'cb', '岐阜県': 'cb', '静岡県': 'cb', '愛知県': 'cb',
   '三重県': 'kk', '滋賀県': 'kk', '京都府': 'kk', '大阪府': 'kk', '奈良県': 'kk', '和歌山県': 'kk',
   '島根県': 'cg', '広島県': 'cg', '山口県': 'cg', '徳島県': 'sk', '高知県': 'sk', '愛媛県': 'sk',
-  '福岡県': 'ks', '佐賀県': 'ks', '大分県': 'ks', '熊本県': 'ks', '宮崎県': 'ks'
+  '福岡県': 'ks', '佐賀県': 'ks', '大分県': 'ks', '熊本県': 'ks', '宮崎県': 'ks', '鹿児島県': 'ks'
 };
 /* 地方のとなり（近い順） */
 const RG_NEAR = {
@@ -28973,6 +29046,16 @@ const MEIBUTSU = {
   fuji: { n: 'ぶどう・もも', at: '富士川', give: ['果樹園'], t: 'ぶどう・もも。この川の流れる所の果物だよ。', s: '甲府盆地のぶどう・もも。山梨県は、どちらも生産量が日本一だよ。', to: '甲府盆地', clue: 'この川の名物はぶどう・もも。ぶどうやももを多くつくる盆地だよ。' },
   ishikari: { n: '米', at: '石狩川', t: '米。この川の流れる所でつくるよ。', s: '石狩平野の米。米づくり（稲作）がさかんだよ。', to: '石狩平野', clue: 'この川の名物は米。米づくり（稲作）がさかんな平野だよ。' }
 };
+
+/* 川がつくる地形（段階7）。z: できやすい所、s: 図鑑の一言、ex: 例、w: 正しく進んだときの一言（照らし合わせ：資料/facts_tsuduki_check.md。国土地理院「日本の典型地形」など）
+   扇状地は「山から平地に出る所」で問い、上流・中流・下流のどれかは答えさせない。三日月湖は中流の盆地にもできるので、「下流」を答えにしない */
+const LF = {
+  vgorge: { n: 'V字谷', y: 'ぶいじこく', z: '上流', s: '流れの速い川が、川底を深くけずってできる、V字の形の谷。', ex: '黒部川の黒部峡谷など。', w: '流れの速い上流で、川が川底を深くけずってできる谷。黒部峡谷など。' },
+  fan: { n: '扇状地', y: 'せんじょうち', z: '山から平地に出る所', s: '川が運んだ土砂が、山の出口に扇の形につもった土地。扇のまん中あたりは水はけがよく、果樹園に使われることが多い。', ex: '甲府盆地のふちの扇状地では、ぶどうやももを育てる。', w: '山の出口に、川が運んだ土砂がつもってできる扇の形の土地。' },
+  terrace: { n: '河岸段丘', y: 'かがんだんきゅう', z: '川ぞい', s: '川ぞいにできる、階段のような地形。', ex: '群馬県沼田市などで見られる。', w: '川ぞいにできる、階段のような地形。群馬県沼田市などで見られる。' },
+  oxbow: { n: '三日月湖', y: 'みかづきこ', z: '曲がりくねった川ぞい', s: '曲がりくねって流れていた川の一部が、切りはなされてできた湖。', ex: '石狩川のまわりに多い。', w: '曲がりくねった川の一部が、切りはなされてできた湖。石狩川のまわりに多い。' },
+  delta: { n: '三角州', y: 'さんかくす', z: '河口', s: '川が運んだ細かい土砂が、河口の近くにつもってできた平らな土地。水田や市街地になる。', ex: '広島市は、太田川の三角州の上に広がる。', w: '河口に細かい土砂がつもってできた平らな土地。広島市は太田川の三角州の上。' }
+};
 /* ---------- 問題を組み立てる（画面にはさわらない。node の試験でも動く） ----------
    コース＝1本の川（または1つの湖）。分かれ道（fork）ごとに、正しい流れ1つと、ちがう流れ（ちがう川へ行く）がある。
    fork: { k: 種類, q: 問い, opts: [ことば], ans: 正解の番号, why: 正解のあとの一言, wrong: { ことば: { t: 流された先, s: 一言, r/l: 地図に出す川・湖 } },
@@ -28982,7 +29065,9 @@ const STAGES = [
   { no: 2, name: '平野と盆地', sub: '川がとおる盆地、下流の平野、くらし' },
   { no: 3, name: '河口と海', sub: '河口の都市と、そそぐ海' },
   { no: 4, name: '湖', sub: '湖のある県・でき方・とれるもの' },
-  { no: 5, name: 'おさらい', sub: 'まちがえやすい形の問題をまぜて' }
+  { no: 5, name: 'おさらい', sub: 'まちがえやすい形の問題をまぜて' },
+  { no: 6, name: '新しい川', sub: '入試によく出る川を、上流から河口まで', nw: 1 },
+  { no: 7, name: '川がつくる地形', sub: 'V字谷・扇状地・河岸段丘・三日月湖・三角州', nw: 1 }
 ];
 
 const shuffle = (a, rnd) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -29028,7 +29113,8 @@ const mouthOf = id => RIV[id].w[RIV[id].w.length - 1];
 const dist = (a, b) => Math.hypot((a[0] - b[0]) * 0.81, a[1] - b[1]);
 const whoFork = (id, rnd) => {
   const R = RIV[id];
-  const cands = RKEYS.filter(k => k !== id).map(k => ({ v: k, rank: Math.round(dist(mouthOf(k), mouthOf(id)) / 2.5) }));
+  // 河口がほとんど同じ所の川（木曽川と長良川）は、ならべない（地図の河口では見分けられないので）
+  const cands = RKEYS.filter(k => k !== id && dist(mouthOf(k), mouthOf(id)) >= 0.05).map(k => ({ v: k, rank: Math.round(dist(mouthOf(k), mouthOf(id)) / 2.5) }));
   const d = pickD(cands, 2, rnd);
   const wrong = {};
   for (const k of d) wrong[RIV[k].n] = { t: RIV[k].n, s: 'そっちは' + RIV[k].n + '（' + RIV[k].y + '）。' + RIV[k].fact, r: k };
@@ -29078,6 +29164,41 @@ const fanFork = (rnd, which) => which === 'use'
     wrong: { '三角州': { t: '三角州', s: '三角州は、河口の近くに土砂がつもってできる地形だよ。' } }, th: 'fan', plate: '扇状地', zk: ['g', 'fan', 'a'], h: '山の出口か、河口か。できる場所で、名前がちがうよ。' }, rnd);
 const deltaFork = (rnd, city) => mkFork({ k: 'land', q: city ? city + 'が広がる、河口の地形は？' : '河口に土砂がつもってできた地形は？', a: '三角州', d: ['扇状地'], why: '三角州は、川が運んだ土砂が河口の近くにつもってできる。',
   wrong: { '扇状地': { t: '扇状地', s: '扇状地は、川が山から平地に出る所にできる地形だよ。' } }, th: 'city', plate: '三角州', zk: ['g', 'delta', 'a'], h: '山の出口か、河口か。できる場所で、名前がちがうよ。' }, rnd);
+
+/* ---------- 段階7：川がつくる地形 ----------
+   分かれ道の問い＝この先にできる地形の予想。正しい流れへ進むと、そのすぐ先に地形ができていく（lf）。 */
+const LF_AT = { vgorge: '上流', fan: '山から平地に出る所', terrace: '川ぞい', oxbow: '曲がりくねって流れる川ぞい', delta: '河口' };
+const lfWrong = id => ({ t: LF[id].n, s: 'そっちは' + LF[id].n + '。' + LF[id].n + 'は、' + LF_AT[id] + 'にできる地形だよ。' });
+const LF_Q = {
+  vgorge: { q: '流れが速く、川底を深くけずる所にできる谷は？', d: ['扇状地', '三角州'], th: 'mount', h: '流れが速い上流では、川が川底をけずるよ。' },
+  fan: { q: '川が山から平地に出る所に、土砂がつもってできるのは？', d: ['三角州', '三日月湖'], th: 'mount', h: '山の出口か、河口か。できる場所で、名前がちがうよ。' },
+  terrace: { q: '川ぞいにできる、階段のような地形は？', d: ['扇状地', 'V字谷'], th: 'basin', h: '階段の形を思いうかべよう。' },
+  oxbow: { q: '曲がった川の一部が、切りはなされてできた湖は？', d: ['カルデラ湖', '海跡湖'], th: 'plain', h: '形が三日月に似ているよ。' },
+  delta: { q: '河口に、細かい土砂がつもってできるのは？', d: ['扇状地', '河岸段丘'], th: 'city', h: '山の出口か、河口か。できる場所で、名前がちがうよ。' }
+};
+const lfKey = n => Object.keys(LF).find(k => LF[k].n === n);
+const lfNameFork = (id, rnd) => {
+  const Q = LF_Q[id], wrong = {};
+  for (const v of Q.d) wrong[v] = lfKey(v) ? lfWrong(lfKey(v)) : { t: v, s: 'そっちは' + v + '。' + ORIG[v] };
+  return mkFork({ k: 'lf', q: Q.q, a: LF[id].n, d: Q.d, why: LF[id].w, wrong, th: Q.th, plate: LF[id].n, lf: id, zk: ['g', id, 'a'], h: Q.h }, rnd);
+};
+const LF_Z = {
+  vgorge: { q: 'V字谷ができやすいのは、川のどのあたり？', a: '上流', d: ['下流', '河口'], why: 'V字谷は上流にできる。流れが速く、川底をけずる力が強いよ。', th: 'mount', h: '流れが速く、川底をけずる力が強いのは？' },
+  delta: { q: '三角州ができるのは、川のどこ？', a: '河口', d: ['上流', '中流'], why: '三角州は、川が海に出る河口にできる。' + LF.delta.ex, th: 'city', h: '細かい土砂は、川のいちばん先まで運ばれるよ。' }
+};
+const ZW = {
+  '上流': '上流は流れが速く、川底や岸をけずる所。',
+  '中流': '中流は、川はばが広がり、流れが少しゆるやかになる所。',
+  '下流': '下流は流れがゆるやかで、平野を曲がりくねって流れる所。',
+  '河口': '河口は、川が海に出る所。'
+};
+const lfZoneFork = (id, rnd) => {
+  const Q = LF_Z[id], wrong = {};
+  for (const v of Q.d) wrong[v] = { t: v, s: ZW[v] + LF[id].n + 'ができやすいのは、' + Q.a + 'だよ。' };
+  return mkFork({ k: 'lfz', q: Q.q, a: Q.a, d: Q.d, why: Q.why, wrong, th: Q.th, plate: LF[id].n, lf: id, zk: ['g', id, 'z'], h: Q.h }, rnd);
+};
+const deltaUseFork = rnd => mkFork({ k: 'lfu', q: '三角州の平らな土地に多いのは？', a: '水田や市街地', d: ['果樹園'], why: '三角州は平らで水を得やすいので、水田や市街地になる。',
+  wrong: { '果樹園': { t: '果樹園', s: '果樹園が多いのは、水はけがよい扇状地だよ。三角州は、水を得やすい平らな土地。' } }, th: 'city', plate: '三角州', lf: 'delta', zk: ['g', 'delta', 'u'], h: '平らで、水を引きやすい土地だよ。' }, rnd);
 
 /* ---------- 段階3：河口と海 ---------- */
 const cityFork = (id, rnd) => {
@@ -29222,7 +29343,13 @@ const pickRivers = (pool, n, rnd, weight, recent) => {
   return out;
 };
 const MISS_W = { shimanto: 2.2, yoshino: 1.8, ota: 2.2, yodo: 2, fuji: 2, kuma: 2, ishikari: 2.2, tone: 1.4, chikugo: 1.2 };
-const riverCourse = (id, forks) => { const R = RIV[id]; return { kind: 'river', id, title: R.n, yomi: R.y, forks, rapid: !!R.rapid, dam: R.dam || null, lake: R.lake || null, delta: !!R.delta, fan: !!R.fan, map: { r: id } }; };
+const riverCourse = (id, forks) => { const R = RIV[id]; return { kind: 'river', id, title: R.n, yomi: R.y, forks, rapid: !!R.rapid, dam: R.dam || null, lake: R.lake || null, delta: !!R.delta, fan: !!R.fan, map: { r: id }, nw: !!R.nw }; };
+/* 段階6で足した川。段階1〜3には、図鑑にのった（段階6などで一度会った）川だけをまぜる */
+const NW_KEYS = RKEYS.filter(k => RIV[k].nw);
+const NW_W = {}; for (const k of NW_KEYS) NW_W[k] = 0.7;
+const W13 = Object.assign({}, MISS_W, NW_W);
+const withKnown = (pool, known, has) => pool.concat(NW_KEYS.filter(k => known.includes(k) && has(RIV[k]) && !pool.includes(k)));
+const NW_ORDER = f => f.k === 'pref' ? (f.zk[2] === 'p0' ? 0 : 2) : ['', 'bs', '', 'farm', 'pl', 'city', 'sea'].indexOf(f.k);
 
 /* ---------- さかなと名物 ---------- */
 /* 川の場所（ZONES のキー）。川は、みなもとから河口までのどのあたりか（p：0〜1）で上流・中流・下流に分ける（下るほど先へ進むだけで、もどらない）。
@@ -29234,6 +29361,7 @@ const zoneAt = (course, p, t) => {
     if (t === 'pre') return '';   // 湖に入る前の短い流れには、さかなを出さない
     return L.kisui ? 'kisui' : t === 'city' ? 'low' : 'lake';
   }
+  if (course.kind === 'land') return course.id === 'land1' ? (p < 0.45 ? 'up' : 'mid') : (p < 0.5 ? 'mid' : 'low');   // 段階7：上流から山の出口へ／中流から河口へ
   const z = Math.max(p < 0.34 ? 0 : p < 0.67 ? 1 : 2, course.lake ? 1 : 0);
   return ['up', 'mid', 'low'][z];
 };
@@ -29241,7 +29369,8 @@ const zoneAt = (course, p, t) => {
    ・上流：ヤマメは日本海側・関東より北の太平洋側・九州の西側、アマゴは神奈川県より西の太平洋側・瀬戸内海のまわり・四国。
      イワナは、四国・九州・中国地方・紀の川には出さない（自然の分布が分からない・ほかの種類のため）
    ・北海道：アユ・フナ・ナマズ・マハゼ・ボラは出さない（ウグイは北海道全域にいる） */
-const UP_POOL = { kiso: ['iwana', 'amago'], fuji: ['iwana', 'amago'], tenryu: ['iwana', 'amago'], yodo: ['amago'], kino: ['amago'], ota: ['amago'], yoshino: ['amago'], shimanto: ['amago'], chikugo: ['yamame'], kuma: ['yamame'] };
+const UP_POOL = { kiso: ['iwana', 'amago'], fuji: ['iwana', 'amago'], tenryu: ['iwana', 'amago'], yodo: ['amago'], kino: ['amago'], ota: ['amago'], yoshino: ['amago'], shimanto: ['amago'], chikugo: ['yamame'], kuma: ['yamame'],
+  nagara: ['iwana', 'amago'], gonokawa: ['yamame'], niyodo: ['amago'], oyodo: ['yamame'] };   // 段階6の川（長良川はサツキマス＝アマゴの川。江の川は中国地方の日本海側、仁淀川は四国、大淀川は九州）
 const inHokkaido = course => course.kind === 'lake' ? !!(LAK[course.id] && LAK[course.id].p.indexOf('北海道') >= 0) : !!(RIV[course.id] && RIV[course.id].rg === 'hk');
 const fishPool = (course, zone) => {
   const hk = inHokkaido(course);
@@ -29277,10 +29406,10 @@ const buildStage = (no, rnd, mem) => {
 };
 const buildStage0 = (no, rnd, mem) => {
   mem = mem || {};
-  const recent = mem.recent || [];
+  const recent = mem.recent || [], known = mem.known || [];
   if (no === 1) {
-    const pool = ['shinano', 'tone', 'ishikari', 'kitakami', 'mogami', 'kiso', 'chikugo', 'yoshino', 'shimanto', 'kuma', 'fuji', 'tenryu', 'yodo', 'ota', 'kino', 'jinzu', 'agano'];
-    const ids = pickRivers(pool, 4, rnd, MISS_W, recent);
+    const pool = withKnown(['shinano', 'tone', 'ishikari', 'kitakami', 'mogami', 'kiso', 'chikugo', 'yoshino', 'shimanto', 'kuma', 'fuji', 'tenryu', 'yodo', 'ota', 'kino', 'jinzu', 'agano'], known, R => !!R.pf);
+    const ids = pickRivers(pool, 4, rnd, W13, recent);
     const out = []; let n = 0;
     for (const id of ids) {
       if (out.length >= 3 && n >= 5) break;
@@ -29290,8 +29419,8 @@ const buildStage0 = (no, rnd, mem) => {
     return out;
   }
   if (no === 2) {
-    const pool = ['ishikari', 'mogami', 'shinano', 'kitakami', 'chikugo', 'kuma', 'fuji', 'tenryu', 'agano', 'jinzu', 'tone', 'kiso', 'yodo', 'yoshino', 'tokachi'];   // 盆地・平野・くらしのどれかがある川だけ
-    const ids = pickRivers(pool, 3, rnd, MISS_W, recent);
+    const pool = withKnown(['ishikari', 'mogami', 'shinano', 'kitakami', 'chikugo', 'kuma', 'fuji', 'tenryu', 'agano', 'jinzu', 'tone', 'kiso', 'yodo', 'yoshino', 'tokachi'], known, R => !!(R.bs || R.pl || R.farm));   // 盆地・平野・くらしのどれかがある川だけ
+    const ids = pickRivers(pool, 3, rnd, W13, recent);
     return ids.map(id => {
       const R = RIV[id];
       const opt = [];
@@ -29306,8 +29435,8 @@ const buildStage0 = (no, rnd, mem) => {
     });
   }
   if (no === 3) {
-    const pool = ['shinano', 'tone', 'ishikari', 'kitakami', 'mogami', 'yoshino', 'shimanto', 'kuma', 'tenryu', 'yodo', 'ota', 'kino', 'jinzu', 'agano', 'chikugo', 'kiso', 'fuji'];
-    const ids = pickRivers(pool, 3, rnd, MISS_W, recent);
+    const pool = withKnown(['shinano', 'tone', 'ishikari', 'kitakami', 'mogami', 'yoshino', 'shimanto', 'kuma', 'tenryu', 'yodo', 'ota', 'kino', 'jinzu', 'agano', 'chikugo', 'kiso', 'fuji'], known, R => !!(R.city || R.sea));
+    const ids = pickRivers(pool, 3, rnd, W13, recent);
     return ids.map(id => {
       const R = RIV[id];
       const fs = [whoFork(id, rnd)];
@@ -29330,6 +29459,32 @@ const buildStage0 = (no, rnd, mem) => {
       for (const f of shuffle(opt, rnd).slice(0, 2)) fs.push(f());
       return { kind: 'lake', id, title: L.n, yomi: L.y, forks: fs, map: { l: id }, orig: L.o || null };
     });
+  }
+  if (no === 6) {
+    // 新しい川：川の名前を見せて、上流から河口へ（県→盆地→県→平野→河口の都市→海）。1コース3つ
+    const ids = pickRivers(NW_KEYS, 3, rnd, {}, recent);
+    return ids.map(id => {
+      const R = RIV[id];
+      const fs = R.pf.map((f, i) => prefFork(id, f, i, rnd));
+      const opt = [];
+      if (R.bs) opt.push(() => placeFork(id, 'bs', rnd));
+      if (R.pl) opt.push(() => placeFork(id, 'pl', rnd));
+      if (R.city) opt.push(() => cityFork(id, rnd));
+      opt.push(() => seaFork(id, rnd));
+      for (const f of shuffle(opt, rnd).slice(0, Math.max(1, 3 - fs.length))) fs.push(f());
+      fs.sort((a, b) => NW_ORDER(a) - NW_ORDER(b));
+      return riverCourse(id, fs);
+    });
+  }
+  if (no === 7) {
+    // 川がつくる地形：上流から山の出口まで／中流から河口まで。分かれ道の問いは、この先にできる地形の予想
+    const c1 = [rnd() < 0.5 ? lfNameFork('vgorge', rnd) : lfZoneFork('vgorge', rnd), lfNameFork('fan', rnd), fanFork(rnd, 'use')];
+    const d3 = [() => lfNameFork('delta', rnd), () => lfZoneFork('delta', rnd), () => deltaUseFork(rnd)][Math.floor(rnd() * 3)];
+    const c2 = [lfNameFork('terrace', rnd), lfNameFork('oxbow', rnd), d3()];
+    return [
+      { kind: 'land', id: 'land1', title: '地形の川', yomi: '上流から山の出口へ', forks: c1, map: null, fact: '上流では、川が川底をけずってV字谷をつくる。山の出口では、運んだ土砂がつもって扇状地になる。' },
+      { kind: 'land', id: 'land2', title: '地形の川', yomi: '中流から河口へ', forks: c2, map: null, delta: true, fact: '川ぞいには河岸段丘、下流の平野には三日月湖、河口には三角州ができる。' }
+    ];
   }
   // 5：おさらい。まだ出ていない形（seen が少ない）から選ぶ
   const seen = mem.seen || {};
@@ -29367,9 +29522,11 @@ const loadK = () => {
   try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
   const d = { v: 1, open: 1, best: {}, zk: {}, fish: 0, seen: {}, recent: [], tut: 0, sk: {}, mb: {} };
   if (!o || typeof o !== 'object') return d;
-  if (Number.isInteger(o.open) && o.open >= 1 && o.open <= 5) d.open = o.open;
-  if (o.best && typeof o.best === 'object') for (const k of ['1', '2', '3', '4', '5']) { const b = o.best[k]; if (b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3) d.best[k] = { s: b.s, sec: typeof b.sec === 'number' && b.sec > 0 ? b.sec : null, n: Number.isInteger(b.n) ? b.n : 1 }; }
+  if (Number.isInteger(o.open) && o.open >= 1 && o.open <= STAGES.length) d.open = o.open;
+  if (o.best && typeof o.best === 'object') for (const k of STAGES.map(st => String(st.no))) { const b = o.best[k]; if (b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3) d.best[k] = { s: b.s, sec: typeof b.sec === 'number' && b.sec > 0 ? b.sec : null, n: Number.isInteger(b.n) ? b.n : 1 }; }
   if (o.zk && typeof o.zk === 'object') for (const k of Object.keys(o.zk)) if (/^[rlg]:[a-z]+$/.test(k) && Array.isArray(o.zk[k])) d.zk[k] = o.zk[k].filter(x => typeof x === 'string' && x.length < 6).slice(0, 12);
+  // 段階をあとから足したとき：クリアした段階のつぎは、ひらいておく（段階5まで遊んだ子が、そのまま段階6へ進めるように）
+  for (const k of Object.keys(d.best)) d.open = Math.max(d.open, Math.min(STAGES.length, Number(k) + 1));
   if (Number.isInteger(o.fish) && o.fish >= 0) d.fish = Math.min(o.fish, 999999);
   if (o.seen && typeof o.seen === 'object') for (const k of Object.keys(o.seen)) if (/^[a-zA-Z_]+$/.test(k) && Number.isInteger(o.seen[k])) d.seen[k] = o.seen[k];
   if (Array.isArray(o.recent)) d.recent = o.recent.filter(x => typeof x === 'string' && /^[a-z]+$/.test(x)).slice(-8);
@@ -29598,10 +29755,14 @@ const showCombo = () => {
 
 /* ---------- コースの形（世界の y は下流へ増える。x は幅の割合） ---------- */
 const laneX = k => k === 3 ? [0.19, 0.5, 0.81] : [0.27, 0.73];
+const LF_TH = { vgorge: 'gorge', fan: 'fan', terrace: 'terr', oxbow: 'plain' };
+// 地形のでき方（0〜1）。正しい流れへ進んでから約1.2秒でできあがる。答える前は0
+const lfGr = g => { if (!g || g.okT == null) return 0; return reducedK() ? 1 : clamp((C.t - g.okT) / 1.2, 0, 1); };
 const layout = course => {
   const u = U, segs = [], fg = [];
   let y = 0;
   const startLake = course.kind === 'river' && course.lake;
+  let dg = null;   // 三角州をつくる分かれ道（河口で、当てるとできていく）
   if (startLake) { segs.push({ t: 'lake0', y0: 0, y1: 0.95 * u, cy: 0.42 * u, ry: 0.34 * u, rx: 0.4, name: course.lake }); y = 0.95 * u; }
   else { segs.push({ t: 'src', y0: 0, y1: 0.8 * u, c0: 0.2 * u, c1: 0.44 * u }); y = 0.8 * u; }
   course.forks.forEach((f, i) => {
@@ -29613,15 +29774,19 @@ const layout = course => {
       let L = (i === 0 ? 0.8 : 0.7) * u;
       if (i === 0 && course.dam) { segs.push({ t: 'flow', th: 'mount', y0: y, y1: y + 0.15 * u }); y += 0.15 * u; segs.push({ t: 'dam', y0: y, y1: y + 0.85 * u, cy: y + 0.32 * u, ry: 0.24 * u, wall: y + 0.58 * u, name: course.dam }); y += 0.85 * u; L = 0.45 * u; }
       if (i === 1 && course.rapid) { segs.push({ t: 'flow', th: f.th, y0: y, y1: y + 0.2 * u }); y += 0.2 * u; segs.push({ t: 'rapid', y0: y, y1: y + 1.0 * u }); y += 1.0 * u; L = 0.4 * u; }
-      if (f.th === 'fan') { segs.push({ t: 'flow', th: 'mount', y0: y, y1: y + 0.25 * u }); y += 0.25 * u; }
-      segs.push({ t: 'flow', th: f.th || 'plain', y0: y, y1: y + L }); y += L;
+      const fanCont = f.th === 'fan' && i > 0 && course.forks[i - 1].lf === 'fan';   // 扇状地ができた先は、そのまま扇状地の上
+      if (f.th === 'fan' && !fanCont) { segs.push({ t: 'flow', th: 'mount', y0: y, y1: y + 0.25 * u }); y += 0.25 * u; }
+      if (fanCont) L = 0.45 * u;
+      segs.push({ t: 'flow', th: f.th || 'plain', fanCont, y0: y, y1: y + L }); y += L;
     }
     const k = f.opts.length;
     const g = { i, k, yP: y, yF: y + 0.15 * u, yS: y + 0.3 * u, yD: y + 0.4 * u, yM: y + 0.5 * u, yE: y + 0.78 * u, lanes: laneX(k), bw: k === 3 ? 0.19 : 0.24, res: -1, wl: -1, dis: [], inLake: course.kind === 'lake' && i === 0 };
     fg.push(g); segs.push({ t: 'fork', g, y0: y, y1: g.yE }); y = g.yE;
+    if (f.lf === 'delta') dg = g;
+    if (f.lf && f.lf !== 'delta') { const Ls = (f.lf === 'oxbow' ? 0.9 : 0.75) * u; segs.push({ t: 'flow', th: LF_TH[f.lf], lf: f.lf, g, y0: y, y1: y + Ls }); y += Ls; }   // 当てると、このすぐ先に地形ができていく（三角州は河口に）
   });
   segs.push({ t: 'flow', th: 'city', y0: y, y1: y + 0.45 * u }); y += 0.45 * u;
-  segs.push({ t: 'mouth', y0: y, y1: y + 0.55 * u, delta: !!course.delta }); y += 0.55 * u;
+  segs.push({ t: 'mouth', y0: y, y1: y + 0.55 * u, delta: !!course.delta || !!dg, dg }); y += 0.55 * u;
   segs.push({ t: 'sea', y0: y, y1: y + 3 * u });
   return { segs, fg, seaY: y, goalY: y + 0.32 * u, end: y + 3 * u };
 };
@@ -29689,10 +29854,12 @@ const decorate = () => {
         else if (th === 'plain') t = r < 0.6 ? 'field' : r < 0.8 ? 'house' : 'tree';
         else if (th === 'city') t = r < 0.75 ? 'bld' : 'tree';
         else if (th === 'fan') t = r < 0.75 ? 'orch' : 'tree';
+        else if (th === 'gorge') t = r < 0.55 ? 'tree' : 'mt';
+        else if (th === 'terr') t = r < 0.5 ? 'field' : r < 0.75 ? 'house' : 'tree';
         else if (th === 'sea') t = r < 0.5 ? 'field' : 'house';
         else if (th === 'shore') t = r < 0.6 ? 'tree' : 'mt';
         else if (th === 'edge') { if (r < 0.5) continue; t = 'tree'; }
-        d.push({ t, x, y, s: 0.7 + srnd() * 0.6, v: srnd() });
+        d.push({ t, x, y, s: 0.7 + srnd() * 0.6, v: srnd(), ls: s.lf ? s : null });
       }
       if (th === 'basin' && Math.min(y - s.y0, s.y1 - y) < 0.12 * U) { d.push({ t: 'mt', x: 0.25 + srnd() * 0.12, y: y + (y - s.y0 < s.y1 - y ? -0.04 : 0.04) * U, s: 1.1, v: srnd() }); d.push({ t: 'mt', x: 0.63 + srnd() * 0.12, y: y + (y - s.y0 < s.y1 - y ? -0.04 : 0.04) * U, s: 1.1, v: srnd() }); }
     }
@@ -29771,7 +29938,7 @@ const startCourse = i => {
   C.camY = Math.max(0, C.boat.y - 0.4 * H);
   setDots(); clearSigns();
   const mystery = course.forks[0] && course.forks[0].k === 'who';
-  setQ(course.kind === 'mix' ? 'おさらい' : mystery ? 'なぞの川' : escK(course.title) + '<small>' + escK(course.yomi) + '</small>', mystery ? '地図の赤い川を下ろう' : course.kind === 'lake' ? 'この湖をめぐろう' : course.kind === 'mix' ? 'まちがえやすい問題を、川を下りながら' : 'この川を、山から海まで下ろう');
+  setQ(course.kind === 'mix' ? 'おさらい' : mystery ? 'なぞの川' : escK(course.title) + '<small>' + escK(course.yomi) + '</small>', mystery ? '地図の赤い川を下ろう' : course.kind === 'lake' ? 'この湖をめぐろう' : course.kind === 'land' ? 'この先にできる地形を予想しよう' : course.kind === 'mix' ? 'まちがえやすい問題を、川を下りながら' : 'この川を、山から海まで下ろう');
   setMsg('', false);   // はじめの札のあいだは、することは「スタート」だけ
   hideTip(); setAct();
   showIntro();
@@ -29779,11 +29946,11 @@ const startCourse = i => {
 const showIntro = () => {
   const c = C.course, b = $k('kawaBan');
   const mystery = c.forks[0] && c.forks[0].k === 'who';
-  const kind = c.kind === 'lake' ? 'つぎの湖' : c.kind === 'mix' ? 'おさらい' : 'つぎの川';
+  const kind = c.kind === 'lake' ? 'つぎの湖' : c.kind === 'mix' ? 'おさらい' : c.kind === 'land' ? '地形の川' : 'つぎの川';
   const title = c.kind === 'mix' ? escK(c.title) : mystery ? 'なぞの川' : escK(c.title) + '<small>' + escK(c.yomi) + '</small>';
   b.className = 'kawaBan kawaBanLow'; b.hidden = false;   // 下によせて、上で待っている舟が見えるように
   $k('kawaSigns').style.display = 'none';   // 札のうしろから立て札がのぞかないように
-  b.innerHTML = '<p class="kawaBk">' + kind + '（' + (S.ci + 1) + '／' + S.courses.length + '）</p><p class="kawaBt">' + title + '</p>' + (c.map ? '<canvas id="kawaBanCv"></canvas>' : '') + (S.ci === 0 || !c.map ? '<p class="kawaBs">ねこの舟で、海まで下ろう。分かれ道では、問いの答えの流れへ。</p><p class="kawaBs kawaBsX">さかなをとると、川のどのあたりか分かるよ。</p>' : '') + (c.mb ? '<p class="kawaBs kawaBsX">★名物が1つ流れてくるよ。' + (c.mb.clue ? '分かれ道の手がかりになるよ。' : 'とってみよう。') + '</p>' : '') + '<button class="kawaB" data-go="1">スタート</button>';
+  b.innerHTML = '<p class="kawaBk">' + kind + '（' + (S.ci + 1) + '／' + S.courses.length + '）' + (c.nw && !mystery ? '<span class="kawaNw">新しい川</span>' : '') + '</p><p class="kawaBt">' + title + '</p>' + (c.map ? '<canvas id="kawaBanCv"></canvas>' : '') + (c.kind === 'land' ? '<p class="kawaBs">この先にできる地形を予想して、流れをえらぼう。当たると、目の前に地形ができていくよ。</p>' : S.ci === 0 || !c.map ? '<p class="kawaBs">ねこの舟で、海まで下ろう。分かれ道では、問いの答えの流れへ。</p><p class="kawaBs kawaBsX">さかなをとると、川のどのあたりか分かるよ。</p>' : '') + (c.mb ? '<p class="kawaBs kawaBsX">★名物が1つ流れてくるよ。' + (c.mb.clue ? '分かれ道の手がかりになるよ。' : 'とってみよう。') + '</p>' : '') + '<button class="kawaB" data-go="1">スタート</button>';
   fitBan(b);
   if (c.map) drawBanMap(c.map.r ? { r: c.map.r, wide: true } : { l: c.map.l, wide: true });
 };
@@ -29945,6 +30112,7 @@ const commit = j => {
     burst(C.boat.x, C.boat.y, ['#ffe27a', '#7fe3a8', '#fff', '#ff9db0'], reducedK() ? 6 : 22);
     setMsg('<b class="kawaMk">◯</b>' + escK(f.why));
     if (f.zk) { const fresh = zkAdd(f.zk[0], f.zk[1], f.zk[2]); if (fresh) C.newZk = (C.newZk || 0) + 1; }
+    if (f.lf) lfOk(g, f, true);
     if (f.c) SV.seen[f.c] = (SV.seen[f.c] || 0) + 1;
     S.mem.push({ f, course: C.course });
   } else {
@@ -29958,12 +30126,20 @@ const commit = j => {
   setAct();
   C.boat.vy = 0;
 };
+// 地形の予想が当たった：このすぐ先に地形ができていく。自分で当てたときは、大きいお祝いと知らせ
+const lfOk = (g, f, mine) => {
+  g.okT = C.t; g.lf = f.lf;
+  if (!mine) return;
+  if (!reducedK()) for (let i = 1; i <= 2; i++) setTimeout(() => { if (C && C.boat) burst(C.boat.x + (i === 1 ? -0.25 : 0.25) * W, C.boat.y + 0.2 * U, ['#ffe27a', '#ffb347', '#ffffff', '#8cc8ff'], 18); }, i * 180);
+  toastK('<b>' + escK(LF[f.lf].n) + 'ができた！</b>図鑑にのったよ。<br>できる所：' + escK(LF[f.lf].z), true);
+};
 // 2回外れたら、アプリが正しい流れへ舟を進める（自分で答えたのではないので、図鑑にはのせない）
 const assistGo = () => {
   const g = curG(), f = curF(), j = f.ans;
   g.res = j; g.asst = true; C.state = 'go'; C.goJ = j; C.sel = -1; C.queued = -1;
   C.goX0 = C.boat.x; C.goY0 = C.boat.y;
   markOk(j); showTip('こっちの流れだよ。<br>いっしょに進もう。'); C.tipAuto = true;
+  if (f.lf) lfOk(g, f, false);
   setMsg('<b class="kawaMk">◯</b>' + escK(f.why));
   if (f.c) SV.seen[f.c] = (SV.seen[f.c] || 0) + 1;
   S.mem.push({ f, course: C.course });
@@ -30197,7 +30373,7 @@ const reachGoal = () => {
   b.className = 'kawaBan kawaGoal'; b.hidden = false;
   const sec = last ? 0 : 4.5;
   b.innerHTML = '<p class="kawaBk">ゴール！' + (C.newZk ? '　図鑑に' + C.newZk + 'つのった' : '') + '</p><p class="kawaBt">' + (c.kind === 'mix' ? escK(c.title) : escK(c.title) + '<small>' + escK(c.yomi) + '</small>') + '</p>' +
-    (c.map ? '<canvas id="kawaBanCv"></canvas>' : '') + '<p class="kawaBs">' + escK(R ? R.fact : L ? L.x : 'ここまでの問題、よくがんばったね。') + '</p>' +
+    (c.map ? '<canvas id="kawaBanCv"></canvas>' : '') + '<p class="kawaBs">' + escK(R ? R.fact : L ? L.x : c.fact || 'ここまでの問題、よくがんばったね。') + '</p>' +
     '<button class="kawaB" data-go="1">' + (last ? 'けっかを見る' : 'つぎへ') + '</button>' + (sec ? '<div class="kawaBar2"><i style="animation-duration:' + sec + 's"></i></div>' : '');
   fitBan(b);
   if (c.map) drawBanMap(c.map.r ? { r: c.map.r, wide: true } : { l: c.map.l, wide: true });
@@ -30212,8 +30388,8 @@ const nextCourse = () => {
 
 /* ---------- 描く ---------- */
 const PAL = () => darkK()
-  ? { mount: '#2f5a33', basin: '#3b6a3a', plain: '#45733e', city: '#47524a', fan: '#55703a', sea: '#3a5a3a', shore: '#36603a', edge: '#3b6a3a', bank: '#8a7a55', water: '#2f78c4', water2: '#3f8ad6', deep: '#1d4f8a', foam: 'rgba(255,255,255,.55)', mt: '#24452a', mtS: '#9fb0a0', tree: '#1f4a28', field: '#5f8a3f', fieldL: '#76a050', house: '#c9a27a', roof: '#a8483a', bld: '#6b7480', win: '#ffe9a0', seaC: '#235f9e', sand: '#9c8a5a', rock: '#7a7f86', txt: '#18213a' }
-  : { mount: '#78b865', basin: '#a8d98d', plain: '#b8e39b', city: '#cfd8cc', fan: '#d6e8a6', sea: '#cfe5b0', shore: '#9fd38a', edge: '#a8d98d', bank: '#e2cf96', water: '#4aa3ea', water2: '#6cb8f2', deep: '#2c7fcc', foam: 'rgba(255,255,255,.7)', mt: '#5c9a4c', mtS: '#ffffff', tree: '#3f8a3a', field: '#9fd36f', fieldL: '#c2e690', house: '#f2e3c6', roof: '#d0584a', bld: '#9aa6b4', win: '#fff6c9', seaC: '#3d95e0', sand: '#f0e0a8', rock: '#8c939b', txt: '#18213a' };
+  ? { mount: '#2f5a33', basin: '#3b6a3a', plain: '#45733e', city: '#47524a', fan: '#55703a', gorge: '#2a4a2c', terr: '#46703c', sea: '#3a5a3a', shore: '#36603a', edge: '#3b6a3a', bank: '#8a7a55', water: '#2f78c4', water2: '#3f8ad6', deep: '#1d4f8a', foam: 'rgba(255,255,255,.55)', mt: '#24452a', mtS: '#9fb0a0', tree: '#1f4a28', field: '#5f8a3f', fieldL: '#76a050', house: '#c9a27a', roof: '#a8483a', bld: '#6b7480', win: '#ffe9a0', seaC: '#235f9e', sand: '#9c8a5a', rock: '#7a7f86', txt: '#18213a' }
+  : { mount: '#78b865', basin: '#a8d98d', plain: '#b8e39b', city: '#cfd8cc', fan: '#d6e8a6', gorge: '#5f9a50', terr: '#b6dc95', sea: '#cfe5b0', shore: '#9fd38a', edge: '#a8d98d', bank: '#e2cf96', water: '#4aa3ea', water2: '#6cb8f2', deep: '#2c7fcc', foam: 'rgba(255,255,255,.7)', mt: '#5c9a4c', mtS: '#ffffff', tree: '#3f8a3a', field: '#9fd36f', fieldL: '#c2e690', house: '#f2e3c6', roof: '#d0584a', bld: '#9aa6b4', win: '#fff6c9', seaC: '#3d95e0', sand: '#f0e0a8', rock: '#8c939b', txt: '#18213a' };
 const segTh = s => s.t === 'flow' ? s.th : s.t === 'src' || s.t === 'rapid' || s.t === 'dam' ? 'mount' : s.t === 'mouth' ? 'city' : s.t === 'sea' ? 'sea' : s.t === 'lake' || s.t === 'lake0' ? 'shore' : 'edge';
 const drawDeco = (P, d, sy) => {
   const x = d.x * W, s = d.s;
@@ -30232,6 +30408,78 @@ const flowLines = (pts, t, sp) => {
   if (pts.length < 2) return;
   ctx.save(); ctx.strokeStyle = PAL().foam; ctx.lineWidth = 2; ctx.setLineDash([9, 22]); ctx.lineDashOffset = -t * sp;
   for (const off of [-0.25, 0.22]) { ctx.beginPath(); pts.forEach((p, i) => { const x = p[0] + off * p[2]; i ? ctx.lineTo(x, p[1]) : ctx.moveTo(x, p[1]); }); ctx.stroke(); }
+  ctx.restore();
+};
+// 川がつくる地形（段階7）：V字谷・河岸段丘・三日月湖。gr はでき方（0〜1）
+const drawLf = (P, s, cam) => {
+  const gr = lfGr(s.g), dk = darkK();
+  if (s.lf === 'oxbow') {
+    // 曲がりくねった流れ（答える前）→ 曲がった所が切りはなされて三日月湖に（当てたあと）
+    const my = (s.y0 + s.y1) / 2, c = cxAt(my) * W, side = c < W / 2 ? 1 : -1, r = Math.min(0.13 * W, (s.y1 - s.y0) * 0.3);
+    const lx = c + side * (wAt(my) * W / 2 + r * 0.9), ly = my - cam, o = side > 0 ? Math.PI : 0, lw = Math.max(9, 0.045 * W);
+    ctx.save(); ctx.lineCap = 'round';
+    ctx.strokeStyle = P.bank; ctx.lineWidth = lw + 8; ctx.beginPath(); ctx.arc(lx, ly, r, o + 0.3 * Math.PI, o + 1.7 * Math.PI); ctx.stroke();
+    ctx.strokeStyle = P.water; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(lx, ly, r, o + 0.3 * Math.PI, o + 1.7 * Math.PI); ctx.stroke();
+    const neck = 1 - clamp(gr * 1.4, 0, 1);   // 川とつながる所が、土砂でふさがっていく
+    for (const a of [o + 0.3 * Math.PI, o + 1.7 * Math.PI]) {
+      const ex = lx + Math.cos(a) * r, ey = ly + Math.sin(a) * r;
+      ctx.strokeStyle = P.sand; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(c, ey); ctx.stroke();
+      if (neck > 0) { ctx.globalAlpha = neck; ctx.strokeStyle = P.water; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(c, ey); ctx.stroke(); ctx.globalAlpha = 1; }
+    }
+    ctx.restore();
+    if (gr >= 1) drawPlate(P, '三日月湖', lx, ly - r - 8);
+    return;
+  }
+  if (gr <= 0) return;
+  ctx.save();
+  for (let y = s.y0; y < s.y1; y += 6) {
+    const c = cxAt(y) * W, w = wAt(y) * W / 2 + 3, sy = y - cam;
+    if (s.lf === 'vgorge') {
+      // 両岸のけわしいがけ。川に近いほど深い（線がこむ）
+      const reach = 0.2 * W * gr;
+      ctx.fillStyle = dk ? '#4a4038' : '#a8916c'; ctx.fillRect(c - w - reach, sy, reach, 7); ctx.fillRect(c + w, sy, reach, 7);
+      ctx.fillStyle = dk ? 'rgba(0,0,0,.35)' : 'rgba(90,60,30,.45)';
+      for (let k = 1; k <= 4; k++) { const off = w + reach * (k * k) / 17; ctx.fillRect(c - off - 1, sy, 2, 7); ctx.fillRect(c + off - 1, sy, 2, 7); }
+    } else if (s.lf === 'terrace') {
+      // 川ぞいの階段。外ほど高い段。段と段のあいだは、がけ
+      const cols = dk ? ['#5a8650', '#4f7a44', '#456e3b'] : ['#d4ecb4', '#c3e39e', '#b1d98a'];
+      for (let k = 0; k < 3; k++) {
+        const a = clamp((gr - k / 3) * 3, 0, 1); if (a <= 0) break;
+        const o0 = w + k * 0.1 * W, bw = 0.1 * W * a;
+        ctx.fillStyle = cols[k]; ctx.fillRect(c - o0 - bw, sy, bw, 7); ctx.fillRect(c + o0, sy, bw, 7);
+        ctx.fillStyle = dk ? '#a08060' : '#8a6a40'; ctx.fillRect(c - o0 - 2, sy, 2, 7); ctx.fillRect(c + o0, sy, 2, 7);
+      }
+    }
+  }
+  ctx.restore();
+};
+// 図鑑の地形の絵（64×64）
+const drawLfIcon = (g, id) => {
+  const dk = darkK(), grn = dk ? '#3b6a3a' : '#b8e39b', brn = dk ? '#8a7350' : '#c9a774', wat = dk ? '#2f78c4' : '#4aa3ea', snd = dk ? '#9c8a5a' : '#f0e0a8';
+  g.fillStyle = id === 'vgorge' || id === 'terrace' ? (dk ? '#1d2a44' : '#e6f2ff') : grn; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = brn; g.beginPath(); g.moveTo(0, 14);
+  if (id === 'vgorge') { g.lineTo(30, 54); g.lineTo(34, 54); g.lineTo(64, 14); g.lineTo(64, 64); g.lineTo(0, 64); g.fill(); g.fillStyle = wat; g.fillRect(28, 50, 8, 5); return; }
+  if (id === 'terrace') { for (const [x, y] of [[10, 14], [10, 26], [20, 26], [20, 38], [28, 38], [28, 52], [36, 52], [36, 38], [44, 38], [44, 26], [54, 26], [54, 14], [64, 14], [64, 64], [0, 64]]) g.lineTo(x, y); g.fill(); g.fillStyle = wat; g.fillRect(29, 48, 6, 4); return; }
+  if (id === 'fan') { g.fillStyle = dk ? '#24452a' : '#5c9a4c'; g.beginPath(); g.moveTo(0, 20); g.lineTo(16, 4); g.lineTo(32, 18); g.lineTo(48, 2); g.lineTo(64, 20); g.lineTo(64, 0); g.lineTo(0, 0); g.fill(); g.fillStyle = snd; g.beginPath(); g.moveTo(32, 18); g.arc(32, 18, 42, Math.PI * 0.2, Math.PI * 0.8); g.fill(); g.strokeStyle = wat; g.lineWidth = 4; g.beginPath(); g.moveTo(32, 4); g.lineTo(32, 64); g.stroke(); return; }
+  if (id === 'oxbow') { g.strokeStyle = wat; g.lineWidth = 6; g.beginPath(); g.moveTo(20, 0); g.lineTo(20, 64); g.stroke(); g.beginPath(); g.arc(40, 32, 14, Math.PI * 1.3, Math.PI * 0.7); g.stroke(); return; }
+  if (id === 'delta') { g.fillStyle = wat; g.fillRect(0, 44, 64, 20); g.fillStyle = snd; g.beginPath(); g.moveTo(32, 18); g.lineTo(12, 50); g.lineTo(52, 50); g.fill(); g.strokeStyle = wat; g.lineWidth = 3; for (const ex of [20, 32, 44]) { g.beginPath(); g.moveTo(32, 6); g.lineTo(32, 20); g.lineTo(ex, 50); g.stroke(); } }
+};
+// 横から見た図（V字谷・河岸段丘）。地形ができると出てくる
+const drawLfCut = (P, s, cam) => {
+  const gr = lfGr(s.g); if (gr < 0.5) return;
+  const my = (s.y0 + s.y1) / 2, c = cxAt(my) * W, cw = Math.max(118, 0.36 * W), ch = 78;
+  const bx = c > W / 2 ? 6 : W - cw - 6, by = my - cam - ch / 2, dk = darkK();
+  ctx.save(); ctx.globalAlpha = clamp((gr - 0.5) * 2.5, 0, 1);
+  ctx.fillStyle = dk ? 'rgba(20,28,48,.92)' : 'rgba(255,251,233,.95)'; ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, cw, ch, 8) : ctx.rect(bx, by, cw, ch); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = dk ? '#f2ead0' : '#3b2a10'; ctx.font = '900 14px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('横から見ると', bx + cw / 2, by + 5, cw - 8);
+  const x0 = bx + 8, x1 = bx + cw - 8, gt = by + 26, gb = by + ch - 6, mx = (x0 + x1) / 2;
+  ctx.fillStyle = dk ? '#8a7350' : '#c9a774'; ctx.beginPath(); ctx.moveTo(x0, gt);
+  if (s.lf === 'vgorge') { ctx.lineTo(mx - 4, gb - 4); ctx.lineTo(mx + 4, gb - 4); ctx.lineTo(x1, gt); }
+  else { const sx = (x1 - x0) / 7, sy = (gb - 4 - gt) / 3; let x = x0, yv = gt; for (let k = 0; k < 3; k++) { x += sx; ctx.lineTo(x, yv); yv += sy; ctx.lineTo(x, yv); } ctx.lineTo(mx + sx / 2, yv); yv = gb - 4; x = mx + sx / 2; for (let k = 0; k < 3; k++) { ctx.lineTo(x, yv); yv -= sy; ctx.lineTo(x, yv); x += sx; } ctx.lineTo(x1, gt); }
+  ctx.lineTo(x1, gb); ctx.lineTo(x0, gb); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = P.water; ctx.fillRect(mx - (s.lf === 'vgorge' ? 4 : 0.07 * cw), gb - 8, s.lf === 'vgorge' ? 8 : 0.14 * cw, 5);
   ctx.restore();
 };
 const drawPlate = (P, text, x, y) => {
@@ -30304,12 +30552,26 @@ const draw = () => {
     if (s.t === 'fork' && s.g.inLake) { ctx.fillStyle = P.shore; ctx.fillRect(0, s.y0 - cam, W, s.y1 - s.y0); }
   }
   // 扇状地の広がり
-  for (const s of C.L.segs) if (s.t === 'flow' && s.th === 'fan' && s.y1 > top && s.y0 < bot) {
+  for (const s of C.L.segs) if (s.t === 'flow' && s.th === 'fan' && !s.fanCont && s.y1 > top && s.y0 < bot) {
+    const gr = s.lf ? lfGr(s.g) : 1; if (gr <= 0) continue;
     const y0 = s.y0 - cam, cx = cxAt(s.y0) * W;
-    ctx.fillStyle = darkK() ? 'rgba(200,190,120,.18)' : 'rgba(250,236,170,.75)';
-    ctx.beginPath(); ctx.moveTo(cx, y0); ctx.arc(cx, y0, s.y1 - s.y0, Math.PI * 0.18, Math.PI * 0.82); ctx.closePath(); ctx.fill();
+    if (!s.lf) {
+      ctx.fillStyle = darkK() ? 'rgba(200,190,120,.18)' : 'rgba(250,236,170,.75)';
+      ctx.beginPath(); ctx.moveTo(cx, y0); ctx.arc(cx, y0, s.y1 - s.y0, Math.PI * 0.18, Math.PI * 0.82); ctx.closePath(); ctx.fill();
+      continue;
+    }
+    // 段階7：山の出口から扇の形に土砂が広がっていく。扇の上を、川が何本にも分かれて流れる
+    const r0 = Math.min((s.y1 - s.y0) * 0.95, 0.6 * W) * gr;
+    ctx.save();
+    ctx.fillStyle = darkK() ? '#7a6c44' : '#f3e2a4'; ctx.strokeStyle = darkK() ? '#a8925a' : '#c9a75e'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx, y0); ctx.arc(cx, y0, r0, Math.PI * 0.2, Math.PI * 0.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = P.water; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (const a of [0.3, 0.4, 0.6, 0.7]) { ctx.beginPath(); ctx.moveTo(cx, y0); ctx.quadraticCurveTo(cx + Math.cos(Math.PI * a) * r0 * 0.4, y0 + Math.sin(Math.PI * a) * r0 * 0.55, cx + Math.cos(Math.PI * a) * r0 * 0.92, y0 + Math.sin(Math.PI * a) * r0 * 0.92); ctx.stroke(); }
+    ctx.restore();
+    if (gr >= 1) drawPlate(P, '扇状地', cx + (cx > W / 2 ? -0.3 : 0.3) * W, y0 + r0 * 0.55);
   }
-  for (const d of C.deco) { if (d.y < top - 40 || d.y > bot + 40) continue; drawDeco(P, d, d.y - cam); }
+  for (const s of C.L.segs) if (s.lf && s.lf !== 'fan' && s.y1 > top - 40 && s.y0 < bot + 40) drawLf(P, s, cam);
+  for (const d of C.deco) { if (d.y < top - 40 || d.y > bot + 40) continue; if (d.ls && lfGr(d.ls.g) < 0.15 + 0.8 * d.v) continue; drawDeco(P, d, d.y - cam); }
   // 海
   const seaS = C.L.seaY - cam;
   if (seaS < H + 30) {
@@ -30396,13 +30658,17 @@ const draw = () => {
   for (const r of C.rocks) { if (r.y < top || r.y > bot) continue; const rx = (cxAt(r.y) + r.o * wAt(r.y) / 2) * W; ctx.fillStyle = P.rock; ctx.beginPath(); ctx.ellipse(rx, r.y - cam, r.r, r.r * 0.75, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(rx - r.r * 0.3, r.y - cam - r.r * 0.25, r.r * 0.35, r.r * 0.2, 0, 0, Math.PI * 2); ctx.fill(); }
   // 河口（三角州）
   for (const s of C.L.segs) if (s.t === 'mouth' && s.delta && s.y1 > top && s.y0 < bot) {
-    const y0 = s.y0 + (s.y1 - s.y0) * 0.35;
+    const gr = s.dg ? lfGr(s.dg) : 1; if (gr <= 0) continue;
+    const y0 = s.y0 + (s.y1 - s.y0) * (1 - 0.65 * gr), hw = (s.dg ? 0.16 : 0.12) * gr;
     ctx.save(); ctx.fillStyle = P.sand;
-    ctx.beginPath(); ctx.moveTo(W / 2, y0 - cam); ctx.lineTo(W * 0.38, s.y1 - cam); ctx.lineTo(W * 0.62, s.y1 - cam); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(W / 2, y0 - cam); ctx.lineTo(W * (0.5 - hw), s.y1 - cam); ctx.lineTo(W * (0.5 + hw), s.y1 - cam); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = P.water; ctx.lineWidth = 6; ctx.lineCap = 'round';
-    for (const ex of [0.44, 0.5, 0.56]) { ctx.beginPath(); ctx.moveTo(W / 2, y0 - cam + 10); ctx.lineTo(W * ex, s.y1 - cam); ctx.stroke(); }
+    for (const ex of [-0.5, 0, 0.5]) { ctx.beginPath(); ctx.moveTo(W / 2, y0 - cam + 10); ctx.lineTo(W * (0.5 + ex * hw), s.y1 - cam); ctx.stroke(); }
+    if (s.dg) for (const [ox, oy] of [[-0.35, 0.72], [0.35, 0.72], [0, 0.9]]) if (gr > 0.6) { const hx = W * (0.5 + ox * hw), hy = y0 - cam + (s.y1 - y0) * oy; ctx.fillStyle = P.field; ctx.fillRect(hx - 7, hy - 4, 14, 8); }
     ctx.restore();
+    if (s.dg && gr >= 1) drawPlate(P, '三角州', 0.5 * W + (cxAt(s.y0) > 0.5 ? -0.3 : 0.3) * W, s.y0 - cam + 4);
   }
+  for (const s of C.L.segs) if ((s.lf === 'vgorge' || s.lf === 'terrace') && s.y1 > top && s.y0 < bot) drawLfCut(P, s, cam);
   // 札
   for (const p of C.plates) { if (p.y < top || p.y > bot + 30) continue; drawPlate(P, p.text, p.side ? 0.82 * W : 0.18 * W, p.y - cam); }
   if (s0.t === 'lake0' && s0.y1 > top) drawPlate(P, s0.name, 0.5 * W, s0.cy - s0.ry - cam + 6);
@@ -30467,10 +30733,10 @@ const stopLoop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
 /* ---------- 段のはじまりと終わり ---------- */
 const startRun = no => {
   closeSheet();
-  S = { no, courses: buildStage(no, Math.random, { recent: SV.recent, seen: SV.seen }), ci: 0, el: 0, misses: 0, hints: 0, combo: 0, maxCombo: 0, fish: 0, mem: [], sp: {}, newSp: 0, mbGot: [] };
+  S = { no, courses: buildStage(no, Math.random, { recent: SV.recent, seen: SV.seen, known: Object.keys(SV.zk).filter(k => k.indexOf('r:') === 0).map(k => k.slice(2)) }), ci: 0, el: 0, misses: 0, hints: 0, combo: 0, maxCombo: 0, fish: 0, mem: [], sp: {}, newSp: 0, mbGot: [] };
   $k('kawaDan').textContent = '段階' + no;
   setFish(false); showCombo();
-  for (const c of S.courses) if (c.kind !== 'mix') SV.recent = SV.recent.filter(x => x !== c.id).concat([c.id]).slice(-8);
+  for (const c of S.courses) if (c.kind === 'river' || c.kind === 'lake') SV.recent = SV.recent.filter(x => x !== c.id).concat([c.id]).slice(-8);
   fitInfo();
   startCourse(0);
 };
@@ -30493,7 +30759,7 @@ const finishRun = () => {
   const sec = Math.round(S.el * 10) / 10;
   const firstClear = !b;
   SV.best[k] = { s: Math.max(stars, b ? b.s : 0), sec: b && b.sec ? Math.min(b.sec, sec) : sec, n: (b ? b.n : 0) + 1 };
-  const opened = S.no < 5 && SV.open < S.no + 1;
+  const opened = S.no < STAGES.length && SV.open < S.no + 1;
   if (opened) SV.open = S.no + 1;
   SV.fish += S.fish;
   saveK();
@@ -30505,7 +30771,7 @@ const finishRun = () => {
     '<div class="kawaStars" aria-label="ほし' + stars + 'つ">' + '★'.repeat(stars) + '<span>' + '★'.repeat(3 - stars) + '</span></div>' +
     '<div class="kawaRes"><div><small>まちがい</small><b>' + S.misses + '</b></div><div><small>ヒント</small><b>' + S.hints + '</b></div><div><small>れんぞく</small><b>' + S.maxCombo + '</b></div><div><small>さかな</small><b>' + spN() + '種</b></div></div>' + resFish() +
     '<p class="kawaZh">おぼえること</p><ul class="kawaMem">' + S.courses.map(c => '<li>' + memLine(c) + '</li>').join('') + '</ul>' +
-    '<div class="kawaRow">' + (S.no < 5 && SV.open > S.no ? '<button class="kawaB" data-act="next">つぎの段階へ</button>' : '') + '<button class="kawaB' + (S.no < 5 && SV.open > S.no ? ' kawaG' : '') + '" data-act="again">もう1回</button></div>' +
+    '<div class="kawaRow">' + (S.no < STAGES.length && SV.open > S.no ? '<button class="kawaB" data-act="next">つぎの段階へ</button>' : '') + '<button class="kawaB' + (S.no < STAGES.length && SV.open > S.no ? ' kawaG' : '') + '" data-act="again">もう1回</button></div>' +
     '<div class="kawaRow"><button class="kawaB kawaG" data-act="menu">段階をえらぶ</button><button class="kawaB kawaG" data-act="zukan">図鑑</button></div>';
   setQ('おしまい', '段階' + S.no + 'をクリアしたよ');
   setMsg('');
@@ -30531,14 +30797,14 @@ const showMenu = () => {
     (running ? '<div class="kawaRow" style="margin:0 0 10px"><button class="kawaB" data-act="resume">つづける</button></div>' : '') +
     STAGES.map(s => {
       const b = SV.best[String(s.no)], lock = s.no > SV.open;
-      return '<button type="button" class="kawaSt' + (lock ? ' kawaLock' : '') + (s.no === go && !running ? ' kawaStGo' : '') + '" data-stage="' + s.no + '"' + (lock ? ' disabled' : '') + '><i>' + s.no + '</i><span><b>' + escK(s.name) + '</b>' + (lock ? (s.no === SV.open + 1 ? '<small>前の段階をクリアするとひらくよ</small>' : '') : '<small>' + escK(s.sub) + '</small>') + '</span>' + (b ? '<em>' + '★'.repeat(b.s) + '</em>' : '') + '</button>';
+      return '<button type="button" class="kawaSt' + (lock ? ' kawaLock' : '') + (s.no === go && !running ? ' kawaStGo' : '') + '" data-stage="' + s.no + '"' + (lock ? ' disabled' : '') + '><i>' + s.no + '</i><span><b>' + escK(s.name) + (s.nw && !lock && !b ? '<span class="kawaNw">新しい</span>' : '') + '</b>' + (lock ? (s.no === SV.open + 1 ? '<small>前の段階をクリアするとひらくよ</small>' : '') : '<small>' + escK(s.sub) + '</small>') + '</span>' + (b ? '<em>' + '★'.repeat(b.s) + '</em>' : '') + '</button>';
     }).join('') +
     '<div class="kawaRow"><button class="kawaB kawaG" data-act="zukan">図鑑</button><button class="kawaB kawaG" data-act="how">あそびかた</button></div>';
 };
 const showHow = () => {
   const sh = $k('kawaSh'); sh.hidden = false; menuOpenK = true;
   sh.scrollTop = 0;
-  sh.innerHTML = '<h3>あそびかた</h3><ol class="kawaHow"><li>ねこの舟で、山から海まで川を下るよ。指で舟を左右に動かして、さかなをとろう。</li><li>上流・中流・下流・河口で、すむさかながちがうよ。とったさかなで、川のどこにいるかが分かるよ。新しい種類は、さかな図鑑にのるよ。</li><li>★のついた名物が流れてきたら、とろう。その川や湖の名物は、分かれ道の手がかりになるよ。</li><li>分かれ道では、上の問いの答えの立て札をタップ。その流れが光って、舟が入口で待つよ。</li><li>もう一度タップするか「この流れへ！」で進むよ。ほかの札をタップすれば、えらび直せるよ。</li><li>ちがう流れに入ると、流された先を地図で見て、すぐもどるよ。光っている流れが答え。</li><li>こまったら「ヒント」。押すたびに、少しずつ助けるよ。</li><li>海まで下れば、つぎの段階がひらくよ。まちがい0回・ヒントなしで★3。</li><li>正しく答えたことは、図鑑にのるよ。</li></ol>' +
+  sh.innerHTML = '<h3>あそびかた</h3><ol class="kawaHow"><li>ねこの舟で、山から海まで川を下るよ。指で舟を左右に動かして、さかなをとろう。</li><li>上流・中流・下流・河口で、すむさかながちがうよ。とったさかなで、川のどこにいるかが分かるよ。新しい種類は、さかな図鑑にのるよ。</li><li>★のついた名物が流れてきたら、とろう。その川や湖の名物は、分かれ道の手がかりになるよ。</li><li>分かれ道では、上の問いの答えの立て札をタップ。その流れが光って、舟が入口で待つよ。</li><li>もう一度タップするか「この流れへ！」で進むよ。ほかの札をタップすれば、えらび直せるよ。</li><li>ちがう流れに入ると、流された先を地図で見て、すぐもどるよ。光っている流れが答え。</li><li>こまったら「ヒント」。押すたびに、少しずつ助けるよ。</li><li>海まで下れば、つぎの段階がひらくよ。まちがい0回・ヒントなしで★3。</li><li>正しく答えたことは、図鑑にのるよ。</li><li>段階6は、入試によく出る新しい川。一度下った新しい川は、段階1〜3にもまざるよ。</li><li>段階7は、この先にできる地形を予想して流れをえらぶよ。当たると、目の前に地形ができて図鑑にのるよ。</li></ol>' +
     '<p class="kawaNote">地図の海岸線は、Natural Earth（パブリックドメイン）をもとにした概略図。川の道すじと湖の位置も概略です。</p>' +
     '<div class="kawaRow"><button class="kawaB" data-act="menu">もどる</button></div>';
 };
@@ -30556,7 +30822,7 @@ const showZukan = () => {
     if (R.city) rows.push('河口：' + (has('c') ? q(R.city) : no));
     if (R.sea) rows.push('海：' + (has('s') ? q(R.sea) : no));
     const any = (SV.zk['r:' + id] || []).length > 0; if (any) nr++;
-    return '<div class="kawaZc' + (any ? '' : ' kawaNo2') + '"><canvas data-zr="' + id + '"></canvas><div><b>' + escK(R.n) + '<small>' + escK(R.y) + '</small></b><p>' + rows.join('<br>') + '</p></div></div>';
+    return '<div class="kawaZc' + (any ? '' : ' kawaNo2') + '"><canvas data-zr="' + id + '"></canvas><div><b>' + escK(R.n) + '<small>' + escK(R.y) + '</small>' + (R.nw ? '<span class="kawaNw">新しい川</span>' : '') + '</b><p>' + rows.join('<br>') + '</p></div></div>';
   }).join('');
   const lc = LKEYS.map(id => {
     const L = LAK[id], has = k => zkHas('l', id, k), rows = [L.nopref ? 'ダム：' + (has('d') ? q(L.dam) : no) : '県：' + (has('p') ? q(L.p.join('・')) : no)];
@@ -30571,16 +30837,24 @@ const showZukan = () => {
     const F = SAKANA[k], got = !!SV.sk[k];
     return '<div class="kawaZc kawaZf' + (got ? '' : ' kawaNo2') + '"><canvas data-zf="' + (got ? k : '') + '"></canvas><div><b>' + (got ? escK(F.n) + '<small>' + escK(F.z) + '</small>' : '？<small>' + escK(F.z) + '</small>') + '</b><p>' + (got ? escK(F.s) : 'まだとっていないよ。') + '</p></div></div>';
   }).join('');
+  const gk = Object.keys(LF); let ng = 0;
+  const gc = gk.map(id => {
+    const G = LF[id], has = k => zkHas('g', id, k), any = (SV.zk['g:' + id] || []).length > 0; if (any) ng++;
+    const rows = ['できる所：' + (has('a') || has('z') ? q(G.z) : no)];
+    if (id === 'fan' || id === 'delta') rows.push('使われ方：' + (has('u') ? q(id === 'fan' ? '果樹園' : '水田や市街地') : no));
+    return '<div class="kawaZc kawaZg' + (any ? '' : ' kawaNo2') + '"><canvas data-zg="' + id + '"></canvas><div><b>' + (any ? escK(G.n) + '<small>' + escK(G.y) + '</small>' : '？') + '</b><p>' + rows.join('<br>') + (any ? '<br>' + escK(G.s) : '') + '</p></div></div>';
+  }).join('');
   const mk = Object.keys(MEIBUTSU), nm = mk.filter(k => SV.mb[k]).length;
   const mc = mk.map(k => {
     const M = MEIBUTSU[k], got = !!SV.mb[k];
     return '<div class="kawaZc kawaZm' + (got ? '' : ' kawaNo2') + '"><i aria-hidden="true">★</i><div><b>' + (got ? escK(M.n) : '？') + '<small>' + escK(M.at) + '</small></b><p>' + (got ? escK(M.s) : 'まだとっていないよ。') + '</p></div></div>';
   }).join('');
   sh.scrollTop = 0;
-  sh.innerHTML = '<h3>図鑑</h3><p class="kawaSub">分かれ道で正しく答えると、ここにのるよ。川' + nr + '／' + RKEYS.length + '・湖' + nl + '／' + LKEYS.length + '・さかな' + nf + '／' + fk.length + '・名物' + nm + '／' + mk.length + '</p>' +
+  sh.innerHTML = '<h3>図鑑</h3><p class="kawaSub">分かれ道で正しく答えると、ここにのるよ。川' + nr + '／' + RKEYS.length + '・湖' + nl + '／' + LKEYS.length + '・さかな' + nf + '／' + fk.length + '・名物' + nm + '／' + mk.length + '・地形' + ng + '／' + gk.length + '</p>' +
     '<p class="kawaZh">川</p><div class="kawaZk">' + rc + '</div><p class="kawaZh">湖</p><div class="kawaZk">' + lc + '</div>' +
     '<p class="kawaZh">さかな</p><p class="kawaZn">川の場所ごとに、よく見られるさかなの例だよ。</p><div class="kawaZk">' + fc + '</div>' +
     '<p class="kawaZh">名物</p><div class="kawaZk">' + mc + '</div>' +
+    '<p class="kawaZh">地形</p><p class="kawaZn">段階7で、地形ができる所を当てると、ここにのるよ。</p><div class="kawaZk">' + gc + '</div>' +
     '<p class="kawaNote">地図は概略です（海岸線：Natural Earth）。</p><div class="kawaRow"><button class="kawaB" data-act="menu">もどる</button></div>';
   requestAnimationFrame(() => {
     for (const c of sh.querySelectorAll('canvas[data-zf]')) {
@@ -30588,6 +30862,10 @@ const showZukan = () => {
       const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
       if (c.dataset.zf) { g.translate(30, 20); g.scale(-1, 1); drawFishK(g, c.dataset.zf, 2.2); }
       else { g.fillStyle = 'rgba(128,128,128,.35)'; g.beginPath(); g.ellipse(30, 20, 22, 12, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(48, 20); g.lineTo(62, 9); g.lineTo(62, 31); g.fill(); }
+    }
+    for (const c of sh.querySelectorAll('canvas[data-zg]')) {
+      const d = Math.min(2, window.devicePixelRatio || 1); c.width = 64 * d; c.height = 64 * d;
+      const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); drawLfIcon(g, c.dataset.zg);
     }
     for (const c of sh.querySelectorAll('canvas[data-zr],canvas[data-zl]')) {
       const d = Math.min(2, window.devicePixelRatio || 1); c.width = 64 * d; c.height = 64 * d;
@@ -30607,7 +30885,7 @@ const onSheet = e => {
   else if (act === 'zukan') showZukan();
   else if (act === 'how') showHow();
   else if (act === 'again') startRun(S ? S.no : 1);
-  else if (act === 'next') startRun(Math.min(5, (S ? S.no : 0) + 1));
+  else if (act === 'next') startRun(Math.min(STAGES.length, (S ? S.no : 0) + 1));
 };
 
 /* ---------- 開く・閉じる ---------- */
@@ -30642,7 +30920,7 @@ const clearedK = () => {
   if (raw == null) return [];
   const o = JSON.parse(raw);
   const best = o && typeof o === 'object' && o.best && typeof o.best === 'object' ? o.best : {};
-  return ['1', '2', '3', '4', '5'].filter(k => { const b = best[k]; return !!b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3; });
+  return STAGES.map(st => String(st.no)).filter(k => { const b = best[k]; return !!b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3; });
 };
 (window.NekoPlay = window.NekoPlay || []).push({ id: 'kawa', title: 'ねこの川くだり', sub: '日本の川と湖', icon: '🛶', open: () => openK(), cleared: clearedK });
 if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
