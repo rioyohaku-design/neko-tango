@@ -4671,6 +4671,167 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .newtonNw{white-space:nowrap;display:inline-block}
 .newtonZt{background:#fff6d8;color:#3a2a00;border-radius:12px;padding:6px 10px;min-height:2.9em}
 </style>
+<style id="shitsudoCss">
+/* ---------- ねこの肉球まど：自分の全画面の層（ids・classes・keyframes は "shitsudo" で始まる） ---------- */
+.shitsudoV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:keep-all;overflow-wrap:break-word;line-break:strict;overflow:hidden}
+.shitsudoV[hidden]{display:none!important}
+.shitsudoIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.shitsudoBar{display:flex;align-items:center;gap:8px;min-height:48px}
+.shitsudoIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
+.shitsudoIc svg{width:24px;height:24px}
+.shitsudoTitle{flex:1;font-weight:900;font-size:20px;white-space:nowrap;overflow:hidden}
+.shitsudoLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none;white-space:nowrap}
+.shitsudoLv svg{width:14px;height:14px}
+.shitsudoLv:active,.shitsudoB:active{transform:translateY(2px)}
+.shitsudoStat{position:relative;display:flex;align-items:center;gap:8px;min-height:36px;margin:2px 0 6px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden}
+.shitsudoSA{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.shitsudoGs{display:flex;align-items:center;flex:none}
+.shitsudoGs:empty{display:none}
+.shitsudoG{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-9px;background:#ccd;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.shitsudoG.on{width:34px;height:34px;margin:0 3px 0 0;border-color:#ffcf3f;box-shadow:0 0 0 2px rgba(255,207,63,.45)}
+.shitsudoG.on+.shitsudoG{margin-left:0}
+.shitsudoSay{position:absolute;left:42px;top:50%;transform:translateY(-50%);z-index:2;max-width:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;background:#fffbe6;color:#6b3a00;border:2px solid #e0b84a;border-radius:12px;padding:1px 10px;font-size:16px;font-weight:900;line-height:1.35}
+.shitsudoSay.on{background:#fff0f6;border-color:#ff6b8b;color:#9c1f45}
+.shitsudoStat .shitsudoSay[hidden]{display:none}
+.shitsudoStat span[hidden]{display:none}
+.shitsudoStat .shitsudoCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px}
+.shitsudoStat .shitsudoCb.pop,.shitsudoPw.pop{animation:shitsudoPop .3s cubic-bezier(.2,.9,.3,1.4)}
+.shitsudoPw{transform-origin:100% 50%;margin-left:auto;display:flex;align-items:center;gap:4px;flex:none;background:rgba(255,255,255,.14);border-radius:14px;padding:1px 10px 1px 6px}
+.shitsudoPw svg{width:20px;height:20px}
+@keyframes shitsudoPop{from{transform:scale(1.45)}to{transform:none}}
+.shitsudoAsk{position:relative;line-break:strict;flex:none;margin:0 0 8px;padding:7px 12px 6px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 rgba(10,18,54,.25)}
+.shitsudoAsk[hidden]{display:none!important}
+.shitsudoProb{margin:0;font-weight:700;font-size:16px;line-height:1.45;color:var(--sub);word-break:normal;text-wrap:pretty}
+.shitsudoProb b{display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:7px;padding:0 6px;margin-right:6px;line-height:1.35;font-weight:900}
+.shitsudoQ{margin:2px 0 0;font-weight:900;font-size:20px;line-height:1.38;word-break:normal;text-wrap:pretty}
+.shitsudoAns{display:flex;align-items:center;gap:6px;min-height:36px;margin:4px 0 0;font-weight:900;font-size:18px;line-height:1.4}
+.shitsudoAns[hidden]{display:none!important}
+.shitsudoAns.shake{animation:shitsudoShake .32s}
+.shitsudoAnsT{flex:0 1 auto;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.shitsudoKv{display:inline-block;min-width:2.6em;margin:0 2px;text-align:center;color:var(--ink);font-size:20px;line-height:1.2;border-bottom:2px solid currentColor}
+.shitsudoKv.ok{color:#12804d}
+.shitsudoKc{margin-left:8px;font:inherit;font-size:16px;font-weight:900;color:var(--sub);background:transparent;border:2px solid currentColor;border-radius:10px;padding:0 10px;line-height:1.35;cursor:pointer}
+.shitsudoKc:disabled{opacity:.35;cursor:default}
+.shitsudoHb{flex:none;margin-left:auto;min-height:36px;padding:2px 10px;border-radius:12px;background:transparent;color:#1d3cb4;box-shadow:inset 0 0 0 2px #b9c8f2;font:inherit;font-size:16px;font-weight:900;white-space:nowrap}
+.shitsudoHb:disabled{opacity:.4}
+/* 式の札をおくます */
+.shitsudoSls{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center}
+.shitsudoSl{display:inline-grid;place-items:center;min-width:1.9em;height:32px;padding:0 4px;border-radius:8px;border:2px dashed #9fb3d6;color:#9fb3d6;font-size:18px;font-weight:900;line-height:1}
+.shitsudoSl.op{min-width:1.4em}
+.shitsudoSl.on{border-style:solid;border-color:#1d3cb4;color:var(--ink);background:#eef3ff}
+/* 計算スペースのボタン（本体の NekoMemo のボタン。字の大きさは本体のまま。小さい説明の字は出さない） */
+#shitsudoView .shitsudoAns .nmemo-btn{flex:none;min-width:0;min-height:36px;margin-left:0;padding:2px 10px;border-radius:12px;background:#fff;color:#1d3cb4;box-shadow:inset 0 0 0 2px #b9c8f2}
+#shitsudoView .shitsudoAns .nmemo-btn[aria-pressed=true]{background:#1d3cb4;color:#fff;box-shadow:none}
+#shitsudoView .shitsudoAns .nmemo-btn small{display:none}
+#shitsudoView .shitsudoAns .nmemo-btn[hidden]{display:none}
+#shitsudoView .shitsudoAns.nmemo-row>:first-child{margin-left:0}
+#shitsudoView .shitsudoAns.nmemo-row>.shitsudoHb{margin-left:auto}
+#shitsudoView .nmemo-cv{--nmemo-ink:#1f4fd8}
+#shitsudoView .nmemo-card.nmemo-on{outline-color:rgba(31,79,216,.45)}
+#shitsudoView .nmemo-cv.nmemo-off{opacity:.3}
+.shitsudoMsg{margin:4px 0 0;font-weight:700;font-size:16px;line-height:1.45;min-height:2.9em;word-break:normal;text-wrap:pretty;color:var(--sub)}
+.shitsudoMsg .ok{color:#12804d;font-weight:900}
+.shitsudoMsg .no{color:var(--red);font-weight:900}
+.shitsudoMsg .hint{color:#1d3cb4;font-weight:900}
+.shitsudoMsg .shitsudoName{display:block;margin-top:2px;padding:2px 8px;border-radius:8px;background:#fff4c2;color:#6b3a00;font-weight:900}
+@keyframes shitsudoShake{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.shitsudoStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:#e3f1ff}
+.shitsudoStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.shitsudoDockW{position:relative;flex:none}
+.shitsudoDock.shitsudoKeepH{align-items:center}
+.shitsudoDock{display:flex;gap:8px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+#shitsudoView .shitsudoDock.nmemo-tucked:not([hidden]){display:flex!important;visibility:hidden}
+.shitsudoMemoDock{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;padding:10px 0 0}
+.shitsudoMemoDock[hidden]{display:none!important}
+.shitsudoDock:empty::before{content:"";flex:1;min-height:58px}
+.shitsudoB{flex:1;min-width:0;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1.2;padding:0 6px;transition:transform .08s;white-space:nowrap;touch-action:none}
+.shitsudoB.go{background:#ffcf3f;color:#5a3a00;box-shadow:0 4px 0 #b37a00;font-weight:900;font-size:20px;flex:1.4}
+.shitsudoB.tool{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900;flex:1.5}
+.shitsudoB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
+.shitsudoB.sm{flex:1;font-size:17px}
+.shitsudoB:disabled{opacity:.45}
+/* 数のキー：1〜5と小数点／6〜0と「こたえる」 */
+.shitsudoKp{flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 84px;gap:6px}
+.shitsudoKp .shitsudoB{min-height:46px;padding:0;border-radius:14px;flex:none}
+.shitsudoKp .kpN{font-size:22px;font-weight:900}
+.shitsudoKp .kpOk{font-size:17px}
+/* 式の札：数の札の列／記号の札と「できた」 */
+.shitsudoCards{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.shitsudoCr{display:flex;gap:6px}
+.shitsudoCr .shitsudoB{min-height:46px;border-radius:14px;padding:0 4px}
+.shitsudoCr .kcN{font-size:20px;font-weight:900;background:#fff;color:#1d3cb4;border:0;box-shadow:0 3px 0 var(--deep)}
+.shitsudoCr .kcO{font-size:24px;font-weight:900}
+.shitsudoCr .kcOk{flex:1.6;font-size:18px}
+/* えらぶ */
+.shitsudoPicks{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.shitsudoPicks .shitsudoB{flex:none;min-height:48px;white-space:normal;text-align:center;font-size:18px;line-height:1.3;padding:4px 10px}
+.shitsudoPicks .shitsudoB.no{text-decoration:line-through;opacity:.4}
+.shitsudoPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
+.shitsudoPanel[hidden]{display:none!important}
+.shitsudoCard{line-break:strict;word-break:normal;position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:shitsudoIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes shitsudoIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.shitsudoCard h3{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.35;color:var(--ink)}
+.shitsudoCard h3 span{display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:16px;vertical-align:1px}
+.shitsudoCard p{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55}
+.shitsudoGoalP b{display:inline-block;background:#5fd39a;color:#0b3b22;border-radius:7px;padding:0 6px;margin-right:6px;line-height:1.35}
+.shitsudoNoteP,.shitsudoNote{color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
+.shitsudoNote{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55}
+.shitsudoStars{display:inline-flex;gap:1px;vertical-align:-3px}
+.shitsudoStars svg{width:20px;height:20px}
+.shitsudoTop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.shitsudoRes{text-align:center}
+.shitsudoRes h3{font-size:24px;color:var(--red);margin-bottom:2px}
+.shitsudoRes .shitsudoStars svg{width:30px;height:30px}
+.shitsudoRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:16px}
+.shitsudoRow span{white-space:nowrap}
+.shitsudoNew,.shitsudoOpen{display:inline-block;background:#ffe27a;color:#5a3a00;font-size:16px;font-weight:900;border-radius:8px;padding:1px 8px;margin:2px 0 4px}
+.shitsudoOpen{display:block;background:#d8f5e6;color:#0b3b22;margin:8px 0 0}
+.shitsudoMemo{text-align:left;background:var(--rule);border-radius:12px;padding:8px 10px;margin:0 0 6px}
+.shitsudoMemo b{display:block;font-size:16px;font-weight:900;color:var(--red)}
+.shitsudoMemo span{display:block;font-weight:700;font-size:16px;line-height:1.55}
+.shitsudoTtl{margin:8px 0 0;font-weight:900;font-size:16px;line-height:1.45}
+.shitsudoTtl b{display:block;color:var(--red);font-size:17px}
+.shitsudoTtl span{display:block;color:var(--sub)}
+.shitsudoNw{font-style:normal;white-space:nowrap}
+.shitsudoSh{position:fixed;inset:0;z-index:6;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
+.shitsudoSh[hidden]{display:none!important}
+.shitsudoShIn{line-break:strict;word-break:normal;background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.shitsudoShIn h3{margin:0 0 10px;font-size:20px;font-weight:900}
+.shitsudoSt{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:0 0 8px;border-radius:14px;background:var(--rule);color:var(--ink);padding:6px 12px;text-align:left;font-weight:900;font-size:16px;line-height:1.3}
+.shitsudoSt.on{outline:3px solid var(--red);outline-offset:-3px}
+.shitsudoSt:disabled{opacity:.55}
+.shitsudoStN{flex:none;background:var(--btn);color:#fff;border-radius:10px;padding:2px 8px;font-size:16px}
+.shitsudoStT{flex:1;min-width:0}
+.shitsudoSt .shitsudoStars svg{width:18px;height:18px}
+.shitsudoLk{flex:none;width:22px;height:22px;color:var(--sub)}
+.shitsudoLk svg{width:22px;height:22px}
+.shitsudoShNote{margin:4px 0 10px;font-weight:900;font-size:16px;color:var(--sub);line-height:1.5}
+.shitsudoShIn .shitsudoB{width:100%;flex:none;margin:0 0 8px}
+.shitsudoShIn .shitsudoB.ghost{border-color:var(--sub);color:var(--ink)}
+.shitsudoShIn .shitsudoB.tool{box-shadow:inset 0 0 0 2px #b9c8f2,0 3px 0 rgba(10,18,54,.2)}
+/* 肉球図鑑 */
+.shitsudoZk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.shitsudoZc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:14px;background:var(--rule);text-align:center;font-weight:900;font-size:16px;line-height:1.3}
+.shitsudoZc img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.shitsudoZc small{font-size:16px;font-weight:700;color:var(--sub)}
+.shitsudoZc.lk{opacity:.75}
+.shitsudoZq{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(127,140,170,.25);font-size:30px;color:var(--sub)}
+.shitsudoPawI{display:block}
+@media (prefers-color-scheme:dark){.shitsudoKv.ok{color:#7be3a8}.shitsudoStN{background:#fff;color:#101b4d}.shitsudoMsg .ok{color:#7be3a8}.shitsudoMsg .hint{color:#a9bcff}.shitsudoOpen{background:#1f4d36;color:#d8f5e6}.shitsudoHb{color:#a9bcff;box-shadow:inset 0 0 0 2px #5a6aa8}.shitsudoSl{border-color:#5a6aa8;color:#7f8fc8}.shitsudoSl.on{border-color:#a9bcff;background:#2b3558;color:#fff}.shitsudoMsg .shitsudoName{background:#4d3c10;color:#ffe9a8}}
+@media (prefers-reduced-motion:reduce){.shitsudoCard{animation:none}.shitsudoAns.shake{animation:none}.shitsudoStat .shitsudoCb.pop,.shitsudoPw.pop{animation:none}}
+@media (max-width:359px){.shitsudoKv{min-width:2.1em}.shitsudoKc{margin-left:5px;padding:0 7px}.shitsudoAns{gap:4px}.shitsudoHb{padding:2px 7px}#shitsudoView .shitsudoAns .nmemo-btn{padding:2px 8px}.shitsudoRes h3{font-size:21px}.shitsudoRes .shitsudoStars svg{width:26px;height:26px}.shitsudoCard{padding:12px 12px 10px}.shitsudoBar{gap:6px}.shitsudoTitle{font-size:17px}.shitsudoLv{padding:0 8px;gap:2px}.shitsudoLv svg{width:12px;height:12px}.shitsudoStat{gap:6px}.shitsudoB{font-size:17px}.shitsudoB.go{font-size:18px}.shitsudoDock{gap:6px}.shitsudoAsk{padding:6px 10px 5px}.shitsudoQ{font-size:19px}.shitsudoKp{grid-template-columns:repeat(5,minmax(0,1fr)) 76px;gap:5px}.shitsudoDock .shitsudoB{padding:0 4px}.shitsudoB.tool{flex:1.2}.shitsudoB.sm{font-size:16px}.shitsudoCr{gap:5px}.shitsudoCr .kcN{font-size:18px}.shitsudoSl{min-width:1.7em;font-size:17px;padding:0 3px}}
+@media (max-height:620px){.shitsudoDock{padding-top:8px}.shitsudoAsk{margin-bottom:6px}.shitsudoKp .shitsudoB,.shitsudoCr .shitsudoB{min-height:42px}.shitsudoPicks .shitsudoB{min-height:44px}.shitsudoMsg{min-height:1.45em}.shitsudoRes h3{margin-bottom:0}.shitsudoRes .shitsudoStars svg{width:24px;height:24px}.shitsudoRow{margin:2px 0 4px}.shitsudoMemo{padding:6px 9px;margin-bottom:0}.shitsudoNew{margin:0 0 2px}.shitsudoTtl{margin-top:4px}.shitsudoOpen{margin-top:4px}}
+@media (max-height:520px){.shitsudoV{padding-top:max(6px,env(safe-area-inset-top))}.shitsudoBar{min-height:40px}.shitsudoIc{width:38px;height:38px}.shitsudoLv{min-height:38px}.shitsudoStat{min-height:30px;margin:0 0 4px}.shitsudoG.on{width:28px;height:28px}.shitsudoG{width:20px;height:20px}.shitsudoSay{left:36px}.shitsudoAsk{padding:4px 10px 3px;margin-bottom:5px}.shitsudoQ{font-size:18px;line-height:1.3}.shitsudoProb{line-height:1.35}.shitsudoAns{min-height:32px;margin-top:2px}#shitsudoView .shitsudoAns .nmemo-btn,.shitsudoHb{min-height:32px}.shitsudoSl{height:28px}.shitsudoMsg{margin-top:1px;line-height:1.35;min-height:1.35em}.shitsudoDock{padding-top:6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.shitsudoMemoDock{padding-top:6px}.shitsudoKp,.shitsudoCards{gap:5px}.shitsudoCr{gap:5px}.shitsudoKp .shitsudoB,.shitsudoCr .shitsudoB{min-height:40px}.shitsudoPicks{gap:5px}.shitsudoPicks .shitsudoB{min-height:42px;font-size:17px}.shitsudoB{min-height:50px}.shitsudoCard{padding:10px 12px 8px}.shitsudoCard h3{margin-bottom:2px}.shitsudoMemo span{line-height:1.4}.shitsudoTtl{margin-top:2px;line-height:1.35}.shitsudoRow{gap:0 10px}}
+@media (max-width:359px) and (max-height:620px){.shitsudoTtl span{display:none}}
+.shitsudoPicks.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.shitsudoPicks.two .shitsudoB.sm{min-height:48px;font-size:17px}
+.shitsudoAsk{display:flow-root}
+.shitsudoAns.pk{float:right;min-height:0;margin:4px 0 0 8px}
+@media (max-height:620px){.shitsudoPicks.two .shitsudoB.sm{min-height:44px}}
+@media (max-height:520px){.shitsudoPicks.two{gap:5px}.shitsudoPicks.two .shitsudoB.sm{min-height:42px}}
+.shitsudoAns.nm{flex-wrap:wrap}
+@media (max-width:359px){#shitsudoView .shitsudoAns.hu .nmemo-btn b{font-size:0;gap:0}#shitsudoView .shitsudoAns.hu .nmemo-btn{padding:2px 9px}}
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -10950,6 +11111,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 71, d: '12/13', t: '算数カード：割合と比もひとつずつ', s: '算数カードの「割合と比」も、ひとつずつ考えて解けるようになったよ。数の札と＋−×÷で式を自分で作ってから、答えを選ぼう。きょうの算数にも出てくるよ。' },
   { id: 72, d: '12/13', t: '心臓ドクドク：全身めぐりと計算', s: '心臓ドクドクに段階6〜9がふえたよ。○◆■のつぶで、酸素や養分がいちばん多い血管を見つけよう。記号で答える入試の形、血液の量の計算（メモに書けるよ）、さいごは力だめし。' },
   { id: 73, d: '12/13', t: 'あそぶに「しゅるしゅる行列」', s: 'あそぶに新しいゲームが入ったよ。お祭りの入場口の窓口をあけて、どんどんふえる行列を、ぴったりの時間でからっぽにしよう。線分図まで5段階。' },
+  { id: 74, d: '12/13', t: 'あそぶに「ねこの肉球まど」', s: 'あそぶに湿度のゲームがふえたよ。温度計を動かすと、空気に入る水蒸気の入れ物が大きくなったり小さくなったりするよ。猫のお客さんの注文どおりに水蒸気を入れて、あと何g入るか、何％満ちているかを当てよう。ぴったりだと、猫がまどに肉球をぺたっ。いまは4段階まで。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -48138,6 +48300,1669 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   };
 }
 renderMute();
+}
+</script>
+<script id="shitsudoJs">
+{
+/* ---------- ねこの肉球まど（第1便・2026-12-13）：温度で大きさが変わる入れ物（空気1m³に入る水蒸気の限度）に、猫のお客さんの注文どおり水蒸気を入れるゲーム ----------
+   印：shitsudo-1（二度当てを見分ける）。段階1〜4：つぶを数える → 入れ物の大きさ（表を読む）→ あと何g入る？ → 満ちぐあいは何％？
+   計算の段は答える前に式を見せない（式は子どもが札で組み立てる）。数を入れる段には本体の計算スペース（window.NekoMemo）を付ける。
+   自分の全画面の層（ids・classes は "shitsudo" で始まる）。記録は tangocho-shitsudo-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
+   ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
+/* ---------- ねこの肉球まど：中身（段階・回・問い・ヒント・わなの数・式の札の判定）。画面はさわらない（node でも試せる） ----------
+   数は「十分の一g」の整数で持って計算する（小数のずれを出さない）。答えは g なら小数第1位まで、％は整数、温度は整数。
+   飽和水蒸気量の表：5℃ごと（0℃4.8〜35℃39.6）は理科の教科書の表と照らした。1℃ごとの値は式（マグヌスの式）で確かめた。 */
+const SD = (() => {
+const MINUS = '−', TIMES = '×', DIV = '÷', PLUS = '＋', EQ = '＝';
+// 1m³の空気に入る水蒸気の限度（g）。0℃〜35℃
+const TBL = [4.8, 5.2, 5.6, 5.9, 6.4, 6.8, 7.3, 7.8, 8.3, 8.8, 9.4, 10.0, 10.7, 11.4, 12.1, 12.8, 13.6, 14.5, 15.4, 16.3, 17.3, 18.3, 19.4, 20.6, 21.8, 23.1, 24.4, 25.8, 27.2, 28.8, 30.4, 32.1, 33.8, 35.7, 37.6, 39.6];
+const TMIN = 0, TMAX = 35;
+const L10 = t => Math.round(TBL[t] * 10);      // 十分の一gの整数
+const f1 = x10 => (x10 / 10).toFixed(1);        // 128 → "12.8"
+const fn = v => String(Math.round(v * 1000) / 1000);   // 0.75 → "0.75"、75 → "75"
+const pk = (rnd, a) => a[Math.floor(rnd() * a.length)];
+const ri = (rnd, a, b) => a + Math.floor(rnd() * (b - a + 1));
+const shuffle = (rnd, a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+/* ---------- 分数（式の札の答えを、ずれなく比べる） ---------- */
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const F = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return [n / g, d / g]; };
+const fr = s => { const m = /^(\d+)(?:\.(\d+))?$/.exec(String(s)); if (!m) return null; const dd = m[2] || ''; return F(+(m[1] + dd), Math.pow(10, dd.length)); };
+const OPS = { [PLUS]: (a, b) => F(a[0] * b[1] + b[0] * a[1], a[1] * b[1]), [MINUS]: (a, b) => F(a[0] * b[1] - b[0] * a[1], a[1] * b[1]),
+  [TIMES]: (a, b) => F(a[0] * b[0], a[1] * b[1]), [DIV]: (a, b) => b[0] === 0 ? null : F(a[0] * b[1], a[1] * b[0]) };
+// 札の列（数・記号・数…）を計算する。×÷を先に。読めないときは null
+const evalT = toks => {
+  if (!toks.length || toks.length % 2 === 0) return null;
+  let vs = [], os = [];
+  for (let i = 0; i < toks.length; i++) {
+    if (i % 2 === 0) { const v = fr(toks[i]); if (!v) return null; vs.push(v); }
+    else { if (!OPS[toks[i]]) return null; os.push(toks[i]); }
+  }
+  for (let i = 0; i < os.length;) {
+    if (os[i] === TIMES || os[i] === DIV) { const r = OPS[os[i]](vs[i], vs[i + 1]); if (!r) return null; vs.splice(i, 2, r); os.splice(i, 1); }
+    else i++;
+  }
+  let v = vs[0];
+  for (let i = 0; i < os.length; i++) v = OPS[os[i]](v, vs[i + 1]);
+  return v;
+};
+const feq = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
+const toNum = f => f[0] / f[1];
+const tokOf = s => s.replace(/×/g, ' × ').replace(/÷/g, ' ÷ ').replace(/−/g, ' − ').replace(/＋/g, ' ＋ ').trim().split(/\s+/);
+const sameBag = (a, b) => a.length === b.length && a.slice().sort().join('|') === b.slice().sort().join('|');
+// 式の札の判定。ok／まちがい（count：まちがいに数える）
+const judgeBuild = (B, toks) => {
+  const need = B.use.length * 2 - 1;
+  if (toks.length < need || toks.length % 2 === 0) return { ok: false, count: false, msg: '□が、まだあいているよ。' };
+  const nums = toks.filter((_, i) => i % 2 === 0), ops = toks.filter((_, i) => i % 2 === 1);
+  for (const n of nums) if (!B.use.includes(n)) return { ok: false, count: true, msg: (B.miss && B.miss[n]) || '「' + n + '」は、ここで使う数かな？図で、何の数か見てみよう。' };
+  if (!sameBag(nums, B.use)) return { ok: false, count: true, msg: B.mean };
+  const v = evalT(toks), want = evalT(tokOf(B.ans));
+  if (feq(v, want)) return { ok: true };
+  const wantOps = tokOf(B.ans).filter((_, i) => i % 2 === 1);
+  if (B.miss && B.miss.plus && ops.includes(PLUS) && !wantOps.includes(PLUS)) return { ok: false, count: true, msg: B.miss.plus };
+  if (sameBag(ops, wantOps)) return { ok: false, count: true, msg: (B.miss && B.miss.flip) || 'わる数とわられる数を見直そう。' };
+  return { ok: false, count: true, msg: '記号をもう一度考えよう。' + B.mean };
+};
+
+/* ---------- 湿度がわり切れる組（温度・湿度％）。いまある量＝限度×湿度÷100 が小数第1位までになる組だけ ---------- */
+const PAIRS = [];
+for (let t = TMIN; t <= TMAX; t++) for (let p = 10; p <= 95; p += 5) if (L10(t) * p % 100 === 0) PAIRS.push([t, p]);
+const UNUSUAL = PAIRS.filter(([t, p]) => (t === 11 && ![25, 50, 75].includes(p) && p >= 15) || (t === 17 && [20, 40, 60, 80].includes(p)));   // 25・50・75％でない組
+const QUARTER = PAIRS.filter(([t, p]) => t !== 11 && t !== 17 && [25, 50, 75].includes(p));
+const amt10Of = (t, p) => L10(t) * p / 100;
+// 回ごとに、湿度の組を1つえらぶ（同じ段階の中で、温度・％がなるべくかさならないように）
+const pickPair = (rnd, used, opt) => {
+  opt = opt || {};
+  const okT = opt.okT || (() => true);
+  for (let k = 0; k < 60; k++) {
+    const kind = opt.kind || (rnd() < .5 ? 'U' : 'Q');
+    let pool = QUARTER.filter(q => okT(q[0]));
+    if (kind === 'U') {   // 11℃と17℃を半分ずつ（17℃のほうがわり算らしい計算になる）
+      const ts = [11, 17].filter(okT);
+      if (!ts.length) continue;
+      const tt = pk(rnd, ts); pool = UNUSUAL.filter(q => q[0] === tt);
+    }
+    if (!pool.length) continue;
+    const pr = pk(rnd, pool);
+    // 同じ％はくり返さない。温度は、すぐ前の回と同じでなければよい（わり切れる組の多い11℃・17℃を、何度か使えるように）
+    if ((used.some(u => u[1] === pr[1]) || (used.length && used[used.length - 1][0] === pr[0])) && k < 50) continue;
+    used.push(pr); return pr;
+  }
+  const pr = pk(rnd, PAIRS.filter(q => okT(q[0]) && q[1] % 5 === 0)); used.push(pr); return pr;
+};
+
+/* ---------- 表の行（その回で見せる温度） ---------- */
+const rowsNear = ts => {
+  const s = new Set();
+  for (const t of ts) for (let d = -2; d <= 2; d++) { const u = t + d; if (u >= TMIN && u <= TMAX) s.add(u); }
+  let a = [...s].sort((x, y) => x - y);
+  if (ts.length > 1) a = a.filter(u => ts.some(t => Math.abs(u - t) <= 1));   // 2つの温度のときは、それぞれの前後1つずつ
+  return a;
+};
+const ROWS5 = [0, 5, 10, 15, 20, 25, 30, 35];
+
+/* ---------- わなの数（まちがいの理由）。v：その数、tol：近いとみるはば ---------- */
+const trap = (v, msg, tol) => ({ v: Math.round(v * 1000) / 1000, msg, tol: tol || 0 });
+const neighborTraps = (rows, t) => rows.filter(u => u !== t && L10(u) !== L10(t)).map(u => trap(L10(u) / 10, 'それは' + u + '℃の数だよ。' + t + '℃のところを見よう。'));
+
+/* ---------- 問いを作る部品 ---------- */
+const N_LIM = (stageId) => stageId >= 3 ? '飽和水蒸気量' : '入る限度';
+// 表から限度を読む段
+const readStep = (t, rows, named) => ({
+  k: 'num', unit: 'g', a: L10(t) / 10, known: 'lim',
+  q: named ? t + '℃の飽和水蒸気量は何g？' : t + '℃では、空気1m³に水蒸気が何gまで入る？',
+  look: ['row:' + t],
+  hints: ['表の' + t + '℃のところを見よう。', named ? '表の右の数が、その温度の飽和水蒸気量（g）だよ。' : '表の右の数が、空気1m³に入る限度（g）だよ。', t + '℃の右の数は' + f1(L10(t)) + 'だよ。'],
+  traps: neighborTraps(rows, t).concat([trap(t, t + 'は温度だよ。答えは、入る水蒸気の重さ（g）。')])
+});
+// 湿度（％）の式の札
+const pctBuild = (a10, b10, fakes, miss) => ({
+  k: 'build', known: null,
+  q: '湿度（％）を出す式を、札で作ろう',
+  build: { use: [f1(a10), f1(b10), '100'], ans: f1(a10) + DIV + f1(b10) + TIMES + '100', fake: fakes,
+    see: '図の「いまある」と「限度」、それと100を見よう。', look: ['amt', 'lim'],
+    mean: '湿度は、いまある水蒸気が、その温度で入る限度のどれだけにあたるかを、％で表したもの。',
+    sym: 'わり算（' + DIV + '）と、かけ算（' + TIMES + '）を使うよ。',
+    miss: Object.assign({ flip: '100％をこえる式になっているよ。わる数とわられる数を見直そう。' }, miss || {}) }
+});
+const revBuild = (b10, p, fakes, miss) => ({
+  k: 'build', known: null,
+  q: '水蒸気の量（g）を出す式を、札で作ろう',
+  build: { use: [f1(b10), String(p), '100'], ans: f1(b10) + TIMES + p + DIV + '100', fake: fakes,
+    see: '図の「限度」と、湿度' + p + '％を見よう。', look: ['lim', 'pct'],
+    mean: '湿度' + p + '％は、限度を100こに分けたうちの' + p + 'こ分だけ入っていること。',
+    sym: 'かけ算（' + TIMES + '）と、わり算（' + DIV + '）を使うよ。',
+    miss: Object.assign({ flip: '限度より少なくなるはずだよ。数をおく順番を見直そう。' }, miss || {}) }
+});
+const gapBuild = (a10, b10, fakes, miss) => ({
+  k: 'build', known: null,
+  q: 'あと何g入るかを出す式を、札で作ろう',
+  build: { use: [f1(b10), f1(a10)], ans: f1(b10) + MINUS + f1(a10), fake: fakes,
+    see: '図の「限度」と「いまある」を見よう。', look: ['lim', 'amt'],
+    mean: 'あと何g入るかは、入れ物のすき間。限度のうち、まだ水蒸気が入っていない分だよ。',
+    sym: 'ひき算（' + MINUS + '）を使うよ。',
+    miss: Object.assign({ flip: '限度のほうが大きいよ。大きいほうから考えよう。', plus: 'たすと、入れ物より多くなるよ。すき間を考えよう。' }, miss || {}) }
+});
+// 式の札のヒントの4つめ（見たときだけ、ヒントを使った扱い）
+const modelOf = B => '式は「' + B.ans + '」だよ。札で作ってみよう。';
+
+/* ---------- 段階 ---------- */
+const STAGES = [
+  { id: 1, name: 'つぶをかぞえる', goal: '空気1m³の箱にある水蒸気を、gでかぞえよう',
+    intro: '水蒸気は目に見えないけれど、ここでは青いつぶで見せるよ。つぶ1こが1g。やかんで入れたり、数えたりしよう。',
+    memo: ['水蒸気の量は、gで表す', '空気1m³の中にある水蒸気の重さ。同じ部屋でも、日によってちがう'] },
+  { id: 2, name: '入れ物の大きさ', goal: '温度を変えると、入れ物の大きさはどうなる？',
+    intro: '空気1m³に入る水蒸気には、限度があるよ。それを入れ物の大きさで見せる。温度計を指で動かしてみよう。',
+    memo: ['入る限度＝飽和水蒸気量', '空気1m³に入る水蒸気の限度。温度が高いほど大きく、高い温度ほど大きくふえる（30℃で30.4g）'] },
+  { id: 3, name: 'あと何g入る？', goal: '入れ物のすき間を見て、あと何g入るか当てよう',
+    intro: '入れ物には、もう水蒸気が入っているよ。すき間を見て、あと何g入るかを当てよう。当てた量を注いでためすよ。',
+    memo: ['あと何g入るか＝入れ物のすき間', '飽和水蒸気量から、いまある水蒸気量をひいた分。温度が上がると、すき間も大きくなる'] },
+  { id: 4, name: '満ちぐあいは何％？', goal: '入れ物がどれだけ満ちているかを、％で当てよう',
+    intro: '入れ物が、どれだけ満ちているかを見よう。半分なら50％。当てた％でメーターをためすよ。',
+    memo: ['満ちぐあい＝湿度', '湿度（％）＝水蒸気量÷その温度の飽和水蒸気量×100。わる数は、その時の温度の飽和水蒸気量'] }
+];
+const stageInfo = id => STAGES.find(S => S.id === id);
+
+/* ---------- 回を作る（rnd は 0〜1 の乱数。試験では決めた乱数にする） ---------- */
+const roundsOf = (id, rnd) => {
+  const R = [];
+  if (id === 1) {
+    R.push({ t: 'puff', touch: true, target: pk(rnd, [5, 6, 7, 8]), prob: '@の部屋：空気1m³の箱', inst: '' });
+    const big = ri(rnd, 11, 18);
+    R.push({ t: 'count', big, small: 0, prob: '@の部屋：空気1m³の箱。つぶ1こ＝1g',
+      steps: [{ k: 'num', unit: 'g', a: big, q: 'この箱の空気には、水蒸気が何gある？', look: ['box'], final: true,
+        hints: ['つぶを、5こずつまとめて数えるといいよ。', 'つぶ1こが1gだよ。', '大きいつぶは' + big + 'こあるよ。'],
+        traps: [trap(big - 1, 'おしい！もう一度、5こずつ数えてみよう。'), trap(big + 1, 'おしい！もう一度、5こずつ数えてみよう。')] }],
+      test: { k: 'gather' } });
+    const b2 = ri(rnd, 6, 12), s2 = ri(rnd, 2, 8);
+    R.push({ t: 'count', big: b2, small: s2, prob: '@の部屋：大きいつぶ1こ＝1g、小さいつぶ1こ＝0.1g',
+      steps: [{ k: 'num', unit: 'g', a: (b2 * 10 + s2) / 10, q: 'この箱の空気には、水蒸気が何gある？', look: ['box'], final: true,
+        hints: ['大きいつぶと小さいつぶを、分けて数えよう。', '小さいつぶ10こで1gになるよ。', '大きいつぶ' + b2 + 'こ、小さいつぶ' + s2 + 'こだよ。'],
+        traps: [trap(b2 + s2, '小さいつぶは1こ0.1gだよ。'), trap(b2, '小さいつぶの分も入れよう。'), trap(s2 / 10, '大きいつぶの分も入れよう。')] }],
+      test: { k: 'gather' } });
+    R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '「空気1m³に、水蒸気が' + f1(b2 * 10 + s2) + 'g」は、何を表している？',
+      choices: ['空気1m³の中の水蒸気の重さ', '部屋ぜんぶの水蒸気の重さ', '部屋の温度'], ok: 0, final: true,
+      hints: ['箱の大きさを見よう。', '「1m³」は、たて・横・高さが1mの箱の大きさだよ。'],
+      why: ['', '部屋がもっと大きければ、水蒸気はその何倍もあるよ。1m³の箱の分だけだよ。', '温度は℃で表すよ。gは重さ。'] }] });
+  } else if (id === 2) {
+    const tg = pk(rnd, [25, 30, 35]);
+    R.push({ t: 'thermo', touch: true, explore: true, from: 10, target: tg, amt10: 40, prob: '@の部屋：「' + tg + '℃のあったかい部屋にして」',
+      steps: [{ k: 'pick', q: '温度を上げたら、入れ物はどうなった？', choices: ['大きくなった', '小さくなった', 'かわらない'], ok: 0, final: true, look: ['thermo'],
+        hints: ['温度を下げたり上げたりして、入れ物を見よう。', '入れ物の上のふちの数を見よう。'],
+        why: ['', 'もう一度、温度を上げて見てみよう。', 'もう一度、温度を上げて見てみよう。'] }] });
+    const t1 = pk(rnd, [5, 10, 15, 20, 30]);
+    R.push({ t: 'read', T: t1, amt10: 0, table: { rows: ROWS5, head: '入る限度' }, prob: '@の部屋：「わたしの部屋は' + t1 + '℃」',
+      steps: [Object.assign(readStep(t1, ROWS5, false), { final: true })], test: { k: 'grow' } });
+    const t2 = pk(rnd, [5, 10, 15, 20, 25, 30, 35].filter(t => t !== t1));
+    R.push({ t: 'rlook', T: null, target10: L10(t2), table: { rows: ROWS5, head: '入る限度' }, prob: '@の部屋：「入れ物を' + f1(L10(t2)) + 'gにして」',
+      steps: [{ k: 'num', unit: '℃', a: t2, final: true, q: '入る限度が' + f1(L10(t2)) + 'gになるのは、何℃のとき？', look: ['row:' + t2],
+        hints: ['表の右の数で、' + f1(L10(t2)) + 'をさがそう。', 'さがした数の左が、そのときの温度だよ。', f1(L10(t2)) + 'の左は' + t2 + '℃だよ。'],
+        traps: [trap(L10(t2) / 10, f1(L10(t2)) + 'は入る限度のgだよ。答えは温度（℃）。')].concat(ROWS5.filter(u => u !== t2 && L10(u) / 10 !== u).map(u => trap(u, u + '℃なら、限度は' + f1(L10(u)) + 'gだよ。'))) }],
+      test: { k: 'tempTo' } });
+    const t3 = pk(rnd, [12, 13, 16, 17, 18, 22, 23, 26, 27, 28]), rows3 = rowsNear([t3]);
+    R.push({ t: 'read', T: t3, amt10: 0, table: { rows: rows3, head: '入る限度' }, prob: '@の部屋：「ぼくの部屋は' + t3 + '℃。1℃ごとの表で見て」',
+      steps: [Object.assign(readStep(t3, rows3, false), { final: true })], test: { k: 'grow' } });
+    R.push({ t: 'sum', prob: 'まとめ', explore: true, table: { rows: ROWS5, head: '入る限度' }, name: 'この「入る限度」を、飽和水蒸気量（ほうわすいじょうきりょう）というよ。',
+      steps: [{ k: 'pick', q: '0℃→10℃と、20℃→30℃。入る限度が多くふえたのは？', choices: ['20℃→30℃', '0℃→10℃', 'どちらも同じ'], ok: 0, final: true, look: ['thermo'],
+        hints: ['温度計を動かして、入れ物のふえ方を見よう。', '0℃は4.8g、10℃は9.4g、20℃は17.3g、30℃は30.4gだよ。'],
+        why: ['', '0℃→10℃は4.6gふえる。20℃→30℃は何gふえる？', '同じ10℃でも、ふえ方がちがうよ。']
+      }] });
+  } else if (id === 3) {
+    const tf = pk(rnd, [11, 20, 30]), gp = ri(rnd, 3, 6);
+    R.push({ t: 'fill', touch: true, T: tf, amt10: L10(tf) - gp * 10, gap: gp, prob: '@の部屋：「入れ物がいっぱいになるまで、水蒸気を入れて」' });
+    // すき間の見える回：限度と、いまある量が図に出ている
+    const tg = pk(rnd, [15, 20, 25, 28, 30].filter(t => t !== tf)), g2 = ri(rnd, 25, Math.min(120, L10(tg) - 20)) ;
+    const a2 = L10(tg) - g2;
+    R.push({ t: 'gap', T: tg, amt10: a2, show: { lim: true }, prob: '@の部屋：' + tg + '℃。限度' + f1(L10(tg)) + 'g、いま' + f1(a2) + 'g',
+      steps: [{ k: 'num', unit: 'g', a: g2 / 10, final: true, q: 'あと何g入る？', look: ['lim', 'amt'],
+        hints: ['入れ物のすき間を見よう。', 'すき間は、限度のうち、まだ水蒸気が入っていない分だよ。', 'ひき算（' + MINUS + '）を使うよ。', '式は「' + f1(L10(tg)) + MINUS + f1(a2) + '」だよ。'],
+        traps: [trap((L10(tg) + a2) / 10, 'たすと、入れ物より多くなるよ。すき間を考えよう。'), trap(L10(tg) / 10, 'それは入れ物ぜんぶの量だよ。もう入っている分があるよ。'), trap(a2 / 10, 'それは、いまある量だよ。すき間はいくつ？')] }],
+      test: { k: 'pour' } });
+    // 表を読んで、式を札で作る回
+    const t3 = pk(rnd, [14, 16, 19, 21, 23, 24, 26, 27, 29, 31].filter(t => t !== tg)), rows3 = rowsNear([t3]);
+    const g3 = ri(rnd, 30, Math.min(150, L10(t3) - 30)), a3 = L10(t3) - g3;
+    const B3 = gapBuild(a3, L10(t3), [String(t3)], { [String(t3)]: t3 + 'は温度だよ。ここで使う数かな？' });
+    B3.build.look = ['row:' + t3, 'amt'];
+    R.push({ t: 'gap', T: t3, amt10: a3, table: { rows: rows3, head: '飽和水蒸気量' }, prob: '@の部屋：' + t3 + '℃。空気1m³に水蒸気' + f1(a3) + 'g',
+      steps: [readStep(t3, rows3, true), B3,
+        { k: 'num', unit: 'g', a: g3 / 10, final: true, q: '{式}の答えは、あと何g？', look: ['lim', 'amt'],
+          hints: ['メモで、小数点の位置をそろえて計算しよう。', '答えに、いまある' + f1(a3) + 'gをたすと、' + f1(L10(t3)) + 'gになるはずだよ。'],
+          traps: [trap((L10(t3) + a3) / 10, 'たすと、入れ物より多くなるよ。')] }],
+      test: { k: 'pour' } });
+    // 温度が2つの回（朝と昼）：昼の限度を使う
+    let ta, tb, a4, g4;
+    for (let k = 0; k < 80; k++) {
+      ta = ri(rnd, 5, 14); tb = ri(rnd, 22, 31);
+      a4 = ri(rnd, 30, L10(ta) - 5); g4 = L10(tb) - a4;
+      if (ta !== t3 && tb !== t3 && tb !== tg && g4 >= 50) break;
+    }
+    const rows4 = rowsNear([ta, tb]);
+    R.push({ t: 'gap', T: tb, T2: ta, amt10: a4, table: { rows: rows4, head: '飽和水蒸気量' }, prob: '@の部屋：朝は' + ta + '℃、昼は' + tb + '℃。昼の空気1m³に水蒸気' + f1(a4) + 'g',
+      steps: [{ k: 'num', unit: 'g', a: g4 / 10, final: true, q: '昼の空気には、あと何g入る？', look: ['row:' + tb, 'amt'],
+        hints: ['表で、昼の' + tb + '℃の飽和水蒸気量を見つけよう。', 'あと何g入るかは、入れ物のすき間。飽和水蒸気量のうち、まだ入っていない分だよ。', 'ひき算（' + MINUS + '）を使うよ。', '式は「' + f1(L10(tb)) + MINUS + f1(a4) + '」だよ。'],
+        traps: [trap((L10(ta) - a4) / 10, 'それは朝の' + ta + '℃の入れ物で考えた数だよ。いまは昼の' + tb + '℃。'), trap((L10(tb) + a4) / 10, 'たすと、入れ物より多くなるよ。'), trap(L10(tb) / 10, 'それは入れ物ぜんぶの量だよ。もう入っている分があるよ。')] }],
+      test: { k: 'pour' } });
+    R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '水蒸気の量はそのまま。温度を上げると、あと何g入るかは？', choices: ['ふえる', 'へる', 'かわらない'], ok: 0, final: true,
+      hints: ['温度を上げると、入れ物の大きさはどうなった？', '入れ物が大きくなって、水蒸気の量はそのまま。すき間は？'],
+      why: ['', '温度を上げると入れ物が大きくなるよ。すき間は？', '入れ物の大きさが変わるよ。すき間は？'] }] });
+  } else if (id === 4) {
+    const used = [];
+    // 見る回：11℃（限度10.0g）の入れ物を10こに分けて見る
+    const p1 = pk(rnd, [30, 40, 60, 70, 80, 90]);
+    used.push([11, p1]);
+    R.push({ t: 'see', T: 11, amt10: p1, show: { lim: true, amt: true, div10: true }, prob: '@の部屋：11℃。限度10.0g、いま' + f1(p1) + 'g',
+      name: 'この満ちぐあい（％）を、湿度（しつど）というよ。',
+      steps: [{ k: 'num', unit: '％', a: p1, final: true, q: '入れ物を10こに分けた線があるよ。何％まで入っている？', look: ['cup'],
+        hints: ['10この線を、下から数えよう。', '10こに分けた1こ分は、10％だよ。', '下から' + p1 / 10 + 'こ分まで入っているよ。'],
+        traps: [trap(p1 / 10, p1 / 10 + 'こ分だね。1こ分は10％だよ。'), trap(p1 / 100, 'それは「何倍か」。％で答えよう。'), trap(100 - p1, 'それは、あいているほうだよ。入っているほうは？')] }],
+      test: { k: 'meter' } });
+    // 表を読む→式の札→計算
+    const pat = shuffle(rnd, ['U', 'Q', rnd() < .5 ? 'U' : 'Q']);   // ％を答える3回（表→札→計算／朝と昼／問い1つ）のうち、1〜2回は25・50・75％でない組
+    const [t2, q2] = pickPair(rnd, used, { okT: t => t !== 11, kind: pat[0] });
+    const rows2 = rowsNear([t2]), a2 = amt10Of(t2, q2), b2 = L10(t2);
+    const B2 = pctBuild(a2, b2, [String(t2)], { [String(t2)]: t2 + 'は温度だよ。ここで使う数かな？' });
+    R.push({ t: 'pct', T: t2, amt10: a2, table: { rows: rows2, head: '飽和水蒸気量' }, prob: '@の部屋：' + t2 + '℃。空気1m³に水蒸気' + f1(a2) + 'g',
+      steps: [readStep(t2, rows2, true), B2, pctNum(a2, b2, q2, null)], test: { k: 'meter' } });
+    // 温度が2つ（朝と昼）。式の札に、朝の限度もまぜる
+    let ta, pr3;
+    for (let k = 0; k < 80; k++) {
+      pr3 = pickPair(rnd, used.slice(), { okT: t => t >= 15, kind: pat[1] });
+      const a = amt10Of(pr3[0], pr3[1]);
+      const cand = []; for (let u = 4; u <= pr3[0] - 8; u++) if (L10(u) >= a && L10(u) !== a) cand.push(u);
+      if (cand.length) { ta = pk(rnd, cand); used.push(pr3); break; }
+    }
+    if (ta == null) { pr3 = [30, 25]; ta = 10; used.push(pr3); }
+    const [tb, q3] = pr3, a3 = amt10Of(tb, q3), b3 = L10(tb), rows3 = rowsNear([ta, tb]);
+    const B3 = pctBuild(a3, b3, [f1(L10(ta))], { [f1(L10(ta))]: f1(L10(ta)) + 'は朝の' + ta + '℃の飽和水蒸気量だよ。いまは昼の' + tb + '℃。' });
+    B3.build.look = ['row:' + tb, 'amt'];
+    R.push({ t: 'pct', T: tb, T2: ta, amt10: a3, table: { rows: rows3, head: '飽和水蒸気量' }, prob: '@の部屋：朝は' + ta + '℃、昼は' + tb + '℃。水蒸気は' + f1(a3) + 'gのまま',
+      steps: [Object.assign({}, B3, { q: '昼の湿度を出す式を、札で作ろう' }), pctNum(a3, b3, q3, ta)], test: { k: 'meter' } });
+    // 逆向き：湿度から水蒸気の量（お客さんの注文「しっとり○％にして」）
+    const [t4, q4] = pickPair(rnd, used, { okT: t => t !== tb && t !== t2 });
+    const rows4 = rowsNear([t4]), b4 = L10(t4), a4 = amt10Of(t4, q4);
+    const B4 = revBuild(b4, q4, [String(t4)], { [String(t4)]: t4 + 'は温度だよ。ここで使う数かな？' });
+    R.push({ t: 'rev', T: t4, p: q4, amt10: a4, table: { rows: rows4, head: '飽和水蒸気量' }, prob: '@の部屋：' + t4 + '℃。「しっとり' + q4 + '％にして」',
+      steps: [readStep(t4, rows4, true), B4, revNum(a4, b4, q4, null)], test: { k: 'pourPct' } });
+    // 問い1つ（湿度）
+    const [t5, q5] = pickPair(rnd, used, { okT: t => t !== t4, kind: pat[2] });
+    const rows5 = rowsNear([t5]), a5 = amt10Of(t5, q5), b5 = L10(t5);
+    R.push({ t: 'pct', T: t5, amt10: a5, table: { rows: rows5, head: '飽和水蒸気量' }, prob: '@の部屋：' + t5 + '℃。空気1m³に水蒸気' + f1(a5) + 'g',
+      steps: [pctOne(a5, b5, q5, t5, null)], test: { k: 'meter' } });
+    // 問い1つ（逆向き）
+    const [t6, q6] = pickPair(rnd, used, { okT: t => t !== t5 });
+    const rows6 = rowsNear([t6]), b6 = L10(t6), a6 = amt10Of(t6, q6);
+    R.push({ t: 'rev', T: t6, p: q6, amt10: a6, table: { rows: rows6, head: '飽和水蒸気量' }, prob: '@の部屋：' + t6 + '℃。「しっとり' + q6 + '％にして」',
+      steps: [revOne(a6, b6, q6, t6)], test: { k: 'pourPct' } });
+    R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '湿度を出すとき、わる数は？', choices: ['その時の温度の飽和水蒸気量', 'いまある水蒸気量', '100'], ok: 0, final: true,
+      hints: ['満ちぐあいは、入れ物の大きさの、どれだけ入っているか。', '入れ物の大きさ＝その温度で入る限度だよ。'],
+      why: ['', 'いまある量でわると、100％より大きくなってしまうよ。', '100はさいごに％にするときに使う数だよ。'] }] });
+  }
+  // わなの数：答えと同じもの・かさなるものは外す（まちがいの理由が、答えや別の理由とまざらないように）
+  for (const r of R) for (const st of r.steps || []) if (st.traps) {
+    const out = [];
+    for (const t of st.traps) if (Math.abs(t.v - st.a) > Math.max(t.tol, 1e-9) && !out.some(o => Math.abs(o.v - t.v) <= Math.max(o.tol, t.tol, 1e-9))) out.push(t);
+    st.traps = out;
+  }
+  return R;
+};
+// 湿度の計算の段（式の札のあと）
+function pctNum(a10, b10, p, ta) {
+  const ratio = a10 / b10;
+  const tr = [trap(p / 100, fn(p / 100) + 'は「何倍か」。％で答えよう。')];
+  if (ta != null) tr.push(trap(a10 / L10(ta) * 100, 'それは朝の' + ta + '℃の飽和水蒸気量で出した数だよ。いまは昼の温度。', .6));
+  return { k: 'num', unit: '％', a: p, final: true, q: '{式}の答えは、何％？', look: ['amt', 'lim'], over100: true,
+    hints: ['メモで計算しよう。わり算から先にするよ。', 'わり算の答えは「何倍か」。それを100倍すると％になるよ。', f1(a10) + DIV + f1(b10) + 'の答えは' + fn(ratio) + 'だよ。'],
+    traps: tr };
+}
+// 湿度の問い1つ（式の札なし）
+function pctOne(a10, b10, p, t, ta) {
+  const s = pctNum(a10, b10, p, ta);
+  s.q = '湿度は何％？';
+  s.look = ['row:' + t, 'amt'];
+  s.hints = ['表で、いまの' + t + '℃の飽和水蒸気量を見つけよう。', '湿度は、いまある水蒸気が、その温度で入る限度のどれだけにあたるかを、％で表したもの。', 'わり算（' + DIV + '）と、かけ算（' + TIMES + '）を使うよ。', '式は「' + f1(a10) + DIV + f1(b10) + TIMES + '100」だよ。'];
+  s.traps = s.traps.concat(neighborTraps(rowsNear([t]), t).map(x => trap(a10 / (x.v * 10) * 100, 'となりの温度の飽和水蒸気量で出した数だよ。' + t + '℃のところを見よう。', .6)).filter(x => x.v <= 100));
+  return s;
+}
+// 逆向きの計算の段（式の札のあと）
+function revNum(a10, b10, p, t) {
+  const prod = b10 * p / 10;
+  return { k: 'num', unit: 'g', a: a10 / 10, final: true, q: '{式}の答えは、何g？', look: ['lim', 'pct'],
+    hints: ['メモで計算しよう。かけ算から先にするよ。', '100でわるのは、小数点を左へ2つ動かすこと。', f1(b10) + TIMES + p + 'の答えは' + fn(prod) + 'だよ。'],
+    traps: [trap(prod, '100倍の数になっているよ。％は100でわってもどそう。'), trap((b10 - a10) / 10, 'それは、まだ入るほうの量だよ。'), trap(b10 / 10, 'それは満タン（100％）の量だよ。')] };
+}
+function revOne(a10, b10, p, t) {
+  const s = revNum(a10, b10, p, t);
+  s.q = '空気1m³に、水蒸気を何gにすればいい？';
+  s.look = ['row:' + t, 'pct'];
+  s.hints = ['表で、' + t + '℃の飽和水蒸気量を見つけよう。', '湿度' + p + '％は、飽和水蒸気量を100こに分けたうちの' + p + 'こ分だけ入っていること。', 'かけ算（' + TIMES + '）と、わり算（' + DIV + '）を使うよ。', '式は「' + f1(b10) + TIMES + p + DIV + '100」だよ。'];
+  s.traps = s.traps.concat(neighborTraps(rowsNear([t]), t).map(x => trap(Math.round(x.v * 10 * p / 10) / 100, 'となりの温度の飽和水蒸気量で出した数だよ。' + t + '℃のところを見よう。', .06)));
+  return s;
+}
+// 式の札の段のヒント（①光る②意味③記号④式）
+const hintsOf = s => s.k === 'build' ? [s.build.see, s.build.mean, s.build.sym, modelOf(s.build)] : (s.hints || []);
+// 数の答えを見る：{ ok } か { trap: 理由 } か {}
+const parseIn = str => { if (!/^\d+(\.\d+)?$/.test(str || '')) return null; return +str; };
+const judgeNum = (s, v) => {
+  if (Math.abs(v - s.a) < 1e-9) return { ok: true };
+  if (s.over100 && v > 100) return { msg: '100％をこえる湿度はないよ。わる数とわられる数が入れかわっていないかな？' };
+  for (const t of s.traps || []) if (Math.abs(v - t.v) <= (t.tol || 1e-9) && Math.abs(v - s.a) > 1e-9) return { msg: t.msg };
+  return {};
+};
+// 3回まちがえたあと：答えと、その答えの出し方（答えたあとに見せる文）
+const answerText = s => {
+  const u = s.unit === '℃' ? '℃' : s.unit;
+  return '答えは' + fn(s.a) + u + '。';
+};
+
+return { MINUS, TIMES, DIV, PLUS, EQ, TBL, TMIN, TMAX, L10, f1, fn, STAGES, stageInfo, roundsOf, judgeBuild, judgeNum, parseIn, evalT, tokOf, hintsOf, answerText, shuffle, PAIRS, UNUSUAL, QUARTER, rowsNear, feq, fr };
+})();
+/* ---------- ねこの肉球まど：画面（自分の全画面の層。記録は tangocho-shitsudo-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
+   台は「まど」。左に指で動かす温度計、まん中に「空気1m³」の箱と、温度で大きさが変わる入れ物（入る限度）、右にその回の表。
+   水蒸気は青いつぶで見せる（つぶ1こ＝1g、小さいつぶ＝0.1g）。予想した数で、アプリが実際にやってみせる（注ぐ・温度を動かす・メーター）。
+   計算の段は、答える前に式を見せない（式は子どもが札で組み立てる。ヒントは①光る②意味③記号④式、④を見たときだけヒントを使った扱い）。
+   数を入れる段には本体の計算スペース（window.NekoMemo）を付ける。猫は本物の写真だけ。ﾊﾑｺｲﾝはゲームの中では出さない。外への通信はしない。 */
+const { MINUS, TIMES, DIV, PLUS, EQ, f1, fn } = SD;
+const SKEY = 'tangocho-shitsudo-v1';
+const STAGES = SD.STAGES;
+const SIDS = STAGES.map(S => S.id);              // 段階の id（記録とおさいふで使う。あとで変えない）
+const posOf = id => SIDS.indexOf(id) + 1;
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const s123 = v => v === 1 || v === 2 || v === 3;
+const readRec = () => {
+  let raw; try { raw = localStorage.getItem(SKEY); } catch (e) { return null; }
+  if (raw == null) return {};
+  try { const o = JSON.parse(raw); return isObj(o) ? o : null; } catch (e) { return null; }
+};
+// 記録の欄：star：{ 段階の id: ★1〜3 } / cb：さいだいのれんぞく / op：開いた回数 / sel：えらんだ段階 / dm：指のお手本を見た段階 / n：最後まで遊んだ回数
+// cust：迎えたお客さんの数（宿のランク） / paw：{ 猫: 肉球スタンプの数 }（肉球図鑑）。知らない欄（あとの版で足すもの）は消さずに残す
+const st = Object.assign({}, readRec() || {});
+st.v = 1;
+if (!isObj(st.star)) st.star = {};
+for (const k of Object.keys(st.star)) if (SIDS.includes(+k) && !s123(st.star[k])) delete st.star[k];
+for (const f of ['cb', 'op', 'n', 'cust']) if (!(Number.isInteger(st[f]) && st[f] >= 0 && st[f] <= 999999)) st[f] = 0;
+if (!isObj(st.dm)) st.dm = {};
+if (!isObj(st.paw)) st.paw = {};
+for (const k of Object.keys(st.paw)) if (!(Number.isInteger(st.paw[k]) && st.paw[k] >= 0 && st.paw[k] <= 999999)) delete st.paw[k];
+if (!SIDS.includes(st.sel)) st.sel = SIDS[0];
+const starOf = id => st.star[id] || 0;
+const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+// クリアした段階（あそぶの払いが読む）：段階を最後までやると★1〜3が書かれる（次の段階がひらく条件も同じ）
+const cleared = () => {
+  const o = readRec(); if (o === null) return null;
+  const star = isObj(o.star) ? o.star : {};
+  return SIDS.map(String).filter(k => s123(star[k]));
+};
+const openOf = id => { const i = SIDS.indexOf(id); return i === 0 || (i > 0 && starOf(SIDS[i - 1]) > 0); };
+const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+let rnd = Math.random;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ease = u => 1 - Math.pow(1 - u, 3);
+
+/* ---------- 猫の写真（アプリの cats/photos の実写を 128×128 にしたもの。食塩水ラボと同じ8ぴき・同じ名前） ---------- */
+const PHOTO = {"momo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMABwUFBgUEBwYGBggHBwgLEgsLCgoLFg8QDRIaFhsaGRYZGBwgKCIcHiYeGBkjMCQmKistLi0bIjI1MSw1KCwtLP/bAEMBBwgICwkLFQsLFSwdGR0sLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLP/AABEIAIAAgAMBIgACEQEDEQH/xAAcAAACAwEBAQEAAAAAAAAAAAAFBgMEBwIBCAD/xAA4EAACAQMDAgQEBAQGAwEAAAABAgMABBEFEiEGMRMiQVEUYXGBBzKRwSNCodEVM1JiseEWcpLw/8QAGwEAAgMBAQEAAAAAAAAAAAAAAwQAAgUBBgf/xAAlEQACAwACAgEEAwEAAAAAAAABAgADERIhBDFBBRMyUSIjcZH/2gAMAwEAAhEDEQA/APnmTnmodxFSbuK4CEmhiDE/BjXhJqTbxUbVJJ2prsNUINWrSylup1jQdzg1wicyRsc1Hzmm216QupY9zxFd2QufWuE6PunJYIdoye3tQhavqQbuZF20G642mm7SOmor90+IyVbnaPWqsnStzbL4xjdSxxGuOa1Do/RJNN0mLU9RjAnORBGPT2auWP10YepSThnukdGaZolrtnhWe5lUbkxxGP8ASfnWZ9ddGTdO6uJoR4ljd5kiYD8vup+lbIku6TdL60O6nii1Xpm9tyAfBXxk98jvQ67Oz+4a+shNHxMCaJx3FRsCpyDgijV5GgXgULkjI5waLXZzmetnKMvTvXE2kwfDzRmWMdiDyKZofxMinHgzQukdZtDayP5ghIFT+GyqcoR9RRCBLM5A6hu6/D3Wl06HUbWzkntpUDgqMkAjNLnw7oxVkIZTggjsa+h/w81E6n0Fp7BiJLZfh3w3IK9j+mKs6z0ro2sS+LeWAFx2M8QCsfqOzfeukEQnDkNWfOBhOOBxj9a/Lp8kjEAE45PHp71uMv4XaYylradmHqCMMPnUln+HtrBdRytKkmwYIx+YfMfc0B7ePqRabDM50L8P59Vy+0rlMrxwT2IrTOlPw4g06zie/RTIO/z5yB9uaa9OtrXTLYRxIAi/0qS4vQ0eUORjt86E1pIjyUhfc5k02wXaRGuVqr8FYoSFiUd+KhuL8IofOFAqlDeGVXYHvxigE7DgAS9/hthczeLPGCkXmx7+1C9V1TxJ2b8qodqjHYVcGfAaIvuJJJx/xVK40U3J3GTIJ7cUZE5DqDZwD3BLaiFU5bn65qfTz8THPG/5XiYN9CDVPVI49PIVnt4WYHGAXaiPTEEUyko+4nuzetdSoq4ktcGszJF0S7luGCrnBOAeKu2vS14+XmhwB6E06WekCbX5gZP4ayEZAxnmmi5sY4iZI2DKFxirjVMQSlcmSS6ebeYK8JjA9x6VTnTfJjjbnFMPVF3FIZo1bCoDk5pPe9ZYwobJPrRh/KDsA9R2/CTWmtdVm0lmVY7pcrlsHeO2PetT+KkD4kzwa+cLeZ7e5jniYpJGwZWHoR2NfQen3h1jQ7XUoQjNLGGfHYN611+xol/DsB1DC0MhZs4wffOa6CMZt7HuOT711pksc9sSybZU7jGM1NKo7jigWjRHlOMYHvrhknMSZ5H60Olu2VyoOFBGfpiruoypFdIXGAc0u6pfpby5DeVhxikSc7jHuWLh2ks5vMeG4PyrrTXxb5b2/ShSX4MDLncJeAc1Npt1mMxZyc1dTplG6EOibC5JIBqGe/MQAUkfU1Sa5kcYUE9/SqrOzvjI3UcMRAEA+5Q1eFrwnjc4/mP8o9hV7pFBaMZCcZ9D3q5boqr5sE49avwJCUYoo4U9h34oqEFt+ZxiePH4iTHrsY6gvmmfZG8rEFTwKh6i6tjiszHZzl3PqKVtWiaG9mbcUTec8EZNUUgF0TgnaO+aIDpmWWYdSnd6hc3eRLIWBOcDiq/mVeavXdskQyPT2qpgMNxogEsOxPQ9bL+EfUK3mi3WhNsS5gBliOPzqe/6Vk+r6b8Bf4XmF+UP7UU6ZmuLPVIbmzdUmjOQ2cEVRn4HIGthoZZvGmC4ieQT4znggURLEgnHFQaXdC+0eG7dV3yjzbT2PrV5LcupI49qAw04Jt8hnIxa6hCpGryKdue9JOv2zwoY2c+kiceh7itE1eGOS0e2uJAu78rE9jQvXtGF5YwnAZ0QeYeoxiqPR0WEi3DQDEKxcSSW6gAgNgg+tFbS3az6gkL8xsCyn5elVLa2+HLBhgoTj3rnqnU5NL6fW7ix4zMI0J+ddoXZW5s6jRBCs0jOyqAeB5vSobkQQucEfPaayduptQi1DatxdONuWaQ4yfXAHYVpGj6e9701b3N1JJ40iZcM396bspxNEVS0Fu57JfQDkNge1X7G+QjyNnNBW0bcSYyTz681csrF7e4AwcUiAw7j2qeoo9WxRo0jskhySQSfL/3Sjb6gkYILAfetE6t0Z7qJnG4n/wBif6CsrvLdradkIIwadQ6IhancuXd8si7UH3qmre9Vwa6VjV4HI/apai/0uRcAyR+Zft6UtaTeCK8QMo79yfWm2M+CfNjaO9IbuBeu8fA3kj9argPuZ3hHog/E+iulr/PT21iR4Z7UYsL+6vZgsEQK9t+cAVlHQevyOy2QRpgf8whjhR9T/wBVrdmEsbbdA+dw3Dng0sFPLT6noldWTB7mK9bXt/DfXazW7XF4kzI0sjk7Rngqo4Aximr8Peobi+0250m+LH4dVMEzc8EZMZPqR+9FuoBpWrXniXuleLOONykc1ydOjTTUENn8NhvLtPYU0/kpxxYFfHfdaQapZor714Drn70t67Zx6rYQWdwG8NG5KnBJ9KeFjSe08RxnPAzShfxyR6oI2Tyg5GOcigDVXkIbiCcMFR9NaTpzpLczTXJTtHnd+vbP3oo2sz3UixIPAgXhQTnA96JpaPfsIoLdmQfmkbygH2q7H09DArPJGWccAsc4qEW3f5KD7df+yil6sUCxxsH9SSSasR3LuyyMQABjgVzmOGTaQTj/AGjiq1zdYceDIF+TcVUggQq5Clx4d1blQ2Tjk1m3VPT93NLJOqhlHAAGAK0PTmaXBfBPyFSahpyTxncuQRyKiMR3I6Bhk+fnTZIyEYxXuym7q7p74O4hFtEXmuH27FHbPYAUwaD+Dt5PeI2tXsVtahQxWE7nJ/08jA+tPV1Nb+Aif2HJxRsBdSal8HafDxn+LKOfkKUYygwW5q3cvca3qjGNC7ufKvsKOWOhWtgglvNtxN/o/lX+9B9DuZilPHTD7kOhyagZUeGL+ChyFZjGhP71rOiatJdWUcE5AYckq2VT5ZrO5LjeArYCjso44/YVc07UfCk4ISJPMxx2pN7gTkNR5DqdyapbWUU9wrHLp33KcCjtzpYcR7ZT4TAZULxSnoWpm6gQtlcnCqf/AN6UxrqTQRFZCHjPAHrTdYqzGmjzdxyWLWu2l5bXbRCQixwTG0bYfJ9GX9xQnR7dY9RkvJHMqniFDg7B6k/PNN95aR6jF/ClxnuR3xQcdOw28nlVQB2OKZFK7qyfc1OLe4RtQHkEmORzk+n27VW1W+G1wjHI7nHP6etR3F1DYQ7A3mI+tLWoamGfxWJ4x+U8irWOqjIJKyTshvNYa2cq0RmU85A4I9xQ0XEF1LmFJImP8j9v1ru5mF0Ni8ZOPYK39j/X6jniwV4XPio3BweM4rOsb4jqjIwaWDEBuLKR6Yo9Gdydh9TQS0vQUCL6e+KJRzgnCsA3fmqqAPUtv7k6LbWG+5ESy3JztJGSPpVH/G3huQk9xksCdhGMVcdvEgfGNw4B9az28LnV3tolZ5M9hya9N9NsUJxM9D9MFbKQ0C2Sx6dbCKCMeIR539WP9q9MpOTuy3v6CoJbhUlMZJLDjj1r8p3gbVwfma8gzu35T55wG8vmTKGYdxjPc+tWo3RAqIcKrbi3qzftgVTTaTtLcYyx9MV+aUtkgYAGBVR1CR66avJQA7IEXAVB7A8/8U13olkt12NjjNIHTFxGHUODuYgD1zWiOPEshgjBHJq6ksJs+KRxgq0naJZGMzYHds8VSutYeaYhXYhfXNXLi1DRlB+U96HDT92cfl7Zoyu4GCMFVPZg4yyXznGQAeDX6WwPhurc7hkfWjENpHbQ9huqC4kKeUqNtXCk/lBlh8QNb2vhvhsjjaQf6GrE1wi/7XHByODUc12sWT+baO4oBf6nLI5Vchmyv2oipggy0Of4mi4A27vcH9qJWT/EMCsuc9+9Lem6TPcsHd3APPPtTXpdgtsFKoSTxkngUuzAGGUaIXUSCDaZRHj1IpMjutNs9UmJla5kkY7pvv2FaNbRI0PhypkN8uKXda6M02YOY5EtJDyjgHGfXI9a3vptigGaPg+QtRIeIvVfRGqdH3UCaiqMs6BkkjOVBxyv1FCEY7Mdvet8vLyHXJ7aPUQjNBIHVXUf1BrOfxA6D1TS7iXUtHtfirGVtxWCI7os/wC0dx8xSnm/TXT+Sdiebv8ABto/IRMBGwr796NaB0frHUUgTT7VmQHzSv5UX7nv9qVRd39rcqzKYpEOcOnY/Q01W/4p9SQosXjxGNRjasYTj7VnU017/af+RTgZqVh+H1l0/YBpJRc3QHmk7AH5Cu12hGjPHFLWg9ePq9tsmgufEHchGcH55Ao2jyGT/KkORnOw80xca2IFS4Jp+Nir7lG8LiRsA7AKGDUCLgRhcInJOeKu6nNKWKquDQttC1y8TfZadd3I77o4SVH39aHWpJwRpmGaZLPqoVeFGTxyaH316JQSGIIH0BNef+IdVtcZk0G/x6ZjqvPo2qWtysNxp92krnCxtE2Sfl7019tv1F+Q/cGXNyS5AHAHFDLRfH1iJe655zTevQvU95MWh0K7w3rIojA/+iKMaF+EPUkWo/E3UdrCu0gBptzA/RQauKnI6EpzXezLWmwRC3Ejxhz2APYCr0EyOwC+Qg4K9sfap5ul9c0q2kT4QzEL5ZIxlf0PNDJJZ7S7gnubO4hEkOHLxMuGB9eKSbx7F7IjAtU+jDkNykMTOHDxqcE99tWZ0tndFmXKyL5WHJBoHpNrqOtpcpYWcjROxIlddiDPzP7U1af0nqiyWzXhhkijXlEY5J+pFM00voI6gHuVfmf/2Q==","nozoki":"data:image/jpeg;base64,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","chai":"data:image/jpeg;base64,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","mike":"data:image/jpeg;base64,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","kuro":"data:image/jpeg;base64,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","tora":"data:image/jpeg;base64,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","yuki":"data:image/jpeg;base64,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","gure":"data:image/jpeg;base64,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"};
+const IMG = {};
+for (const k of Object.keys(PHOTO)) { const im = new Image(); im.onload = () => kick(); im.src = PHOTO[k]; IMG[k] = im; }
+// 肉球の形（ゲームの中のスタンプの形。猫ごとに大きさ・指の開き・向き・インクの色がちがう）
+const GUESTS = [
+  { k: 'momo', n: 'モモ', at: 0, paw: { s: 1, sp: 1, rot: -8, col: '#e2708f' } },
+  { k: 'nozoki', n: 'チラ', at: 0, paw: { s: .84, sp: 1.16, rot: 12, col: '#b26b33' } },
+  { k: 'chai', n: 'チャイ', at: 0, paw: { s: 1.08, sp: .9, rot: -16, col: '#d98a2b' } },
+  { k: 'mike', n: 'ミケ', at: 0, paw: { s: .95, sp: 1.06, rot: 4, col: '#c4506b' } },
+  { k: 'kuro', n: 'クロ', at: 5, paw: { s: 1.16, sp: 1, rot: -3, col: '#3a3a48' } },
+  { k: 'tora', n: 'トラ', at: 15, paw: { s: 1.04, sp: 1.12, rot: 14, col: '#875627' } },
+  { k: 'yuki', n: 'ユキ', at: 30, paw: { s: .9, sp: .94, rot: -11, col: '#ec86ab' } },
+  { k: 'gure', n: 'グレ', at: 50, paw: { s: 1.22, sp: .92, rot: 2, col: '#66718c' } }
+];
+const guestOf = k => GUESTS.find(c => c.k === k) || GUESTS[0];
+// 宿のランク（迎えたお客さんの数で上がる。ゲームの中の飾り）
+const RANKS = [[0, 'ねこの小屋'], [5, '小さな宿'], [15, '町の宿'], [30, '人気の宿'], [50, '大きな宿'], [80, 'ねこの旅館'], [120, '有名な旅館'], [200, '伝説の旅館']];
+const rankOf = n => RANKS.filter(t => n >= t[0]).pop()[1];
+const nextRank = n => RANKS.find(t => t[0] > n) || null;
+const guestsOpen = () => GUESTS.filter(c => st.cust >= c.at);
+
+/* ---------- ことば（ふざけた一言は猫のふきだしと見出しだけ。下の理由は理科の文） ---------- */
+const CAT = {
+  ok: ['ぴったり！', 'これこれ〜！', 'さすが！', 'いい空気！'],
+  big: ['大当たり！', 'ぴったり！さいこう！', '天才！'],
+  miss: ['あれれ？', 'おっとっと', 'もう一回！'],
+  under: ['まだ入るよ〜', 'すき間があるよ〜'],
+  over: ['あふれちゃう〜', '入りきらない〜'],
+  puff: ['ふわ〜', 'しゅっ', 'ほわ〜'],
+  hot: ['あったか〜い', 'ぽかぽか〜'],
+  cold: ['ひんやり〜', 'ぶるる〜'],
+  thanks: ['ありがとう！', 'いい部屋！', 'ごきげん！', 'また来るね！']
+};
+const COMBO_WORD = { 3: 'いいね！', 5: 'ノリノリ！', 8: 'しっとり名人！', 12: '伝説の空気係！' };
+const comboWord = n => COMBO_WORD[n] || (n > 12 && n % 5 === 2 ? 'すごすぎる！' : '');
+const JOKE_RES = { 3: ['パーフェクト！', 'お客さん、大よろこび！'], 2: ['いい空気！', 'あと少しでパーフェクト！'], 1: ['宿はいつでも待ってるよ', 'もう1回、来てね！'] };
+
+/* ---------- 画面の層 ---------- */
+const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const DOWN = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const starSvg = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="' + (on ? '#ffcf3f' : 'none') + '" stroke="' + (on ? '#d18a00' : 'currentColor') + '" stroke-width="1.6" stroke-linejoin="round" opacity="' + (on ? 1 : .45) + '"/></svg>';
+const stars = n => '<span class="shitsudoStars" role="img" aria-label="星' + n + 'つ">' + [1, 2, 3].map(i => starSvg(i <= n)).join('') + '</span>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// 肉球の形（単位の大きさ1のだ円の列）。canvas と SVG で同じ形を描く
+const pawParts = p => {
+  const sp = p.sp;
+  return [{ x: 0, y: .34, rx: .42, ry: .34 },
+    { x: -.5 * sp, y: -.12, rx: .15, ry: .2, r: -.35 }, { x: -.19 * sp, y: -.42, rx: .15, ry: .21, r: -.12 },
+    { x: .19 * sp, y: -.42, rx: .15, ry: .21, r: .12 }, { x: .5 * sp, y: -.12, rx: .15, ry: .2, r: .35 }];
+};
+const pawSvg = (p, sz, ink) => {
+  const parts = pawParts(p).map(e => '<ellipse cx="' + e.x.toFixed(3) + '" cy="' + e.y.toFixed(3) + '" rx="' + e.rx + '" ry="' + e.ry + '" transform="rotate(' + ((e.r || 0) * 57.3).toFixed(1) + ' ' + e.x.toFixed(3) + ' ' + e.y.toFixed(3) + ')"/>').join('');
+  return '<svg class="shitsudoPawI" viewBox="-1 -1 2 2" width="' + sz + '" height="' + sz + '" aria-hidden="true"><g fill="' + (ink || p.col) + '" transform="rotate(' + p.rot + ') scale(' + (p.s * .82).toFixed(3) + ')">' + parts + '</g></svg>';
+};
+const root = document.createElement('section');
+root.className = 'shitsudoV'; root.id = 'shitsudoView'; root.hidden = true;
+root.setAttribute('data-neko-play', 'shitsudo');
+root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'ねこの肉球まど');
+root.innerHTML =
+  '<div class="shitsudoIn">' +
+    '<div class="shitsudoBar"><button class="shitsudoIc" id="shitsudoX" aria-label="もどる">×</button><b class="shitsudoTitle">肉球まど</b>' +
+      '<button class="shitsudoLv" id="shitsudoLv" aria-label="段階をえらぶ"></button><button class="shitsudoIc" id="shitsudoMu"></button></div>' +
+    '<div class="shitsudoStat"><span class="shitsudoGs" id="shitsudoGs" aria-hidden="true"></span><span class="shitsudoSA" id="shitsudoSA"></span><span class="shitsudoCb" id="shitsudoSC" hidden></span><span class="shitsudoPw" id="shitsudoPw"></span>' +
+      '<span class="shitsudoSay" id="shitsudoSay" role="status" aria-live="polite" hidden></span></div>' +
+    '<div class="shitsudoAsk" id="shitsudoAsk" hidden><p class="shitsudoProb" id="shitsudoProb"></p><p class="shitsudoQ" id="shitsudoQ"></p>' +
+      '<p class="shitsudoAns" id="shitsudoAns" hidden><span class="shitsudoAnsT" id="shitsudoAnsT"></span><button type="button" class="shitsudoHb" id="shitsudoHint">ヒント</button><button type="button" class="nmemo-btn shitsudoMemoB" id="shitsudoMemo" hidden></button></p>' +
+      '<p class="shitsudoMsg" id="shitsudoMsg" role="status" aria-live="polite"></p></div>' +
+    '<div class="shitsudoStage" id="shitsudoStage"><canvas id="shitsudoCv" role="img" aria-label="まどと空気の箱の図"></canvas>' +
+      '<div class="shitsudoPanel" id="shitsudoPanel" hidden></div></div>' +
+    '<div class="shitsudoDockW"><div class="shitsudoDock" id="shitsudoDock"></div><div class="shitsudoMemoDock" id="shitsudoMemoDock" hidden></div></div>' +
+    '<i id="shitsudoPh" hidden></i>' +
+    '<div class="shitsudoSh" id="shitsudoSh" hidden><div class="shitsudoShIn" id="shitsudoShIn"></div></div>' +
+  '</div>';
+document.body.appendChild(root);
+const $s = id => document.getElementById(id);
+const cv = $s('shitsudoCv'), stage = $s('shitsudoStage'), askEl = $s('shitsudoAsk');
+const g = cv.getContext('2d');
+
+/* ---------- 音：ページの中で作る。アプリの消音に従う ---------- */
+let lmute = false;
+const muted = () => { const m = document.getElementById('mute'); return m ? m.getAttribute('aria-pressed') === 'false' : lmute; };
+let actx = null, noiseBuf = null;
+const ac = () => {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } }
+  if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+  return actx;
+};
+const tone = (a, t, f, d, type, vol, f2) => {
+  const o = a.createOscillator(), gn = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .008); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + d + .03);
+};
+const noise = (a, t, d, f1_, f2, vol) => {
+  if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate * .5, a.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+  const s = a.createBufferSource(), bp = a.createBiquadFilter(), gn = a.createGain();
+  s.buffer = noiseBuf; bp.type = 'bandpass'; bp.Q.value = 1.2;
+  bp.frequency.setValueAtTime(f1_, t); bp.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .012); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+  s.connect(bp); bp.connect(gn); gn.connect(a.destination); s.start(t); s.stop(t + d + .02);
+};
+const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+const sfx = (kind, n) => {
+  if (muted()) return;
+  try {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime + .005;
+    if (kind === 'puff') { noise(a, t, .18, 1800, 600, .09); tone(a, t, 600 + Math.random() * 120, .12, 'sine', .04, 900); }
+    else if (kind === 'pour') { noise(a, t, .16, 900, 1700, .08); tone(a, t, 420 + Math.random() * 80, .1, 'sine', .025, 620); }
+    else if (kind === 'tick') tone(a, t, 1500, .025, 'square', .02);
+    else if (kind === 'click') { noise(a, t, .04, 3000, 1500, .1); tone(a, t, 900, .05, 'square', .035, 500); }
+    else if (kind === 'card') tone(a, t, 700, .06, 'triangle', .07, 1000);
+    else if (kind === 'ok') { const f = 523.25 * Math.pow(2, PENTA[Math.min(PENTA.length - 1, Math.max(0, (n || 1) - 1))] / 12); tone(a, t, f, .16, 'triangle', .15); tone(a, t + .06, f * 1.5, .14, 'triangle', .08); tone(a, t + .12, f * 2, .2, 'sine', .06); }
+    else if (kind === 'bad') { tone(a, t, 330, .09, 'sine', .14, 520); tone(a, t + .09, 520, .16, 'sine', .12, 260); }
+    else if (kind === 'over') { tone(a, t, 500, .25, 'sine', .1, 180); noise(a, t + .05, .3, 1400, 400, .09); }
+    else if (kind === 'under') tone(a, t, 400, .28, 'sine', .09, 640);
+    else if (kind === 'pop') tone(a, t, 520, .12, 'sine', .12, 880);
+    else if (kind === 'paw') { tone(a, t, 220, .08, 'sine', .16, 140); noise(a, t, .06, 600, 200, .1); [1318.5, 1568, 2093].forEach((f, i) => tone(a, t + .1 + i * .05, f, .12, 'triangle', .06)); }
+    else if (kind === 'combo') { tone(a, t, 330, .3, 'sawtooth', .04, 990); [659.25, 830.6, 987.8, 1318.5].forEach((f, i) => tone(a, t + .2 + i * .06, f, .2, 'triangle', .1)); }
+    else if (kind === 'jackpot') { noise(a, t, .06, 6000, 3000, .12); tone(a, t, 1975.5, .08, 'square', .05); tone(a, t + .07, 2637, .25, 'triangle', .09); [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => tone(a, t + .18 + i * .07, f, .18, 'triangle', .12)); [1046.5, 1318.5, 1568, 2093].forEach(f => tone(a, t + .64, f, .9, 'triangle', .06)); }
+    else if (kind === 'party') { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(a, t + i * .1, f, .16, 'triangle', .13)); [1046.5, 1318.5, 1568].forEach(f => tone(a, t + .56, f, 1, 'triangle', .08)); }
+  } catch (e) {}
+};
+const renderMute = () => { const m = muted(); $s('shitsudoMu').innerHTML = m ? SPK_OFF : SPK_ON; $s('shitsudoMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
+
+/* ---------- 色：まどの台はいつも明るい（台の上の字はこい色） ---------- */
+const COL = {
+  sky: '#e3f1ff', sky2: '#f6fbff', frame: '#c7d4ea', frame2: '#aebfdc', ink: '#18213a', sub: '#4f5a78', glass: 'rgba(80,110,165,.8)', glassF: 'rgba(255,255,255,.5)',
+  vap: '#4aa3f0', vap2: 'rgba(74,163,240,.28)', vapL: '#1c6fc4', ok: '#14995a', okBg: '#d8f5e6', no: '#d83a22', hint: '#1d3cb4', unk: '#e0670f',
+  red: '#e2413a', red2: '#ff9a8f', tube: '#ffffff', box: 'rgba(60,100,170,.55)', boxF: 'rgba(255,255,255,.35)', meter: '#ff9f2e', meterBg: '#ffffff',
+  font: '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif'
+};
+const FZMIN = 14;   // 図の中の数字・ラベルは14px以上
+const font = (px, w) => (w || 900) + ' ' + Math.max(FZMIN, Math.round(px)) + 'px ' + COL.font;
+
+/* ---------- 大きさ ---------- */
+let W = 300, H = 300, DPR = 1;
+const resize = () => {
+  const r = stage.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  kick();
+};
+if (window.ResizeObserver) new ResizeObserver(() => { if (open) resize(); }).observe(stage);
+window.addEventListener('resize', () => { if (open) resize(); });
+
+/* ---------- 状態 ---------- */
+let open = false, raf = 0;
+let memo = null;       // 本体の計算スペース（NekoMemo.attach の返り値。ない本体では null）
+let R = null;          // the stage being played
+let fx = [];           // stamps, rings, confetti, flying dots
+let timers = [];
+let LAST = null;       // labels drawn in the last frame (for checking)
+let L = {};            // boxes of the last frame (tools, cup, thermometer, table) for the finger and checking
+const later = (f, ms) => { const r = R; const id = setTimeout(() => { timers = timers.filter(x => x !== id); if (R === r && open) f(); }, ms); timers.push(id); };
+const RN = () => R && R.rounds[R.i];
+const step = () => R && R.phase === 'ask' ? curStep() : null;
+const curStep = () => { const r = RN(); return r && r.steps ? r.steps[Math.min(R.si, r.steps.length - 1)] : null; };
+const isFinal = s => !!s && !!s.final;
+const guest = () => R && R.guests ? R.guests[Math.min(R.i, R.guests.length - 1)] : null;
+
+/* ---------- 描く：まど（いつも明るい） ---------- */
+const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+const drawPaw = (x, y, sz, p, alpha, ink) => {
+  g.save(); g.translate(x, y); g.rotate(p.rot * Math.PI / 180); g.scale(sz * p.s * .82, sz * p.s * .82);
+  g.globalAlpha = alpha; g.fillStyle = ink || p.col;
+  for (const e of pawParts(p)) { g.beginPath(); g.ellipse(e.x, e.y, e.rx, e.ry, e.r || 0, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+};
+const drawWindow = () => {
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, COL.sky); gr.addColorStop(1, COL.sky2);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // まどわく（うすく）
+  g.strokeStyle = 'rgba(150,175,215,.35)'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.moveTo(0, H * .5); g.lineTo(W, H * .5); g.stroke();
+  g.strokeStyle = COL.frame; g.lineWidth = 6; rr(3, 3, W - 6, H - 6, 18); g.stroke();
+  // 光のすじ
+  g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 10; g.beginPath(); g.moveTo(W * .62, 10); g.lineTo(W * .42, H * .45); g.stroke();
+  g.lineWidth = 4; g.beginPath(); g.moveTo(W * .72, 12); g.lineTo(W * .55, H * .38); g.stroke();
+  // お客さんの肉球スタンプ（この段階でもらったもの）
+  if (R) for (const s of R.stamps) {
+    const u = reducedMo() ? 1 : clamp((performance.now() - s.t0) / 260, 0, 1);
+    drawPaw(s.x * W, s.y * H, s.sz * (1.6 - .6 * ease(u)), guestOf(s.k).paw, .55 * u);
+  }
+};
+// 図の中の札（ラベル）。LAST に入れる（字の大きさ・重なりを試験で見る）
+const label = (txt, x, y, o) => {
+  o = o || {};
+  const px = Math.max(FZMIN, o.px || 15);
+  g.font = font(px); const w = g.measureText(txt).width, h = o.h || px * 1.32, pd = o.pad == null ? 5 : o.pad;
+  let bx = o.align === 'left' ? x : o.align === 'right' ? x - w - pd * 2 : x - w / 2 - pd;
+  let by = y - h / 2;
+  if (o.keep !== false) { bx = clamp(bx, 4, W - w - pd * 2 - 4); by = clamp(by, 4, H - h - 4); }
+  const box = { t: txt, s: px, x: bx, y: by, w: w + pd * 2, h, key: o.key || '' };
+  const glow = o.key && R && R.glow.includes(o.key);
+  if (glow) { const a = reducedMo() ? .9 : .55 + .45 * Math.sin(performance.now() / 160); g.save(); g.shadowColor = 'rgba(255,190,0,' + a + ')'; g.shadowBlur = 14; g.fillStyle = '#ffe27a'; rr(bx - 3, by - 3, w + pd * 2 + 6, h + 6, 10); g.fill(); g.restore(); }
+  if (o.bg !== null) { g.fillStyle = o.bg || 'rgba(255,255,255,.92)'; rr(bx, by, w + pd * 2, h, 8); g.fill(); if (o.line) { g.strokeStyle = o.line; g.lineWidth = 1.6; g.stroke(); } }
+  g.fillStyle = o.col || COL.ink; g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.fillText(txt, bx + pd, by + h / 2 + 1);
+  (LAST = LAST || []).push(box);
+  return box;
+};
+
+// 計算スペースを広く開いているあいだは、図を台の上の6わりにまとめ、下を書く所にする
+const memoWide = () => { try { return !!(memo && open && R && memo.isOpen() && memo.isWide()); } catch (e) { return false; } };
+const HH = () => memoWide() ? Math.max(170, Math.round(H * .6)) : H;
+const drawWriteZone = () => {
+  const hh = HH(); if (hh >= H - 40) return;
+  g.setLineDash([6, 5]); g.strokeStyle = 'rgba(29,60,180,.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(10, hh + 4); g.lineTo(W - 10, hh + 4); g.stroke(); g.setLineDash([]);
+  label('ここに書けるよ', 14, hh + 20, { align: 'left', px: 14, bg: null, pad: 0, col: '#1d3cb4', key: 'write' });
+};
+// 札を置く前に、その場所の箱を出す（label と同じ計算）。ほかの札にかかるかを見る
+const boxOf = (txt, x, y, px, pad) => { g.font = font(px); const w = g.measureText(txt).width, h = px * 1.32, pd = pad == null ? 5 : pad; return { x: clamp(x - w / 2 - pd, 4, W - w - pd * 2 - 4), y: clamp(y - h / 2, 4, H - h - 4), w: w + pd * 2, h }; };
+const hitsAny = (b, keys) => (LAST || []).some(o => keys.includes(o.key) && b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h);
+/* ---------- 描く：空気1m³の箱と、水蒸気のつぶ（段階1） ---------- */
+const boxLayout = () => {
+  const r = RN(), kw = r && r.t === 'puff' ? clamp(W * .27, 74, 104) : 0;
+  const top = 36, bot = 14, d = 16, hh = HH();
+  const aw = W - 24 - kw - d, ah = hh - top - bot - d;
+  const s = Math.max(60, Math.min(aw, ah * 1.25));
+  const bw = Math.min(aw, s), bh = Math.min(ah, s * .82);
+  const bx = 12 + (aw - bw) / 2, by = top + d + (ah - bh) / 2;
+  return { x: bx, y: by, w: bw, h: bh, d, kettle: kw ? { x: W - kw - 6, y: hh - Math.min(96, hh * .42) - 10, w: kw, h: Math.min(96, hh * .42) } : null };
+};
+const drawBox = () => {
+  const B = boxLayout(); L.box = B; L.kettle = B.kettle;
+  // 箱（前の面と、上・右の面）
+  g.fillStyle = 'rgba(255,255,255,.4)';
+  g.beginPath(); g.moveTo(B.x, B.y); g.lineTo(B.x + B.d, B.y - B.d); g.lineTo(B.x + B.w + B.d, B.y - B.d); g.lineTo(B.x + B.w, B.y); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(B.x + B.w, B.y); g.lineTo(B.x + B.w + B.d, B.y - B.d); g.lineTo(B.x + B.w + B.d, B.y + B.h - B.d); g.lineTo(B.x + B.w, B.y + B.h); g.closePath(); g.fillStyle = 'rgba(200,220,250,.45)'; g.fill();
+  g.fillStyle = COL.boxF; g.fillRect(B.x, B.y, B.w, B.h);
+  const glow = R && R.glow.includes('box');
+  g.strokeStyle = glow ? '#f0a800' : COL.box; g.lineWidth = glow ? 3.5 : 2;
+  g.strokeRect(B.x, B.y, B.w, B.h);
+  g.beginPath(); g.moveTo(B.x, B.y); g.lineTo(B.x + B.d, B.y - B.d); g.lineTo(B.x + B.w + B.d, B.y - B.d); g.lineTo(B.x + B.w + B.d, B.y + B.h - B.d); g.lineTo(B.x + B.w, B.y + B.h); g.moveTo(B.x + B.w, B.y); g.lineTo(B.x + B.w + B.d, B.y - B.d); g.stroke();
+  label('空気1m³の箱', B.x, B.y - B.d - 12, { align: 'left', px: 15, key: 'boxL', bg: 'rgba(255,255,255,.85)' });
+  // つぶ
+  const now = performance.now(), mo = !reducedMo();
+  const G = R.gather, gu = G ? clamp((now - G.t0) / G.d, 0, 1) : 0;
+  const rb = clamp(Math.min(B.w, B.h) / 22, 5, 9), rs = rb * .5;
+  const dots = R.dots || [];
+  const nb = dots.filter(o => o.big).length;
+  // めあてを図に：やかんの回は、入れる場所を点線の丸で見せる（つぶが入ると、丸がうまる）
+  const r0 = RN();
+  if (r0 && r0.t === 'puff' && R.phase === 'touch') {
+    g.setLineDash([3, 3]); g.strokeStyle = 'rgba(28,111,196,.55)'; g.lineWidth = 1.6;
+    layDotsFixed(r0.target + 4).slice(0, r0.target).forEach(o => { g.beginPath(); g.arc(B.x + o.u * B.w, B.y + o.v * B.h, rb + 1.5, 0, Math.PI * 2); g.stroke(); });
+    g.setLineDash([]);
+  }
+  dots.forEach((o, i) => {
+    let x = B.x + o.u * B.w, y = B.y + o.v * B.h;
+    if (mo && !G) { x += Math.sin(now / 900 + i * 1.7) * 2.2; y += Math.cos(now / 1100 + i * 2.3) * 2.2; }
+    if (o.fly) { const u = clamp((now - o.fly.t0) / o.fly.d, 0, 1); if (u < 1) { const e = ease(u); x = o.fly.x + (x - o.fly.x) * e; y = o.fly.y + (y - o.fly.y) * e - Math.sin(u * Math.PI) * 30; } else o.fly = null; }
+    if (G) {   // ならべる：大きいつぶは5こずつの列、小さいつぶは下の列
+      const k = o.big ? dots.slice(0, i).filter(q => q.big).length : dots.slice(0, i).filter(q => !q.big).length;
+      const gap = o.big ? rb * 2.7 : rs * 2.9;
+      const tx = o.big ? B.x + 14 + (k % 5) * gap + Math.floor(k / 10) * (gap * 5.6) : B.x + 14 + k * gap;
+      const rowY = o.big ? B.y + 16 + Math.floor((k % 10) / 5) * gap : B.y + 16 + 2 * rb * 2.7 + 8;
+      const e = ease(gu); x = x + (tx - x) * e; y = y + (rowY + (o.big ? 0 : 0) - y) * e;
+    }
+    g.fillStyle = COL.vap; g.beginPath(); g.arc(x, y, o.big ? rb : rs, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(x - (o.big ? rb : rs) * .35, y - (o.big ? rb : rs) * .35, (o.big ? rb : rs) * .3, 0, Math.PI * 2); g.fill();
+  });
+  if (G && gu >= 1) {
+    const ns = dots.length - nb;
+    label((ns ? fn((nb * 10 + ns) / 10) : nb) + 'g', B.x + B.w - 8, B.y + B.h - 22, { align: 'right', px: 20, col: COL.ok, bg: COL.okBg, key: 'gather' });
+  }
+  if (B.kettle) drawKettle(B.kettle, R.acting ? 1 : 0, 'puff');
+};
+// やかん（図形）。tilt：注いでいるとき1
+const drawKettle = (K, tilt, kind) => {
+  const glow = R && R.glow.includes('kettle');
+  g.save();
+  const cx = K.x + K.w * .55, cy = K.y + K.h * .62, rw = K.w * .36, rh = K.h * .3;
+  g.translate(cx, cy); g.rotate(-tilt * .35); g.translate(-cx, -cy);
+  if (glow) { g.save(); g.shadowColor = 'rgba(255,190,0,.9)'; g.shadowBlur = 18; g.fillStyle = 'rgba(255,226,122,.7)'; g.beginPath(); g.ellipse(cx, cy, rw * 1.35, rh * 1.5, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
+  // 注ぎ口
+  g.fillStyle = '#9fb3d6'; g.beginPath(); g.moveTo(cx - rw * .7, cy - rh * .1); g.lineTo(cx - rw * 1.55, cy - rh * .95); g.lineTo(cx - rw * 1.4, cy - rh * 1.05); g.lineTo(cx - rw * .55, cy - rh * .5); g.closePath(); g.fill();
+  // からだ
+  const gr = g.createLinearGradient(cx - rw, cy - rh, cx + rw, cy + rh); gr.addColorStop(0, '#f4f8ff'); gr.addColorStop(1, '#b6c6e4');
+  g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#7f95bf'; g.lineWidth = 2; g.stroke();
+  // ふたと取っ手
+  g.fillStyle = '#7f95bf'; g.beginPath(); g.ellipse(cx, cy - rh * .95, rw * .45, rh * .2, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#7f95bf'; g.lineWidth = 4; g.beginPath(); g.arc(cx + rw * .15, cy - rh * .55, rw * .7, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  g.restore();
+  L.spout = { x: cx - rw * 1.5, y: cy - rh * 1.05 - (tilt ? rh * .3 : 0) };
+  // ゆげ
+  if (R && R.acting && !reducedMo()) { const t = performance.now() / 120; g.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(L.spout.x - 6 - i * 7 + Math.sin(t + i) * 2, L.spout.y - 6 - i * 8, 5 + i * 2, 0, Math.PI * 2); g.fill(); } }
+  (LAST = LAST || []).push({ t: '', s: 99, x: K.x, y: K.y, w: K.w, h: K.h, key: 'kettleBox' });
+};
+
+/* ---------- 描く：温度計・入れ物・メーター・表（段階2から） ---------- */
+const tY = (T, th) => th.bot - (T - SD.TMIN) / (SD.TMAX - SD.TMIN) * (th.bot - th.top);
+const cupLayout = () => {
+  const vs = R.vs, pad = 10, hh = HH();
+  const th = { x: pad + 6, w: 12, top: 42, bot: hh - 36 };
+  th.cx = th.x + th.w / 2;
+  g.font = font(14);
+  const left = th.x + th.w + 7 + g.measureText('35').width + 6;             // 温度計と、その目もりの字
+  const sc = g.measureText('30').width + 12;                                 // 入れ物の目もりの字（g）
+  const mw = vs.meter ? 10 + 14 + 5 + g.measureText('100％').width + 4 : 0;  // メーターと、その％の字
+  const kw = vs.kettleSide ? clamp(W * .2, 60, 86) : 0;
+  let tw = vs.table ? clamp(W * .3, 78, 116) : 0;
+  const over = left + sc + 44 + mw + kw + (tw ? tw + 6 : 0) + pad - W;
+  if (over > 0 && tw) tw = Math.max(68, tw - over);                         // せまい画面では表を細くする
+  const right = W - pad - (tw ? tw + 6 : 0);
+  const avail = right - left - mw - kw;
+  const cw = clamp((avail - sc) * .7, 40, 104);
+  const cx = left + sc + Math.max(0, (avail - sc - cw) / 2);
+  const yB = hh - 16, yT = 56;
+  return { th, cup: { x: cx, w: cw, yB, yT }, meter: mw ? { x: cx + cw + 10, w: 14 } : null, table: tw ? { x: W - pad - tw, w: tw } : null, kettle: kw ? { x: right - kw - 2, y: Math.max(40, yT - 6), w: kw, h: Math.min(80, (yB - yT) * .5) } : null };
+};
+const drawThermo = th => {
+  const vs = R.vs, T = vs.tA;
+  const glow = R.glow.includes('thermo');
+  // 管
+  g.fillStyle = COL.tube; rr(th.x, th.top - 8, th.w, th.bot - th.top + 18, 6); g.fill();
+  g.strokeStyle = glow ? '#f0a800' : '#8ea3c8'; g.lineWidth = glow ? 3 : 1.6; g.stroke();
+  // 目もり
+  const span = th.bot - th.top, step = span / 7 >= 17 ? 5 : span / 3.5 >= 17 ? 10 : span / 1.75 >= 17 ? 20 : 35;
+  g.strokeStyle = '#8ea3c8'; g.lineWidth = 1.2;
+  for (let t = 0; t <= 35; t += 5) {
+    const y = tY(t, th);
+    g.beginPath(); g.moveTo(th.x + th.w, y); g.lineTo(th.x + th.w + 5, y); g.stroke();
+    if (t % step === 0 && !(vs.t2 != null && Math.abs(y - tY(vs.t2, th)) < 20)) label(String(t), th.x + th.w + 7, y, { align: 'left', px: 14, bg: null, pad: 0, col: COL.sub, keep: false });
+  }
+  // 液（赤）
+  const y = tY(clamp(T, 0, 35), th);
+  g.fillStyle = COL.red; rr(th.x + 3, y, th.w - 6, th.bot - y + 6, 3); g.fill();
+  g.beginPath(); g.arc(th.cx, th.bot + 14, 12, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#8ea3c8'; g.lineWidth = 1.6; g.stroke();
+  if (vs.drag) { g.fillStyle = '#fff'; g.beginPath(); g.arc(th.cx, y, 9, 0, Math.PI * 2); g.fill(); g.strokeStyle = COL.red; g.lineWidth = 3; g.stroke(); }
+  // めあてを図に：温度計の回は、めあての温度に印（左の三角）
+  const r0 = RN();
+  if (r0 && r0.t === 'thermo' && R.phase === 'touch') {
+    const yT = tY(r0.target, th);
+    g.fillStyle = '#ff7a00'; g.beginPath(); g.moveTo(th.x - 2, yT); g.lineTo(th.x - 11, yT - 6); g.lineTo(th.x - 11, yT + 6); g.closePath(); g.fill();
+  }
+  // 朝の温度（温度が2つの回）
+  if (vs.t2 != null) {
+    const y2 = tY(vs.t2, th);
+    g.strokeStyle = '#3b7bd9'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(th.x - 4, y2); g.lineTo(th.x + th.w + 4, y2); g.stroke();
+    label('朝', th.x + th.w + 6, y2, { align: 'left', px: 14, pad: 3, col: '#1d4f9e', bg: 'rgba(232,242,255,.95)', line: '#3b7bd9', key: 'tempA' });
+  }
+  const tl = (vs.t2 != null ? '昼' : '') + Math.round(T) + '℃';
+  const tb = label(tl, th.cx - 6, 18, { align: 'left', px: 18, col: COL.red, bg: 'rgba(255,255,255,.92)', key: 'temp' });
+  L.tempBox = tb;
+  if (vs.t2 != null) label('朝' + vs.t2 + '℃', tb.x + tb.w + 6, 18, { align: 'left', px: 16, col: '#1d4f9e', bg: 'rgba(232,242,255,.95)', line: '#3b7bd9', key: 'tempA2' });
+  L.th = { x: th.x - 14, y: th.top - 16, w: th.w + 40, h: th.bot - th.top + 44 };
+};
+const scaleStep = k => [1, 2, 5, 10, 20, 50].find(s => s * k >= 18) || 50;
+const drawCup = (C, M) => {
+  const vs = R.vs, now = performance.now();
+  const k = (C.yB - C.yT) / vs.kA;
+  const limG = vs.limA, amtG = Math.max(0, vs.amtA);
+  const rimY = C.yB - limG * k, fillY = C.yB - Math.min(amtG, limG) * k;
+  L.cup = { x: C.x, y: rimY, w: C.w, h: C.yB - rimY, k, yB: C.yB };
+  // 目もり（g）
+  const s = scaleStep(k);
+  g.strokeStyle = 'rgba(70,100,160,.45)'; g.lineWidth = 1;
+  const topG = Math.floor(vs.kA / s) * s, scl = [];
+  for (let v = 0; v <= topG + 1e-9; v += s) {
+    const y = C.yB - v * k;
+    g.beginPath(); g.moveTo(C.x - 6, y); g.lineTo(C.x - 1, y); g.stroke();
+    if (y > 12) scl.push([v, y]);    // 字は、札をかいたあとに（札にかかる字は出さない）
+  }
+  if (vs.hideCup) {
+    // 大きさがまだ分からない入れ物（ためすと出る）
+    g.setLineDash([6, 6]); g.strokeStyle = 'rgba(70,100,160,.6)'; g.lineWidth = 2;
+    rr(C.x, C.yT + (C.yB - C.yT) * .35, C.w, (C.yB - C.yT) * .65, 10); g.stroke(); g.setLineDash([]);
+    label('？', C.x + C.w / 2, C.yT + (C.yB - C.yT) * .62, { px: 30, col: COL.unk, bg: null });
+  } else {
+    // 中身（水蒸気）
+    const frost = vs.frost && !vs.reveal;
+    g.save(); rr(C.x + 2, rimY, C.w - 4, C.yB - rimY - 1, 10); g.clip();
+    if (!frost) {
+      const gr = g.createLinearGradient(0, fillY, 0, C.yB); gr.addColorStop(0, 'rgba(110,185,255,.75)'); gr.addColorStop(1, 'rgba(60,140,230,.85)');
+      g.fillStyle = gr; g.fillRect(C.x, fillY, C.w, C.yB - fillY);
+      const n = Math.min(60, Math.round(amtG * 1.2)), mo = !reducedMo();
+      g.fillStyle = 'rgba(255,255,255,.55)';
+      for (let i = 0; i < n; i++) {
+        const u = (i * 0.6180339) % 1, v = ((i * 0.37 + 0.13) % 1);
+        const x = C.x + 6 + u * (C.w - 12) + (mo ? Math.sin(now / 700 + i) * 1.5 : 0);
+        const y = fillY + 5 + v * Math.max(0, C.yB - fillY - 10) + (mo ? Math.cos(now / 900 + i) * 1.5 : 0);
+        g.beginPath(); g.arc(x, y, 2.4, 0, Math.PI * 2); g.fill();
+      }
+    } else {
+      g.fillStyle = 'rgba(205,220,240,.85)'; g.fillRect(C.x, rimY, C.w, C.yB - rimY);
+      g.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(C.x + C.w * ((i * .37) % 1), rimY + (C.yB - rimY) * ((i * .61) % 1), 7, 0, Math.PI * 2); g.fill(); }
+    }
+    // 10こに分けた線
+    if (vs.div10) { g.strokeStyle = 'rgba(30,60,120,.55)'; g.lineWidth = 1.2; g.setLineDash([4, 4]); for (let i = 1; i < 10; i++) { const y = C.yB - (C.yB - rimY) * i / 10; g.beginPath(); g.moveTo(C.x + 3, y); g.lineTo(C.x + C.w - 3, y); g.stroke(); } g.setLineDash([]); }
+    g.restore();
+    // ガラス
+    const glow = R.glow.includes('cup');
+    g.strokeStyle = glow ? '#f0a800' : COL.glass; g.lineWidth = glow ? 4 : 2.5;
+    g.beginPath(); g.moveTo(C.x - 3, rimY); g.lineTo(C.x, rimY + 2); g.lineTo(C.x, C.yB - 10); g.quadraticCurveTo(C.x, C.yB, C.x + 10, C.yB); g.lineTo(C.x + C.w - 10, C.yB); g.quadraticCurveTo(C.x + C.w, C.yB, C.x + C.w, C.yB - 10); g.lineTo(C.x + C.w, rimY + 2); g.lineTo(C.x + C.w + 3, rimY); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(C.x + 7, rimY + 8); g.lineTo(C.x + 7, C.yB - 14); g.stroke();
+    if (frost) { const qh = C.yB - rimY, qp = qh < 100 ? 20 : 26; label('？', C.x + C.w / 2, vs.amtShow ? rimY + (qh - 24) / 2 : (rimY + C.yB) / 2, { px: qp, col: COL.unk, bg: null }); }   // 「いま」の札（下）にかからない所
+    // あふれた水蒸気（ためしで入れすぎたとき）
+    if (vs.over > 0) {
+      const ou = vs.overT ? clamp((now - vs.overT) / 900, 0, 1) : 1;
+      g.fillStyle = 'rgba(74,163,240,.8)';
+      for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1, x = C.x + C.w / 2 + side * (C.w / 2 + 6 + (i % 3) * 5) * (.4 + .6 * ou), y = rimY - 6 + ou * (20 + (i * 13) % 40); g.beginPath(); g.arc(x, y, 3.2, 0, Math.PI * 2); g.fill(); }
+    }
+  }
+  // 札：限度・いまある・すき間
+  if (!vs.hideCup) {
+    const kn = vs.known;
+    const limTxt = '限度' + (kn.lim ? f1(Math.round(vs.limT * 10)) + 'g' : '？g');
+    label(limTxt, C.x + C.w / 2, rimY - 15, { px: 15, col: kn.lim ? (vs.newK === 'lim' ? COL.ok : COL.ink) : COL.unk, key: 'lim', line: kn.lim ? null : '#f0a060' });
+    if (vs.amtShow && amtG > 0 && !(vs.frost && !vs.reveal)) {
+      const txt = 'いま' + (kn.amt ? f1(Math.round(vs.amtT * 10)) + 'g' : '？g');
+      const ly = fillY + 14 < C.yB - 6 ? fillY + 13 : fillY - 13;
+      label(txt, C.x + C.w / 2, clamp(ly, rimY + 12, C.yB - 10), { px: 14, col: COL.vapL, key: 'amt' });
+    } else if (vs.amtShow && vs.frost && !vs.reveal) {
+      label('いま' + f1(Math.round(vs.amtT * 10)) + 'g', C.x + C.w / 2, C.yB - 14, { px: 14, col: COL.vapL, key: 'amt' });
+    }
+  }
+  // ためしの線（子どもが答えた量・％の高さ）。札は「限度」「いま」の札にかからない所へ
+  if (vs.line != null) {
+    const y = C.yB - vs.line * k;
+    g.strokeStyle = vs.lineCol || '#ff7a00'; g.lineWidth = 2.5; g.setLineDash([7, 5]);
+    g.beginPath(); g.moveTo(C.x - 10, y); g.lineTo(C.x + C.w + (M ? M.w + 14 : 10), y); g.stroke(); g.setLineDash([]);
+    if (vs.lineTxt) {
+      const cand = [y - 14, y + 14, y - 34, y + 34].map(v => clamp(v, 12, H - 12));
+      const ly = cand.find(v => !hitsAny(boxOf(vs.lineTxt, C.x + C.w / 2, v, 15), ['lim', 'amt', 'temp', 'tempA2'])) || cand[0];
+      label(vs.lineTxt, C.x + C.w / 2, ly, { px: 15, col: '#8a3d00', bg: 'rgba(255,240,220,.95)', line: '#ff9a3c', key: 'line' });
+    }
+  }
+  // 入れ物の目もりの字（札にかかるものはかかない）
+  scl.forEach(([v, y]) => {
+    g.font = font(14); const w = g.measureText(String(v)).width;
+    if (!hitsAny({ x: C.x - 8 - w, y: y - 9, w, h: 18 }, ['lim', 'amt', 'line', 'temp', 'tempA2'])) label(String(v), C.x - 8, y, { align: 'right', px: 14, bg: null, pad: 0, col: COL.sub, keep: false });
+  });
+  // メーター（満ちぐあい％）
+  if (M && !vs.hideCup) {
+    const mh = C.yB - rimY;
+    g.fillStyle = COL.meterBg; rr(M.x, rimY, M.w, mh, 6); g.fill();
+    g.strokeStyle = R.glow.includes('pct') ? '#f0a800' : '#8ea3c8'; g.lineWidth = R.glow.includes('pct') ? 3 : 1.5; g.stroke();
+    if (vs.mA > 0) {
+      const top = Math.max(C.yT - 18, C.yB - mh * vs.mA / 100);
+      g.fillStyle = vs.mA > 100.5 ? COL.red : COL.meter; rr(M.x + 2, top, M.w - 4, C.yB - top - 1, 4); g.fill();
+    }
+    const yP = vs.pTarget != null ? C.yB - mh * vs.pTarget / 100 : null;
+    for (const p of [0, 50, 100]) { const y = C.yB - mh * p / 100; g.strokeStyle = '#8ea3c8'; g.lineWidth = 1; g.beginPath(); g.moveTo(M.x + M.w, y); g.lineTo(M.x + M.w + 4, y); g.stroke(); if ((mh > 60 || p !== 50) && !(yP != null && Math.abs(y - yP) < 20)) label(p + '％', M.x + M.w + 5, y, { align: 'left', px: 14, bg: null, pad: 0, col: COL.sub, keep: false }); }
+    if (vs.pTarget != null) {
+      const y = C.yB - mh * vs.pTarget / 100;
+      g.strokeStyle = '#7a3cd0'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(M.x - 4, y); g.lineTo(M.x + M.w + 4, y); g.stroke();
+      label(vs.pTarget + '％', M.x + M.w + 3, y, { align: 'left', px: 14, pad: 2, col: '#4b1f8f', bg: 'rgba(243,235,255,.96)', line: '#9b6be0', key: 'pct' });
+    }
+    L.meter = { x: M.x, y: rimY, w: M.w, h: mh };
+  }
+};
+const drawTable = T => {
+  const vs = R.vs, head = vs.table.head, hh = HH();
+  let rows = vs.table.rows;
+  const fit = Math.max(2, Math.floor((hh - 22) / 16) - 1);
+  if (rows.length > fit) {
+    // 図がとても低いときだけ。問いに要る行（その温度・ねらいの量・光っている行・まとめの10℃ごと）は必ず残す
+    const r = RN() || {}, need = t => R.glow.includes('row:' + t) || vs.rowOn === t || t === r.T || t === r.T2 || (r.target10 != null && SD.L10(t) === r.target10) || (r.t === 'sum' && t % 10 === 0);
+    const must = rows.filter(need), rest = rows.filter(t => !need(t)), st2 = Math.ceil(rest.length / Math.max(1, fit - must.length));
+    rows = must.concat(fit > must.length ? rest.filter((t, i) => i % st2 === 0).slice(0, fit - must.length) : []).sort((a, b) => a - b);
+  }
+  const n = rows.length;
+  g.font = font(14);
+  const cap = g.measureText(head).width > T.w - 8 ? [head.slice(0, 2), head.slice(2)] : [head];
+  let capN = cap.length, rh = clamp((hh - 28) / (n + 1 + capN), 16, 24);
+  if (rh * (n + 1 + capN) > hh - 22) { capN = 0; rh = clamp((hh - 22) / (n + 1), 16, 24); }
+  const px = rh >= 21 && T.w >= 84 ? 15 : 14, lh = Math.min(px * 1.32, rh);
+  const tot = rh * (n + 1 + capN) + 4;
+  let y = Math.max(10, (hh - tot) / 2 - 4);
+  const c1 = Math.round(T.w * .45);
+  g.fillStyle = 'rgba(255,255,255,.95)'; rr(T.x, y, T.w, tot, 10); g.fill();
+  g.strokeStyle = '#9fb3d6'; g.lineWidth = 1.4; g.stroke();
+  for (let i = 0; i < capN; i++) { label(cap[i], T.x + T.w / 2, y + rh / 2 + 2, { px: 14, h: lh, bg: null, pad: 0, col: COL.sub, key: 'tcap' }); y += rh; }
+  label('温度', T.x + c1 / 2, y + rh / 2 + 2, { px: 14, h: lh, bg: null, pad: 0, col: COL.sub, key: 'th1' });
+  label(capN || head.length > 4 ? 'g' : head, T.x + c1 + (T.w - c1) / 2, y + rh / 2 + 2, { px: 14, h: lh, bg: null, pad: 0, col: COL.sub, key: 'th2' });
+  g.strokeStyle = '#c3d0e8'; g.lineWidth = 1; g.beginPath(); g.moveTo(T.x + 4, y + rh + 1); g.lineTo(T.x + T.w - 4, y + rh + 1); g.moveTo(T.x + c1, y + 3); g.lineTo(T.x + c1, y + rh * (n + 1)); g.stroke();
+  y += rh + 2;
+  L.rows = {};
+  rows.forEach(t => {
+    const key = 'row:' + t, glow = R.glow.includes(key), hit = vs.rowOn === t;
+    if (glow || hit) { g.fillStyle = glow ? '#ffe27a' : '#e3f6ea'; rr(T.x + 3, y, T.w - 6, rh, 6); g.fill(); }
+    label(t + '℃', T.x + c1 / 2, y + rh / 2 + 1, { px, h: lh, bg: null, pad: 0, col: COL.ink, key });
+    label(f1(SD.L10(t)), T.x + c1 + (T.w - c1) / 2, y + rh / 2 + 1, { px, h: lh, bg: null, pad: 0, col: COL.ink, key: key + 'v' });
+    L.rows[t] = { x: T.x, y, w: T.w, h: rh };
+    y += rh;
+  });
+};
+const drawCupView = () => {
+  const C = cupLayout(); L.lay = C;
+  if (R.vs.table) drawTable(C.table);
+  drawThermo(C.th);
+  drawCup(C.cup, C.meter);
+  if (R.vs.kettleSide || R.vs.pour) {
+    const K = C.kettle || { x: C.cup.x + C.cup.w * .55, y: Math.max(8, L.cup.y - 70), w: 64, h: 56 };
+    L.kettle = K;
+    drawKettle(K, R.vs.pour ? 1 : (R.acting ? .6 : 0), 'fill');
+    if (R.vs.pour && !reducedMo()) { g.strokeStyle = 'rgba(120,190,255,.8)'; g.lineWidth = 3; g.setLineDash([3, 6]); g.beginPath(); g.moveTo(L.spout.x, L.spout.y); g.quadraticCurveTo(L.spout.x - 10, (L.spout.y + L.cup.y) / 2, L.cup.x + L.cup.w / 2, L.cup.y + 8); g.stroke(); g.setLineDash([]); }
+  }
+};
+
+/* ---------- 描く：猫・ふきだし・紙ふぶき・判 ---------- */
+const drawFx = () => {
+  const now = performance.now();
+  fx = fx.filter(f => now - f.t0 < (f.d || 1000));
+  for (const f of fx) {
+    const u = (now - f.t0) / (f.d || 1000);
+    if (f.k === 'conf') { const x = f.x + f.vx * u * 60, y = f.y + f.vy * u * 60 + 140 * u * u; g.save(); g.translate(x, y); g.rotate(f.r + u * 6); g.fillStyle = f.c; g.globalAlpha = 1 - u * .6; g.fillRect(-4, -2.5, 8, 5); g.restore(); }
+    else if (f.k === 'ring') { g.strokeStyle = 'rgba(255,200,40,' + (1 - u) + ')'; g.lineWidth = 4; g.beginPath(); g.arc(f.x, f.y, 14 + u * 60, 0, Math.PI * 2); g.stroke(); }
+    else if (f.k === 'stamp') {
+      const sc = reducedMo() ? 1 : u < .15 ? 1.6 - u / .15 * .6 : 1;
+      g.save(); g.translate(W / 2, f.y || H * .3); g.scale(sc, sc); g.rotate(-.06);
+      g.globalAlpha = u > .8 ? (1 - u) / .2 : 1;
+      g.font = font(f.px || 26); const tw = g.measureText(f.txt).width;
+      g.fillStyle = f.bg || '#fff6d6'; rr(-tw / 2 - 14, -24, tw + 28, 48, 14); g.fill();
+      g.strokeStyle = f.line || '#f0a800'; g.lineWidth = 3; g.stroke();
+      g.fillStyle = f.col || '#b05a00'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(f.txt, 0, 2); g.restore();
+      (LAST = LAST || []).push({ t: f.txt, s: f.px || 26, x: W / 2 - tw / 2 - 14, y: (f.y || H * .3) - 24, w: tw + 28, h: 48, key: 'stamp', fx: 1 });
+    }
+  }
+};
+const confetti = n => {
+  if (reducedMo()) return;
+  const cs = ['#ffcf3f', '#ff6b8b', '#5fd39a', '#5aa9ff', '#c58bff'];
+  for (let i = 0; i < n; i++) fx.push({ k: 'conf', x: W * (.2 + Math.random() * .6), y: H * .2, vx: (Math.random() - .5) * 5, vy: -2 - Math.random() * 3, r: Math.random() * 6, c: cs[i % cs.length], t0: performance.now(), d: 1400 + Math.random() * 500 });
+};
+const stamp = (txt, o) => { fx = fx.filter(f => f.k !== 'stamp'); fx.push(Object.assign({ k: 'stamp', txt, t0: performance.now(), d: 1500 }, o || {})); kick(); };
+const drawFinger = () => {
+  if (!R || !R.demo || R.phase !== 'touch') return;
+  const r = RN(), now = performance.now(), u = reducedMo() ? .5 : (now % 1500) / 1500;
+  let x, y, txt;
+  if (r.t === 'thermo' && L.th) { x = L.th.x + 20; y = L.th.y + L.th.h * (.75 - .45 * Math.sin(u * Math.PI)); txt = '指で上下になぞる'; }
+  else if (L.kettle) { x = L.kettle.x + L.kettle.w * .55; y = L.kettle.y + L.kettle.h * .62; txt = 'ここをタップ'; }
+  else return;
+  g.strokeStyle = 'rgba(255,170,0,' + (1 - u) + ')'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 16 + u * 22, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = 'rgba(255,170,0,.85)'; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill();
+  if (r.t === 'thermo' && L.tempBox) label(txt, L.tempBox.x + L.tempBox.w + 8, L.tempBox.y + L.tempBox.h / 2, { align: 'left', px: 16, col: '#7a4300', bg: 'rgba(255,246,214,.96)', line: '#f0a800', key: 'demo' });
+  else {
+    const keys = ['lim', 'amt', 'temp', 'tempA2', 'line', 'tcap', 'th1', 'th2'], K = L.kettle;
+    const cand = [[x, y - 40, 'center'], [x, K.y + K.h + 14, 'center'], [K.x - 6, y, 'right'], [x, y + 40, 'center']];
+    const bx = c => { const b = boxOf(txt, c[0], clamp(c[1], 14, H - 14), 16); if (c[2] === 'right') b.x = clamp(c[0] - b.w, 4, W - b.w - 4); return b; };
+    const c = cand.find(c => { const b = bx(c); return b.y + b.h <= H - 2 && !hitsAny(b, keys); }) || cand[0];
+    label(txt, c[0], clamp(c[1], 14, H - 14), { align: c[2], px: 16, col: '#7a4300', bg: 'rgba(255,246,214,.96)', line: '#f0a800', key: 'demo' });
+  }
+};
+
+/* ---------- 毎コマ ---------- */
+const kick = () => { if (open && !raf) raf = requestAnimationFrame(frame); };
+const animTo = (cur, tgt, sp) => Math.abs(tgt - cur) < .004 ? tgt : cur + (tgt - cur) * sp;
+function frame() {
+  raf = 0;
+  if (!open) return;
+  let busy = false;
+  if (R && R.vs) {
+    const vs = R.vs, sp = reducedMo() ? 1 : .2;
+    for (const [a, t] of [['tA', 'tT'], ['limA', 'limT'], ['amtA', 'amtT'], ['kA', 'kT'], ['mA', 'mT']]) { const nv = animTo(vs[a], vs[t], sp); if (nv !== vs[a]) busy = true; vs[a] = nv; }
+  }
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  LAST = []; L = {};
+  drawWindow();
+  if (R && R.view === 'box') drawBox();
+  else if (R && R.view === 'cup') drawCupView();
+  if (R) drawWriteZone();
+  drawFinger();
+  drawFx();
+  if (fx.length || (R && (R.view === 'box' || R.glow.length || R.demo || R.vs && (R.vs.over || R.vs.pour)) && !reducedMo()) || busy || (R && R.stamps.some(s => performance.now() - s.t0 < 300))) kick();
+  else if (R && R.view === 'cup' && !reducedMo()) setTimeout(kick, 120);   // つぶのゆらぎ（ゆっくり）
+}
+
+/* ---------- 上の列（お客さん・れんぞく・肉球の数） ---------- */
+const statSet = () => {
+  const gs = $s('shitsudoGs');
+  if (R && R.guests) {
+    const cur = guest(), wait = R.guests.slice(R.i + 1, R.i + 3);
+    gs.innerHTML = [cur].concat(wait).filter(Boolean).map((c, i) => '<img class="shitsudoG' + (i === 0 ? ' on' : '') + '" alt="" src="' + PHOTO[c.k] + '">').join('');
+  } else gs.innerHTML = '';
+  $s('shitsudoSA').textContent = R && R.rounds ? (R.i + 1) + '／' + R.rounds.length : '';
+  const c = $s('shitsudoSC');
+  if (R && R.combo >= 2) { c.hidden = false; c.textContent = R.combo + 'れんぞく'; } else c.hidden = true;
+  const tot = Object.values(st.paw).reduce((a, b) => a + b, 0);
+  $s('shitsudoPw').innerHTML = pawSvg(GUESTS[0].paw, 20, '#e2708f') + '<span>' + tot + '</span>';
+};
+let sayT = 0;
+const say = (txt, ms, strong) => {
+  const e = $s('shitsudoSay'); e.textContent = txt; e.hidden = false; e.classList.toggle('on', !!strong);
+  clearTimeout(sayT); sayT = setTimeout(() => { e.hidden = true; }, ms || 1300);
+};
+const lvButton = () => { $s('shitsudoLv').innerHTML = '段階' + posOf(st.sel) + DOWN; };
+
+/* ---------- 問いの欄 ---------- */
+const showAsk = on => { askEl.hidden = !on; };
+const setMsg = (html, cls) => { const m = $s('shitsudoMsg'); m.innerHTML = html ? (cls ? '<span class="' + cls + '">' + html + '</span>' : html) : ''; };
+const exprTxt = () => R.expr ? '式「' + R.expr + '」' : '';
+const qText = s => s.q.replace('{式}', exprTxt());
+const probText = r => r.prob.replace('@', guest() ? guest().n : 'お客さん');
+const askSet = () => {
+  const r = RN(); if (!r) { showAsk(false); return; }
+  showAsk(true);
+  const gst = guest();
+  $s('shitsudoProb').innerHTML = (r.t === 'sum' ? '<b>まとめ</b>' : '<b>' + esc(gst ? gst.n : '') + '</b>') + esc(r.t === 'sum' ? '気づいたことを、たしかめよう' : probText(r).replace(/^[^：]*：/, ''));
+  const s = curStep();
+  if (R.phase === 'touch') $s('shitsudoQ').textContent = touchQ(r);
+  else if (s) $s('shitsudoQ').textContent = qText(s);
+  ansLine();
+};
+const touchQ = r => r.t === 'puff' ? 'やかんをタップして、水蒸気を' + r.target + 'g入れよう。入れたら「できた」' :
+  r.t === 'thermo' ? '温度計を指で動かして、' + r.target + '℃にしよう' :
+  r.t === 'fill' ? '入れ物がちょうどいっぱいになるまで、やかんで水蒸気を入れよう' : '';
+// 短い選択肢は2列にならべ、ヒントもその中に入れる（図を大きく残す）
+const pickTwo = s => s.k === 'pick' && s.choices.every(c => c.length <= 8);
+const ansLine = () => {
+  const a = $s('shitsudoAns'), s = curStep(), t = $s('shitsudoAnsT'), hb = $s('shitsudoHint');
+  if (!R || R.phase === 'touch' || !s || R.phase === 'done' || R.phase === 'none' || pickTwo(s)) { a.hidden = true; syncMemo(); return; }
+  a.hidden = false; a.classList.toggle('pk', s.k === 'pick'); a.classList.toggle('hu', R.hint > 0); a.classList.toggle('nm', s.k === 'num');
+  const hs = SD.hintsOf(s);
+  hb.disabled = R.phase !== 'ask' || R.hint >= hs.length;
+  hb.textContent = R.hint ? 'ヒント' + Math.min(R.hint, hs.length) + '/' + hs.length : 'ヒント';
+  if (s.k === 'num') {
+    t.innerHTML = '<span class="shitsudoKv' + (R.phase === 'test' || R.phase === 'wait' ? (R.lastOk ? ' ok' : '') : '') + '">' + esc(R.inp || '') + '</span>' + esc(s.unit) +
+      '<button type="button" class="shitsudoKc" data-a="kpClr"' + (R.phase !== 'ask' || !R.inp ? ' disabled' : '') + '>けす</button>';
+  } else if (s.k === 'build') {
+    const need = s.build.use.length * 2 - 1, cells = [];
+    for (let i = 0; i < need; i++) { const v = R.toks[i]; cells.push('<span class="shitsudoSl' + (i % 2 ? ' op' : '') + (v != null ? ' on' : '') + '">' + (v != null ? esc(v) : (i % 2 ? '○' : '□')) + '</span>'); }
+    t.innerHTML = '<span class="shitsudoSls">' + cells.join('') + '</span><button type="button" class="shitsudoKc" data-a="tkBack"' + (R.phase !== 'ask' || !R.toks.length ? ' disabled' : '') + '>けす</button>';
+  } else t.innerHTML = '';
+  syncMemo();
+};
+
+/* ---------- 段階・回のはじめ ---------- */
+const newVs = () => ({ tA: 20, tT: 20, t2: null, limA: SD.L10(20) / 10, limT: SD.L10(20) / 10, amtA: 0, amtT: 0, kA: 20, kT: 20, mA: 0, mT: 0, table: null, meter: false, div10: false,
+  hideCup: false, frost: false, reveal: false, known: {}, newK: '', amtShow: true, line: null, lineTxt: '', pTarget: null, drag: false, over: 0, overT: 0, pour: false, kettleSide: false, rowOn: null });
+const newStage = id => {
+  const S = SD.stageInfo(id);
+  const rounds = SD.roundsOf(id, rnd);
+  const og = guestsOpen(), guests = [];
+  let last = null;
+  for (let i = 0; i < rounds.length; i++) { let c; for (let k = 0; k < 9; k++) { c = og[Math.floor(rnd() * og.length)]; if (c !== last) break; } guests.push(c); last = c; }
+  R = { S, rounds, guests, i: 0, si: 0, miss: 0, hintN: 0, combo: 0, maxC: 0, paws: 0, served: 0, stamps: [], glow: [], phase: 'none', view: id === 1 ? 'box' : 'cup', vs: newVs(), dots: [], hint: 0, wrong: 0, inp: '', toks: [], expr: '', demo: false, x: 0, picked: [] };
+};
+// つぶの場所（重ならないように、ます目に少しずらして置く）
+const layDots = (nb, ns) => {
+  const n = nb + ns, cols = Math.ceil(Math.sqrt(n * 1.4)), rows = Math.ceil(n / cols), cells = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push([c, r]);
+  const pick2 = SD.shuffle(rnd, cells).slice(0, n);
+  return pick2.map(([c, r], i) => ({ u: .1 + .8 * (c + .5 + (rnd() - .5) * .5) / cols, v: .12 + .78 * (r + .5 + (rnd() - .5) * .5) / rows, big: i < nb }));
+};
+const startRound = () => {
+  const r = RN(), vs = R.vs;
+  memoClear();
+  R.si = 0; R.hint = 0; R.wrong = 0; R.inp = ''; R.toks = []; R.expr = ''; R.glow = []; R.x = 0; R.picked = []; R.lastOk = false; R.gather = null; R.firstTry = true;
+  vs.line = null; vs.lineTxt = ''; vs.over = 0; vs.pour = false; vs.reveal = false; vs.newK = ''; vs.drag = false; vs.rowOn = null; vs.mT = 0; vs.pTarget = null; vs.kettleSide = false; vs.t2 = null; vs.hideCup = false; vs.frost = false; vs.div10 = false;
+  setMsg('');
+  if (r.t === 'puff' || r.t === 'count') { R.view = 'box'; R.dots = r.t === 'count' ? layDots(r.big, r.small) : []; }
+  else if (r.t !== 'sum') R.view = 'cup';
+  if (R.view === 'cup' && r.t !== 'sum') {
+    const T = r.T != null ? r.T : r.from != null ? r.from : vs.tT;
+    vs.tT = T; if (R.i === 0 || reducedMo()) vs.tA = T;
+    vs.t2 = r.T2 != null ? r.T2 : null;
+    vs.limT = SD.L10(T) / 10; vs.amtT = (r.amt10 || 0) / 10;
+    vs.table = r.table || null;
+    vs.meter = R.S.id >= 4;
+    vs.div10 = !!(r.show && r.show.div10);
+    vs.known = { lim: !!(r.show && r.show.lim) || r.t === 'thermo' || r.t === 'fill', amt: true };
+    vs.amtShow = r.t !== 'read' && r.t !== 'rlook' && (r.amt10 || 0) > 0;
+    // 入れ物の目もりの大きさ（その回で使う限度が、図いっぱいに近くなるように）
+    const need = r.t === 'thermo' ? 40 : r.t === 'rlook' ? 40 : Math.max(SD.L10(T) / 10, r.T2 != null ? SD.L10(r.T2) / 10 : 0);
+    vs.kT = Math.max(6, need * 1.08); if (R.i === 0 || reducedMo()) vs.kA = vs.kT;
+    vs.hideCup = r.t === 'read' || r.t === 'rlook';
+    vs.frost = r.t === 'pct';
+    vs.drag = r.t === 'thermo';
+    vs.kettleSide = r.t === 'fill';
+    if (r.t === 'rev') { vs.amtT = 0; vs.pTarget = r.p; vs.known.pct = true; }
+    if (r.t === 'rlook') { vs.limT = 0; vs.line = r.target10 / 10; vs.lineTxt = f1(r.target10) + 'g'; vs.lineCol = '#7a3cd0'; vs.hideCup = true; }
+    if (r.t === 'see') vs.known.lim = true;
+  }
+  if (r.t === 'sum' && r.table) {   // まとめの回で表と温度計を使う（段階2）
+    R.view = 'cup'; vs.table = r.table; vs.known = { lim: true, amt: true }; vs.kT = 40 * 1.08; if (reducedMo()) vs.kA = vs.kT; vs.amtT = 0; vs.amtShow = false;
+    vs.drag = !!r.explore; vs.rowOn = vs.table.rows.includes(vs.tT) ? vs.tT : null;
+  }
+  if (r.touch) {
+    R.phase = 'touch';
+    R.demo = !st.dm[R.S.id];
+    if (r.t === 'fill') vs.amtT = r.amt10 / 10;
+  } else R.phase = 'ask';
+  askSet(); setDock(); statSet(); kick();
+  if (R.phase === 'ask') startStep();
+};
+const startStep = () => {
+  R.hint = 0; R.wrong = 0; R.inp = ''; R.toks = []; R.glow = []; R.firstTry = true;
+  askSet(); setDock(); kick();
+};
+
+/* ---------- 手でさわる回（やかん・温度計） ---------- */
+let actT = 0;
+const puffOnce = () => {
+  const r = RN(); if (!R || R.phase !== 'touch') return;
+  sfx('puff'); R.acting = true; clearTimeout(actT); actT = setTimeout(() => { if (R) { R.acting = false; kick(); } }, 260);
+  if (R.demo) { R.demo = false; st.dm[R.S.id] = 1; saveSt(); }
+  if (r.t === 'puff') {
+    const B = boxLayout(), n = R.dots.length;
+    const slots = layDotsFixed(Math.max(n + 1, r.target + 4));
+    const d = Object.assign({}, slots[n], { big: true });
+    const sp = L.spout || { x: B.x + B.w, y: B.y + B.h };
+    d.fly = { x: sp.x, y: sp.y, t0: performance.now(), d: reducedMo() ? 1 : 380 };
+    R.dots.push(d); R.x++;
+    if (Math.random() < .25) say(pick(CAT.puff), 700);
+  } else if (r.t === 'fill') {
+    R.x++;
+    const vs = R.vs; vs.amtT = (r.amt10 + R.x * 10) / 10;
+    if (R.x > r.gap) { vs.over = R.x - r.gap; vs.overT = performance.now(); vs.amtT = SD.L10(r.T) / 10; sfx('over'); say(pick(CAT.over), 1100, true); setMsg('あふれちゃった。「へらす」で、もどせるよ。', 'no'); }
+    else if (R.x === r.gap) { later(() => { if (RN() === r && R.x === r.gap) touchOk(); }, 450); }
+  }
+  setDock(); kick();
+};
+const fixedSlots = {};
+const layDotsFixed = n => { const k = 'n' + n; if (!fixedSlots[k]) { const sv = rnd; rnd = mulberry(n * 977); fixedSlots[k] = layDots(n, 0); rnd = sv; } return fixedSlots[k]; };
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const unpuff = () => {
+  const r = RN(); if (!R || R.phase !== 'touch' || R.x <= 0) return;
+  R.x--; sfx('click');
+  if (r.t === 'puff') R.dots.pop();
+  else if (r.t === 'fill') { const vs = R.vs; vs.over = Math.max(0, R.x - r.gap); vs.amtT = Math.min(SD.L10(r.T), r.amt10 + R.x * 10) / 10; if (!vs.over) setMsg(''); if (R.x === r.gap) later(() => { if (RN() === r && R.x === r.gap) touchOk(); }, 450); }
+  setDock(); kick();
+};
+const puffDone = () => {
+  const r = RN(); if (!R || R.phase !== 'touch' || r.t !== 'puff') return;
+  if (R.x === r.target) touchOk();
+  else if (R.x < r.target) { sfx('under'); say('まだ足りないよ〜', 1100); setMsg('つぶを数えてみよう。' + r.target + 'こ（' + r.target + 'g）になったら「できた」。', 'no'); }
+  else { sfx('over'); say('多すぎ〜', 1100); setMsg('入れすぎたよ。「へらす」で、もどせるよ。', 'no'); }
+};
+const canDrag = () => { const r = R && RN(); return !!r && ((R.phase === 'touch' && r.t === 'thermo') || (R.phase === 'ask' && !!r.explore)); };
+const setTemp = (T, fromDrag) => {
+  const r = RN(); if (!canDrag()) return;
+  T = clamp(Math.round(T), SD.TMIN, SD.TMAX);
+  const vs = R.vs; if (T === vs.tT) return;
+  if (R.demo) { R.demo = false; st.dm[R.S.id] = 1; saveSt(); }
+  const up = T > vs.tT;
+  vs.tT = T; vs.limT = SD.L10(T) / 10; if (!fromDrag || reducedMo()) vs.tA = T;
+  sfx('tick');
+  if (T >= 28 && up && Math.random() < .3) say(pick(CAT.hot), 700); else if (T <= 6 && !up && Math.random() < .3) say(pick(CAT.cold), 700);
+  if (R.phase === 'touch') {
+    clearTimeout(judgeT);
+    if (T === r.target) judgeT = setTimeout(() => { if (R && R.phase === 'touch' && R.vs.tT === r.target) touchOk(); }, 520);
+    askSet();
+  } else vs.rowOn = vs.table && vs.table.rows.includes(T) ? T : null;
+  kick();
+};
+let judgeT = 0;
+const touchOk = () => {
+  const r = RN(); if (!R || R.phase !== 'touch') return;
+  R.phase = 'okT'; R.demo = false; R.glow = [];
+  sfx('ok', 3); stamp(pick(CAT.ok), { px: 24, y: H * .28 }); say(pick(CAT.thanks), 1200, true);
+  if (!reducedMo()) fx.push({ k: 'ring', x: W / 2, y: H / 2, t0: performance.now(), d: 700 });
+  setMsg('<span class="ok">できた！</span>' + (r.t === 'puff' ? 'つぶ' + r.target + 'こ＝水蒸気' + r.target + 'g。' : r.t === 'fill' ? 'すき間は' + r.gap + 'gだったね。' : r.target + '℃になったよ。'));
+  setDock(); kick();
+  later(() => {
+    if (r.steps && r.steps.length) { R.phase = 'ask'; R.si = 0; startStep(); }
+    else roundDone(false);
+  }, reducedMo() ? 300 : 1000);
+};
+
+/* ---------- 答える ---------- */
+const kpDigit = d => {
+  if (!step() || step().k !== 'num') return;
+  let s = R.inp || '';
+  if (d === '.') { if (!s || s.includes('.')) return; s += '.'; }
+  else { if (s === '0' && d !== '.') s = ''; if (s.replace('.', '').length >= 5) return; if (s.includes('.') && s.split('.')[1].length >= 2) return; s += d; }
+  R.inp = s; sfx('tick'); ansLine(); setDock();
+};
+const kpClear = () => { if (!step()) return; R.inp = (R.inp || '').slice(0, -1); ansLine(); setDock(); };
+const okStep = () => {
+  const s = curStep();
+  if (R.firstTry) { R.combo++; R.maxC = Math.max(R.maxC, R.combo); const w = comboWord(R.combo); if (w) { sfx('combo'); stamp(R.combo + 'れんぞく！' + w, { px: 22, y: H * .2, bg: '#fff0f6', line: '#ff6b8b', col: '#b0244e' }); } }
+  sfx('ok', R.combo);
+  if (s.known) { R.vs.known[s.known] = true; R.vs.newK = s.known; if (s.known === 'lim' && RN().T != null) R.vs.rowOn = RN().T; }
+  const c = $s('shitsudoSC'); c.classList.remove('pop'); if (!reducedMo()) { void c.offsetWidth; c.classList.add('pop'); }
+};
+const nextStep = () => {
+  const r = RN();
+  if (R.si + 1 >= r.steps.length) { roundDone(true); return; }
+  R.si++; R.phase = 'wait'; setDock(); ansLine();
+  later(() => { R.phase = 'ask'; startStep(); }, reducedMo() ? 200 : 650);
+};
+const missStep = (msg, count) => {
+  if (count !== false) { R.miss++; R.wrong++; R.combo = 0; R.firstTry = false; }
+  sfx('bad'); say(pick(CAT.miss), 900);
+  const a = $s('shitsudoAns'); a.classList.remove('shake'); if (!reducedMo()) { void a.offsetWidth; a.classList.add('shake'); }
+  setMsg(msg, 'no'); statSet();
+};
+const answer = () => {
+  const s = step(); if (!s || s.k !== 'num') return;
+  const v = SD.parseIn(R.inp); if (v == null) return;
+  const j = SD.judgeNum(s, v), r = RN();
+  if (j.ok) {
+    R.lastOk = true;
+    if (isFinal(s) && r.test) { R.phase = 'test'; setDock(); ansLine(); runTest(v, true); return; }
+    okStep(); setMsg('<span class="ok">' + pick(['せいかい！', 'そのとおり！', 'ばっちり！']) + '</span>' + (s.known === 'lim' ? '限度は' + fn(s.a) + 'g。' : ''));
+    nextStep(); return;
+  }
+  R.lastOk = false;
+  const reason = j.msg || '';
+  R.miss++; R.wrong++; R.combo = 0; R.firstTry = false; statSet();
+  if (isFinal(s) && r.test && canTest(r, v)) { R.phase = 'test'; R.pendMsg = reason; setDock(); ansLine(); runTest(v, false); return; }
+  sfx('bad'); say(pick(CAT.miss), 900);
+  const a = $s('shitsudoAns'); a.classList.remove('shake'); if (!reducedMo()) { void a.offsetWidth; a.classList.add('shake'); }
+  afterWrong(reason);
+};
+const afterWrong = reason => {
+  const s = curStep();
+  if (R.wrong >= 3) { revealAnswer(); return; }
+  let m = reason || 'ちがうよ。';
+  if (!reason && R.wrong === 2 && R.hint === 0) m += 'ヒントを見てもいいよ。';
+  setMsg(m, 'no'); R.inp = ''; R.phase = 'ask'; ansLine(); setDock();
+};
+// 3回まちがえたら、答えだけを見せて先へ（式は見せない）
+const revealAnswer = () => {
+  const s = curStep(), r = RN();
+  setMsg('答えは' + fn(s.a) + s.unit + '。' + (s.k === 'num' && s.revealWhy ? s.revealWhy : ''), 'hint');
+  R.inp = fn(s.a); R.lastOk = true;
+  if (s.known) { R.vs.known[s.known] = true; R.vs.newK = s.known; }
+  if (isFinal(s) && r.test) { R.phase = 'test'; R.noJack = true; setDock(); ansLine(); later(() => runTest(s.a, true, true), 900); return; }
+  R.phase = 'wait'; setDock(); ansLine();
+  later(() => nextStep2(), 1600);
+};
+const nextStep2 = () => { const r = RN(); if (R.si + 1 >= r.steps.length) roundDone(true); else { R.si++; R.phase = 'ask'; startStep(); } };
+const canTest = (r, v) => {
+  const k = r.test.k;
+  if (k === 'gather') return false;                         // 数え直すと答えが見えるので、まちがいはためさない
+  if (k === 'tempTo') return Number.isInteger(v) && v >= SD.TMIN && v <= SD.TMAX;
+  return v <= 999;
+};
+
+/* ---------- ためす（答えた数で、アプリがやってみせる） ---------- */
+const runTest = (v, ok, shown) => {
+  const r = RN(), vs = R.vs, k = r.test.k, s = curStep();
+  const D = reducedMo() ? 0 : 800;
+  let dir = 0;   // 1：多すぎ・大きすぎ、-1：少なすぎ・小さすぎ
+  vs.newK = '';
+  if (k === 'gather') { R.gather = { t0: performance.now(), d: reducedMo() ? 1 : 900 }; sfx('pour'); }
+  else if (k === 'grow') {
+    vs.hideCup = false; vs.limA = reducedMo() ? vs.limT : 0; vs.amtT = 0;
+    vs.line = Math.min(v, vs.kT * 1.15); vs.lineTxt = '答え' + fn(v) + 'g'; vs.lineCol = '#ff7a00';
+    dir = v > s.a ? 1 : v < s.a ? -1 : 0; sfx('pour');
+  } else if (k === 'tempTo') {
+    vs.hideCup = false; vs.tT = v; vs.limT = SD.L10(v) / 10; if (reducedMo()) { vs.tA = v; vs.limA = vs.limT; } else vs.limA = 0;
+    dir = v > s.a ? 1 : v < s.a ? -1 : 0; sfx('tick');
+  } else if (k === 'pour') {
+    vs.pour = true; const cap = SD.L10(r.T) / 10, tot = r.amt10 / 10 + v;
+    vs.amtT = Math.min(cap, tot);
+    dir = tot > cap + 1e-9 ? 1 : tot < cap - 1e-9 ? -1 : 0;
+    sfx('pour'); later(() => sfx('pour'), 300); later(() => sfx('pour'), 600);
+  } else if (k === 'meter') {
+    vs.reveal = true; vs.mT = Math.min(v, 125); if (reducedMo()) vs.mA = vs.mT;
+    vs.line = (SD.L10(r.T) / 10) * Math.min(v, 125) / 100; vs.lineTxt = '答え' + fn(v) + '％'; vs.lineCol = '#ff7a00';
+    dir = v > s.a ? 1 : v < s.a ? -1 : 0; sfx('pour');
+  } else if (k === 'pourPct') {
+    vs.pour = true; const cap = SD.L10(r.T) / 10;
+    vs.amtT = Math.min(cap, v); vs.over = v > cap ? 1 : 0; vs.overT = performance.now();
+    vs.mT = Math.min(125, v / cap * 100); if (reducedMo()) vs.mA = vs.mT;
+    dir = v > s.a + 1e-9 ? 1 : v < s.a - 1e-9 ? -1 : 0; sfx('pour');
+  }
+  kick();
+  later(() => resolveTest(v, ok, dir, shown), D + 150);
+};
+const resolveTest = (v, ok, dir, shown) => {
+  const r = RN(), vs = R.vs, s = curStep(), k = r.test.k;
+  vs.pour = false;
+  if (k === 'pour' && dir > 0) { vs.over = 1; vs.overT = performance.now(); }
+  if (ok) {
+    if (k === 'grow' || k === 'tempTo') { vs.known.lim = true; vs.newK = 'lim'; vs.lineCol = COL.ok; }
+    if (k === 'meter') vs.lineCol = COL.ok;
+    if (s.known) vs.known[s.known] = true;
+    const jack = R.firstTry && !shown && !R.noJack;
+    R.noJack = false;
+    if (R.firstTry) { R.combo++; R.maxC = Math.max(R.maxC, R.combo); }
+    if (jack) {
+      sfx('jackpot'); confetti(70); stamp('大当たり！', { px: 30, y: H * .28 });
+      const gst = guest();
+      if (gst) {
+        later(() => {
+          sfx('paw');
+          const spot = pawSpot();
+          R.stamps.push({ k: gst.k, x: spot[0], y: spot[1], sz: clamp(Math.min(W, H) * .085, 18, 34), t0: performance.now() });
+          st.paw[gst.k] = (st.paw[gst.k] || 0) + 1; R.paws++; saveSt(); statSet();
+          const pw = $s('shitsudoPw'); pw.classList.remove('pop'); if (!reducedMo()) { void pw.offsetWidth; pw.classList.add('pop'); }
+          say(gst.n + '：肉球ぺたっ！', 1500, true);
+          kick();
+        }, reducedMo() ? 0 : 600);
+      }
+      const w = comboWord(R.combo); if (w) later(() => { sfx('combo'); stamp(R.combo + 'れんぞく！' + w, { px: 22, y: H * .2, bg: '#fff0f6', line: '#ff6b8b', col: '#b0244e', d: 1000 }); }, reducedMo() ? 0 : 900);
+    } else { sfx('ok', R.combo); stamp(pick(CAT.ok), { px: 24, y: H * .28 }); say(pick(CAT.thanks), 1200); }
+    const okLine = k === 'pour' ? 'ちょうど満タン！' : k === 'meter' ? '満ちぐあいとメーターがぴったり！' : k === 'pourPct' ? 'ちょうど' + r.p + '％！' : k === 'tempTo' ? '入れ物がぴったり！' : k === 'grow' ? '入れ物がぴったり！' : 'ぴったり！';
+    setMsg((shown ? '答えは' + fn(s.a) + s.unit + '。' : '<span class="ok">' + (jack ? '大当たり！' : 'せいかい！') + '</span>') + okLine);
+    statSet(); roundDone(true); return;
+  }
+  // はずれ：どちらにずれたかを見せる
+  const dirTxt = {
+    grow: dir > 0 ? '入れ物は、もっと小さいよ〜' : '入れ物は、もっと大きいよ〜',
+    tempTo: dir > 0 ? '入れ物が大きすぎ〜（温度が高すぎ）' : '入れ物が小さすぎ〜（温度が低すぎ）',
+    pour: dir > 0 ? pick(CAT.over) : pick(CAT.under),
+    meter: v > 100 ? '100％をこえちゃった〜' : dir > 0 ? 'メーターが多すぎ〜' : 'メーターが少なすぎ〜',
+    pourPct: dir > 0 ? '入れすぎ〜' : 'まだ足りないよ〜'
+  }[k] || 'ちがうよ';
+  const sayTxt = { grow: dir > 0 ? 'もっと小さいよ〜' : 'もっと大きいよ〜', tempTo: dir > 0 ? '入れ物が大きすぎ〜' : '入れ物が小さすぎ〜', meter: v > 100 ? '100％をこえた〜' : dir > 0 ? '多すぎ〜' : '少なすぎ〜', pourPct: dir > 0 ? '入れすぎ〜' : 'まだ足りないよ〜' }[k] || dirTxt;
+  sfx(dir > 0 ? 'over' : 'under'); say(sayTxt, 1400, true);
+  setMsg(dirTxt + (R.pendMsg ? '　' + R.pendMsg : ''), 'no');
+  later(() => {
+    // もとの図にもどす
+    if (k === 'grow') { vs.hideCup = true; vs.line = null; }
+    if (k === 'tempTo') { vs.hideCup = true; vs.limT = 0; vs.tT = vs.tA = 20; vs.line = r.target10 / 10; vs.lineTxt = f1(r.target10) + 'g'; vs.lineCol = '#7a3cd0'; }
+    if (k === 'pour') { vs.amtT = r.amt10 / 10; vs.over = 0; }
+    if (k === 'meter') { vs.reveal = false; vs.mT = 0; vs.line = null; }
+    if (k === 'pourPct') { vs.amtT = 0; vs.mT = 0; vs.over = 0; }
+    const m = R.pendMsg; R.pendMsg = '';
+    afterWrong(m ? dirTxt + '　' + m : dirTxt);
+    kick();
+  }, reducedMo() ? 700 : 1000);
+};
+// 肉球スタンプを押す場所（入れ物・温度計・表にかからない所を、まどの上のほうから）
+const pawSpot = () => {
+  const avoid = [L.cup, L.th, L.meter, L.box, L.kettle].filter(Boolean).map(b => ({ x: b.x - 20, y: b.y - 20, w: b.w + 40, h: b.h + 40 }));
+  if (L.meter) avoid.push({ x: L.meter.x - 20, y: L.meter.y - 30, w: L.meter.w + 90, h: L.meter.h + 60 });   // メーターの％の字も
+  if (L.lay && L.lay.table) avoid.push({ x: L.lay.table.x - 20, y: 0, w: L.lay.table.w + 40, h: H });
+  if (L.lay && L.lay.cup) { const c = L.lay.cup; avoid.push({ x: c.x - 56, y: c.yT - 40, w: c.w + 76, h: c.yB - c.yT + 60 }); }   // 入れ物と目もりの字
+  for (let k = 0; k < 40; k++) {
+    const x = .1 + Math.random() * .8, y = .1 + Math.random() * .8, px = x * W, py = y * H;
+    if (!avoid.some(b => px > b.x && px < b.x + b.w && py > b.y && py < b.y + b.h) && !R.stamps.some(s => Math.hypot((s.x - x) * W, (s.y - y) * H) < 40)) return [x, y];
+  }
+  return [.12 + Math.random() * .2, .12 + Math.random() * .2];
+};
+
+/* ---------- 式の札 ---------- */
+const tapCard = v => {
+  const s = step(); if (!s || s.k !== 'build') return;
+  const need = s.build.use.length * 2 - 1, isOp = [PLUS, MINUS, TIMES, DIV].includes(v);
+  if (R.toks.length >= need) { setMsg('□がいっぱいだよ。「できた」を押すか、「けす」でなおそう。'); return; }
+  if (R.toks.length % 2 === 0 && isOp) { setMsg('次は数の札を置こう。'); return; }
+  if (R.toks.length % 2 === 1 && !isOp) { setMsg('次は記号（＋−×÷）を置こう。'); return; }
+  R.toks.push(v); sfx('card'); setMsg(''); ansLine(); setDock();
+};
+const tokBack = () => { if (!step() || !R.toks.length) return; R.toks.pop(); sfx('click'); ansLine(); setDock(); };
+const buildDone = () => {
+  const s = step(); if (!s || s.k !== 'build') return;
+  const j = SD.judgeBuild(s.build, R.toks);
+  if (j.ok) {
+    R.expr = R.toks.join('');
+    okStep(); setMsg('<span class="ok">式ができた！</span>つぎは、この式を計算しよう。');
+    nextStep(); return;
+  }
+  if (j.count === false) { setMsg(j.msg); return; }
+  missStep(j.msg + (R.wrong >= 2 && R.hint < 4 ? '　ヒントを見てもいいよ。' : ''));
+  setDock(); ansLine();
+};
+
+/* ---------- 選ぶ ---------- */
+const choose = i => {
+  const s = step(); if (!s || s.k !== 'pick' || R.picked.includes(i)) return;
+  if (i === s.ok) {
+    okStep();
+    setMsg('<span class="ok">そのとおり！</span>');
+    const r = RN();
+    if (R.si + 1 >= r.steps.length) roundDone(true); else nextStep();
+    return;
+  }
+  R.picked.push(i);
+  missStep((s.why && s.why[i]) || 'ちがうよ。');
+  setDock();
+};
+
+/* ---------- ヒント（①光る②意味③記号④式。さいごのヒントを見たときだけ、ヒントを使った扱い） ---------- */
+const TOUCH_HINTS = {
+  puff: r => ['やかんをタップすると、つぶが1こ（1g）入るよ。', 'つぶを数えよう。' + r.target + 'こになったら「できた」。'],
+  thermo: r => ['温度計を指で上下になぞろう。「上げる」「下げる」でも1℃ずつ動くよ。', '上の温度の字が' + r.target + '℃になるまで動かそう。'],
+  fill: r => ['やかんをタップすると、1gずつ入るよ。', '入れ物のすき間は、目もりで' + r.gap + 'gくらい。']
+};
+const useHint = () => {
+  if (!R) return;
+  const r = RN();
+  if (R.phase === 'touch') {
+    const hs = TOUCH_HINTS[r.t](r); if (R.hint >= hs.length) return;
+    R.glow = [r.t === 'thermo' ? 'thermo' : 'kettle'];
+    setMsg('ヒント' + (R.hint + 1) + '：' + hs[R.hint], 'hint'); R.hint++;
+    if (R.hint === hs.length) R.hintN++;
+    sfx('pop'); setDock(); kick(); return;
+  }
+  const s = step(); if (!s) return;
+  const hs = SD.hintsOf(s); if (R.hint >= hs.length) return;
+  if (R.hint === 0) R.glow = (s.k === 'build' ? s.build.look : s.look) || [];
+  setMsg('ヒント' + (R.hint + 1) + '：' + hs[R.hint], 'hint'); R.hint++;
+  if (R.hint === hs.length) { R.hintN++; R.firstTry = false; }
+  sfx('pop'); ansLine(); setDock(); kick();
+};
+
+/* ---------- 回のおわり・段階のおわり ---------- */
+const roundDone = () => {
+  const r = RN();
+  R.phase = 'done'; R.served++;
+  const r0 = rankOf(st.cust), g0 = guestsOpen().length;
+  if (r.t !== 'sum') st.cust++;
+  saveSt();
+  const r1 = rankOf(st.cust), g1 = guestsOpen().length;
+  if (r1 !== r0) later(() => { stamp('宿が「' + r1 + '」に！', { px: 22, y: H * .22, bg: '#e8f6ff', line: '#3b8fd9', col: '#134a85', d: 1100 }); sfx('combo'); if (g1 > g0) say(GUESTS[g1 - 1].n + 'が来るようになった！', 1800, true); }, reducedMo() ? 0 : 900);
+  if (r.name) later(() => { const m = $s('shitsudoMsg'); m.innerHTML += '<span class="shitsudoName">' + esc(r.name) + '</span>'; }, reducedMo() ? 0 : 700);
+  statSet(); setDock(); ansLine(); kick();
+};
+const nextRound = () => {
+  if (R.i + 1 >= R.rounds.length) { endStage(); return; }
+  R.i++; startRound();
+};
+const showIntro = () => {
+  stopAll();
+  newStage(st.sel);
+  const S = R.S, p = $s('shitsudoPanel');
+  showAsk(false);
+  if (S.id >= 2) { R.view = 'cup'; R.vs.tT = R.vs.tA = 20; R.vs.limT = R.vs.limA = SD.L10(20) / 10; R.vs.amtT = R.vs.amtA = 9; R.vs.kT = R.vs.kA = 40; R.vs.known = { lim: true, amt: true }; R.vs.meter = S.id >= 4; R.vs.mT = R.vs.mA = 0; }
+  else { R.view = 'box'; R.dots = layDots(9, 0); }
+  p.innerHTML = '<div class="shitsudoCard"><h3><span>段階' + posOf(S.id) + '</span>' + esc(S.name) + '</h3>' +
+    '<div class="shitsudoTop">' + stars(starOf(S.id)) + '</div>' +
+    '<p class="shitsudoGoalP"><b>めあて</b>' + esc(S.goal) + '</p>' +
+    '<p class="shitsudoIntroP">' + esc(S.intro) + '</p>' +
+    '<p class="shitsudoNoteP">' + R.rounds.length + '人のお客さん。まちがえても、ヒントを見ても、最後まで行けばクリア</p></div>';
+  p.hidden = false; R.phase = 'none';
+  statSet(); setDock('intro'); kick();
+};
+const endStage = () => {
+  const S = R.S, star = R.miss === 0 && R.hintN === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !starOf(S.id);
+  if (!starOf(S.id) || star > starOf(S.id)) st.star[S.id] = star;
+  st.n++; st.cb = Math.max(st.cb, R.maxC); saveSt();
+  R.phase = 'end';
+  showAsk(false);
+  const rk = rankOf(st.cust), nr = nextRank(st.cust), next = SIDS[SIDS.indexOf(S.id) + 1];
+  const p = $s('shitsudoPanel');
+  p.innerHTML = '<div class="shitsudoCard shitsudoRes"><h3>クリア！</h3>' +
+    '<div class="shitsudoTop">' + stars(star) + '</div>' +
+    (first ? '<div class="shitsudoNew">はじめてのクリア！</div>' : '') +
+    '<div class="shitsudoRow"><span>まちがい' + R.miss + '</span><span>ヒント' + R.hintN + '</span><span>さいだい' + R.maxC + 'れんぞく</span><span>肉球' + PLUS + R.paws + '</span></div>' +
+    (star < 3 && R.miss === 0 ? '<div class="shitsudoNote">ヒントなしでできたら★3</div>' : '') +
+    '<div class="shitsudoMemo"><b>' + esc(S.memo[0]) + '</b><span>' + esc(S.memo[1]) + '</span></div>' +
+    '<div class="shitsudoTtl"><b>' + esc('宿「' + rk + '」') + '　<i class="shitsudoNw">' + esc('お客さん' + st.cust + '人') + '</i></b><span>' + esc(nr ? 'つぎの「' + nr[1] + '」まで、あと' + (nr[0] - st.cust) + '人' : pick(JOKE_RES[star])) + '</span></div>' +
+    (next && first ? '<div class="shitsudoOpen">段階' + posOf(next) + 'がひらいた！</div>' : '') + '</div>';
+  p.hidden = false; setDock('result');
+  confetti(star === 3 ? 90 : 50); sfx('party');
+  statSet(); kick();
+};
+const stopAll = () => {
+  clearTimeout(actT); clearTimeout(judgeT);
+  timers.forEach(clearTimeout); timers = [];
+  fx = [];
+  if (R) R.acting = false;
+};
+
+/* ---------- 下のボタン ---------- */
+const btn = (a, cls, label_, dis) => '<button class="shitsudoB ' + cls + '" data-a="' + a + '"' + (dis ? ' disabled' : '') + '>' + label_ + '</button>';
+const setDock = mode => {
+  const d = $s('shitsudoDock');
+  if (!R || R.phase !== 'done') { d.style.minHeight = ''; d.classList.remove('shitsudoKeepH'); }
+  $s('shitsudoPh').className = 'p-' + (R ? R.phase : 'none');
+  syncMemo();
+  if (mode === 'intro') { d.innerHTML = btn('sheet', 'ghost', '段階をえらぶ') + btn('start', 'go', 'はじめる'); return; }
+  if (mode === 'result') { const next = SIDS[SIDS.indexOf(R.S.id) + 1]; d.innerHTML = btn('again', 'ghost', 'もう一度') + (next ? btn('next', 'go', 'つぎの段階へ') : btn('sheet', 'go', '段階をえらぶ')); return; }
+  if (!R || R.phase === 'none' || R.phase === 'end') { d.innerHTML = ''; return; }
+  const r = RN();
+  if (R.phase === 'touch' || R.phase === 'okT') {
+    const live = R.phase === 'touch', hs = TOUCH_HINTS[r.t](r), hb = btn('hint', 'ghost sm', 'ヒント', !live || R.hint >= hs.length);
+    if (r.t === 'thermo') d.innerHTML = hb + btn('tdown', 'tool', '下げる', !live) + btn('tup', 'tool', '上げる', !live);
+    else if (r.t === 'puff') d.innerHTML = hb + btn('unpuff', 'ghost sm', 'へらす', !live || R.x === 0) + btn('puff', 'tool', 'やかん', !live) + btn('puffOk', 'go', 'できた', !live || R.x === 0);
+    else d.innerHTML = hb + btn('unpuff', 'ghost sm', 'へらす', !live || R.x === 0) + btn('puff', 'tool', 'やかん', !live);
+    return;
+  }
+  if (R.phase === 'done') {
+    const h = d.offsetHeight > 70 ? d.offsetHeight : 0;
+    d.innerHTML = btn('nextR', 'go', R.i + 1 >= R.rounds.length ? 'けっかを見る' : 'つぎのお客さんへ');
+    d.style.minHeight = h ? h + 'px' : ''; d.classList.toggle('shitsudoKeepH', !!h);
+    return;
+  }
+  const s = curStep(), live = R.phase === 'ask';
+  if (!s) { d.innerHTML = ''; return; }
+  if (s.k === 'num') {
+    const kb = n => btn('kp' + n, 'ghost kpN', n, !live);
+    d.innerHTML = '<div class="shitsudoKp">' + [1, 2, 3, 4, 5].map(kb).join('') + btn('kpDot', 'ghost kpN', '.', !live || !R.inp || R.inp.includes('.')) +
+      [6, 7, 8, 9, 0].map(kb).join('') + btn('kpOk', 'go kpOk', 'こたえる', !live || !R.inp || /\.$/.test(R.inp)) + '</div>';
+  } else if (s.k === 'build') {
+    const nums = s.build.use.concat(s.build.fake || []).slice().sort((a, b) => +a - +b);
+    d.innerHTML = '<div class="shitsudoCards"><div class="shitsudoCr">' + nums.map(v => btn('tk:' + v, 'ghost kcN', esc(v), !live)).join('') + '</div>' +
+      '<div class="shitsudoCr">' + [PLUS, MINUS, TIMES, DIV].map(v => btn('tk:' + v, 'ghost kcO', v, !live)).join('') + btn('tkOk', 'go kcOk', 'できた', !live || R.toks.length < s.build.use.length * 2 - 1) + '</div></div>';
+  } else if (s.k === 'pick') {
+    const two = pickTwo(s), hs = SD.hintsOf(s);
+    d.innerHTML = '<div class="shitsudoPicks' + (two ? ' two' : '') + '">' + s.choices.map((c, i) => btn('pk:' + i, 'tool pick' + (R.picked.includes(i) ? ' no' : ''), esc(c), !live || R.picked.includes(i))).join('') +
+      (two ? btn('hint', 'ghost sm', R.hint ? 'ヒント' + Math.min(R.hint, hs.length) + '/' + hs.length : 'ヒント', !live || R.hint >= hs.length) : '') + '</div>';
+  }
+};
+
+/* ---------- 段階をえらぶ・肉球図鑑 ---------- */
+const openSheet = () => {
+  const sh = $s('shitsudoShIn');
+  sh.innerHTML = '<h3>段階をえらぶ</h3>' + STAGES.map(S => {
+    const ok = openOf(S.id), n = starOf(S.id);
+    return '<button class="shitsudoSt' + (S.id === st.sel ? ' on' : '') + '" data-n="' + S.id + '"' + (ok ? '' : ' disabled') + '><span class="shitsudoStN">段階' + posOf(S.id) + '</span><span class="shitsudoStT">' + esc(S.name) + '</span>' + (ok ? stars(n) : '<span class="shitsudoLk">' + LOCK + '</span>') + '</button>';
+  }).join('') + '<p class="shitsudoShNote">' + esc('宿「' + rankOf(st.cust) + '」　お客さん' + st.cust + '人') + '</p>' +
+    '<button class="shitsudoB tool" id="shitsudoZk">肉球図鑑</button><button class="shitsudoB ghost" id="shitsudoShX">とじる</button>';
+  $s('shitsudoSh').hidden = false;
+};
+const openZukan = () => {
+  const sh = $s('shitsudoShIn');
+  const tot = Object.values(st.paw).reduce((a, b) => a + b, 0);
+  sh.innerHTML = '<h3>肉球図鑑</h3><p class="shitsudoShNote">予想で「大当たり！」を出すと、お客さんが、まどに肉球をぺたっとおしてくれるよ。いままで' + tot + 'こ。</p><div class="shitsudoZk">' +
+    GUESTS.map(c => {
+      const op = st.cust >= c.at, n = st.paw[c.k] || 0;
+      if (!op) { const rk = RANKS.find(t => t[0] >= c.at); return '<div class="shitsudoZc lk"><span class="shitsudoZq">？</span><b>まだ来ていない</b><small>' + esc('宿が「' + (rk ? rk[1] : '') + '」になると来るよ') + '</small></div>'; }
+      return '<div class="shitsudoZc"><img alt="" src="' + PHOTO[c.k] + '"><b>' + esc(c.n) + '</b>' + (n ? pawSvg(c.paw, 34) + '<small>ぺたっ×' + n + '</small>' : '<small>まだ肉球なし</small>') + '</div>';
+    }).join('') + '</div><button class="shitsudoB ghost" id="shitsudoZkX">もどる</button>';
+};
+const closeSheet = () => { $s('shitsudoSh').hidden = true; };
+
+/* ---------- ボタンと指 ---------- */
+$s('shitsudoX').addEventListener('click', () => closeGame());
+$s('shitsudoMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
+$s('shitsudoLv').addEventListener('click', () => openSheet());
+$s('shitsudoHint').addEventListener('click', () => useHint());
+const onAct = a => {
+  ac();
+  if (a === 'start') { $s('shitsudoPanel').hidden = true; R.i = 0; startRound(); }
+  else if (a === 'sheet') openSheet();
+  else if (a === 'again') showIntro();
+  else if (a === 'next') { const nx = SIDS[SIDS.indexOf(R.S.id) + 1]; if (nx) { st.sel = nx; saveSt(); lvButton(); } showIntro(); }
+  else if (a === 'nextR') nextRound();
+  else if (a === 'hint') useHint();
+  else if (a === 'puff') puffOnce();
+  else if (a === 'unpuff') unpuff();
+  else if (a === 'puffOk') puffDone();
+  else if (a === 'tup') setTemp(R.vs.tT + 1);
+  else if (a === 'tdown') setTemp(R.vs.tT - 1);
+  else if (/^kp[0-9]$/.test(a)) kpDigit(a.slice(2));
+  else if (a === 'kpDot') kpDigit('.');
+  else if (a === 'kpClr') kpClear();
+  else if (a === 'kpOk') answer();
+  else if (/^tk:/.test(a)) tapCard(a.slice(3));
+  else if (a === 'tkBack') tokBack();
+  else if (a === 'tkOk') buildDone();
+  else if (/^pk:/.test(a)) choose(+a.slice(3));
+};
+let dockDown = null, dockUp = 0, downAt = 0;
+root.addEventListener('pointerdown', () => { downAt = performance.now(); }, true);
+const dock = $s('shitsudoDock');
+dock.addEventListener('pointerdown', e => { const b = e.target.closest('button[data-a]'); dockDown = b && e.pointerType !== 'mouse' ? { b, id: e.pointerId } : null; });
+const dockEnd = e => {
+  const p = dockDown; dockDown = null;
+  if (!p || e.pointerId !== p.id || e.type !== 'pointerup') return;
+  const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest('button[data-a]');
+  if (b !== p.b || b.disabled || !b.isConnected) return;
+  dockUp = performance.now(); onAct(b.dataset.a);
+};
+dock.addEventListener('pointerup', dockEnd);
+dock.addEventListener('pointercancel', dockEnd);
+const ghost = e => e.detail !== 0 && downAt < dockUp;
+dock.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || b.disabled || ghost(e)) return; onAct(b.dataset.a); });
+askEl.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || b.disabled) return; onAct(b.dataset.a); });
+$s('shitsudoPanel').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || ghost(e)) return; onAct(b.dataset.a); });
+$s('shitsudoSh').addEventListener('click', e => {
+  if (e.target.id === 'shitsudoSh' || e.target.closest('#shitsudoShX')) { closeSheet(); return; }
+  if (e.target.closest('#shitsudoZk')) { openZukan(); sfx('pop'); return; }
+  if (e.target.closest('#shitsudoZkX')) { openSheet(); return; }
+  const b = e.target.closest('button[data-n]'); if (!b || b.disabled) return;
+  st.sel = +b.dataset.n; saveSt(); lvButton(); closeSheet(); showIntro(); sfx('pop');
+});
+// 図の上：やかんはタップ、温度計は指でなぞる
+const inBox = (b, px, py, m) => b && px >= b.x - m && px <= b.x + b.w + m && py >= b.y - m && py <= b.y + b.h + m;
+let cvPtr = null;
+const tempAtY = py => { const th = L.lay && L.lay.th; if (!th) return null; return SD.TMIN + (th.bot - py) / (th.bot - th.top) * (SD.TMAX - SD.TMIN); };
+cv.addEventListener('pointerdown', e => {
+  if (!R || !RN()) return;
+  const rc = cv.getBoundingClientRect(), px = e.clientX - rc.left, py = e.clientY - rc.top, r = RN();
+  if (R.phase === 'touch' && (r.t === 'puff' || r.t === 'fill') && (inBox(L.kettle, px, py, 12) || (r.t === 'puff' && inBox(L.box, px, py, 0)))) { e.preventDefault(); ac(); puffOnce(); return; }
+  if (canDrag() && inBox(L.th, px, py, 18)) {
+    e.preventDefault(); ac(); try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+    cvPtr = e.pointerId; const T = tempAtY(py); if (T != null) setTemp(T, true);
+  }
+});
+cv.addEventListener('pointermove', e => { if (cvPtr === null || e.pointerId !== cvPtr) return; const rc = cv.getBoundingClientRect(), T = tempAtY(e.clientY - rc.top); if (T != null) setTemp(T, true); });
+const cvEnd = e => { if (cvPtr === null || e.pointerId !== cvPtr) return; cvPtr = null; };
+cv.addEventListener('pointerup', cvEnd); cv.addEventListener('pointercancel', cvEnd); cv.addEventListener('lostpointercapture', cvEnd);
+document.addEventListener('keydown', e => {
+  if (!open) return;
+  if (e.key === 'Escape') { if (!$s('shitsudoSh').hidden) closeSheet(); else closeGame(); return; }
+  const s = step();
+  if (R && canDrag() && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); setTemp(R.vs.tT + (e.key === 'ArrowUp' ? 1 : -1)); return; }
+  if (!s || s.k !== 'num') return;
+  if (/^[0-9]$/.test(e.key)) kpDigit(e.key);
+  else if (e.key === '.') kpDigit('.');
+  else if (e.key === 'Backspace') kpClear();
+  else if (e.key === 'Enter') answer();
+});
+document.addEventListener('visibilitychange', () => { if (!open) return; if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else kick(); });
+
+/* ---------- 計算スペース（本体の NekoMemo を、まどの台に付ける） ----------
+   - 紙はまどの台（#shitsudoStage）。開いているあいだ、図は台の上にまとめ、下を書く所にする。書いた線は、そのお客さんの回のあいだ残る。端末には保存しない。
+   - ボタンは答えの行の右はし。数を入れる段のあいだだけ出す（回がおわると、ボタンがかくれて紙もとじる）。ヒントには数えない。 */
+const memoB = $s('shitsudoMemo');
+const memoWanted = () => { if (!memo || !R || R.phase === 'touch' || R.phase === 'done' || R.phase === 'none' || R.phase === 'end' || R.phase === 'okT') return false; const s = curStep(); return !!s && s.k === 'num'; };
+function syncMemo() { const w = memoWanted(); if (memoB.hidden === w) memoB.hidden = !w; }
+if (window.NekoMemo && typeof window.NekoMemo.attach === 'function') {
+  try {
+    memo = window.NekoMemo.attach({
+      card: stage, button: memoB, tuck: $s('shitsudoDock'), toolsIn: $s('shitsudoMemoDock'), ownDock: true, view: root,
+      wideAria: 'メモに書く。数のキーをしまって、書く道具を出す',
+      restOn: () => !R || R.phase === 'test' || R.phase === 'done', restSee: [$s('shitsudoPh')]
+    });
+  } catch (e) { memo = null; }
+}
+new MutationObserver(() => { if (open) kick(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+// 回がかわったら、メモの線を白にもどす（その回のあいだだけ残す）
+const memoClear = () => { if (memo) { try { memo.clear(); if (memo.isOpen()) memo.close(); } catch (e) {} } };
+
+/* ---------- 開く・とじる ---------- */
+const openGame = () => {
+  open = true; root.hidden = false; renderMute();
+  const first = st.op === 0;
+  st.op++;
+  if (first) st.sel = SIDS[0];
+  if (!openOf(st.sel)) st.sel = SIDS[0];
+  saveSt(); lvButton(); closeSheet(); resize();
+  $s('shitsudoPanel').hidden = true;
+  if (first) { newStage(st.sel); startRound(); }   // はじめて開いたとき：段階1から、指のお手本つき
+  else showIntro();
+  kick();
+};
+const closeGame = () => {
+  stopAll(); memoClear(); R = null; showAsk(false);
+  open = false; root.hidden = true; closeSheet();
+  if (raf) { cancelAnimationFrame(raf); raf = 0; }
+};
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'shitsudo', title: 'ねこの肉球まど', sub: '温度で入れ物の大きさが変わる。水蒸気はあと何g入る？', icon: '🐾', open: () => openGame(), cleared });
+// for checking on this computer only (it shows the answers): not made on the published page
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.__shitsudoSeed = n => { let sd = (n >>> 0) % 2147483646 + 1; rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }; };
+  window.__shitsudoState = () => {
+    const rc = el => { const b = el.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; };
+    const cr = cv.getBoundingClientRect(), sc = b => b ? [Math.round(cr.left + b.x + b.w / 2), Math.round(cr.top + b.y + b.h / 2)] : null;
+    const o = { open, sel: st.sel, rec: JSON.parse(JSON.stringify(st)), W, H, stage: rc(stage), dock: [...$s('shitsudoDock').querySelectorAll('button')].map(b => b.textContent + (b.disabled ? '(x)' : '')),
+      ask: askEl.hidden ? null : { box: rc(askEl), prob: $s('shitsudoProb').textContent, q: $s('shitsudoQ').textContent, msg: $s('shitsudoMsg').textContent, ans: $s('shitsudoAns').hidden ? null : $s('shitsudoAnsT').textContent, msgOver: $s('shitsudoMsg').scrollHeight - $s('shitsudoMsg').clientHeight, fonts: ['shitsudoProb', 'shitsudoQ', 'shitsudoMsg', 'shitsudoAns'].map(id => parseFloat(getComputedStyle($s(id)).fontSize)) },
+      panel: $s('shitsudoPanel').hidden ? null : $s('shitsudoPanel').textContent, sheet: $s('shitsudoSh').hidden ? null : $s('shitsudoShIn').textContent,
+      labels: (LAST || []).map(b => ({ t: b.t, s: b.s, k: b.key, fx: b.fx || 0, r: [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)] })) };
+    if (R) {
+      const r = RN(), s = curStep();
+      Object.assign(o, { stageId: R.S.id, i: R.i, n: R.rounds.length, t: r ? r.t : null, phase: R.phase, view: R.view, si: R.si, miss: R.miss, hintN: R.hintN, hint: R.hint, combo: R.combo, maxC: R.maxC, paws: R.paws, demo: R.demo, x: R.x, inp: R.inp, toks: R.toks.slice(), expr: R.expr, wrong: R.wrong, glow: R.glow.slice(),
+        guests: (R.guests || []).map(c => c.k), say: $s('shitsudoSay').hidden ? null : $s('shitsudoSay').textContent, stamps: R.stamps.length,
+        memo: memo ? { btn: !memoB.hidden, open: memo.isOpen(), wide: memo.isWide() } : null,
+        vs: { tT: R.vs.tT, limT: R.vs.limT, amtT: R.vs.amtT, mT: R.vs.mT, known: R.vs.known, hideCup: R.vs.hideCup, frost: R.vs.frost, reveal: R.vs.reveal, table: R.vs.table ? R.vs.table.rows : null, t2: R.vs.t2 },
+        step: s ? { k: s.k, q: s.q, a: s.a, unit: s.unit, use: s.build ? s.build.use : null, ans: s.build ? s.build.ans : null, fake: s.build ? s.build.fake : null, ok: s.ok, choices: s.choices || null, traps: (s.traps || []).map(t => t.v), final: !!s.final } : null,
+        r: r ? { t: r.t, target: r.target, gap: r.gap, T: r.T, T2: r.T2, amt10: r.amt10, p: r.p, big: r.big, small: r.small, target10: r.target10 } : null,
+        kettle: sc(L.kettle), th: L.th ? { x: Math.round(cr.left + L.th.x), y: Math.round(cr.top + L.th.y), w: Math.round(L.th.w), h: Math.round(L.th.h), top: L.lay ? Math.round(cr.top + L.lay.th.top) : 0, bot: L.lay ? Math.round(cr.top + L.lay.th.bot) : 0 } : null,
+        cup: L.cup ? [Math.round(L.cup.x), Math.round(L.cup.y), Math.round(L.cup.w), Math.round(L.cup.h)] : null, box: L.box ? [Math.round(L.box.x), Math.round(L.box.y), Math.round(L.box.w), Math.round(L.box.h)] : null });
+    }
+    return o;
+  };
+}
 }
 </script>
 </body>
