@@ -9468,6 +9468,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 55, d: '12/13', t: 'ねこ探偵：事件17「力だめし」', s: '入試と同じ形で、一つの文章に問いが五つ。記号でえらぶ問題も出るよ。指のお手本はないけれど、ヒントは使えるよ。' },
   { id: 56, d: '12/13', t: '理科と回転体も「ひとつずつ」・推しねこバッグ', s: '理科の問題も、図を見ながら1つずつ答えて解けるようになったよ。社会の「自力でもう一度」は、元の問題と写真で出るよ。あそぶに「くるっと体積工房」がふえたよ。注文の種類をはじめて届けるたびに、ﾊﾑｺｲﾝが入るよ（9種類まで）。計算や解き直しをおわらせると、ねこのバッジができて、推しねこバッグに飾れるよ。' },
   { id: 57, d: '12/13', t: '鏡でピカッ：方眼と力だめし', s: '鏡でピカッに、方眼で像と光の道を考える段階と、入試の形の力だめしがふえたよ。数はボタンで入れて答えるよ。はじめは「いっしょに」で一歩ずつ考えよう。' },
+  { id: 58, d: '12/13', t: '地層ストン：ボーリング調査に練習', s: '地層ストンの「ボーリング調査」に、練習の3問が入ったよ。柱1本で標高を出す→地図で高さを読む→柱2本でかたむきを見る、のあとで本番。段階10では、前の問いで出した標高が地図に残るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -17101,6 +17102,19 @@ const CHISOCORE = (() => {
     if (ns) return ns > 0 ? 'south' : 'north';
     return '';
   };
+  const ashStack = r => {   // 火山灰の層（上の面が0）と、その上下の地層（boreMap の前と同じ乱数の使い方）
+    const above = colOf(r, 3, GRAINS), below = colOf(r, 3, GRAINS);
+    return [
+      { k: above[0], lo: 13, hi: 99 }, { k: above[1], lo: 6, hi: 13 }, { k: above[2], lo: 0, hi: 6 },
+      { k: 'ash', lo: -2, hi: 0 },
+      { k: below[0], lo: -9, hi: -2 }, { k: below[1], lo: -16, hi: -9 }, { k: below[2], lo: -99, hi: -16 }
+    ];
+  };
+  // 地図の地面の高さ（u・v は地点の正方形で 0〜1。外がわものばす）。画面の等高線もこれで引く
+  const boreH = (m, u, v) => m.E[0] * (1 - u) * (1 - v) + m.E[1] * u * (1 - v) + m.E[2] * (1 - u) * v + m.E[3] * u * v
+    + m.bump * Math.sin(Math.PI * u) * Math.sin(Math.PI * v) + m.bump2 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * v);
+  // となりどうしの地点の地表が同じ高さだと、その標高の線が地点を結ぶ辺にそって引かれ、小さな輪ができる。足場の地図ではさける
+  const plainEdges = m => m.E[0] !== m.E[1] && m.E[2] !== m.E[3] && m.E[0] !== m.E[2] && m.E[1] !== m.E[3];
   const boreMap = (r, lvl, dirs) => {
     for (let t = 0; t < 3000; t++) {
       const dir = pick(r, dirs || BDIRS), s = lvl >= 1 ? pick(r, [5, 10]) : 10;
@@ -17116,12 +17130,7 @@ const CHISOCORE = (() => {
       const mate = dx === 0 ? 2 : 1;      // D と同じ標高になる地点：東西に水平なら C（Dの西）、南北に水平なら B（Dの北）
       if (E[3] === E[mate]) continue;     // となりの深さを写しても答えにならないように
       if (naiveDir(d) === dir && r() < 0.7) continue;   // たいていは、深さだけでは向きが分からない（標高を出さないと解けない）
-      const above = colOf(r, 3, GRAINS), below = colOf(r, 3, GRAINS);
-      const stack = [
-        { k: above[0], lo: 13, hi: 99 }, { k: above[1], lo: 6, hi: 13 }, { k: above[2], lo: 0, hi: 6 },
-        { k: 'ash', lo: -2, hi: 0 },
-        { k: below[0], lo: -9, hi: -2 }, { k: below[1], lo: -16, hi: -9 }, { k: below[2], lo: -99, hi: -16 }
-      ];
+      const stack = ashStack(r);
       const pts = E.map((e, i) => ({ name: LET[i], gx: i % 2, gy: i >> 1, E: e, Z: Z[i], d: d[i], col: keyCol(e, Z[i], stack) }));
       return { dir, s, dx, dy, E, Z, d, mate, pts, stack, bump: (r() - 0.5) * 8, bump2: (r() - 0.5) * 5 };
     }
@@ -17133,6 +17142,59 @@ const CHISOCORE = (() => {
     const lv = m.dx === 0 ? 'AとB（東西）は同じ標高。東西には水平で、' : 'AとC（南北）は同じ標高。南北には水平で、';
     const dline = 'D地点は' + M.name + '地点と' + (m.dx === 0 ? '東西' : '南北') + 'にならぶので、火山灰の層は同じ標高' + D.Z + 'm。地表からは' + D.E + '−' + D.Z + '＝' + D.d + 'm下';
     return { calc, lv, dline, low: BDIR[m.dir] + 'が低い' };
+  };
+  /* 段階9の足場（ご家庭の声「実践にジャンプアップするにはもう一段」）：
+     ① 柱1本（地図なし）：柱を地表に合わせて、火山灰の層の標高を数で → ② 地図で、ある地点の地表の標高を読むだけ →
+     ③ 柱2本：地表の高さがちがう2地点で、火山灰の層が同じ標高（水平）なのを見る → ④ いまの問題（柱3本・方位・Dの深さ） */
+  Q.bore1 = (r, lvl) => {
+    const E = pick(r, [30, 40, 50, 60, 70]), d = pick(r, [5, 10, 15]), Z = E - d, stack = ashStack(r);
+    return {
+      kind: 'bore1', lvl, E, d, Z, ans: Z, num: true, col: keyCol(E, Z, stack), stack,
+      prompt: '火山灰の層の上の面は、標高何m？', sub: '地表の標高' + E + 'm。火山灰の層は、地表から' + d + 'm下',
+      ok: '地表' + E + 'm−深さ' + d + 'm＝標高' + Z + 'm',
+      why: '標高＝地表の標高−深さ。' + E + '−' + d + '＝' + Z + 'm。'
+    };
+  };
+  Q.bore2 = (r, lvl) => {   // めあての地点を通る線には数字を書かない（画面）。となりの数字のある2本の線の間の線を読む
+    let m = null, xi = 0;
+    for (let t = 0; t < 240 && !m; t++) {
+      const m1 = boreMap(r, lvl); if (!m1) return null;
+      if (t < 200 && !plainEdges(m1)) continue;
+      // 地点の近く（地点の間のきょりの0.85まで。図のふちや北の矢印のすみではなく、内がわ）に、10m高い線と10m低い線の両方があるもの
+      const ok = [0, 1, 2, 3].filter(i => { const u0 = i % 2, v0 = i >> 1, E = m1.pts[i].E; let hi = false, lo = false; for (let a = -0.85; a <= 0.851; a += 0.05) for (let b = -0.85; b <= 0.851; b += 0.05) { const u = u0 + a, v = v0 + b; if (Math.hypot(a, b) > 0.85 || u < -0.35 || u > 1.35 || v < -0.35 || v > 1.35) continue; const h = boreH(m1, u, v); if (h >= E + 10) hi = true; if (h <= E - 10) lo = true; } return hi && lo; });
+      // 地点のまわりで、その標高の線は1本だけ通る（小さな輪や、線が交わる所ではない）：地点を囲む2つの円の上で、高い・低いが2回だけ入れかわる
+      const one = i => { const u0 = i % 2, v0 = i >> 1, E = m1.pts[i].E; return [0.18, 0.32].every(rd => { let n = 0, prev = null; for (let a = 0; a <= 48; a++) { const t = a / 48 * 2 * Math.PI, h = boreH(m1, u0 + rd * Math.cos(t), v0 + rd * Math.sin(t)) - E, sg = h > 0; if (Math.abs(h) < 1e-9) return false; if (prev !== null && sg !== prev) n++; prev = sg; } return n === 2; }); };
+      const ok2 = ok.filter(one);
+      if (ok2.length) { m = m1; xi = pick(r, ok2); }
+    }
+    if (!m) return null;
+    const X = m.pts[xi], k = Math.floor(r() * 4), vals = [0, 1, 2, 3].map(i => X.E + 10 * (i - k));
+    return Object.assign(m, {
+      kind: 'bore2', lvl, xi, hide: X.E, ans: k, vals, choices: vals.map(v => v + 'm'),
+      prompt: X.name + '地点の地表は、標高何m？', sub: '数字のない線は、となりの線の数字から考えよう',
+      ok: X.name + '地点を通る線は、' + (X.E - 10) + 'mの線と' + (X.E + 10) + 'mの線の間。だから' + X.E + 'm',
+      why: '等高線は10mおき。' + X.name + '地点を通る線は、' + (X.E - 10) + 'mの線と' + (X.E + 10) + 'mの線の間の線なので、' + X.E + 'm。数字のない線は、となりの線の数字から読む。'
+    });
+  };
+  Q.bore3 = (r, lvl) => {   // 2地点の柱：同じ標高（水平）か、どちらかが低いか。半分は水平な2地点、半分はかたむいた2地点（深さだけでは分からないもの）
+    const flat = r() < .5;
+    for (let t = 0; t < 240; t++) {
+      const ns = r() < .5, m = boreMap(r, lvl, ns ? ['north', 'south'] : ['east', 'west']); if (!m) return null;
+      if (t < 200 && !plainEdges(m)) continue;
+      const j = flat === ns ? 1 : 2, A = m.pts[0], B = m.pts[j], way = j === 1 ? '東西' : '南北';   // 北か南に低い→東西（AとB）は水平
+      if (A.E === B.E) continue;
+      if (!flat && A.d !== B.d && (A.d > B.d) === (A.Z < B.Z)) continue;   // かたむいた2地点は、深いほうが低い、だけでは答えにならないもの
+      const FL = 'かたむいていない（同じ標高）', low = p => p.name + 'のほうが低い', ch = shuffle(r, [FL, low(A), low(B)]), lo = A.Z < B.Z ? A : B, dz = Math.abs(A.Z - B.Z);
+      const deep = A.d === B.d ? null : A.d > B.d ? A : B, toward = { A: j === 1 ? '西' : '北', [B.name]: j === 1 ? '東' : '南' }[lo.name];
+      const zs = A.name + '：' + A.E + '−' + A.d + '＝' + A.Z + 'm、' + B.name + '：' + B.E + '−' + B.d + '＝' + B.Z + 'm';
+      return Object.assign(m, {
+        kind: 'bore3', lvl, pair: [0, j], flat, ans: ch.indexOf(flat ? FL : low(lo)), naiveIdx: deep ? ch.indexOf(low(deep)) : -1, choices: ch,
+        prompt: 'Aと' + B.name + 'の間で、火山灰の層はどうなっている？', sub: '2本の柱を、それぞれの地表の標高に合わせよう',
+        ok: flat ? 'Aも' + B.name + 'も、火山灰の層は標高' + A.Z + 'm。' + way + 'には、かたむいていない（水平）' : lo.name + 'のほうが' + dz + 'm低い。' + toward + 'に向かって低い',
+        why: '深さだけでは決められない。標高にすると、' + zs + '。' + (flat ? '同じ標高なので、' + way + 'には水平。' : lo.name + 'のほうが' + dz + 'm低いので、' + toward + 'に向かって低くかたむいている。')
+      });
+    }
+    return null;
   };
   // ためす（段階9）：柱を地表の標高に合わせる → 低くなる方位 → Dのドリル
   Q.bore = (r, lvl) => {
@@ -17277,7 +17339,7 @@ const CHISOCORE = (() => {
         for (let x = 0; x <= 100; x += 1.25) { let prev = ''; for (let y = 52; y > 8; y -= .2) { const i = at(evs, evs.length, 1, x, y), id = i >= 0 ? evs[i].id : '-'; if (id[0] === 'L' || (early && id === 'R')) { if (prev[0] === 'U' && Math.abs(x - x0) < 1) yTop = y; break; } if (id === 'R') break; prev = id; } }
       }
       const d = f.dir > 0 ? 1 : -1;
-      pq = { P: { x: fx0(yTop), y: yTop, ox: -10 * d, oy: -9 }, Q: { x: fx0(0), y: 0, ox: 11 * d, oy: -10 } };
+      pq = { P: { x: fx0(yTop), y: yTop, ox: -10 * d, oy: (51 - yTop) * 2.2 - 9 >= 12.5 ? -9 : 13 }, Q: { x: fx0(0), y: 0, ox: 11 * d, oy: -13 } };   // P の札は上がわ。いちばん小さい図（たて2.2px/目もり）で上の枠にかかるときは、下がわ。Q の札も枠の内がわ
     }
     // 記号の白い札が重ならないように（画面の大きさ：図のはば220〜300px・たてののばし1〜1.4倍。ox・oy は画面での少しのずらし）
     const SKS = []; for (const sc of [2.2, 2.4, 2.6, 2.8, 3]) for (const k of [1, 1.1, 1.2, 1.3, 1.4]) SKS.push([sc, sc * k]);
@@ -17394,7 +17456,10 @@ const CHISOCORE = (() => {
       const m1 = boreMap(r, lvl), m2 = m1 && boreMap(r, lvl, m1.dx === 0 ? ['east', 'west'] : ['north', 'south']);
       if (!m1 || !m2) return [];
       const x1 = lvl >= 1 ? Math.floor(r() * 3) : 0, x2 = 1 + Math.floor(r() * 2);
-      return [Q.borex(m1, 1, x1, 1), Q.borex(m1, 2, 0, 1), Q.borex(m1, 3, 0, 1), Q.borex(m2, 1, x2, 2), Q.borex(m2, 2, 0, 2), Q.borex(m2, 3, 0, 2)];
+      const qs = [Q.borex(m1, 1, x1, 1), Q.borex(m1, 2, 0, 1), Q.borex(m1, 3, 0, 1), Q.borex(m2, 1, x2, 2), Q.borex(m2, 2, 0, 2), Q.borex(m2, 3, 0, 2)];
+      // 同じ図の前の問いで出した火山灰の層の標高は、つぎの問いでも地図に残す（入試で、前の問いの答えが紙に残っているのと同じ。段階9のあとの上がり方をなだらかに）
+      qs[1].known = [x1]; qs[2].known = [0, 1, 2]; qs[4].known = [x2]; qs[5].known = [0, 1, 2];
+      return qs;
     }
     if (stage === SEQ) {   // 崖のできごと：ためすを3つ（やさしい→ふつう→断層と火成岩が交わる）と、ふく習の短い問い3つ
       const ladder = [pick(r, [0, 1, 6, 7]), pick(r, [4, 5, 8, 9]), pick(r, [2, 3])];
@@ -17411,11 +17476,11 @@ const CHISOCORE = (() => {
     let list;
     if (stage === MIX) list = shuffle(r, shuffle(r, KINDS.filter(k => k !== 'order' && k !== 'key')).slice(0, 4).concat(['order', 'key']));   // one of each long one
     else {
-      list = stage === BORE ? ['bore', 'bore', 'bore'] : OWN[stage].slice();
+      list = stage === BORE ? ['bore1', 'bore2', 'bore3', 'bore', 'bore', 'bore'] : OWN[stage].slice();   // 段階9：足場3つ（1問ずつ）のあと、いまの問題3つ
       // ふく習：前の段階の短い問い（ボーリング調査では、崖のなぞも長いので入れない）
       const earlier = OWN.slice(0, Math.min(stage, OWN.length)).reduce((a, k) => a.concat(k), []).filter((k, i, a) => a.indexOf(k) === i && k !== 'order' && k !== 'key' && (stage < OWN.length || k !== 'cliff'));
       while (list.length < 6) list.push(earlier.length ? pick(r, earlier) : pick(r, OWN[stage]));
-      if (stage >= 1) { const own = list.slice(0, 2), rest = shuffle(r, list.slice(2)); list = own.concat(rest); }
+      if (stage >= 1 && stage !== BORE) { const own = list.slice(0, 2), rest = shuffle(r, list.slice(2)); list = own.concat(rest); }
     }
     const out = [], lv = stage === MIX ? 2 : lvl;
     const bag = list.includes('cliff') ? shuffle(r, ['normal', 'reverse', 'fold']).concat(shuffle(r, ['normal', 'reverse', 'fold'])) : [];
@@ -17424,7 +17489,7 @@ const CHISOCORE = (() => {
     return out;
   };
 
-  return { rng, shuffle, ROCK, GRAINS, LET, prep, at, O, surface, hanging, FOS, ERA, ENV, STAGES, OWN, KINDS, Q, round, springAt, trendOf, TREND, CARD, TPL, CNAME, CFORCE, MIX, BORE, BOREX, BDIR, BDIRS, boreMap, naiveDir, SEQ, SKETCH, STPL, SCARD, unMerge, toCards, seqParts, seqEvs, seqIds, seqDiff, seqSame, seqClues, sketchFig, capIntr };
+  return { ashStack, boreH, rng, shuffle, ROCK, GRAINS, LET, prep, at, O, surface, hanging, FOS, ERA, ENV, STAGES, OWN, KINDS, Q, round, springAt, trendOf, TREND, CARD, TPL, CNAME, CFORCE, MIX, BORE, BOREX, BDIR, BDIRS, boreMap, naiveDir, SEQ, SKETCH, STPL, SCARD, unMerge, toCards, seqParts, seqEvs, seqIds, seqDiff, seqSame, seqClues, sketchFig, capIntr };
 })();
 /* ---------- 地層ストン: the game layer (opened from the app's play menu, window.NekoPlay) ---------- */
 {
@@ -18080,6 +18145,10 @@ const CHISOCORE = (() => {
         : q.tg === 1 ? ['上の崖の上盤は、上がった？下がった？', 'いっしょに①：だいだい色の側が上盤']
         : q.tg === 2 ? ['上盤が' + (q.type === 'normal' ? '下がる' : '上がる') + '力は？下の地層でためそう', 'いっしょに②：力のボタンをタップ']
         : ['この崖は、どんな力でできた？', '下の地層に、力をかけてためそう'];
+      case 'bore1': return q.ph === 'num' ? ['火山灰の層の上の面は、標高何m？', q.tg ? 'いっしょに②：地表' + q.E + 'm−深さ' + q.d + 'm' : '地表' + q.E + 'm、深さ' + q.d + 'm']
+        : ['柱のいちばん上を、地表（標高' + q.E + 'm）に合わせよう', q.tg ? 'いっしょに①：柱を上下に動かそう' : '火山灰の層は、地表から' + q.d + 'm下'];
+      case 'bore2': return [q.prompt, q.sub];
+      case 'bore3': return q.ph === 'flat' ? [q.prompt, '黄色い数字は、火山灰の層の標高'] : ['Aと' + q.pts[q.pair[1]].name + 'の柱を、地表の高さに合わせよう', '柱のいちばん上が地表。上下に動かそう'];
       case 'bore': return q.ph === 'dir' ? ['火山灰の層は、どの方位に向かって低い？', q.tg ? 'いっしょに②：地図の黄色い数字をくらべよう' : '黄色い数字は、火山灰の層の標高']
         : q.ph === 'drill' ? ['D地点では、火山灰の層は地表から何m下？', q.tg ? 'いっしょに③：点線の高さまで、ドリルを下ろそう' : 'D地点のドリルを、下へ動かそう']
         : q.tg ? ['A地点の柱を、地表の高さに合わせよう', 'いっしょに①：柱のいちばん上が地表'] : ['D地点の火山灰の層は、地表から何m下？', 'まず、柱を上下に動かして、地表の標高に合わせよう'];
@@ -18125,6 +18194,9 @@ const CHISOCORE = (() => {
       case 'sea': return '海にすんでいた生き物をさがそう';
       case 'order': return q.tg === 1 ? '地層の線が、ななめか水平かを見よう' : q.tg === 2 ? '上の地層は、水平だったね' : q.ans.includes('fault') ? '断層が上の地層まで切っているか見よう' : q.ans.includes('fold') ? '上の地層も曲がっているか見よう' : '上の地層もかたむいているか見よう';
       case 'key': return !askAlt ? '柱のいちばん上を、地表の標高に' : q.mode === 'depth' ? '水平な地層は、どこでも同じ標高' : '火山灰の層の標高をくらべよう';
+      case 'bore1': return q.ph === 'num' ? '標高＝地表の標高−深さ' : '柱のいちばん上を、みどりの地表の線に';
+      case 'bore2': return '数字のある線を、10mずつ数えよう';
+      case 'bore3': return q.ph === 'flat' ? '深さではなく、標高でくらべよう' : '柱のいちばん上を、その地点の地表の標高に';
       case 'bore': return q.ph === 'dir' ? '東西（AとB）と、南北（AとC）でくらべよう' : q.ph === 'drill' ? '地層が水平な向きにならぶ地点は、火山灰の層も同じ標高' : q.tg ? 'A地点の地表は、標高' + q.pts[0].E + 'm' : '柱のいちばん上を、その地点の地表の標高に';
       case 'seq': return q.tg === 1 ? 'めあての火成岩の、上のはしを見よう' : '切っているほうが、あとにできた';
       case 'sketch': return q.part === 3 ? '下の層ほど古い。切っているほうが新しい' : q.part === 2 && !q.sub2 ? 'X–Yの面は、陸でけずられたしるし' : q.part === 2 ? '切っているものは、切られた層よりあと' : q.tg && q.step === 1 ? '火成岩Rが、断層の左右でつながっているか' : '切っているほうが、あとにできた';
@@ -18217,8 +18289,8 @@ const CHISOCORE = (() => {
     // 段階7の1問めは崖のなぞの「いっしょに」（断層の崖）、段階5の1問めはできる順番の「いっしょに」（かたむく1枚）。見終わったら、つぎからは自分で
     if (q.kind === 'cliff' && stage === 6 && !st.t.includes('tgcliff') && !qs.some(x => x.tg)) { const r2 = K.rng(((qi + 1) * 104729 + q.evs.length * 977) >>> 0); const g2 = K.Q.cliff(r2, 0, r2() < .5 ? 'normal' : 'reverse', false); g2.tg = 1; g2.miss = false; g2.fixed = false; qs[qi] = q = g2; }
     if (q.kind === 'order' && stage === 4 && !st.t.includes('tgorder') && !qs.some(x => x.tg)) { const g2 = K.Q.order(K.rng(((qi + 1) * 15485863 + q.evs.length) >>> 0), 0, 0); g2.tg = 1; g2.miss = false; g2.fixed = false; qs[qi] = q = g2; }
-    // 段階9（ボーリング調査）と段階10（地図と柱状図）も、1問めは「いっしょに」（1回だけ。見終わったら、つぎからは自分で）
-    if (q.kind === 'bore' && stage === K.BORE && !st.t.includes('tgbore') && !qs.some(x => x.tg)) q.tg = 1;
+    // 段階9（ボーリング調査）と段階10（地図と柱状図）も、1問めは「いっしょに」（1回だけ。見終わったら、つぎからは自分で）。段階9は足場①（柱1本）だけ
+    if (q.kind === 'bore1' && stage === K.BORE && qi === 0 && !st.t.includes('tgbore1')) q.tg = 1;
     if (q.kind === 'borex' && stage === K.BOREX && qi === 0 && !st.t.includes('tgborex')) q.tg = 1;
     // 段階11（崖のできごと）・段階12（崖のスケッチ）も、1問めは「いっしょに」（1回だけ）。段階11のいっしょには、火成岩が不整合面で切られている崖
     if (q.kind === 'seq' && stage === K.SEQ && qi === 0 && !st.t.includes('tgseq')) { const g2 = K.Q.seq(K.rng(((q.evs.length + 1) * 2654435761 + Math.round(q.parts.erode[0].ph * 1e6)) >>> 0), 0); g2.tg = 1; g2.miss = false; g2.fixed = false; g2.fail = false; qs[qi] = q = g2; }
@@ -19353,8 +19425,7 @@ const CHISOCORE = (() => {
      地図：A北西・B北東・C南西・D南東（となりどうしは同じきょり。正方形の4すみ）。北は上。等高線は10mおき、数字は地図のふち。
      紙の図（地図・柱状図）は、明るい画面でも暗い画面でも、うすい紙の色にこい字（入試の図と同じ見た目） */
   const PAPER = '#f7f2e4', INK = '#2b2418', CONT = '#a2713c', ASHC = '#ffe27a';
-  const boreH = (m, u, v) => m.E[0] * (1 - u) * (1 - v) + m.E[1] * u * (1 - v) + m.E[2] * (1 - u) * v + m.E[3] * u * v
-    + m.bump * Math.sin(Math.PI * u) * Math.sin(Math.PI * v) + m.bump2 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * v);
+  const boreH = K.boreH;   // 地図の地面の高さ（コアと同じ式）
   const mapG = B => {
     const gs = Math.min(B.w * .44, B.h * .5), x0 = B.x + B.w / 2 - gs / 2, y0 = B.y + B.h * .53 - gs / 2;
     return { gs, x0, y0, pt: i => [x0 + (i % 2) * gs, y0 + (i >> 1) * gs], uv: (x, y) => [(x - x0) / gs, (y - y0) / gs] };
@@ -19385,7 +19456,7 @@ const CHISOCORE = (() => {
     return { F, nx, ny, fz };
   };
   // 地図の紙・等高線・ふちの数字（問いの間は同じなので、絵にしてとっておく）
-  const mapPic = (m, w, h) => cached('bmap|' + m.E.join(',') + '|' + m.bump.toFixed(4) + '|' + m.bump2.toFixed(4) + '|' + Math.round(w) + 'x' + Math.round(h), () => {
+  const mapPic = (m, w, h) => cached('bmap|' + m.E.join(',') + '|' + m.bump.toFixed(4) + '|' + m.bump2.toFixed(4) + '|' + Math.round(w) + 'x' + Math.round(h) + '|' + (m.hide || 0), () => {
     const Qs = Math.min(2, Math.max(1, DPR)), c = document.createElement('canvas'); c.width = Math.round(w * Qs); c.height = Math.round(h * Qs);
     const g0 = g; g = c.getContext('2d'); g.setTransform(Qs, 0, 0, Qs, 0, 0);
     try {
@@ -19429,7 +19500,9 @@ const CHISOCORE = (() => {
       const placed = [{ x0: w - 36, x1: w, y0: 0, y1: 48 }];
       const free = r => r.y0 >= 2 && r.y1 <= h - 2 && r.x0 >= 2 && r.x1 <= w - 2 && !placed.some(p => r.x0 < p.x1 + 3 && r.x1 > p.x0 - 3 && r.y0 < p.y1 + 2 && r.y1 > p.y0 - 2);
       g.font = font(14, 700);
+      const lp = [];   // 書いた数字の場所（標高ごと）
       for (const L of levels) {
+        if (L === m.hide) continue;   // 足場②：めあての地点を通る線には、数字を書かない
         const s = L + 'm', tw = g.measureText(s).width + 6, cand = [], cr = (a, b) => (a > L) !== (b > L);
         for (let j = 0; j < ny; j++) {
           const a = fz(0, j), b = fz(0, j + 1); if (cr(a, b)) cand.push({ x: 5, y: (j + (L - a) / (b - a)) * st, al: 'left', id: 'v0,' + j });
@@ -19444,7 +19517,7 @@ const CHISOCORE = (() => {
           if (n >= 2) break;
           const x0 = p.al === 'left' ? p.x - 3 : p.al === 'right' ? p.x - tw + 3 : p.x - tw / 2, r = { x0, x1: x0 + tw, y0: p.y - 10, y1: p.y + 10 };
           if (!free(r) || ov(r, zones) || ov(r, tagZ)) continue;
-          placed.push(r); n++; lab.add(L + '|' + segsOf(L).find(p.id));
+          placed.push(r); n++; lab.add(L + '|' + segsOf(L).find(p.id)); lp.push({ L, x: p.x, y: p.y });
           ptx(s, p.x, p.y, { size: 14, w: 700, al: p.al, plate: PAPER, col: '#6b4a22' });
         }
       }
@@ -19452,6 +19525,7 @@ const CHISOCORE = (() => {
       const ptLab = [false, false, false, false], tagLabs = [];
       for (let k = 0; k < 4; k++) {
         const L = m.pts[k].E, S = segsOf(L), [px, py] = M0.pt(k), s = L + 'm', tw = g.measureText(s).width + 6, dist = q2 => Math.hypot(q2.x - px, q2.y - py);
+        if (L === m.hide) continue;
         const near = S.segs.filter(q2 => dist(q2) < st * 2.5).sort((a, b) => dist(a) - dist(b));
         if (!near.length) continue;
         if (near.some(q2 => lab.has(L + '|' + S.find(q2.id)))) { ptLab[k] = true; continue; }
@@ -19463,7 +19537,7 @@ const CHISOCORE = (() => {
           for (const p of cand) {
             const r = { x0: p.x - tw / 2, x1: p.x + tw / 2, y0: p.y - 10, y1: p.y + 10 };
             if (!free(r) || ov(r, zones) || strict && ov(r, tagZ)) continue;
-            placed.push(r); lab.add(L + '|' + S.find(p.id)); ptLab[k] = true;
+            placed.push(r); lab.add(L + '|' + S.find(p.id)); ptLab[k] = true; lp.push({ L, x: p.x, y: p.y });
             const ks = [0, 1, 2].filter(j => ov(r, [tagZ[j]]));
             if (ks.length) tagLabs.push({ s, x: p.x, y: p.y, ks });   // 黄色い札の所の数字は、札が出ていないときだけ描く（drawMap）
             else ptx(s, p.x, p.y, { size: 14, w: 700, plate: PAPER, col: '#6b4a22' });
@@ -19471,6 +19545,22 @@ const CHISOCORE = (() => {
           }
           if (ptLab[k]) break;
         }
+      }
+      // 足場②：めあての地点のとなりの2本の線（10m低い線・10m高い線）には、地点の近く（140pxまで）に数字を
+      if (m.hide) {
+        const [px, py] = M0.pt(m.xi), dist = q2 => Math.hypot(q2.x - px, q2.y - py);
+        c.nbLab = [m.hide - 10, m.hide + 10].map(L => {
+          for (const far of [140, 220]) {   // まず140pxまで。なければ220pxまで（その線をたどれば数字がある）
+            if (lp.some(p => p.L === L && dist(p) <= far)) return far === 140 ? true : 'far';
+            const s = L + 'm', tw = g.measureText(s).width + 6;
+            for (const p of segsOf(L).segs.filter(q2 => dist(q2) >= 16 && dist(q2) <= far).sort((a, b) => dist(a) - dist(b))) {
+              const r = { x0: p.x - tw / 2, x1: p.x + tw / 2, y0: p.y - 10, y1: p.y + 10 };
+              if (!free(r) || ov(r, zones)) continue;
+              placed.push(r); lp.push({ L, x: p.x, y: p.y }); ptx(s, p.x, p.y, { size: 14, w: 700, plate: PAPER, col: '#6b4a22' }); return far === 140 ? true : 'far';
+            }
+          }
+          return false;
+        });
       }
       c.ptLab = ptLab; c.tagLabs = tagLabs;
       g.restore();
@@ -19489,10 +19579,11 @@ const CHISOCORE = (() => {
     const pic = mapPic(m, B.w, B.h); g.drawImage(pic, B.x, B.y, B.w, B.h);
     for (const L of pic.tagLabs) if (!L.ks.some(j => o.ash && o.ash[j])) ptx(L.s, B.x + L.x, B.y + L.y, { size: 14, w: 700, plate: PAPER, col: '#6b4a22' });
     const M = mapG(B), P = m.pts;
-    if (o.hl != null) { g.save(); rr(B.x, B.y, B.w, B.h, 12); g.clip(); g.beginPath(); contour(m, B, o.hl, 3, true); g.strokeStyle = 'rgba(255,150,20,' + (.55 + .4 * hintA(t)).toFixed(2) + ')'; g.lineWidth = 5; g.lineCap = 'round'; g.stroke(); g.lineCap = 'butt'; g.restore(); }
+    if (o.hlB != null) { g.save(); rr(B.x, B.y, B.w, B.h, 12); g.clip(); g.beginPath(); contour(m, B, o.hlB, 3, true); g.strokeStyle = '#1d6fd6'; g.lineWidth = 4; g.stroke(); g.restore(); }
+    if (o.hl != null) { g.save(); rr(B.x, B.y, B.w, B.h, 12); g.clip(); g.beginPath(); for (const L of [].concat(o.hl)) contour(m, B, L, 3, true); g.strokeStyle = 'rgba(255,150,20,' + (.55 + .4 * hintA(t)).toFixed(2) + ')'; g.lineWidth = 5; g.lineCap = 'round'; g.stroke(); g.lineCap = 'butt'; g.restore(); }
     if (o.cmp) {
       const pa = M.pt(0);
-      for (const j of [1, 2]) {
+      for (const j of (o.cmpJ ? [o.cmpJ] : [1, 2])) {
         const pb = M.pt(j), dz = P[j].Z - P[0].Z, s = dz === 0 ? '同じ' : Math.abs(dz) + 'm' + (dz < 0 ? '低い' : '高い');
         g.save(); g.setLineDash([6, 4]); g.strokeStyle = dz === 0 ? '#1d6fd6' : '#d9480f'; g.lineWidth = 3; g.beginPath(); g.moveTo(pa[0], pa[1]); g.lineTo(pb[0], pb[1]); g.stroke(); g.restore();
         const mx = (pa[0] + pb[0]) / 2 + (j === 2 ? 6 : 0), my = (pa[1] + pb[1]) / 2 + (j === 1 ? -14 : 0);
@@ -19529,16 +19620,16 @@ const CHISOCORE = (() => {
      まちがいは1問で1つまで。2回目は、アプリがやって見せる（そのあとも、つぎの手順は自分で。この問いは×）。
      いっしょに（段階の1問め）：① A の柱だけ自分で（B・C はアプリが合わせる）→ ② 地図の数字をくらべる線つき → ③ 同じ標高の点線つき */
   SCENE.bore = () => {
-    const P = q.pts, tg = !!q.tg, mate = q.mate, Dp = P[3];
-    const zHi = Math.max(...P.map(p => p.E)) + 6, zLo = Math.min(...P.map(p => p.E)) - 25 - 3;
+    const P = q.pts, tg = !!q.tg, mate = q.mate, Dp = P[3], sub = q.kind === 'bore3' ? q.pair : null, PS = sub ? sub.map(i => P[i]) : P;   // sub：足場③（2本の柱だけ。Dのドリルはない）
+    const zHi = Math.max(...PS.map(p => p.E)) + 6, zLo = Math.min(...PS.map(p => p.E)) - 25 - 3;
     const geo = () => {
       const mh0 = clamp(Math.round(H * .4), 124, 220), compact = done && H - 70 - mh0 < 110, mh = compact ? Math.max(mh0, H - 8) : mh0, B = { x: 6, y: 4, w: W - 12, h: mh };
       const ax = 44, top = mh0 + 30, bot = Math.max(H - 40, top + 40), ppm = (bot - top) / (zHi - zLo);
-      return { B, compact, ax, top, bot, ppm, y: z => top + (zHi - z) * ppm, x: i => ax + 12 + (W - ax - 22) * (i + .5) / 4, cw: clamp(W * .07, 20, 28) };
+      return { B, compact, ax, top, bot, ppm, y: z => top + (zHi - z) * ppm, x: i => sub ? ax + 12 + (W - ax - 22) * (sub.indexOf(i) ? .8 : .2) : ax + 12 + (W - ax - 22) * (i + .5) / 4, cw: sub ? clamp(W * .09, 24, 34) : clamp(W * .07, 20, 28) };
     };
-    let ph = 'slide', drag = null, near = -1, arrowU = 0, dd = 0, ddrag = false, cDrop = 0, done = false;
+    let ph = 'slide', drag = null, near = -1, arrowU = 0, dd = 0, ddrag = false, cDrop = 0, done = false, flatU = 0;
     q.ph = ph;
-    const cols = [0, 1, 2].map(i => ({ i, z: zHi, set: false, drag: false, glow: 0 }));
+    const cols = (sub || [0, 1, 2]).map(i => ({ i, z: zHi, set: false, drag: false, glow: 0 }));
     const can = c => !c.set && !busy && ph === 'slide' && (!tg || c.i === 0);
     const colAt = (x, y) => { const G = geo(); for (const c of cols) { if (!can(c)) continue; const cx = G.x(c.i), ty = G.y(c.z); if (Math.abs(x - cx) < G.cw / 2 + 14 && y > ty - 14 && y < ty + 25 * G.ppm + 10) return c; } return null; };
     const newStep = p => { ph = p; q.ph = p; askTip = ''; hintN = 0; touched = false; setAsk(); renderHint(); kick(); };
@@ -19547,9 +19638,13 @@ const CHISOCORE = (() => {
       const gg = gen; await wait(350); if (gg !== gen) return;
       newStep('dir'); dirDock();
     };
+    const toFlat = async () => {
+      const gg = gen; await wait(350); if (gg !== gen) return;
+      newStep('flat'); choiceDock(q.choices);
+    };
     const afterSlide = async () => {
       if (!cols.every(c => c.set)) return;
-      toDir();
+      if (sub) toFlat(); else toDir();
     };
     const autoSet = async () => {   // 2回はずれたら、アプリが残りの柱を合わせて見せる（まちがいは1つ数える）
       busy = true; const gg = gen;
@@ -19589,6 +19684,14 @@ const CHISOCORE = (() => {
       await wait(600); if (gg !== gen) return;
       toDrill();
     };
+    const pickFlat = async i => {   // 足場③：2つの火山灰の層は、同じ標高（水平）？どちらかが低い？
+      if (busy || ph !== 'flat' || done) return;
+      touched = true; endCoach(); const gg = gen;
+      if (i === q.ans) { busy = true; markChoice(i, q.ans); sfx('ok', 0); tipAsk(q.ok); await play(600, u => { flatU = u; }); if (gg !== gen) return; flatU = 1; await wait(1100); if (gg !== gen) return; end(); return; }
+      if (retry(i === q.naiveIdx ? '深さではなく、黄色い数字（標高）でくらべよう' : 'おしい！黄色い数字を、もう一度くらべよう')) { offCh(i); return; }
+      busy = true; q.fail = true; markChoice(i, q.ans); sfx('bad'); tipAsk('答えは「' + q.choices[q.ans] + '」');
+      await play(600, u => { flatU = u; }); if (gg !== gen) return; flatU = 1; await wait(1300); if (gg !== gen) return; end();
+    };
     const commitDrill = async () => {
       busy = true; touched = true; endCoach(); const gg = gen, v = dd, ok = v === Dp.d;
       sfx('drill');
@@ -19604,7 +19707,7 @@ const CHISOCORE = (() => {
       get locked() { return busy || done; },
       coachId: () => ph === 'slide' ? 'bslide' : ph === 'drill' ? 'bdrill' : null,
       dock() {},
-      pick: i => pickDir(i),
+      pick: i => sub ? pickFlat(i) : pickDir(i),
       down(x, y) {
         if (busy || done) return false;
         const G = geo();
@@ -19629,15 +19732,15 @@ const CHISOCORE = (() => {
       draw(t) {
         const G = geo();
         if (G.compact) {   // 答えのあと、説明のカードで図が低いとき：柱はしまい、地図（4地点の黄色い札）だけ
-          const sh = cols.map(c => c.set && c.glow >= 1).concat([cDrop >= 1]);
-          drawMap(q, G.B, { ash: sh, dq: !sh[3], arrow: arrowU }, t); return;
+          const sh = [0, 1, 2].map(i => cols.some(c => c.i === i && c.set && c.glow >= 1)).concat([cDrop >= 1]);
+          drawMap(q, G.B, { ash: sh, dq: !sub && !sh[3], arrow: arrowU, cmp: !!sub && flatU > 0, cmpJ: sub ? sub[1] : 0 }, t); return;
         }
         // 標高のものさし
         g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(G.ax, G.top); g.lineTo(G.ax, G.bot); g.stroke();
         for (let z = Math.ceil(zLo / 10) * 10; z <= zHi; z += 10) { const y = G.y(z); g.beginPath(); g.moveTo(G.ax - 5, y); g.lineTo(G.ax, y); g.stroke(); txt(z + 'm', G.ax - 6, y, { size: 14, al: 'right', w: 700 }); g.strokeStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.moveTo(G.ax, y); g.lineTo(W, y); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.55)'; }
         txt('標高', G.ax - 6, G.top - 14, { size: 14, al: 'right', w: 700 }); txt('地表', G.ax - 6, G.bot + 27, { size: 14, al: 'right', w: 700 });
         // 地表（その地点の高さに、みどりの短い線と▼）
-        for (let i = 0; i < 4; i++) {
+        for (const i of (sub || [0, 1, 2, 3])) {
           const x = G.x(i), y = G.y(P[i].E);
           g.strokeStyle = '#64c25e'; g.lineWidth = 4; g.beginPath(); g.moveTo(x - G.cw / 2 - 9, y); g.lineTo(x + G.cw / 2 + 9, y); g.stroke();
           g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 6, y - 9); g.lineTo(x + 6, y - 9); g.closePath(); g.fill();
@@ -19665,8 +19768,14 @@ const CHISOCORE = (() => {
             if (hintN >= 2) { const ty = G.y(p.E); g.save(); g.setLineDash([5, 4]); g.strokeStyle = 'rgba(255,176,46,' + (hintN >= 3 ? (.5 + .5 * hintA(t)).toFixed(2) : '.85') + ')'; g.lineWidth = hintN >= 3 ? 4 : 2.5; g.beginPath(); g.moveTo(x - G.cw / 2 - 10, ty); g.lineTo(x + G.cw / 2 + 10, ty); g.stroke(); g.restore(); }
           }
         }
+        // 足場③：2つの火山灰の層を線でむすぶ（答えのあと・ヒント2から）
+        if (sub && (flatU > 0 || (ph === 'flat' && !busy && hintN >= 2))) {
+          const a = P[sub[0]], b = P[sub[1]], xa = G.x(sub[0]) + G.cw / 2, xb = G.x(sub[1]) - G.cw / 2, ya = G.y(a.Z), yb = G.y(b.Z), dz = b.Z - a.Z, same = dz === 0;
+          g.save(); g.globalAlpha = flatU > 0 ? Math.min(1, flatU * 1.5) : .9; g.setLineDash([7, 5]); g.strokeStyle = same ? '#5aa9ff' : '#ff8a5c'; g.lineWidth = 3; g.beginPath(); g.moveTo(xa, ya); g.lineTo(xb, yb); g.stroke(); g.restore();
+          txt(same ? '同じ標高' : (dz < 0 ? b.name : a.name) + 'が' + Math.abs(dz) + 'm低い', (xa + xb) / 2, Math.min(ya, yb) - 14, { size: 14, plate: same ? 'rgba(220,236,255,.95)' : 'rgba(255,228,214,.95)', col: same ? '#1d4fa0' : '#a33508' });
+        }
         // D地点：ドリル（③）。答えのあとは柱が落ちてくる
-        { const x = G.x(3), y0 = G.y(Dp.E);
+        if (!sub) { const x = G.x(3), y0 = G.y(Dp.E);
           if (cDrop > 0) { const top = y0 - (1 - easeOut(cDrop)) * 60; g.globalAlpha = Math.min(1, cDrop * 2); g.drawImage(colPic('boreD|' + G.ppm.toFixed(3), Math.round(G.cw), Dp.col.map(L => ({ k: L.k, h: (L.bot - L.top) * G.ppm }))), x - G.cw / 2, top, G.cw, 25 * G.ppm); g.globalAlpha = 1; if (cDrop >= 1) { const ay = y0 + Dp.d * G.ppm; g.strokeStyle = ASHC; g.lineWidth = 3; g.strokeRect(x - G.cw / 2 - 2, ay - 1, G.cw + 4, 2 * G.ppm + 2); } }
           if (ph === 'drill' || done) {
             const ty = y0 + dd * G.ppm, M = P[mate];
@@ -19683,10 +19792,10 @@ const CHISOCORE = (() => {
         }
         for (const z of [...new Set(zs.filter(o => o.a >= 1).map(o => o.z))]) txt(z + 'm', G.ax - 6, G.y(z), { size: 14, al: 'right', plate: ASHC, col: '#3a2500' });
         // 地図（めあて：D地点の「？」）
-        const shown = cols.map(c => c.set && c.glow >= 1).concat([done && cDrop >= 1]);
-        drawMap(q, G.B, { ash: shown, dq: !shown[3], cmp: ph === 'dir' && !busy && (tg || hintN >= 2), arrow: arrowU, glowD: ph === 'drill' && !done }, t);
+        const shown = [0, 1, 2].map(i => cols.some(c => c.i === i && c.set && c.glow >= 1)).concat([done && cDrop >= 1]);
+        drawMap(q, G.B, { ash: shown, dq: !sub && !shown[3], cmp: sub ? flatU > 0 || (ph === 'flat' && !busy && hintN >= 2) : ph === 'dir' && !busy && (tg || hintN >= 2), cmpJ: sub ? sub[1] : 0, arrow: arrowU, glowD: !sub && ph === 'drill' && !done }, t);
       },
-      hint: n2 => n2 === 2 ? (ph === 'slide' ? '合わせる高さに、線を出したよ' : ph === 'dir' ? 'AとB、AとCを線でむすんで、ちがいを出したよ' : '点線の高さが、D地点の火山灰の層') : (ph === 'dir' ? (hintCh(q.dirIdx), '光っているボタンが答えだよ') : HINT3),
+      hint: n2 => ph === 'flat' ? (n2 === 2 ? '2つの火山灰の層を、線でむすんだよ' : (hintCh(q.ans), '光っているボタンが答えだよ')) : n2 === 2 ? (ph === 'slide' ? '合わせる高さに、線を出したよ' : ph === 'dir' ? 'AとB、AとCを線でむすんで、ちがいを出したよ' : '点線の高さが、D地点の火山灰の層') : (ph === 'dir' ? (hintCh(q.dirIdx), '光っているボタンが答えだよ') : HINT3),
       coach(id) {
         const G = geo();
         if (id === 'bdrill') { const x = G.x(3), y0 = G.y(Dp.E); return { word: '下へ動かす', kf: [[0, x - 30, y0 - 30, 0], [350, x, y0, 0], [500, x, y0, 1], [1400, x, y0 + 18 * G.ppm, 1], [2000, x, y0 + 8 * G.ppm, 1], [2300, x, y0 + 8 * G.ppm, 0], [2600, x, y0, 0]], arrow: [x - 30, y0 + 4, x - 30, y0 + 20 * G.ppm, true] }; }
@@ -19695,9 +19804,149 @@ const CHISOCORE = (() => {
       },
       hits: () => {
         const G = geo();
-        return { ph, tg, cols: cols.map(c => ({ x: G.x(c.i), top: G.y(c.z), to: G.y(P[c.i].E), set: c.set, can: can(c) })), dir: q.dirIdx,
+        return { ph, tg, kind: q.kind, flat: sub ? q.flat : null, flatAns: sub ? q.ans : null, naiveIdx: sub ? q.naiveIdx : null, cols: cols.map(c => ({ x: G.x(c.i), top: G.y(c.z), to: G.y(P[c.i].E), set: c.set, can: can(c) })), dir: q.dirIdx,
           drill0: [G.x(3), G.y(Dp.E)], drillAt: [0, 5, 10, 15, 20, 25].map(d => [G.x(3), G.y(Dp.E) + d * G.ppm]), depth: Dp.d, mateD: P[mate].d, map: [G.B.x, G.B.y, G.B.w, G.B.h] };
       }
+    };
+  };
+
+  SCENE.bore3 = SCENE.bore;   // 足場③（2本の柱だけ・水平か）は、段階9の場面で
+
+  /* 足場①（段階9の1問め）：柱1本（地図なし）。左に標高のものさし、地表（みどりの線）。柱を上下に動かして地表に合わせる → 火山灰の層の標高を数で（キー）。
+     まちがいは1つまで（柱も数も）。2回目は、アプリがやって見せる。いっしょに（はじめて）：② で「地表−深さ＝？」の札を、はじめから出す */
+  SCENE.bore1 = () => {
+    const tg = !!q.tg, E = q.E, d = q.d, Z = q.Z, zHi = E + 12, zLo = E - 30;
+    const geo = () => {
+      const top = 32, bot = Math.max(H - 14, top + 90), ppm = (bot - top) / (zHi - zLo), ax = 52, cw = clamp(W * .11, 28, 40), cx = ax + 34 + cw / 2 + clamp(W * .06, 10, 40);
+      return { top, bot, ppm, ax, cw, cx, rx: cx + cw / 2 + 12, y: z => top + (zHi - z) * ppm };
+    };
+    let ph = 'slide', drag = null, near = false, glowU = 0, answered = false, done = false, val = '', wrongV = null, reveal = 0;
+    q.ph = ph;
+    const col = { z: zHi, set: false, drag: false };
+    const can = () => !col.set && !busy && ph === 'slide';
+    const newStep = p => { ph = p; q.ph = p; askTip = ''; hintN = 0; touched = false; setAsk(); renderHint(); kick(); };
+    const setCol = () => { const G = geo(); col.z = E; col.set = true; sfx('kachi'); shake = 3; burst(G.cx, G.y(E), 10, SPARK, 2.5); play(500, u => { glowU = u; }); const gg = gen; setTimeout(() => { if (gg !== gen) return; newStep('num'); padDock(); }, 450); };
+    const autoSet = async () => { busy = true; const gg = gen; await autoRun(async () => { const z0 = col.z; sfx('swish'); await play(420, u => { col.z = z0 + (E - z0) * easeIO(u); }); }); if (gg !== gen) return; busy = false; setCol(); };
+    const end = () => { done = true; busy = false; padOff(); if (tg && !st.t.includes('tgbore1')) { st.t.push('tgbore1'); saveSt(); } if (q.fail) judge(false); else got(); };
+    const showAll = async () => { answered = true; const gg = gen; await play(450, u => { reveal = u; }); if (gg !== gen) return; reveal = 1; await wait(900); if (gg !== gen) return; end(); };
+    const submit = () => {
+      const v = +val; touched = true; endCoach();
+      if (v === Z) { padOff(); sfx('kachi'); showAll(); return; }
+      const tip = v === E + d ? '地表の標高から、深さをひこう' : v === E ? 'それは地表の標高。火山灰の層は、もっと下' : v === d ? 'それは深さ。標高＝地表の標高−深さ' : 'おしい！標高＝地表の標高−深さ';
+      if (retry(tip)) { val = ''; padSync(''); kick(); return; }
+      q.fail = true; wrongV = v; val = String(Z); padOff(); sfx('bad'); tipAsk('答えは' + Z + 'm'); showAll();
+    };
+    return {
+      idle: true,
+      get locked() { return busy || done || answered; },
+      coachId: () => ph === 'slide' ? 'bslide' : null,
+      dock() {},
+      pick() {},
+      key(k) {
+        if (busy || done || answered || ph !== 'num') return;
+        if (k === 'ok') { if (val) submit(); return; }
+        if (k === 'x') val = val.slice(0, -1);
+        else if (/^[0-9]$/.test(k) && val.length < 2) val = (val + k).replace(/^0+(?=\d)/, '');
+        else return;
+        sfx('tick'); padSync(val); kick();
+      },
+      down(x, y) {
+        if (!can()) return false;
+        const G = geo(), ty = G.y(col.z);
+        if (Math.abs(x - G.cx) < G.cw / 2 + 14 && y > ty - 14 && y < ty + 25 * G.ppm + 10) { drag = { y0: y, z0: col.z }; col.drag = true; sfx('pick'); return true; }
+        return false;
+      },
+      move(x, y) { if (!drag) return; const G = geo(); col.z = clamp(drag.z0 - (y - drag.y0) / G.ppm, zLo + 25, zHi); const nn = Math.abs(col.z - E) <= 3; if (nn && !near) sfx('tick'); near = nn; },
+      up() {
+        if (!drag) return; drag = null; col.drag = false; near = false;
+        if (Math.abs(col.z - E) <= 3) { setCol(); return; }
+        if (Math.abs(col.z - zHi) > 2) {
+          const z0 = col.z; play(320, u => { col.z = z0 + (zHi - z0) * easeOut(u); });
+          if (!retry('いちばん上を、地表（標高' + E + 'm）に')) autoSet();
+        }
+      },
+      draw(t) {
+        const G = geo(), gy = G.y(E), right = W - 6;
+        // 地表より下（地面）をうすく
+        g.fillStyle = 'rgba(150,110,60,.16)'; g.fillRect(G.ax, gy, right - G.ax, G.bot - gy);
+        // 標高のものさし（5mごとの目もり、10mごとに数字）
+        g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(G.ax, G.top); g.lineTo(G.ax, G.bot); g.stroke();
+        for (let z = Math.ceil(zLo / 5) * 5; z <= zHi; z += 5) { const y = G.y(z), big = z % 10 === 0; g.beginPath(); g.moveTo(G.ax - (big ? 6 : 3), y); g.lineTo(G.ax, y); g.stroke(); if (big) txt(z + 'm', G.ax - 8, y, { size: 14, al: 'right', w: 700 }); }
+        txt('標高', G.ax - 8, G.top - 16, { size: 14, al: 'right', w: 700 });
+        // 地表（みどりの線）
+        g.strokeStyle = '#64c25e'; g.lineWidth = 4; g.beginPath(); g.moveTo(G.ax, gy); g.lineTo(right, gy); g.stroke();
+        txt('地表（標高' + E + 'm）', G.rx, gy - 13, { size: 14, al: 'left', w: 900, col: '#9be08f' });
+        // 柱
+        const top = G.y(col.z), hgt = 25 * G.ppm;
+        g.drawImage(colPic('b1|' + G.ppm.toFixed(3), Math.round(G.cw), q.col.map(L => ({ k: L.k, h: (L.bot - L.top) * G.ppm }))), G.cx - G.cw / 2, top, G.cw, hgt);
+        g.lineWidth = col.drag ? 3 : 1.5; g.strokeStyle = col.drag ? '#ffe27a' : '#342818'; g.strokeRect(G.cx - G.cw / 2, top, G.cw, hgt);
+        if (near) { g.strokeStyle = '#ffe27a'; g.lineWidth = 4; g.beginPath(); g.moveTo(G.cx - G.cw / 2 - 6, top); g.lineTo(G.cx + G.cw / 2 + 6, top); g.stroke(); }
+        for (let dd = 0; dd <= 25; dd += 5) { const y = top + dd * G.ppm; g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(G.cx - G.cw / 2 - 4, y); g.lineTo(G.cx - G.cw / 2, y); g.stroke(); if (dd % 10 === 0 || G.ppm * 5 >= 18) txt(dd + 'm', G.cx - G.cw / 2 - 6, y, { size: 14, al: 'right', w: 700, sw: 2.5 }); }
+        txt('深さ', G.cx, top - 12, { size: 14, w: 700 });
+        if (can() && !col.drag) {
+          const k = touched || reducedMo() ? 1 : .55 + .45 * Math.sin(t / 360); g.save(); g.globalAlpha = k; g.fillStyle = '#ffe27a'; g.beginPath(); g.moveTo(G.cx, top + hgt + 15); g.lineTo(G.cx - 8, top + hgt + 4); g.lineTo(G.cx + 8, top + hgt + 4); g.closePath(); g.fill(); g.restore();
+          if (hintN >= 2) { g.save(); g.setLineDash([5, 4]); g.strokeStyle = 'rgba(255,176,46,' + (hintN >= 3 ? (.5 + .5 * hintA(t)).toFixed(2) : '.85') + ')'; g.lineWidth = hintN >= 3 ? 4 : 2.5; g.beginPath(); g.moveTo(G.cx - G.cw / 2 - 10, gy); g.lineTo(G.cx + G.cw / 2 + 10, gy); g.stroke(); g.restore(); }
+        }
+        if (!col.set) return;
+        // 合わせたあと：火山灰の層を光らせて、ものさしまで黄色い点線。右に「深さ d m」
+        const ay = G.y(Z);
+        g.save(); g.globalAlpha = glowU; g.strokeStyle = ASHC; g.lineWidth = 3; g.strokeRect(G.cx - G.cw / 2 - 2, ay - 1, G.cw + 4, 2 * G.ppm + 2);
+        g.setLineDash([5, 4]); g.lineWidth = 2; g.beginPath(); g.moveTo(G.ax, ay); g.lineTo(G.cx - G.cw / 2 - 46, ay); g.stroke(); g.restore();   // 柱の深さの数字（左がわ）にはかけない
+        g.strokeStyle = '#ffe27a'; g.lineWidth = 2; g.beginPath(); g.moveTo(G.rx, gy + 3); g.lineTo(G.rx, ay - 2); g.stroke();
+        for (const [yy, sg] of [[gy + 3, 1], [ay - 2, -1]]) { g.fillStyle = '#ffe27a'; g.beginPath(); g.moveTo(G.rx, yy); g.lineTo(G.rx - 5, yy + sg * 8); g.lineTo(G.rx + 5, yy + sg * 8); g.closePath(); g.fill(); }
+        txt('深さ' + d + 'm', G.rx + 8, (gy + ay) / 2, { size: 14, al: 'left', w: 900, plate: 'rgba(255,226,122,.95)', col: '#3a2500' });
+        // 答えの箱（火山灰の層の右下）・計算の札
+        const bx = G.rx + 30, by = ay + 46, bw = 54, wr = wrongV != null;
+        const calc = reveal > 0 ? E + '−' + d + '＝' + Z : (ph === 'num' && !answered && (tg || hintN >= 2)) ? E + '−' + d + '＝？' : '';
+        if (calc) txt(calc, G.rx, ay + 14, { size: 15, al: 'left', w: 900, plate: 'rgba(255,255,255,.95)', col: '#18213a' });
+        if (ph === 'num' || answered) {
+          txt('答え', bx - 6, by, { size: 14, al: 'right', w: 900 });
+          g.fillStyle = '#fff'; rr(bx, by - 15, bw, 30, 6); g.fill(); g.lineWidth = 2; g.strokeStyle = answered ? (wr ? '#d9480f' : '#2e9d4a') : '#1d3cb4'; g.stroke();
+          txt(val || ' ', bx + bw / 2, by, { size: 20, w: 900, col: '#18213a', sw: 0 });
+          txt('m', bx + bw + 4, by + 2, { size: 14, al: 'left', w: 700 });
+          if (!val && !answered && !reducedMo() && Math.floor(t / 520) % 2 === 0) { g.fillStyle = '#1d3cb4'; g.fillRect(bx + bw / 2 - 1, by - 9, 2, 18); }
+          if (!answered && hintN >= 3) txt('答えは' + Z + 'm', bx + bw / 2, by + 30, { size: 15, w: 900, plate: 'rgba(255,226,122,.95)', col: '#3a2500' });
+        }
+        if (reveal >= 1) txt(Z + 'm', G.ax - 8, ay, { size: 14, al: 'right', plate: ASHC, col: '#3a2500' });
+      },
+      hint: n2 => ph === 'slide' ? (n2 === 2 ? '合わせる高さに、線を出したよ' : HINT3) : n2 === 2 ? '計算の式を出したよ' : '答えを出したよ',
+      coach() {
+        const G = geo(), x = G.cx, y = G.y(col.z) + 25 * G.ppm * .3;
+        return { word: '上下に動かす', kf: [[0, x + 34, y + 40, 0], [400, x, y, 0], [560, x, y, 1], [1150, x, y + 46, 1], [1850, x, y - 4, 1], [2250, x, y + 18, 1], [2400, x, y + 18, 0], [2700, x, y + 18, 0]], arrow: [x + G.cw / 2 + 14, y - 22, x + G.cw / 2 + 14, y + 48, true] };
+      },
+      numOn: () => ph === 'num' && !busy && !done && !answered,
+      hits: () => { const G = geo(); return { ph, tg, E, d, Z, want: Z, val, col: { x: G.cx, top: G.y(col.z), to: G.y(E), set: col.set, can: can() } }; }
+    };
+  };
+
+  /* 足場②（段階9の2問め）：地図だけ（柱は出さない）。めあての地点を通る線には数字がない。となりの数字のある2本の線（10m低い線・10m高い線）から、地表の標高を4つからえらぶ */
+  SCENE.bore2 = () => {
+    const X = q.pts[q.xi]; let answered = false, done = false;
+    const geo = () => { const h = Math.min(H - 8, Math.round(W * 1.02)); return { B: { x: 6, y: 4 + Math.round((H - 8 - h) / 2), w: W - 12, h } }; };
+    const end = () => { done = true; busy = false; if (q.fail) judge(false); else got(); };
+    const fin = async () => { answered = true; busy = true; const gg = gen; await wait(1300); if (gg !== gen) return; end(); };
+    return {
+      idle: true,
+      get locked() { return busy || done || answered; },
+      coachId: () => null,
+      dock() { choiceDock(q.choices); },
+      pick(i) {
+        if (busy || done || answered) return;
+        touched = true;
+        if (i === q.ans) { markChoice(i, q.ans); sfx('kachi'); tipAsk(q.ok); fin(); return; }
+        const nb = Math.abs(q.vals[i] - X.E) === 10;
+        if (retry(nb ? 'それは、となりの線の数字。' + X.name + '地点を通る線は、その間' : 'おしい！となりの線の数字から、10mずつ数えよう')) { offCh(i); return; }
+        q.fail = true; markChoice(i, q.ans); sfx('bad'); tipAsk('答えは' + X.E + 'm。' + q.ok); fin();
+      },
+      down() { return false; }, move() {}, up() {},
+      draw(t) {
+        const G = geo();
+        drawMap(q, G.B, { hlPt: q.xi, hl: !answered && hintN >= 2 ? [X.E - 10, X.E + 10] : null, hlB: answered ? X.E : null }, t);
+        if (answered) { const M = mapG(G.B), p = M.pt(q.xi), sy = q.xi >> 1 ? 1 : -1; ptx(X.E + 'm', p[0], p[1] - sy * 20, { size: 16, w: 900, plate: 'rgba(255,255,255,.95)', col: '#1d4fa0' }); }
+      },
+      hint: n2 => n2 === 2 ? X.name + '地点の線の、となりの2本を光らせたよ' : (hintCh(q.ans), '光っているボタンが答えだよ'),
+      numOn: () => false,
+      hits: () => { const G = geo(), pic = mapPic(q, G.B.w, G.B.h); return { xi: q.xi, ans: q.ans, hide: q.hide, map: [G.B.x, G.B.y, G.B.w, G.B.h], nb: pic.nbLab, labs: pic.ptLab.map(b => b ? 1 : 0).join('') }; }
     };
   };
 
@@ -19706,7 +19955,7 @@ const CHISOCORE = (() => {
      いっしょに（段階の1問め）：① A地点の地表の標高（等高線が光る・4つから）→ ② 火山灰の層の深さ（柱状図が光る・4つから）→ ③ ひき算して数を入れる */
   SCENE.borex = () => {
     const P = q.pts, m = q.map, X = P[q.xi || 0], tg = !!q.tg;
-    let val = '', done = false, answered = false, arrowU = 0, reveal = 0, wrongV = null;
+    let val = '', done = false, answered = false, arrowU = 0, reveal = 0, wrongV = null, aGeo = null;
     q.step = tg ? 1 : 0;
     const want = () => q.part === 1 ? X.Z : q.ans;
     const stepCh = s => s === 1 ? (() => { const b = X.E >= 50 ? X.E - 20 : X.E - 10; return [b, b + 10, b + 20, b + 30]; })() : [5, 10, 15, 20];
@@ -19773,7 +20022,7 @@ const CHISOCORE = (() => {
       down() { return false; }, move() {}, up() {},
       draw(t) {
         const G = geo();
-        const showAsh = reveal > 0 ? [0, 1, 2].map(i => q.part >= 2 || i === (q.xi || 0)).concat([q.part === 3]) : [false, false, false, false];
+        const showAsh = reveal > 0 ? [0, 1, 2].map(i => q.part >= 2 || i === (q.xi || 0)).concat([q.part === 3]) : [0, 1, 2].map(i => !!(q.known && q.known.includes(i))).concat([false]);   // 同じ図の前の問いで出した標高は、残す
         drawMap(m, G.B, { ash: showAsh, dq: q.part === 3 && !reveal, hl: tg && q.step === 1 ? X.E : null, hlPt: tg && q.step === 1 ? (q.xi || 0) : (q.part === 3 && !answered ? 3 : null), arrow: arrowU, cmp: !answered && q.part >= 2 && hintN >= 2 }, t);
         if (G.compact) return;
         // 柱状図の紙
@@ -19797,14 +20046,17 @@ const CHISOCORE = (() => {
           if (reveal >= 1 && showAsh[i] && (G.x(1) - G.x(0)) - G.cw - 4 >= 40) ptx(p.Z + 'm', x + G.cw / 2 + 4, G.y(p.d) + G.ppm, { size: 14, w: 900, al: 'left', plate: ASHC, col: '#3a2500' });
         }
         // 凡例
-        const lx = G.x1 + 8; let ly = G.top + 2;
+        const lx = G.x1 + 8, numBox = q.num && (!tg || q.step === 3);
+        const tight = numBox && !answered && G.top + 112 + 15 > H - 10;   // 幅320など：答えの箱が凡例の下に入らないときは、凡例を1段上（柱の名前の段。右は空いている）から始め、箱をわくの下に
+        let ly = tight ? G.cy + 12 : G.top + 2;
         if (!answered) for (const k of ['reki', 'suna', 'doro', 'ash']) {   // 答え合わせのあとは出さない（火山灰の層の標高の札を置く所にする）
           g.drawImage(colPic('lg' + k, 16, [{ k, h: 14 }]), lx, ly - 7, 16, 14); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(lx, ly - 7, 16, 14);
           ptx(K.ROCK[k].name, lx + 21, ly, { size: 14, al: 'left', w: 700 }); ly += 21;
         }
         // 答えの箱（数を入れる問い）
-        if (q.num && (!tg || q.step === 3)) {
-          const bw = Math.min(G.legW - 26, 50), bx = lx, by = answered ? Math.max(G.top + 30, G.bot - 16) : Math.max(G.top + 2 + 84 + 26, G.bot - 26), wr = wrongV != null;
+        if (numBox) {
+          const bw = Math.min(G.legW - 26, 50), bx = lx, by = answered ? Math.max(G.top + 30, G.bot - 16) : tight ? H - 25 : Math.max(G.top + 2 + 84 + 26, G.bot - 26), wr = wrongV != null;
+          aGeo = [Math.round(by - 33), Math.round(by + 15), Math.round(H - 6), Math.round(answered ? 0 : ly - 21 + 7)];   // 試し用：答えの字の上・箱の下・わくの下・凡例の下
           ptx('答え', bx, by - 26, { size: 14, al: 'left', w: 900 });
           g.fillStyle = '#fff'; rr(bx, by - 15, bw, 30, 6); g.fill(); g.lineWidth = 2; g.strokeStyle = answered ? (wr ? '#d9480f' : '#2e9d4a') : '#1d3cb4'; g.stroke();
           ptx(val || (answered ? '' : ' '), bx + bw / 2, by, { size: 20, w: 900, col: INK });
@@ -19822,7 +20074,7 @@ const CHISOCORE = (() => {
         return n2 === 2 ? X.name + '地点の火山灰の層を光らせたよ。標高＝地表の標高−深さ' : '答えを出したよ';
       },
       numOn: () => !!q.num && (!tg || q.step === 3) && !busy && !done && !answered,
-      hits: () => { const G = geo(); return { part: q.part, step: q.step, num: !!q.num, want: want(), tg, map: [G.B.x, G.B.y, G.B.w, G.B.h], xi: q.xi || 0, xe: X.E, xd: X.d, mateD: P[q.mate].d, naive: K.naiveDir(P.map(p => p.d)), val, labs: mapPic(m, G.B.w, G.B.h).ptLab.map(b => b ? 1 : 0).join(''), qi }; }
+      hits: () => { const G = geo(); return { part: q.part, step: q.step, num: !!q.num, want: want(), tg, map: [G.B.x, G.B.y, G.B.w, G.B.h], xi: q.xi || 0, xe: X.E, xd: X.d, mateD: P[q.mate].d, naive: K.naiveDir(P.map(p => p.d)), val, labs: mapPic(m, G.B.w, G.B.h).ptLab.map(b => b ? 1 : 0).join(''), qi, abox: aGeo }; }
     };
   };
 
@@ -20272,7 +20524,7 @@ const CHISOCORE = (() => {
     const nOpt = q.part === 3 ? q.opts.length : 0;
     const geo = () => {
       // （3）は答えたあとも、ア〜オの文を残す（説明の記号が読めるように）。答えたあとは行を少しつめて、図のはばを保つ
-      const LH = q.part === 3 && answered ? 19 : 22, list = q.part === 3 ? nOpt * LH + (answered ? 28 : 34) : 0, pad = 6, side = 18, legH = 24;
+      const LH = q.part === 3 && answered ? 20 : 22, list = q.part === 3 ? nOpt * LH + (answered ? 24 : 34) : 0, pad = 6, side = 18, legH = 24;
       const availW = W - 2 * pad - 2 * side, availH = H - 2 * pad - legH - list - 10;
       // 入試の図のように、たてを少しのばす（たて1.4倍まで。模様はのばさない）
       const s = Math.max(1, Math.min(availW / 100, availH / SKT)), sy = Math.max(s, Math.min(1.4 * s, availH / SKT)), w = 100 * s, h = SKT * sy;
@@ -20366,7 +20618,7 @@ const CHISOCORE = (() => {
         // （3）ア〜オのできごと・答えの記号
         if (q.part === 3) {
           let y = G.listY;
-          for (let i = 0; i < nOpt; i++) { ptx(q.letters[i] + '　' + q.opts[i], G.x - 14, y + 4, { size: answered ? 15 : 16, al: 'left', w: 700 }); y += G.LH; }
+          for (let i = 0; i < nOpt; i++) { ptx(q.letters[i] + '　' + q.opts[i], G.x - 14, y + 4, { size: 16, al: 'left', w: 700 }); y += G.LH; }
           const show = seqL.map(i => q.letters[i]);
           const line = '答え：' + (show.length ? show.join('→') : '') + (answered ? '' : '…');
           ptx(line, G.x - 14, y + (answered ? 8 : 10), { size: 16, al: 'left', w: 900, col: wrongShow ? '#b33a00' : INK });
