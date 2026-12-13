@@ -1317,12 +1317,12 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .hrtIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
 .hrtIc svg{width:24px;height:24px}
 .hrtTitle{flex:1;font-weight:900;font-size:20px;white-space:nowrap;overflow:hidden}
-.hrtLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:15px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none}
+.hrtLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none}
 .hrtLv svg{width:14px;height:14px}
 .hrtLv:active,.hrtB:active,.hrtName button:active{transform:translateY(2px)}
-.hrtStat{display:flex;align-items:center;gap:8px;min-height:32px;margin:6px 0 6px;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden}
+.hrtStat{display:flex;align-items:center;gap:8px;min-height:32px;margin:6px 0 6px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden}
 .hrtStat i{font-style:normal;font-weight:700;opacity:.85;margin-left:4px}
-.hrtStat .hrtCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px;font-size:15px}
+.hrtStat .hrtCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px;font-size:16px}
 .hrtStat .hrtCb.pop{animation:hrtPop .3s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes hrtPop{from{transform:scale(1.45)}to{transform:none}}
 .hrtStat .hrtTm{margin-left:auto;font-variant-numeric:tabular-nums}
@@ -1331,21 +1331,23 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .hrtStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
 .hrtStage.shake{animation:hrtShake .32s}
 @keyframes hrtShake{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
-.hrtInfo{position:relative;height:70px;flex:none;display:flex;align-items:center;padding:4px 2px 0;overflow:hidden}
-.hrtMsg{flex:1;margin:0;font-weight:700;font-size:15px;line-height:1.4;text-wrap:pretty}
+.hrtInfo{position:relative;height:76px;flex:none;display:flex;align-items:center;padding:4px 2px 0;overflow:hidden}
+.hrtMsg{flex:1;margin:0;font-weight:700;font-size:16px;line-height:1.4;text-wrap:pretty}
 .hrtMsg b{display:block;font-size:19px;line-height:1.3;font-weight:900;color:#ffe27a}
 .hrtMsg b.no{color:#ffb3a3}
-.hrtMsg small{display:block;font-size:14px;line-height:1.4;opacity:.95}
+.hrtMsg small{display:block;font-size:16px;line-height:1.38;opacity:.95}
 .hrtTmr{position:absolute;left:2px;right:2px;bottom:0;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
 .hrtTmr[hidden]{display:none}
 .hrtTmr i{position:absolute;left:0;top:0;bottom:0;width:100%;background:#ffe27a;border-radius:3px;transform-origin:left center}
 .hrtDock{display:flex;gap:12px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
 .hrtB{flex:1;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 8px;transition:transform .08s}
-.hrtB small{font-size:13px;font-weight:700}
+.hrtB small{font-size:16px;font-weight:700}
 .hrtB.main{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900}
 .hrtB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
-.hrtB.red{background:#e0283f;color:#fff;box-shadow:0 4px 0 #8f1022;font-weight:900;font-size:21px}
-.hrtB.blue{background:#2563eb;color:#fff;box-shadow:0 4px 0 #173f9e;font-weight:900;font-size:21px}
+.hrtB.oxy{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900;font-size:19px;gap:3px;white-space:nowrap}
+.hrtMols{display:inline-flex;gap:2px;align-items:center}
+.hrtMol{display:inline-block;flex:none;vertical-align:-2px}
+.hrtLook{outline:4px solid #ffb000;outline-offset:3px}
 .hrtB:disabled{opacity:.45}
 /* the name cards (stage 3): one row over the bottom of the picture */
 .hrtName{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -1357,7 +1359,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 /* the cat that pops up on a record */
 .hrtCat{position:absolute;left:8px;bottom:-130px;width:96px;pointer-events:none;z-index:4;transition:transform .45s cubic-bezier(.2,.9,.3,1.25)}
 .hrtCat img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:4px solid #fff;display:block;box-shadow:0 4px 0 var(--deep)}
-.hrtCat em{position:absolute;left:84px;top:6px;background:#fff;color:#1d3cb4;font-style:normal;font-weight:900;font-size:15px;border-radius:12px;padding:4px 10px;white-space:nowrap}
+.hrtCat em{position:absolute;left:84px;top:6px;background:#fff;color:#1d3cb4;font-style:normal;font-weight:900;font-size:16px;border-radius:12px;padding:4px 10px;white-space:nowrap}
 .hrtCat.on{transform:translateY(-138px)}
 /* the card before and after a round (over the picture) */
 .hrtPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
@@ -1365,13 +1367,16 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .hrtCard{position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:hrtIn .35s cubic-bezier(.2,.9,.3,1.25) both}
 @keyframes hrtIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 .hrtCard h3{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.35;color:var(--ink)}
-.hrtCard h3 em{font-style:normal;display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:15px;vertical-align:2px}
-.hrtCard p{margin:0 0 8px;font-weight:700;font-size:15px;line-height:1.55}
-.hrtLeg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font-weight:900;font-size:14px}
-.hrtLeg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hrtCard h3 em{font-style:normal;display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:16px;vertical-align:2px}
+.hrtCard p{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55}
+.hrtLeg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;font-weight:900;font-size:16px}
+.hrtLeg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .hrtLeg i{width:22px;height:10px;border-radius:5px;display:inline-block;flex:none}
-.hrtNote{margin:0 0 8px;font-weight:700;font-size:13px;line-height:1.55;color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
-.hrtBest{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-weight:900;font-size:15px}
+.hrtLegC{flex-direction:column;align-items:flex-start;gap:5px}
+.hrtLegC span{white-space:normal}
+.hrtLeg i.hrtPill{width:auto;height:auto;display:inline-flex;align-items:center;padding:3px 7px;border-radius:11px}
+.hrtNote{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55;color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
+.hrtBest{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-weight:900;font-size:16px}
 .hrtBest .hrtStars{margin-left:auto}
 .hrtStars{display:inline-flex;gap:1px;vertical-align:-3px}
 .hrtStars svg{width:20px;height:20px}
@@ -1381,13 +1386,13 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .hrtRes .hrtTime small{font-size:16px;margin-left:2px}
 .hrtRes .hrtStars svg{width:30px;height:30px}
 .hrtTop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.hrtRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:15px}
+.hrtRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:16px}
 .hrtRow span{white-space:nowrap}
-.hrtNew{display:inline-block;background:#ff9db0;color:#5a1020;font-size:14px;font-weight:900;border-radius:8px;padding:1px 8px;margin:2px 0 4px}
+.hrtNew{display:inline-block;background:#ff9db0;color:#5a1020;font-size:16px;font-weight:900;border-radius:8px;padding:1px 8px;margin:2px 0 4px}
 .hrtMemo{text-align:left;background:var(--rule);border-radius:12px;padding:8px 10px;margin:0 0 6px}
-.hrtMemo b{display:block;font-size:14px;font-weight:900;color:var(--red)}
-.hrtMemo span{display:block;font-weight:700;font-size:14px;line-height:1.6}
-.hrtOpen{margin:0 0 6px;font-weight:900;font-size:15px;color:var(--ink)}
+.hrtMemo b{display:block;font-size:16px;font-weight:900;color:var(--red)}
+.hrtMemo span{display:block;font-weight:700;font-size:16px;line-height:1.5}
+.hrtOpen{margin:0 0 6px;font-weight:900;font-size:16px;color:var(--ink)}
 /* the list of stages */
 .hrtSh{position:absolute;left:-16px;right:-16px;top:-10px;bottom:0;z-index:6;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
 .hrtSh[hidden]{display:none!important}
@@ -1402,7 +1407,7 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .hrtList button:disabled{opacity:.5}
 .hrtList .hrtNo{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:17px}
 .hrtList .hrtTx{flex:1}
-.hrtList small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.hrtList small{display:block;font-size:16px;font-weight:700;color:var(--sub)}
 .hrtList .hrtStars svg{width:18px;height:18px}
 @media (prefers-color-scheme:dark){.hrtList .hrtNo{background:#fff;color:#101b4d}.hrtCard h3 em{background:#ffcf3f}}
 .hrtStage.fever{box-shadow:0 0 0 3px #ffcf3f,inset 0 0 22px 3px rgba(255,207,63,.5);animation:hrtFev .55s ease-in-out infinite alternate}
@@ -1410,11 +1415,20 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .hrtStage.bonus{box-shadow:0 0 0 3px #fff3a8,inset 0 0 24px 4px rgba(255,214,90,.55)}
 .hrtGo{background:var(--rule);border-radius:14px;padding:8px 12px;margin:0 0 10px}
 .hrtGo b{display:block;font-size:17px;font-weight:900;color:var(--red)}
-.hrtGo small{display:block;font-size:13px;font-weight:700;color:var(--sub);word-break:keep-all}
+.hrtGo small{display:block;font-size:16px;font-weight:700;color:var(--sub);word-break:keep-all}
 @media (prefers-reduced-motion:reduce){.hrtCard{animation:none}.hrtStage.shake{animation:none}.hrtStat .hrtCb.pop{animation:none}.hrtStage.fever{animation:none}}
-@media (max-width:359px){.hrtRes h3{font-size:21px}.hrtRes .hrtTime{font-size:29px}.hrtRes .hrtStars svg{width:26px;height:26px}.hrtMemo span{font-size:13.5px}.hrtCard{padding:12px 12px 10px}.hrtBar{gap:6px}.hrtTitle{font-size:17px}.hrtLv{padding:0 10px;font-size:14px}.hrtStat{font-size:14px;gap:6px}.hrtMsg b{font-size:17px}.hrtMsg small{font-size:13px}.hrtB{font-size:17px}.hrtB.red,.hrtB.blue{font-size:19px}.hrtName{gap:4px;left:6px;right:6px}.hrtName button{font-size:15px}.hrtCard p{font-size:14px}}
+@media (max-width:359px){.hrtRes h3{font-size:21px}.hrtRes .hrtTime{font-size:29px}.hrtRes .hrtStars svg{width:26px;height:26px}.hrtCard{padding:12px 12px 10px}.hrtBar{gap:6px}.hrtTitle{font-size:17px}.hrtLv{padding:0 10px;font-size:16px}.hrtStat{font-size:16px;gap:6px}.hrtMsg b{font-size:17px}.hrtMsg small{font-size:16px}.hrtB{font-size:17px}.hrtName{gap:4px;left:6px;right:6px}.hrtName button{font-size:16px}.hrtB.oxy{font-size:17px}}
 .hrtStat span[hidden]{display:none}
-@media (max-height:620px){.hrtRes h3{margin-bottom:0}.hrtRes .hrtTime{font-size:27px}.hrtRes .hrtStars svg{width:24px;height:24px}.hrtRow{margin:2px 0 4px}.hrtNew{margin:0 0 2px}.hrtOpen{font-size:14px;margin-bottom:4px}.hrtMemo{padding:6px 9px;margin-bottom:0}.hrtMemo span{line-height:1.5}}
+@media (max-height:620px){.hrtOpT{display:none}.hrtRes h3{margin-bottom:0}.hrtRes .hrtTime{font-size:27px}.hrtRes .hrtStars svg{width:24px;height:24px}.hrtRow{margin:2px 0 4px}.hrtNew{margin:0 0 2px}.hrtOpen{margin-bottom:4px}.hrtMemo{padding:6px 9px;margin-bottom:0}.hrtMemo span{line-height:1.42}}
+/* the finger lessons: a finger and a few words over the game (they never take a touch) */
+.hrtHand{position:absolute;left:0;top:0;z-index:5;width:46px;height:58px;pointer-events:none;transform-origin:18px 4px;will-change:transform,opacity}
+.hrtHand svg{display:block;width:46px;height:58px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.hrtRip{position:absolute;left:-4px;top:-18px;width:44px;height:44px;border-radius:50%;border:4px solid #ffb000;opacity:0}
+.hrtTip{position:absolute;left:0;top:0;z-index:5;pointer-events:none;max-width:calc(100% - 8px);background:#fffdf7;color:#18213a;border:3px solid #ffb000;border-radius:14px;padding:5px 12px;font-weight:900;font-size:16px;line-height:1.3;white-space:nowrap;box-shadow:0 3px 0 rgba(10,18,54,.3)}
+.hrtTip::after{content:'';position:absolute;left:var(--ax,50%);margin-left:-9px;border:9px solid transparent}
+.hrtTip[data-side=up]::after{top:100%;border-top-color:#ffb000}
+.hrtTip[data-side=mid]::after{display:none}
+.hrtHand[hidden],.hrtTip[hidden]{display:none!important}
 </style>
 <style id="chisoCss">
 /* ---------- 地層ストン: its own full-screen layer; ids and classes start with "chiso" ---------- */
@@ -8732,6 +8746,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 51, d: '12/13', t: 'ねこ探偵：どこまでふくめる・札でくみ立てる', s: '新しい事件15「どこまでふくめる」では、「〜から。」に続くように、のような答えの形に合わせて、ぬき出す所を決めるよ。事件16「札でくみ立てる」では、本文の言葉の札をならべて短い答えを書き、答える前に「たしかめ」をするよ。' },
   { id: 52, d: '12/13', t: '地層ストン：段階11・12', s: '地層ストンに段階11・12がふえたよ。崖にかくれた「できごとの順番」を、カードでためして当てよう。' },
   { id: 53, d: '12/13', t: '「ひとつずつ解く」がふえたよ', s: '比の文章題のカードは、考え方を1つずつ答えながら解けるよ。解き直しの「ひとつずつ図で解く」では、図に数を書きこみながら練習できるよ。「白紙でもう一度」は「自力でもう一度」になって、指で書けるメモと「紙で解こう」の印がついたよ。' },
+  { id: 54, d: '12/13', t: '心臓ドクドク：酸素のつぶ', s: '心臓ドクドクで、血液の中の酸素のつぶ（○）が見えるようになったよ。段階4は「酸素が多い？少ない？」で答えよう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -13807,7 +13822,9 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
 </script>
 <script id="heartJs">
 {
-/* ---------- heart game (心臓ドクドク): join the places where the blood goes, in order; the blood runs, the heart beats faster with each right move.
+/* ---------- heart game (心臓ドクドク), version 4a: join the places where the blood goes, in order; the blood runs, the heart beats faster with each right move.
+   The blood carries little marks you can see: ○ oxygen and △ carbon dioxide (lungs: oxygen in, carbon dioxide out; the body: the other way).
+   Stage 4 asks 「酸素が多い？少ない？」 (not the colour) and says why. A finger shows each new move once; the goal sits on the picture.
    Its own full-screen layer (ids and classes start with "hrt"). The only storage key is tangocho-heart-v1. The way in is the app's play menu (window.NekoPlay).
    Pictures are drawn on a canvas (no image files); sounds are made in the page and follow the app's mute switch. ---------- */
 const SKEY = 'tangocho-heart-v1';
@@ -13824,6 +13841,10 @@ if (!isObj(st.best)) st.best = {};
 if (!isObj(st.star)) st.star = {};
 if (!(Number.isInteger(st.n) && st.n >= 0)) st.n = 0;
 if (!(Number.isInteger(st.kira) && st.kira >= 0)) st.kira = 0;
+// tut: { link, name, oxy, tap: 1 } the finger lessons and the first 「いっしょに」 question already seen (added in version 4: an old record has none)
+const TUTS = ['link', 'name', 'oxy', 'tap'];
+if (!isObj(st.tut)) st.tut = {};
+for (const k of Object.keys(st.tut)) if (!TUTS.includes(k) || st.tut[k] !== 1) delete st.tut[k];
 for (const k of Object.keys(st.best)) if (!(+k >= 1 && +k <= NST && Number.isFinite(st.best[k]) && st.best[k] > 0)) delete st.best[k];
 for (const k of Object.keys(st.star)) if (!(+k >= 1 && +k <= NST && [1, 2, 3].includes(st.star[k]))) delete st.star[k];
 const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
@@ -13863,8 +13884,8 @@ const why = (a, b) => {
 const GOOD = {
   vb: ['大静脈→右心房', '全身で酸素をわたした静脈血が、心臓にもどる。ここまでが体循環'],
   ra: ['弁→右心室', '弁があるので、心室から心房へは逆にもどらない'],
-  rv: ['肺動脈→肺', '心臓から出る血管が動脈。でも中は静脈血（青）'],
-  lu: ['肺静脈→左心房', '心臓にもどる血管が静脈。でも中は動脈血（赤）。ここまでが肺循環'],
+  rv: ['肺動脈→肺', '心臓から出る血管が動脈。でも中は、酸素が少ない静脈血'],
+  lu: ['肺静脈→左心房', '心臓にもどる血管が静脈。でも中は、酸素が多い動脈血。ここまでが肺循環'],
   la: ['弁→左心室', '左心室は、かべがいちばん厚い部屋'],
   lv: ['大動脈→全身', '左心室が強くちぢんで全身へ送り出す。だから、かべが厚い']
 };
@@ -13874,7 +13895,7 @@ const FUN = { rare: .18, bonusQ: .6, fever: 10 };   // a lap with sparkly blood 
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const JOKE_MISS = ['心臓くん「待った〜！」', 'そっちは行き止まり〜', '血液「えっ、そっち？」', 'おっとっと、Uターン', '血液、ちょっと寄り道', '心臓くん「くすぐったい！」'];
 const JOKE_NAME = ['おしい！名札ちがい', 'その名前はおとなり', 'ニアミス！'];
-const JOKE_COL = ['色ちがい〜', 'カメレオンじゃないよ', 'おしい！反対の色'];
+const JOKE_OXY = ['おしい！反対〜', 'ひっかかった〜', '血液「ちがうよ〜」'];
 const JOKE_TIME = ['時間切れ〜', 'のんびりさん！'];
 const JOKE_RES = { 3: ['血液もびっくりの速さ！', '心臓くん、大よろこび！', 'パーフェクト！ドクドク！'], 2: ['いい流れ！血液もごきげん', 'あと少しでパーフェクト！'], 1: ['血液「もう1周いこう！」', '心臓はいつでも待ってるよ'] };
 const COMBO_WORD = { 5: 'ノリノリ！', 10: 'フィーバー！', 15: '絶好調！', 20: '血液の神！' };   // 6 letters at most: they fit between the names of the vessels
@@ -13891,8 +13912,14 @@ const missText = (a, b) => {
 };
 const NAMES4 = ['pa', 'pv', 'ao', 'vc'];
 const nameWhy = v => [NAME[v] + 'だよ', ((v === 'pa' || v === 'pv') ? '肺とつながるから「肺」' : '全身とつながるから「大」') + '、' + ((v === 'pa' || v === 'ao') ? '心臓から出ていく血管だから「動脈」' : '心臓にもどる血管だから「静脈」')];
-// stage 4: why the blood there is red or blue
-const COLTXT = { ra: '全身からもどった血液', rv: 'これから肺へ行く血液', la: '肺からもどった血液', lv: 'これから全身へ行く血液', vc: '全身で酸素をわたした血液', pa: '肺へ行く前の血液', pv: '肺で酸素をもらった血液', ao: '肺で酸素をもらった血液' };
+// stage 4: why the blood there has much oxygen or little (the last place it went through: the lungs or the body)
+const OXTXT = {
+  vc: '全身で酸素をわたしてきたから', ra: '全身からもどったばかりだから', rv: '全身からもどって、まだ肺を通っていないから', pa: 'これから肺へ行く。まだ肺を通っていないから',
+  pv: '肺を通ったばかりだから', la: '肺からもどったばかりだから', lv: '肺で酸素をもらってきたから', ao: '肺で酸素をもらってきたから'
+};
+// the way back from each part to the last place where the oxygen changed (for the first question of stage 4, 「いっしょに」)
+const BACK = { vc: ['vb', 'vc'], ra: ['vb', 'vc', 'ra'], rv: ['vb', 'vc', 'ra', 'tv', 'rv'], pa: ['vb', 'vc', 'ra', 'tv', 'rv', 'pa'],
+  pv: ['lu', 'pv'], la: ['lu', 'pv', 'la'], lv: ['lu', 'pv', 'la', 'mv', 'lv'], ao: ['lu', 'pv', 'la', 'mv', 'lv', 'ao'] };
 // stage 5: tap the answer in the picture (no question here has two vessels with the same blood as answers to a "most" question)
 const TAPQ = [
   { q: 'かべがいちばん厚い部屋は？', a: ['lv'], s: '全身へ強く送り出すので、左心室のかべがいちばん厚い' },
@@ -13900,12 +13927,12 @@ const TAPQ = [
   { q: '肺からもどった血液が入る部屋は？', a: ['la'], s: '肺の血液は、肺静脈から左心房へ入る' },
   { q: '肺へ血液を送り出す部屋は？', a: ['rv'], s: '右心室から、肺動脈で肺へ送り出す' },
   { q: '全身へ血液を送り出す部屋は？', a: ['lv'], s: '左心室から、大動脈で全身へ送り出す' },
-  { q: '静脈血が流れている動脈は？', a: ['pa'], s: '肺動脈は、肺へ向かう動脈。中は酸素の少ない静脈血' },
-  { q: '動脈血が流れている静脈は？', a: ['pv'], s: '肺静脈は、肺からもどる静脈。中は酸素の多い動脈血' },
+  { q: '酸素が少ない血液（静脈血）が流れている動脈は？', a: ['pa'], s: '肺動脈は、肺へ向かう動脈。中は酸素の少ない静脈血' },
+  { q: '酸素が多い血液（動脈血）が流れている静脈は？', a: ['pv'], s: '肺静脈は、肺からもどる静脈。中は酸素の多い動脈血' },
   { q: '酸素を取り入れて、二酸化炭素を出す所は？', a: ['lu'], s: '肺で、血液は二酸化炭素を出して酸素をもらう' },
   { q: '酸素をわたして、二酸化炭素を受け取る所は？', a: ['vb'], s: '全身で、血液は酸素をわたして二酸化炭素を受け取る' },
-  { q: '静脈血が入っている部屋を、1つタップ', a: ['ra', 'rv'], s: '右心房と右心室（図の左がわ）には静脈血' },
-  { q: '動脈血が入っている部屋を、1つタップ', a: ['la', 'lv'], s: '左心房と左心室（図の右がわ）には動脈血' },
+  { q: '酸素が少ない血液が入っている部屋を、1つタップ', a: ['ra', 'rv'], s: '右心房と右心室（図の左がわ）は、全身からもどった静脈血' },
+  { q: '酸素が多い血液が入っている部屋を、1つタップ', a: ['la', 'lv'], s: '左心房と左心室（図の右がわ）は、肺からもどった動脈血' },
   { q: '全身から心臓へもどる血管は？', a: ['vc'], s: '大静脈で、右心房へもどる' },
   { q: '左心室から出ていく血管は？', a: ['ao'], s: '大動脈で、全身へ' },
   { q: '右心室から出ていく血管は？', a: ['pa'], s: '肺動脈で、肺へ' },
@@ -13921,9 +13948,9 @@ const STAGES = [
   { n: 3, kind: 'link', t: '名前をつけよう', guide: false, labels: false, names: true, start: 'rand', laps: 2,
     p: '部屋の名前がかくれているよ。血管をつなぐと、とちゅうで止まるので、名前のふだをえらぼう。',
     memo: ['動脈と静脈', '心臓から出る血管が動脈、もどる血管が静脈。肺動脈には静脈血、肺静脈には動脈血が流れる。'] },
-  { n: 4, kind: 'color', t: '赤か青か', q: 16,
-    p: '光った所の血液は、赤（動脈血）か青（静脈血）か。下のボタンで答えよう。だんだん速くなるよ。後半は名前が消えるよ。',
-    memo: ['動脈血と静脈血', '右心房・右心室・大静脈・肺動脈は静脈血。左心房・左心室・肺静脈・大動脈は動脈血。'] },
+  { n: 4, kind: 'color', t: '酸素が多い？少ない？', q: 16,
+    p: '光った所の血液は、酸素が多い？少ない？さいごに通ったのが、肺か全身かで考えよう。後半は名前が消えるよ。',
+    memo: ['酸素が多い血液・少ない血液', '肺を通ったばかりの血液は、酸素が多い（動脈血）。全身で酸素をわたしてきた血液は、酸素が少ない（静脈血）。'] },
   { n: 5, kind: 'tap', t: 'しくみクイズ', q: 10,
     p: '問題の答えになる場所を、図の中でタップしよう。名前は書いていないよ。',
     memo: ['心臓のしくみ', '左心室は全身へ送り出すので、かべがいちばん厚い。弁があるので、血液は逆に流れない。'] }
@@ -13934,7 +13961,7 @@ const LW = 300, LH = 400;
 const ROOM = { ra: [92, 132, 54, 50], la: [154, 132, 54, 50], rv: [92, 188, 54, 76], lv: [154, 188, 54, 76] };   // x, y, w, h
 const INNER = { ra: [92, 132, 54, 50], la: [154, 132, 54, 50], rv: [92, 188, 54, 76], lv: [161, 193, 39, 61] };  // the blood space (the left ventricle has a thick wall)
 const BOX = { lu: [62, 16, 176, 80], vb: [62, 318, 176, 78] };
-const CEN = { ra: [119, 167], la: [181, 167], rv: [119, 238], lv: [180.5, 234], lu: [150, 70], vb: [150, 368] };   // where the blood sits
+const CEN = { ra: [119, 167], la: [181, 167], rv: [119, 238], lv: [180.5, 234], lu: [128, 70], vb: [150, 368] };   // where the blood sits (in the lungs a little to the left: the goal box is at the top right)
 const LBL = { ra: [119, 146], la: [181, 146], rv: [119, 208], lv: [180.5, 210] };   // the names of the rooms (above the blood)
 const VPTS = {
   vc: [[62, 368], [26, 368], [26, 157], [92, 157]],
@@ -14024,6 +14051,8 @@ root.innerHTML =
     '<div class="hrtInfo"><p class="hrtMsg" id="hrtMsg" role="status" aria-live="polite"></p><div class="hrtTmr" id="hrtTmr" hidden><i id="hrtTmrI"></i></div></div>' +
     '<div class="hrtDock" id="hrtDock"></div>' +
     '<div class="hrtSh" id="hrtSh" hidden><div class="hrtShIn" id="hrtShIn"></div></div>' +
+    '<div class="hrtTip" id="hrtTip" hidden aria-hidden="true"></div><div class="hrtHand" id="hrtHand" hidden aria-hidden="true"><i class="hrtRip" id="hrtRip"></i>' +
+      '<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M13 9a5 5 0 0 1 10 0V24h2a4.5 4.5 0 0 1 8 1.5a4.5 4.5 0 0 1 8 2.5V44q0 12-13 12h-6q-8 0-12-7L4 38a4 4 0 0 1 6.5-4.5L13 40Z" fill="#fff" stroke="#18213a" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 25v6M33 26v5" fill="none" stroke="#18213a" stroke-width="1.8" stroke-linecap="round"/></svg></div>' +
   '</div>';
 document.body.appendChild(root);
 const $h = id => document.getElementById(id);
@@ -14090,15 +14119,35 @@ const readColors = () => {
     dark, ink: v('--ink', '#f3f0e6'), sub: v('--sub', '#b3bbd2'), paper: v('--paper', '#252c44'),
     r: '#ff4d63', rL: '#ffc2ca', b: '#4f86ff', bL: '#c3d5ff', rPill: '#d9344a', bPill: '#3566dc', rRoom: '#7d2b3d', bRoom: '#2b4382',
     muscle: '#b0566b', muscleL: '#e69aac', room: '#3a3150', lung: '#4b3550', lungL: '#8f6a8c', body: '#463d33', bodyL: '#8c7a62',
-    faint: 'rgba(243,240,230,.17)', gold: '#ffd54a', hl: '#ffd54a', ok: '#5fd39a', no: '#ff7a63', valve: '#f3f0e6'
+    faint: 'rgba(243,240,230,.17)', gold: '#ffd54a', hl: '#ffd54a', ok: '#5fd39a', no: '#ff7a63', valve: '#f3f0e6',
+    mo: '#ffffff', moL: '#ff4d63', mc: '#ffffff', mcL: '#151a2e', tag: '#252c44', tagInk: '#f3f0e6'
   } : {
     dark, ink: v('--ink', '#18213a'), sub: v('--sub', '#5d6884'), paper: v('--paper', '#fffdf7'),
     r: '#e0283f', rL: '#8f1022', b: '#2563eb', bL: '#173f9e', rPill: '#d42038', bPill: '#2259d6', rRoom: '#f07384', bRoom: '#80a4f5',
     muscle: '#f6bdc7', muscleL: '#cf6b80', room: '#fffafb', lung: '#ffe0e6', lungL: '#e9a3b2', body: '#fff0d8', bodyL: '#dcb98a',
-    faint: 'rgba(24,33,58,.13)', gold: '#c98a00', hl: '#ffb000', ok: '#1f9d61', no: '#d83a22', valve: '#ffffff'
+    faint: 'rgba(24,33,58,.13)', gold: '#c98a00', hl: '#ffb000', ok: '#1f9d61', no: '#d83a22', valve: '#ffffff',
+    mo: '#ffffff', moL: '#c8102e', mc: '#ffffff', mcL: '#18213a', tag: '#fffdf7', tagInk: '#18213a'
   };
   COL.font = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif';
 };
+/* ---------- the marks in the blood: ○ oxygen (酸素), △ carbon dioxide (二酸化炭素). Told apart by their shape (and named in words), not by colour ---------- */
+const molsOf = c => c === 'r' ? ['o', 'o', 'o', 'o'] : ['o', 'c', 'c', 'c'];   // much oxygen: 4 of 4; little: 1 of 4 (never none)
+const drawMol = (k, x, y, r, a) => {
+  g.save(); if (a != null) g.globalAlpha *= clamp(a, 0, 1);
+  g.lineWidth = Math.max(1.3, r * .4); g.lineJoin = 'round';
+  g.beginPath();
+  if (k === 'o') g.arc(x, y, r, 0, 7);
+  else { const q = r * 1.3; g.moveTo(x, y - q); g.lineTo(x + q * .98, y + q * .72); g.lineTo(x - q * .98, y + q * .72); g.closePath(); }
+  g.fillStyle = k === 'o' ? COL.mo : COL.mc; g.fill(); g.strokeStyle = k === 'o' ? COL.moL : COL.mcL; g.stroke();
+  g.restore();
+};
+const molSvg = (k, px) => {   // the same marks in the words (the start card, the buttons)
+  const z = px || 16;
+  return '<svg class="hrtMol" viewBox="0 0 16 16" width="' + z + '" height="' + z + '" aria-hidden="true">' + (k === 'o'
+    ? '<circle cx="8" cy="8" r="5.6" fill="' + COL.mo + '" stroke="' + COL.moL + '" stroke-width="2.2"/>'
+    : '<path d="M8 1.6L14.8 13.6H1.2Z" fill="' + COL.mc + '" stroke="' + COL.mcL + '" stroke-width="2" stroke-linejoin="round"/>') + '</svg>';
+};
+const molRow = (c, px) => '<span class="hrtMols" aria-hidden="true">' + molsOf(c).map(k => molSvg(k, px)).join('') + '</span>';
 const mixCol = (c1, c2, u) => {   // two #rrggbb colours
   const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
   const a = p(c1), b = p(c2);
@@ -14137,7 +14186,7 @@ if (window.ResizeObserver) new ResizeObserver(() => { if (open) resize(); }).obs
 window.addEventListener('resize', () => { if (open) resize(); });
 
 /* ---------- drawing ---------- */
-const fz = k => Math.round(clamp(13 * sc * (k || 1), 12, 17 * (k || 1)));
+const fz = k => Math.round(clamp(13 * sc * (k || 1), 14, 17 * (k || 1)));   // words on the picture: 14px at least
 const font = (px, w) => (w || 900) + ' ' + px + 'px ' + COL.font;
 const rr = (x, y, w, h, r) => {   // r: one radius or [tl, tr, br, bl]
   const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r];
@@ -14190,6 +14239,8 @@ const showLabel = id => {
 };
 const hlOf = id => {   // a glowing outline: the next place (stage 1), the place under the finger, the question (stages 4 and 5)
   if (!R) return null;
+  if (R.tg && R.tg.path.slice(0, R.tg.upto || 0).includes(id)) return 'g';   // together (stage 4): the way the blood came
+  if (R.tut && R.tut.hl === id) return 'a';   // the lesson presses here
   if (R.S.kind === 'link' && R.phase === 'play' && !A) {
     if (finger && finger.over === id) return 'f';
     if ((R.S.guide || R.hintT) && NEXT[R.cur] === id) return 'g';
@@ -14235,8 +14286,8 @@ const drawBoxPlace = (id, now) => {
   g.stroke();
   const hk = hlOf(id); if (hk) drawGlow(hk, now, () => rr(x - 2, y - 2, w + 4, h + 4, (lung ? 32 : 24) * sc), 3.5);
   if (showLabel(id)) {
-    g.font = font(fz(1.1)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = COL.ink;
-    g.fillText(NAME[id], X(150), Y(lung ? 36 : 342));
+    g.font = font(fz(1.1)); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = COL.ink;
+    g.fillText(NAME[id], X(72), Y(lung ? 40 : 334));
   }
   if (lung) {   // the windpipe
     g.strokeStyle = COL.lungL; g.lineWidth = Math.max(3, 5 * sc); g.lineCap = 'round';
@@ -14270,10 +14321,10 @@ const drawVessel = (id, now) => {
     tracePoly(P, rad); g.strokeStyle = line; g.lineWidth = w + 3; g.stroke();
     tracePoly(P, rad); g.strokeStyle = col; g.lineWidth = w; g.stroke();
     g.setLineDash([]);
-    if (u >= 1) {   // the blood runs: light dashes going along
+    if (u >= 1) {   // the blood runs: its marks go along (much oxygen: all ○; little: one ○ in four, the rest △)
       const fast = R && R.phase === 'lapfx' ? 3 : 1 + Math.min(1.5, (R ? R.combo : 0) * .12);
-      tracePoly(P, rad); g.setLineDash([w * .5, w * 1.5]); g.lineDashOffset = -now / 22 * fast * sc;
-      g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = w * .36; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+      const PL = polyLen(P), step = Math.max(14, w * 2.7) / sc, base = reducedMo() ? 0 : now * .028 * fast, k0 = Math.floor(base / step), mr = Math.max(2.5, w * .31), ks = molsOf(L.c);
+      for (let d = base - k0 * step + step * .5, n = 0; d < PL; d += step, n++) { const q = polyAt(P, d); drawMol(ks[((n - k0) % 4 + 4) % 4], X(q[0]), Y(q[1]), mr); }
       // one arrowhead in the middle of the longest straight part
       let bi = 1, bl = 0; for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (l > bl) { bl = l; bi = i; } }
       const a = P[bi - 1], b = P[bi], mx = X((a[0] + b[0]) / 2), my = Y((a[1] + b[1]) / 2), ang = Math.atan2((b[1] - a[1]) * sy, (b[0] - a[0]) * sx);
@@ -14312,6 +14363,11 @@ const drawValve = (id, now) => {
   g.restore();
   const hk = hlOf(id); if (hk) drawGlow(hk, now, () => { g.beginPath(); g.arc(X(vx), Y(vy), 11 * sc, 0, 7); }, 3.5);
 };
+const roomMols = (id, c) => {   // the marks of the blood in a room: at the sides, clear of the name and of the blood resting in the middle
+  const q = INNER[id], ks = molsOf(c), r = Math.max(2.7, 3.4 * sc), x0 = q[0] + 8, x1 = q[0] + q[2] - 8, atr = id[1] === 'a';
+  const y0 = q[1] + q[3] * (atr ? .6 : .56), y1 = q[1] + q[3] - (atr ? 7 : 9);
+  [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].forEach((p, i) => drawMol(ks[i], X(p[0]), Y(p[1]), r));
+};
 const drawHeart = now => {
   const bump = R && R.bumpAt && !reducedMo() ? Math.max(0, 1 - (now - R.bumpAt) / 320) : 0;
   const k = 1 + (R && R.fever ? .06 : .035) * (reducedMo() ? 0 : pulse(now)) + .09 * bump * bump, cx = X(150), cy = Y(198);
@@ -14325,7 +14381,7 @@ const drawHeart = now => {
     rr(x, y, w, h, rad);
     const lit = roomLit(id);
     g.fillStyle = lit ? (lit === 'r' ? COL.rRoom : COL.bRoom) : COL.room; g.fill();
-    if (lit) { g.lineWidth = 2.5; g.strokeStyle = lit === 'r' ? COL.r : COL.b; g.stroke(); }
+    if (lit) { g.lineWidth = 2.5; g.strokeStyle = lit === 'r' ? COL.r : COL.b; g.stroke(); if (!(R && R.S.kind === 'link' && R.cur === id && !A)) roomMols(id, lit); }
     const hk = hlOf(id); if (hk) drawGlow(hk, now, () => rr(x - 1, y - 1, w + 2, h + 2, rad), 3.5);
     if (showLabel(id)) {
       g.font = font(fz(.95)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = COL.ink;
@@ -14370,13 +14426,22 @@ const drawSparkle = (x, y, r, now) => {   // flat (wide, not tall), so it does n
 };
 const drawDrop = now => {
   const D = dropNow(now); if (!D) return;
-  const c = D.c0 === D.c1 ? (D.c0 === 'r' ? COL.r : COL.b) : mixCol(D.c0 === 'r' ? COL.r : COL.b, D.c1 === 'r' ? COL.r : COL.b, D.u);
-  const x = X(D.p[0]), y = Y(D.p[1]), r = Math.max(7, 9.5 * sc) * (1 + (R && !A ? .08 * Math.sin(now / 160) : 0));
+  let c = D.c0 === D.c1 ? (D.c0 === 'r' ? COL.r : COL.b) : mixCol(D.c0 === 'r' ? COL.r : COL.b, D.c1 === 'r' ? COL.r : COL.b, D.u);
+  const rest = !!(R && R.S.kind === 'link' && !A && R.phase !== 'end');
+  const box = rest && (R.cur === 'lu' || R.cur === 'vb');   // in the lungs or the body: the blood is seen up close, with its marks
+  const sw = box && R.molT ? clamp((now - R.molT) / 700, 0, 1) : 1;   // the marks change: carbon dioxide out, oxygen in (or the other way)
+  if (box && sw < 1) c = mixCol(R.molPrev === 'r' ? COL.r : COL.b, R.col === 'r' ? COL.r : COL.b, sw);
+  const x = X(D.p[0]), y = Y(D.p[1]), r = (box ? Math.max(14, 17 * sc) : Math.max(8.5, 11 * sc)) * (1 + (rest && !reducedMo() ? .06 * Math.sin(now / 160) : 0));
   g.save();
+  if (rest && !R.touched && R.phase === 'play') {   // the thing to move glows until the first touch
+    g.save(); g.globalAlpha = reducedMo() ? 1 : .55 + .45 * Math.sin(now / 200); g.strokeStyle = COL.hl; g.lineWidth = 4;
+    g.beginPath(); g.arc(x, y, r + 7, 0, 7); g.stroke(); g.restore();
+  }
   g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
   g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill();
   g.shadowColor = 'transparent'; g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke();
-  g.beginPath(); g.arc(x - r * .32, y - r * .34, r * .28, 0, 7); g.fillStyle = 'rgba(255,255,255,.75)'; g.fill();
+  if (box) { const ks = molsOf(sw < .55 ? R.molPrev : R.col), q = r * .4, mr = r * .25; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((d, i) => drawMol(ks[i], x + d[0] * q, y + d[1] * q, mr)); }
+  else { g.beginPath(); g.arc(x - r * .32, y - r * .34, r * .28, 0, 7); g.fillStyle = 'rgba(255,255,255,.75)'; g.fill(); }
   if (R && R.rare && R.S.kind === 'link') drawSparkle(x, y, r, now);
   if (R && R.phase === 'name' && A) {   // waiting for its name
     g.font = font(fz(1.2)); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -14405,7 +14470,7 @@ const drawFx = now => {
       let s = f.big ? fz(1.7) : fz(f.sz || 1.05); g.font = font(s);
       if (f.x === 150 && Math.abs(f.y - 300) < 24) {   // the band between the names of 大静脈 and 大動脈: a long word gets a little smaller (never below 85 %)
         const tw = g.measureText(f.txt).width, lim = 116 * sc;
-        if (tw > lim) { s = Math.max(s * lim / tw, s * .85); g.font = font(s); }
+        if (tw > lim) { s = Math.max(s * lim / tw, s * .85, 14); g.font = font(s); }
       }
       g.textAlign = 'center'; g.textBaseline = 'middle';
       const y = Y(f.y) - (f.big ? 0 : u * 18 * sc), x = clamp(X(f.x), 60, W - 60);
@@ -14415,6 +14480,9 @@ const drawFx = now => {
       const e = ease(clamp(u, 0, 1)), x = X(f.x + (f.tx - f.x) * e), y = Y(f.y + (f.ty - f.y) * e);
       g.save(); g.globalAlpha = u < .8 ? 1 : (1 - u) / .2; g.beginPath(); g.arc(x, y, 3.6 * sc, 0, 7);
       g.fillStyle = f.col; g.fill(); g.lineWidth = 1.2; g.strokeStyle = COL.dark ? 'rgba(255,255,255,.6)' : 'rgba(24,33,58,.35)'; g.stroke(); g.restore();
+    } else if (f.k === 'mol') {   // a mark going in or out of the blood
+      const e = ease(clamp(u, 0, 1));
+      drawMol(f.m, X(f.x + (f.tx - f.x) * e), Y(f.y + (f.ty - f.y) * e), Math.max(3.8, 4.8 * sc), u < .8 ? 1 : (1 - u) / .2);
     } else if (f.k === 'ring') {
       g.save(); g.globalAlpha = 1 - u; g.lineWidth = 4 * (1 - u) + 1; g.strokeStyle = f.col;
       g.beginPath(); g.arc(X(f.x), Y(f.y), (10 + 40 * u) * sc, 0, 7); g.stroke(); g.restore();
@@ -14426,6 +14494,51 @@ const drawFx = now => {
     }
   }
 };
+/* ---------- the goal box on the picture (top right): what clears the stage, and how much is left ---------- */
+let goalR = null;
+const drawGoal = () => {
+  goalR = null;
+  if (!R || R.phase === 'end' || !R.qs && R.S.kind !== 'link') return;
+  const S = R.S, left = S.kind === 'link' ? S.laps * 6 - R.k : R.qs.length - Math.max(0, R.qi + (R.q && R.q.done ? 1 : 0));
+  const l2 = 'あと' + Math.max(0, left) + (S.kind === 'link' ? '回つなぐ' : '問'), f = 14, cr = 6;
+  g.save(); g.font = font(f); g.textBaseline = 'middle'; g.textAlign = 'left';
+  const pw = g.measureText('めあて').width + 12, mw = g.measureText('ミス').width;
+  const w = Math.ceil(Math.max(pw + 6 + mw + 4 + 4 * cr + 7, g.measureText(l2).width) + 16), h = 2 * f + 18, x = W - 6 - w, y = 6;
+  rr(x, y, w, h, 9); g.fillStyle = COL.tag; g.globalAlpha = .95; g.fill(); g.globalAlpha = 1; g.lineWidth = 2; g.strokeStyle = COL.hl; g.stroke();
+  const ly = y + 5 + f / 2 + 1;
+  rr(x + 7, ly - f / 2 - 2, pw, f + 4, (f + 4) / 2); g.fillStyle = '#ffcf3f'; g.fill();
+  g.fillStyle = '#5a3a00'; g.fillText('めあて', x + 13, ly + .5);
+  let mx = x + 7 + pw + 6; g.fillStyle = R.miss > 2 ? COL.no : COL.tagInk; g.fillText('ミス', mx, ly + .5); mx += mw + 4 + cr;
+  for (let i = 0; i < 2; i++) {   // two misses are all right: a ring each, crossed when used
+    const cx = mx + i * (2 * cr + 3), used = i < R.miss;
+    g.lineWidth = 2; g.strokeStyle = used ? COL.no : COL.tagInk; g.beginPath(); g.arc(cx, ly, cr - 1, 0, 7); g.stroke();
+    if (used) { g.beginPath(); g.moveTo(cx - cr + 1.5, ly - cr + 1.5); g.lineTo(cx + cr - 1.5, ly + cr - 1.5); g.stroke(); }
+  }
+  g.fillStyle = COL.tagInk; g.fillText(l2, x + 9, y + 5 + f + 7 + f / 2);
+  g.restore();
+  goalR = { x, y, w, h, t: l2 };
+};
+const polyPart = (P, a, b) => {   // the part of a line between two distances along it
+  const out = [polyAt(P, a)]; let d = 0;
+  for (let i = 1; i < P.length; i++) { d += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d > a && d < b) out.push(P[i]); }
+  out.push(polyAt(P, b)); return out;
+};
+const arrowAlong = pts => {   // a still dashed arrow (motion reduced, or after the moving finger)
+  const n = pts.length, e = pts[n - 1], f = pts[n - 2], ex = X(e[0]), ey = Y(e[1]), d = Math.hypot(ex - X(f[0]), ey - Y(f[1])) || 1, ux = (ex - X(f[0])) / d, uy = (ey - Y(f[1])) / d;
+  g.setLineDash([8, 6]); g.lineWidth = 4; g.strokeStyle = COL.hl;
+  g.beginPath(); pts.forEach((p, i) => { const px = i === n - 1 ? ex - ux * 10 : X(p[0]), py = i === n - 1 ? ey - uy * 10 : Y(p[1]); i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke(); g.setLineDash([]);
+  g.fillStyle = COL.hl; g.beginPath(); g.moveTo(ex + ux * 5, ey + uy * 5); g.lineTo(ex - ux * 12 - uy * 9, ey - uy * 12 + ux * 9); g.lineTo(ex - ux * 12 + uy * 9, ey - uy * 12 - ux * 9); g.closePath(); g.fill();
+};
+const drawTutCv = now => {   // the lesson on the picture: the dotted line behind the moving finger, then a still arrow
+  const T = R && R.tut; if (!T || T.hold || R.phase !== 'play') return;
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  if (T.k === 'link') {
+    const P = LEG[R.cur], L = LEGLEN[R.cur];
+    if (T.pt) { g.setLineDash([3, 7]); g.lineWidth = 5; g.strokeStyle = R.col === 'r' ? COL.r : COL.b; g.globalAlpha = .7; const q = polyPart(P, 0, T.d); g.beginPath(); q.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); }
+    else if (T.rm || now - T.t0 >= TUT.link.anim) arrowAlong(polyPart(P, Math.min(L * .3, 20 / sc), Math.max(L * .5, L - 16 / sc)));
+  } else if (T.k === 'tap' && (T.rm || now - T.t0 >= TUT.tap.anim) && T.from) arrowAlong([T.from, CEN[T.at]]);
+  g.restore();
+};
 const draw = now => {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.clearRect(0, 0, W, H);
@@ -14434,18 +14547,21 @@ const draw = now => {
   drawBoxPlace('lu', now); drawBoxPlace('vb', now);
   for (const v of ['vc', 'pa', 'pv', 'ao']) drawVessel(v, now);
   drawHeart(now);
-  drawDrop(now); drawFinger(); drawFx(now);
+  drawDrop(now); drawFinger(); drawTutCv(now); drawGoal(); drawFx(now);
   // the way the picture is drawn: seen from the front
   {
-    g.font = font(Math.max(11, Math.round(11 * sc)), 700); g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = COL.sub;
-    g.fillText('正面から見た図', 8, 8);
+    g.font = font(14, 700); g.textAlign = 'left'; g.textBaseline = 'top';
+    const cw = g.measureText('正面から見た図').width; rr(4, 4, cw + 8, 21, 7); g.fillStyle = COL.paper; g.globalAlpha = .88; g.fill(); g.globalAlpha = 1;
+    g.fillStyle = COL.sub; g.fillText('正面から見た図', 8, 7);
   }
 };
 const tick = now => {
   raf = 0;
   if (!open || document.hidden) return;
+  if (R && R.tg) updateTg(now);
+  if (R && R.tut) updateTut(now);
   if (A) stepFlow(now);
-  if (R && R.S.kind === 'color' && R.q && !R.q.done && R.phase === 'play') {
+  if (R && R.S.kind === 'color' && R.q && !R.q.done && !R.q.tg && R.phase === 'play') {
     const left = 1 - (now - R.q.t0) / R.q.lim;
     $h('hrtTmrI').style.transform = 'scaleX(' + clamp(left, 0, 1).toFixed(3) + ')';
     if (left <= 0) answerColor(null);
@@ -14476,7 +14592,10 @@ const setMsg = (b, s, no) => {
 };
 let lastCombo = 0;
 const statSet = (id, h) => { const el = $h(id); if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; el.hidden = !h; } };
-const secs = now => R ? Math.max(0, (Math.min(now, R.tEnd || now) - R.t0) / 1000 + R.pen - R.bonus) : 0;
+const secs = now => R ? Math.max(0, ((R.tutAt || Math.min(now, R.tEnd || now)) - R.t0) / 1000 + R.pen - R.bonus) : 0;   // stands still during a lesson
+const pauseClock = () => { if (R && !R.tutAt) R.tutAt = performance.now(); };
+const resumeClock = () => { if (R && R.tutAt) { R.t0 += performance.now() - R.tutAt; R.tutAt = 0; } };
+let saKey = '', saTxt = '';
 const drawStat = now => {
   stage.classList.toggle('fever', !!(R && R.fever && R.phase !== 'end'));
   stage.classList.toggle('bonus', !!(R && R.q && R.q.bonus && !R.q.done && R.phase !== 'end'));
@@ -14488,11 +14607,15 @@ const drawStat = now => {
     statSet('hrtST', secs(now).toFixed(1) + '秒');
     if (R.combo !== lastCombo) { lastCombo = R.combo; const c = $h('hrtSC'); c.classList.remove('pop'); if (R.combo >= 2 && !reducedMo()) { void c.offsetWidth; c.classList.add('pop'); } }
   } else {
-    const n = st.sel, b = st.best[n];
-    statSet('hrtSA', '段階' + n + '「' + STAGES[n - 1].t + '」');
+    const n = st.sel, b = st.best[n], el = $h('hrtStat'), key = n + '|' + b + '|' + el.clientWidth;
     statSet('hrtSC', '');
     statSet('hrtSS', '');
     statSet('hrtST', b ? 'ベスト' + b.toFixed(1) + '秒' : '');
+    if (key !== saKey) {   // the stage name and the best time on one line; when they do not fit, the name is left out (the card shows it)
+      saTxt = '段階' + n + '「' + STAGES[n - 1].t + '」'; statSet('hrtSA', saTxt);
+      if (el.clientWidth > 0) { saKey = key; if (el.scrollWidth > el.clientWidth + 1) saTxt = '段階' + n; }
+    }
+    statSet('hrtSA', saTxt);
   }
 };
 const lvButton = () => { $h('hrtLv').innerHTML = '段階' + st.sel + DOWN; };
@@ -14502,12 +14625,13 @@ const setDock = kind => {
   if (kind === 'intro') d.innerHTML = b('sheet', 'ghost', '段階をえらぶ') + b('start', 'main', 'スタート');
   else if (kind === 'result') d.innerHTML = (R && R.openNext ? b('next', 'ghost', '段階' + (st.sel + 1) + 'へ') : b('sheet', 'ghost', '段階をえらぶ')) + b('start', 'main', 'もう1回');
   else if (kind === 'link') d.innerHTML = b('restart', 'ghost', 'はじめから') + b('hint', 'ghost', 'ヒント', R && R.S.guide ? '' : '＋3秒');
-  else if (kind === 'color') d.innerHTML = b('r', 'red', '赤', '動脈血') + b('b', 'blue', '青', '静脈血');
+  else if (kind === 'color') d.innerHTML = '<button class="hrtB oxy" data-a="hi"><span>酸素が多い</span>' + molRow('r', 14) + '</button><button class="hrtB oxy" data-a="lo"><span>酸素が少ない</span>' + molRow('b', 14) + '</button>';
   else if (kind === 'tap') d.innerHTML = b('restart', 'ghost', 'はじめから') + b('pass', 'ghost', 'わからない');
 };
 
 /* ---------- panels: before a round, after a round, the list of stages ---------- */
-const legend = () => '<div class="hrtLeg"><span><i style="background:' + COL.r + '"></i>赤＝動脈血（酸素が多い）</span><span><i style="background:' + COL.b + '"></i>青＝静脈血（酸素が少ない）</span></div>';
+const legend = () => '<div class="hrtLeg"><span>' + molSvg('o') + '酸素</span><span>' + molSvg('c') + '二酸化炭素</span></div>' +   // the colour is only a mark: the marks say how much oxygen
+  '<div class="hrtLeg hrtLegC"><span><i class="hrtPill" style="background:' + COL.r + '">' + molRow('r', 13) + '</i>酸素が多い＝動脈血</span><span><i class="hrtPill" style="background:' + COL.b + '">' + molRow('b', 13) + '</i>酸素が少ない＝静脈血</span></div>';
 const showIntro = () => {
   stopRound(); R = null;
   const S = STAGES[st.sel - 1], b = st.best[S.n];
@@ -14527,7 +14651,7 @@ const showResult = res => {
     '<div class="hrtTop"><span class="hrtTime">' + res.time.toFixed(1) + '<small>秒</small></span>' + stars(res.star) + '</div>' +
     (res.best ? '<div class="hrtNew">ベスト更新！</div>' : res.first ? '<div class="hrtNew">はじめてのクリア！</div>' : '') +
     '<div class="hrtRow"><span>ミス' + res.miss + '回</span><span>さいだい' + res.maxC + 'コンボ</span>' + (res.pen ? '<span>ヒント＋' + res.pen + '秒</span>' : '') + '</div>' +
-    (res.opened ? '<p class="hrtOpen">' + jw('段階' + (S.n + 1) + '「' + STAGES[S.n].t + '」がひらいたよ！') + '</p>' : (!res.clear && S.n < NST && st.lv <= S.n ? '<p class="hrtOpen">' + jw('ミス2回までで、次の段階がひらくよ') + '</p>' : '')) +
+    (res.opened ? '<p class="hrtOpen">' + jw('段階' + (S.n + 1)) + '<span class="hrtOpT">' + jw('「' + STAGES[S.n].t + '」') + '</span>' + jw('がひらいたよ！') + '</p>' : (!res.clear && S.n < NST && st.lv <= S.n ? '<p class="hrtOpen">' + jw('ミス2回までで、次の段階がひらくよ') + '</p>' : '')) +
     '<div class="hrtMemo"><b>' + S.memo[0] + '</b><span>' + jw(S.memo[1]) + '</span></div>' +
     '</div>';
   p.hidden = false; setDock('result'); setMsg('', '');
@@ -14564,9 +14688,124 @@ const popTxt = (txt, x, y, col, big, sz) => {
   fx.push({ k: 'txt', txt, x, y, col: col || COL.ink, big, sz, t0: performance.now(), dur: big ? 1100 : 1200 });
 };
 
+/* ---------- the finger lessons: each new move is shown once (about 3 s), then a still arrow and the words stay until the child moves.
+   Motion reduced: the arrow and the words only. The clock stands still during a lesson. ---------- */
+const TUT = {
+  link: { text: '血液のつぶを、指で光る所へ', anim: 2700 },
+  name: { text: 'ふだを1つ、タップしてえらぶ', anim: 2600 },
+  tap: { text: '答えの場所を、図の中でタップ', anim: 2100 },
+  oxy: { text: '', anim: 1800 }   // stage 4, together: the finger presses the answer
+};
+const boxIn = () => root.firstChild.getBoundingClientRect();
+const relOf = el => { const a = el.getBoundingClientRect(), b = boxIn(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+const cvPt = p => { const a = cv.getBoundingClientRect(), b = boxIn(); return [a.left - b.left + X(p[0]), a.top - b.top + Y(p[1])]; };
+const mix = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+const press = (e, a, b) => { const u = clamp((e - a) / (b - a), 0, 1); return { s: .88, rip: .4 + .8 * u, ro: 1 - u }; };
+const dockBtn = a => $h('hrtDock').querySelector('[data-a="' + a + '"]');
+const handAt = (p, s, o, rip, ro) => {   // the finger with its tip at p (in the layer); pressed when s < 1
+  const h = $h('hrtHand');
+  if (!p || !(o > 0)) { h.hidden = true; return; }
+  h.hidden = false; h.style.opacity = (.85 * Math.min(1, o)).toFixed(2);
+  h.style.transform = 'translate(' + (p[0] - 18).toFixed(1) + 'px,' + (p[1] - 4).toFixed(1) + 'px) scale(' + (s || 1).toFixed(3) + ')';
+  const r = $h('hrtRip'); r.style.opacity = (ro || 0).toFixed(2); r.style.transform = 'scale(' + (rip || .3).toFixed(3) + ')';
+};
+const tipAt = (x, y, side) => {   // the words of the lesson, kept inside the layer; 'up' = above y (arrow down), 'mid' = centred on y (no arrow)
+  const t = $h('hrtTip'), b = boxIn(), w = t.offsetWidth, h = t.offsetHeight;
+  const left = clamp(x - w / 2, 4, b.width - w - 4), top = clamp(side === 'up' ? y - h - 10 : y - h / 2, 4, b.height - h - 4);
+  t.style.transform = 'translate(' + left.toFixed(1) + 'px,' + top.toFixed(1) + 'px)';
+  t.style.setProperty('--ax', clamp(x - left, 16, w - 16).toFixed(1) + 'px');
+  t.dataset.side = side;
+  return { x: left, y: top, w, h };
+};
+const startTut = (k, more) => {
+  const now = performance.now();
+  R.tut = Object.assign({ k, t0: now, rm: reducedMo(), hold: false, hl: null, pt: null }, more || {});
+  if (!R.tutAt) R.tutAt = now;
+  const tip = $h('hrtTip'); tip.textContent = TUT[k].text; tip.hidden = !TUT[k].text;
+  if (k === 'name') $h('hrtName').classList.add('hrtLook');
+  updateTut(now); kick();
+};
+const hideTut = () => {
+  $h('hrtHand').hidden = true; $h('hrtTip').hidden = true; $h('hrtName').classList.remove('hrtLook');
+  $h('hrtDock').querySelectorAll('.hrtLook').forEach(b => b.classList.remove('hrtLook'));
+};
+const endTut = () => {   // seen: it does not come again; the clock goes on from here
+  const T = R && R.tut; if (!T) return;
+  st.tut[T.k] = 1; saveSt();
+  resumeClock();
+  R.tut = null; hideTut();
+  if (T.k === 'tap' && R.qi < 0) nextQ();
+  kick();
+};
+const updateTut = now => {
+  const T = R.tut, e = now - T.t0, play = !T.rm && e < TUT[T.k].anim;
+  T.hl = null; T.pt = null;
+  if (T.hold) { handAt(null); $h('hrtTip').hidden = true; return; }   // the child's own finger is on the picture
+  $h('hrtTip').hidden = !TUT[T.k].text;
+  const mid = () => { const a = cv.getBoundingClientRect(), b = boxIn(); return [a.left - b.left + a.width / 2, cvPt([150, 104])[1]]; };
+  if (T.k === 'link') {
+    if (play) {
+      const P = LEG[R.cur]; let u = 0, f = { s: 1 }, o = 1;
+      if (e < 400) o = e / 400;
+      else if (e < 700) f = press(e, 400, 700);
+      else if (e < 2000) { u = ease((e - 700) / 1300); f = { s: .88 }; }
+      else if (e < 2300) { u = 1; f = { s: .88 + .12 * (e - 2000) / 300 }; }
+      else { u = 1; o = 1 - (e - 2300) / 400; }
+      T.d = u * LEGLEN[R.cur]; T.pt = polyAt(P, T.d);
+      handAt(cvPt(T.pt), f.s, o, f.rip, f.ro);
+    } else handAt(null);
+    const m = mid(); tipAt(m[0], m[1], 'mid');
+  } else if (T.k === 'name') {
+    const bx = relOf($h('hrtName'));
+    if (play) {
+      const c1 = [bx.x + bx.w * .12, bx.y + bx.h * .55], c2 = [bx.x + bx.w * .88, bx.y + bx.h * .55];
+      let p = c1, o = 1;
+      if (e < 400) o = e / 400; else if (e < 2100) p = mix(c1, c2, ease((e - 400) / 1700)); else { p = c2; o = 1 - (e - 2100) / 500; }
+      handAt(p, 1, o);
+    } else handAt(null);
+    tipAt(bx.x + bx.w / 2, bx.y, 'up');
+  } else if (T.k === 'tap') {
+    const pt = cvPt(CEN[T.at]), p0 = [pt[0] + 40, pt[1] + 50];
+    if (play) {
+      let p = pt, f = { s: 1 }, o = 1;
+      if (e < 350) { p = p0; o = e / 350; }
+      else if (e < 900) p = mix(p0, pt, ease((e - 350) / 550));
+      else if (e < 1250) { f = press(e, 900, 1250); T.hl = T.at; }
+      else { T.hl = T.at; if (e >= 1650) o = 1 - (e - 1650) / 450; }
+      handAt(p, f.s, o, f.rip, f.ro);
+    } else { handAt(null); T.hl = T.at; }
+    const m = mid(), r = tipAt(m[0], m[1], 'mid'), a = cv.getBoundingClientRect(), b = boxIn();
+    const up = pt[1] < r.y + r.h / 2, fy = up ? r.y - 6 : r.y + r.h + 6;   // the still arrow starts at the edge of the words nearer the place
+    T.from = [((clamp(pt[0], r.x + 20, r.x + r.w - 20)) - (a.left - b.left) - ox) / sx, (fy - (a.top - b.top) - oy) / sy];
+  } else if (T.k === 'oxy') {
+    const bt = dockBtn(T.ans); if (!bt) return;
+    bt.classList.add('hrtLook');
+    const r1 = relOf(bt), p1 = [r1.x + r1.w * .5, r1.y + r1.h * .45], p0 = [p1[0], p1[1] - 70];
+    if (play) {
+      let p = p1, f = { s: 1 }, o = 1;
+      if (e < 350) { p = p0; o = e / 350; } else if (e < 900) p = mix(p0, p1, ease((e - 350) / 550)); else if (e < 1250) f = press(e, 900, 1250); else o = 1 - (e - 1250) / 500;
+      handAt(p, f.s, o, f.rip, f.ro);
+    } else handAt(null);
+  }
+};
+
+/* ---------- stage 4, the first question (once): 「いっしょに」 follow the blood back to the lungs or the body, then answer ---------- */
+const TGSTEP = 420;
+const updateTg = now => {
+  const T = R.tg, n = T.path.length, e = now - T.t0;
+  T.upto = T.rm ? n : Math.min(n, Math.floor(e / TGSTEP) + 1);
+  if (!T.said && (T.rm || e >= n * TGSTEP + 350)) {
+    T.said = true;
+    const lung = T.path[0] === 'lu';
+    setMsg(lung ? '肺を通ってきた血液だね' : '全身を通ってきた血液だね', lung ? '肺で酸素をもらってきた。だから、酸素は…？' : '全身で酸素をわたしてきた。だから、酸素は…？');
+    startTut('oxy', { ans: lung ? 'hi' : 'lo' });
+  }
+};
+
 /* ---------- a round ---------- */
 const stopRound = () => {
   timers.forEach(clearTimeout); timers = [];
+  if (R && R.tut) hideTut();
   stopBeat(); A = null; finger = null;
   if (R && R.phase !== 'end') R = null;
   $h('hrtName').hidden = true;
@@ -14575,7 +14814,7 @@ const startRound = () => {
   stopRound(); closeSheet();
   ac();   // the sound starts inside the tap (iPhone)
   const S = STAGES[st.sel - 1], now = performance.now();
-  R = { S, t0: now, pen: 0, bonus: 0, kiraGot: 0, fever: false, rare: false, miss: 0, combo: 0, maxC: 0, phase: 'play', k: 0, lap: 1, hintT: 0 };
+  R = { S, t0: now, pen: 0, bonus: 0, kiraGot: 0, fever: false, rare: false, miss: 0, combo: 0, maxC: 0, phase: 'play', k: 0, lap: 1, hintT: 0, touched: false, tut: null, tutAt: 0, tg: null, molT: 0 };
   lastCombo = 0;
   $h('hrtPanel').hidden = true; fx = [];
   if (S.kind === 'link') {
@@ -14583,21 +14822,30 @@ const startRound = () => {
     newLapState();
     setDock('link');
     setMsg(S.guide ? '光っている所へつなごう' : 'どこへ流れる？', S.guide ? '血液のつぶから、指でなぞってつなぐよ' : NAME[R.cur] + 'から始まるよ');
+    if (S.n === 1 && !st.tut.link && !st.star[1]) startTut('link');   // the first time only (a child who has played stage 1 knows the move)
   } else {
-    if (S.kind === 'color') { const a = shuffle(['ra', 'rv', 'la', 'lv', 'vc', 'pa', 'pv', 'ao']); let b = shuffle(a); if (b[0] === a[7]) b = b.slice(1).concat(b[0]); R.qs = a.map(p => ({ p, named: true })).concat(b.map(p => ({ p, named: false }))); }
+    if (S.kind === 'color') {
+      const a = shuffle(['ra', 'rv', 'la', 'lv', 'vc', 'pa', 'pv', 'ao']);
+      if (!st.tut.oxy) { const i = a.findIndex(p => p === 'ra' || p === 'la'); [a[0], a[i]] = [a[i], a[0]]; }   // together: a short way back first
+      let b = shuffle(a); if (b[0] === a[7]) b = b.slice(1).concat(b[0]);
+      R.qs = a.map(p => ({ p, named: true })).concat(b.map(p => ({ p, named: false })));
+    }
     else R.qs = shuffle(TAPQ).slice(0, S.q);
     R.qi = -1; R.paint = {}; R.show = null;
     R.bonusQ = Math.random() < FUN.bonusQ ? 2 + Math.floor(Math.random() * (R.qs.length - 2)) : -1;
     if (R.bonusQ === 8 && S.kind === 'color') R.bonusQ = 9;   // not with 「ここから名前なし！」
     setDock(S.kind);
-    nextQ();
+    if (S.kind === 'tap' && !st.tut.tap && !st.star[5]) {   // the first time: the lesson, then the questions
+      setMsg('問題が出たら', '答えの場所を、図の中でタップしよう');
+      startTut('tap', { at: ['lu', 'vb', 'la', 'ra'].find(q => !R.qs[0].a.includes(q)) });
+    } else nextQ();
   }
   setBpm(); startBeat(); sfx('pop'); kick();
 };
 const newLapState = () => {
   R.on = new Set(); R.lit = new Set(); R.seen = new Set([R.cur]); R.named = new Set();
   if (ROOM[R.cur]) R.lit.add(R.cur);
-  R.col = OUTCOL[R.cur]; R.phase = 'play'; R.hintT = 0;
+  R.col = OUTCOL[R.cur]; R.molPrev = R.col; R.molT = 0; R.phase = 'play'; R.hintT = 0;
   R.rare = Math.random() < FUN.rare;
   if (R.rare) { popTxt('キラキラつぶ！', 150, 306, COL.gold, false, 1.15); sfx('rare'); }
 };
@@ -14662,14 +14910,24 @@ const endFlow = () => {
   if (ROOM[a.to]) R.lit.add(a.to);
   R.col = OUTCOL[a.to];
   const now = performance.now();
-  if (a.to === 'lu') {   // the lungs: carbon dioxide out, oxygen in; blue to red
-    popTxt('酸素をもらった！', 150, 50, COL.r); sfx('o2');
-    for (let i = 0; i < 8; i++) fx.push({ k: 'bub', t0: now + i * 40, dur: 650, x: 70 + i * 21, y: 22, tx: 150 + (Math.random() - .5) * 20, ty: 70, col: '#fff' });
-  } else if (a.to === 'vb') {   // the body: oxygen out to the body, red to blue
-    popTxt('酸素をわたした', 150, 344, COL.b); sfx('give');
-    for (let i = 0; i < 8; i++) fx.push({ k: 'bub', t0: now + i * 40, dur: 650, x: 150, y: 368, tx: 72 + i * 21, ty: 330 + (i % 2) * 52, col: '#fff' });
+  if (a.to === 'lu') {   // the lungs: carbon dioxide out (breathed out), oxygen in; blue to red
+    R.molPrev = 'b'; R.molT = now;
+    popTxt('酸素をもらった！', 150, 108, COL.r); sfx('o2');
+    exchange(CEN.lu, [[78, 30], [104, 22], [140, 26], [90, 84]], true);
+  } else if (a.to === 'vb') {   // the body: oxygen out to the cells, carbon dioxide in; red to blue
+    R.molPrev = 'r'; R.molT = now;
+    popTxt('酸素をわたした', 150, 300, COL.b); sfx('give');
+    exchange(CEN.vb, [[90, 386], [214, 384], [208, 336], [104, 388]], false);
   } else fx.push({ k: 'ring', t0: now, dur: 450, x: CEN[a.to][0], y: CEN[a.to][1], col: a.to[0] === 'r' ? COL.b : COL.r });
   if (R.k % 6 === 0) lapDone();
+};
+const exchange = (c, spots, lung) => {   // three marks out of the blood, three in (lungs: △ out, ○ in; the body: ○ out, △ in)
+  const now = performance.now(), out = lung ? 'c' : 'o', inn = lung ? 'o' : 'c';
+  for (let i = 0; i < 3; i++) {
+    const s = spots[i], t = spots[(i + 1) % spots.length];
+    fx.push({ k: 'mol', m: out, t0: now + i * 70, dur: 650, x: c[0], y: c[1], tx: s[0], ty: s[1] });
+    fx.push({ k: 'mol', m: inn, t0: now + 300 + i * 70, dur: 650, x: t[0], y: t[1], tx: c[0] + (i - 1) * 5, ty: c[1] });
+  }
 };
 const lapDone = () => {
   R.phase = 'lapfx'; sfx('lap');
@@ -14690,13 +14948,14 @@ const openName = () => {
   el.innerHTML = NAMES4.map(v => '<button data-v="' + v + '">' + NAME[v] + '</button>').join('');
   el.hidden = false;
   setMsg('この血管の名前は？', '心臓から出るか、もどるか。肺か、全身か');
+  if (!st.tut.name && !st.star[3]) startTut('name');
 };
 const pickName = v => {
   if (!R || R.phase !== 'name' || !A) return;
   if (v === A.via) {
     A.named = true; R.named.add(v); R.phase = 'play';
     $h('hrtName').hidden = true; good(); sfx('flow');
-    setMsg(NAME[v] + '！', v === 'pa' ? '動脈なのに、中は静脈血（青）' : v === 'pv' ? '静脈なのに、中は動脈血（赤）' : '');
+    setMsg(NAME[v] + '！', v === 'pa' ? '動脈なのに、中は酸素が少ない静脈血' : v === 'pv' ? '静脈なのに、中は酸素が多い動脈血' : '');
   } else {
     missed();
     const w = nameWhy(A.via); setMsg(pick(JOKE_NAME), w[1], true);
@@ -14715,6 +14974,7 @@ const hint = () => {
 
 /* the questions (stages 4 and 5) */
 const nextQ = () => {
+  if (!R.tut) resumeClock();   // the reason of the last question was not counted
   R.qi++;
   if (R.qi >= R.qs.length) { endRound(); return; }
   const now = performance.now();
@@ -14723,25 +14983,40 @@ const nextQ = () => {
   if (bonus) { popTxt('ボーナス問題！', 150, 300, COL.gold, false, 1.35); sfx('rare'); }
   if (R.S.kind === 'color') {
     if (R.qi === 8) { R.paint = {}; popTxt('ここから名前なし！', 150, 300, COL.hl, true); }
-    R.q = Object.assign({ t0: now, lim: Math.max(1800, 4600 - 190 * R.combo), done: false, bonus }, R.qs[R.qi]);
+    if (R.qi === 0 && !st.tut.oxy) {   // together (once): no clock, follow the blood back first
+      R.q = Object.assign({ t0: now, lim: 0, done: false, bonus: false, tg: true }, R.qs[0]);
+      $h('hrtTmr').hidden = true; R.tutAt = now;
+      R.tg = { path: BACK[R.q.p], t0: now, rm: reducedMo(), upto: 0, said: false };
+      setMsg('いっしょに：' + NAME[R.q.p] + 'の血液は？', 'どこを通ってきたか、光でたどろう');
+      return;
+    }
+    R.q = Object.assign({ t0: now, lim: R.qi < 8 ? 9000 : 7000, done: false, bonus }, R.qs[R.qi]);
     $h('hrtTmr').hidden = false;
-    if (R.q.named) setMsg(NAME[R.q.p] + 'は？', '赤（動脈血）か、青（静脈血）か');
-    else setMsg('光っている所は？', '場所で考えよう。赤か、青か');
+    if (R.q.named) setMsg(NAME[R.q.p] + 'の血液は？', '酸素が多い？少ない？');
+    else setMsg('光っている所の血液は？', 'さいごに通ったのは、肺？全身？');
   } else {
     R.q = Object.assign({ t0: now, done: false, bonus }, R.qs[R.qi]);
     setMsg(R.q.q, '');   // the question alone (two lines at most); how to answer is on the start card
   }
 };
-const answerColor = c => {
+const answerColor = c => {   // 'hi' = 酸素が多い, 'lo' = 少ない, null = the time is up
   if (!R || R.S.kind !== 'color' || !R.q || R.q.done || R.phase !== 'play') return;
-  const q = R.q, right = BLOOD[q.p];
-  q.done = true; R.paint[q.p] = right;
-  const ok = c === right;
-  const what = NAME[q.p] + 'は' + (right === 'r' ? '動脈血（赤）' : '静脈血（青）');
-  if (ok) { good(); const at = CEN[q.p] || STOP[q.p]; fx.push({ k: 'ring', t0: performance.now(), dur: 450, x: at[0], y: at[1], col: right === 'r' ? COL.r : COL.b }); if (q.bonus) { gotKira(); setMsg('ボーナス正解！−1秒', what + '。' + COLTXT[q.p]); } else setMsg(what, COLTXT[q.p]); }
-  else { missed(); R.bad = { id: q.p, t: performance.now() }; setMsg(c ? pick(JOKE_COL) : pick(JOKE_TIME), what + '。' + COLTXT[q.p], true); }
+  const q = R.q, rc = BLOOD[q.p], ok = c === (rc === 'r' ? 'hi' : 'lo'), at = CEN[q.p] || STOP[q.p];
+  const what = NAME[q.p] + 'の血液は、酸素が' + (rc === 'r' ? '多い' : '少ない');
+  const why = OXTXT[q.p] + '（' + (rc === 'r' ? '動脈血' : '静脈血') + '）';
+  if (q.tg) {   // together: a wrong answer is not a miss; the reason, then once more
+    if (!R.tg.said) return;
+    if (!ok) { sfx('bad'); shakeT = performance.now(); setMsg('もう一度！', (rc === 'r' ? '肺で酸素をもらってきた' : '全身で酸素をわたしてきた') + '。酸素は多い？少ない？', true); return; }
+    q.done = true; endTut(); R.tg = null; R.paint[q.p] = rc; good();
+    fx.push({ k: 'ring', t0: performance.now(), dur: 450, x: at[0], y: at[1], col: rc === 'r' ? COL.r : COL.b });
+    popTxt('できた！', 150, 300, COL.ok); setMsg(what, why); R.phase = 'wait'; pauseClock(); later(nextQ, 2400); return;
+  }
+  q.done = true; R.paint[q.p] = rc; $h('hrtTmr').hidden = true;
+  if (ok) { good(); fx.push({ k: 'ring', t0: performance.now(), dur: 450, x: at[0], y: at[1], col: rc === 'r' ? COL.r : COL.b }); if (q.bonus) { gotKira(); popTxt('ボーナス正解！−1秒', 150, 300, COL.gold, false, 1.15); } setMsg(what, why); }
+  else { missed(); R.bad = { id: q.p, t: performance.now() }; popTxt(c ? pick(JOKE_OXY) : pick(JOKE_TIME), 150, 300, COL.no); setMsg(what, why, true); }
   R.phase = 'wait';
-  later(nextQ, ok ? 420 : 1700);
+  later(() => { if (R && R.phase === 'wait') pauseClock(); }, ok ? 420 : 1700);   // the clock counts the same wait as before (0.42 s / 1.7 s); the longer reason is free
+  later(nextQ, ok ? 1500 : 2700);
 };
 const tapAnswer = part => {
   if (!R || R.S.kind !== 'tap' || !R.q || R.q.done || R.phase !== 'play') return;
@@ -14789,6 +15064,11 @@ cv.addEventListener('pointerdown', e => {
   if (finger) return;   // a second finger is not used
   ac();
   if (!R || R.phase === 'end') return;
+  R.touched = true;
+  if (R.tut) {   // the tap lesson: a touch ends it (it does not answer); the joining lesson steps aside until the finger is lifted
+    if (R.tut.k === 'tap') { endTut(); return; }
+    if (R.tut.k === 'link') R.tut.hold = true;
+  }
   try { cv.setPointerCapture(e.pointerId); } catch (er) {}
   const [x, y] = local(e);
   finger = { id: e.pointerId, x, y, x0: x, y0: y, over: null };
@@ -14804,9 +15084,10 @@ cv.addEventListener('pointermove', e => {
 const up = e => {
   if (!finger || e.pointerId !== finger.id) return;
   const f = finger; finger = null;
-  if (e.type === 'pointercancel' || !R) return;
+  const again = () => { if (R && R.tut && R.tut.k === 'link') { R.tut.hold = false; R.tut.t0 = performance.now(); } };   // nothing joined: the lesson shows it again
+  if (e.type === 'pointercancel' || !R) { again(); return; }
   const [x, y] = local(e);
-  if (R.S.kind === 'link') { const k = overPlace(x, y); if (k) tryLink(k); }   // let go over a place: join (let go on nothing: nothing happens)
+  if (R.S.kind === 'link') { const k = overPlace(x, y); if (k) { if (R.tut && R.tut.k === 'link') endTut(); tryLink(k); } else again(); }   // let go over a place: join (let go on nothing: nothing happens)
   else if (R.S.kind === 'tap' && Math.hypot(x - f.x0, y - f.y0) < 14) { const p = partAt(toPlan(x, y)); if (p) tapAnswer(p); }   // a tap on nothing: nothing happens
 };
 cv.addEventListener('pointerup', up);
@@ -14824,11 +15105,11 @@ $h('hrtDock').addEventListener('click', e => {
   else if (a === 'sheet') openSheet();
   else if (a === 'next') { if (st.sel < st.lv) { st.sel++; saveSt(); } showIntro(); }
   else if (a === 'restart') startRound();
-  else if (a === 'hint') hint();
-  else if (a === 'r' || a === 'b') answerColor(a);
-  else if (a === 'pass') tapAnswer(null);
+  else if (a === 'hint') { if (R && R.tut) endTut(); hint(); }
+  else if (a === 'hi' || a === 'lo') answerColor(a);
+  else if (a === 'pass') { if (R && R.tut && R.tut.k === 'tap') endTut(); else tapAnswer(null); }   // during the lesson the button only ends it
 });
-$h('hrtName').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b && !b.disabled) pickName(b.dataset.v); });
+$h('hrtName').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b && !b.disabled) { if (R && R.tut && R.tut.k === 'name') endTut(); pickName(b.dataset.v); } });
 $h('hrtSh').addEventListener('click', e => {
   if (e.target.id === 'hrtSh' || e.target.closest('#hrtShX')) { closeSheet(); return; }
   const b = e.target.closest('button[data-n]'); if (!b || b.disabled) return;
@@ -14839,7 +15120,7 @@ document.addEventListener('visibilitychange', () => {
   if (!open) return;
   if (document.hidden) { hidAt = performance.now(); stopBeat(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   else {
-    if (R && R.phase !== 'end' && hidAt) { const d = performance.now() - hidAt; R.t0 += d; if (R.q) R.q.t0 += d; if (A) A.t0 += d; startBeat(); }
+    if (R && R.phase !== 'end' && hidAt) { const d = performance.now() - hidAt; R.t0 += d; if (R.q) R.q.t0 += d; if (A) A.t0 += d; if (R.tutAt) R.tutAt += d; if (R.tut) R.tut.t0 += d; if (R.tg) R.tg.t0 += d; if (R.molT) R.molT += d; startBeat(); }
     hidAt = 0; kick();
   }
 });
@@ -14855,12 +15136,19 @@ const closeHeart = () => {
   open = false; root.hidden = true; closeSheet();
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
 };
-(window.NekoPlay = window.NekoPlay || []).push({ id: 'heart', title: '心臓ドクドク', sub: '血液の流れをつなごう', open: () => openHeart() });
+// the stages cleared, for the wallet (each stage pays once). The same rule as the wallet's own table: 2 misses or fewer (star 2 or 3), or a best time
+const cleared = () => {
+  const o = loadSt(), star = isObj(o.star) ? o.star : {}, best = isObj(o.best) ? o.best : {};
+  return ['1', '2', '3', '4', '5'].filter(k => star[k] === 2 || star[k] === 3 || (Number.isFinite(best[k]) && best[k] > 0));
+};
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'heart', title: '心臓ドクドク', sub: '血液の流れをつなごう', open: () => openHeart(), cleared });
 // for checking only: where things are on the screen
 window.__heartState = () => {
   const r = cv.getBoundingClientRect(), sp = p => [Math.round(r.left + X(p[0])), Math.round(r.top + Y(p[1]))];
   const o = { open, stage: st.sel, rec: JSON.parse(JSON.stringify(st)), phase: R ? R.phase : 'intro', W, H, sx: +sx.toFixed(3), sy: +sy.toFixed(3) };
-  if (R) Object.assign(o, { rare: R.rare, fever: R.fever, bonusQ: R.bonusQ, bonus: R.bonus, kiraGot: R.kiraGot, cur: R.cur, lap: R.lap, k: R.k, miss: R.miss, combo: R.combo, maxC: R.maxC, anim: !!A, qi: R.qi, q: R.q && Object.assign({}, R.q), msg: $h('hrtMsg').textContent });
+  if (R) Object.assign(o, { rare: R.rare, fever: R.fever, bonusQ: R.bonusQ, bonus: R.bonus, kiraGot: R.kiraGot, cur: R.cur, lap: R.lap, k: R.k, miss: R.miss, combo: R.combo, maxC: R.maxC, anim: !!A, qi: R.qi, q: R.q && Object.assign({}, R.q), msg: $h('hrtMsg').textContent,
+    touched: R.touched, tut: R.tut ? R.tut.k : null, tg: R.tg ? { said: R.tg.said, upto: R.tg.upto } : null, hand: !$h('hrtHand').hidden, tip: $h('hrtTip').hidden ? '' : $h('hrtTip').textContent });
+  if (goalR) { o.goalBox = [Math.round(r.left + goalR.x), Math.round(r.top + goalR.y), Math.round(goalR.w), Math.round(goalR.h)]; o.goalTxt = goalR.t; }
   o.at = {}; for (const k of PLACES) o.at[k] = sp(CEN[k]);
   for (const v of VESSELS) o.at[v] = sp(STOP[v]);
   for (const v of ['tv', 'mv']) o.at[v] = sp(VALVE[v]);
