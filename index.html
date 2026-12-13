@@ -551,6 +551,62 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .nst-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--sub)}
 .nst-row button{font:inherit;font-size:14px;font-weight:900;color:#8a5a00;background:#fff8e1;border:2px solid #c98a00;border-radius:999px;padding:5px 15px;cursor:pointer}
 .choices .nst-go{justify-content:center;font-size:17px;font-weight:900}
+/* SQ-CSS-START きょうの算数（sq-v1）：メニューのいちばん上・上の帯のﾊﾑｺｲﾝ・図鑑・演出（2秒まで、タップは下へ通す） */
+.menu.sqm{background:linear-gradient(135deg,#fff6cf,#ffe08a);color:#18213a;box-shadow:0 3px 0 #a86a12;border:2px solid #f0b53a;padding:13px 14px}
+.menu.sqm b{font-size:19px}
+.menu.sqm b span{display:inline-block;white-space:nowrap}
+.menu.sqm small{color:#5d4a1c}
+.menu.sqm small i{font-style:normal;white-space:nowrap}
+.menu.sqm .ck{color:#c4321b}
+.menu.sqm.did{background:linear-gradient(135deg,#e6f8ea,#c4efcf);border-color:#5bb878;box-shadow:0 3px 0 #2f7a49}
+.menu.sqm.did small{color:#2f5a3c}
+.sqLine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin:-2px 0 10px;font-weight:700;font-size:14px;min-height:36px}
+.sqLine>span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sqZkB{margin-left:auto;flex:none;font:inherit;font-size:13px;font-weight:900;color:#5c3906;background:#ffe17e;border-radius:999px;padding:6px 12px;min-height:36px;white-space:nowrap;cursor:pointer}
+.sqZk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.sqZkC{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft);color:var(--sub);display:grid;place-items:center;font-size:22px;font-weight:900}
+.sqZkC img{width:100%;height:100%;object-fit:cover;display:block}
+.sqZkC b{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;line-height:1.4;border-radius:8px;padding:0 6px}
+.sqWal{font-weight:900;font-size:14px;white-space:nowrap;background:#ffe17e;color:#5c3906;border-radius:999px;padding:3px 10px}
+.sqWal[hidden]{display:none}
+.sqWal .hcu{font-size:.75em;margin-left:1px}
+.sqWal.sqBump{animation:sqBump .5s ease-out}
+@keyframes sqBump{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+.sqCoin{position:fixed;z-index:61;pointer-events:none;transform:translate(-50%,-50%);font-size:34px;font-weight:900;color:#ffe17e;text-shadow:0 2px 0 #7a4a00,0 0 12px rgba(255,210,80,.8);white-space:nowrap;animation:sqFly .9s cubic-bezier(.45,0,.6,1) forwards}
+.sqCoin .hcu{font-size:.45em;margin-left:2px}
+@keyframes sqFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-75%) scale(1.15)}35%{transform:translate(-50%,-80%) scale(1)}100%{opacity:.25;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(.35)}}
+.sqBig{position:fixed;inset:0;z-index:58;pointer-events:none;display:grid;place-items:center;overflow:hidden;background:rgba(10,18,54,.45);animation:sqFade 1.9s ease-out forwards}
+.sqBigIn{position:relative;background:#fffdf7;color:#18213a;border-radius:22px;padding:16px 22px 14px;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:min(86vw,360px);text-align:center;animation:sqPop 1.9s cubic-bezier(.2,.8,.3,1.2) forwards}
+.sqBigCat{width:120px;height:120px;border-radius:50%;overflow:hidden;border:5px solid #ffcf3f;box-shadow:0 0 0 6px rgba(255,207,63,.35)}
+.sqBigCat img{width:100%;height:100%;object-fit:cover;display:block}
+.sqBigIn b{font-size:25px;font-weight:900;color:#d83a22;line-height:1.3}
+.sqBigIn b.sm{font-size:18px;color:#1f7a45}
+.sqBigIn b span{display:inline-block;white-space:nowrap}
+.sqBigIn small{font-size:13px;font-weight:700;color:#5d6884;line-height:1.4}
+.sqConf{position:absolute;inset:0}
+.sqConf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:sqFall var(--d) ease-in var(--dl) both}
+@keyframes sqFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(105vh) rotate(var(--r))}}
+@keyframes sqFade{0%{opacity:0}8%{opacity:1}82%{opacity:1}100%{opacity:0}}
+@keyframes sqPop{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.08)}20%{transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
+.sqCatIn{position:fixed;left:50%;top:56%;z-index:57;pointer-events:none;display:flex;align-items:center;gap:10px;background:#fffdf7;color:#18213a;border-radius:18px;padding:8px 16px 8px 8px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;animation:sqCat 1.8s ease-out forwards}
+.sqCatIn img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #ffcf3f;flex:none}
+.sqCatIn span{display:flex;flex-direction:column;line-height:1.35}
+.sqCatIn b{font-size:18px;font-weight:900;color:#d83a22}
+@keyframes sqCat{0%{opacity:0;transform:translate(-50%,16px) scale(.85)}14%{opacity:1;transform:translate(-50%,0) scale(1.04)}22%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+.sqCombo{position:fixed;left:50%;top:28%;z-index:57;pointer-events:none;transform:translateX(-50%);font-weight:900;font-size:20px;color:#fff;background:rgba(24,33,58,.86);border-radius:999px;padding:2px 18px 4px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;animation:sqCombo 1.5s ease-out .2s both}
+.sqCombo b{font-size:40px;color:#ffe17e;margin-right:2px}
+@keyframes sqCombo{0%{opacity:0;transform:translateX(-50%) scale(.6)}15%{opacity:1;transform:translateX(-50%) scale(1.1)}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+.sqBig.isCalm{background:rgba(10,18,54,.35)}
+.sqBig.isCalm .sqBigIn,.sqCatIn.isCalm,.sqCombo.isCalm{animation:sqFade 1.6s linear forwards}
+.misslist li.sqSum{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px}
+.misslist li.sqSum b{display:inline;color:inherit}
+.misslist li.sqSum .link{min-height:36px;font-weight:900;color:inherit;margin-left:6px}
+/* 段に正しく答えたとき：図の新しい所をぱっと出す */
+#hitoView .hsan-pop .hsan-st-new{animation:sqNew .6s ease-out}
+#hitoView .hsan-pop .hsan-st-done li:last-child{animation:sqNew .6s ease-out}
+@keyframes sqNew{0%{box-shadow:0 0 0 0 rgba(255,190,40,.95);transform:scale(1.12)}100%{box-shadow:0 0 0 9px rgba(255,190,40,0);transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.sqWal.sqBump,#hitoView .hsan-pop .hsan-st-new,#hitoView .hsan-pop .hsan-st-done li:last-child,.sqConf{animation:none}.sqConf{display:none}}
+/* SQ-CSS-END */
 /* 共通部品の画面の中（さしこむ部分 sansu-steps）：表・線分図と、わかったこと。紙は暗い画面でも明るいまま */
 #hitoView .hsan-st{display:flex;flex-direction:column;gap:8px;width:100%}
 #hitoView .hsan-st-tbl{border-collapse:collapse;margin:0 auto;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#1c2a4a}
@@ -4067,6 +4123,99 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media(max-width:360px){.kaitenTitle{font-size:15px}.kaitenModes button{padding:0 7px;font-size:13px}.kaitenCard{padding:9px 9px 10px}.kaitenChips button{font-size:16px}.kaitenTools button{font-size:13px}.kaitenCtl button{padding:0 7px;font-size:13px}.kaitenLines button{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){.kaitenV *{transition:none!important;animation:none!important}}
 </style>
+<style id="shokuenCss">
+/* ---------- ねこの食塩水ラボ：自分の全画面の層（ids・classes・keyframes は "shokuen" で始まる） ---------- */
+.shokuenV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:keep-all;overflow-wrap:break-word;line-break:strict;overflow:hidden}
+.shokuenV[hidden]{display:none!important}
+.shokuenIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.shokuenBar{display:flex;align-items:center;gap:8px;min-height:48px}
+.shokuenIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
+.shokuenIc svg{width:24px;height:24px}
+.shokuenTitle{flex:1;font-weight:900;font-size:20px;white-space:nowrap;overflow:hidden}
+.shokuenLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none;white-space:nowrap}
+.shokuenLv svg{width:14px;height:14px}
+.shokuenLv:active,.shokuenB:active{transform:translateY(2px)}
+.shokuenStat{display:flex;align-items:center;gap:8px;min-height:32px;margin:4px 0 6px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden}
+.shokuenStat span[hidden]{display:none}
+.shokuenStat .shokuenCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px}
+.shokuenStat .shokuenCb.pop,.shokuenXt.pop{animation:shokuenPop .3s cubic-bezier(.2,.9,.3,1.4)}
+.shokuenXt{transform-origin:100% 50%;margin-left:auto;display:flex;align-items:center;gap:4px;flex:none;background:rgba(255,255,255,.14);border-radius:14px;padding:1px 10px 1px 6px}
+.shokuenXt svg{width:22px;height:22px}
+@keyframes shokuenPop{from{transform:scale(1.45)}to{transform:none}}
+.shokuenAsk{line-break:strict;flex:none;margin:0 0 8px;padding:7px 12px 6px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 rgba(10,18,54,.25)}
+.shokuenAsk[hidden]{display:none!important}
+.shokuenProb{margin:0;font-weight:700;font-size:16px;line-height:1.45;color:var(--sub);word-break:normal;text-wrap:pretty}
+.shokuenProb b{display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:7px;padding:0 6px;margin-right:6px;line-height:1.35;font-weight:900}
+.shokuenQ{margin:2px 0 0;font-weight:900;font-size:20px;line-height:1.38;word-break:normal;text-wrap:pretty}
+.shokuenAns{margin:4px 0 0;font-weight:900;font-size:18px;line-height:1.4}
+.shokuenAns[hidden]{display:none!important}
+.shokuenAns.shake{animation:shokuenShake .32s}
+.shokuenKv{display:inline-block;min-width:2.6em;margin:0 2px;text-align:center;color:var(--ink);font-size:20px;line-height:1.2;border-bottom:2px solid currentColor}
+.shokuenKc{margin-left:10px;font:inherit;font-size:16px;font-weight:900;color:var(--sub);background:transparent;border:2px solid currentColor;border-radius:10px;padding:0 10px;line-height:1.35;vertical-align:middle;cursor:pointer}
+.shokuenKc:disabled{opacity:.35;cursor:default}
+.shokuenMsg{margin:4px 0 0;font-weight:700;font-size:16px;line-height:1.45;min-height:2.9em;word-break:normal;text-wrap:pretty;color:var(--sub)}
+.shokuenMsg .ok{color:#12804d;font-weight:900}
+.shokuenMsg .no{color:var(--red);font-weight:900}
+.shokuenMsg .hint{color:#1d3cb4;font-weight:900}
+@keyframes shokuenShake{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.shokuenStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:#eef3ff}
+.shokuenStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.shokuenDock{display:flex;gap:8px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+.shokuenDock:empty::before{content:"";flex:1;min-height:58px}
+.shokuenB{flex:1;min-width:0;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1.2;padding:0 6px;transition:transform .08s;white-space:nowrap;touch-action:none}
+.shokuenB.go{background:#ffcf3f;color:#5a3a00;box-shadow:0 4px 0 #b37a00;font-weight:900;font-size:20px;flex:1.4}
+.shokuenB.tool{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900;flex:1.5}
+.shokuenB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
+.shokuenB.sm{flex:1;font-size:17px}
+.shokuenB:disabled{opacity:.45}
+.shokuenKp{flex:1;min-width:0;display:grid;grid-template-columns:84px repeat(5,minmax(0,1fr));gap:6px}
+.shokuenKp .shokuenB{min-height:46px;padding:0;border-radius:14px;flex:none}
+.shokuenKp .kpN{font-size:22px;font-weight:900}
+.shokuenKp .kpOk,.shokuenKp .kpH{font-size:17px}
+.shokuenPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
+.shokuenPanel[hidden]{display:none!important}
+.shokuenCard{line-break:strict;word-break:normal;position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:shokuenIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes shokuenIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.shokuenCard h3{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.35;color:var(--ink)}
+.shokuenCard h3 span{display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:16px;vertical-align:1px}
+.shokuenCard p{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55}
+.shokuenGoalP b{display:inline-block;background:#5fd39a;color:#0b3b22;border-radius:7px;padding:0 6px;margin-right:6px;line-height:1.35}
+.shokuenNoteP,.shokuenNote{color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
+.shokuenNote{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55}
+.shokuenStars{display:inline-flex;gap:1px;vertical-align:-3px}
+.shokuenStars svg{width:20px;height:20px}
+.shokuenTop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.shokuenRes{text-align:center}
+.shokuenRes h3{font-size:24px;color:var(--red);margin-bottom:2px}
+.shokuenRes .shokuenStars svg{width:30px;height:30px}
+.shokuenRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:16px}
+.shokuenRow span{white-space:nowrap}
+.shokuenNew,.shokuenOpen{display:inline-block;background:#ffe27a;color:#5a3a00;font-size:16px;font-weight:900;border-radius:8px;padding:1px 8px;margin:2px 0 4px}
+.shokuenOpen{display:block;background:#d8f5e6;color:#0b3b22;margin:8px 0 0}
+.shokuenMemo{text-align:left;background:var(--rule);border-radius:12px;padding:8px 10px;margin:0 0 6px}
+.shokuenMemo b{display:block;font-size:16px;font-weight:900;color:var(--red)}
+.shokuenMemo span{display:block;font-weight:700;font-size:16px;line-height:1.55}
+.shokuenTtl{margin:8px 0 0;font-weight:900;font-size:16px;line-height:1.45}
+.shokuenTtl b{display:block;color:var(--red);font-size:17px}
+.shokuenSh{position:fixed;inset:0;z-index:6;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
+.shokuenSh[hidden]{display:none!important}
+.shokuenShIn{line-break:strict;word-break:normal;background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.shokuenShIn h3{margin:0 0 10px;font-size:20px;font-weight:900}
+.shokuenSt{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:0 0 8px;border-radius:14px;background:var(--rule);color:var(--ink);padding:6px 12px;text-align:left;font-weight:900;font-size:16px;line-height:1.3}
+.shokuenSt.on{outline:3px solid var(--red);outline-offset:-3px}
+.shokuenSt:disabled{opacity:.55}
+.shokuenStN{flex:none;background:var(--btn);color:#fff;border-radius:10px;padding:2px 8px;font-size:16px}
+.shokuenStT{flex:1;min-width:0}
+.shokuenSt .shokuenStars svg{width:18px;height:18px}
+.shokuenLk{flex:none;width:22px;height:22px;color:var(--sub)}
+.shokuenLk svg{width:22px;height:22px}
+.shokuenShNote{margin:4px 0 10px;font-weight:900;font-size:16px;color:var(--sub)}
+.shokuenShIn .shokuenB.ghost{width:100%;border-color:var(--sub);color:var(--ink);flex:none}
+@media (prefers-color-scheme:dark){.shokuenStN{background:#fff;color:#101b4d}.shokuenMsg .ok{color:#7be3a8}.shokuenMsg .hint{color:#a9bcff}.shokuenOpen{background:#1f4d36;color:#d8f5e6}}
+@media (prefers-reduced-motion:reduce){.shokuenCard{animation:none}.shokuenAns.shake{animation:none}.shokuenStat .shokuenCb.pop,.shokuenXt.pop{animation:none}}
+@media (max-width:359px){.shokuenRes h3{font-size:21px}.shokuenRes .shokuenStars svg{width:26px;height:26px}.shokuenCard{padding:12px 12px 10px}.shokuenBar{gap:6px}.shokuenTitle{font-size:17px}.shokuenLv{padding:0 8px;gap:2px}.shokuenLv svg{width:12px;height:12px}.shokuenStat{gap:6px}.shokuenB{font-size:17px}.shokuenB.go{font-size:18px}.shokuenDock{gap:6px}.shokuenAsk{padding:6px 10px 5px}.shokuenQ{font-size:19px}.shokuenKp{grid-template-columns:76px repeat(5,minmax(0,1fr));gap:5px}.shokuenDock .shokuenB{padding:0 4px}.shokuenB.tool{flex:1.2}.shokuenB.sm{font-size:16px}}
+@media (max-height:620px){.shokuenDock{padding-top:8px}.shokuenAsk{margin-bottom:6px}.shokuenKp .shokuenB{min-height:42px}.shokuenMsg{min-height:1.45em}.shokuenRes h3{margin-bottom:0}.shokuenRes .shokuenStars svg{width:24px;height:24px}.shokuenRow{margin:2px 0 4px}.shokuenMemo{padding:6px 9px;margin-bottom:0}.shokuenNew{margin:0 0 2px}.shokuenTtl{margin-top:4px}.shokuenOpen{margin-top:4px}}
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -4217,6 +4366,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
         <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>あそぶ<span class="playNw">（段階クリア1つ）</span></span><input id="playYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="あそぶの段階クリア1つの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>計算と逆算（1日1回）</span><input id="calcYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算と逆算の1日1回の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>算数（1問）</span><input id="sansuYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="算数1問の金額（ハムコイン）"><span></span></div>
         <div class="acts"><button class="cancel" id="editCancel">やめる</button><button class="save" id="editSave">保存する</button></div>
       </div>
       <p class="sec">きろく</p>
@@ -4269,6 +4419,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     <button class="icon" id="quit" aria-label="もどる">×</button>
     <div class="meter"><i id="meterFill"></i></div>
     <span class="pos" id="pos">1 / 10</span>
+    <span class="sqWal" id="sqWal" hidden></span>
   </div>
   <div class="stage">
     <div class="wrap">
@@ -4287,7 +4438,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
     <button class="btn main" id="okBtn"><span class="maru"></span>正解</button>
   </div>
   <div class="dock" id="dockChoice" hidden><div class="choices" id="choices"></div></div>
-  <div class="dock" id="dockNext" hidden><button class="btn main" id="nextBtn">つぎへ</button></div>
+  <div class="dock" id="dockNext" hidden><button class="btn ghost" id="sqStop" hidden>ここでやめる</button><button class="btn main" id="nextBtn">つぎへ</button></div>
   <div class="dock" id="pMemoDock" hidden></div>
 </section>
 
@@ -7354,7 +7505,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const decks = visDecks();
     let h = todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
     if (ready() && cardYen > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>' + (cardToday() ? '<i class="ym">（きょう' + ym(cardToday()) + '）</i>' : '') + '</p>';
-    const w = weakAll().length;
+    const w = weakMix().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
     if (w) h += '<button class="btn main wide" id="weakAllBtn">苦手だけ（' + w + '枚' + (addN ? '＋おさらい' + addN + '枚' : '') + '）</button>';
     let lastGroup = '';
@@ -7377,12 +7528,12 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     lastDeck = id;
     const list = deckCards(d);
     const size = list.length <= 12 ? list.length : 10;
-    const picked = shuffle(list.slice()).sort((a, b) => score(a) - score(b)).slice(0, size);
+    const picked = shuffle(list.slice()).sort((a, b) => sqLater(a) - sqLater(b) || score(a) - score(b)).slice(0, size);   // きょうの算数（sq）：その日に解いた段のカードはうしろへ
     startSession({ kind: 'deck', cards: shuffle(picked) });
   };
   const startWeak = () => {
     lastDeck = '*weak';
-    let list = shuffle(weakAll()).slice(0, 10);
+    let list = shuffle(weakMix()).slice(0, 10);
     if (!list.length) { leavePlay(); return; }
     if (list.length < CARD_MIN) {
       const have = new Set(list.map(c => c.id)), p = todayPool();
@@ -7547,6 +7698,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const sizeOf = t => { const s = String(t || ''); const n = s.length; return n <= 12 && !s.includes('\n') ? 'L' : n <= 44 ? 'M' : 'S'; };
   const startSession = o => {
     sess = { kind: o.kind, q: o.cards.slice(), i: 0, on: false, seen: false, answered: false, missed: [], rep: {}, total: o.cards.length, ok: 0 };
+    sqInit(o);   // きょうの算数（sq）：段で解く算数だけの回は、1問ずつ完結
     show('play');
     renderCard();
   };
@@ -7606,6 +7758,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     setFlip(false);
     say(c.choices ? 'えらんでタップ' : (sess.kind === 'redo' ? (sa ? 'メモか紙に書いてから、めくってね' : '紙に書いてから、めくってね') : '考えてから、カードをタップ'), 'norm');
     if (sess.nst && sess.nst.phase === 'guided') say('下のボタンから、ひとつずつ解こう', 'norm');
+    sqAuto(c);   // きょうの算数（sq）：いっしょに解こうを、すぐ開く
   };
   const flip = on => {
     const c = curCard();
@@ -7619,12 +7772,14 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     try { if (window.NekoBag) window.NekoBag.ans({ ok, fix: !!ok && sess.missed.includes(c.id), where: 'card', s: sess }); } catch (e) {}   // 推しねこバッグ：ふつうの正解か、見直して直せたか
     if (sess.kind === 'deck') {
       const prev = rec[c.id];
-      if (ok) { if (!sess.missed.includes(c.id)) rec[c.id] = { r: 'ok', s: prev && prev.r === 'ok' ? prev.s + 1 : 1, t: Date.now() }; }
-      else rec[c.id] = { r: 'miss', s: 0, t: Date.now() };
+      if (ok) { if (!sess.missed.includes(c.id)) rec[c.id] = sqKeep({ r: 'ok', s: prev && prev.r === 'ok' ? prev.s + 1 : 1, t: Date.now() }, prev); }
+      else rec[c.id] = sqKeep({ r: 'miss', s: 0, t: Date.now() }, prev);
       // 回転体（hktJs）：その日に「回して一歩ずつ」で練習したカードは、その日のうちは記録を前のままにする（練習のすぐあとの答えを自力の記録に数えない）
       if (hktHeld(c)) { if (prev) rec[c.id] = prev; else delete rec[c.id]; }
       persist();
     }
+    // きょうの算数（sq）：1問ずつの回は、音・ねこ・もう一度出すを sqDone が受けもつ（ヒントありで最後まで行った問題は、同じ回にもう一度出さない）
+    if (sess.sq && sess.nst) { if (ok) { if (!sess.missed.includes(c.id)) sess.ok++; } else if (!sess.missed.includes(c.id)) sess.missed.push(c.id); return; }
     if (ok) {
       if (!sess.missed.includes(c.id)) sess.ok++;
       snd('ok'); meow(1); catBurst(12);
@@ -7637,7 +7792,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       say('だいじょうぶ、あとでもう一回出るよ', 'think', true);
     }
   };
-  const advance = () => { sess.i++; sess.on = false; if (sess.i >= sess.q.length) finish(); else renderCard(); };
+  const advance = () => { if (sess && sess.sq) { sqNext(); return; } sess.i++; sess.on = false; if (sess.i >= sess.q.length) finish(); else renderCard(); };
   const judge = ok => { if (!sess || !sess.seen) return; record(ok); advance(); };
   /* NST-START 段階カード（nst-v2）。カードに steps があるときは、補助輪の共通部品（NekoHojo 第3版）で1段ずつ解く */
   const nstHas = c => !!(c && Array.isArray(c.steps) && c.steps.length);
@@ -7659,7 +7814,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       id: c.id, ref: c.tag || '', goal, given, q: String(c.front || ''), start: 'ひとつずつ考えよう',
       steps: c.steps.map((x, i) => {
         const [ch, ai] = mixChoices({ choices: x.choices, answer_index: x.answer_index, a: '' });
-        return { id: 's' + (i + 1), kind: 'pick', q: String(x.q), choices: ch.map(String), ok: ai, wrong: x.miss && typeof x.miss === 'object' ? x.miss : {}, h: String(x.hint || ''), note: String(x.got || '') };
+        return { id: 's' + (i + 1), kind: 'pick', q: String(x.q), choices: ch.map(String), ok: ai, wrong: sqWrong(x, ch), h: String(x.hint || ''), note: String(x.got || '') };
       }),
       fin: { title: 'こたえ　' + c.back, lines: c.why ? [String(c.why)] : [] },
       blank: { q, ask: { kind: 'pick', choices: c.choices.map(t => String(t).replace(/^[アイウエオカ][．.、。:：\s]+/, '')), ok: c.ai }, help },
@@ -7705,12 +7860,22 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       // 自分でやってみる・答えたあと（blank）は、共通部品の一行と「ここまでの式」が持つので、一覧は出さない（同じ行が2回出るため）
       const done = ctx.mode === 'blank' ? [] : it.steps.slice(0, Math.max(0, k - 1)).map(s => s.note).filter(Boolean);
       if (done.length) h += '<ol class="hsan-st-done">' + done.map(t => '<li>' + ctx.esc(t) + '</li>').join('') + '</ol>';
-      return h ? '<div class="hsan-st">' + h + '</div>' : '';
+      const pop = sqPopAt(ctx, k);   // きょうの算数（sq）：段に正しく答えたら、短い音と、図の新しい所をぱっと
+      return h ? '<div class="hsan-st' + (pop ? ' hsan-pop' : '') + '">' + h + '</div>' : '';
+    },
+    // きょうの算数（sq）：いっしょに解こうの最後の段に正解したとき（共通部品が「解けた！」を出す前に呼ぶ）。ここでﾊﾑｺｲﾝを入れる。
+    // 表・線分図のあるカードは、終わりの画面も図のまま（道のりは出さない）。図のないカードは、わかったことを「道のり」に並べる
+    cheer(ctx) {
+      const it = ctx.item; if (!it) return null;
+      if (ctx.mode === 'guided' && ctx.fin) sqReach(it.id);
+      const rows = it.board ? [] : (Array.isArray(it.steps) ? it.steps : []).map(s => s.note).filter(Boolean).map(t => ctx.esc(t));
+      return rows.length ? { path: { rows } } : {};
     }
   });
   const nstSetup = c => {
     const on = nstHas(c) && !!nstH() && !(sess && sess.nstOff === c.id);
-    if (sess) sess.nst = on ? { phase: nstSelf(c) ? 'self' : 'guided', miss: false, tried: false } : null;
+    // 決めごと2：段のあるカードは、いつも「ひとつずつ」から（まっさらの4択だけにはしない）。was：出したときに苦手だったか（苦手をたおした）
+    if (sess) sess.nst = on ? { phase: 'guided', miss: false, tried: false, was: !!(rec[c.id] && rec[c.id].r === 'miss') } : null;
     $('nstBox').hidden = !on;
     $('nstBox').innerHTML = '';
   };
@@ -7727,6 +7892,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const nstFinish = (c, ok) => {
     sess.answered = true;
     record(ok);
+    if (sess.sq) { sqDone(c, ok); return; }   // きょうの算数（sq）：1問ずつ完結
     setTimeout(() => { if (sess && sess.answered && curCard() === c) { snd('flip'); setFlip(true); } }, ok ? 450 : 700);
     docks('dockChoice');
     setTimeout(() => { if (sess && sess.answered && curCard() === c) docks('dockNext'); }, 300);
@@ -7736,7 +7902,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     st.tried = true;
     // 誤答・ヒント・お手本・少し助けてを使ったら、その時点で苦手に入れる（とちゅうで閉じても残る）
     if (mode === 'help' || r.help || r.wrong || r.hint || r.model) {
-      if (!st.miss) { st.miss = true; if (sess.kind === 'deck') { rec[c.id] = { r: 'miss', s: 0, t: Date.now() }; persist(); } }
+      if (!st.miss) { st.miss = true; if (sess.kind === 'deck') { rec[c.id] = sqKeep({ r: 'miss', s: 0, t: Date.now() }, rec[c.id]); persist(); } }
     }
     if (mode === 'help' || r.done) { nstFinish(c, !st.miss && !!r.done); return; }
     nstAfter(c);
@@ -7747,12 +7913,304 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const nstOpen = (c, mode) => {
     const H = nstH(), st = sess && sess.nst; if (!H || !st || sess.answered) return;
     let opened = false;
-    try { opened = H.open({ items: [nstItem(c)], plug: 'sansu-steps', from: 'card', record: true, mode, foot: NST_FOOT, onClose: r => nstClosed(c, mode, r || {}) }); } catch (e) { opened = false; }
+    try { opened = H.open({ items: [nstItem(c)], plug: 'sansu-steps', from: 'card', record: true, mode, foot: sess.sq ? sqFoot(c) : NST_FOOT, onClose: r => nstClosed(c, mode, r || {}) }); } catch (e) { opened = false; }
     // 共通部品が開けなかったときは、このカードをふつうの4択にもどす
     if (!opened) { sess.nstOff = c.id; renderCard(); }
   };
   $('choices').addEventListener('click', e => { if (!e.target.closest('.nst-go')) return; const c = sess && curCard(); if (c && sess.nst) nstOpen(c, 'guided'); });
   $('nstBox').addEventListener('click', e => { if (!e.target.closest('.nst-help')) return; e.stopPropagation(); const c = sess && curCard(); if (c && sess.nst) nstOpen(c, 'help'); });
+  /* SQ-START きょうの算数（sq-v1、2026-12-13）。段で解く算数のカード（steps のあるカード）は、1問ずつ完結させる。
+     ご家庭「算数の問題をあまりアプリでしてくれない」「算数でドーパミン出して欲しい」。統合役の追記3・追記4の第1便。
+     - きょうのメニューのいちばん上に「きょうの算数」。1問目＝解けそう・2問目＝前にまちがえた・3問目＝少し挑戦（sqPick の1か所で選ぶ）。
+     - 1問ごとに完結：最後まで進んだら「ここでやめる／つぎの問題」。3問のあとも「もう1問」（上限なし）。束から始めても同じ。
+     - ﾊﾑｺｲﾝは1問ごと（sansuYen、はじめは10）。ヒントを使っても最後まで考えたら入る。同じカードはその日1回（台帳の k:'sansu'・ref：カードのid・同じ日）。
+       払うのは、いっしょに解こうの最後の段に正解した時点（共通部品が cheer を呼んだとき）。画面を閉じる前にアプリを閉じても入る。
+     - 記録（rec）は今の決まりのまま（助けなしで最後まで＝ok、ほかは miss）。1文字の欄 j を足す：'j'＝自力・'h'＝ヒントあり（まちがえた・ヒント・お手本を使って最後まで）。
+     - 日ごとの数は今の「おうちの人に送る記録」（tangocho-log-v1）の日の項目に足す：sq＝最後まで進んだ問題・sqj＝自力・sqh＝ヒントあり・sqx＝苦手をたおした・
+       sqt＝きょうの算数から進んだ問題・sqc＝その日に最後まで進んだカードのid（図鑑のねこを、その日1回にする）。
+     - 算数ねこ図鑑：1問（その日はじめてのカード）ごとに、本物の猫の写真（cats/photos.json、PH）が1まい来る。まだ来ていないねこから先に。数はカードの記録（tangocho-sansu-v1）の nz。
+     - 新しい保存のキー・通信は足さない。教科のまざるセット（きょうのカード・苦手だけ）からは、段の算数を外す（共通部品があるときだけ）。 */
+  const SQ_SLOTS = ['easy', 'miss', 'hard'];
+  const sqAvail = () => !!nstH();
+  const sqStepCard = c => nstHas(c) && sqAvail();
+  // 教科のまざるセット（きょうのカード・苦手だけ）に入れないカード
+  const sqMixOut = c => sqStepCard(c);
+  const weakMix = () => weakAll().filter(c => !sqMixOut(c));
+  const sqDay = () => logSt.d[dayKey(Date.now())] || {};
+  const sqDoneToday = () => { const a = sqDay().sqc; return new Set(Array.isArray(a) ? a : []); };
+  const sqPaidToday = id => { const k = dayKey(Date.now()); return ledger.some(x => x.k === 'sansu' && x.ref === id && dayKey(x.at) === k); };
+  // rec を書きかえるときに、足した欄（j）を持ちこす
+  const sqKeep = (o, prev) => { if (prev && typeof prev.j === 'string' && o && typeof o === 'object') o.j = prev.j; return o; };
+  // 段で解ける算数のカードの一覧（束の順）。n＝段の数（やさしめ・挑戦を見る）
+  const sqPool = () => { if (!D) return []; const seen = new Set(), out = []; for (const d of visDecks()) for (const c of deckCards(d)) { if (!nstHas(c) || seen.has(c.id)) continue; seen.add(c.id); out.push({ c, d, r: rec[c.id], n: c.steps.length }); } return out; };
+  /* SQPICK-START きょうの算数の問題を選ぶ（ここ1か所。あとで型で選び直すときは、この関数を置きかえる）
+     slots：'easy'（解けそう：○のカードのやさしめ）・'miss'（前にまちがえた）・'hard'（少し挑戦：まだのカードの段の多いもの）・'any'（もう1問）。
+     その日に最後まで進んだカードは、ほかにあれば出さない。avoid は、この回に出したカードのid */
+  const sqPick = (slots, avoid) => {
+    const now = Date.now(), done = sqDoneToday(), all = sqPool().filter(x => !(avoid && avoid.has(x.c.id)));
+    const left = all.filter(x => !done.has(x.c.id)), P = left.length ? left : all, used = new Set(), out = [];
+    // 並べたあと、前のほうの3分の1（3つ以上）から1つ。同じカードばかりにならないように
+    const take = (arr, cmp) => {
+      let a = shuffle(arr.filter(x => !used.has(x.c.id)));
+      if (!a.length) return false;
+      if (cmp) { a.sort(cmp); a = a.slice(0, Math.max(3, Math.ceil(a.length / 3))); }
+      const x = pick(a); used.add(x.c.id); out.push(x.c); return true;
+    };
+    const easy = (a, b) => a.n - b.n, hard = (a, b) => b.n - a.n, old = (a, b) => (a.r.t || 0) - (b.r.t || 0);
+    const ok = x => x.r && x.r.r === 'ok', ng = x => x.r && x.r.r === 'miss', fresh = x => !x.r;
+    for (const s of slots) {
+      if (s === 'easy') take(P.filter(x => ok(x) && isDue(x.r, now)), easy) || take(P.filter(ok), easy) || take(P.filter(fresh), easy) || take(P, easy);
+      else if (s === 'miss') take(P.filter(ng), old) || take(P.filter(x => ok(x) && isDue(x.r, now))) || take(P.filter(fresh)) || take(P);
+      else if (s === 'hard') take(P.filter(fresh), hard) || take(P.filter(x => ok(x) && (x.r.s || 0) < 3), hard) || take(P, hard);
+      else take(P.filter(ng), old) || take(P.filter(fresh)) || take(P.filter(x => ok(x) && isDue(x.r, now))) || take(P);
+    }
+    return out;
+  };
+  /* SQPICK-END */
+  const startSansu = () => {
+    if (!sqAvail()) return;
+    const base = Math.min(3, +sqDay().sqt || 0);
+    const cards = sqPick(base < 3 ? SQ_SLOTS.slice(base) : ['any'], new Set());
+    if (!cards.length) { leavePlay(); return; }
+    if (!ui.mute) ac();
+    lastDeck = '*sansu';
+    startSession({ kind: 'deck', cards });
+  };
+  // 束の「もう1問」：この回に出していないカードから。その日に最後まで進んでいないものを先に
+  const sqExtra = () => {
+    const S = sess.sq, have = new Set(sess.q.map(c => c.id));
+    if (S.from === '*sansu') return sqPick(['any'], have)[0] || null;
+    const d = visDecks().find(x => x.id === S.from); if (!d) return null;
+    const done = sqDoneToday(), a = shuffle(deckCards(d).filter(c => nstHas(c) && !have.has(c.id)));
+    a.sort((p, q) => (done.has(p.id) ? 1 : 0) - (done.has(q.id) ? 1 : 0) || score(p) - score(q));
+    return a[0] || null;
+  };
+  // 束から始めるとき：その日に最後まで進んだカードを、うしろへ（段のないカードは 0）
+  const sqLater = c => (nstHas(c) && sqDoneToday().has(c.id) ? 1 : 0);
+  // startSession が呼ぶ。段で解く算数のカードだけの回なら、1問ずつの形にする
+  const sqInit = o => {
+    const on = o.kind === 'deck' && sqAvail() && o.cards.length > 0 && o.cards.every(nstHas);
+    sess.sq = on ? { from: lastDeck, base: lastDeck === '*sansu' ? +sqDay().sqt || 0 : 0, n: 0, j: 0, h: 0, x: 0, yen: 0, combo: 0, best: 0, stamp: 0, clear: false, cleared: false, reached: {}, last: null, cats: [] } : null;
+    $('sqStop').hidden = true; $('nextBtn').textContent = 'つぎへ';
+    $('sqWal').hidden = true; $('sqWal').innerHTML = '';
+  };
+  // 上の帯：何問目か・この回のﾊﾑｺｲﾝ
+  const sqBar = () => {
+    const S = sess && sess.sq; if (!S) return;
+    const i = sess.i, at = S.base + i;
+    if (S.from === '*sansu') $('pos').textContent = at < 3 ? (at + 1) + '／3' : (at + 1) + '問目';
+    else $('pos').textContent = i < sess.total ? (i + 1) + '／' + sess.total : (i + 1) + '問目';
+    $('meterFill').style.width = Math.min(100, (S.from === '*sansu' ? (S.base + S.n) / 3 : S.n / Math.max(1, sess.total)) * 100) + '%';
+    $('sqWal').hidden = !(S.yen > 0); $('sqWal').innerHTML = S.yen > 0 ? '+' + ym(S.yen) : '';
+  };
+  // カードを描いたあと（renderCard のおわり）：1問ずつの回は、いっしょに解こうをすぐ開く（押したタップの中で開く）
+  const sqAuto = c => {
+    if (!sess || !sess.sq) return;
+    sqBar();
+    const st = sess.nst;
+    if (st && st.phase === 'guided' && !st.tried && !st.auto && !sess.answered && curCard() === c) { st.auto = true; nstOpen(c, 'guided'); }
+  };
+  // 共通部品の下の一言（1問ずつの回）
+  const sqFoot = c => {
+    const y = sansuYen > 0 && ready() && !sqPaidToday(c.id) ? sansuYen : 0;
+    return { guided: (y ? '最後まで考えたら+' + yen(y) + 'ﾊﾑｺｲﾝ。' : '') + 'まちがえても、ヒントを使っても、だいじょうぶ。',
+      fin: y ? '+' + yen(y) + 'ﾊﾑｺｲﾝ、おさいふに入れたよ。' : '' };
+  };
+  // まちがえたときの一言：「おしい！」で始める（責めない）。選択肢ごとの一言がないときはヒントを出す
+  const sqWrong = (x, ch) => {
+    const m = x.miss && typeof x.miss === 'object' ? x.miss : {}, ans = String(x.choices[x.answer_index]), out = {};
+    for (const t of ch.map(String)) if (t !== ans) out[t] = 'おしい！' + String(m[t] || x.hint || 'もう一度考えてみよう。').replace(/^おしい！/, '');
+    return out;
+  };
+  // 段に正しく答えたとき：短い音と、図の新しい所をぱっと出す（board が呼ぶ。同じ段の描きなおし・1つもどるでは鳴らさない）
+  const sqPopAt = (ctx, k) => {
+    if (ctx.mode !== 'guided' || ctx.fin || ctx.view === 'bare') return false;
+    const S = ctx.state; if (!S || typeof S !== 'object') return false;
+    const up = typeof S.sqN === 'number' && k > S.sqN;
+    S.sqN = k;
+    if (up) snd('sqStep');
+    return up;
+  };
+  // 最後の段に正解した（共通部品の cheer から、または閉じたときの控え）：払う・数える・肉球・図鑑のねこ
+  const sqReach = id => {
+    const S = sess && sess.sq, c = S && curCard(); if (!c || c.id !== id || S.reached[id]) return;
+    S.reached[id] = 1;
+    const k = dayKey(Date.now()), first = !sqDoneToday().has(id);
+    let got = 0;
+    if (sansuYen > 0 && ready() && !sqPaidToday(id)) {
+      const name = S.from === '*sansu' ? 'きょうの算数' : '算数　' + String(c.tag || '').split('　')[0];
+      const entry = { id: newId(), name: name.slice(0, 40), yen: sansuYen, at: Date.now(), paidAt: null, k: 'sansu', ref: String(id) };
+      got = commit(prices, [entry].concat(ledger)) ? entry.yen : null;
+    }
+    logDay(l => {
+      l.sq = (+l.sq || 0) + 1;
+      if (first) l.sqc = (Array.isArray(l.sqc) ? l.sqc : []).concat(String(id)).slice(-300);
+      if (S.from === '*sansu') l.sqt = (+l.sqt || 0) + 1;
+    });
+    if (S.from === '*sansu' && +((logSt.d[k] || {}).sqt) === 3) S.clear = true;
+    if (!S.stamp) { S.stamp = 1; addStamp(); }   // 算数だけの日も、肉球（つづけている日）に入る
+    S.n++; if (got) S.yen += got;
+    const cat = first ? sqCatDraw() : null; if (cat) S.cats.push(cat);
+    S.last = { id, got, cat };
+  };
+  // 閉じて、最後まで進んでいた（nstFinish から）。ok＝助けなし
+  const sqDone = (c, ok) => {
+    const S = sess.sq;
+    sqReach(c.id);   // cheer のない部品の版のときは、ここで払う
+    const L = S.last && S.last.id === c.id ? S.last : { got: 0, cat: null };
+    const kill = !!(ok && sess.nst && sess.nst.was);
+    if (rec[c.id]) { rec[c.id].j = ok ? 'j' : 'h'; persist(); }
+    logDay(l => { if (ok) l.sqj = (+l.sqj || 0) + 1; else l.sqh = (+l.sqh || 0) + 1; if (kill) l.sqx = (+l.sqx || 0) + 1; });
+    if (ok) S.j++; else S.h++; if (kill) S.x++;
+    S.combo = ok ? S.combo + 1 : 0; S.best = Math.max(S.best, S.combo);
+    const clear = S.clear && !S.cleared; if (clear) S.cleared = true;
+    sqBag();
+    sqBar();
+    $('sqStop').hidden = false;
+    $('nextBtn').textContent = sess.i + 1 < sess.q.length ? 'つぎの問題' : 'もう1問';
+    docks('dockNext');
+    setTimeout(() => { if (sess && sess.answered && curCard() === c) { snd('flip'); setFlip(true); } }, 380);
+    const w = kill ? '苦手をたおした！' : clear ? '3問クリア！' : ok ? (S.combo >= 2 ? S.combo + '問つづけて自力！' : pick(['自力で解けた！', 'すごいにゃ！', 'かんぺき！'])) : pick(['最後まで考えたね！', 'よくがんばったね！', 'できたね！']);
+    say(w, ok ? pick(['happy', 'love', 'wink']) : 'happy', true, Math.floor(Math.random() * COATS.length));
+    sqFx({ ok, kill, clear, got: L.got, cat: L.cat, combo: S.combo });
+  };
+  // ここでやめる・×（1問でも進んでいたら）：この回のまとめ
+  const sqFinish = () => {
+    const S = sess.sq;
+    if (!S.n) { leavePlay(); return; }
+    $('meterFill').style.width = '100%';
+    $('stampsDone').innerHTML = stampsHTML();
+    $('calcPay').hidden = true;
+    $('catVidBtn').hidden = !cats.length;
+    $('doneTitle').textContent = (S.from === '*sansu' ? 'きょうの算数　' : '算数　') + S.n + '問できた';
+    $('rewardBox').hidden = !(S.yen > 0);
+    $('rewardYen').innerHTML = S.yen > 0 ? '+' + ym(S.yen) : 'できた！';
+    $('rewardNote').textContent = '1問ごとに、おこづかいに入れたよ';
+    $('tallyBox').hidden = true;
+    const zk = sqZk(), st = sqStreak();
+    $('missList').innerHTML = '<li class="sqSum"><b>自力でできた</b>' + S.j + '問</li><li class="sqSum"><b>ヒントありで最後まで</b>' + S.h + '問</li>' +
+      (S.x ? '<li class="sqSum"><b>苦手をたおした</b>' + S.x + '問</li>' : '') + (S.best >= 2 ? '<li class="sqSum"><b>つづけて自力</b>' + S.best + '問</li>' : '') +
+      (st >= 2 ? '<li class="sqSum"><b>算数をつづけている</b>' + st + '日</li>' : '') +
+      (zk.n ? '<li class="sqSum"><b>算数ねこ図鑑</b><span>' + zk.have + '／' + zk.n + 'ひき　<button type="button" class="link" data-sqzukan="1">見る</button></span></li>' : '');
+    $('againBtn').textContent = 'もう1問';
+    $('againBtn').dataset.next = '';
+    $('againWeak').hidden = true;
+    show('done');
+    setCat('doneCat', 'love', true, Math.floor(Math.random() * COATS.length));
+    snd('done'); meow(2);
+  };
+  // つぎの問題（つぎへのボタン）：ならんでいなければ1問足す。足せないときは、まとめへ
+  const sqNext = () => {
+    if (sess.i + 1 >= sess.q.length) { const c = sqExtra(); if (!c) { finish(); return; } sess.q.push(c); }
+    sess.i++; sess.on = false; renderCard();
+  };
+  // まとめの「もう1問」：きょうの算数はきょうの算数から。束は、その束から1問（この回に出していないもの・その日に解いていないものを先に）
+  const sqAgain = () => {
+    const S = sess && sess.sq; if (!S) return false;
+    if (S.from === '*sansu') { startSansu(); return true; }
+    const c = sqExtra();
+    if (!c) { startDeck(S.from); return true; }
+    if (!ui.mute) ac();
+    lastDeck = S.from;
+    startSession({ kind: 'deck', cards: [c] });
+    return true;
+  };
+  // 日ごとの連続（算数を最後まで1問でも進めた日が、きょう（なければきのう）から何日つづいているか）
+  const sqStreak = () => {
+    const has = t => { const l = logSt.d[dayKey(t)]; return !!(l && +l.sq > 0); };
+    let t = Date.now(); if (!has(t)) t -= 86400000;
+    let n = 0; while (has(t) && n < 60) { n++; t -= 86400000; }
+    return n;
+  };
+  /* ---------- 算数ねこ図鑑（本物の猫の写真 PH。数はカードの記録 tangocho-sansu-v1 の nz） ---------- */
+  const sqZkKey = u => { const m = /([0-9a-f]{12})\.jpg$/.exec(String(u)); return m ? m[1] : String(u).slice(-40); };
+  const sqZkMap = () => { if (!saved.nz || typeof saved.nz !== 'object' || Array.isArray(saved.nz)) saved.nz = {}; return saved.nz; };
+  const sqZk = () => { const m = sqZkMap(), ks = PH.map(sqZkKey); return { n: ks.length, have: ks.filter(k => m[k] > 0).length }; };
+  const sqCatDraw = () => {
+    if (!PH.length) return null;
+    const m = sqZkMap(), list = PH.map(u => ({ u, k: sqZkKey(u) })), fresh = list.filter(x => !(m[x.k] > 0));
+    const x = pick(fresh.length ? fresh : list), isNew = !(m[x.k] > 0);
+    m[x.k] = Math.min(999, (m[x.k] | 0) + 1);
+    persist();
+    return { src: x.u, isNew, cnt: m[x.k], have: list.filter(y => m[y.k] > 0).length, n: list.length };
+  };
+  const sqZkOpen = () => {
+    const m = sqZkMap(), z = sqZk();
+    openSheet('<h3>算数ねこ図鑑　' + z.have + '／' + z.n + 'ひき</h3><p class="repnote">算数を1問、最後まで解くたびに、ねこが1ぴき来るよ。だれが来るかはお楽しみ。</p><div class="sqZk">' +
+      PH.map(u => { const c = m[sqZkKey(u)] | 0; return c ? '<span class="sqZkC"><img src="' + esc(u) + '" alt="" draggable="false">' + (c > 1 ? '<b>×' + c + '</b>' : '') + '</span>' : '<span class="sqZkC sqZkN" aria-label="まだ">？</span>'; }).join('') +
+      '</div><div class="row"><button class="btn ghost" data-close="1">とじる</button></div>');
+  };
+  /* ---------- 推しねこバッグ：算数の「3問クリア」「苦手をたおした」をバッジにできる（バッグの addGame の口。記録は日ごとの数から読むだけ） ---------- */
+  let sqBagOn = false;
+  const sqBagItems = () => {
+    const out = [], md = k => { const p = String(k).split('-'); return p.length === 3 ? p[1] + '/' + p[2] : k; };
+    const ks = Object.keys(logSt.d || {}).sort((a, b) => { const x = a.split('-').map(Number), y = b.split('-').map(Number); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+    for (const k of ks) {
+      const l = logSt.d[k] || {};
+      if (+l.sqt >= 3) out.push({ id: 'c' + k, name: '3問クリア　' + md(k) });
+      for (let i = 0; i < Math.min(20, +l.sqx || 0); i++) out.push({ id: 'k' + k + '-' + i, name: '苦手をたおした　' + md(k) + (i ? '（' + (i + 1) + '）' : '') });
+    }
+    return out.slice(-300);
+  };
+  const sqBag = () => { if (sqBagOn) return; try { const B = window.NekoBag; if (B && typeof B.addGame === 'function') { sqBagOn = true; B.addGame({ id: 'sansu', title: '算数のごほうび', got: sqBagItems }); } } catch (e) {} };
+  setTimeout(sqBag, 0); setTimeout(sqBag, 2000);
+  /* ---------- 数（どこまでやった？・おうちの人に送るが読む） ---------- */
+  const sqStats = () => {
+    const t = sqDay(), all = { n: 0, j: 0, h: 0, x: 0 };
+    for (const l of Object.values(logSt.d || {})) if (l && typeof l === 'object') { all.n += +l.sq || 0; all.j += +l.sqj || 0; all.h += +l.sqh || 0; all.x += +l.sqx || 0; }
+    return { on: sqAvail() && sqPool().length > 0, today: { n: +t.sq || 0, j: +t.sqj || 0, h: +t.sqh || 0, x: +t.sqx || 0, t3: +t.sqt || 0 }, all, streak: sqStreak(), zk: sqZk(), yen: sansuYen > 0 && ready() ? sansuYen : 0 };
+  };
+  const sqRepLine = lg => {
+    const k = dayKey(Date.now()), y = ledger.filter(x => x.k === 'sansu' && dayKey(x.at) === k).reduce((a, x) => a + (Number(x.yen) || 0), 0);
+    return '■算数（ひとつずつ）：' + (+lg.sq ? lg.sq + '問（自力' + (+lg.sqj || 0) + '・ヒントあり' + (+lg.sqh || 0) + '）' + (+lg.sqx ? '・苦手をたおした' + lg.sqx + '問' : '') + (+lg.sqt >= 3 ? '・きょうの算数3問クリア' : '') + (y ? '　+' + yen(y) + 'ﾊﾑｺｲﾝ' : '') : 'なし');
+  };
+  /* ---------- きょうのメニューのいちばん上 ---------- */
+  const sqMenuH = () => {
+    if (!sqAvail() || !sqPool().length) return '';
+    const t = sqDay(), d3 = Math.min(3, +t.sqt || 0), n = +t.sq || 0, y = sansuYen > 0 && ready() ? '1問ごとに+' + yen(sansuYen) + 'ﾊﾑｺｲﾝ' : '';
+    const title = '<span>きょうの算数　</span><span>' + (d3 >= 3 ? 'もう1問' : d3 ? 'のこり' + (3 - d3) + '問' : '3問') + '</span>';
+    const sub = d3 >= 3 ? 'きょうは3問クリア！　つづけたいときは、もう1問' : (d3 ? 'あと' + (3 - d3) + '問で3問クリア。' : '考え方を1つずつ答えて解くよ。') + (y ? '<i>' + y + '。</i>' : '') + '1問でやめてもいいよ';
+    const st = sqStreak(), zk = sqZk();
+    return '<button class="menu sqm' + (d3 >= 3 ? ' did' : '') + '" id="mSansu"><span><b>' + title + '</b><small>' + sub + '</small></span><span class="ck">' + (n ? '○' + n + '問' : '') + '</span></button>' +
+      '<p class="sqLine">' + (st >= 2 ? '<span>' + PAW + '算数' + st + '日つづけてるよ</span>' : '<span></span>') + (zk.n ? '<button type="button" class="sqZkB" data-sqzukan="1">算数ねこ図鑑　' + zk.have + '／' + zk.n + '</button>' : '') + '</p>';
+  };
+  /* ---------- 気持ちよさ（2秒まで。ボタンはすぐ押せる。音は「音を消す」に、動きは端末の「視差効果を減らす」に従う） ---------- */
+  try { SOUNDS.sqStep = [[1568, 0, .07, 'sine', .11], [2093, .05, .1, 'sine', .07]]; SOUNDS.sqBig = [[784, 0, .12, 'triangle', .15], [1046.5, .1, .12, 'triangle', .15], [1318.5, .2, .12, 'triangle', .15], [1568, .3, .14, 'triangle', .15], [2093, .42, .5, 'triangle', .14]]; } catch (e) {}
+  const sqLayer = (cls, html, ms) => { const el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true'); el.innerHTML = html; document.body.appendChild(el); setTimeout(() => el.remove(), ms); return el; };
+  const sqConf = n => { const cols = ['#ffcf3f', '#ff8fa8', '#7cc0ff', '#9be38f', '#ffffff', '#c9a7ff']; return '<span class="sqConf">' + Array.from({ length: n }, (_, i) => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + cols[i % cols.length] + ';--d:' + (0.9 + Math.random() * 0.5).toFixed(2) + 's;--dl:' + (Math.random() * 0.2).toFixed(2) + 's;--r:' + Math.round(Math.random() * 720 - 360) + 'deg"></i>').join('') + '</span>'; };
+  const sqFx = o => {
+    const calm = reduced();
+    // ﾊﾑｺｲﾝがおさいふ（上の帯の +○ﾊﾑｺｲﾝ）へ飛んでいく
+    if (o.got > 0) {
+      const w = $('sqWal'), card = $('card'), r = card.getBoundingClientRect(), t = w.getBoundingClientRect();
+      if (!calm && t.width) {
+        const el = sqLayer('sqCoin', '+' + ym(o.got), 900);
+        el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.top + r.height * 0.42) + 'px';
+        el.style.setProperty('--tx', Math.round(t.left + t.width / 2 - (r.left + r.width / 2)) + 'px');
+        el.style.setProperty('--ty', Math.round(t.top + t.height / 2 - (r.top + r.height * 0.42)) + 'px');
+      }
+      snd('coin');
+      setTimeout(() => { w.classList.remove('sqBump'); void w.offsetWidth; w.classList.add('sqBump'); }, calm ? 0 : 720);
+    }
+    const big = o.kill || o.clear, cat = o.cat;
+    if (big) {
+      // 苦手をたおした・3問クリア：いつもより大きい演出（タップは下へ通す）
+      const src = cat ? cat.src : (PH.length ? pick(PH) : '');
+      sqLayer('sqBig' + (calm ? ' isCalm' : ''), (calm ? '' : sqConf(26)) + '<span class="sqBigIn">' + (src ? '<span class="sqBigCat"><img src="' + esc(src) + '" alt="" draggable="false"></span>' : '') +
+        (o.kill ? '<b>苦手をたおした！</b>' : '') + (o.clear ? '<b' + (o.kill ? ' class="sm"' : '') + '><span>きょうの算数　</span><span>3問クリア！</span></b>' : '') +
+        (cat ? '<small>' + (cat.isNew ? 'NEW！　' : '') + '算数ねこ図鑑　' + cat.have + '／' + cat.n + '</small>' : '') + '<small>推しねこバッグで、バッジにできるよ</small></span>', 1900);
+      setTimeout(() => { snd('sqBig'); meow(2); }, o.got > 0 ? 260 : 0);
+    } else if (cat) {
+      // 図鑑のねこが1まい来る
+      sqLayer('sqCatIn' + (calm ? ' isCalm' : ''), '<img src="' + esc(cat.src) + '" alt="" draggable="false"><span><b>' + (cat.isNew ? 'NEW！' : '×' + cat.cnt) + '</b>算数ねこ図鑑　' + cat.have + '／' + cat.n + '</span>', 1800);
+      if (o.ok) setTimeout(() => meow(1), 300);
+    }
+    // つづけて自力（コンボ）
+    if (o.combo >= 2 && !big) sqLayer('sqCombo' + (calm ? ' isCalm' : ''), '<b>' + o.combo + '</b>問つづけて自力！', 1500);
+  };
+  $('sqStop').addEventListener('click', () => { if (sess && sess.sq) finish(); });
+  for (const id of ['pCards', 'done']) $(id).addEventListener('click', e => { if (e.target.closest('[data-sqzukan]')) { e.stopPropagation(); sqZkOpen(); } });
+  /* SQ-END */
   /* NST-END */
   // 回転体の体積（hktJs）：カードの下の「回して一歩ずつ考える」。データ（主データの kaiten）があるカードだけ出る（ないカードは今までどおり）。
   // 答える前に練習を進めたら、このカードをこの回のあとのほうにもう一度出す（カードの記録 rec は書かない）。答えたあとの練習は、なにも変えない。
@@ -7793,6 +8251,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
 
   let cats = [];
   const finish = () => {
+    if (sess && sess.sq) { sqFinish(); return; }   // きょうの算数（sq）：1問ずつの回のまとめ
     $('meterFill').style.width = '100%';
     addStamp();
     const missN = sess.missed.length;
@@ -7842,7 +8301,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       $('tallyBox').hidden = false;
       const byId = {}; for (const c of sess.q) byId[c.id] = c;
       $('missList').innerHTML = sess.missed.map(id => { const c = byId[id]; return '<li><b>' + esc(c.back) + '</b>' + esc(String(c.front).slice(0, 60)) + '</li>'; }).join('');
-      const w = weakAll().length;
+      const w = weakMix().length;
       $('againBtn').textContent = lastDeck === '*weak' && !w ? 'カードにもどる' : 'もう1セット';
       $('againBtn').dataset.next = '';
       $('againWeak').hidden = w === 0;
@@ -7856,7 +8315,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const again = () => {
     const nx = $('againBtn').dataset.next;
     if (sess && sess.kind === 'redo') { if (nx) openItem(nx); else { leavePlay(); } return; }
-    if (lastDeck === '*calc') startCalc(); else if (lastDeck === '*today') startToday(); else if (lastDeck === '*weak') startWeak(); else if (lastDeck) startDeck(lastDeck); else leavePlay();
+    if (sess && sess.sq && sqAgain()) return;   // きょうの算数（sq）：まとめの「もう1問」
+    if (lastDeck === '*calc') startCalc(); else if (lastDeck === '*sansu') startSansu(); else if (lastDeck === '*today') startToday(); else if (lastDeck === '*weak') startWeak(); else if (lastDeck) startDeck(lastDeck); else leavePlay();
   };
 
   /* CALC-ENGINE-START */
@@ -8210,7 +8670,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
   // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
-  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess });
+  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -8241,6 +8701,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     L.push('■計算と逆算：' + (st.cd ? st.cd.sets + '回（' + st.cd.n + '問中' + st.cd.ok + '問を1回で正解・' + fmtSec(st.cd.sec) + '）' : 'なし'));
     L.push('■カード：' + (st.lg.cards ? st.lg.cards + 'セット（正解' + (st.lg.ok || 0) + '・まちがえ' + (st.lg.miss || 0) + '）' : 'なし'));
     if (st.lg.cards && st.lg.decks) L.push('　' + Object.entries(st.lg.decks).map(([t, n]) => t + (n > 1 ? '×' + n : '')).join('、'));
+    if (sqAvail() && sqPool().length) L.push(sqRepLine(st.lg));   // きょうの算数（sq）：自力○・ヒントあり○
     if (st.redo.length) {
       const by = new Map(); for (const x of st.redo) { const n = examName(x.g); by.set(n, (by.get(n) || []).concat([x.it.label])); }
       L.push('■解き直し：' + st.redo.length + '問');
@@ -8251,7 +8712,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     L.push('■おさいふ（1ﾊﾑｺｲﾝ＝1円）：きょう+' + yen(st.yenDay) + 'ﾊﾑｺｲﾝ（いま' + yen(balance()) + 'ﾊﾑｺｲﾝ）');
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
     if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + 'ﾊﾑｺｲﾝ（' + x.memo + '）').join('、'));
-    const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && x.k !== 'calc' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
+    const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && x.k !== 'calc' && x.k !== 'sansu' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
     // あそぶ（k === 'play'）は宿題ではないので、「■あそぶ」の行に分ける。同じゲームの段階クリアは1つにまとめる（12/12）
     const hwW = hw.filter(x => x.k !== 'play'), hwP = hw.filter(x => x.k === 'play');
     if (hwW.length) L.push('■宿題：' + hwW.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + 'ﾊﾑｺｲﾝ）').join('、'));
@@ -8288,7 +8749,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     L.push('この1週間' + (logSt.since > now - 7 * 86400000 ? '（計算とカードの回数は' + dLabel(logSt.since) + 'から数えています）' : ''));
     for (let i = 6; i >= 0; i--) {
       const t = now - i * 86400000, x = dayStats(dayKey(t));
-      const it = [['計算', x.cd ? x.cd.sets : 0], ['カード', x.lg.cards || 0], ['解き直し', x.redo.length], ['自力', x.b2.length], ['過去問', x.kk.length]].filter(a => a[1] > 0);
+      const it = [['計算', x.cd ? x.cd.sets : 0], ['カード', x.lg.cards || 0], ['算数', x.lg.sq || 0], ['解き直し', x.redo.length], ['自力', x.b2.length], ['過去問', x.kk.length]].filter(a => a[1] > 0);
       L.push(dLabel(t) + '　' + (it.length ? it.map(a => a[0] + a[1]).join('・') : 'なし'));
     }
     return L.join('\n');
@@ -8310,7 +8771,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const deckW = d => { const s = [d.group, d.title, d.sub].join(' '); let w = 1; for (const [re, x] of PRIO) if (re.test(s)) w = Math.max(w, x); return w; };
   const todayPool = () => {
     const now = Date.now();
-    const all = visDecks().flatMap(d => { const w = deckW(d); return deckCards(d).map(c => ({ c, w, d: d.id, r: rec[c.id] })); });
+    const all = visDecks().flatMap(d => { const w = deckW(d); return deckCards(d).map(c => ({ c, w, d: d.id, r: rec[c.id] })); }).filter(x => !sqMixOut(x.c));   // きょうの算数（sq）：段で解く算数は「きょうの算数」へ
     return { all, miss: all.filter(x => x.r && x.r.r === 'miss'), due: all.filter(x => x.r && x.r.r === 'ok' && isDue(x.r, now)), fresh: all.filter(x => !x.r) };
   };
   const wTake = (arr, k, out, per, cap) => {
@@ -8340,6 +8801,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const todayMenuH = () => {
     const dl = daysLeft(), st = streakN(), dy = dailyNow(), p = todayPool();
     let h = '<div class="today"><p class="sec">きょうのメニュー' + (dl > 0 ? '<small>2月1日まで、<span style="white-space:nowrap">あと' + dl + '日</span></small>' : '') + '</p>';
+    h += sqMenuH();   // きょうの算数（sq）：いちばん上
     h += '<button class="menu' + (dy.calc ? ' did' : '') + '" id="mCalc"><span><b>計算と逆算　' + CALC_N + '問</b><small>入試で毎回出る形。長い式も2問。紙に書いてから答えを入れる</small></span><span class="ck">' + (dy.calc ? '○' + dy.calc + '回' : '') + (calcSt.bestL ? '<small>ベスト' + fmtSec(calcSt.bestL) + '</small>' : '') + '</span></button>';
     const parts = (p.miss.length ? ['苦手' + p.miss.length + '枚'] : []).concat(p.due.length ? ['そろそろ復習' + p.due.length + '枚'] : []);
     const sub = parts.length ? parts.join('と、') + 'から先に出るよ' : '入試によく出る単元から多めに出るよ';
@@ -8700,6 +9162,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // playPaid：{ 'ゲームのid:段階': 時刻 }。払った段階は＋の時刻、金額が0のときにクリアしていた段階は払わずに−の時刻（あとで金額をもどしても、その分は入らない）。'*'＝はじめて見た時刻
   let playYen = 10, playPaid = {};
   const PLAY_K = /^[a-z][a-z0-9]{0,15}:[A-Za-z0-9_-]{1,24}$/; // 'ゲームのid:段階'
+  let sansuYen = 10; // きょうの算数（sq）：段で解く算数の1問ごと（同じカードはその日1回。0で止まる。おうちの人が「算数（1問）」で変えられる）
   let calcYen = 20; // 計算と逆算：その日の最初の1回を終えたら入る（ご家庭「つける」。30分で100円の目安、計算と逆算は5〜8分）
   let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, redo2Yen = 30, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
   const CARD_MIN = 5; // 5枚より少ないセットはおこづかいに数えない
@@ -8715,7 +9178,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // 残高＝paidAt のない記録の合計−取り消していない xfers の合計。前の「おこづかいをもらった」（paidAt）は残高に入らないので、移し替えはいらない
   const objsOf = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : [];
   const rowsOf = a => objsOf(a).map(x => Number.isFinite(x.yen) && Number.isFinite(x.at) ? x : Object.assign({}, x, { yen: Number(x.yen) || 0, at: Number(x.at) || 0 }));
-  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen, playYen, playPaid });
+  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen, playYen, playPaid, sansuYen });
   // 渡した記録は別のキーにも写しておく。古い版の画面が tangocho-money-v1 を書きかえて xfers を落としても、読み込みで合わせてもどす
   // （渡した記録は消さずに「取り消し」の印をつけるだけなので、両方を合わせても数がふえすぎることはない）
   const XKEY = MKEY + '-x';
@@ -8753,6 +9216,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
           if (mp.playPaid && typeof mp.playPaid === 'object' && !Array.isArray(mp.playPaid)) for (const [pk, pv] of Object.entries(mp.playPaid).slice(0, 3000)) if (!Object.prototype.hasOwnProperty.call(playPaid, pk) && (pk === '*' || PLAY_K.test(pk)) && Number.isFinite(pv)) playPaid[pk] = pv;
         } }
         calcYen = Number.isFinite(o.calcYen) && o.calcYen >= 0 ? Math.round(o.calcYen) : 20; // 前の版の記録には無いので、そのときは20
+        sansuYen = Number.isFinite(o.sansuYen) && o.sansuYen >= 0 ? Math.round(o.sansuYen) : 10; // きょうの算数（sq）。前の版の記録には無いので、そのときは10
         redoYen = Number.isFinite(o.redoYen) ? o.redoYen : 50; redo2Yen = Number.isFinite(o.redo2Yen) ? Math.max(0, Math.min(o.redo2Yen, redoYen)) : Math.min(30, redoYen); vidYen = Number.isFinite(o.vidYen) ? o.vidYen : 10; tgN = Number.isInteger(o.tgN) && o.tgN >= 0 && o.tgN < TG_EVERY ? o.tgN : 0; tgYen = Number.isFinite(o.tgYen) ? o.tgYen : 100; cardYen = Number.isFinite(o.cardYen) ? o.cardYen : 10; cardMax = Number.isFinite(o.cardMax) ? o.cardMax : 100; return; }
       // 記録が読めないときは、写しも控えにまわして、まっさらから始める（写しだけ残ると残高がマイナスになるため）
       try { const rx = localStorage.getItem(XKEY); if (rx !== null) { if (!localStorage.getItem(XKEY + '-broken')) localStorage.setItem(XKEY + '-broken', rx); localStorage.removeItem(XKEY); } } catch (e) {}
@@ -8850,6 +9314,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if ($('cardYenIn').value.trim() === '' || !Number.isFinite(cy) || cy < 0 || cy > 100000) cy = cardYen;
     const calcB = calcYen; let ccy = Math.round(Number($('calcYenIn').value));
     if ($('calcYenIn').value.trim() === '' || !Number.isFinite(ccy) || ccy < 0 || ccy > 100000) ccy = calcYen;
+    const sqB = sansuYen; let sqy = Math.round(Number($('sansuYenIn').value));
+    if ($('sansuYenIn').value.trim() === '' || !Number.isFinite(sqy) || sqy < 0 || sqy > 100000) sqy = sansuYen;
+    sansuYen = sqy;
     const playB = playYen; let pyy = Math.round(Number($('playYenIn').value));
     if ($('playYenIn').value.trim() === '' || !Number.isFinite(pyy) || pyy < 0 || pyy > 100000) pyy = playYen;
     playYen = pyy;
@@ -8857,6 +9324,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (commit(next, ledger, ry, vy, ty, cy, cardMax, r2y)) closeEdit();
     if (editing) playYen = playB; // あそぶの金額も、もとにもどす
     if (editing) calcYen = calcB; // 計算と逆算の金額も、もとにもどす
+    if (editing) sansuYen = sqB; // 算数（1問）の金額も、もとにもどす
     renderMoney();
   };
   const plus = text => { const el = document.createElement('div'); el.className = 'plus'; el.innerHTML = text; document.body.appendChild(el); setTimeout(() => el.remove(), 1150); };
@@ -9529,6 +9997,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('r2Quit').addEventListener('click', leaveBlank);
   $('pCards').addEventListener('click', e => {
     if (e.target.closest('#mCalc')) { startCalc(); return; }
+    if (e.target.closest('#mSansu')) { startSansu(); return; }
     if (e.target.closest('#mToday')) { startToday(); return; }
     if (e.target.closest('#mSend')) { openReport(); return; }
     const b = e.target.closest('[data-deck]'); if (b) startDeck(b.dataset.deck); else if (e.target.closest('#weakAllBtn')) startWeak();
@@ -9590,7 +10059,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const r = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : el.webkitEnterFullscreen ? el.webkitEnterFullscreen() : null;
     if (r && r.then) r.then(done).catch(() => { if (el.webkitEnterFullscreen) try { el.webkitEnterFullscreen(); } catch (e) {} });
   });
-  $('quit').addEventListener('click', leavePlay);
+  $('quit').addEventListener('click', () => { if (sess && sess.sq && sess.sq.n) finish(); else leavePlay(); });   // きょうの算数（sq）：1問でも進んでいたら、まとめを出す
   $('toHome').addEventListener('click', leavePlay);
   $('doneQuit').addEventListener('click', leavePlay);
   $('againBtn').addEventListener('click', again);
@@ -9625,6 +10094,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('log').addEventListener('click', e => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo); });
   $('editBtn').addEventListener('click', openEdit);
   $('editBtn').addEventListener('click', () => { $('calcYenIn').value = calcYen; });
+  $('editBtn').addEventListener('click', () => { $('sansuYenIn').value = sansuYen; }); // 算数（1問）の金額
   $('editBtn').addEventListener('click', () => { $('playYenIn').value = playYen; }); // あそぶ（段階クリア1つ）の金額 // 計算と逆算（1日1回）の金額
   $('editCancel').addEventListener('click', () => { closeEdit(); renderMoney(); });
   $('editSave').addEventListener('click', saveEdit);
@@ -9764,6 +10234,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 57, d: '12/13', t: '鏡でピカッ：方眼と力だめし', s: '鏡でピカッに、方眼で像と光の道を考える段階と、入試の形の力だめしがふえたよ。数はボタンで入れて答えるよ。はじめは「いっしょに」で一歩ずつ考えよう。' },
   { id: 58, d: '12/13', t: '地層ストン：ボーリング調査に練習', s: '地層ストンの「ボーリング調査」に、練習の3問が入ったよ。柱1本で標高を出す→地図で高さを読む→柱2本でかたむきを見る、のあとで本番。段階10では、前の問いで出した標高が地図に残るよ。' },
   { id: 59, d: '12/13', t: '社会も「ひとつずつ考える」', s: '社会の問題も、1つずつ考えてから自分のことばで答えられるようになったよ。答えたら、例とくらべて確かめよう。回転体の最後の計算は、方眼の紙に書いてから答えを入れられるよ。' },
+  { id: 60, d: '12/13', t: 'あそぶに「ねこの食塩水ラボ」', s: 'あそぶに「ねこの食塩水ラボ」がふえたよ。塩をふって、水を注いで、熱して、ぴったりのこさを作ろう。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ（6段階まで）。' },
+  { id: 61, d: '12/13', t: 'きょうの算数', s: 'カードのいちばん上に「きょうの算数」ができたよ。考え方を1つずつ答えて、1問ごとに+10ﾊﾑｺｲﾝ。1問でやめてもいいよ。ヒントは式を言わずに、考える手がかりだけにしたよ。苦手をたおすと大きいお祝い、解くたびに「算数ねこ図鑑」にねこが来るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -15106,6 +15578,20 @@ const gridH = (sc, nowOn) => {
   }
   return h + '</div>';
 };
+/* SQ-PG-START 算数（ひとつずつ）：本体の sqStats（きょうの算数・段で解いた問題の数）を読むだけ（きょうの算数 sq-v1） */
+const sqPg = s => { try { return s && typeof s.sqStats === 'function' ? s.sqStats() : null; } catch (e) { return null; } };
+const sqPgBox = s => {
+  const q = sqPg(s); if (!q || !q.on) return '';
+  const t = q.today, a = q.all;
+  let h = '<div class="pgBox"><h3>算数（ひとつずつ）<small>きょう' + (t.n ? t.n + '問' + (t.t3 >= 3 ? '・3問クリア' : '') : 'まだ') + '</small></h3>';
+  h += '<div class="pgPair"><span>自力<b>' + a.j + '</b>問</span><span>ヒントあり<b>' + a.h + '</b>問</span></div>';
+  if (a.x) h += '<p class="pgLine"><span>苦手をたおした</span><em>' + a.x + '<small>問</small></em></p>';
+  if (q.streak >= 2) h += '<p class="pgLine"><span>算数をつづけている</span><em>' + q.streak + '<small>日</small></em></p>';
+  if (q.zk && q.zk.n) h += '<p class="pgLine"><span>算数ねこ図鑑</span><em>' + q.zk.have + '<small>／' + q.zk.n + 'ひき</small></em></p>' + meter(q.zk.have, q.zk.n, 'v');
+  h += '<p class="pgHint">自力＝まちがえず、ヒントも使わずに最後まで。ヒントあり＝まちがえたり、ヒントを使ったりして最後まで。' + (q.yen ? 'どちらも1問ずつ+' + q.yen + 'ﾊﾑｺｲﾝ。' : '') + '</p></div>';
+  return h;
+};
+/* SQ-PG-END */
 const renderPg = (first) => {
   const s = snap();
   if (!s) { closePg(); return; }
@@ -15156,6 +15642,7 @@ const renderPg = (first) => {
     if (fin) h += '<p class="pgHint">ぜんぶおわった回：' + fin + 'つ</p>';
   } else h += '<p class="pgHint">過去問を解いて、まちがえた問題がここに入ると、解き直しがはじまるよ。</p>';
   h += '</div>';
+  h += sqPgBox(s);   // 算数（ひとつずつ）：きょうの算数（sq）
   // カード
   h += '<div class="pgBox"><h3>カード<small>ぜんぶで' + cd.n + '枚</small></h3>';
   if (cd.n) {
@@ -15241,6 +15728,7 @@ window.__nekoProgText = () => {
   if (rd.bdn || rd.bw) L.push('■自力でできた：' + rd.bdn + '問' + (rd.bw ? '（' + (window.__nekoBlank ? window.__nekoBlank() : 'これから自力で' + rd.bw + '問') + '）' : ''));
   if (rd.vn) L.push('■解説動画：' + rd.vdn + '／' + rd.vn + '本');
   if (cd.n) L.push('■カード：○になった' + cd.ok + '枚・苦手' + cd.ng + '枚・まだ' + cd.fresh + '枚（ぜんぶで' + cd.n + '枚）');
+  { const q = sqPg(s); if (q && q.on && q.all.n) L.push('■算数のこれまで：自力' + q.all.j + '問・ヒントあり' + q.all.h + '問' + (q.all.x ? '・苦手をたおした' + q.all.x + '問' : '')); }   // きょうの算数（sq）
   return L.length > 1 ? use + '\n\n' + L.join('\n') : use;
 };
 
@@ -40785,6 +41273,1298 @@ window.__kaitenOpen = open;
 const kCleared = () => { try { const sc = kScenes(); if (!sc) return []; const g = kRead(), out = []; sc.forEach((row, k) => { let n = 0; for (const m of row) if (g.has(kKey(m))) n++; for (let i = 1; i <= Math.min(3, n); i++) out.push(KTYPES[k] + i); }); return out; } catch (e) { return []; } };
 (window.NekoPlay = window.NekoPlay || []).push({ id: 'kaiten', title: 'くるっと体積工房', sub: '回転体の体積・ねこの見直し係', icon: '🔄', open: () => open(), cleared: kCleared });
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__kaitenState = () => ({ tab: S.tab, k: S.k, g: S.g.map(g => g && { n: g.n, key: kKey(g.m), ink: g.ink.slice(), warn: g.warn }), quiz: S.quiz && { num: S.quiz.num, t: S.quiz.t, seq: S.quiz.seq.slice(), found: S.quiz.found, key: kKey(S.quiz.m), bad: S.quiz.bad.slice(), error: S.quiz.error }, got: [...kGot()], live });
+}
+</script>
+<script id="shokuenJs">
+{
+/* ---------- ねこの食塩水ラボ（第1便・2026-12-13）：塩をふる・水を注ぐ・熱する・まぜるで、ぴったりのこさを作るゲーム（さわる段階から計算の段階へ） ----------
+   自分の全画面の層（ids・classes は "shokuen" で始まる）。記録は tangocho-shokuen-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
+   ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
+/* ---------- ねこの食塩水ラボ（第1便）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
+   重さはすべて g の整数、こさは％。問題はすべてこのゲームのために作ったもの（入試の形だけまねた類題）。
+   こさの比べは整数で行う（食塩×1000 と 帯の端（0.1％単位）×食塩水）。小数の誤差で「ぴったり」がずれないように。
+   とける量をこえないように、こさはどこでも25％まで（食塩水の全体の4分の1まで）。 */
+const SH = (() => {
+const MINUS = '－', EQ = '＝', PLUS = '＋', TIMES = '×', DIV = '÷';
+const isInt = x => Number.isInteger(x);
+const pctOf = (s, T) => T > 0 ? s * 100 / T : 0;                 // 見せるだけ（判定には使わない）
+const inBand = (s, T, b) => T > 0 && s * 1000 >= b[0] * T && s * 1000 <= b[1] * T;   // b は 0.1％単位 [下, 上]
+const exactPct = (s, T) => { const v = s * 100 / T; return T > 0 && (s * 100) % T === 0 ? v : null; };   // わり切れるときだけ整数
+const MAXP = 25;                                                   // こさの上限（％）
+const okMax = (s, T) => s * 100 <= MAXP * T;
+
+/* ---------- 段階の表（id は記録とおさいふで使う。あとで変えない。画面の「段階N」は並びの位置） ---------- */
+// 手でさわる回（t）：shake 塩をふる（1g ずつ）／pour 水を注ぐ（10g ずつ）／heat 水をじょうはつ（10g ずつ）／mixall AとBをぜんぶまぜる／mixb Aの入った器にBを注ぐ（10g ずつ）
+//   w0：はじめの水、s0：はじめの食塩、band：ねらいの帯（0.1％単位）、goal：塩の数を決めてふる（ぴったりの数）
+// 計算の回（t:'calc'）：f が形。full は「いっしょに」一歩ずつ、one は問い1つ（ヒント3段）
+const STAGES = [
+  { id: 1, name: 'ふって、ぴったり', short: 'さわってみる', cat: 'momo',
+    goal: 'メーターの緑の所で止める',
+    intro: '塩をふると、メーターが上がるよ。緑の所で指をはなそう',
+    memo: ['塩を入れるほど、こくなる', '水が2倍なら、同じこさにする塩も2倍いる'],
+    rounds: [
+      { t: 'shake', w0: 100, s0: 0, band: [40, 60], demo: 1, q: '塩をふって、メーターを緑の所に！' },
+      { t: 'shake', w0: 100, s0: 0, band: [90, 110], q: 'こんどは、もっとこい緑の所！' },
+      { t: 'shake', w0: 200, s0: 0, band: [90, 110], q: '水が2倍！さっきと同じ緑の所に', after: 'twice', say: '水が2倍だと、塩も2倍くらいいるね' },
+      { t: 'shake', w0: 100, s0: 0, band: [190, 210], q: 'しょっぱいのが好きなねこの注文！' }
+    ] },
+  { id: 2, name: 'こさってなに？', short: 'こさのことば', cat: 'nozoki',
+    goal: 'こさ＝食塩÷食塩水ぜんたい',
+    intro: 'こさは、食塩水ぜんたいのうち、食塩が何％か。水だけで割らないよ',
+    memo: ['こさ＝食塩÷食塩水ぜんたい×100', '食塩水ぜんたい＝水＋食塩。水だけで割らない'],
+    rounds: [
+      { t: 'shake', w0: 90, s0: 0, goal: 10, demo: 1, q: '水90gに、食塩を10gふり入れよう', after: { f: 'conc', w: 90, s: 10, m: 'full' } },
+      { t: 'calc', f: 'conc', w: 80, s: 20, m: 'one' },
+      { t: 'calc', f: 'conc', T: 200, s: 30, m: 'one', alt: [{ T: 250, s: 50 }, { T: 300, s: 36 }] },
+      { t: 'calc', f: 'salt', p: 12, T: 150, m: 'full', alt: [{ p: 8, T: 250 }, { p: 15, T: 120 }] }
+    ] },
+  { id: 3, name: '水をたす', short: '水をたす', cat: 'chai',
+    goal: '水をたしても、食塩はそのまま',
+    intro: '水を注ぐと、食塩はそのままで、食塩水だけふえる。だからうすくなる',
+    memo: ['水をたしても、食塩の重さは変わらない', '食塩水がふえるので、こさは下がる'],
+    rounds: [
+      { t: 'pour', w0: 90, s0: 10, band: [49, 51], demo: 1, q: '10％の食塩水100g。水を注いで5％に！', after: 'pour' },
+      { t: 'pour', w0: 138, s0: 12, band: [59, 61], q: '8％の食塩水150g。水を注いで6％に！', after: 'pour1' },
+      { t: 'calc', f: 'addw', p: 15, T: 200, w: 100, m: 'full', alt: [{ p: 8, T: 150, w: 50 }] },
+      { t: 'calc', f: 'addw', p: 20, T: 50, w: 150, m: 'one', alt: [{ p: 12, T: 100, w: 300 }, { p: 9, T: 200, w: 100 }] }
+    ] },
+  { id: 4, name: '水をじょうはつ', short: 'じょうはつ', cat: 'mike',
+    goal: '水がへっても、食塩はのこる',
+    intro: '熱すると水だけがじょうはつして、食塩はのこる。だからこくなる',
+    memo: ['じょうはつでへるのは水だけ。食塩はのこる', '食塩水がへるので、こさは上がる'],
+    rounds: [
+      { t: 'heat', w0: 192, s0: 8, band: [95, 105], demo: 1, q: '4％の食塩水200g。熱して10％に！', after: 'heat' },
+      { t: 'heat', w0: 282, s0: 18, band: [116, 124], q: '6％の食塩水300g。熱して12％に！', after: 'heat1' },
+      { t: 'calc', f: 'evap', p: 8, T: 250, e: 50, m: 'full', alt: [{ p: 5, T: 240, e: 40 }] },
+      { t: 'calc', f: 'evap', p: 3, T: 400, e: 100, m: 'one', alt: [{ p: 6, T: 200, e: 80 }, { p: 4, T: 300, e: 150 }] }
+    ] },
+  { id: 5, name: '塩をたす', short: '塩をたす', cat: 'momo',
+    goal: '塩をたすと、ぜんたいもふえる',
+    intro: '塩をたすと、食塩もふえるし、食塩水ぜんたいもふえるよ',
+    memo: ['塩をたすと、食塩も食塩水ぜんたいもふえる', 'こさは、ふえたあとの食塩÷ふえたあとの食塩水'],
+    rounds: [
+      { t: 'shake', w0: 96, s0: 4, band: [197, 203], demo: 1, q: '4％の食塩水100g。塩をふって20％に！', after: 'adds' },
+      { t: 'shake', w0: 162, s0: 18, band: [188, 192], q: '10％の食塩水180g。塩をふって19％に！', after: 'adds1' },
+      { t: 'calc', f: 'adds', p: 10, T: 90, x: 10, m: 'full', alt: [{ p: 10, T: 140, x: 10 }] },
+      { t: 'calc', f: 'adds', p: 4, T: 250, x: 50, m: 'one', alt: [{ p: 10, T: 280, x: 20 }, { p: 2, T: 300, x: 50 }] }
+    ] },
+  { id: 6, name: '2つをまぜる', short: 'まぜる', cat: 'nozoki',
+    goal: '食塩どうし、食塩水どうしをたす',
+    intro: 'まぜると、食塩は食塩どうし、食塩水は食塩水どうしでたす。こさはたさない',
+    memo: ['まぜたら、食塩どうし・食塩水どうしをたしてから割る', 'こさの平均にはならない。多いほうに近くなる'],
+    rounds: [
+      { t: 'mixall', A: { p: 10, T: 100 }, B: { p: 4, T: 200 }, demo: 1, q: 'AとBを、まん中の器にぜんぶ注ごう', after: { f: 'mix', A: { p: 10, T: 100 }, B: { p: 4, T: 200 }, m: 'full' } },
+      { t: 'mixb', A: { p: 12, T: 100 }, B: { p: 4, T: 300 }, band: [79, 81], q: 'Aはもう入れたよ。Bを注いで8％に！', after: 'mixb' },
+      { t: 'calc', f: 'mix', A: { p: 8, T: 200 }, B: { p: 14, T: 100 }, m: 'one', alt: [{ A: { p: 6, T: 300 }, B: { p: 18, T: 100 } }] },
+      { t: 'calc', f: 'mix', A: { p: 5, T: 100 }, B: { p: 20, T: 200 }, m: 'one', alt: [{ A: { p: 3, T: 200 }, B: { p: 12, T: 100 } }, { A: { p: 4, T: 300 }, B: { p: 20, T: 100 } }] }
+    ] }
+];
+
+/* ---------- ことば ---------- */
+const g = n => n + 'g', pc = n => n + '％';
+const sol = (p, T) => pc(p) + 'の食塩水' + g(T);
+// まちがいの理由（理由のカード）。r は回の数
+const WHY = {
+  water: () => '水だけで割ったね。割るのは、食塩も入った食塩水ぜんたいだよ',
+  pct: r => 'それはこさ。食塩水' + g(r.T) + 'の中の、食塩の重さを出そう',
+  keep: () => '水をたしても、じょうはつさせても、食塩の重さは変わらないよ',
+  thin: () => '水をたすと、食塩水がふえてうすくなるよ',
+  thick: () => '水がへると、食塩水がへってこくなるよ',
+  allup: () => '塩を入れると、食塩水ぜんたいもふえるよ',
+  avg: () => 'こさは、たして2で割れない。食塩どうし・食塩水どうしをたそう',
+  sum: () => 'こさはたさないよ。食塩どうし・食塩水どうしをたそう',
+  wrongT: () => '水と食塩をたしたのが、食塩水ぜんたいだよ'
+};
+
+/* ---------- 手でさわる回：はじめの量・ねらい・答え ---------- */
+const STEP = { shake: 1, pour: 10, heat: 10, mixb: 10, mixall: 10 };
+const dirOf = t => (t === 'shake' || t === 'heat') ? 1 : -1;      // こさが上がる（1）か下がる（-1）か
+// 手の回の「ぴったり」になる回数（ふった g・注いだ g・じょうはつさせた g）の一覧
+const hitsOf = r => {
+  const out = [];
+  if (r.t === 'shake') {
+    if (r.goal) return [r.goal];
+    for (let x = 1; x <= 80; x++) { const s = r.s0 + x, T = r.w0 + r.s0 + x; if (!okMax(s, T)) break; if (inBand(s, T, r.band)) out.push(x); }
+  } else if (r.t === 'pour') {
+    for (let x = 10; x <= 600; x += 10) { const s = r.s0, T = r.w0 + r.s0 + x; if (inBand(s, T, r.band)) out.push(x); }
+  } else if (r.t === 'heat') {
+    for (let x = 10; x < r.w0; x += 10) { const s = r.s0, T = r.w0 + r.s0 - x; if (!okMax(s, T)) break; if (inBand(s, T, r.band)) out.push(x); }
+  } else if (r.t === 'mixb') {
+    for (let x = 10; x <= r.B.T; x += 10) if (bandAt(r, x)) out.push(x);
+  } else if (r.t === 'mixall') out.push(r.A.T + r.B.T);
+  return out;
+};
+// ふれる上限（これ以上は動かない）。shake・heat はこさ25％まで、pour は水600g まで、mixb は B ぜんぶまで
+const capOf = r => {
+  if (r.t === 'shake') { if (r.goal) return r.goal; let x = 0; while (okMax(r.s0 + x + 1, r.w0 + r.s0 + x + 1)) x++; return x; }
+  if (r.t === 'heat') { let x = 0; while (x + 10 < r.w0 && okMax(r.s0, r.w0 + r.s0 - x - 10)) x += 10; return x; }
+  if (r.t === 'pour') return 400;
+  if (r.t === 'mixb') return r.B.T;
+  return 0;
+};
+// 手の回で、x だけふった（注いだ）ときに帯に入っているか（整数で比べる。mixb は食塩×100 で）
+const bandAt = (r, x) => {
+  if (r.t === 'mixb') { const s100 = r.A.p * r.A.T + r.B.p * x, T = r.A.T + x; return s100 * 10 >= r.band[0] * T && s100 * 10 <= r.band[1] * T; }
+  if (r.t === 'shake' && r.goal) return x === r.goal;
+  const n = nowOf(r, x); return inBand(n.s, n.T, r.band);
+};
+// 手の回のいまの食塩と食塩水（x はふった量）
+const nowOf = (r, x) => {
+  if (r.t === 'shake') return { s: r.s0 + x, T: r.w0 + r.s0 + x };
+  if (r.t === 'pour') return { s: r.s0, T: r.w0 + r.s0 + x };
+  if (r.t === 'heat') return { s: r.s0, T: r.w0 + r.s0 - x };
+  if (r.t === 'mixb') return { s: r.A.p * r.A.T / 100 + r.B.p * x / 100, T: r.A.T + x };
+  return { s: 0, T: 0 };
+};
+
+/* ---------- 問い（一歩ずつ）：k は図のどこに数を残すか ---------- */
+// 図の器：{ id, tag, s, T, p, know:{s,T,p} }。answer された問いの fill で know を true にする
+const ask = (q, a, unit, fill, extra) => Object.assign({ q, a, unit, fill: fill || [], traps: {}, hints: [] }, extra || {});
+const trap = (o, v, why) => { if (isInt(v) && v > 0 && v !== o.a && !(v in o.traps)) o.traps[v] = why; return o; };
+
+const calcOf = r => {   // 計算の回（または手の回のあと）の、問題文・図・問い
+  const f = r.f, out = { f, text: '', jars: [], op: null, bar: null, steps: [] };
+  if (f === 'conc') {
+    const w = r.w != null ? r.w : r.T - r.s, s = r.s, T = w + s, p = exactPct(s, T);
+    out.text = r.w != null ? '水' + g(w) + 'に食塩' + g(s) + 'をとかした' : '食塩' + g(s) + 'がとけた食塩水' + g(T);
+    out.jars = [{ id: 'a', tag: '', s, T, p, know: { s: true, T: r.w == null, p: false } }];
+    out.bar = { s, w, T, knowT: r.w == null };
+    const rr = { w, s, T };
+    const pq = ask('こさは何％？', p, '％', ['a.p'], { hints: ['こさは、食塩水ぜんたいのうち食塩が何％か', '食塩水ぜんたいは、水' + g(w) + 'と食塩' + g(s) + 'を合わせた重さ', s + DIV + T + TIMES + '100を計算しよう'] });
+    if (isInt(s * 100 / w)) trap(pq, s * 100 / w, WHY.water(rr));
+    if (r.m === 'full') {
+      const tq = ask('食塩水ぜんたいは何g？', T, 'g', ['a.T', 'bar.T'], { hints: ['食塩水ぜんたいは、水と食塩を合わせた重さ', '水は' + g(w) + '、食塩は' + g(s), w + PLUS + s + 'を計算しよう'] });
+      trap(tq, w, WHY.wrongT());
+      out.steps = r.w != null ? [tq, pq] : [pq];
+      if (r.w != null) pq.hints = ['こさは、食塩水ぜんたいのうち食塩が何％か', '食塩は' + g(s) + '、食塩水ぜんたいは' + g(T), s + DIV + T + TIMES + '100を計算しよう'];
+    } else out.steps = [pq];
+    if (r.w == null) pq.hints[1] = '食塩は' + g(s) + '、食塩水ぜんたいは' + g(T);
+    out.q = out.text + '。こさは何％？';
+  } else if (f === 'salt') {
+    const { p, T } = r, s = p * T / 100;
+    out.text = sol(p, T);
+    out.jars = [{ id: 'a', tag: '', s, T, p, know: { s: false, T: true, p: true } }];
+    out.bar = { s, w: T - s, T, knowT: true, knowS: false };
+    const sq = ask('この中の食塩は何g？', s, 'g', ['a.s', 'bar.s'], { hints: ['こさ' + pc(p) + 'は、食塩水100gに食塩' + g(p), g(T) + 'は100gの' + (T / 100) + '倍', p + TIMES + (T / 100) + 'を計算しよう'] });
+    trap(sq, p, WHY.pct({ T }));
+    if (r.m === 'full') {
+      const hq = ask('こさ' + pc(p) + 'なら、食塩水100gに食塩は何g？', p, 'g', [], { hints: ['こさは、食塩水ぜんたいのうち食塩が何％か', '100gの' + pc(p) + 'が食塩', '100' + TIMES + p + DIV + '100を計算しよう'] });
+      sq.q = 'では、食塩水' + g(T) + 'の中の食塩は何g？';
+      out.steps = [hq, sq];
+    } else out.steps = [sq];
+    out.q = out.text + '。食塩は何g？';
+  } else if (f === 'addw' || f === 'evap' || f === 'adds') {
+    const { p, T } = r, s = p * T / 100;
+    const d = f === 'addw' ? r.w : f === 'evap' ? -r.e : r.x;
+    const s1 = f === 'adds' ? s + r.x : s, T1 = T + d, p1 = exactPct(s1, T1);
+    out.text = sol(p, T) + (f === 'addw' ? 'に水を' + g(r.w) + 'たした' : f === 'evap' ? 'から水を' + g(r.e) + 'じょうはつさせた' : 'に食塩を' + g(r.x) + 'たした');
+    out.jars = [{ id: 'a', tag: 'はじめ', s, T, p, know: { s: false, T: true, p: true } }, { id: 'b', tag: 'あと', s: s1, T: T1, p: p1, know: { s: false, T: false, p: false } }];
+    out.op = f === 'addw' ? { k: 'water', v: r.w, t: '水' + PLUS + g(r.w) } : f === 'evap' ? { k: 'heat', v: r.e, t: '水' + MINUS + g(r.e) } : { k: 'salt', v: r.x, t: '食塩' + PLUS + g(r.x) };
+    const pq = ask('あとのこさは何％？', p1, '％', ['b.p'], { hints: [] });
+    if (f === 'addw') { trap(pq, p, WHY.thin()); pq.hints = ['水をたしても、食塩は' + g(s) + 'のまま', 'あとの食塩水は、' + g(T) + 'に水' + g(r.w) + 'をたした重さ', s + DIV + T1 + TIMES + '100を計算しよう']; }
+    if (f === 'evap') { trap(pq, p, WHY.thick()); pq.hints = ['じょうはつしても、食塩は' + g(s) + 'のまま', 'あとの食塩水は、' + g(T) + 'から水' + g(r.e) + 'がへった重さ', s + DIV + T1 + TIMES + '100を計算しよう']; }
+    if (f === 'adds') { if (isInt(s1 * 100 / T)) trap(pq, s1 * 100 / T, WHY.allup()); trap(pq, p + r.x, WHY.sum()); pq.hints = ['塩を入れると、食塩も食塩水も、入れた分だけふえる', 'はじめの食塩は' + g(s) + '、食塩水は' + g(T) + '、入れた塩は' + g(r.x), s1 + DIV + T1 + TIMES + '100を計算しよう']; }
+    if (r.m === 'full') {
+      const sq = ask('はじめの食塩は何g？', s, 'g', ['a.s'].concat(f === 'adds' ? [] : ['b.s']), { hints: ['こさ' + pc(p) + 'は、食塩水100gに食塩' + g(p), g(T) + 'は100gの' + (T / 100) + '倍', p + TIMES + (T / 100) + 'を計算しよう'] });
+      trap(sq, p, WHY.pct({ T }));
+      const steps = [sq];
+      if (f === 'adds') {
+        const s1q = ask('塩をたしたあとの食塩は何g？', s1, 'g', ['b.s'], { hints: ['食塩は、たした分だけふえる', 'はじめの食塩は' + g(s) + '、たした食塩は' + g(r.x), s + PLUS + r.x + 'を計算しよう'] });
+        steps.push(s1q);
+      }
+      const tq = ask(f === 'addw' ? '水をたしたあとの食塩水は何g？' : f === 'evap' ? 'じょうはつしたあとの食塩水は何g？' : '塩をたしたあとの食塩水は何g？', T1, 'g', ['b.T'],
+        { hints: f === 'addw' ? ['水をたした分、食塩水がふえる', 'はじめの食塩水は' + g(T) + '、たした水は' + g(r.w), T + PLUS + r.w + 'を計算しよう'] : f === 'evap' ? ['じょうはつした分、食塩水がへる', 'はじめの食塩水は' + g(T) + '、じょうはつした水は' + g(r.e), T + MINUS + r.e + 'を計算しよう'] : ['塩を入れた分、食塩水もふえる', 'はじめの食塩水は' + g(T) + '、たした食塩は' + g(r.x), T + PLUS + r.x + 'を計算しよう'] });
+      if (f === 'adds') trap(tq, T, WHY.allup());
+      steps.push(tq);
+      pq.hints = ['こさは、食塩水ぜんたいのうち食塩が何％か', 'あとの食塩は' + g(s1) + '、あとの食塩水は' + g(T1), s1 + DIV + T1 + TIMES + '100を計算しよう'];
+      steps.push(pq);
+      out.steps = steps;
+    } else out.steps = [pq];
+    out.q = out.text + '。こさは何％？';
+  } else if (f === 'mix') {
+    const A = r.A, B = r.B, sa = A.p * A.T / 100, sb = B.p * B.T / 100, s = sa + sb, T = A.T + B.T, p = exactPct(s, T);
+    out.text = 'A' + sol(A.p, A.T) + 'とB' + sol(B.p, B.T) + 'をまぜた';
+    out.jars = [{ id: 'a', tag: 'A', s: sa, T: A.T, p: A.p, know: { s: false, T: true, p: true } }, { id: 'b', tag: 'B', s: sb, T: B.T, p: B.p, know: { s: false, T: true, p: true } }, { id: 'c', tag: 'まぜた', s, T, p, know: { s: false, T: false, p: false } }];
+    out.op = { k: 'mix' };
+    const pq = ask('まぜたこさは何％？', p, '％', ['c.p'], { hints: ['まぜたら、食塩どうし・食塩水どうしをたす', 'Aの食塩は' + g(sa) + '、Bの食塩は' + g(sb), s + DIV + T + TIMES + '100を計算しよう'] });
+    trap(pq, (A.p + B.p) / 2, WHY.avg()); trap(pq, A.p + B.p, WHY.sum());
+    if (r.m === 'full') {
+      const sq = ask('食塩は、合わせて何g？', s, 'g', ['c.s'], { show: ['a.s', 'b.s'], hints: ['まぜた食塩は、Aの食塩とBの食塩を合わせた重さ', 'Aの食塩は' + g(A.T) + 'の' + pc(A.p) + '、Bの食塩は' + g(B.T) + 'の' + pc(B.p), sa + PLUS + sb + 'を計算しよう'] });
+      trap(sq, A.p + B.p, WHY.sum());
+      const tq = ask('食塩水は、合わせて何g？', T, 'g', ['c.T'], { hints: ['まぜると、AとBの重さが合わさる', 'Aは' + g(A.T) + '、Bは' + g(B.T), A.T + PLUS + B.T + 'を計算しよう'] });
+      pq.hints = ['こさは、食塩水ぜんたいのうち食塩が何％か', '食塩は' + g(s) + '、食塩水は' + g(T), s + DIV + T + TIMES + '100を計算しよう'];
+      out.steps = [sq, tq, pq];
+    } else out.steps = [pq];
+    out.q = out.text + '。こさは何％？';
+  }
+  return out;
+};
+
+// 手の回のあとの問い（ぴったりにしたあと。答えは帯の中のただ1つの量。試験で、帯に入る量が1つだけなことを確かめる）
+const afterOf = r => {
+  const a = r.after;
+  if (!a || a === 'twice') return null;   // 段階1は数を問わない（さわるだけ）
+  if (typeof a === 'object') return calcOf(a);
+  const h = hitsOf(r), x = h[0], now = nowOf(r, x), p = exactPct(now.s, now.T);
+  const out = { f: a, text: '', jars: [], op: null, bar: null, steps: [] };
+  const s0 = r.s0 != null ? r.s0 : 0, T0 = (r.w0 || 0) + s0, p0 = r.w0 != null ? exactPct(s0, T0) : null;
+  if (a === 'pour' || a === 'pour1') {
+    out.text = sol(p0, T0) + 'に水を注いで' + pc(p) + 'にした';
+    out.jars = [{ id: 'a', tag: 'はじめ', s: s0, T: T0, p: p0, know: { s: true, T: true, p: true } }, { id: 'b', tag: 'あと', s: now.s, T: now.T, p, know: { s: false, T: true, p: true } }];
+    out.op = { k: 'water', v: x, t: '水' + PLUS + '？g' };
+    const wq = ask('注いだ水は何g？', x, 'g', ['op'], { hints: ['水を注いだ分だけ、食塩水がふえたよ', 'はじめの食塩水は' + g(T0) + '、あとは' + g(now.T), now.T + MINUS + T0 + 'を計算しよう'] });
+    out.steps = [wq];
+    if (a === 'pour') { const kq = ask('あとの食塩は何g？', now.s, 'g', ['b.s'], { hints: ['水を注いでも、食塩は入れていない', 'はじめの食塩は' + g(s0), 'はじめと同じ重さ'] }); trap(kq, now.s * p / p0, WHY.keep()); trap(kq, now.s / 2, WHY.keep()); out.steps.push(kq); }
+  } else if (a === 'heat' || a === 'heat1') {
+    out.text = sol(p0, T0) + 'から水をじょうはつさせて' + pc(p) + 'にした';
+    out.jars = [{ id: 'a', tag: 'はじめ', s: s0, T: T0, p: p0, know: { s: true, T: true, p: true } }, { id: 'b', tag: 'あと', s: now.s, T: now.T, p, know: { s: false, T: true, p: true } }];
+    out.op = { k: 'heat', v: x, t: '水' + MINUS + '？g' };
+    const eq = ask('じょうはつさせた水は何g？', x, 'g', ['op'], { hints: ['じょうはつした分だけ、食塩水がへったよ', 'はじめの食塩水は' + g(T0) + '、あとは' + g(now.T), T0 + MINUS + now.T + 'を計算しよう'] });
+    out.steps = [eq];
+    if (a === 'heat') { const kq = ask('あとの食塩は何g？', now.s, 'g', ['b.s'], { hints: ['じょうはつするのは水だけ', 'はじめの食塩は' + g(s0), 'はじめと同じ重さ'] }); trap(kq, now.s * p / p0, WHY.keep()); out.steps.push(kq); }
+  } else if (a === 'adds' || a === 'adds1') {
+    out.text = sol(p0, T0) + 'に食塩をふって' + pc(p) + 'にした';
+    out.jars = [{ id: 'a', tag: 'はじめ', s: s0, T: T0, p: p0, know: { s: true, T: true, p: true } }, { id: 'b', tag: 'あと', s: now.s, T: now.T, p, know: { s: true, T: false, p: true } }];
+    out.op = { k: 'salt', v: x, t: '食塩' + PLUS + '？g' };
+    const xq = ask('ふった食塩は何g？', x, 'g', ['op'], { hints: ['食塩は、ふった分だけふえたよ', 'はじめの食塩は' + g(s0) + '、あとは' + g(now.s), now.s + MINUS + s0 + 'を計算しよう'] });
+    trap(xq, p - p0, WHY.allup());
+    out.steps = [xq];
+    if (a === 'adds') { const tq = ask('あとの食塩水は何g？', now.T, 'g', ['b.T'], { hints: ['食塩を入れた分、食塩水もふえる', 'はじめの食塩水は' + g(T0) + '、ふった食塩は' + g(x), T0 + PLUS + x + 'を計算しよう'] }); trap(tq, T0, WHY.allup()); out.steps.push(tq); }
+    else out.jars[1].know.T = true;
+  } else if (a === 'mixb') {
+    const sa = r.A.p * r.A.T / 100;
+    out.text = 'A' + sol(r.A.p, r.A.T) + 'にB' + pc(r.B.p) + 'の食塩水を注いで' + pc(p) + 'にした';
+    out.jars = [{ id: 'a', tag: 'A', s: sa, T: r.A.T, p: r.A.p, know: { s: false, T: true, p: true } }, { id: 'b', tag: 'B', s: r.B.p * x / 100, T: x, p: r.B.p, know: { s: false, T: false, p: true } }, { id: 'c', tag: 'まぜた', s: now.s, T: now.T, p, know: { s: false, T: true, p: true } }];
+    out.op = { k: 'mix' };
+    const bq = ask('注いだBは何g？', x, 'g', ['b.T'], { hints: ['まぜた食塩水は、AとBを合わせた重さ', 'まぜた食塩水は' + g(now.T) + '、Aは' + g(r.A.T), now.T + MINUS + r.A.T + 'を計算しよう'] });
+    out.steps = [bq];
+  }
+  out.q = out.text;
+  return out;
+};
+
+// 回を作る：alt があれば、rnd（0〜1）でどれか1つ（はじめの数もふくめて）
+const roundOf = (S, i, rnd) => {
+  const base = S.rounds[i];
+  let r = base;
+  if (base.alt && base.alt.length) {
+    const all = [{}].concat(base.alt), k = Math.min(all.length - 1, Math.floor((rnd == null ? 0 : rnd) * all.length));
+    r = Object.assign({}, base, all[k]); delete r.alt;
+  }
+  return r;
+};
+// その回の問い（手の回は、さわる部分のあとの問い）
+const stepsOf = r => r.t === 'calc' ? calcOf(r) : afterOf(r);
+// 回のはじめの器（手の回）
+const startOf = r => {
+  if (r.t === 'shake' || r.t === 'pour' || r.t === 'heat') return { s: r.s0, T: r.w0 + r.s0 };
+  if (r.t === 'mixall') return { A: { s: r.A.p * r.A.T / 100, T: r.A.T }, B: { s: r.B.p * r.B.T / 100, T: r.B.T } };
+  if (r.t === 'mixb') return { A: { s: r.A.p * r.A.T / 100, T: r.A.T }, B: { s: r.B.p * r.B.T / 100, T: r.B.T } };
+  return null;
+};
+// 手の回のヒント（3段）
+const touchHints = r => {
+  const h = hitsOf(r), x = h[0], now = x != null ? nowOf(r, x) : null;
+  if (r.t === 'shake' && r.goal) return ['ふった数は、さじの横に出るよ', 'ちょうど' + g(r.goal) + 'でとまるよ', 'ふり終わったら、問いに答えよう'];
+  if (r.t === 'shake' && !r.after) return ['ふったら、指をはなしてメーターを見よう', 'メーターが緑に入ったら、それでぴったり', 'こすぎたら「やりなおす」'];
+  if (r.t === 'shake') return ['塩をふると、食塩水ぜんたいもふえるよ', '少しずつふって、メーターを見よう', 'メーターが緑に入ったら、指をはなそう'];
+  if (r.t === 'pour') return ['水を注いでも、食塩は' + g(r.s0) + 'のまま', '食塩' + g(r.s0) + 'で' + pc(exactPct(now.s, now.T)) + 'なら、食塩水は' + g(now.T), '食塩水が' + g(now.T) + 'になるまで注ごう'];
+  if (r.t === 'heat') return ['じょうはつしても、食塩は' + g(r.s0) + 'のまま', '食塩' + g(r.s0) + 'で' + pc(exactPct(now.s, now.T)) + 'なら、食塩水は' + g(now.T), '食塩水が' + g(now.T) + 'になるまで熱しよう'];
+  if (r.t === 'mixall') return ['Aの器を長おしすると、まん中に注ぐよ', 'Bも長おしして、ぜんぶ注ごう', 'AとBが空になったら、できあがり'];
+  if (r.t === 'mixb') return ['Bを注ぐと、こさは' + pc(r.A.p) + 'から' + pc(r.B.p) + 'に近づくよ', 'AとBが同じ量なら、まん中のこさ', 'Bを' + g(r.A.T) + '注いでみよう'];
+  return [];
+};
+
+return { MINUS, EQ, PLUS, TIMES, DIV, STAGES, isInt, pctOf, inBand, bandAt, exactPct, okMax, MAXP, STEP, dirOf, hitsOf, capOf, nowOf, calcOf, afterOf, roundOf, stepsOf, startOf, touchHints, WHY };
+})();
+/* ---------- ねこの食塩水ラボ：画面（自分の全画面の層。記録は tangocho-shokuen-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
+   ラボの台に、ビーカー・塩のびん・水さし・アルコールランプ・こさメーター。絵は canvas に図形で描く（猫は写真だけ）。
+   食塩は白いつぶで描く（つぶの数＝食塩の重さ、ビーカーの液の高さ＝食塩水の重さ。だから、つぶのこみ具合がこさ）。
+   音はページの中で作り、アプリの消音に従う。外への通信はしない。ﾊﾑｺｲﾝはゲームの中では出さない。 */
+const { MINUS, EQ, PLUS } = SH;
+const SKEY = 'tangocho-shokuen-v1';
+const STAGES = SH.STAGES;
+const SIDS = STAGES.map(S => S.id);              // 段階の id（記録とおさいふで使う。あとで変えない）。画面の「段階N」の N は並びの位置
+const posOf = id => SIDS.indexOf(id) + 1;
+const stageOf = id => STAGES.find(S => S.id === id);
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const s123 = v => v === 1 || v === 2 || v === 3;
+// 記録を読む。読めない（こわれている・使えない）ときは null
+const readRec = () => {
+  let raw; try { raw = localStorage.getItem(SKEY); } catch (e) { return null; }
+  if (raw == null) return {};
+  try { const o = JSON.parse(raw); return isObj(o) ? o : null; } catch (e) { return null; }
+};
+// 記録の欄：star：{ 段階の id: ★1〜3 } / xt：結晶の数 / cb：さいだいのれんぞく / op：開いた回数 / sel：えらんだ段階の id / dm：指のお手本を見た段階 / n：最後まで遊んだ回数
+// 知らない欄（あとの版で足すもの）は消さずに残す
+const st = Object.assign({}, readRec() || {});
+st.v = 1;
+if (!isObj(st.star)) st.star = {};
+for (const k of Object.keys(st.star)) if (SIDS.includes(+k) && !s123(st.star[k])) delete st.star[k];   // a bad value of a known stage goes; other keys stay (the next version adds stages)
+for (const f of ['xt', 'cb', 'op', 'n']) if (!(Number.isInteger(st[f]) && st[f] >= 0 && st[f] <= 999999)) st[f] = 0;
+if (!isObj(st.dm)) st.dm = {};
+if (!SIDS.includes(st.sel)) st.sel = SIDS[0];
+const starOf = id => st.star[id] || 0;
+const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+// クリアした段階（おさいふが読む）：段階を最後までやると「クリア！」で★1〜3が書かれる（次の段階がひらく条件も同じ）
+const cleared = () => {
+  const o = readRec(); if (o === null) return null;
+  const star = isObj(o.star) ? o.star : {};
+  return SIDS.map(String).filter(k => s123(star[k]));
+};
+const openOf = id => { const i = SIDS.indexOf(id); return i === 0 || (i > 0 && starOf(SIDS[i - 1]) > 0); };
+const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ease = u => 1 - Math.pow(1 - u, 3);
+
+/* ---------- 猫の写真（アプリの cats/photos の実写を 128×128 にしたもの：momo 008eb5b3d191.jpg、nozoki 5450afe8e2dd.jpg、chai e3a18ae9fd6f.jpg、mike eb9a7063abe9.jpg） ---------- */
+const PHOTO = {"momo":"data:image/jpeg;base64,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","nozoki":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMABgQFBgUEBgYFBgcHBggKEAoKCQkKFA4PDBAXFBgYFxQWFhodJR8aGyMcFhYgLCAjJicpKikZHy0wLSgwJSgpKP/bAEMBBwcHCggKEwoKEygaFhooKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKP/AABEIAIAAgAMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAADAAIEBQYBBwj/xAA3EAACAQMDAQcBBgUEAwAAAAABAgMABBEFEiExBhMiQVFhcQcUMoGRodFCUnKCwRYjMzSDsbL/xAAZAQADAQEBAAAAAAAAAAAAAAAAAQIDBQT/xAAgEQACAgICAwEBAAAAAAAAAAAAAQIRAyESMRMiUUFC/9oADAMBAAIRAxEAPwD5lxSxRREaRjwKqxAaVP2EnFEEJNFgApVJFscZpjQkUWgA0q6VOacEJoAZSohjb0rndt6UAMpU/Ya4VxQA2lXcUsUAcpV3FcoAtjFhaCy81LeRSKiu43VmhsUUW5sVZ21luxxUK2cCSrm2mVSM1MmxxQx7LavSq25gAJxV3NcqV4qquJVLUo2N0QDbjNFS2yOKd3gL9akJIoHWqbYkgJtQKY1sKlGZfWmmRT50WxMhvABQJI8VYOQelRnXNUmIgsuBTCKlSR1HdcVQmgZrldNIUxkoyE0Msc0qWM1IBYZMedSlucDrUJVOa2ugdhn1fSYr1b6KLvM4RlJIwcVM5KO2XCDm6RlnujjFRZJWY5rTah2M1Kydg6LJGOkkfiB/LpVaugXjHAjJGcZwaIzj+MbxTXaKlWPBognxwTW0l7FXEGnyPOgRlAYE9Rx51nLTSjcGUoQzRgHA/i5pxlGW0KeOUNNFd3xPnThKxrQ6x2WnsJLZtuYrgDafkcVWWenPKkioC0qNggU7XZPF3RGjLMalxwkigjdE5R0YEHHSpYkCKC/h9j1pDI80IAqunXGQas55d2cA/lVXcNk1SJZG86cgyab50WIU2CHYpDrTitNpAGStr2Fv7hi1hHKyyHLQfPmv49awwbFStM1CWwv4LmE4eJgwqZR5IuE+LTPVW1We2cLe3MlvJ5ARff8A3q205dUu++iddySjbhiRtBBwR7jg1Ksbaz7Y29hfBuYyGkB5Ax1AFahr/T9Ikjd1TfkKBuxlfUHpx6Vzsm/VLZ1cb/pvRCn0+bfHDeA904VS+MjPTn2oOifTu2OtS3FuO7aOZS0TL4QvoPUcVO7X9rG0vSIrxNOaa1mVish5XjoCAfOrD6TdqJ+0aXL3dgbVwiMkq52Sg54GfMefyK1w4pR3+GGfNCfr+gPqb2R7/s+zWgw9vHuXA53AHH/uvNuz3ZhdKM0k5VpkiTvcj7pPl819G6mwa1ZRg7uOa8E1rt1p8eu3Wlx2FzM8lztkk2HDEcZAHJAq8qk/WJnhcU+UiDcadYTMxa2h3HxMcHJ98ioEr6Tp4YxWUBb+brj86drN2t1czxWLNDcRrjbgrwfasrrjLa6atsp7y5k++2T4R+9Rii3pmmaaW0Q+0/aFL+JreCMBN2d2MHisqxJPNWH2QkZPWhSQbRXtiktI58m5O2Qx7VJgiZ+gpiJ4q0OlWquBxRJhFbKQrTSpqX3Ypd3RYEPYa6IyegqasWSABya9e7A/Ta3e2hvu0qvGsrYiiB5bIyM+lJyrsai5OkZD6bazdWN0LUysbdjxEELc+ox0r0vSdBub7UZptQeSK3Em5FbzrWRdn+z9hczW8NsBdKgfONvB6YI4o88VtFL9ngZZJEXcM9RWE0pO0erG3BUwnZHSJLaeSO5uZJbUNlAeVYVr7+e3tbV3jCjulJHGMVldP1gRN3UxUsOMA8fHzQNZ1+WJSkdpPMCD4QuSf8VN+ONItLyy2XN9rFvHpxnlmiIx/C4PPp81le3EcFtogm01VglAwrLGDnPlWF1LtDeW+pK2oWLxQZHd55CY9R61bP2gi1aIWcUo74jO3cVIHqKzUpS7RtkhDG1xZ5jew6lBdzXlxl3deXz+lUEjNM7PJncTmvWdZ7IX15A62VyZe6U7hKeWPpkV5Nfxy21y8MwKyocMrHkV6cdUeDLdnQoIqLcx+E0eFiepH50+aPKnkfnWpkURO16vNHvAhAJqnvI9rdaZbuyNkZo7Do9wX6caSvVZ2/8AOf2qVb/TbSJB/wBebPvJJ/ivT5NLg39UU+xo8VhbRerN67q5vln9Ot4sfw80X6YaKjBgGVgcgEy1pJba9AwLxpF3bwAuAD+I46VrDZ2pHQgf1n96F9msk6xjP9VDnJ9saxwXSM6YLy4k72WZwwG3PHT8xXIbFIJ2l3Nubqw8R/8Ar4q2ma3GRHbvn9KAJGU4SBAT5sKjm/pXCPwgXdjaSlXlM7MOnh2/5qVaw27Q90Zp8fyscY/EGjDvCTmGFj7Z4oihwMi1iyPY0c2wUIrpFTqPZLTrvxTxxTE9A0jfvQYeytnbSQCBIYUgBdSABhieoPX1q/ilcsSREhHltxRWmZXT7g3pjJGec002JpWjPpDawmRYJZFLHLNHnxfrURtA0K6m7y4gLTE8tJEpJq7Np9olbM6Ag+SgVPtraO3XDbHb186XJlOMfhn/APT2gREbYYv7YV/aiLoOnSf8KxkDpi3XNX8gtuS6KTSEtsgISPFHJhxRlbjSIYWwtqnvlAK7HpankWakeqgVpZ33/chUn+ZuaDGs7sRIoUeqjFK2NJDJooj4hKpx70WHu5EBZwP0pz26cl5FXHkp60PdbxSBRuYHzBpi7HvHbqcGUn2BoEscIHhlbj2opSJiWUHH9VDmhTPBJ9+lAENZHVjgA48jRoPGCzHLZpgUIeRS2qGyHxUllgkK4yHUN6AUhG+Dksf7sVCRhuwrNuogcr94OT8mmmJolBCMEgn3PNEuYisEMgxtAPUVADPI42Bio8q0AiVtNg3LnBOc1cVdmc3TRRwzZOREhPstSVjMhyUIFSHtY88DB9qGYXTgA4qaHYkt/F5kfFJoskBBuHvxTJGaMdWoULOvQ9fWgewkgnztWNcfNEQzRjmIAU/vG28YzQ2kuZBgEY+KAIsttCnJlxmmJaqclJCfxoplBGDCc59KbJM6k7EwMdPekUkIWpBzubOPWmlFGTvYn3NQX1RjJsZCG9aaLlpFyjxgipaGS2kXGA+D70L/AG85LVTSXMrSFgRSWd5D4iR8UqZVl7HIkbA560ZpoyfEx/Cs3I6qT4iceeaUEyM3ilwPbmnTFo1FtcpHIAWG33NXkcyPZ5DDANY5EgYAmcnFTra5SOzn2TEgHOMVeNtGWSNovvAOdxoEsqpkF+tZW61GZjlZ229cAUNb7eeXcn3osfE1PexMpySaiSBcHaevvVF38hbwMce9EEpVuSTU2Oi6Upgbs5+akQsi8HP51TLOSOAcCni6553D14osHE//2Q==","chai":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMABgQFBgUEBgYFBgcHBggKEAoKCQkKFA4PDBAXFBgYFxQWFhodJR8aGyMcFhYgLCAjJicpKikZHy0wLSgwJSgpKP/bAEMBBwcHCggKEwoKEygaFhooKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKP/AABEIAIAAgAMBIgACEQEDEQH/xAAcAAACAgMBAQAAAAAAAAAAAAAFBgIEAQMHAAj/xAA4EAACAQMDAgQCCAUEAwAAAAABAgMABBEFEiExQQYTUWEicQcUFTJCgZGhFiNSwdEkYrHwMzSC/8QAGwEAAgMBAQEAAAAAAAAAAAAAAwQAAQIFBgf/xAAkEQACAgIBBAIDAQAAAAAAAAABAgADBBESBSExQRNRFCIyYf/aAAwDAQACEQMRAD8A5lPECtDeYpPSjLDIxVWe3DV0WXYnm67Sh2Ja03VTDgE0U+3Afx0rNZnPGa1m1cdC1A+CPDP+46wa8qc7v3qtqeumRThu1KRglA4dqj5Mp6scVXwGb/PEupBNrFyYogSTk9KrX+h3Nqv3SwHXA5FO/g+2+oaBdXe0C4lkEcbHqBjnFW1jUptmDPu9TnHv61ybc56rSq+BOzTgJfUHbyZxu7gY545qosci9K6V4g8OASNJAAeMlR6euKVn0/BwRT9LJkryWIXM+G3B/H3F5mf3qO9885o82n+1a2sPat/jwY6gPcDmRsd6jGSzciizWPtWEs8HpUFBBlvmqRPWKZIyKKpACOlabaDHar6DApxV0Jx7rNnYhPNYzUc1jNE1F9zJNY4qJNYzV6lcpnArwC5HFYzWM81NSuUfAipoekwLgZUyHnnJqJjkL/BGzYP3iQAPzNadTlMWl6UyY/8AWUGq6To8aGaXGeAgPLf4rxNxPytv7M+mYyj4E19CEXcYYfCxAxhTk0vatp0bL5tsCepYYo/FsjhWUYhiJ4bIw3yJ61VvZVjkLoDz/VgZo1FrUuHWL5WMmQhreJxiHORUDEp7Ux3tjHcJ9ZhwoIy6f01Ws9PEm5iQFHUmvQpnVMnMnU8lZ0u9bOAgJoBjpXltQ3OOKe7fQLCUBJLrDY6irT6BpqQlYpWOPxGgN1WgRhei3k95zlYth6VusbWW7uo7eBC8shCqo6k023uhorqUdWGM0R8OWUOj6fcaw+1pWJhg/wBvqf7VLOq1KhZfMidDuawK3iImaxmvBHPRTU44JZGwqEmuvsTgcWPgTWa9mi9joVzdSBcHn0FN+n+APNjBk3E0NrkX3DJh2v4E5xmsZrqEn0dIBn4gKv6R9H8SsC6E/OhnJSGXp1pPeKF2rHwrYXDq2UXaBjkjJoZoUaNfhpTuQ/dTua6nruiW1lp8sV4CIIYjIoHY1xebWkCyrZyMoY/Cw4OK8rfr5mP+z3uET8Cr7Aj1qT6bayrc3I+tXIXEa7cxxD2HpQu5vmvGKxAFO5C8jNLcUNxcHznMjhlwcfFgjt6+lMvh9YTGrxTmUjhkbPHtVHxuQjRheDR3+xLlCf50keB65pcsNLvIvKkuFKoGxIPXmugWMLPERnK9vahmvERwY5BJ3HB9KRe071CqgPmD3tra3kxsOeG59Kk0kULIueXX4h/as6rK40+KaUANJgKPbIodH/qtTBkII27iKwCTCEAS3d3CXXkJBjCrg4+VX9RMY8JwWCAGUoQSOxNLloPK1WSN32gsSR6D2ojc3KLGrrwV+6B64oig7mGOhJfYXkjlRV6w02IyqCoolcTLNMQvStMjeQhYH866xz2nKGFWPUdfD2mWMSguFBpl+sadaJyy1xSDXLgSuvnFQOlWTdT3C75JmI+dYOb/AJCDEE6feeIdOUFQymqCeLrSCTGOK50Jt5woNbWCquZDmhHMc+IUYiCNuv6xDrNrdiFTu8raAB1rg9nYRTapHZ3Bjh+Ir8Zx+nvXU9DL3OoCOBcj8Xyqdx4Bjl1E3rzBMNuCY4/OgG3bcjDp+g4iCrTRYbCJRFJ5jH8YG0j3xRS1tUlYSuqhh3xgmpy2eyfyEyAPQ0XtrJ/IyFGQO/egvaT4mwoHczQjbOFGAO2KXNehluMmLkrkt+XpTXbWcsk580jYRnFDbCykbWriJypiCkkH9KCBvzN8gIuS3sWo6J5gHxW7hQDxj50Mhvo7eO6u128LkKfQHP8Ab/itOrW8lrLrUFspaIvuXjjcB0/elyK1uLi0s4zuBuZQjMPY0ZE3Ms8uwz3JJvpXy82WVfbP+aLI/nRqzYJQYXPQt3Nade0mc6jBFA2yLywqjsMGjd3ouyK2jil2lAMt1/ajcQIDnuFXDL8603k/8g564ohuSQUD1lxGpwaEBNQBNLi4GDyTR6yuAIwrnjFKYlD3WQaN2JMnJrXqSGS6xple9aWdm6nNSjUkc1GY7VNCMIIzeC12TSsByRyaLazet/448FjxgmlnwnfbHmBHbipX18sTSTySAkdBUbuJQH7Q3aWgIBJO7rknNS8QeIbHQtPD3c4Vjwqr95j7DqaWdKudW1iTdb3At7fPUDJ/ehvjaxtbPXdPkmAfMZYNIMiSQYOGx2IyMCiY9QdtGDufiu5qH0n28cu6ew1JIMnExT4ePbr3pr0rXLSUNqVvIr28yAqw6HNcO8QRahe+JrbyQqRSZdkThFyTkfL0px+jaVE1+50MndE0XnqCOFccMAPfg/lT74yAbWKLcxOjGPxOfLspDEp3zfESOpJpc06SO1t0L5BUAqvfcc/2xT/r2nB7d2GBtxzjp/3Fc8vUC3IXsG70uiAnQh2c63L2o6zFGFuZvhES9TSheeOL+4nLWtqWhzwzt19wKpeOrrd9WtAwVXbfIc+nQfrS5PBK97FJDL/JGBkD9cCn0pXWzFHtI7Cd5jn2g5OKXfEF5nKg5zW64um5560Buy09xj0rlAR8mQslPngsKZYMcY6UNsoQAARzRFF2iqbtIveEI3PAre+3y+eTQdrvyjz19KzHdSTtgLtHvQvMKIY0sCKY46MMVC70xpZyfMIX9RXrKRUAyuW96PWE8UiMsoAOOprSiRjqDrWf7PizbhiFGDiqerS2niC2NtdOEmB3I2drA9iD61c1G+trUNBOcRt3FCIVj35UhoxyD14oikodiDIDDRgNvCHiBpVjsLi1lyfhkkXLAe+DijOgeEJfCupRajqF01zqT5VVjGFUtwSSetMWkXFxbgPBKBFnkBea2Xsj38ilg3lKQSR1bmjNlNrUwlA3uMWolE05RNg/Dk7ee3+a5hcxo93I7DhT0xjinO41IMkjScBNynJ6AUjareRxq80J79Dzx2rNTHe5LE0NRMvtEk1y/lMbqrbioGeDVeLwZqMTnF1CCDwGHJo3a3CwXnnQRlY2JPPUGr9zL9ZQtM+F688/nTQvYDUAagTua5JRNzG3SsQIWkBP3q6TF9GUfG65YfKrlt9HVlFJ/MnlP50MY7SG5YhpsQDI5r0k6IpOa6gPAmlcbjI3/wBVNPAOhs38yB3HoXNUcZjLGQgnGzK1xNtXge1FtNt3QbSMe9dctvBPh6EZjsFBH+41W1XwfAF3WDYGOFbtQmxHA7Qq5SGc9Wyk8wMW2L/zRBFghXMkuPfmrcmnXVtI0Vyh29mBobeLJakhYwF/rIyf3pcDidGH5Bh2mq8hsp23NIxP9QR/8mtCw2TyKkN0QemCCo/cCsvqMoyjXDKewB/xQmbUpInObmXr0B600oGoBiYcitLqOccboMdm6fOjV7cfVNFdwgdo13lY/iP/AHFCNM1mO4jDhm8wDGcgEV6bWxEWSR4/i64XBNT4tmV8moNvNYsTbrIs4kR1I3Y9etJWs6lC0bCFtqDq2OKjrSQJcXU9kqjz8s0Sk4DeooJFp899LA7xkRr2bv8AKmq6O/aZe0cYVsLktZozABD93dwarTtPK58ssIj3NGk025dFVIwB0GRmtg8PXDtlicnvR1xXY7AijZKDyZ9JRy8dazJKCOaV21uNfxCtUuvJtPxCmBjv9RM5CD3GrzgFyCKktyD1pIbxCo/FUf4jUdDmiDEsPqYOZWPcfEuADjPWs/WQVdM9KQDr8jEbakutzFs80QYFhgj1Coe423oiuYSGA3DoaUtRiwjKy9PUVL7Slbuea8Lpj2z86xZ0hrO5MtOsJX47xC1eylWQmCJjuPJFDhpt7LwLdiOwxXTRtblkX9K2oUTsorVfRlX+mlP1zl/Kzmtt4d1FnWTa6kdAO1MsHh2WeIG5JDj8RFNgnRMcgViS9iB+JuKaXp1axZ+rWNFf+EYCRvUN/erdv4ehjIAjUY6UXfUYkbjmq8mqoG4ppcdV9RR81m9zXHpaKcYFTGnoG5AqvLq2G6gVUk1YGQAOMk460UKoizWu0//Z","mike":"data:image/jpeg;base64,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"};
+const IMG = {};
+for (const k of Object.keys(PHOTO)) { const im = new Image(); im.onload = () => kick(); im.src = PHOTO[k]; IMG[k] = im; }
+
+/* ---------- ことば（ふざけた一言は猫のふきだしと見出しだけ。下の理由は算数の文） ---------- */
+const CAT = {
+  thin: ['みずっぽ〜い', 'まだまだ〜', 'うすうす〜'],
+  near: ['もうちょい！', 'あとひとふり？', 'おしい！'],
+  salty: ['しょっぱ〜！！', 'ひげがピーン！', 'こすぎ〜！'],
+  watery: ['うすまりすぎ〜', '水っぽすぎ〜！', 'ほぼ水〜'],
+  ok: ['ぴったり！', 'これこれ〜！', 'さすが！', 'いいこさ！'],
+  calc: ['せいかい！', 'すごい！', 'ばっちり！'],
+  miss: ['あれれ？', 'おっとっと', 'ドンマイ！', 'もう一回！'],
+  pour: ['うすまる〜', 'どぼどぼ〜'],
+  heat: ['ゆげ、ほかほか', 'ぐつぐつ〜'],
+  shake: ['ふりふり〜', 'さらさら〜'],
+  mix: ['まざる〜', 'ぐるぐる〜']
+};
+const COMBO_WORD = { 3: 'いいね！', 5: 'ノリノリ！', 8: 'しおマスター！', 12: '伝説のラボ長！' };
+const comboWord = n => COMBO_WORD[n] || (n > 12 && n % 5 === 2 ? 'すごすぎる！' : '');
+const TITLES = [[0, 'しおみならい'], [10, 'さじ係'], [25, 'メーター番'], [45, '水さし名人'], [70, 'こさの名人'], [100, '食塩水はかせ'], [140, '結晶コレクター'], [200, 'ラボの王さま']];
+const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
+const JOKE_RES = { 3: ['パーフェクト！', '猫たち、大よろこび！'], 2: ['いいこさ！', 'あと少しでパーフェクト！'], 1: ['ラボはいつでも待ってるよ', 'もう1回、ふってみよう！'] };
+
+/* ---------- 画面の層 ---------- */
+const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const DOWN = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CUBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.6v9.8L12 21.5l-8.5-4.6V7.1z" fill="#eef6ff" stroke="#7fa6d6" stroke-width="1.4" stroke-linejoin="round"/><path d="M3.5 7.1L12 11.7l8.5-4.6M12 11.7v9.8" fill="none" stroke="#7fa6d6" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 11.7l8.5-4.6v9.8L12 21.5z" fill="#cfe2fb"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const starSvg = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="' + (on ? '#ffcf3f' : 'none') + '" stroke="' + (on ? '#d18a00' : 'currentColor') + '" stroke-width="1.6" stroke-linejoin="round" opacity="' + (on ? 1 : .45) + '"/></svg>';
+const stars = n => '<span class="shokuenStars" role="img" aria-label="星' + n + 'つ">' + [1, 2, 3].map(i => starSvg(i <= n)).join('') + '</span>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const root = document.createElement('section');
+root.className = 'shokuenV'; root.id = 'shokuenView'; root.hidden = true;
+root.setAttribute('data-neko-play', 'shokuen');
+root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'ねこの食塩水ラボ');
+root.innerHTML =
+  '<div class="shokuenIn">' +
+    '<div class="shokuenBar"><button class="shokuenIc" id="shokuenX" aria-label="もどる">×</button><b class="shokuenTitle">食塩水ラボ</b>' +
+      '<button class="shokuenLv" id="shokuenLv" aria-label="段階をえらぶ"></button><button class="shokuenIc" id="shokuenMu"></button></div>' +
+    '<div class="shokuenStat"><span id="shokuenSA"></span><span class="shokuenCb" id="shokuenSC" hidden></span><span class="shokuenXt" id="shokuenXt"></span></div>' +
+    '<div class="shokuenAsk" id="shokuenAsk" hidden><p class="shokuenProb" id="shokuenProb"></p><p class="shokuenQ" id="shokuenQ"></p>' +
+      '<p class="shokuenAns" id="shokuenAns" hidden></p><p class="shokuenMsg" id="shokuenMsg" role="status" aria-live="polite"></p></div>' +
+    '<div class="shokuenStage" id="shokuenStage"><canvas id="shokuenCv" role="img" aria-label="ラボの台の図"></canvas>' +
+      '<div class="shokuenPanel" id="shokuenPanel" hidden></div></div>' +
+    '<div class="shokuenDock" id="shokuenDock"></div>' +
+    '<div class="shokuenSh" id="shokuenSh" hidden><div class="shokuenShIn" id="shokuenShIn"></div></div>' +
+  '</div>';
+document.body.appendChild(root);
+const $s = id => document.getElementById(id);
+const cv = $s('shokuenCv'), stage = $s('shokuenStage'), askEl = $s('shokuenAsk');
+const g = cv.getContext('2d');
+
+/* ---------- 音：ページの中で作る。アプリの消音に従う ---------- */
+let lmute = false;   // only used when the page has no mute switch (a test page)
+const muted = () => { const m = document.getElementById('mute'); return m ? m.getAttribute('aria-pressed') === 'false' : lmute; };
+let actx = null, noiseBuf = null;
+const ac = () => {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } }
+  if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+  return actx;
+};
+const tone = (a, t, f, d, type, vol, f2) => {
+  const o = a.createOscillator(), gn = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .008); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + d + .03);
+};
+const noise = (a, t, d, f1, f2, vol) => {
+  if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate * .5, a.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+  const s = a.createBufferSource(), bp = a.createBiquadFilter(), gn = a.createGain();
+  s.buffer = noiseBuf; bp.type = 'bandpass'; bp.Q.value = 1.2;
+  bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .012); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+  s.connect(bp); bp.connect(gn); gn.connect(a.destination); s.start(t); s.stop(t + d + .02);
+};
+const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+const sfx = (kind, n) => {
+  if (muted()) return;
+  try {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime + .005;
+    if (kind === 'shake') { noise(a, t, .05, 5000, 2500, .07); tone(a, t, 2400 + Math.random() * 600, .02, 'square', .015); }
+    else if (kind === 'pour') { noise(a, t, .16, 600, 1400, .12); tone(a, t, 300 + Math.random() * 80, .1, 'sine', .03, 420); }
+    else if (kind === 'heat') { tone(a, t, 500 + Math.random() * 400, .05, 'sine', .05, 900); noise(a, t + .02, .08, 2500, 900, .04); }
+    else if (kind === 'tick') tone(a, t, 1500, .025, 'square', .02);
+    else if (kind === 'click') { noise(a, t, .04, 3000, 1500, .1); tone(a, t, 900, .05, 'square', .035, 500); }
+    else if (kind === 'ok') { const f = 523.25 * Math.pow(2, PENTA[Math.min(PENTA.length - 1, Math.max(0, (n || 1) - 1))] / 12); tone(a, t, f, .16, 'triangle', .15); tone(a, t + .06, f * 1.5, .14, 'triangle', .08); tone(a, t + .12, f * 2, .2, 'sine', .06); }
+    else if (kind === 'bad') { tone(a, t, 330, .09, 'sine', .14, 520); tone(a, t + .09, 520, .16, 'sine', .12, 260); }
+    else if (kind === 'salty') { tone(a, t, 180, .12, 'square', .07, 140); tone(a, t + .13, 150, .2, 'square', .07, 90); noise(a, t, .25, 900, 300, .1); }
+    else if (kind === 'watery') { tone(a, t, 700, .35, 'sine', .1, 200); }
+    else if (kind === 'pop') tone(a, t, 520, .12, 'sine', .12, 880);
+    else if (kind === 'xt') { [1568, 2093, 2637].forEach((f, i) => tone(a, t + i * .05, f, .12, 'triangle', .06)); }
+    else if (kind === 'combo') { tone(a, t, 330, .3, 'sawtooth', .04, 990); [659.25, 830.6, 987.8, 1318.5].forEach((f, i) => tone(a, t + .2 + i * .06, f, .2, 'triangle', .1)); }
+    else if (kind === 'party') { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(a, t + i * .1, f, .16, 'triangle', .13)); [1046.5, 1318.5, 1568].forEach(f => tone(a, t + .56, f, 1, 'triangle', .08)); }
+  } catch (e) {}
+};
+const renderMute = () => { const m = muted(); $s('shokuenMu').innerHTML = m ? SPK_OFF : SPK_ON; $s('shokuenMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
+
+/* ---------- 色：ラボの台はいつも明るい（字の色も台の上はこい色） ---------- */
+const COL = {
+  bench: '#eef3ff', bench2: '#dfe8fb', grid: 'rgba(40,70,160,.07)', ink: '#18213a', sub: '#4f5a78', glass: 'rgba(90,120,170,.75)', glassF: 'rgba(255,255,255,.55)',
+  water: 'rgba(110,185,255,.55)', water2: 'rgba(70,150,235,.6)', salt: '#ffffff', saltL: '#7fa6d6', ok: '#14995a', okBg: '#d8f5e6', no: '#d83a22', hint: '#1d3cb4',
+  band: 'rgba(40,190,110,.35)', bandL: '#1f9d5c', unknown: '#e0670f', meterBg: '#ffffff', flame: '#ff8a2a', flame2: '#ffd34d',
+  font: '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif'
+};
+const FZMIN = 14;   // 図の中の数字・ラベルは14px以上
+const font = (px, w) => (w || 900) + ' ' + Math.max(FZMIN, Math.round(px)) + 'px ' + COL.font;
+
+/* ---------- 大きさ ---------- */
+let W = 300, H = 300, DPR = 1;
+const resize = () => {
+  const r = stage.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  kick();
+};
+if (window.ResizeObserver) new ResizeObserver(() => { if (open) resize(); }).observe(stage);
+window.addEventListener('resize', () => { if (open) resize(); });
+
+/* ---------- 状態 ---------- */
+let open = false, raf = 0;
+let R = null;          // the stage being played (null = before a stage)
+let fx = [];           // stamps, rings, grains, steam, confetti, flying crystals
+let timers = [];
+let LAST = null;       // the boxes drawn in the last frame (labels, tools) for checking
+const later = (f, ms) => { const r = R; const id = setTimeout(() => { timers = timers.filter(x => x !== id); if (R === r && open) f(); }, ms); timers.push(id); };
+const RN = () => R && R.r;
+const C = () => R && R.C;
+const step = () => R && R.C && R.phase === 'ask' ? R.C.steps[R.si] : null;
+
+/* ---------- 文を出す ---------- */
+const setMsg = (t, cls) => { const m = $s('shokuenMsg'); m.innerHTML = t ? (cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t)) : ''; };
+const showAsk = on => { askEl.hidden = !on; };
+const setProb = t => { $s('shokuenProb').innerHTML = t; };
+const setQ = t => { $s('shokuenQ').textContent = t || ''; };
+const statSet = () => {
+  if (!R) { $s('shokuenSA').textContent = ''; $s('shokuenSC').hidden = true; }
+  else {
+    $s('shokuenSA').textContent = '注文' + Math.min(R.i + 1, R.rounds.length) + '/' + R.rounds.length;
+    const c = $s('shokuenSC'); c.hidden = R.combo < 2; c.textContent = R.combo + 'れんぞく';
+  }
+  $s('shokuenXt').innerHTML = CUBE + '<span>' + st.xt + '</span>';
+};
+const lvButton = () => { $s('shokuenLv').innerHTML = '段階' + posOf(st.sel) + DOWN; };
+const bubble = (t, ms) => { if (R) { R.bub = { t, t0: performance.now(), ms: ms || 1700 }; kick(); } };
+
+/* ---------- ラボの道具の場所（毎回、画面の大きさから決める） ---------- */
+const L = {};
+const layout = () => {
+  const r = RN(), view = R ? R.view : 'none';
+  L.view = view;
+  const pad = Math.max(8, Math.min(W, H) * .03);
+  if (view === 'touch') {
+    const mw = clamp(W * .17, 54, 66);
+    L.meter = { x: W - mw - pad, y: pad + 4, w: mw, h: H - pad * 2 - 8 };
+    const lw = L.meter.x - pad * 2;
+    const tool = r.t;
+    const top = tool === 'heat' ? pad + 46 : clamp(H * .26, 56, 96) + pad;
+    const bot = tool === 'heat' ? clamp(H * .22, 46, 80) : 26;
+    const bh = clamp(H - top - bot - pad - 22, 60, 190), bw = clamp(Math.min(lw * .58, bh * .95), 64, 170);
+    L.beaker = { x: pad + (lw - bw) / 2 + 6, y: top, w: bw, h: bh };
+    const b = L.beaker;
+    if (tool === 'shake') L.tool = { k: 'shake', x: Math.min(b.x + b.w * .74 - 26, L.meter.x - 60), y: Math.max(pad, top - 70), w: 52, h: 62 };
+    else if (tool === 'pour') L.tool = { k: 'pour', x: Math.min(b.x + b.w * .55, L.meter.x - 88), y: Math.max(pad, top - 74), w: 80, h: 66 };
+    else if (tool === 'heat') L.tool = { k: 'heat', x: b.x + b.w / 2 - 34, y: b.y + b.h + 10, w: 68, h: Math.max(40, H - (b.y + b.h + 10) - pad) };
+    const cr = clamp(Math.min(W, H) * .085, 17, 28);
+    L.cat = { x: pad + cr, y: tool === 'heat' ? pad + cr : top - cr - 6, r: cr };
+    if (L.cat.y - cr < pad) L.cat.y = pad + cr;
+  } else if (view === 'mix') {
+    const mw = clamp(W * .17, 54, 64);
+    L.meter = { x: W - mw - pad, y: pad + 4, w: mw, h: H - pad * 2 - 8 };
+    const lw = L.meter.x - pad * 2;
+    const jh = clamp(H * .3, 46, 110), jw = clamp(Math.min(lw * .3, jh * .9), 44, 96);
+    L.A = { x: pad + 4, y: pad + 22, w: jw, h: jh };
+    L.B = { x: L.meter.x - pad - jw - 4, y: pad + 22, w: jw, h: jh };
+    const bh = clamp(H - (L.A.y + jh) - pad - 40, 54, 150), bw = clamp(Math.min(lw * .55, bh * 1.4), 80, 210);
+    L.beaker = { x: pad + (lw - bw) / 2 + 4, y: H - pad - 24 - bh, w: bw, h: bh };
+    const cr = clamp(Math.min(W, H) * .075, 16, 26);
+    L.cat = { x: (L.A.x + L.A.w + L.B.x) / 2, y: L.A.y + cr + 2, r: cr };
+  } else if (view === 'calc') {
+    const c = C(), n = c.jars.length;
+    const top = pad + 22, gap = n === 3 ? 22 : 40;
+    const colW = (W - pad * 2 - gap * (n - 1)) / n;
+    const lab = 2 * 20 + 6;
+    const barH = c.bar ? 54 : 0;
+    const jh = clamp(H - top - lab - barH - pad - 6, 44, 150);
+    const jw = clamp(Math.min(colW * .8, jh * .9), 40, 120);
+    L.jars = c.jars.map((j, i) => ({ j, x: pad + i * (colW + gap) + (colW - jw) / 2, y: top, w: jw, h: jh, cx: pad + i * (colW + gap) + colW / 2, colW }));
+    L.ops = [];
+    for (let i = 0; i + 1 < n; i++) L.ops.push({ x: pad + (i + 1) * colW + i * gap + gap / 2, y: top + jh * .5 });
+    L.bar = c.bar ? { x: pad + 6, y: top + jh + lab + 10, w: W - pad * 2 - 12, h: 22 } : null;
+    if (c.bar && n === 1) {   // one jar: the jar on the left, the bar on the right when there is room
+      const jw1 = clamp(Math.min(W * .32, (H - top - lab - pad) * .9), 44, 120), jh1 = clamp(H - top - lab - pad - 6, 44, 150);
+      L.jars[0].x = pad + 8; L.jars[0].w = jw1; L.jars[0].h = jh1; L.jars[0].cx = pad + 8 + jw1 / 2; L.jars[0].colW = jw1 + 20;
+      const bx = pad + 8 + jw1 + 26;
+      L.bar = { x: bx, y: top + jh1 * .38, w: W - bx - pad - 6, h: 22 };
+    }
+  }
+};
+
+/* ---------- 描く道具 ---------- */
+const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+let LB = [];   // labels drawn this frame: { t, x, y, w, h, s }
+const text = (t, x, y, px, col, align, base, w) => {
+  g.font = font(px, w); g.fillStyle = col; g.textAlign = align || 'center'; g.textBaseline = base || 'middle';
+  g.fillText(t, x, y);
+  const m = g.measureText(t), tw = m.width, s = Math.max(FZMIN, Math.round(px));
+  const x0 = (align === 'left') ? x : (align === 'right') ? x - tw : x - tw / 2;
+  const y0 = base === 'top' ? y : base === 'bottom' ? y - s : y - s / 2;
+  LB.push({ t, x: x0, y: y0, w: tw, h: s, s });
+};
+// 写真の猫（丸）とふきだし
+const drawCat = (c, key, bub) => {
+  if (!c) return;
+  const im = IMG[key];
+  const hop = R && R.hop && !reducedMo() ? Math.max(0, 1 - (performance.now() - R.hop.t0) / 500) : 0;
+  const shake = R && R.shk && !reducedMo() ? Math.max(0, 1 - (performance.now() - R.shk.t0) / 450) : 0;
+  const dx = shake ? Math.sin(performance.now() / 22) * 5 * shake : 0, dy = hop ? -Math.sin(hop * Math.PI) * 10 : 0;
+  g.save(); g.translate(c.x + dx, c.y + dy);
+  g.beginPath(); g.arc(0, 0, c.r + 3, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+  g.beginPath(); g.arc(0, 0, c.r, 0, Math.PI * 2); g.save(); g.clip();
+  if (im && im.complete && im.naturalWidth) g.drawImage(im, -c.r, -c.r, c.r * 2, c.r * 2); else { g.fillStyle = '#ccd'; g.fill(); }
+  g.restore();
+  g.lineWidth = 2; g.strokeStyle = '#9fb3e0'; g.beginPath(); g.arc(0, 0, c.r + 2, 0, Math.PI * 2); g.stroke();
+  g.restore();
+  if (bub) {
+    // 吹き出しは、さわる道具・指のお手本の字・量の札にかからない所へ。ねこの右→ねこの下の順に、16pxか14pxの1行で入る所をさがす。
+    // 段階6（AとBのあいだ）は、ねこの下のすき間に。入らなければ2行（行の頭に小さい字や〜が来ない所で切る）
+    const NOHEAD = 'ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮー〜！？。、」）';
+    const mw = (t, p) => { g.font = font(p); return g.measureText(t).width; };
+    const maxX = (L.meter ? L.meter.x : W) - 4;
+    const avoid = LB.filter(b => !b.b).map(b => [b.x, b.y, b.w, b.h]);
+    if (L.view === 'touch' && L.tool && L.tool.k !== 'heat') avoid.push([L.tool.x, L.tool.y, L.tool.w, L.tool.h]);
+    if (R && R.demo && R.phase === 'touch' && L.view === 'touch' && L.tool) { const t = L.tool, w = mw('ここを長おし', 14), ly = t.y + t.h + 4 < H - 22 ? t.y + t.h + 14 : t.y - 12; avoid.push([t.x + t.w / 2 - w / 2, ly - 10, w, 20]); }
+    const free = (x, y, w, h) => x >= 2 && y >= 2 && x + w <= maxX && y + h <= H - 2 && !avoid.some(a => x < a[0] + a[2] && a[0] < x + w && y < a[1] + a[3] && a[1] < y + h);
+    let px = 14, lines = [bub], bx, by, tw = 0, found = false;
+    if (L.view === 'mix') {
+      const gapL = L.A.x + L.A.w + 2, gapR = L.B.x - 2;
+      for (const p of [16, 14]) { const w = mw(bub, p); if (w + 16 <= gapR - gapL) { px = p; tw = w; found = true; break; } }
+      if (!found) {
+        let best = null;
+        for (let k = 2; k <= bub.length - 2; k++) { if (NOHEAD.includes(bub[k])) continue; const w = Math.max(mw(bub.slice(0, k), 14), mw(bub.slice(k), 14)); if (!best || w < best.w) best = { k, w }; }
+        if (best) { lines = [bub.slice(0, best.k), bub.slice(best.k)]; tw = best.w; } else tw = mw(bub, 14);
+      }
+      bx = clamp(c.x - (tw + 16) / 2, gapL, Math.max(gapL, gapR - tw - 16)); by = c.y + c.r + 8;
+    } else {
+      const spots = p => { const w = mw(bub, p) + 16, h = p + 16; return [[c.x + c.r + 10, c.y - h / 2], [Math.max(4, c.x - c.r), c.y + c.r + 6], [c.x + c.r + 10, c.y + c.r + 2]].map(q => [q[0], q[1], w, h]); };
+      for (const p of [16, 14]) { for (const q of spots(p)) if (free(q[0], q[1], q[2], q[3])) { px = p; tw = q[2] - 16; bx = q[0]; by = q[1]; found = true; break; } if (found) break; }
+      if (!found) { const q = spots(14)[1]; px = 14; tw = q[2] - 16; bx = Math.min(q[0], Math.max(4, maxX - q[2])); by = q[1]; }
+    }
+    g.font = font(px);
+    const lh = px + 6, bw = tw + 16, bh = lines.length * lh + 10;
+    if (by < 2) by = 2;
+    g.fillStyle = '#fffbe6'; g.strokeStyle = '#e0b84a'; g.lineWidth = 1.5;
+    rr(bx, by, bw, bh, 12); g.fill(); g.stroke();
+    lines.forEach((t, i) => { text(t, bx + bw / 2, by + 5 + lh * i + lh / 2, px, '#6b3a00'); LB[LB.length - 1].b = 1; });
+  }
+};
+// つぶの場所（回ごとに決めて変えない：[0〜1, 0〜1]）
+const dotsFor = n => { const a = []; let sd = 7 + n; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; for (let i = 0; i < n; i++) a.push([rnd(), rnd()]); return a; };
+// ビーカー：b は {x,y,w,h}（ガラスの外の大きさ）、T：食塩水、s：食塩、cap：目いっぱいの食塩水、opt.dots：つぶの場所、opt.k：食塩1g のつぶの数
+const drawBeaker = (b, s, T, cap, opt) => {
+  opt = opt || {};
+  const ix = b.x + 4, iw = b.w - 8, ib = b.y + b.h - 4, ih = b.h - 12;
+  const lv = clamp(T / cap, 0, 1) * ih;
+  // 液
+  if (T > 0) {
+    g.save(); rr(ix, b.y + 8, iw, b.h - 12, Math.min(10, iw * .15)); g.clip();
+    const grd = g.createLinearGradient(0, ib - lv, 0, ib); grd.addColorStop(0, COL.water); grd.addColorStop(1, COL.water2);
+    g.fillStyle = grd; g.fillRect(ix, ib - lv, iw, lv + 2);
+    if (opt.wob && !reducedMo()) { g.fillStyle = 'rgba(255,255,255,.35)'; const t = performance.now() / 160; g.beginPath(); g.moveTo(ix, ib - lv); for (let x = 0; x <= iw; x += 6) g.lineTo(ix + x, ib - lv + Math.sin(t + x / 9) * 2); g.lineTo(ix + iw, ib - lv + 4); g.lineTo(ix, ib - lv + 4); g.fill(); }
+    // 食塩のつぶ（数＝食塩の重さ）。液の中にちらばる
+    const k = opt.k || 2, n = Math.min(opt.dots ? opt.dots.length : 0, Math.round(s * k));
+    const rd = clamp(iw / 46, 1.6, 3);
+    for (let i = 0; i < n; i++) {
+      const d = opt.dots[i], x = ix + 4 + d[0] * (iw - 8), y = ib - 3 - d[1] * Math.max(0, lv - 6);
+      g.beginPath(); g.arc(x, y, rd, 0, Math.PI * 2); g.fillStyle = COL.salt; g.fill(); g.lineWidth = 1; g.strokeStyle = COL.saltL; g.stroke();
+    }
+    g.restore();
+  }
+  // ガラス
+  g.save(); g.lineWidth = 2.4; g.strokeStyle = COL.glass;
+  g.beginPath(); g.moveTo(b.x, b.y + 2); g.lineTo(b.x + 4, b.y + 8); g.lineTo(b.x + 4, ib - 8); g.quadraticCurveTo(b.x + 4, ib, b.x + 12, ib); g.lineTo(b.x + b.w - 12, ib); g.quadraticCurveTo(b.x + b.w - 4, ib, b.x + b.w - 4, ib - 8); g.lineTo(b.x + b.w - 4, b.y + 8); g.lineTo(b.x + b.w, b.y + 2); g.stroke();
+  g.strokeStyle = 'rgba(90,120,170,.35)'; g.lineWidth = 1.2;
+  for (let i = 1; i <= 4; i++) { const y = ib - ih * i / 5; g.beginPath(); g.moveTo(b.x + 4, y); g.lineTo(b.x + 4 + Math.min(14, iw * .18), y); g.stroke(); }
+  g.fillStyle = COL.glassF; g.fillRect(b.x + 7, b.y + 12, 3, b.h - 30);
+  g.restore();
+  return { top: ib - lv, ib, ix, iw };
+};
+// こさメーター（縦）：v は今のこさ（％）、band は 0.1％単位、opt.nums：目もりの数、opt.read：上に数を出す、opt.hide：「？」でかくす
+const MMAX = 25;
+const drawMeter = (m, v, band, opt) => {
+  opt = opt || {};
+  const tx = opt.nums ? m.x + 11 : m.x + m.w * .5 - 9, tw = 18, ty = m.y + (opt.read ? 48 : 30), th = m.h - (opt.read ? 58 : 40);
+  const Yv = p => ty + th - clamp(p / MMAX, 0, 1) * th;
+  g.save();
+  rr(m.x, m.y, m.w, m.h, 12); g.fillStyle = COL.meterBg; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#b9c7e8'; g.stroke();
+  text('こさ', m.x + m.w / 2, m.y + 12, 14, COL.sub, 'center', 'middle', 900);
+  rr(tx, ty, tw, th, 9); g.fillStyle = '#eef2fb'; g.fill(); g.strokeStyle = '#b9c7e8'; g.stroke();
+  if (band && !opt.hide) { const y1 = Yv(band[1] / 10), y0 = Yv(band[0] / 10); g.fillStyle = COL.band; g.fillRect(tx - 6, y1 - 2, tw + 12, Math.max(6, y0 - y1 + 4)); g.strokeStyle = COL.bandL; g.lineWidth = 2; g.strokeRect(tx - 6, y1 - 2, tw + 12, Math.max(6, y0 - y1 + 4)); }
+  if (!opt.hide) {
+    const y = Yv(v);
+    const grd = g.createLinearGradient(0, ty + th, 0, ty); grd.addColorStop(0, '#6ec3ff'); grd.addColorStop(.45, '#ffd34d'); grd.addColorStop(1, '#ff6a3d');
+    g.save(); rr(tx + 3, ty + 3, tw - 6, th - 6, 6); g.clip(); g.fillStyle = grd; g.fillRect(tx + 3, y, tw - 6, ty + th - y); g.restore();
+    g.fillStyle = COL.ink; g.beginPath(); g.moveTo(tx - 9, y - 6); g.lineTo(tx - 1, y); g.lineTo(tx - 9, y + 6); g.closePath(); g.fill();
+  } else text('？', tx + tw / 2, ty + th / 2, 22, COL.unknown);   // 管の上に（目もりの数にかからない）
+  if (opt.nums) for (let p = 0; p <= MMAX; p += 5) { const y = Yv(p); g.strokeStyle = '#8fa0c8'; g.lineWidth = 1; g.beginPath(); g.moveTo(tx + tw, y); g.lineTo(tx + tw + 3, y); g.stroke(); text(String(p), tx + tw + 4, y, 14, COL.sub, 'left', 'middle', 700); }
+  if (opt.read && !opt.hide) { const t = (Math.round(v * 10) / 10) + '％'; text(t, m.x + m.w / 2, m.y + 31, 14, COL.ink, 'center', 'middle', 900); }
+  g.restore();
+  return { Yv };
+};
+// 塩のびん（傾き a）
+const drawShaker = (t, a, on) => {
+  g.save(); g.translate(t.x + t.w / 2, t.y + t.h / 2); g.rotate(a);
+  const w = t.w * .7, h = t.h * .78;
+  rr(-w / 2, -h / 2 + h * .25, w, h * .75, 8); g.fillStyle = on ? '#fff' : '#f7f9ff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#7f8fb5'; g.stroke();
+  rr(-w / 2 - 2, -h / 2, w + 4, h * .3, 6); g.fillStyle = '#c9d4ee'; g.fill(); g.stroke();
+  g.fillStyle = '#7f8fb5'; for (let i = -1; i <= 1; i++) { g.beginPath(); g.arc(i * w * .22, -h / 2 + h * .15, 1.8, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+  text('しお', t.x + t.w / 2, t.y + t.h * .62, 14, COL.sub);
+};
+// 水さし
+const drawPitcher = (t, a) => {
+  g.save(); g.translate(t.x + t.w * .55, t.y + t.h * .6); g.rotate(-a);
+  const w = t.w * .62, h = t.h * .7;
+  g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(w / 2, -h / 2); g.lineTo(w / 2 - 4, h / 2); g.lineTo(-w / 2 + 4, h / 2); g.closePath();
+  g.fillStyle = 'rgba(200,228,255,.9)'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#6d8cc4'; g.stroke();
+  g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(-w / 2 - 10, -h / 2 - 6); g.lineTo(-w / 2 + 2, -h / 2 + 8); g.stroke();
+  g.beginPath(); g.moveTo(w / 2 - 2, -h / 4); g.quadraticCurveTo(w / 2 + 14, -h / 6, w / 2 - 3, h / 4); g.stroke();
+  g.fillStyle = COL.water2; g.fillRect(-w / 2 + 3, -h / 6, w - 6, h * .62);
+  g.restore();
+  text('水', t.x + t.w * .55, t.y + t.h * .62, 14, COL.ink);
+};
+// アルコールランプ（on のときほのお）
+const drawBurner = (t, on) => {
+  const cx = t.x + t.w / 2, by = t.y + t.h;
+  const bw = Math.min(t.w, 60), bh = Math.min(t.h * .55, 34);
+  g.save();
+  g.strokeStyle = '#8b97b5'; g.lineWidth = 3; g.beginPath(); g.moveTo(t.x - 6, t.y + 2); g.lineTo(t.x + t.w + 6, t.y + 2); g.stroke();   // 金あみ
+  g.beginPath(); g.ellipse(cx, by - bh / 2, bw / 2, bh / 2, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(210,230,255,.9)'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#6d8cc4'; g.stroke();
+  g.fillStyle = '#8b97b5'; g.fillRect(cx - 5, by - bh - 8, 10, 9);
+  if (on) {
+    const t0 = performance.now() / 70, fl = reducedMo() ? 1 : 1 + Math.sin(t0) * .12;
+    const fh = (by - bh - 8 - t.y - 4) * fl;
+    g.beginPath(); g.moveTo(cx - 7, by - bh - 8); g.quadraticCurveTo(cx - 9, by - bh - 8 - fh * .5, cx, by - bh - 8 - fh); g.quadraticCurveTo(cx + 9, by - bh - 8 - fh * .5, cx + 7, by - bh - 8); g.closePath();
+    g.fillStyle = COL.flame; g.fill();
+    g.beginPath(); g.moveTo(cx - 3.5, by - bh - 8); g.quadraticCurveTo(cx - 4, by - bh - 8 - fh * .35, cx, by - bh - 8 - fh * .6); g.quadraticCurveTo(cx + 4, by - bh - 8 - fh * .35, cx + 3.5, by - bh - 8); g.closePath();
+    g.fillStyle = COL.flame2; g.fill();
+  }
+  g.restore();
+};
+
+/* ---------- 計算の図：器（はじめ・あと・A・B・まぜた）と、帯の図 ---------- */
+const cellOf = (jid, k) => {   // 'ok'（はじめから分かる）・'new'（答えで分かった）・'no'（まだ）
+  const c = C(); const j = c.jars.find(x => x.id === jid);
+  if (R.known.has(jid + '.' + k)) return 'new';
+  return j && j.know[k] ? 'ok' : 'no';
+};
+const drawJars = () => {
+  const c = C();
+  const maxT = Math.max(...c.jars.map(j => j.T)) * 1.15;
+  L.jars.forEach((J, i) => {
+    const j = J.j;
+    if (J.j.tag) text(j.tag, J.cx, J.y - 11, 15, COL.sub);
+    const dots = R.dots;
+    drawBeaker({ x: J.x, y: J.y, w: J.w, h: J.h }, j.s, j.T, maxT, { dots, k: R.k });
+    // こさ（液の上の白い札）
+    const cp = cellOf(j.id, 'p'), pt = cp === 'no' ? '？％' : j.p + '％';
+    const px = clamp(J.w * .26, 15, 22);
+    g.font = font(px); const tw = g.measureText(pt).width;
+    const py = J.y + J.h * .58;
+    rr(J.cx - tw / 2 - 6, py - px * .7, tw + 12, px * 1.4, 8); g.fillStyle = cp === 'new' ? COL.okBg : '#fff'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = cp === 'no' ? COL.unknown : cp === 'new' ? COL.ok : '#9fb3e0'; g.stroke();
+    text(pt, J.cx, py, px, cp === 'no' ? COL.unknown : cp === 'new' ? COL.ok : COL.ink);
+    // 下の2行：食塩水・食塩
+    const cT = cellOf(j.id, 'T'), cS = cellOf(j.id, 's');
+    const l1 = cT === 'no' ? '？g' : j.T + 'g', l2 = '食塩' + (cS === 'no' ? '？g' : j.s + 'g');
+    const fs = J.colW < 84 ? 14 : 16;
+    text(l1, J.cx, J.y + J.h + 12, fs, cT === 'no' ? COL.unknown : cT === 'new' ? COL.ok : COL.ink);
+    text(l2, J.cx, J.y + J.h + 12 + fs + 6, fs, cS === 'no' ? COL.unknown : cS === 'new' ? COL.ok : COL.sub);
+  });
+  // 矢印・＋
+  const op = c.op;
+  L.ops.forEach((o, i) => {
+    const mix = op && op.k === 'mix';
+    if (mix && i === 0) { text(PLUS, o.x, o.y, 22, COL.sub); return; }
+    g.save(); g.strokeStyle = '#7f8fb5'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(o.x - 12, o.y + 12); g.lineTo(o.x + 10, o.y + 12); g.stroke();
+    g.beginPath(); g.moveTo(o.x + 4, o.y + 6); g.lineTo(o.x + 12, o.y + 12); g.lineTo(o.x + 4, o.y + 18); g.stroke(); g.restore();
+    if (op && !mix) {
+      let t = op.t;
+      if (R.known.has('op')) t = t.replace('？', String(op.v));
+      const col = t.includes('？') ? COL.unknown : R.known.has('op') ? COL.ok : COL.ink;
+      // 2行で（「水」と「＋100g」）。列のすきまにおさめる
+      const k = t.indexOf(PLUS) >= 0 ? t.indexOf(PLUS) : t.indexOf(MINUS);
+      text(t.slice(0, k), o.x, o.y - 26, 14, col);
+      text(t.slice(k), o.x, o.y - 10, 14, col);
+    }
+  });
+  // 帯の図：[食塩｜水]、下にかっこと食塩水ぜんたい
+  if (c.bar && L.bar) {
+    const b = L.bar, bar = c.bar;
+    const sw = Math.max(26, b.w * bar.s / bar.T);
+    g.save(); g.lineWidth = 1.5;
+    g.fillStyle = '#ffffff'; g.fillRect(b.x, b.y, sw, b.h); g.strokeStyle = '#7f8fb5'; g.strokeRect(b.x, b.y, sw, b.h);
+    g.fillStyle = 'rgba(110,185,255,.45)'; g.fillRect(b.x + sw, b.y, b.w - sw, b.h); g.strokeRect(b.x + sw, b.y, b.w - sw, b.h);
+    g.restore();
+    const sKnown = bar.knowS !== false || R.known.has('bar.s');
+    text('食塩' + (sKnown ? bar.s : '？') + 'g', b.x + 2, b.y - 11, 14, sKnown ? (R.known.has('bar.s') ? COL.ok : COL.ink) : COL.unknown, 'left');
+    text('水' + (bar.knowS === false && !R.known.has('bar.s') ? '' : bar.w + 'g'), b.x + b.w - 2, b.y - 11, 14, COL.ink, 'right');
+    // かっこ
+    g.save(); g.strokeStyle = '#7f8fb5'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(b.x, b.y + b.h + 4); g.lineTo(b.x, b.y + b.h + 10); g.lineTo(b.x + b.w, b.y + b.h + 10); g.lineTo(b.x + b.w, b.y + b.h + 4); g.stroke(); g.restore();
+    const tk = bar.knowT || R.known.has('bar.T');
+    text('食塩水ぜんたい' + (tk ? bar.T : '？') + 'g', b.x + b.w / 2, b.y + b.h + 22, 14, tk ? (R.known.has('bar.T') ? COL.ok : COL.ink) : COL.unknown);
+  }
+};
+
+/* ---------- 1こま描く ---------- */
+const kick = () => { if (open && !raf) raf = requestAnimationFrame(frame); };
+const frame = now => {
+  raf = 0;
+  if (!open) return;
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  LB = []; L.tool = null; L.A = null; L.B = null; L.meter = null; L.cat = null; L.jars = null;
+  // 台
+  g.fillStyle = COL.bench; g.fillRect(0, 0, W, H);
+  g.strokeStyle = COL.grid; g.lineWidth = 1;
+  for (let x = 12; x < W; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 12; y < H; y += 24) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  let busy = false;
+  if (R && R.view !== 'none') {
+    layout();
+    const r = RN();
+    if (R.view === 'touch') {
+      const nw = SH.nowOf(r, R.x);
+      // メーターの動き（ばねのように追いかける）
+      const target = SH.pctOf(nw.s, nw.T);
+      if (reducedMo()) R.mv = target; else { R.mvV = (R.mvV + (target - R.mv) * .18) * .72; R.mv += R.mvV; if (Math.abs(target - R.mv) > .02 || Math.abs(R.mvV) > .02) busy = true; else R.mv = target; }
+      const b = L.beaker;
+      const bi = drawBeaker(b, nw.s, nw.T, R.cap, { dots: R.dots, k: R.k, wob: R.acting });
+      // 量の札
+      const showNum = R.S.id !== 1;
+      if (r.t === 'heat') { text('食塩' + nw.s + 'g', b.x + b.w / 2, b.y - 28, 16, COL.ink); text('食塩水' + nw.T + 'g', b.x + b.w / 2, b.y - 10, 15, COL.sub); }
+      else { text('食塩' + nw.s + 'g', b.x + b.w / 2, b.y + b.h + 12, 16, COL.ink); if (showNum) text('食塩水' + nw.T + 'g', b.x + b.w / 2, b.y + b.h + 31, 15, COL.sub); }
+      const tl = L.tool;
+      if (r.t === 'shake') { const a = R.acting && !reducedMo() ? Math.sin(now / 45) * .35 + 2.6 : 2.9; drawShaker(tl, R.acting ? a : 2.9, R.acting); }
+      else if (r.t === 'pour') { drawPitcher(tl, R.acting ? .75 : .1); if (R.acting) { g.save(); g.strokeStyle = COL.water2; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(tl.x + 6, tl.y + tl.h * .5); g.quadraticCurveTo(tl.x - 6, tl.y + tl.h, b.x + b.w * .62, bi.top); g.stroke(); g.restore(); busy = true; } }
+      else if (r.t === 'heat') {
+        drawBurner(tl, R.acting);
+        if (R.acting) { busy = true; if (!reducedMo() && Math.random() < .5) fx.push({ k: 'steam', x: b.x + b.w * (.3 + Math.random() * .4), y: bi.top - 4, t0: now }); if (!reducedMo() && Math.random() < .5) fx.push({ k: 'bub', x: bi.ix + 6 + Math.random() * (bi.iw - 12), y: bi.ib - 4, top: bi.top, t0: now }); }
+      }
+      drawMeter(L.meter, R.mv, r.band || null, { nums: R.S.id !== 1, read: R.S.id >= 3, hide: R.mhide });
+      drawCat(L.cat, R.S.cat, R.bub && now - R.bub.t0 < R.bub.ms ? R.bub.t : '');
+      if (R.bub && now - R.bub.t0 < R.bub.ms) busy = true;
+    } else if (R.view === 'mix') {
+      const sa0 = r.A.p * r.A.T / 100, sb0 = r.B.p * r.B.T / 100;
+      const ta = r.t === 'mixb' ? r.A.T : R.xa, tb = r.t === 'mixb' ? R.x : R.xb;
+      const s = sa0 * ta / r.A.T + r.B.p * tb / 100, T = ta + tb;
+      const target = T > 0 ? s * 100 / T : 0;
+      if (reducedMo()) R.mv = target; else { R.mvV = (R.mvV + (target - R.mv) * .18) * .72; R.mv += R.mvV; if (Math.abs(target - R.mv) > .02 || Math.abs(R.mvV) > .02) busy = true; else R.mv = target; }
+      const capA = r.A.T * 1.1, capB = r.B.T * 1.1;
+      const bi = drawBeaker(L.beaker, s, T, R.cap, { dots: R.dots, k: R.k, wob: !!R.acting });
+      const leftA = r.t === 'mixb' ? 0 : r.A.T - R.xa, leftB = r.B.T - (r.t === 'mixb' ? R.x : R.xb);
+      [['A', L.A, r.A, leftA, capA, sa0], ['B', L.B, r.B, leftB, capB, sb0]].forEach(([k, J, X, left, cp, s0]) => {
+        const tilt = R.acting === k && !reducedMo();
+        g.save();
+        if (tilt) { const cx = J.x + J.w / 2, cy = J.y + J.h / 2; g.translate(cx, cy); g.rotate(k === 'A' ? .5 : -.5); g.translate(-cx, -cy); }
+        drawBeaker(J, s0 * left / X.T, left, cp, { dots: R.dotsAB[k], k: R.k });
+        g.restore();
+        text(k + '　' + X.p + '％', J.x + J.w / 2, J.y - 10, 15, COL.ink);
+        text(left > 0 ? left + 'g' : (r.t === 'mixb' && k === 'A' ? '入れた' : '空'), J.x + J.w / 2, J.y + J.h + 12, 14, COL.sub);
+        if (tilt) { g.save(); g.strokeStyle = COL.water2; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); const sx = k === 'A' ? J.x + J.w : J.x, sy = J.y + 6; g.moveTo(sx, sy); g.quadraticCurveTo(sx + (k === 'A' ? 16 : -16), sy + 10, L.beaker.x + L.beaker.w * (k === 'A' ? .35 : .65), bi.top); g.stroke(); g.restore(); busy = true; }
+      });
+      text('まぜた食塩水' + T + 'g', L.beaker.x + L.beaker.w / 2, L.beaker.y + L.beaker.h + 12, 15, COL.ink);
+      drawMeter(L.meter, R.mv, r.band || null, { nums: true, read: true, hide: false });
+      drawCat(L.cat, R.S.cat, R.bub && now - R.bub.t0 < R.bub.ms ? R.bub.t : '');
+      if (R.bub && now - R.bub.t0 < R.bub.ms) busy = true;
+    } else if (R.view === 'calc') {
+      drawJars();
+    }
+    // 指のお手本（はじめての段階の、手の回）
+    if (R.demo && (R.view === 'touch' || R.view === 'mix') && R.phase === 'touch') {
+      const tgt = R.view === 'touch' ? L.tool : (r.t === 'mixall' ? (R.xa < r.A.T ? L.A : L.B) : L.B);
+      if (tgt) {
+        const cx = tgt.x + tgt.w / 2, cy = tgt.y + tgt.h / 2, u = reducedMo() ? .5 : (now % 1400) / 1400;
+        g.save(); g.strokeStyle = 'rgba(255,140,40,' + (1 - u * .8) + ')'; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, 16 + u * 22, 0, Math.PI * 2); g.stroke();
+        g.fillStyle = 'rgba(255,140,40,.9)'; g.beginPath(); g.arc(cx, cy, 9, 0, Math.PI * 2); g.fill(); g.restore();
+        if (R.view === 'mix') text('長おし', cx, tgt.y + tgt.h + 36, 14, '#c25a00');   // ビーカーの下の重さの字の、さらに下
+        else { const ly = tgt.y + tgt.h + 4 < H - 22 ? tgt.y + tgt.h + 14 : tgt.y - 12; text('ここを長おし', cx, ly, 14, '#c25a00'); }
+        busy = true;
+      }
+    }
+  }
+  // 演出
+  fx = fx.filter(f => now - f.t0 < (f.d || 900));
+  for (const f of fx) {
+    const u = (now - f.t0) / (f.d || 900);
+    if (f.k === 'grain') { const y = f.y + (f.vy * (now - f.t0)); if (y < f.to) { g.fillStyle = '#fff'; g.strokeStyle = COL.saltL; g.beginPath(); g.arc(f.x, y, 2.4, 0, Math.PI * 2); g.fill(); g.stroke(); } else f.t0 = -1e9; }
+    else if (f.k === 'steam') { g.fillStyle = 'rgba(255,255,255,' + (.7 * (1 - u)) + ')'; g.beginPath(); g.arc(f.x + Math.sin(u * 6) * 4, f.y - u * 50, 5 + u * 8, 0, Math.PI * 2); g.fill(); }
+    else if (f.k === 'bub') { const y = f.y - u * (f.y - f.top); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.2; g.beginPath(); g.arc(f.x, y, 2.5, 0, Math.PI * 2); g.stroke(); }
+    else if (f.k === 'ring') { g.strokeStyle = 'rgba(255,207,63,' + (1 - u) + ')'; g.lineWidth = 4; g.beginPath(); g.arc(f.x, f.y, 10 + u * 60, 0, Math.PI * 2); g.stroke(); }
+    else if (f.k === 'conf') { for (const p of f.ps) { const x = p[0] + p[2] * u * 120, y = p[1] + p[3] * u * 120 + u * u * 160; g.fillStyle = p[4]; g.fillRect(x, y, 6, 9); } }
+    else if (f.k === 'stamp') {
+      const sc = reducedMo() ? 1 : u < .18 ? 1.6 - u / .18 * .6 : 1;
+      g.save(); g.translate(f.x, f.y); g.scale(sc, sc); g.rotate(-.08);
+      g.font = font(f.px || 30); const tw = g.measureText(f.t).width;
+      g.globalAlpha = u > .8 ? (1 - u) / .2 : 1;
+      rr(-tw / 2 - 12, -(f.px || 30) * .75, tw + 24, (f.px || 30) * 1.5, 14); g.fillStyle = f.bg || '#fff3b0'; g.fill(); g.lineWidth = 3; g.strokeStyle = f.line || '#e0a400'; g.stroke();
+      g.fillStyle = f.col || '#b05a00'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(f.t, 0, 1);
+      g.restore();
+    }
+    else if (f.k === 'fly') { const x = f.x + (f.tx - f.x) * ease(u), y = f.y + (f.ty - f.y) * ease(u) - Math.sin(u * Math.PI) * 40; g.save(); g.translate(x, y); g.rotate(u * 4); g.fillStyle = '#eef6ff'; g.strokeStyle = '#7fa6d6'; g.lineWidth = 1.5; g.fillRect(-6, -6, 12, 12); g.strokeRect(-6, -6, 12, 12); g.restore(); }
+  }
+  if (fx.length || busy) kick();
+  LAST = LB;
+};
+const stamp = (t, opt) => { const o = Object.assign({ k: 'stamp', t, x: W * .42, y: H * .42, t0: performance.now(), d: 1100 }, opt || {}); fx = fx.filter(f => f.k !== 'stamp'); fx.push(o); kick(); };
+const confetti = n => {
+  if (reducedMo()) return;
+  const ps = []; const cols = ['#ffcf3f', '#ff8fa8', '#6ec3ff', '#5fd39a', '#b48cff'];
+  for (let i = 0; i < n; i++) ps.push([W * .5, H * .35, (Math.random() - .5) * 3, -Math.random() * 1.6, cols[i % cols.length]]);
+  fx.push({ k: 'conf', ps, t0: performance.now(), d: 1400 }); kick();
+};
+const gainXt = (x, y) => {
+  st.xt++; saveSt();
+  if (!reducedMo()) { const r = stage.getBoundingClientRect(), xr = $s('shokuenXt').getBoundingClientRect(); fx.push({ k: 'fly', x, y, tx: xr.left + xr.width / 2 - r.left, ty: xr.top + xr.height / 2 - r.top, t0: performance.now(), d: 650 }); }
+  later(() => { statSet(); const e = $s('shokuenXt'); e.classList.remove('pop'); if (!reducedMo()) { void e.offsetWidth; e.classList.add('pop'); } }, reducedMo() ? 0 : 640);
+  sfx('xt');
+};
+
+/* ---------- 段階と回 ---------- */
+const newStage = id => {
+  const S = stageOf(id);
+  const rounds = S.rounds.map((b, i) => SH.roundOf(S, i, Math.random()));
+  R = { S, rounds, i: 0, r: null, view: 'none', phase: 'intro', miss: 0, hintN: 0, combo: 0, maxC: 0, xtGot: 0, known: new Set(), dots: dotsFor(140), dotsAB: { A: dotsFor(60), B: dotsFor(61) }, k: 2, mv: 0, mvV: 0, x: 0, xa: 0, xb: 0, cap: 100, bub: null, demo: false };
+};
+const maxSalt = r => {
+  if (r.t === 'shake') return r.s0 + SH.capOf(r);
+  if (r.t === 'pour' || r.t === 'heat') return r.s0;
+  if (r.t === 'mixall' || r.t === 'mixb') return r.A.p * r.A.T / 100 + r.B.p * r.B.T / 100;
+  const c = SH.stepsOf(r); return c ? Math.max(...c.jars.map(j => j.s)) : 10;
+};
+const startRound = () => {
+  const r = R.rounds[R.i];
+  R.r = r; R.x = 0; R.xa = 0; R.xb = 0; R.over = false; R.hint = 0; R.ok = false; R.known = new Set(); R.si = 0; R.inp = ''; R.wrong = 0; R.bub = null; R.acting = null;
+  R.C = SH.stepsOf(r);
+  R.k = clamp(Math.floor(64 / Math.max(1, maxSalt(r)) * 10) / 10, .4, 4);   // 食塩1g のつぶの数（つぶは多くて64こくらい）
+  $s('shokuenPanel').hidden = true;
+  showAsk(true);
+  if (r.t === 'calc') { R.view = 'calc'; R.phase = 'ask'; R.mhide = false; startSteps(); }
+  else {
+    R.view = (r.t === 'mixall' || r.t === 'mixb') ? 'mix' : 'touch';
+    R.phase = 'touch';
+    const hit = SH.hitsOf(r)[0];
+    if (r.t === 'shake') R.cap = r.w0 + r.s0 + SH.capOf(r);
+    else if (r.t === 'pour') R.cap = r.w0 + r.s0 + hit * 2;
+    else if (r.t === 'heat') R.cap = (r.w0 + r.s0) * 1.12;
+    else R.cap = (r.A.T + r.B.T) * 1.12;
+    if (r.t === 'mixb') R.cap = (r.A.T + r.B.T) * 1.05;
+    const nw = r.t === 'mixall' ? { s: 0, T: 0 } : r.t === 'mixb' ? { s: r.A.p * r.A.T / 100, T: r.A.T } : SH.nowOf(r, 0);
+    R.mv = SH.pctOf(nw.s, nw.T); R.mvV = 0;
+    R.mhide = !!(r.goal);   // 段階2のはじめ：こさは計算してから見せる
+    R.demo = !!(r.demo && !st.dm[R.S.id]);
+    setProb('<b>めあて</b>' + esc(R.S.goal));
+    setQ(r.q); setMsg(R.demo ? '光っている所を、指で長おししてみよう' : '');
+    $s('shokuenAns').hidden = true;
+    bubble(pick(CAT.thin), 1400);
+  }
+  statSet(); setDock(); resize(); kick();
+};
+const startSteps = () => {
+  const c = R.C; R.si = 0; R.inp = ''; R.wrong = 0; R.hint = 0;
+  setProb('<b>問題</b>' + esc(c.text) + '。');
+  showStep();
+};
+const showStep = () => {
+  R.phase = 'ask';
+  const q = step(); if (!q) return;
+  setQ(q.q); R.inp = ''; R.wrong = 0; R.hint = 0;
+  setMsg(R.C.steps.length > 1 ? '一歩ずつ考えよう（' + (R.si + 1) + '/' + R.C.steps.length + '）' : 'ヒントは3つまで使えるよ');
+  ansLine(); setDock(); kick();
+};
+const ansLine = () => {
+  const q = step(), a = $s('shokuenAns');
+  if (!q) { a.hidden = true; return; }
+  a.hidden = false;
+  a.innerHTML = '答え［<span class="shokuenKv">' + esc(R.inp || '　') + '</span>］' + esc(q.unit) + '<button class="shokuenKc" data-a="kpClr"' + (R.inp ? '' : ' disabled') + '>けす</button>';
+};
+
+/* ---------- 手の回：長おしでふる・注ぐ・熱する ---------- */
+let actT = 0, judgeT = 0;
+const actOnce = k => {
+  const r = RN(); if (!r || R.phase !== 'touch') return false;
+  const now = performance.now();
+  if (R.demo) { R.demo = false; st.dm[R.S.id] = 1; saveSt(); setMsg(''); }
+  if (r.t === 'mixall') {
+    const key = k === 'B' ? 'xb' : 'xa', X = k === 'B' ? r.B : r.A;
+    if (R[key] >= X.T) return false;
+    R[key] = Math.min(X.T, R[key] + 10); sfx('pour');
+    if (Math.random() < .25) bubble(pick(CAT.mix), 900);
+    return true;
+  }
+  const cap = r.t === 'pour' ? R.cap - r.w0 - r.s0 : SH.capOf(r);
+  const stp = SH.STEP[r.t];
+  if (R.x + stp > cap) { if (r.t === 'shake' && r.goal) return false; if (!R.capMsg) { R.capMsg = true; setMsg(r.t === 'pour' ? 'ビーカーがいっぱい！「やりなおす」で、はじめから' : r.t === 'heat' ? 'これ以上は、こくなりすぎるよ' : 'これ以上は、とけきらないかも', 'hint'); } return false; }
+  R.x += stp;
+  if (r.t === 'shake') { sfx('shake'); const b = L.beaker; if (b && L.tool && !reducedMo()) for (let i = 0; i < 3; i++) fx.push({ k: 'grain', x: L.tool.x + L.tool.w * (.3 + Math.random() * .4), y: L.tool.y + L.tool.h * .8, vy: .25 + Math.random() * .1, to: b.y + b.h - 8, t0: now, d: 900 }); if (Math.random() < .2) bubble(pick(CAT.shake), 800); }
+  else if (r.t === 'pour' || r.t === 'mixb') { sfx('pour'); if (Math.random() < .2) bubble(pick(CAT.pour), 800); }
+  else if (r.t === 'heat') { sfx('heat'); if (Math.random() < .2) bubble(pick(CAT.heat), 800); }
+  if (r.goal && R.x === r.goal) { stopAct(); judge(); }
+  return true;
+};
+const startAct = k => {
+  const r = RN(); if (!r || R.phase !== 'touch' || R.acting) return;
+  clearTimeout(judgeT); clearInterval(actT);
+  R.acting = k; R.capMsg = false;
+  ac();
+  actOnce(k); kick();
+  const t0 = performance.now();
+  const speed = r.t === 'shake' ? 120 : 170;
+  actT = setInterval(() => {
+    if (!R || !R.acting || !open) { clearInterval(actT); return; }
+    if (performance.now() - t0 < 380) return;   // tap = 1 step; hold = keeps going
+    if (!actOnce(k)) { clearInterval(actT); }
+    kick();
+  }, speed);
+};
+const stopAct = () => {
+  clearInterval(actT); actT = 0;
+  if (!R || !R.acting) return;
+  R.acting = null; kick();
+  clearTimeout(judgeT);
+  judgeT = setTimeout(() => { if (R && open && R.phase === 'touch' && !R.acting) judge(); }, 340);
+};
+const nowConc = () => {   // [食塩×100, 食塩水]（整数で比べるため）
+  const r = RN();
+  if (r.t === 'mixall') return [r.A.p * R.xa + r.B.p * R.xb, R.xa + R.xb];
+  if (r.t === 'mixb') return [r.A.p * r.A.T + r.B.p * R.x, r.A.T + R.x];
+  const n = SH.nowOf(r, R.x); return [n.s * 100, n.T];
+};
+const judge = () => {
+  const r = RN(); if (!r || R.phase !== 'touch') return;
+  if (r.t === 'mixall') { if (R.xa >= r.A.T && R.xb >= r.B.T) success(); else bubble(R.xa >= r.A.T || R.xb >= r.B.T ? 'あとひとつ！' : pick(CAT.mix), 1000); return; }
+  if (r.goal) { if (R.x === r.goal) success(); else bubble('あと' + (r.goal - R.x) + 'g', 900); return; }
+  if (R.x === 0) return;
+  if (SH.bandAt(r, R.x)) { success(); return; }
+  const [s100, T] = nowConc(), dir = SH.dirOf(r.t);
+  const hi = s100 * 10 > r.band[1] * T, lo = s100 * 10 < r.band[0] * T;
+  if ((dir > 0 && hi) || (dir < 0 && lo)) {   // 通りこした
+    R.over = true; R.combo = 0; statSet();
+    R.shk = { t0: performance.now() };
+    if (dir > 0) { bubble(pick(CAT.salty), 1800); sfx('salty'); stamp(r.t === 'heat' ? 'こすぎ〜！' : 'しょっぱ〜！', { bg: '#ffe1db', line: '#e0573a', col: '#b3260f', px: 26, d: 900 }); }
+    else { bubble(pick(CAT.watery), 1800); sfx('watery'); stamp('うすすぎ〜！', { bg: '#dcefff', line: '#4a8fd6', col: '#1d4f9a', px: 26, d: 900 }); }
+    setMsg('通りこしたね。「やりなおす」で、はじめから', 'no');
+    setDock();
+  } else {
+    const d = dir > 0 ? r.band[0] * T - s100 * 10 : s100 * 10 - r.band[1] * T, near = d < (r.band[1] - r.band[0] + 20) * T;
+    bubble(near ? pick(CAT.near) : pick(CAT.thin), 1100);
+  }
+};
+const success = () => {
+  const r = RN(); R.phase = 'okT'; R.ok = true;
+  if (!R.over) R.combo++; R.maxC = Math.max(R.maxC, R.combo);
+  const b = L.beaker || { x: W / 2, y: H / 2, w: 0, h: 0 };
+  stamp(r.t === 'mixall' ? 'まざった！' : 'ぴったり！', { x: b.x + b.w / 2, y: b.y + b.h * .45 });
+  if (!reducedMo()) fx.push({ k: 'ring', x: b.x + b.w / 2, y: b.y + b.h * .5, t0: performance.now(), d: 700 });
+  R.hop = { t0: performance.now() };
+  bubble(pick(CAT.ok), 1600);
+  sfx('ok', R.combo); comboFx();
+  gainXt(b.x + b.w / 2, b.y + b.h * .5); R.xtGot++;
+  if (r.goal) R.mhide = false;
+  const say = r.say ? r.say : r.t === 'pour' ? '食塩はそのまま。食塩水がふえて、うすくなった' : r.t === 'heat' ? '食塩はそのまま。食塩水がへって、こくなった' : r.t === 'mixall' ? 'まざったこさは、AとBのあいだになった' : r.t === 'mixb' ? 'Bを注ぐほど、Bのこさに近づくね' : r.goal ? '食塩を10g入れたよ。こさは何％かな？' : r.s0 ? '塩を入れると、食塩水ぜんたいもふえるよ' : 'ぴったりのこさ！';
+  setMsg(say, 'ok');
+  if (R.C) { later(() => { fx = fx.filter(f => f.k !== 'stamp' && f.k !== 'ring'); R.view = 'calc'; R.phase = 'ask'; startSteps(); statSet(); kick(); }, reducedMo() ? 250 : 900); }
+  else { R.phase = 'done'; }
+  setDock(); statSet(); kick();
+};
+const comboFx = () => {
+  const w = comboWord(R.combo);
+  if (!w) return;
+  const c = $s('shokuenSC'); c.classList.remove('pop'); if (!reducedMo()) { void c.offsetWidth; c.classList.add('pop'); }
+  later(() => { stamp(w, { y: H * .2, px: 24, bg: '#ffe8f0', line: '#ff5f8f', col: '#b0154a', d: 900 }); sfx('combo'); }, 380);
+  if (R.combo >= 5) confetti(30);
+};
+const resetRound = () => {
+  const r = RN(); if (!r || (R.phase !== 'touch')) return;
+  stopAct(); clearTimeout(judgeT);
+  R.x = 0; R.xa = 0; R.xb = 0; R.capMsg = false;
+  const nw = r.t === 'mixall' ? { s: 0, T: 0 } : r.t === 'mixb' ? { s: r.A.p * r.A.T / 100, T: r.A.T } : SH.nowOf(r, 0);
+  R.mv = SH.pctOf(nw.s, nw.T); R.mvV = 0;
+  setMsg('はじめからもう一度'); sfx('click'); setDock(); kick();
+};
+
+/* ---------- 問い：数を入れる ---------- */
+const kpDigit = d => { if (!step()) return; if (R.inp.length >= 4) { sfx('bad'); return; } R.inp = (R.inp === '0' ? '' : R.inp) + d; sfx('tick'); ansLine(); setDock(); };
+const kpClear = () => { if (!step() || !R.inp) return; R.inp = ''; sfx('click'); ansLine(); setDock(); };
+const answer = () => {
+  const q = step(); if (!q || !R.inp) return;
+  const v = parseInt(R.inp, 10);
+  if (v === q.a) {
+    for (const f of q.fill.concat(q.show || [])) R.known.add(f);
+    if (R.wrong === 0) { R.combo++; R.maxC = Math.max(R.maxC, R.combo); const J = L.jars && L.jars[L.jars.length - 1]; gainXt(J ? J.cx : W / 2, J ? J.y + J.h / 2 : H / 2); R.xtGot++; }
+    sfx('ok', R.combo); comboFx();
+    stamp(pick(CAT.calc), { px: 24, y: H * .3, d: 800 });
+    if (!reducedMo()) { const J = L.jars && L.jars[L.jars.length - 1]; if (J) fx.push({ k: 'ring', x: J.cx, y: J.y + J.h * .6, t0: performance.now(), d: 600 }); }
+    const last = R.si + 1 >= R.C.steps.length;
+    setMsg('せいかい！' + q.a + q.unit + (last ? '' : '。つぎへ'), 'ok');
+    statSet();
+    if (last) roundDone();
+    else { R.si++; later(showStep, reducedMo() ? 200 : 650); R.phase = 'wait'; ansLine2(); setDock(); }
+    kick();
+    return;
+  }
+  // まちがい：理由のカード→もう一度（3回で答えを見せて先へ）
+  R.miss++; R.wrong++; R.combo = 0; statSet();
+  sfx('bad');
+  const why = q.traps[v];
+  R.inp = '';
+  if (R.wrong >= 3) {
+    for (const f of q.fill.concat(q.show || [])) R.known.add(f);
+    setMsg('答えは' + q.a + q.unit + '。' + q.hints[2].replace('を計算しよう', EQ + q.a), 'hint');
+    const last = R.si + 1 >= R.C.steps.length;
+    if (last) roundDone(); else { R.si++; R.phase = 'wait'; ansLine2(); later(showStep, 1800); }
+    setDock(); kick();
+    return;
+  }
+  if (why) setMsg(why, 'no');
+  else if (R.wrong === 2 && R.hint < 2) { R.hint = Math.max(R.hint, 1); R.hintN++; setMsg('ちがうよ。ヒント：' + q.hints[R.hint - 1], 'no'); }
+  else setMsg('ちがうよ。' + pick(['もう一度考えよう', 'ヒントも使えるよ']), 'no');
+  ansLine(); setDock();
+  const a = $s('shokuenAns'); a.classList.remove('shake'); if (!reducedMo()) { void a.offsetWidth; a.classList.add('shake'); }
+};
+const ansLine2 = () => { $s('shokuenAns').hidden = true; };
+const useHint = () => {
+  const q = step(), r = RN();
+  if (R.phase === 'touch') {
+    const hs = SH.touchHints(r); if (R.hint >= hs.length) return;
+    R.hint++; R.hintN++; setMsg('ヒント' + R.hint + '：' + hs[R.hint - 1], 'hint'); sfx('pop'); setDock(); return;
+  }
+  if (!q || R.hint >= 3) return;
+  R.hint++; R.hintN++;
+  setMsg('ヒント' + R.hint + '：' + q.hints[R.hint - 1], 'hint'); sfx('pop'); setDock();
+};
+const roundDone = () => {
+  R.phase = 'done'; $s('shokuenAns').hidden = true;
+  setDock(); kick();
+};
+const nextRound = () => {
+  if (R.i + 1 >= R.rounds.length) { endStage(); return; }
+  R.i++; startRound();
+};
+
+/* ---------- 段階のはじめ・おわり ---------- */
+const showIntro = () => {
+  stopAll();
+  newStage(st.sel); R.view = 'none';
+  const S = R.S, p = $s('shokuenPanel');
+  showAsk(false);
+  p.innerHTML = '<div class="shokuenCard"><h3><span>段階' + posOf(S.id) + '</span>' + esc(S.name) + '</h3>' +
+    '<div class="shokuenTop">' + stars(starOf(S.id)) + '</div>' +
+    '<p class="shokuenGoalP"><b>めあて</b>' + esc(S.goal) + '</p>' +
+    '<p class="shokuenIntroP">' + esc(S.intro) + '</p>' +
+    '<p class="shokuenNoteP">' + S.rounds.length + 'つの注文。まちがえても、ヒントを見ても、最後まで行けばクリア</p></div>';
+  p.hidden = false;
+  statSet(); setDock('intro'); kick();
+};
+const endStage = () => {
+  const S = R.S, star = R.miss === 0 && R.hintN === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !starOf(S.id);
+  const t0 = titleOf(st.xt);
+  if (!starOf(S.id) || star > starOf(S.id)) st.star[S.id] = star;
+  st.n++; st.cb = Math.max(st.cb, R.maxC); saveSt();
+  R.phase = 'end'; R.view = 'none';
+  showAsk(false);
+  const t1 = titleOf(st.xt), next = SIDS[SIDS.indexOf(S.id) + 1];
+  const p = $s('shokuenPanel');
+  p.innerHTML = '<div class="shokuenCard shokuenRes"><h3>クリア！</h3>' +
+    '<div class="shokuenTop">' + stars(star) + '</div>' +
+    (first ? '<div class="shokuenNew">はじめてのクリア！</div>' : '') +
+    '<div class="shokuenRow"><span>まちがい' + R.miss + '</span><span>ヒント' + R.hintN + '</span><span>さいだい' + R.maxC + 'れんぞく</span><span>結晶' + PLUS + R.xtGot + '</span></div>' +
+    (star < 3 && R.miss === 0 ? '<div class="shokuenNote">ヒントなしでできたら★3</div>' : '') +
+    '<div class="shokuenMemo"><b>' + esc(S.memo[0]) + '</b><span>' + esc(S.memo[1]) + '</span></div>' +
+    '<div class="shokuenTtl"><b>' + esc(t1 !== t0 ? '称号アップ！「' + t1 + '」' : '称号「' + t1 + '」' + (next && first ? '' : '　' + pick(JOKE_RES[star]))) + '</b></div>' +
+    (next && first ? '<div class="shokuenOpen">段階' + posOf(next) + 'がひらいた！</div>' : '') + '</div>';
+  p.hidden = false; setDock('result');
+  confetti(star === 3 ? 90 : 50); sfx('party');
+  statSet(); kick();
+};
+const stopAll = () => {
+  clearInterval(actT); actT = 0; clearTimeout(judgeT);
+  timers.forEach(clearTimeout); timers = [];
+  fx = [];
+  if (R) R.acting = null;
+};
+
+/* ---------- 下のボタン ---------- */
+const btn = (a, cls, label, dis) => '<button class="shokuenB ' + cls + '" data-a="' + a + '"' + (dis ? ' disabled' : '') + '>' + label + '</button>';
+const TOOL_LABEL = { shake: '塩をふる', pour: '水を注ぐ', heat: '熱する', mixb: 'Bを注ぐ' };
+const setDock = mode => {
+  const d = $s('shokuenDock');
+  if (mode === 'intro') { d.innerHTML = btn('sheet', 'ghost', '段階をえらぶ') + btn('start', 'go', 'はじめる'); return; }
+  if (mode === 'result') {
+    const next = SIDS[SIDS.indexOf(R.S.id) + 1];
+    d.innerHTML = btn('again', 'ghost', 'もう一度') + (next ? btn('next', 'go', 'つぎの段階へ') : btn('sheet', 'go', '段階をえらぶ')); return;
+  }
+  if (!R) { d.innerHTML = ''; return; }
+  const r = RN();
+  if (R.phase === 'touch') {
+    const hs = SH.touchHints(r);
+    const hb = btn('hint', 'ghost sm', 'ヒント', R.hint >= hs.length);
+    if (r.t === 'mixall') d.innerHTML = hb + btn('hold:A', 'tool', 'Aを注ぐ', R.xa >= r.A.T) + btn('hold:B', 'tool', 'Bを注ぐ', R.xb >= r.B.T);
+    else d.innerHTML = hb + btn('hold:' + r.t, 'tool', TOOL_LABEL[r.t]) + btn('reset', R.over ? 'go sm' : 'ghost sm', 'やりなおす', R.x === 0);
+    return;
+  }
+  if (R.phase === 'okT' || R.phase === 'wait') { d.innerHTML = ''; return; }
+  if (R.phase === 'ask') {
+    const q = step(), hint = btn('hint', 'ghost kpH', 'ヒント', !q || R.hint >= 3);
+    d.innerHTML = '<div class="shokuenKp">' + hint + [1, 2, 3, 4, 5].map(n => btn('kp' + n, 'ghost kpN', n)).join('') +
+      btn('kpOk', 'go kpOk', 'こたえる', !R.inp) + [6, 7, 8, 9, 0].map(n => btn('kp' + n, 'ghost kpN', n)).join('') + '</div>';
+    return;
+  }
+  if (R.phase === 'done') { d.innerHTML = btn('nextR', 'go', R.i + 1 >= R.rounds.length ? 'けっかを見る' : 'つぎの注文へ'); return; }
+  d.innerHTML = '';
+};
+
+/* ---------- 段階をえらぶ ---------- */
+const openSheet = () => {
+  const sh = $s('shokuenShIn');
+  sh.innerHTML = '<h3>段階をえらぶ</h3>' + STAGES.map(S => {
+    const ok = openOf(S.id), n = starOf(S.id);
+    return '<button class="shokuenSt' + (S.id === st.sel ? ' on' : '') + '" data-n="' + S.id + '"' + (ok ? '' : ' disabled') + '><span class="shokuenStN">段階' + posOf(S.id) + '</span><span class="shokuenStT">' + esc(S.name) + '</span>' + (ok ? stars(n) : '<span class="shokuenLk">' + LOCK + '</span>') + '</button>';
+  }).join('') + '<p class="shokuenShNote">' + esc('結晶' + st.xt + 'こ　称号「' + titleOf(st.xt) + '」') + '</p><button class="shokuenB ghost" id="shokuenShX">とじる</button>';
+  $s('shokuenSh').hidden = false;
+};
+const closeSheet = () => { $s('shokuenSh').hidden = true; };
+
+/* ---------- ボタンと指 ---------- */
+$s('shokuenX').addEventListener('click', () => closeGame());
+$s('shokuenMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
+$s('shokuenLv').addEventListener('click', () => openSheet());
+const onAct = a => {
+  ac();
+  if (a === 'start') { $s('shokuenPanel').hidden = true; startRound(); }
+  else if (a === 'sheet') openSheet();
+  else if (a === 'again') showIntro();
+  else if (a === 'next') { const nx = SIDS[SIDS.indexOf(R.S.id) + 1]; if (nx) { st.sel = nx; saveSt(); lvButton(); } showIntro(); }
+  else if (a === 'nextR') nextRound();
+  else if (a === 'reset') resetRound();
+  else if (a === 'hint') useHint();
+  else if (/^kp[0-9]$/.test(a)) kpDigit(a.slice(2));
+  else if (a === 'kpClr') kpClear();
+  else if (a === 'kpOk') answer();
+  else if (/^hold:/.test(a)) { const k = a.slice(5); startAct(k === 'A' || k === 'B' ? k : k); stopAct(); }   // keyboard: one step
+};
+// 下のボタンは、指をはなしたときに動かす（指で道具を動かした直後のタップが、クリックにならないことがあるため）。長おしのボタンは、おしているあいだ動く
+let dockDown = null, dockUp = 0, downAt = 0;
+root.addEventListener('pointerdown', () => { downAt = performance.now(); }, true);
+const dock = $s('shokuenDock');
+dock.addEventListener('pointerdown', e => {
+  const b = e.target.closest('button[data-a]');
+  if (b && /^hold:/.test(b.dataset.a) && !b.disabled) { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (er) {} dockDown = { b, id: e.pointerId, hold: true }; ac(); startAct(b.dataset.a.slice(5)); return; }
+  dockDown = b && e.pointerType !== 'mouse' ? { b, id: e.pointerId } : null;
+});
+const dockEnd = e => {
+  const p = dockDown; dockDown = null;
+  if (!p || e.pointerId !== p.id) return;
+  if (p.hold) { dockUp = performance.now(); stopAct(); return; }
+  if (e.type !== 'pointerup') return;
+  const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest('button[data-a]');
+  if (b !== p.b || b.disabled || !b.isConnected) return;
+  dockUp = performance.now(); onAct(b.dataset.a);
+};
+dock.addEventListener('pointerup', dockEnd);
+dock.addEventListener('pointercancel', dockEnd);
+const ghost = e => e.detail !== 0 && downAt < dockUp;   // the click of a finger the dock already used. Keyboard clicks (detail 0) and new taps pass
+dock.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || b.disabled || ghost(e)) return; if (/^hold:/.test(b.dataset.a) && e.detail !== 0) return; onAct(b.dataset.a); });
+askEl.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || b.disabled) return; onAct(b.dataset.a); });   // 答えの「けす」
+$s('shokuenPanel').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || ghost(e)) return; onAct(b.dataset.a); });
+$s('shokuenSh').addEventListener('click', e => {
+  if (e.target.id === 'shokuenSh' || e.target.closest('#shokuenShX')) { closeSheet(); return; }
+  const b = e.target.closest('button[data-n]'); if (!b || b.disabled) return;
+  st.sel = +b.dataset.n; saveSt(); lvButton(); closeSheet(); showIntro(); sfx('pop');
+});
+// 図の上の道具：長おしで動く
+const toolAt = (px, py) => {
+  if (!R || R.phase !== 'touch') return null;
+  const r = RN(), inR = (b, m) => b && px >= b.x - m && px <= b.x + b.w + m && py >= b.y - m && py <= b.y + b.h + m;
+  if (R.view === 'touch') { if (inR(L.tool, 14)) return r.t; if (inR(L.beaker, 0) && r.t !== 'heat') return r.t; return null; }
+  if (R.view === 'mix') { if (r.t === 'mixall') { if (inR(L.A, 12)) return 'A'; if (inR(L.B, 12)) return 'B'; return null; } if (inR(L.B, 12)) return 'mixb'; }
+  return null;
+};
+let cvPtr = null;
+cv.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect(), k = toolAt(e.clientX - r.left, e.clientY - r.top);
+  if (!k) return;
+  e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  cvPtr = e.pointerId; startAct(k);
+});
+const cvEnd = e => { if (cvPtr === null || e.pointerId !== cvPtr) return; cvPtr = null; stopAct(); };
+cv.addEventListener('pointerup', cvEnd); cv.addEventListener('pointercancel', cvEnd); cv.addEventListener('lostpointercapture', cvEnd);
+document.addEventListener('keydown', e => {
+  if (!open) return;
+  if (e.key === 'Escape') { if (!$s('shokuenSh').hidden) closeSheet(); else closeGame(); return; }
+  if (R && R.phase === 'ask' && /^[0-9]$/.test(e.key)) kpDigit(e.key);
+  else if (R && R.phase === 'ask' && e.key === 'Backspace') kpClear();
+  else if (R && R.phase === 'ask' && e.key === 'Enter') answer();
+});
+document.addEventListener('visibilitychange', () => { if (!open) return; if (document.hidden) { stopAct(); if (raf) { cancelAnimationFrame(raf); raf = 0; } } else kick(); });
+
+/* ---------- 開く・とじる ---------- */
+const openGame = () => {
+  open = true; root.hidden = false; renderMute();
+  const first = st.op === 0;
+  st.op++;
+  if (first) st.sel = SIDS[0];
+  if (!openOf(st.sel)) st.sel = SIDS[0];
+  saveSt(); lvButton(); closeSheet(); resize();
+  if (first) { newStage(st.sel); startRound(); }   // はじめて開いたとき：段階1から、指のお手本つき
+  else showIntro();
+  kick();
+};
+const closeGame = () => {
+  stopAll(); R = null; showAsk(false);
+  open = false; root.hidden = true; closeSheet();
+  if (raf) { cancelAnimationFrame(raf); raf = 0; }
+};
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'shokuen', title: 'ねこの食塩水ラボ', sub: '塩をふって、水を注いで、ぴったりのこさを作ろう', icon: '🧂', open: () => openGame(), cleared });
+// for checking on this computer only (it shows the answers): not made on the published page
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.__shokuenState = () => {
+    const rc = el => { const b = el.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; };
+    const cr = cv.getBoundingClientRect(), sc = b => b ? [Math.round(cr.left + b.x + b.w / 2), Math.round(cr.top + b.y + b.h / 2)] : null;
+    const o = { open, sel: st.sel, rec: JSON.parse(JSON.stringify(st)), W, H, stage: rc(stage), dock: [...$s('shokuenDock').querySelectorAll('button')].map(b => b.textContent + (b.disabled ? '(x)' : '')),
+      ask: askEl.hidden ? null : { box: rc(askEl), prob: $s('shokuenProb').textContent, q: $s('shokuenQ').textContent, msg: $s('shokuenMsg').textContent, ans: $s('shokuenAns').hidden ? null : $s('shokuenAns').textContent, msgOver: $s('shokuenMsg').scrollHeight - $s('shokuenMsg').clientHeight, fonts: ['shokuenProb', 'shokuenQ', 'shokuenMsg', 'shokuenAns'].map(id => parseFloat(getComputedStyle($s(id)).fontSize)) },
+      panel: $s('shokuenPanel').hidden ? null : $s('shokuenPanel').textContent, sheet: $s('shokuenSh').hidden ? null : $s('shokuenShIn').textContent,
+      labels: (LAST || []).map(b => ({ t: b.t, s: b.s, b: b.b || 0, r: [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)] })) };
+    if (R) {
+      const r = RN();
+      Object.assign(o, { stageId: R.S.id, i: R.i, n: R.rounds.length, phase: R.phase, view: R.view, x: R.x, xa: R.xa, xb: R.xb, miss: R.miss, hintN: R.hintN, combo: R.combo, maxC: R.maxC, demo: R.demo, over: !!R.over, inp: R.inp, si: R.si,
+        r: r ? JSON.parse(JSON.stringify(r)) : null, hits: r && r.t !== 'calc' ? SH.hitsOf(r) : null, step: step() ? { q: step().q, a: step().a, unit: step().unit, traps: Object.keys(step().traps || {}) } : null,
+        tool: sc(L.tool), A: sc(L.A), B: sc(L.B), keep: [L.view === 'touch' && L.tool && L.tool.k !== 'heat' ? L.tool : null, L.view === 'mix' ? L.A : null, L.view === 'mix' ? L.B : null].filter(Boolean).map(b => [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)]), beaker: L.beaker ? [Math.round(L.beaker.x), Math.round(L.beaker.y), Math.round(L.beaker.w), Math.round(L.beaker.h)] : null,
+        meter: L.meter ? [Math.round(L.meter.x), Math.round(L.meter.y), Math.round(L.meter.w), Math.round(L.meter.h)] : null, cat: L.cat ? [Math.round(L.cat.x), Math.round(L.cat.y), Math.round(L.cat.r)] : null });
+    }
+    return o;
+  };
+}
 }
 </script>
 </body>
