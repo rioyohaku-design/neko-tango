@@ -1860,6 +1860,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .chisoHint i{width:6px;height:6px;border-radius:50%;background:#ffb02e;flex:none}
 .chisoHint i:first-of-type{margin-left:3px}
 .chisoHint i.used{background:rgba(29,42,92,.2)}
+.chisoHint.four{gap:2px}.chisoHint.four i{width:5px;height:5px}.chisoHint.four i:first-of-type{margin-left:2px}
 .chisoResN{font-size:16px;margin:4px 0 0;opacity:.85}
 .chisoTl{position:relative;padding-top:44px;user-select:none;-webkit-user-select:none;touch-action:none}
 .chisoPv{position:absolute;left:0;right:0;top:0;height:38px}
@@ -10438,6 +10439,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 62, d: '12/13', t: '地層ストン：段階10を1つずつ', s: '地層ストンの段階10「地図と柱状図」を、1つずつ考える形にしたよ。地表の高さ・深さ・火山灰の層の高さが、地図の札と小さな表にたまっていくよ。1つの段で答えるのは1つだけ。2地点ずつくらべて、地図に矢印を残そう。' },
   { id: 63, d: '12/13', t: 'あそぶに「消化モグモグ」', s: 'あそぶに「消化モグモグ」がふえたよ。「消化ってなに？」から始めて、食べ物をはさみで切って運んだり、だ液の試験管の表を読んだりするよ。脂肪は最後に何と何になる？も答えられるようになるよ。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ（13段階まで）。' },
   { id: 64, d: '12/13', t: '川くだり：新しい川と川がつくる地形', s: 'ねこの川くだりに、段階6「新しい川」と段階7「川がつくる地形」がふえたよ。地形を予想して当てると、目の前に地形ができていくよ。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ。' },
+  { id: 65, d: '12/13', t: '地層ストン：式は自分で立てる', s: '地層ストンの標高や深さを出す段で、式を先に見せないようにしたよ。柱の横の「10m下」の矢印を見て、自分で式を立ててみよう。ヒントは、光る→意味→記号→式の順に出るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -18530,7 +18532,7 @@ const CHISOCORE = (() => {
     '<div class="chisoIn">' +
       '<div class="chisoBar"><button class="chisoIc" id="chisoX" aria-label="もどる">×</button><b class="chisoTitle" id="chisoTitle">地層ストン</b>' +
         '<button class="chisoMenuB" id="chisoMenuB">段階</button><button class="chisoIc" id="chisoMu"></button></div>' +
-      '<div class="chisoTop"><div class="chisoDots" id="chisoDots" aria-hidden="true"></div><button type="button" class="chisoHint" id="chisoHint" hidden>ヒント<i></i><i></i><i></i></button><span class="chisoCombo" id="chisoCombo" hidden></span></div>' +
+      '<div class="chisoTop"><div class="chisoDots" id="chisoDots" aria-hidden="true"></div><button type="button" class="chisoHint" id="chisoHint" hidden>ヒント<i></i><i></i><i></i><i></i></button><span class="chisoCombo" id="chisoCombo" hidden></span></div>' +
       '<div class="chisoInfo"><p class="chisoMsg" id="chisoMsg" role="status" aria-live="polite"></p></div>' +
       '<div class="chisoStage" id="chisoStage"><canvas id="chisoCv"></canvas><button type="button" class="chisoSkip" id="chisoSkip" hidden>スキップ</button></div>' +
       '<div class="chisoDock" id="chisoDock"></div>' +
@@ -18686,7 +18688,7 @@ const CHISOCORE = (() => {
   };
   /* ---------- お手本：初めての操作のときだけ、半透明の指で約3秒見せる（触るとすぐ消える）。動きを減らす設定では、指は動かさず矢印と一言 ---------- */
   let coach = null, touched = false;
-  let hintN = 0, hinted = 0;   // hintN: この問いで出したヒントの段（0〜3）／hinted: この回（6もん）で、自分で押したヒントの数（★3はヒント0のときだけ）
+  let hintN = 0, hinted = 0;   // hintN: この問いで出したヒントの段（0〜3。計算の段は0〜4）／hinted: この回（6もん）で、自分で押したヒントの数（★3はヒント0のときだけ）
   const COACH = { sort: 'drag', sortAsk: 'drag', src: 'drag', env: 'drag', kfos: 'drag', sea: 'drag', build: 'stack', age: 'stack', oldest: 'layer', tap: 'layer', read: 'bar', spring: 'line', order: 'slot', key: 'slide', cliff: 'cliff' };
   const fing = $c('chisoFinger'), fingW = $c('chisoFingerW'), inEl = root.querySelector('.chisoIn');
   const placeFinger = p => {
@@ -19132,7 +19134,7 @@ const CHISOCORE = (() => {
         : q.tg === 1 ? ['上の崖の上盤は、上がった？下がった？', 'いっしょに①：だいだい色の側が上盤']
         : q.tg === 2 ? ['上盤が' + (q.type === 'normal' ? '下がる' : '上がる') + '力は？下の地層でためそう', 'いっしょに②：力のボタンをタップ']
         : ['この崖は、どんな力でできた？', '下の地層に、力をかけてためそう'];
-      case 'bore1': return q.ph === 'num' ? ['火山灰の層の上の面は、標高何m？', q.tg ? 'いっしょに②：地表' + q.E + 'm−深さ' + q.d + 'm' : '地表' + q.E + 'm、深さ' + q.d + 'm']
+      case 'bore1': return q.ph === 'num' ? ['火山灰の層の上の面は、標高何m？', q.tg ? 'いっしょに②：地表' + q.E + 'mから' + q.d + 'm下がった高さ' : '地表' + q.E + 'm、深さ' + q.d + 'm']
         : ['柱のいちばん上を、地表（標高' + q.E + 'm）に合わせよう', q.tg ? 'いっしょに①：柱を上下に動かそう' : '火山灰の層は、地表から' + q.d + 'm下'];
       case 'bore2': return [q.prompt, q.sub];
       case 'bore3': return q.ph === 'flat' ? [q.prompt, '黄色い数字は、火山灰の層の標高'] : ['Aと' + q.pts[q.pair[1]].name + 'の柱を、地表の高さに合わせよう', '柱のいちばん上が地表。上下に動かそう'];
@@ -19157,12 +19159,12 @@ const CHISOCORE = (() => {
         switch (s.k) {
           case 'E': return [pre + nm + '地点の地表の標高は？', tg + nm + 'を通る線を、数字のある所までたどろう'];
           case 'd': return [pre + nm + '地点の火山灰の層は、地表から何m下？', tg + '柱状図' + nm + 'の、火山灰の層の上の面'];
-          case 'Z': return s.direct ? [pre + nm + '地点の火山灰の層の上の面は、標高何m？', '等高線と柱状図を読んで、表に入れよう'] : [pre + 'だから、' + nm + '地点の火山灰の層は標高何m？', tg + '表の地表' + p.E + 'm−深さ' + p.d + 'm'];
+          case 'Z': return s.direct ? [pre + nm + '地点の火山灰の層の上の面は、標高何m？', '等高線と柱状図を読んで、表に入れよう'] : [pre + 'だから、' + nm + '地点の火山灰の層は標高何m？', tg + '地表' + p.E + 'mから' + p.d + 'm下がった高さ'];
           case 'auto': return [pre + nm + '地点の地表と深さを、表に書くよ', '地図と柱状図の光る所を見よう'];
           case 'cmp': { const b2 = q.pts[s.j].name; return [pre + '火山灰の層は、Aと' + b2 + 'のどちらが低い？', tg + 'Aと' + b2 + 'は' + (s.j === 1 ? '東西' : '南北') + 'にならぶ。表でくらべよう']; }
           case 'dir': return [pre + '地層は、どの方位に向かって低くなっている？', s.direct ? '表の火山灰の標高をくらべよう' : tg + '地図の矢印の先が、低いほう'];
           case 'ZD': return [pre + 'D地点の火山灰の層は、標高何m？', tg + 'かたむかない向きに、Dとならぶ地点は？'];
-          default: return s.direct ? [pre + 'D地点で、火山灰の層の上の面は地表から何m？', '地層は一定の向きにかたむき、断層やしゅう曲はない'] : [pre + 'だから、D地点の火山灰の層は地表から何m？', tg + '表の地表' + D.E + 'm−火山灰' + D.Z + 'm'];
+          default: return s.direct ? [pre + 'D地点で、火山灰の層の上の面は地表から何m？', '地層は一定の向きにかたむき、断層やしゅう曲はない'] : [pre + 'だから、D地点の火山灰の層は地表から何m？', tg + '地表' + D.E + 'mから、標高' + D.Z + 'mまで何m下？'];
         }
       }
     }
@@ -19187,7 +19189,7 @@ const CHISOCORE = (() => {
       case 'sea': return '海にすんでいた生き物をさがそう';
       case 'order': return q.tg === 1 ? '地層の線が、ななめか水平かを見よう' : q.tg === 2 ? '上の地層は、水平だったね' : q.ans.includes('fault') ? '断層が上の地層まで切っているか見よう' : q.ans.includes('fold') ? '上の地層も曲がっているか見よう' : '上の地層もかたむいているか見よう';
       case 'key': return !askAlt ? '柱のいちばん上を、地表の標高に' : q.mode === 'depth' ? '水平な地層は、どこでも同じ標高' : '火山灰の層の標高をくらべよう';
-      case 'bore1': return q.ph === 'num' ? '標高＝地表の標高−深さ' : '柱のいちばん上を、みどりの地表の線に';
+      case 'bore1': return q.ph === 'num' ? '光る地表の標高と、何m下かを見よう' : '柱のいちばん上を、みどりの地表の線に';
       case 'bore2': return '数字のある線を、10mずつ数えよう';
       case 'bore3': return q.ph === 'flat' ? '深さではなく、標高でくらべよう' : '柱のいちばん上を、その地点の地表の標高に';
       case 'bore': return q.ph === 'dir' ? '東西（AとB）と、南北（AとC）でくらべよう' : q.ph === 'drill' ? '地層が水平な向きにならぶ地点は、火山灰の層も同じ標高' : q.tg ? 'A地点の地表は、標高' + q.pts[0].E + 'm' : '柱のいちばん上を、その地点の地表の標高に';
@@ -19195,9 +19197,9 @@ const CHISOCORE = (() => {
       case 'sketch': return q.part === 3 ? '下の層ほど古い。切っているほうが新しい' : q.part === 2 && !q.sub2 ? 'X–Yの面は、陸でけずられたしるし' : q.part === 2 ? '切っているものは、切られた層よりあと' : q.tg && q.step === 1 ? '火成岩Rが、断層の左右でつながっているか' : '切っているほうが、あとにできた';
       case 'borex': {
         const s = q.sk || { k: q.part === 1 ? 'Z' : q.part === 2 ? 'dir' : 'dD', direct: 1 };
-        return s.k === 'E' ? '等高線は、同じ標高の所をむすんだ線' : s.k === 'd' ? '柱状図のいちばん上が地表（深さ0m）' : s.k === 'Z' ? (s.direct ? '標高＝地表の標高−深さ' : '地表の標高から、深さをひこう')
+        return s.k === 'E' ? '等高線は、同じ標高の所をむすんだ線' : s.k === 'd' ? '柱状図のいちばん上が地表（深さ0m）' : s.k === 'Z' ? (s.direct ? '等高線と柱状図の、光る所を読もう' : '表の、光る地表と深さのマスを見よう')
           : s.k === 'cmp' ? '表の火山灰の数を、2つくらべよう' : s.k === 'dir' ? (s.direct ? '東西（AとB）と、南北（AとC）でくらべよう' : '矢印の先が、火山灰の層の低いほう')
-          : s.k === 'ZD' ? '地層が水平な向きでは、どこでも同じ標高' : s.k === 'dD' ? (s.direct ? '地層が水平な向きで、D地点と同じ標高になる地点は？' : '深さ＝地表の標高−火山灰の層の標高') : '光る所を見よう';
+          : s.k === 'ZD' ? '地層が水平な向きでは、どこでも同じ標高' : s.k === 'dD' ? (s.direct ? '地層が水平な向きで、D地点と同じ標高になる地点は？' : '表の、光るDの地表と火山灰を見よう') : '光る所を見よう';
       }
       case 'cliff': return q.step === 'name' ? '正断層と逆断層は、上盤の動きで決まる' : q.tg === 1 ? 'だいだい色の側の地層を、となりとくらべよう' : q.tg === 2 ? 'おすか引っぱるか、両方ためしてもいいよ' : q.type === 'fold' ? '上の崖は、ずれている？曲がっている？' : '上の崖の上盤は、上がった？下がった？';
     }
@@ -19219,12 +19221,14 @@ const CHISOCORE = (() => {
   const HINT3 = '光っている所が答えだよ';
   const hintB = $c('chisoHint');
   let hintShown = null;
+  // ヒントの段の数：ふつうは3つ。計算の段（標高・深さを出す段）は4つ（①光る→②ことばで意味→③記号だけ→④式。答える前は、④まで式を見せない）
+  const hintMax = () => (sc && sc.hintMax ? sc.hintMax() : 3);
   const renderHint = () => {
-    const on = phase === 'play' && !busy && !!sc && !sc.locked && hintN < 3;
-    const key = on + '|' + hintN;
+    const mx = hintMax(), on = phase === 'play' && !busy && !!sc && !sc.locked && hintN < mx;
+    const key = on + '|' + hintN + '|' + mx;
     if (key === hintShown) return; hintShown = key;
-    hintB.hidden = !on; hintB.querySelectorAll('i').forEach((e, i) => e.classList.toggle('used', i < hintN));
-    hintB.setAttribute('aria-label', 'ヒント（あと' + (3 - hintN) + 'つ）');
+    hintB.hidden = !on; hintB.classList.toggle('four', mx > 3); hintB.querySelectorAll('i').forEach((e, i) => { e.hidden = i >= mx; e.classList.toggle('used', i < hintN); });   // 点が4つの段は、点と間を小さくして、ボタンのはばを3つのときと同じに
+    hintB.setAttribute('aria-label', 'ヒント（あと' + (mx - hintN) + 'つ）');
   };
   const applyHint = n => {
     hintN = n;
@@ -19233,7 +19237,7 @@ const CHISOCORE = (() => {
     sfx('hint'); renderHint(); kick();
   };
   hintReady = true;
-  hintB.addEventListener('click', e => { e.stopPropagation(); if (phase !== 'play' || busy || hintN >= 3 || !sc || sc.locked) return; touched = true; endCoach(); hinted++; applyHint(hintN + 1); });
+  hintB.addEventListener('click', e => { e.stopPropagation(); if (phase !== 'play' || busy || hintN >= hintMax() || !sc || sc.locked) return; touched = true; endCoach(); hinted++; applyHint(hintN + 1); });
   // ヒントの3段めで、答えの所をゆっくり光らせる（触っても消えない）
   const hintRing = (x, y, r, t) => { const k = reducedMo() ? .7 : .5 + .5 * Math.sin(t / 260); g.save(); g.globalAlpha = .5 + .5 * k; g.lineWidth = 5; g.strokeStyle = '#ffb02e'; g.beginPath(); g.arc(x, y, r + 6 + 5 * k, 0, 7); g.stroke(); g.restore(); };
   const hintA = t => reducedMo() ? .7 : .5 + .5 * Math.sin(t / 260);
@@ -20857,7 +20861,8 @@ const CHISOCORE = (() => {
   SCENE.bore3 = SCENE.bore;   // 足場③（2本の柱だけ・水平か）は、段階9の場面で
 
   /* 足場①（段階9の1問め）：柱1本（地図なし）。左に標高のものさし、地表（みどりの線）。柱を上下に動かして地表に合わせる → 火山灰の層の標高を数で（キー）。
-     まちがいは1つまで（柱も数も）。2回目は、アプリがやって見せる。いっしょに（はじめて）：② で「地表−深さ＝？」の札を、はじめから出す */
+     まちがいは1つまで（柱も数も）。2回目は、アプリがやって見せる。② の数の段は、答える前に式を見せない（地表から下向きの矢印と「〇m下」の札で、意味から考える）。
+     ヒントは4つ：①地表の標高と「〇m下」が光る→②ことばで意味→③記号だけ（−）→④式。式は、答えたあとのふり返りにも出す */
   SCENE.bore1 = () => {
     const tg = !!q.tg, E = q.E, d = q.d, Z = q.Z, zHi = E + 12, zLo = E - 30;
     const geo = () => {
@@ -20865,6 +20870,7 @@ const CHISOCORE = (() => {
       return { top, bot, ppm, ax, cw, cx, rx: cx + cw / 2 + 12, y: z => top + (zHi - z) * ppm };
     };
     let ph = 'slide', drag = null, near = false, glowU = 0, answered = false, done = false, val = '', wrongV = null, reveal = 0;
+    const calcOf = () => reveal > 0 ? E + '−' + d + '＝' + Z : (ph === 'num' && !answered && hintN >= 4) ? E + '−' + d + '＝？' : '';   // 計算の札（式は、ヒント④か、答えたあとだけ）
     q.ph = ph;
     const col = { z: zHi, set: false, drag: false };
     const can = () => !col.set && !busy && ph === 'slide';
@@ -20876,7 +20882,7 @@ const CHISOCORE = (() => {
     const submit = () => {
       const v = +val; touched = true; endCoach();
       if (v === Z) { padOff(); sfx('kachi'); showAll(); return; }
-      const tip = v === E + d ? '地表の標高から、深さをひこう' : v === E ? 'それは地表の標高。火山灰の層は、もっと下' : v === d ? 'それは深さ。標高＝地表の標高−深さ' : 'おしい！標高＝地表の標高−深さ';
+      const tip = v === E + d ? '下がったのに、高くなっていない？' : v === E ? 'それは地表の標高。火山灰の層は、もっと下' : v === d ? 'それは何m下か。火山灰の層の標高は？' : 'おしい！地表から' + d + 'm下がった高さ';
       if (retry(tip)) { val = ''; padSync(''); kick(); return; }
       q.fail = true; wrongV = v; val = String(Z); padOff(); sfx('bad'); tipAsk('答えは' + Z + 'm'); showAll();
     };
@@ -20938,10 +20944,16 @@ const CHISOCORE = (() => {
         g.setLineDash([5, 4]); g.lineWidth = 2; g.beginPath(); g.moveTo(G.ax, ay); g.lineTo(G.cx - G.cw / 2 - 46, ay); g.stroke(); g.restore();   // 柱の深さの数字（左がわ）にはかけない
         g.strokeStyle = '#ffe27a'; g.lineWidth = 2; g.beginPath(); g.moveTo(G.rx, gy + 3); g.lineTo(G.rx, ay - 2); g.stroke();
         for (const [yy, sg] of [[gy + 3, 1], [ay - 2, -1]]) { g.fillStyle = '#ffe27a'; g.beginPath(); g.moveTo(G.rx, yy); g.lineTo(G.rx - 5, yy + sg * 8); g.lineTo(G.rx + 5, yy + sg * 8); g.closePath(); g.fill(); }
-        txt('深さ' + d + 'm', G.rx + 8, (gy + ay) / 2, { size: 14, al: 'left', w: 900, plate: 'rgba(255,226,122,.95)', col: '#3a2500' });
-        // 答えの箱（火山灰の層の右下）・計算の札
+        txt(d + 'm下', G.rx + 8, (gy + ay) / 2, { size: 14, al: 'left', w: 900, plate: 'rgba(255,226,122,.95)', col: '#3a2500' });
+        // ヒント①から：地表の標高と「〇m下」の札を光らせる（見る所）
+        if (ph === 'num' && !answered && hintN >= 1) {
+          g.save(); g.font = font(14, 900); g.globalAlpha = .8 + .2 * hintA(t); g.strokeStyle = '#ffb02e'; g.lineWidth = 3.5;
+          const w1 = g.measureText('地表（標高' + E + 'm）').width, w2 = g.measureText(d + 'm下').width;
+          rr(G.rx - 5, gy - 26, w1 + 10, 26, 8); g.stroke(); rr(G.rx + 1, (gy + ay) / 2 - 14, w2 + 14, 28, 14); g.stroke(); g.restore();
+        }
+        // 答えの箱（火山灰の層の右下）・計算の札（式は、ヒント④か、答えたあとだけ）
         const bx = G.rx + 30, by = ay + 46, bw = 54, wr = wrongV != null;
-        const calc = reveal > 0 ? E + '−' + d + '＝' + Z : (ph === 'num' && !answered && (tg || hintN >= 2)) ? E + '−' + d + '＝？' : '';
+        const calc = calcOf();
         if (calc) txt(calc, G.rx, ay + 14, { size: 15, al: 'left', w: 900, plate: 'rgba(255,255,255,.95)', col: '#18213a' });
         if (ph === 'num' || answered) {
           txt('答え', bx - 6, by, { size: 14, al: 'right', w: 900 });
@@ -20949,17 +20961,17 @@ const CHISOCORE = (() => {
           txt(val || ' ', bx + bw / 2, by, { size: 20, w: 900, col: '#18213a', sw: 0 });
           txt('m', bx + bw + 4, by + 2, { size: 14, al: 'left', w: 700 });
           if (!val && !answered && !reducedMo() && Math.floor(t / 520) % 2 === 0) { g.fillStyle = '#1d3cb4'; g.fillRect(bx + bw / 2 - 1, by - 9, 2, 18); }
-          if (!answered && hintN >= 3) txt('答えは' + Z + 'm', bx + bw / 2, by + 30, { size: 15, w: 900, plate: 'rgba(255,226,122,.95)', col: '#3a2500' });
         }
         if (reveal >= 1) txt(Z + 'm', G.ax - 8, ay, { size: 14, al: 'right', plate: ASHC, col: '#3a2500' });
       },
-      hint: n2 => ph === 'slide' ? (n2 === 2 ? '合わせる高さに、線を出したよ' : HINT3) : n2 === 2 ? '計算の式を出したよ' : '答えを出したよ',
+      hint: n2 => ph === 'slide' ? (n2 === 2 ? '合わせる高さに、線を出したよ' : HINT3) : n2 === 2 ? '火山灰の層は、地表の' + E + 'mより' + d + 'm低い' : n2 === 3 ? '低くなるから、つかう記号は「−」' : '式にすると、' + E + '−' + d + '＝？',
+      hintMax: () => ph === 'num' ? 4 : 3,
       coach() {
         const G = geo(), x = G.cx, y = G.y(col.z) + 25 * G.ppm * .3;
         return { word: '上下に動かす', kf: [[0, x + 34, y + 40, 0], [400, x, y, 0], [560, x, y, 1], [1150, x, y + 46, 1], [1850, x, y - 4, 1], [2250, x, y + 18, 1], [2400, x, y + 18, 0], [2700, x, y + 18, 0]], arrow: [x + G.cw / 2 + 14, y - 22, x + G.cw / 2 + 14, y + 48, true] };
       },
       numOn: () => ph === 'num' && !busy && !done && !answered,
-      hits: () => { const G = geo(); return { ph, tg, E, d, Z, want: Z, val, col: { x: G.cx, top: G.y(col.z), to: G.y(E), set: col.set, can: can() } }; }
+      hits: () => { const G = geo(); return { ph, tg, E, d, Z, want: Z, val, plate: col.set ? calcOf() : '', col: { x: G.cx, top: G.y(col.z), to: G.y(E), set: col.set, can: can() } }; }
     };
   };
 
@@ -21003,6 +21015,7 @@ const CHISOCORE = (() => {
      まちがい：段ごとに1回はもう1回。2回めはアプリが答えを見せてつぎの段へ（その問いは×）。
        1つめの図（いっしょに）は、自分で直せたまちがいは数えない。2つめの図は、まちがえたら×1つ（直せたら「できた！」）。 */
   const BXNUM = { Z: 1, ZD: 1, dD: 1 };   // 数を入れる段
+  const BXCALC = { Z: 1, dD: 1 };   // そのうち、ひき算で出す段（答える前は式を見せない。ヒントは4つ：①光る→②ことばで意味→③記号だけ→④式）
   const BXSF = ['#dcf2cf', '#3d8b37', '#1f4d1c'], BXDP = ['#e1e8f6', '#5872a8', '#22325a'];   // 地表の札・深さの札（地のいろ・ふち・字）
   const BXTH = [['地表', BXSF[0], BXSF[2]], ['深さ', BXDP[0], BXDP[2]], ['火山灰', ASHC, '#3a2500']];
   const bxTag = (s, x, y, al, C, f) => {
@@ -21077,11 +21090,11 @@ const CHISOCORE = (() => {
       switch (s.k) {
         case 'E': return p.name + 'を通る線を、数字のある所までたどろう';
         case 'd': return '柱状図の左の数字（深さ）を読もう';
-        case 'Z': return v === p.E + p.d ? '地表の標高から、深さをひこう' : v === p.E ? 'それは地表の標高。火山灰の層は、もっと下' : v === p.d ? 'それは深さ。標高＝地表の標高−深さ' : 'おしい！表の数で、もう1回';
+        case 'Z': return v === p.E + p.d ? '下がったのに、高くなっていない？' : v === p.E ? 'それは地表の標高。火山灰の層は、もっと下' : v === p.d ? 'それは何m下か。火山灰の層の標高は？' : 'おしい！表の数で、もう1回';
         case 'cmp': return '表の火山灰の数を、もう一度くらべよう';
         case 'dir': return K.naiveDir(P.map(x => x.d)) === K.BDIRS[v] ? '深さだけでくらべていない？標高でくらべよう' : '矢印の先が低いほう。もう1回';
         case 'ZD': return 'かたむかない向きに、Dとならぶ地点は？';
-        case 'dD': return v === M.d ? 'それは' + M.name + '地点の深さ。地表の標高がちがうよ' : v === D.Z ? 'それは火山灰の層の標高。深さ＝地表−標高' : v === D.E ? 'それは地表の標高。火山灰の層までは？' : 'おしい！表の数で、もう1回';
+        case 'dD': return v === M.d ? 'それは' + M.name + '地点の深さ。地表の標高がちがうよ' : v === D.Z ? 'それは火山灰の層の標高。地表から何m下？' : v === D.E ? 'それは地表の標高。火山灰の層までは？' : 'おしい！表の数で、もう1回';
       }
       return 'おしい！もう1回';
     };
@@ -21165,11 +21178,31 @@ const CHISOCORE = (() => {
         if (f > 0) { const y = p[1] - sy * 18; g.save(); g.globalAlpha = f; g.lineWidth = 3; g.strokeStyle = '#ff9a1f'; rr(p[0] - 24 - (1 - f) * 4, y - 13 - (1 - f) * 4, 48 + (1 - f) * 8, 26 + (1 - f) * 8, 8); g.stroke(); g.restore(); }
       }
     };
+    // 「〇m下」の札と矢印の場所（描くのと、試しで読むのと同じ）。標高の計算の段だけ（まとめて答える段はヒント②から）
+    const dTagOf = G => {
+      const s = cur, Pt = P[s.i] || P[0];
+      if (answered || G.compact || s.k !== 'Z' || s.i >= 3 || (s.direct && hintN < 2)) return null;
+      const x = G.x(s.i), y0 = G.y(0) + 1, y1 = G.y(Pt.d) - 2, lab = Pt.d + 'm下';
+      g.font = font(14, 900); const lw = g.measureText(lab).width + 6, rt = x + G.cw / 2 + 10 + lw <= G.x1 + 4;
+      const xa = rt ? x + G.cw / 2 + 5 : x - G.cw / 2 - 5, xt = rt ? xa + 5 : xa - 5;
+      return { xa, xt, rt, y0, y1, ym: (y0 + y1) / 2, lab, x0: rt ? xt - 3 : xt - lw + 3, lw };
+    };
+    // 表の下の札（ヒント）：計算の段は④で式、ほかの数の段は③で答え。Dと同じ標高の地点を光らせるときは「Bと同じ標高」
+    const plateOf = () => {
+      const s = cur, Pt = P[s.i] || P[0];
+      if (answered) return null;
+      if (hintN >= 3 && BXNUM[s.k] && !BXCALC[s.k]) return ['答えは' + want(s) + 'm', 'rgba(255,226,122,.95)'];
+      if (hintN >= 4 && s.k === 'Z') return [Pt.E + '−' + Pt.d + '＝？', '#fff'];
+      if (hintN >= 4 && s.k === 'dD') return [D.E + '−' + D.Z + '＝？', '#fff'];
+      if ((hintN >= 2 && s.k === 'ZD') || (hintN >= 1 && s.k === 'dD' && s.direct)) return [M.name + 'と同じ標高', '#fff'];
+      return null;
+    };
     const drawTab = (G, t) => {
       const { tx, ty, tw, hh, rh } = G, c0 = 20, cE = Math.round((tw - c0) * .3), X = [tx, tx + c0, tx + c0 + cE, tx + c0 + 2 * cE, tx + tw];
       const s = cur, on0 = !answered && !busy;
       const tgt = !on0 ? null : s.k === 'E' ? [s.i, 0] : s.k === 'd' ? [s.i, 1] : s.k === 'Z' ? [s.i, 2] : s.k === 'ZD' ? [3, 2] : s.k === 'dD' ? [3, 1] : null;
       const rowOn = r => !answered && (s.k === 'cmp' ? r === 0 || r === s.j : s.k === 'dir' ? r < 3 : s.i === r);
+      const hc = !on0 || hintN < 1 || s.direct ? null : s.k === 'Z' ? [[s.i, 0], [s.i, 1]] : s.k === 'dD' ? [[3, 0], [3, 2]] : null;   // 計算の段のヒント①：使う2つのマス
       g.fillStyle = '#fff'; rr(tx, ty, tw, hh + 4 * rh, 6); g.fill();
       g.save(); rr(tx, ty, tw, hh + 4 * rh, 6); g.clip();
       for (let k = 0; k < 3; k++) { g.fillStyle = BXTH[k][1]; g.fillRect(X[k + 1], ty, X[k + 2] - X[k + 1], hh); }
@@ -21182,6 +21215,7 @@ const CHISOCORE = (() => {
         [['E', p.E], ['d', p.d], ['Z', p.Z]].forEach(([k, v], c) => {
           const x0 = X[c + 1], x1 = X[c + 2], cx = (x0 + x1) / 2, on = tgt && tgt[0] === r && tgt[1] === c, f = fresh(k + r);
           if (f > 0) { g.save(); g.globalAlpha = f; g.fillStyle = '#ffc93a'; g.fillRect(x0 + 1, y + 1, x1 - x0 - 2, rh - 2); g.restore(); }
+          if (hc && hc.some(a => a[0] === r && a[1] === c)) { g.save(); g.globalAlpha = .55 + .4 * hintA(t); g.strokeStyle = '#ff9a1f'; g.lineWidth = 3; g.strokeRect(x0 + 2, y + 2, x1 - x0 - 4, rh - 4); g.restore(); }
           if (on) {
             g.lineWidth = 2; g.strokeStyle = '#1d3cb4'; g.strokeRect(x0 + 1.5, y + 1.5, x1 - x0 - 3, rh - 3);
             if (BXNUM[s.k]) { if (val) ptx(val, cx, cyy, { size: 15, w: 900, col: '#1d3cb4' }); else if (touched || reducedMo() || Math.floor(t / 520) % 2 === 0) { g.fillStyle = '#1d3cb4'; g.fillRect(cx - 1, cyy - 7, 2, 14); } }
@@ -21219,9 +21253,9 @@ const CHISOCORE = (() => {
       },
       down() { return false; }, move() {}, up() {},
       draw(t) {
-        const G = geo(), s = cur, Pt = P[s.i] || P[0], on = !answered, lit2 = on && hintN >= 2;
-        const hl = on && (autoK === 'E' || (lit2 && (s.k === 'E' || (s.k === 'Z' && s.direct)))) ? Pt.E : null;
-        const mateL = lit2 && (s.k === 'ZD' || (s.k === 'dD' && s.direct));
+        const G = geo(), s = cur, Pt = P[s.i] || P[0], on = !answered, lit2 = on && hintN >= 2, lit1 = on && hintN >= 1;
+        const hl = on && (autoK === 'E' || (lit2 && s.k === 'E') || (lit1 && s.k === 'Z' && s.direct)) ? Pt.E : null;
+        const mateL = (lit2 && s.k === 'ZD') || (lit1 && s.k === 'dD' && s.direct);
         const hlPt = !on ? null : s.k === 'cmp' ? [0, s.j] : s.k === 'dir' ? null : mateL ? [3, q.mate] : s.i;
         const pairs = [1, 2].filter(j => F.c[j] || (lit2 && s.k === 'dir' && s.direct)).map(j => ({ j, lit: lit2 && s.k === 'dir' }));
         drawMap(m, G.B, { ash: F.Z, side: [0, 1, 2, 3].map(i => !!(F.E[i] || F.d[i])), dq: q.part === 3 && !F.Z[3], hl, hlPt, arrow: arrowU, pairs, mateL }, t);
@@ -21247,16 +21281,19 @@ const CHISOCORE = (() => {
           g.drawImage(colPic('bx' + i + '|' + G.ppm.toFixed(3) + '|' + Math.round(G.cw), Math.round(G.cw), p.col.map(L => ({ k: L.k, h: (L.bot - L.top) * G.ppm }))), x - G.cw / 2, G.top, G.cw, 25 * G.ppm);
           g.lineWidth = 1.4; g.strokeStyle = INK; g.strokeRect(x - G.cw / 2, G.top, G.cw, 25 * G.ppm);
           if (F.d[i]) { const ay = G.y(p.d); g.save(); g.setLineDash([4, 3]); g.strokeStyle = BXDP[1]; g.lineWidth = 2; g.beginPath(); g.moveTo(G.ax, ay); g.lineTo(x - G.cw / 2, ay); g.stroke(); g.restore(); }
-          const lit = on && s.i === i && (autoK === 'd' || (lit2 && (s.k === 'd' || (s.k === 'Z' && s.direct))));
+          const lit = on && s.i === i && (autoK === 'd' || (lit2 && s.k === 'd') || (lit1 && s.k === 'Z'));
           if (lit) { const ay = G.y(p.d); g.save(); g.globalAlpha = .55 + .4 * hintA(t); g.strokeStyle = '#ff9a1f'; g.lineWidth = 4; g.strokeRect(x - G.cw / 2 - 3, ay - 2, G.cw + 6, 2 * G.ppm + 4); g.setLineDash([5, 4]); g.lineWidth = 2.5; g.beginPath(); g.moveTo(G.ax, ay); g.lineTo(x - G.cw / 2 - 3, ay); g.stroke(); g.restore(); }
         }
+        // 標高の計算の段：柱の横に、地表から下向きの矢印と「〇m下」の札（意味から考える。いっしょにでははじめから、まとめて答える段はヒント②から）
+        const dt = dTagOf(G);
+        if (dt) {
+          g.save(); g.strokeStyle = '#d9480f'; g.fillStyle = '#d9480f'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(dt.xa, dt.y0); g.lineTo(dt.xa, dt.y1 - 6); g.stroke();
+          g.beginPath(); g.moveTo(dt.xa, dt.y1); g.lineTo(dt.xa - 5, dt.y1 - 8); g.lineTo(dt.xa + 5, dt.y1 - 8); g.closePath(); g.fill(); g.restore();
+          ptx(dt.lab, dt.xt, dt.ym, { size: 14, w: 900, al: dt.rt ? 'left' : 'right', plate: '#fff', col: '#a33a00' });
+        }
         drawTab(G, t);
-        // 表の下：計算の札（ヒント）か、火山灰の層の見本
-        let plate = null;
-        if (on && hintN >= 3 && BXNUM[s.k]) plate = ['答えは' + want(s) + 'm', 'rgba(255,226,122,.95)'];
-        else if (lit2 && s.k === 'Z' && !s.direct) plate = [Pt.E + '−' + Pt.d + '＝？', '#fff'];
-        else if (lit2 && s.k === 'dD' && !s.direct) plate = [D.E + '−' + D.Z + '＝？', '#fff'];
-        else if (mateL) plate = [M.name + 'と同じ標高', '#fff'];
+        // 表の下：ヒントの札（計算の段は④で式、ほかの数の段は③で答え）か、火山灰の層の見本
+        const plate = plateOf();
         if (G.ly + 9 <= H - 8) {
           if (plate) ptx(plate[0], G.tx + G.tw / 2, G.ly, { size: 15, w: 900, plate: plate[1], col: '#3a2500' });
           else { const lx = G.tx + 4; g.drawImage(colPic('lgash', 16, [{ k: 'ash', h: 14 }]), lx, G.ly - 7, 16, 14); g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(lx, G.ly - 7, 16, 14); ptx(K.ROCK.ash.name, lx + 21, G.ly, { size: 14, al: 'left', w: 700 }); }
@@ -21264,25 +21301,30 @@ const CHISOCORE = (() => {
       },
       hint: n2 => {
         const s = cur, p = P[s.i] || P[0];
+        if (BXCALC[s.k]) {   // ①光る（考えること1行）→②ことばで意味→③記号だけ→④式
+          const z = s.k === 'Z';
+          if (n2 === 2) return z ? '火山灰の層は、地表の' + p.E + 'mより' + p.d + 'm低い' : s.direct ? 'Dの火山灰の層は' + D.Z + 'm。地表' + D.E + 'mから何m下？' : 'その深さは、地表と火山灰の層の高さのちがい';
+          if (n2 === 3) return z ? '低くなるから、つかう記号は「−」' : 'ちがいを出す記号は「−」';
+          return '式にすると、' + (z ? p.E + '−' + p.d : D.E + '−' + D.Z) + '＝？';
+        }
         if (n2 === 2) switch (s.k) {
           case 'E': return p.name + 'を通る等高線を光らせたよ';
           case 'd': return '柱状図' + p.name + 'の火山灰の層を光らせたよ';
-          case 'Z': return s.direct ? p.name + 'の等高線と火山灰の層を光らせたよ' : '表の数で、' + p.E + '−' + p.d + 'を計算しよう';
           case 'cmp': return 'Aは' + P[0].Z + 'm、' + P[s.j].name + 'は' + P[s.j].Z + 'm。どちらが低い？';
           case 'dir': return s.direct ? 'AとB、AとCのちがいを地図に出したよ' : '地図の矢印を光らせたよ';
           case 'ZD': return 'Dと' + M.name + 'は、かたむかない向きにならぶ';
-          case 'dD': return s.direct ? 'Dと同じ標高になる地点を光らせたよ' : '表の数で、' + D.E + '−' + D.Z + 'を計算しよう';
         }
         if (!BXNUM[s.k]) { hintCh(want(s)); return '光っているボタンが答えだよ'; }
         return '答えを出したよ';
       },
       numOn: () => !!BXNUM[cur.k] && !busy && !done && !answered,
+      hintMax: () => BXCALC[cur.k] ? 4 : 3,
       hits: () => {
         const G = geo(), s = cur, pic = mapPic(m, G.B.w, G.B.h), w = want(s);
         return {
           part: q.part, no: q.no, tg: q.tg, sk: s.k, si, ss, n: list.length, direct: !!s.direct, i: s.i, j: s.j || 0, num: !!BXNUM[s.k], want: w,
           nch: s.k === 'dir' ? 4 : BXNUM[s.k] || s.k === 'auto' ? 0 : chOf(s).length, bad: (BXNUM[s.k] ? badOf(s, w) : [0, 1, 2, 3].filter(x => x !== w && x < (s.k === 'cmp' ? 3 : 4)).slice(0, 2)).join(','),   // 文字で（数2つの配列は、__chisoState が画面の位置に読みかえるため）
-          val, qi, cvW: W, cvH: H, map: [G.B.x, G.B.y, G.B.w, G.B.h], tab: G.compact ? null : [G.tx, G.ty, G.tw, G.th], lgB: G.compact || G.ly + 9 > H - 8 ? null : G.ly + 8,   // 大きさ・下のはしは数で（数2つの配列は位置に読みかえられる）
+          val, qi, hmax: BXCALC[s.k] ? 4 : 3, plate: (p => p ? p[0] : '')(plateOf()), dTag: (d => d ? [d.x0, d.x0 + d.lw, d.ym].map(v => Math.round(v)).join(',') : '')(dTagOf(G)), cvW: W, cvH: H, map: [G.B.x, G.B.y, G.B.w, G.B.h], tab: G.compact ? null : [G.tx, G.ty, G.tw, G.th], lgB: G.compact || G.ly + 9 > H - 8 ? null : G.ly + 8,   // 大きさ・下のはしは数で（数2つの配列は位置に読みかえられる）
           // labNow：いまの段で読む地点の数字が、描かれているか（readLab と同じ考えで）。labNC：描きなおした数字が、出ている札に重ならないか
           // labW・labWC：札と矢印が全部出ていても、どの地点の数字も読めるか（どの段でも大丈夫か）／札に重ならずに読めるか
           ...(() => { const k = needPt(), o = mapO(), al = altOf(pic, k === null ? 0 : k, o), allO = { ash: [1, 1, 1], side: [1, 1, 1, 1], pairs: [{ j: 1 }, { j: 2 }] };
