@@ -4588,7 +4588,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .newtonCb[hidden]{display:none}
 .newtonDots{margin-left:auto;flex:none;letter-spacing:2px}
 /* 条件の札と、わかった数（答えたあとに足す） */
-.newtonChips{display:flex;flex-wrap:wrap;gap:4px 5px;margin:0 0 6px;flex:none}
+.newtonChips{display:flex;flex-wrap:wrap;gap:4px 5px;margin:0 0 6px;flex:none;max-height:max(58px,calc(100vh - 500px));max-height:max(58px,calc(100dvh - 500px));overflow-y:auto;-webkit-overflow-scrolling:touch}
 .newtonChip{display:inline-flex;align-items:baseline;gap:1px;background:rgba(255,255,255,.94);color:#18213a;border-radius:10px;padding:1px 7px;font-weight:700;font-size:16px;line-height:1.45;white-space:nowrap}
 .newtonChip b{font-size:17px;color:#1d3cb4}
 .newtonChip.newtonGoal{background:#ffe7a3}
@@ -4598,6 +4598,12 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @keyframes newtonLk{50%{outline-color:#ff8a3d}}
 .newtonStage{position:relative;flex:1;min-height:96px;border-radius:20px;overflow:hidden;touch-action:none;background:#fff6e5}
 .newtonStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.newtonProb{position:absolute;inset:0;z-index:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px;background:#fffdf6;color:#1f2438;font-size:17px;line-height:1.75;font-weight:700;border:3px solid #ffd27a;border-radius:20px}
+.newtonProb[hidden]{display:none!important}
+.newtonProb p{margin:0 0 8px}
+.newtonProb .newtonPa{color:#1d3cb4;font-weight:900;margin:0}
+.newtonDrW{flex-wrap:wrap}
+.newtonDrW .newtonK{flex:1 1 40%;white-space:normal;line-height:1.3;min-height:44px}
 .newtonPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
 .newtonPanel[hidden]{display:none!important}
 .newtonCard{width:100%;max-width:420px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 rgba(10,18,54,.3);text-align:center}
@@ -4619,6 +4625,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .newtonHint{width:44px;height:44px;border-radius:50%;border:0;background:#fff3c4;color:#5a3d00;font-size:21px;flex:none;display:grid;place-items:center;box-shadow:0 2px 0 rgba(10,18,54,.2)}
 .newtonHint[hidden]{display:none}
 .newtonMemoB{flex:none}
+#newtonView .newtonMemoB{background:#fff;color:#1d3cb4;box-shadow:inset 0 0 0 2px #b9c8f2;border-radius:12px}#newtonView .newtonMemoB[aria-pressed=true]{background:#1d3cb4;color:#fff;box-shadow:none}#newtonView .newtonMemoB small{display:none}#newtonView .newtonMemoB[hidden]{display:none}
 .newtonMsg{margin:3px 0 0;font-weight:700;font-size:16px;line-height:1.45;min-height:1.45em;color:var(--sub)}
 .newtonMsg .ok{color:#12804d;font-weight:900}
 .newtonMsg .ng{color:#c0392b;font-weight:900}
@@ -4663,7 +4670,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @keyframes newtonTap{50%{transform:translate(-30%,10%) scale(.92)}}
 @media (max-width:430px){.newtonTitle{display:none}}
 @media (max-width:360px){.newtonQ{font-size:17px}.newtonK{font-size:19px}.newtonK.go{font-size:16px;flex:1.9}.newtonSl{min-width:36px}}
-@media (max-height:640px){.newtonChips{max-height:58px;overflow-y:auto;-webkit-overflow-scrolling:touch}.newtonStat{min-height:22px;margin-bottom:2px}.newtonAsk{margin:4px 0}.newtonDock,.newtonMemoDock{min-height:93px;gap:5px}}
+@media (max-height:640px){.newtonProb{font-size:16px;line-height:1.6;padding:8px 11px}.newtonProb .newtonPa{display:none}.newtonChips{max-height:58px;overflow-y:auto;-webkit-overflow-scrolling:touch}.newtonStat{min-height:22px;margin-bottom:2px}.newtonAsk{margin:4px 0}.newtonDock,.newtonMemoDock{min-height:93px;gap:5px}}
 @media (max-height:540px){.newtonV{padding-top:max(4px,env(safe-area-inset-top))}.newtonStat{display:none}.newtonBar{min-height:44px}.newtonChips{margin-bottom:3px;gap:2px 4px;max-height:42px;overflow-y:auto;-webkit-overflow-scrolling:touch}.newtonChip{line-height:1.25;padding:0 6px}.newtonAsk{margin:3px 0;padding:3px 9px}.newtonQ{font-size:17px;line-height:1.32}.newtonAnsRow{min-height:44px;margin-top:2px}.newtonSl{height:40px}.newtonMsg{line-height:1.35;min-height:0;max-height:2.75em;overflow-y:auto}.newtonDock{min-height:88px}.newtonDockW{padding-bottom:max(5px,env(safe-area-inset-bottom))}.newtonStage{min-height:64px}.newtonDock{gap:4px}}
 @media (prefers-color-scheme:dark){.newtonBox.ok{color:#7be3a8;border-color:#7be3a8}.newtonMsg .ok{color:#7be3a8}.newtonMsg .ng{color:#ff9a8a}.newtonSl{border-color:#7c86a8}.newtonSl.f{background:#2a3c86;color:#f3f0e6;border-color:#9fb3ff}.newtonSt{background:#2a3c86;color:#f3f0e6}.newtonSt small{color:#b3bbd2}.newtonZc{background:#2a3c86;color:#f3f0e6}.newtonZc.k{color:#18213a}.newtonX2{background:#2a3c86;color:#f3f0e6}}
 @media (prefers-reduced-motion:reduce){.newtonHand,.newtonChip.newtonLkOn{animation:none}}
@@ -11112,6 +11119,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 72, d: '12/13', t: '心臓ドクドク：全身めぐりと計算', s: '心臓ドクドクに段階6〜9がふえたよ。○◆■のつぶで、酸素や養分がいちばん多い血管を見つけよう。記号で答える入試の形、血液の量の計算（メモに書けるよ）、さいごは力だめし。' },
   { id: 73, d: '12/13', t: 'あそぶに「しゅるしゅる行列」', s: 'あそぶに新しいゲームが入ったよ。お祭りの入場口の窓口をあけて、どんどんふえる行列を、ぴったりの時間でからっぽにしよう。線分図まで5段階。' },
   { id: 74, d: '12/13', t: 'あそぶに「ねこの肉球まど」', s: 'あそぶに湿度のゲームがふえたよ。温度計を動かすと、空気に入る水蒸気の入れ物が大きくなったり小さくなったりするよ。猫のお客さんの注文どおりに水蒸気を入れて、あと何g入るか、何％満ちているかを当てよう。ぴったりだと、猫がまどに肉球をぺたっ。いまは4段階まで。' },
+  { id: 75, d: '12/13', t: 'しゅるしゅる行列：段階6〜9', s: 'しゅるしゅる行列に段階6〜9がふえたよ。2つの話をくらべて、はじめの人数を線分図で見つけよう。牧場の牛や水そうのポンプ、まにあう窓口の数、さいごは入試の形の力だめし（メモに書いて解けるよ）。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -47189,11 +47197,11 @@ readColors();
 </script>
 <script id="newtonJs">
 {
-/* ---------- しゅるしゅる行列（ニュートン算・第1便・2026-12-13）：お祭りの入場口の行列を、窓口をあけてぴったりからっぽにするゲーム（さわって予想する段階から、1分の差・からっぽまでの時間・窓口の数・線分図の段階へ） ----------
-   印：newton-1（二度当てを見分ける）。数を入れる回には本体の計算スペース（window.NekoMemo）を付ける。
+/* ---------- しゅるしゅる行列（ニュートン算・第2便・2026-12-13）：お祭りの入場口の行列を、窓口をあけてぴったりからっぽにするゲーム（さわって予想する段階から、1分の差・からっぽまでの時間・窓口の数・線分図・2つの話・牧場と水そう・窓口はいくつ・入試の形の段階へ） ----------
+   印：newton-2（二度当てを見分ける）。数を入れる回には本体の計算スペース（window.NekoMemo）を付ける。
    自分の全画面の層（ids・classes・keyframes は "newton" で始まる）。記録は tangocho-newton-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
    ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
-/* ---------- しゅるしゅる行列（第1便）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
+/* ---------- しゅるしゅる行列（第1便・第2便）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
    行列：はじめ N 人。1分ごとに、うしろに a 人ならび、窓口ぜんぶで o 人（窓口 k つ×1つで r 人）入る（いる人だけ）。
    人数・分はすべて整数。からっぽになる分・ぴったりかどうかは、整数のくらべだけで決める（小数を積み上げない）。
    式は子どもが札で組み立てる（共通部品の第5版「式を組み立てる段」と同じ決まり：札は小さい順・まぎらわしい札を1〜2枚・
@@ -47281,7 +47289,11 @@ const STAGES = [
   { id: '2', name: '1分で何人へる？', sub: '1分のあいだに、ならぶ人と入る人' },
   { id: '3', name: '何分でからっぽ？', sub: 'からっぽになる時間を、先に出してためそう' },
   { id: '4', name: '窓口がふえたら', sub: '窓口がいくつもあるとき' },
-  { id: '5', name: '線分図で見よう', sub: '線分図で、はじめの人数を見つけよう' }
+  { id: '5', name: '線分図で見よう', sub: '線分図で、はじめの人数を見つけよう' },
+  { id: '6', name: '2つの話から', sub: '2つの話をくらべて、はじめの人数を見つけよう' },
+  { id: '7', name: '牧場と水そう', sub: '場面がかわっても、同じ形' },
+  { id: '8', name: '窓口はいくつ？', sub: 'まにあう、いちばん少ない数を見つけよう' },
+  { id: '9', name: '力だめし', sub: '入試の形の問題を、自分で解こう' }
 ];
 const POOL = {
   s1free: { N: 12, a: 2, r: 4, kmax: 3 },
@@ -47293,7 +47305,22 @@ const POOL = {
   s4pick: [{ N: 66, a: 4, r: 5, T: 6 }, { N: 30, a: 6, r: 4, T: 5 }, { N: 56, a: 3, r: 5, T: 8 }],
   s5fwd: { N: 40, a: 2, k: 1, r: 7 },
   s5a: [{ k: 1, r: 12, a: 4, T: 15 }, { k: 1, r: 10, a: 3, T: 12 }],
-  s5b: [{ k: 2, r: 7, a: 5, T: 10 }, { k: 2, r: 9, a: 6, T: 8 }, { k: 3, r: 5, a: 7, T: 9 }]
+  s5b: [{ k: 2, r: 7, a: 5, T: 10 }, { k: 2, r: 9, a: 6, T: 8 }, { k: 3, r: 5, a: 7, T: 9 }],
+  // 第2便。2つの話：窓口1つで1分に r 人、窓口 k1 つで T1 分・k2 つで T2 分でからっぽ（はじめ N 人・1分に a 人ならぶ）
+  s6a: [{ r: 5, k1: 3, k2: 4, a: 8, N: 84 }, { r: 4, k1: 3, k2: 4, a: 5, N: 77 }, { r: 5, k1: 2, k2: 3, a: 4, N: 66 }, { r: 6, k1: 2, k2: 3, a: 7, N: 55 }],
+  s6b: [{ r: 5, k1: 3, k2: 4, a: 9, N: 66 }, { r: 6, k1: 2, k2: 3, a: 5, N: 91 }, { r: 7, k1: 2, k2: 3, a: 8, N: 78 }, { r: 4, k1: 3, k2: 4, a: 7, N: 45 }],
+  // 場面をかえる：牧場（草・牛）と水そう（水・ポンプ）。T はあとで出す
+  s7k: [{ N: 80, a: 4, k: 2, r: 7 }, { N: 90, a: 6, k: 2, r: 8 }, { N: 66, a: 5, k: 2, r: 8 }, { N: 98, a: 4, k: 2, r: 9 }],
+  s7m: [{ N: 99, a: 4, k: 3, r: 5 }, { N: 78, a: 2, k: 3, r: 5 }, { N: 120, a: 6, k: 3, r: 7 }, { N: 105, a: 9, k: 3, r: 10 }],
+  s7r: [{ k: 2, r: 6, a: 4, T: 10 }, { k: 2, r: 8, a: 5, T: 6 }, { k: 3, r: 5, a: 4, T: 7 }, { k: 2, r: 9, a: 6, T: 7 }],
+  // 窓口はいくつ：はじめ N・1分に a・窓口1つで r・めあて T 分（まにあう、いちばん少ない数）
+  s8e: [{ N: 72, a: 3, r: 4, T: 8 }, { N: 96, a: 3, r: 5, T: 8 }, { N: 70, a: 6, r: 4, T: 7 }, { N: 84, a: 8, r: 5, T: 7 }],
+  s8r: [{ N: 90, a: 4, r: 8, T: 6 }, { N: 72, a: 7, r: 8, T: 6 }, { N: 60, a: 9, r: 7, T: 6 }, { N: 80, a: 3, r: 9, T: 5 }],
+  s8k: [{ N: 120, a: 4, r: 6, T: 10 }, { N: 112, a: 6, r: 11, T: 8 }, { N: 98, a: 3, r: 12, T: 7 }],
+  // 力だめし（入試の形）
+  s9a: [{ N: 104, a: 7, k: 2, r: 10 }, { N: 90, a: 7, k: 2, r: 11 }, { N: 88, a: 7, k: 2, r: 9 }, { N: 98, a: 4, k: 2, r: 9 }],
+  s9b: [{ r: 7, k1: 2, k2: 3, a: 9, N: 60 }, { r: 6, k1: 2, k2: 3, a: 8, N: 40 }, { r: 5, k1: 3, k2: 4, a: 7, N: 104 }],
+  s9c: [{ N: 95, a: 6, r: 12, T: 5 }, { N: 105, a: 8, r: 9, T: 7 }, { N: 77, a: 8, r: 12, T: 7 }]
 };
 const KS = [1, 2, 3, 4];
 
@@ -47364,6 +47391,181 @@ const gatesStep = (P, touch) => {
     mean: '窓口の数をきめると、1分でへる人数がきまるよ。' + P.T + '分で' + P.N + '人へるには、1分で何人へればいいかな。' };
 };
 
+/* ---------- 第2便：場面（入場口・牧場・水そう）。同じ形の問題を、ことばだけかえて出す ---------- */
+const SC = {
+  q: { id: 'q', u: '人', t: '分', th: '行列', tg: '人', per: '1分', amt: '人数', gate: '窓口', gc: 'つ', one: '1つ', have: 'ある',
+    grow: 'ならぶ', grown: 'あとからならんだ', grownV: 'ならんだ', eat: '入る', eatTe: '入って', eaten: '入った', eatQ: '窓口から何人入ると',
+    Nc: 'はじめの行列', N0: 'はじめに並んでいた人', emp: 'からっぽになる', empD: 'からっぽ', empTo: 'からっぽにする', empL: '0人まで',
+    snd: 'しゅるしゅる', top: 'ならんだ人ぜんぶ', bot: '入った人ぜんぶ',
+    cN: ['はじめ', '人'], ca: ['1分に', '人ならぶ'], ck: ['窓口', 'つ'], cr: ['窓口1つで1分に', '人'], cT: ['', '分でちょうどからっぽ'], cG: ['めあて', '分でからっぽ'],
+    needO: '1分に、窓口から何人入ればいい？', needK: '窓口はいくつあけるといい？まにあう、いちばん少ない数は？' },
+  kusa: { id: 'kusa', u: 'kg', t: '日', th: '草', tg: '草', per: '1日', amt: '量', gate: '牛', gc: '頭', one: '1頭', have: 'いる',
+    grow: '生える', grown: 'あとから生えた', grownV: '生えた', eat: '食べる', eatTe: '食べて', eaten: '食べた', eatQ: '牛が何kg食べると',
+    Nc: 'はじめの草', N0: 'はじめに生えていた草', emp: 'なくなる', empD: '食べつくした', empTo: '食べつくす', empL: 'なくなるまで',
+    snd: 'もぐもぐ', top: '草ぜんぶ（はじめ＋生えた）', bot: '食べた草ぜんぶ',
+    cN: ['はじめの草', 'kg'], ca: ['1日に', 'kg生える'], ck: ['牛', '頭'], cr: ['牛1頭が1日に', 'kg食べる'], cT: ['', '日でちょうど食べつくした'], cG: ['めあて', '日で食べつくす'],
+    needO: '1日に、牛が何kg食べればいい？', needK: '牛は何頭いるといい？まにあう、いちばん少ない数は？' },
+  mizu: { id: 'mizu', u: 'L', t: '分', th: '水', tg: '水', per: '1分', amt: '量', gate: 'ポンプ', gc: '台', one: '1台', have: 'ある',
+    grow: '入ってくる', grown: 'あとから入ってきた', grownV: '入ってきた', eat: 'くみ出す', eatTe: 'くみ出して', eaten: 'くみ出した', eatQ: 'ポンプが何Lくみ出すと',
+    Nc: 'はじめの水', N0: 'はじめに入っていた水', emp: 'からっぽになる', empD: 'からっぽ', empTo: 'からっぽにする', empL: 'からっぽまで',
+    snd: 'ざばー', top: '水ぜんぶ（はじめ＋入ってきた）', bot: 'くみ出した水ぜんぶ',
+    cN: ['はじめの水', 'L'], ca: ['1分に', 'L入ってくる'], ck: ['ポンプ', '台'], cr: ['ポンプ1台で1分に', 'Lくみ出す'], cT: ['', '分でちょうどからっぽ'], cG: ['めあて', '分でからっぽ'],
+    needO: '1分に、ポンプが何Lくみ出せばいい？', needK: 'ポンプは何台あるといい？まにあう、いちばん少ない数は？' }
+};
+// 場面の札。hideN：はじめの量を「？」にして、答えたら出す（reveal）。noK：窓口の数を出さない（窓口の数を答える回）
+const chipsSc = (P, sc, o) => {
+  o = o || {};
+  const c = [{ key: 'N', pre: sc.cN[0], v: o.hideN ? '？' : P.N, post: sc.cN[1], real: P.N, reveal: o.hideN ? 'N' : null }, { key: 'a', pre: sc.ca[0], v: P.a, post: sc.ca[1] }];
+  if (P.k > 1 && !o.noK) c.push({ key: 'k', pre: sc.ck[0], v: P.k, post: sc.ck[1] });
+  c.push({ key: 'r', pre: sc.cr[0], v: P.r, post: sc.cr[1] });
+  if (o.goal) c.push({ key: 'T', pre: sc.cG[0], v: P.T, post: sc.cG[1], goal: true });
+  if (o.tKnown) c.push({ key: 'T', pre: sc.cT[0], v: P.T, post: sc.cT[1] });
+  return c;
+};
+// 答えたときの一言は [前, 後]（あいだに答えの数）
+const Y = (pre, post) => [pre, post || ''];
+// 場面の段：窓口ぜんぶ・1でへる・なくなるまで（前から）
+const sO = (P, sc) => {
+  const miss = { op: P.r + sc.u + sc.eat + sc.gate + 'が' + P.k + sc.gc + '。同じ数がいくつ分かな。' };
+  miss[P.a] = P.a + sc.u + 'は、' + sc.per + 'に' + sc.grow + sc.amt + 'だよ。いまは' + sc.gate + 'のことだけ考えよう。';
+  return B({ key: 'o', label: sc.gate + 'ぜんぶ', unit: sc.u, q: sc.gate + P.k + sc.gc + 'で、' + sc.per + 'に何' + sc.u + sc.eat + '？', use: [P.k, P.r], ans: P.k + '*' + P.r, fake: [P.a],
+    see: sc.gate + 'の数と、' + sc.gate + sc.one + 'の' + sc.amt + 'を見よう。', look: ['k', 'r'],
+    mean: sc.gate + sc.one + 'で、' + sc.per + 'に' + P.r + sc.u + sc.eat + 'よ。その' + sc.gate + 'が' + P.k + sc.gc + sc.have + 'ね。', miss, yay: Y(sc.gate + 'ぜんぶで' + sc.per + 'に', sc.u + '！') });
+};
+const sD = (P, sc, o) => {
+  const miss = { flip: sc.eat + o + sc.u + 'のほうが多いね。多いほうからひこう。', op: sc.grow + 'とふえて、' + sc.eat + 'とへるね。ふえる' + sc.amt + 'とへる' + sc.amt + 'のちがいを考えよう。' };
+  miss[P.r] = P.r + sc.u + 'は、' + sc.gate + sc.one + 'の' + sc.amt + 'だよ。' + sc.gate + 'は' + P.k + sc.gc + sc.have + 'ね。';
+  return B({ key: 'd', label: sc.per + 'でへる', unit: sc.u, q: sc.per + 'たつと、' + sc.th + 'は何' + sc.u + 'へる？', use: [o, P.a], ans: o + '-' + P.a, fake: [P.r],
+    see: sc.gate + 'が' + sc.eat + sc.amt + 'と、' + sc.grow + sc.amt + 'を見よう。', look: ['o', 'a'],
+    mean: sc.per + 'のあいだに、' + sc.gate + 'が' + o + sc.u + sc.eatTe + '、' + sc.th + 'が' + P.a + sc.u + sc.grow + 'よ。' + sc.th + 'は、何' + sc.u + 'へったことになるかな。', miss, yay: Y(sc.per + 'で', sc.u + 'へる！') });
+};
+const sT = (P, sc, d, o) => {
+  const miss = { flip: P.N + sc.u + 'を、' + d + sc.u + 'ずつに分けるよ。わられる数はどちらかな。', op: P.N + sc.u + 'の中に、' + d + sc.u + 'が何回分あるかを考えよう。' };
+  miss[o] = o + sc.u + 'は、' + sc.gate + 'が' + sc.eat + sc.amt + 'だよ。' + sc.th + 'も' + sc.grow + 'から、' + sc.per + 'でへるのは' + d + sc.u + 'だったね。';
+  return B({ key: 'T', label: sc.empL, unit: sc.t, q: sc.th + 'が' + sc.emp + 'のは、何' + sc.t + '後？', use: [P.N, d], ans: P.N + '/' + d, fake: [o],
+    see: sc.Nc + 'と、' + sc.per + 'でへる' + sc.amt + 'を見よう。', look: ['N', 'd'],
+    mean: sc.per + 'に' + d + sc.u + 'ずつへるよ。' + P.N + sc.u + 'へるのは、' + d + sc.u + 'の何回分かな。', miss, yay: Y('', sc.t + 'で' + sc.emp + '！') });
+};
+// 場面の段：線分図で、はじめの量を出す（うしろから）
+const sIn = (P, sc, o) => {
+  const fake = P.k > 1 ? P.r : P.a, miss = { op: sc.per + 'に' + o + sc.u + 'が、' + P.T + sc.t + '続いたよ。' };
+  miss[fake] = P.k > 1 ? (P.r + sc.u + 'は、' + sc.gate + sc.one + 'の' + sc.amt + 'だよ。' + sc.gate + 'は' + P.k + sc.gc + sc.have + 'ね。') : (P.a + sc.u + 'は、' + sc.per + 'に' + sc.grow + sc.amt + 'だよ。いまは、' + sc.eaten + sc.tg + 'を考えよう。');
+  return B({ key: 'in', label: sc.eaten, unit: sc.u, q: P.T + sc.t + 'で、' + sc.gate + 'が' + sc.eaten + sc.tg + 'は、ぜんぶで何' + sc.u + '？', use: [o, P.T], ans: o + '*' + P.T, fake: [fake],
+    see: sc.per + 'に' + sc.eat + sc.amt + 'と、時間を見よう。', look: [P.k > 1 ? 'o' : 'r', 'T'], zu: 'in',
+    mean: sc.per + 'に' + o + sc.u + 'ずつ、' + P.T + sc.t + 'のあいだ' + sc.eaten + 'よ。', miss, yay: Y(sc.eaten + sc.tg + 'は', sc.u + '！') });
+};
+const sUp = (P, sc, o) => {
+  const miss = { op: sc.per + 'に' + P.a + sc.u + 'が、' + P.T + sc.t + '続いたよ。' };
+  miss[o] = o + sc.u + 'は、' + sc.gate + 'が' + sc.eat + sc.amt + 'だよ。いまは、' + sc.grown + sc.tg + 'を考えよう。';
+  return B({ key: 'up', label: 'あとから', unit: sc.u, q: P.T + sc.t + 'で、' + sc.grown + sc.tg + 'は、ぜんぶで何' + sc.u + '？', use: [P.a, P.T], ans: P.a + '*' + P.T, fake: [o],
+    see: sc.per + 'に' + sc.grow + sc.amt + 'と、時間を見よう。', look: ['a', 'T'], zu: 'up',
+    mean: sc.per + 'に' + P.a + sc.u + 'ずつ、' + P.T + sc.t + 'のあいだ' + sc.grownV + 'よ。', miss, yay: Y(sc.grown + sc.tg + 'は', sc.u + '！') });
+};
+const sN = (P, sc, inn, up) => {
+  const miss = { flip: sc.eaten + inn + sc.u + 'のほうが多いね。多いほうからひこう。', op: '線分図で、' + sc.Nc + 'が、どこにあたるか見よう。' };
+  miss[P.T] = P.T + 'は時間（' + sc.t + '）だよ。' + sc.amt + 'で考えよう。';
+  return B({ key: 'N', label: 'はじめ', unit: sc.u, q: sc.N0 + 'は、何' + sc.u + '？', use: [inn, up], ans: inn + '-' + up, fake: [P.T],
+    see: '線分図の、上の線と下の線を見よう。', look: ['in', 'up'], zu: 'N',
+    mean: '上の線と下の線は、同じ長さだよ。上の線は、' + sc.Nc + 'と、' + sc.grown + sc.tg + 'でできているね。', miss, yay: Y(sc.Nc + 'は', sc.u + '！') });
+};
+// 場面の段：○でなくすには、窓口がいくつ（1でへらす量→1に入る量→窓口の数）
+const sDn = (P, sc) => {
+  const miss = { flip: P.N + sc.u + 'を、' + P.T + sc.t + 'に分けるよ。わられる数はどちらかな。', op: P.N + sc.u + 'を、' + P.T + sc.t + 'で同じずつへらすよ。' + sc.per + 'では、どれだけかな。' };
+  miss[P.a] = P.a + sc.u + 'は、' + sc.per + 'に' + sc.grow + sc.amt + 'だよ。いまは、' + sc.Nc + 'を' + P.T + sc.t + 'でなくすことを考えよう。';
+  return B({ key: 'dn', label: sc.per + 'にへらす', unit: sc.u, q: P.T + sc.t + 'で' + sc.empTo + 'には、' + sc.th + 'を' + sc.per + 'に何' + sc.u + 'へらせばいい？', use: [P.N, P.T], ans: P.N + '/' + P.T, fake: [P.a],
+    see: sc.Nc + 'と、めあての時間を見よう。', look: ['N', 'T'], zu: 'd',
+    mean: P.N + sc.u + 'を' + P.T + sc.t + 'でなくすよ。' + sc.per + 'に同じだけへらすと、何' + sc.u + 'ずつかな。', miss, yay: Y(sc.per + 'に', sc.u + 'へらせばいい！') });
+};
+const sOn = (P, sc, d) => {
+  const miss = { op: sc.eat + sc.amt + 'は、へらしたい' + sc.amt + 'と、' + sc.grow + sc.amt + 'の両方の分だよ。' };
+  miss[P.r] = P.r + sc.u + 'は、' + sc.gate + sc.one + 'の' + sc.amt + 'だよ。いまは、' + sc.gate + 'ぜんぶで考えよう。';
+  return B({ key: 'on', label: sc.gate + 'ぜんぶ', unit: sc.u, q: sc.needO, use: [d, P.a], ans: d + '+' + P.a, fake: [P.r],
+    see: sc.per + 'にへらしたい' + sc.amt + 'と、' + sc.grow + sc.amt + 'を見よう。', look: ['dn', 'a'], zu: 'o',
+    mean: sc.th + 'は' + sc.per + 'に' + P.a + sc.u + sc.grow + 'よ。そのうえで' + d + sc.u + 'へらすには、' + sc.eatQ + 'いいかな。', miss, yay: Y(sc.gate + 'ぜんぶで' + sc.per + 'に', sc.u + '！') });
+};
+const needGates = (P, sc, o) => ({ kind: 'gates', mode: 'need', key: 'k', touch: false, memo: true, ks: KS.slice(), ok: Math.ceil(o / P.r), o, q: sc.needK,
+  see: sc.per + 'に' + sc.eat + 'といい' + sc.amt + 'と、' + sc.gate + sc.one + 'の' + sc.amt + 'を見よう。', look: ['on', 'r'],
+  mean: sc.gate + 'を' + sc.one + 'ふやすと、' + sc.per + 'に' + P.r + sc.u + 'ふえるよ。' + o + sc.u + 'にとどかないと、まにあわないね。' });
+// まにあうか：k つで、めあての T 分までに0になる（いちばん少ない k をさがす）
+const needOutcome = (N, a, o, T) => { const e = emptyAt(N, a, o); return e <= T ? 'ok' : 'late'; };
+
+/* ---------- 2つの話（入場口）。given：1分に入る人数を札に出す（段階6）。出さないときは窓口1つの人数から出す（段階9） ---------- */
+const twoP = p => { const oA = p.k1 * p.r, oB = p.k2 * p.r; return Object.assign({}, p, { k: p.k1, oA, oB, T1: p.N / (oA - p.a), T2: p.N / (oB - p.a), T: p.N / (oA - p.a) }); };
+const twoChips = (P, given) => {
+  const c = given ? [] : [{ key: 'r', pre: '窓口1つで1分に', v: P.r, post: '人' }];
+  c.push(given ? { key: 'A', pre: '1分に' + P.oA + '人入ると', v: P.T1, post: '分でからっぽ' } : { key: 'A', pre: '窓口' + P.k1 + 'つなら', v: P.T1, post: '分でからっぽ' });
+  c.push(given ? { key: 'B', pre: '1分に' + P.oB + '人入ると', v: P.T2, post: '分でからっぽ' } : { key: 'B', pre: '窓口' + P.k2 + 'つなら', v: P.T2, post: '分でからっぽ' });
+  c.push({ key: 'a', pre: '1分に', v: '？', post: '人ならぶ', real: P.a, reveal: 'a' }, { key: 'N', pre: 'はじめ', v: '？', post: '人', real: P.N, reveal: 'N' });
+  return c;
+};
+const twoSteps = (P, given, cmp) => {
+  const S = [], inA = P.oA * P.T1, inB = P.oB * P.T2, dP = inA - inB, dT = P.T1 - P.T2, a = dP / dT, upA = a * P.T1;
+  const kO = (key, k, o, Tk, other) => { const miss = { op: P.r + '人入る窓口が' + k + 'つ。同じ数がいくつ分かな。' }; miss[Tk] = Tk + '分は時間だよ。いまは、1分に入る人数を考えよう。';
+    return B({ key, label: '窓口' + k + 'つ', unit: '人', q: '窓口' + k + 'つで、1分に何人入る？', use: [k, P.r], ans: k + '*' + P.r, fake: [Tk], see: '窓口の数と、窓口1つで入る人数を見よう。', look: [other, 'r'], zu: key,
+      mean: '窓口1つで、1分に' + P.r + '人入るよ。その窓口が' + k + 'つあるね。', miss, yay: Y('窓口' + k + 'つで1分に', '人！') }); };
+  if (!given) S.push(kO('oA', P.k1, P.oA, P.T1, 'A'), kO('oB', P.k2, P.oB, P.T2, 'B'));
+  const inS = (key, o, T, Tx, chip, zu) => { const miss = { op: '1分に' + o + '人が、' + T + '分続いたよ。同じ数がいくつ分かな。' }; miss[Tx] = Tx + '分は、もう1つの話の時間だよ。いまは、1分に' + o + '人入るときの話。';
+    return B({ key, label: '入った', unit: '人', q: '1分に' + o + '人入るとき、' + T + '分で入った人は、ぜんぶで何人？', use: [o, T], ans: o + '*' + T, fake: [Tx],
+      see: '1分に入る人数と、からっぽまでの時間を見よう。', look: given ? [chip] : [chip, 'o' + chip], zu, mean: '1分に' + o + '人ずつ、' + T + '分のあいだ入ったよ。', miss, yay: Y('入った人は', '人！') }); };
+  S.push(inS('inA', P.oA, P.T1, P.T2, 'A', 'inA'), inS('inB', P.oB, P.T2, P.T1, 'B', 'inB'));
+  if (cmp) S.push({ kind: 'pick', key: 'cmp2', q: '線分図の2本の線。長さがちがうのは、どの部分？', choices: ['はじめの人数', 'あとからならんだ人数', 'どちらもちがう'], ok: 1, onOk: 'cmp',
+    see: '2本の線の、はじめの部分と、あとからの部分を見よう。', look: ['inA', 'inB'], mean: '1分に入る人数をかえると、はじめに並んでいた人数はかわるかな？',
+    why: 'はじめに並んでいた人数は、どちらも同じ。ちがうのは、あとからならんだ人数だね。' });
+  let m = { flip: inA + '人のほうが多いね。多いほうからひこう。', op: '2本の線の長さのちがいを考えよう。' }; m[P.oA] = P.oA + '人は、1分に入る人数だよ。いまは、入った人ぜんぶでくらべよう。';
+  S.push(Object.assign(B({ key: 'dP', label: 'ちがい', unit: '人', q: 'あとからならんだ人数のちがいは、何人？', use: [inA, inB], ans: inA + '-' + inB, fake: [P.oA],
+    see: '2本の線の、入った人数を見よう。', look: ['inA', 'inB'], zu: 'dP', mean: 'はじめの人数は同じだから、入った人数のちがいが、あとからならんだ人数のちがいだよ。', miss: m, yay: Y('ちがいは', '人！') }), cmp ? {} : { pre: 'cmp' }));
+  m = { flip: P.T1 + '分のほうが長いね。長いほうからひこう。', op: '2つの時間のちがいを考えよう。' }; m[P.oB] = P.oB + '人は、1分に入る人数だよ。いまは時間を考えよう。';
+  S.push(B({ key: 'dT', label: 'ちがいの時間', unit: '分', q: 'そのちがいの人は、何分のあいだにならんだ？', use: [P.T1, P.T2], ans: P.T1 + '-' + P.T2, fake: [P.oB],
+    see: '2つの話の、からっぽまでの時間を見よう。', look: ['A', 'B'], zu: 'dT', mean: '片方は' + P.T1 + '分、もう片方は' + P.T2 + '分ならんだよ。ならんだ時間のちがいは何分かな。', miss: m, yay: Y('', '分のあいだにならんだ！') }));
+  m = { flip: dP + '人を、' + dT + '分に分けるよ。わられる数はどちらかな。', op: dT + '分で' + dP + '人。1分では何人かな。' }; m[P.T1] = P.T1 + '分は、片方の話の時間だよ。ちがいの時間で考えよう。';
+  S.push(B({ key: 'a', label: '1分にならぶ', unit: '人', q: '1分にならぶ人数は、何人？', use: [dP, dT], ans: dP + '/' + dT, fake: [P.T1],
+    see: 'ちがいの人数と、ちがいの時間を見よう。', look: ['dP', 'dT'], zu: 'a', mean: dT + '分のあいだに、' + dP + '人ならんだよ。1分あたりにすると何人かな。', miss: m, yay: Y('1分に', '人ならぶ！') }));
+  m = { op: '1分に' + a + '人が、' + P.T1 + '分続いたよ。' }; m[P.T2] = P.T2 + '分は、もう1つの話の時間だよ。';
+  S.push(B({ key: 'upA', label: 'あとから', unit: '人', q: '1分に' + P.oA + '人入るとき、あとからならんだ人は何人？', use: [a, P.T1], ans: a + '*' + P.T1, fake: [P.T2],
+    see: '1分にならぶ人数と、時間を見よう。', look: ['a', 'A'], zu: 'upA', mean: '1分に' + a + '人ずつ、' + P.T1 + '分のあいだならんだよ。', miss: m, yay: Y('あとからならんだ人は', '人！') }));
+  m = { flip: '入った' + inA + '人のほうが多いね。多いほうからひこう。', op: '線分図で、はじめの部分がどこにあたるか見よう。' }; m[dP] = dP + '人は、2本の線のちがいの人数だよ。';
+  S.push(B({ key: 'N', label: 'はじめ', unit: '人', q: 'はじめに並んでいた人は、何人？', use: [inA, upA], ans: inA + '-' + upA, fake: [dP],
+    see: '上の線の、入った人数と、あとからの人数を見よう。', look: ['inA', 'upA'], zu: 'N', mean: '入った人ぜんぶは、はじめに並んでいた人と、あとからならんだ人でできているね。', miss: m, yay: Y('はじめは', '人！') }));
+  return S;
+};
+const twoRound = (p, given, cmp) => { const P = twoP(p); return { kind: 'calc', sc: 'q', P, chips: twoChips(P, given), zu: 'two', hideN: true, steps: twoSteps(P, given, cmp), run: true }; };
+// 前から（場面）：窓口ぜんぶ→1でへる→なくなるまで
+const fwdRound = (p, sc, lead) => {
+  const P = Object.assign({}, p), o = P.k * P.r, d = o - P.a; P.T = P.N / d;
+  return { kind: 'calc', sc: sc.id, P, chips: chipsSc(P, sc), steps: (lead ? [lead] : []).concat([sO(P, sc), sD(P, sc, o), sT(P, sc, d, o)]), run: true };
+};
+// うしろから（場面）：線分図ではじめの量
+const revRound = (p, sc) => {
+  const P = Object.assign({}, p), o = P.k * P.r, inn = o * P.T, up = P.a * P.T; P.N = inn - up;
+  const steps = []; if (P.k > 1) steps.push(sO(P, sc)); steps.push(sIn(P, sc, o), sUp(P, sc, o), sN(P, sc, inn, up));
+  return { kind: 'calc', sc: sc.id, P, chips: chipsSc(P, sc, { hideN: true, tKnown: true }), zu: 'rev', hideN: true, steps, run: true };
+};
+// 窓口はいくつ（場面）
+const needRound = (p, sc) => {
+  const P = Object.assign({}, p), d = P.N / P.T, o = d + P.a; P.k = Math.ceil(o / P.r); P.need = o;
+  return { kind: 'calc', sc: sc.id, P, chips: chipsSc(P, sc, { goal: true, noK: true }), zu: 'need', kShow: 4, kOpen: 0, steps: [sDn(P, sc), sOn(P, sc, d), needGates(P, sc, o)], run: false };
+};
+// 場面がどれと同じか（段階7）
+const matchStep = sc => sc.id === 'kusa' ?
+  { kind: 'pick', key: 'match', q: '生える草は、入場口では何と同じ？', choices: ['はじめの行列', 'あとからならぶ人', '窓口から入る人'], ok: 1,
+    see: '入場口では、あとから人がならぶと行列がふえて、窓口から入るとへったね。', look: ['a'], mean: '草は毎日生えて、ふえていくね。入場口で、行列がふえるのはどんなとき？',
+    why: '生える草は、あとからならぶ人と同じ。ふえる分だね。牛は、窓口と同じ。' } :
+  { kind: 'pick', key: 'match', q: 'ポンプは、入場口では何と同じ？', choices: ['はじめの行列', 'あとからならぶ人', '窓口'], ok: 2,
+    see: '入場口では、あとから人がならぶと行列がふえて、窓口から入るとへったね。', look: ['k', 'r'], mean: 'ポンプは水をくみ出して、へらすね。入場口で、行列をへらすのはどれ？',
+    why: 'ポンプは窓口と同じ。へらす係だね。入ってくる水は、あとからならぶ人と同じ。' };
+// 力だめし（入試の形）：文章だけを見て、答えの数を入れる。むずかしいときは「いっしょに」（いまの段で一歩ずつ）
+const examOf = (kind, P, sc) => {
+  if (kind === 'fwd') return { text: '水そうに水が' + P.N + 'L入っています。この水そうには、1分に' + P.a + 'Lずつ水が入ってきます。1分に' + P.r + 'Lくみ出せるポンプ' + P.k + '台で、水をくみ出します。',
+    ask: '水そうは、何分でからっぽになりますか。', val: P.T, unit: '分',
+    h1: 'ポンプがくみ出す水と、入ってくる水。1分で、水そうの水は何Lへるかな。', h2: 'からっぽになるまでの時間は、はじめの水が、1分でへる量の何回分かで決まるよ。' };
+  if (kind === 'two') return { text: 'ある入場口に行列ができていて、1分ごとに同じ人数ずつ、うしろに人がならびます。窓口1つでは、1分に' + P.r + '人ずつ入場できます。窓口を' + P.k1 + 'つあけると' + P.T1 + '分で、' + P.k2 + 'つあけると' + P.T2 + '分で、行列はなくなります。',
+    ask: 'はじめに何人ならんでいましたか。', val: P.N, unit: '人',
+    h1: '2つの話で、窓口から入った人数をくらべよう。はじめに並んでいた人数は、どちらも同じだね。', h2: '入った人数のちがいは、あとからならんだ人数のちがい。時間のちがいから、1分にならぶ人数がわかるよ。' };
+  return { text: '牧場に草が' + P.N + 'kg生えていて、草は1日に' + P.a + 'kgずつ生えます。牛1頭は、1日に' + P.r + 'kgの草を食べます。',
+    ask: P.T + '日以内に草を食べつくすには、牛は少なくとも何頭いればよいですか。', val: P.k, unit: '頭',
+    h1: P.T + '日でなくすには、草を1日に何kgへらせばいいかな。', h2: '牛ぜんぶで食べる量は、へらしたい量と、生える量の両方の分。牛は1頭ずつしかふやせないね。' };
+};
+
 /* ---------- 回（round）を作る。rnd は 0〜1 の乱数 ---------- */
 const pickN = (arr, n, rnd) => { const a = arr.slice(), out = []; while (out.length < n && a.length) out.push(a.splice(Math.floor(rnd() * a.length), 1)[0]); return out; };
 const roundsOf = (id, rnd) => {
@@ -47404,8 +47606,20 @@ const roundsOf = (id, rnd) => {
       steps.push(stepIn(P, o), stepUp(P, o), stepN(P, inn, up));
       R.push({ kind: 'calc', P, chips: chipsOf(P, { hideN: true, tKnown: true }), zu: 'rev', steps, run: true });
     });
+  } else if (id === '6') {
+    R.push(twoRound(pickN(POOL.s6a, 1, rnd)[0], true, true), twoRound(pickN(POOL.s6b, 1, rnd)[0], true, false));
+  } else if (id === '7') {
+    R.push(fwdRound(pickN(POOL.s7k, 1, rnd)[0], SC.kusa, matchStep(SC.kusa)), fwdRound(pickN(POOL.s7m, 1, rnd)[0], SC.mizu, matchStep(SC.mizu)));
+    R.push(revRound(pickN(POOL.s7r, 1, rnd)[0], rnd() < .5 ? SC.kusa : SC.mizu));
+  } else if (id === '8') {
+    R.push(needRound(pickN(POOL.s8e, 1, rnd)[0], SC.q), needRound(pickN(POOL.s8r, 1, rnd)[0], SC.q), needRound(pickN(POOL.s8k, 1, rnd)[0], SC.kusa));
+  } else if (id === '9') {
+    const a = fwdRound(pickN(POOL.s9a, 1, rnd)[0], SC.mizu); a.exam = examOf('fwd', a.P, SC.mizu);
+    const b = twoRound(pickN(POOL.s9b, 1, rnd)[0], false, false); b.exam = examOf('two', b.P, SC.q);
+    const c = needRound(pickN(POOL.s9c, 1, rnd)[0], SC.kusa); c.exam = examOf('need', c.P, SC.kusa); c.run = 'need';
+    R.push(a, b, c);
   }
-  R.forEach((r, i) => { r.i = i; r.st = id; r.o = r.P.k * r.P.r; });
+  R.forEach((r, i) => { r.i = i; r.st = id; r.sc = r.sc || 'q'; r.o = r.P.k * r.P.r; });
   return R;
 };
 // 回でじっさいに窓口を通った人数（ためしで動いた分）
@@ -47437,7 +47651,7 @@ const guestPick = (have, rnd) => {
 };
 
 return { PLUS, MINUS, TIMES, DIV, EQ, SHOW, tok, wf, show, evalT, canon, same, slotsOf, cardsOf, judge, opHint, ansHint,
-  minute, emptyAt, outcome, runEnd, rowsOf, STAGES, POOL, KS, chipsOf, roundsOf, passedOf, starOf, RANKS, rankOf, GUESTS, guestPick };
+  minute, emptyAt, outcome, needOutcome, runEnd, rowsOf, STAGES, POOL, KS, SC, chipsOf, roundsOf, passedOf, starOf, RANKS, rankOf, GUESTS, guestPick };
 })();
 /* NW おわり */
 
@@ -47496,7 +47710,7 @@ root.innerHTML =
       '<button class="newtonLv" id="newtonLv" aria-label="段階をえらぶ"></button><button class="newtonIc" id="newtonZb" aria-label="お客さん図鑑">📖</button><button class="newtonIc" id="newtonMu"></button></div>' +
     '<div class="newtonStat"><span class="newtonRank" id="newtonRank"></span><span class="newtonG" id="newtonGn"></span><span class="newtonCb" id="newtonCb" hidden></span><span class="newtonDots" id="newtonDots"></span></div>' +
     '<div class="newtonChips" id="newtonChips"></div>' +
-    '<div class="newtonStage" id="newtonStage"><canvas id="newtonCv" role="img" aria-label="入場口の行列の図"></canvas><div class="newtonPanel" id="newtonPanel" hidden></div></div>' +
+    '<div class="newtonStage" id="newtonStage"><canvas id="newtonCv" role="img" aria-label="入場口の行列の図"></canvas><div class="newtonProb" id="newtonProb" hidden></div><div class="newtonPanel" id="newtonPanel" hidden></div></div>' +
     '<div class="newtonAsk" id="newtonAsk"><p class="newtonQ" id="newtonQ"></p>' +
       '<div class="newtonAnsRow" id="newtonAnsRow"><div class="newtonEx" id="newtonEx"></div><button type="button" class="newtonHint" id="newtonHt" aria-label="ヒント" hidden>💡</button><button type="button" class="nmemo-btn newtonMemoB" id="newtonMemo" hidden></button></div>' +
       '<p class="newtonMsg" id="newtonMsg" role="status" aria-live="polite"></p></div>' +
@@ -47545,6 +47759,13 @@ const renderMute = () => { const m = muted(); $n('newtonMu').innerHTML = m ? SPK
 const COL = { ground: '#fff6e5', ground2: '#fde9c8', rope: 'rgba(120,90,40,.28)', ink: '#18213a', sub: '#5b6280', gate: '#ffd27a', gateEdge: '#c98a1b', shut: '#c9ced8',
   bar1: '#5b8def', bar2: '#ff9f43', bar3: '#36b37e', axis: '#6a7190', line: '#e8562a', flag: '#e8562a', lan: ['#ff6b5b', '#ffb03b', '#ff8fb1', '#7fc8ff'] };
 const PEOPLE = ['#ff8a65', '#4fc3f7', '#9ccc65', '#ffca28', '#ba68c8', '#4db6ac', '#f06292', '#7986cb'];
+// 第2便の場面：草（牧場）・水（水そう）。窓口のかわりに牛・ポンプ（絵文字）。地面の色も場面でかえる
+const SCN = { q: { pal: PEOPLE, ground: '#fff6e5', gate: '#ffd27a', edge: '#c98a1b', em: '' },
+  kusa: { pal: ['#7cc36a', '#5fae4f', '#8fd17b', '#4f9a42', '#9bd86f', '#6bbf5a'], ground: '#eef8e4', gate: '#d6f0c6', edge: '#5a9a3c', em: '🐄' },
+  mizu: { pal: ['#4aa3ff', '#2e86de', '#6cb8ff', '#1f6fc9', '#58b0f0', '#3a95e8'], ground: '#e8f4ff', gate: '#d3e8ff', edge: '#3d7fc9', em: '🚰' } };
+const scOf = () => (R && R.sc) || NW.SC.q;
+const scnOf = () => SCN[scOf().id];
+const hideNow = () => !!(R && (R.rd.hideN || R.rd.zu === 'rev') && !R.zu.N);
 const FONT = (w, px) => w + ' ' + px + 'px system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif';
 
 /* ---------- 大きさ ---------- */
@@ -47575,7 +47796,7 @@ const person = gst => ({ id: ++pid, c: pid % PEOPLE.length, gst: gst || null, pi
 // 行列を作りなおす（はじめ N 人。とくべつなお客さんは、まん中より少しうしろ）
 const freshLine = (N, gst) => { const line = []; const gi = gst ? Math.min(N - 1, Math.floor(N * .55)) : -1; for (let i = 0; i < N; i++) { const p = person(i === gi ? gst : null); p.pi = p.ti = i; line.push(p); } return line; };
 const MS = () => fast ? 0 : reducedMo() ? 260 : 620;    // 1分の長さ（ミリ秒）
-const newSim = (rd, kShow, kOpen) => ({ N: rd.P.N, a: rd.P.a, r: rd.P.r, kShow, kOpen, m: 0, line: freshLine(rd.P.N, R ? R.guest : null), leaving: [], rows: [{ m: 0, L: rd.P.N }],
+const newSim = (rd, kShow, kOpen) => ({ N: rd.P.N, a: rd.P.a, r: rd.P.r, kShow, kOpen, m: 0, line: freshLine(rd.P.N, R && rd.sc === 'q' ? R.guest : null), leaving: [], rows: [{ m: 0, L: rd.P.N }],
   running: false, u: 0, mt0: 0, half: false, end: 0, T: null, went: 0, onDone: null, mood: '' });
 const simO = s => s.kOpen * s.r;
 const startRun = (s, o) => {   // o：{ end, T, onDone }
@@ -47636,7 +47857,8 @@ const layout = () => {
   const qx = pad + gw + 12, qw = W - qx - pad;
   const maxL = R ? Math.min(140, R.rd.P.N + R.rd.P.a + (R.rd.kind !== 'calc' ? R.rd.P.a * 3 : 0)) : 40;
   const qy = band + 8;
-  const wantZu = !!(R && R.rd.zu && R.zuOn);
+  const big = !!(R && (R.rd.zu === 'two' || R.rd.zu === 'need'));
+  const wantZu = !!(R && R.rd.zu && R.zuOn) && !(big && s && s.running);
   let lowKind = wantZu ? 'zu' : 'gr', lh = wantZu ? 130 : Math.round(Math.min(150, Math.max(84, H * .3)));
   let room = H - qy - lh - 14;
   // 1列10人で入るなら10人ずつ（数えやすい・大きい）、入らなければ20人ずつ
@@ -47652,6 +47874,7 @@ const layout = () => {
   const cell = Math.max(room < rows * 9 ? 4 : 9, Math.min(per === 10 ? 28 : 17, (qw - 8 - gapX) / per, room / rows));
   const qh = Math.min(Math.max(rows * cell, Math.min(room, kShow * 30)), Math.max(room, rows * cell));
   const gateH = Math.min(52, Math.max(Math.min(30, room / kShow), Math.min(room, Math.max(qh, kShow * 40)) / kShow));
+  if (big && wantZu) zOnly = true;
   return { pad, band, gw, qx, qw, cell, per, gapX, rows, qy, qh, kShow, gateH, lowKind, zOnly, ly: H - lh - 6, lh };
 };
 const qpos = (L, f) => {
@@ -47669,23 +47892,25 @@ const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 const draw = now => {
   LAST = [];
   g.clearRect(0, 0, W, H);
-  g.fillStyle = COL.ground; g.fillRect(0, 0, W, H);
+  g.fillStyle = R ? scnOf().ground : COL.ground; g.fillRect(0, 0, W, H);
   if (!R) return;
   const L = layout(), s = R.sim;
   // ちょうちん（ランクが上がると、ふえる）
   const rk = NW.rankOf(st.g), nl = 3 + rk * 2;
   g.strokeStyle = 'rgba(120,80,30,.45)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, 6); g.quadraticCurveTo(W / 2, 16, W, 6); g.stroke();
   for (let i = 0; i < nl; i++) { const x = (i + .5) * W / nl, y = 6 + 10 * (1 - Math.pow((x - W / 2) / (W / 2), 2)) * .9; g.fillStyle = COL.lan[i % 4]; g.beginPath(); g.ellipse(x, y + 5, 4.5, 6, 0, 0, 7); g.fill(); }
+  if (R.exam && !R.together && !R.examDone) { drawFx(now); return; }   // 入試の文を読むあいだは、図を出さない（答えが見えないように）
   if (L.zOnly) { drawZu(L, L.band + 4, H - L.band - 8, now); drawFx(now); return; }
   // 人数と時計
-  const hideN = R.rd.zu === 'rev' && !R.zu.N;
-  txt('行列' + (hideN ? '？' : s.line.length) + '人', L.pad + 2, L.band + 1, 16, COL.ink, 'left', 900);
-  txt('🕒' + s.m + '分', W - L.pad - 2, L.band + 1, 16, COL.ink, 'right', 900);
+  const hideN = hideNow(), sc = scOf(), sn = scnOf();
+  txt(sc.th + (hideN ? '？' : s.line.length) + sc.u, L.pad + 2, L.band + 1, 16, COL.ink, 'left', 900);
+  txt('🕒' + s.m + sc.t, W - L.pad - 2, L.band + 1, 16, COL.ink, 'right', 900);
   // 窓口
   for (let j = 0; j < L.kShow; j++) {
     const x = L.pad, y = L.qy + j * L.gateH + 2, w = L.gw, h = L.gateH - 4, openG = s.gOpen ? !!s.gOpen[j] : j < s.kOpen;
-    rr(x, y, w, h, 8); g.fillStyle = openG ? COL.gate : COL.shut; g.fill(); g.strokeStyle = openG ? COL.gateEdge : '#9aa1b5'; g.lineWidth = 2; g.stroke();
-    if (openG) {
+    rr(x, y, w, h, 8); g.fillStyle = openG ? sn.gate : COL.shut; g.fill(); g.strokeStyle = openG ? sn.edge : '#9aa1b5'; g.lineWidth = 2; g.stroke();
+    if (openG && sn.em) { g.font = FONT(400, Math.round(Math.min(w, h) * .62)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = COL.ink; g.fillText(sn.em, x + w / 2, y + h / 2 + 1); }
+    else if (openG) {
       const im = CATS[j % 4], rad = Math.min(w, h) * .38, cx = x + w / 2, cy = y + h / 2;
       if (im.complete && im.naturalWidth) { g.save(); g.beginPath(); g.arc(cx, cy, rad, 0, 7); g.clip(); g.drawImage(im, cx - rad, cy - rad, rad * 2, rad * 2); g.restore(); }
       g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, rad, 0, 7); g.stroke();
@@ -47700,7 +47925,7 @@ const draw = now => {
   const u = s.running ? s.u : 0, rm = reducedMo(), mv = s.half ? (rm ? 1 : ease(Math.min(1, (u - .38) / .5))) : 0;
   if (hideN) {
     rr(L.qx - 4, L.qy - 2, Math.min(L.qw, qW + 8), L.rows * L.cell + 4, 10); g.fillStyle = '#d8c6f0'; g.fill();
-    txt('はじめの行列は？人', L.qx + Math.min(L.qw, qW) / 2, L.qy + L.rows * L.cell / 2, 16, '#3c2a66', 'center', 900);
+    txt(sc.Nc + 'は？' + sc.u, L.qx + Math.min(L.qw, qW) / 2, L.qy + L.rows * L.cell / 2, 16, '#3c2a66', 'center', 900);
   } else {
     const rad = L.cell * .36;
     s.line.forEach(p => {
@@ -47715,7 +47940,7 @@ const draw = now => {
     });
     // 分のはじめ：うしろに来た人数
     if (s.running && !s.half && s.a && u < .38 && !reducedMo()) { const xy = qpos(L, Math.max(0, s.line.length - 1)); txt('＋' + s.a, Math.min(W - 18, xy[0] + 8), xy[1] - L.cell, 16, '#c0392b', 'left', 900); }
-    if (s.running && s.half && u < .9 && !reducedMo()) { const b = gatePos(L, 0); txt('しゅるしゅる', b[0] + L.gw / 2 + 6, L.qy - 2, 14, '#1d3cb4', 'left', 900); }
+    if (s.running && s.half && u < .9 && !reducedMo()) { const b = gatePos(L, 0); txt(sc.snd, b[0] + L.gw / 2 + 6, L.qy - 2, 14, '#1d3cb4', 'left', 900); }
   }
   if (L.lowKind === 'gr') drawGraph(L, L.ly, L.lh);
   else if (L.lowKind === 'zu') drawZu(L, L.ly, L.lh, now);
@@ -47727,7 +47952,7 @@ const drawPerson = (p, x, y, rad, cell) => {
     g.font = FONT(400, Math.round(cell * 1.05)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.gst.e, x, y + 1);
     return;
   }
-  g.fillStyle = PEOPLE[p.c]; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
+  const pal = scnOf().pal; g.fillStyle = pal[p.c % pal.length]; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
   g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(x - rad * .3, y - rad * .3, rad * .32, 0, 7); g.fill();
 };
 // グラフ（よこ：分、たて：行列の人数）。めあての分は、わかっているときだけ旗を立てる
@@ -47737,10 +47962,10 @@ const drawGraph = (L, y0, h) => {
   const ymax = Math.max(10, Math.ceil(Math.max(P.N + P.a, ...s.rows.map(r => r.L), s.line.length) / 10) * 10);
   const X = m => x0 + (x1 - x0) * m / xmax, Y = v => yb - (yb - yt) * v / ymax;
   g.strokeStyle = COL.axis; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, yt - 6); g.lineTo(x0, yb); g.lineTo(x1 + 8, yb); g.stroke();
-  txt('人', x0 - 6, yt - 8, 14, COL.sub, 'right');
-  txt('分', x1 + 12, yb, 14, COL.sub, 'left');
+  txt(scOf().u, x0 - 6, yt - 8, 14, COL.sub, 'right');
+  txt(scOf().t, x1 + 12, yb, 14, COL.sub, 'left');
   txt('0', x0 - 6, yb, 14, COL.sub, 'right');
-  if (!(R.rd.zu === 'rev' && !R.zu.N)) txt(String(P.N), x0 - 6, Y(P.N), 14, COL.sub, 'right');
+  if (!hideNow()) txt(String(P.N), x0 - 6, Y(P.N), 14, COL.sub, 'right');
   for (let m = 1; m <= xmax; m++) { g.strokeStyle = 'rgba(106,113,144,.35)'; g.beginPath(); g.moveTo(X(m), yb); g.lineTo(X(m), yb + 4); g.stroke(); }
   const marks = new Set([s.m]); if (R.flag) marks.add(R.flag);
   marks.forEach(m => { if (m > 0 && m <= xmax) txt(String(m), X(m), yb + 12, 14, COL.sub, 'center'); });
@@ -47753,15 +47978,17 @@ const drawGraph = (L, y0, h) => {
 };
 // 線分図（上：並んだ人ぜんぶ＝はじめ＋あとから、下：入った人ぜんぶ）。答えた所から数が出る（rev の回は、はじめから枠と？を出す）
 const drawZu = (L, y0, h, now) => {
-  const P = R.rd.P, T = P.T, up = P.a * T, inn = R.rd.o * T, z = R.zu, rev = R.rd.zu === 'rev';
-  const x0 = L.pad + 6, x1 = W - L.pad - 10, sc = (x1 - x0) / inn, bh = 18;
+  if (R.rd.zu === 'two') { drawZuTwo(L, y0, h); return; }
+  if (R.rd.zu === 'need') { drawZuNeed(L, y0, h); return; }
+  const P = R.rd.P, T = P.T, up = P.a * T, inn = R.rd.o * T, z = R.zu, rev = R.rd.zu === 'rev', sc = scOf();
+  const x0 = L.pad + 6, x1 = W - L.pad - 10, zs = (x1 - x0) / inn, bh = 18;
   if (h < 124) {   // 低い画面：見出しを出さず、数を線の中に書く
     const b2 = Math.max(16, Math.min(22, (h - 10) / 2)), yU = y0 + Math.max(0, (h - b2 * 2 - 8) / 2), yL = yU + b2 + 8, lk = R.lk || [];
     const inBar = (k, v, x, w, y, pale) => { const on = lk.includes(k); if (on) { g.fillStyle = 'rgba(255,207,63,.9)'; g.fillRect(x, y - 2, w, b2 + 4); } txt(v, x + w / 2, y + b2 / 2 + 1, 14, on || pale ? COL.ink : '#fff', 'center', 900); };
-    g.fillStyle = COL.bar1; g.fillRect(x0, yU, P.N * sc, b2); inBar('N', 'はじめ' + ((rev && !z.N) ? '？' : P.N) + '人', x0, P.N * sc, yU);
-    if (z.up || rev) { g.fillStyle = z.up ? COL.bar2 : 'rgba(255,159,67,.55)'; g.fillRect(x0 + P.N * sc, yU, up * sc, b2); if (up * sc > 40) inBar('up', (up * sc > 110 ? 'あとから' : '') + (z.up ? up : '？') + '人', x0 + P.N * sc, up * sc, yU, !z.up); }
-    else { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(106,113,144,.6)'; g.strokeRect(x0 + P.N * sc, yU, x1 - x0 - P.N * sc, b2); g.setLineDash([]); }
-    if (z.in || rev) { g.fillStyle = z.in ? COL.bar3 : 'rgba(54,179,126,.55)'; g.fillRect(x0, yL, inn * sc, b2); inBar('in', '入った' + (z.in ? inn : '？') + '人', x0, inn * sc, yL, !z.in); }
+    g.fillStyle = COL.bar1; g.fillRect(x0, yU, P.N * zs, b2); inBar('N', 'はじめ' + ((rev && !z.N) ? '？' : P.N) + sc.u, x0, P.N * zs, yU);
+    if (z.up || rev) { g.fillStyle = z.up ? COL.bar2 : 'rgba(255,159,67,.55)'; g.fillRect(x0 + P.N * zs, yU, up * zs, b2); if (up * zs > 40) inBar('up', (up * zs > 110 ? 'あとから' : '') + (z.up ? up : '？') + sc.u, x0 + P.N * zs, up * zs, yU, !z.up); }
+    else { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(106,113,144,.6)'; g.strokeRect(x0 + P.N * zs, yU, x1 - x0 - P.N * zs, b2); g.setLineDash([]); }
+    if (z.in || rev) { g.fillStyle = z.in ? COL.bar3 : 'rgba(54,179,126,.55)'; g.fillRect(x0, yL, inn * zs, b2); inBar('in', sc.eaten + (z.in ? inn : '？') + sc.u, x0, inn * zs, yL, !z.in); }
     else { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(106,113,144,.6)'; g.strokeRect(x0, yL, x1 - x0, b2); g.setLineDash([]); }
     if (z.eq) { g.setLineDash([5, 4]); g.strokeStyle = COL.flag; g.lineWidth = 2; g.beginPath(); g.moveTo(x1, yU - 3); g.lineTo(x1, yL + b2 + 3); g.stroke(); g.setLineDash([]); }
     return;
@@ -47769,25 +47996,109 @@ const drawZu = (L, y0, h, now) => {
   const sy = Math.max(0, (h - 130) / 2), yA = y0 + sy + 12, yB = yA + 16, yBv = yB + bh + 11, yC = yBv + 18, yD = yC + 16, yDv = yD + bh + 11;
   const lk = R.lk || [];
   const val = (k, v, x, y) => { const on = lk.includes(k); if (on) { g.fillStyle = 'rgba(255,207,63,.75)'; rr(x - 30, y - 10, 60, 20, 8); g.fill(); } txt(v, x, y, 15, COL.ink, 'center', 900); };
-  txt('ならんだ人ぜんぶ', x0, yA, 14, COL.sub, 'left', 900);
+  txt(sc.top, x0, yA, 14, COL.sub, 'left', 900);
   // 上の線：はじめ
-  g.fillStyle = COL.bar1; g.fillRect(x0, yB, P.N * sc, bh);
-  if (P.N * sc > 46) txt('はじめ', x0 + P.N * sc / 2, yB + bh / 2 + 1, 14, '#fff', 'center', 900);
-  val('N', (rev && !z.N) ? '？人' : P.N + '人', x0 + P.N * sc / 2, yBv);
+  g.fillStyle = COL.bar1; g.fillRect(x0, yB, P.N * zs, bh);
+  if (P.N * zs > 46) txt('はじめ', x0 + P.N * zs / 2, yB + bh / 2 + 1, 14, '#fff', 'center', 900);
+  val('N', (rev && !z.N) ? '？' + sc.u : P.N + sc.u, x0 + P.N * zs / 2, yBv);
   // 上の線：あとから（答えたら・rev は？の枠）
   if (z.up || rev) {
-    const xa = x0 + P.N * sc, w = up * sc;
+    const xa = x0 + P.N * zs, w = up * zs;
     g.fillStyle = z.up ? COL.bar2 : 'rgba(255,159,67,.35)'; g.fillRect(xa, yB, w, bh);
     g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(xa, yB); g.lineTo(xa, yB + bh); g.stroke();
     if (w > 58) txt('あとから', xa + w / 2, yB + bh / 2 + 1, 14, z.up ? '#fff' : COL.ink, 'center', 900);
-    val('up', z.up ? up + '人' : '？人', xa + w / 2, yBv);
-  } else { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(106,113,144,.6)'; g.strokeRect(x0 + P.N * sc, yB, x1 - x0 - P.N * sc, bh); g.setLineDash([]); txt('？', x0 + P.N * sc + (x1 - x0 - P.N * sc) / 2, yB + bh / 2 + 1, 14, COL.sub, 'center', 900); }
-  txt('入った人ぜんぶ', x0, yC, 14, COL.sub, 'left', 900);
+    val('up', z.up ? up + sc.u : '？' + sc.u, xa + w / 2, yBv);
+  } else { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(106,113,144,.6)'; g.strokeRect(x0 + P.N * zs, yB, x1 - x0 - P.N * zs, bh); g.setLineDash([]); txt('？', x0 + P.N * zs + (x1 - x0 - P.N * zs) / 2, yB + bh / 2 + 1, 14, COL.sub, 'center', 900); }
+  txt(sc.bot, x0, yC, 14, COL.sub, 'left', 900);
   if (z.in || rev) {
-    g.fillStyle = z.in ? COL.bar3 : 'rgba(54,179,126,.35)'; g.fillRect(x0, yD, inn * sc, bh);
-    val('in', z.in ? inn + '人' : '？人', x0 + inn * sc / 2, yDv);
+    g.fillStyle = z.in ? COL.bar3 : 'rgba(54,179,126,.35)'; g.fillRect(x0, yD, inn * zs, bh);
+    val('in', z.in ? inn + sc.u : '？' + sc.u, x0 + inn * zs / 2, yDv);
   } else { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(106,113,144,.6)'; g.strokeRect(x0, yD, x1 - x0, bh); g.setLineDash([]); txt('？', (x0 + x1) / 2, yD + bh / 2 + 1, 14, COL.sub, 'center', 900); }
   if (z.eq) { g.setLineDash([5, 4]); g.strokeStyle = COL.flag; g.lineWidth = 2; g.beginPath(); g.moveTo(x1, yB - 4); g.lineTo(x1, yD + bh + 4); g.stroke(); g.setLineDash([]); txt('同じ！', x1 - 4, yC, 14, COL.flag, 'right', 900); }
+};
+// 線分図（2つの話）：1本ずつ「はじめ＋あとから」。左をそろえると、あとからの長さのちがいがはみ出す。
+// ちがいの所は、子どもが「長さがちがうのはどこ？」に答えてから赤でかこむ（それまでは何も書かない）
+const drawZuTwo = (L, y0, h) => {
+  const P = R.rd.P, z = R.zu, lk = R.lk || [];
+  const upA = P.a * P.T1, upB = P.a * P.T2, inA = P.oA * P.T1, inB = P.oB * P.T2, dP = inA - inB, dT = P.T1 - P.T2;
+  const x0 = L.pad + 6, x1 = W - L.pad - 10, zs = (x1 - x0) / inA, xN = x0 + P.N * zs, xB = x0 + inB * zs;
+  const on = k => lk.includes(k);
+  const tagT = (k, s, x, y, al) => { g.font = FONT(900, 15); const tw = g.measureText(s).width, bx = al === 'right' ? x - tw : al === 'center' ? x - tw / 2 : x; if (on(k)) { g.fillStyle = 'rgba(255,207,63,.8)'; rr(bx - 5, y - 10, tw + 10, 20, 8); g.fill(); } txt(s, x, y, 15, COL.ink, al || 'left', 900); };
+  const big = h >= 124, b = big ? (h >= 230 ? 28 : 20) : Math.max(14, Math.min(22, (h - 38) / 2)), labH = big ? 18 : (h >= 66 ? 16 : 0), valH = big ? 18 : 0;
+  const rowH = labH + b + valH, gap = big ? 8 : 6, top = y0 + Math.max(0, (h - rowH * 2 - gap) / 2);
+  const rows = [{ k: 'A', o: P.oA, T: P.T1, inn: inA, up: upA, kin: 'inA', y: top }, { k: 'B', o: P.oB, T: P.T2, inn: inB, up: upB, kin: 'inB', y: top + rowH + gap }];
+  const given = R.rd.steps[0].key !== 'oA';
+  rows.forEach((w, i) => {
+    const yb = w.y + labH, wUp = w.up * zs, known = i === 0 ? z.inA : z.inB, oKnown = given || (i === 0 ? z.oA : z.oB);
+    if (labH) {
+      txt((oKnown ? '1分に' + w.o + '人' : '窓口' + (i === 0 ? P.k1 : P.k2) + 'つ') + '・' + w.T + '分', x0, w.y + labH / 2, 14, COL.sub, 'left', 900);
+      tagT(w.kin, '入った' + (known ? w.inn : '？') + '人', x1, w.y + labH / 2, 'right');
+    }
+    if (on(w.kin) || on(w.k)) { g.fillStyle = 'rgba(255,207,63,.75)'; g.fillRect(x0 - 3, yb - 3, P.N * zs + wUp + 6, b + 6); }
+    g.fillStyle = COL.bar1; g.fillRect(x0, yb, P.N * zs, b);
+    g.fillStyle = i === 0 && z.upA ? COL.bar2 : 'rgba(255,159,67,.6)'; g.fillRect(xN, yb, wUp, b);
+    g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(xN, yb); g.lineTo(xN, yb + b); g.stroke();
+    if (on('N')) { g.fillStyle = 'rgba(255,207,63,.9)'; g.fillRect(x0, yb, P.N * zs, b); }
+    if (i === 0 && on('upA')) { g.fillStyle = 'rgba(255,207,63,.9)'; g.fillRect(xN, yb, wUp, b); }
+    const nIn = big ? 'はじめ' : 'はじめ' + (z.N ? P.N : '？');
+    if (P.N * zs > (big ? 46 : 70)) txt(nIn, x0 + P.N * zs / 2, yb + b / 2 + 1, 14, on('N') ? COL.ink : '#fff', 'center', 900);
+    const uIn = big ? 'あとから' : (i === 0 && z.upA ? (wUp > 100 ? 'あとから' : '') + upA : 'あとから');
+    if (wUp > (big ? 58 : 60)) txt(uIn, xN + wUp / 2, yb + b / 2 + 1, 14, COL.ink, 'center', 900);
+    if (big && i === 0) { tagT('N', (z.N ? P.N : '？') + '人', x0 + P.N * zs / 2, yb + b + 10, 'center'); tagT('upA', (z.upA ? upA : '？') + '人', xN + wUp / 2, yb + b + 10, 'center'); }
+  });
+  if (z.cmp) {   // ちがいの所：下の線のたりない所と、上の線の同じ所
+    const yA = rows[0].y + labH, yB = rows[1].y + labH, hot = on('dP') || on('dT');
+    g.fillStyle = hot ? 'rgba(255,207,63,.8)' : 'rgba(232,86,42,.16)'; g.fillRect(xB, yB, x1 - xB, b);
+    g.setLineDash([4, 3]); g.strokeStyle = COL.flag; g.lineWidth = 2; g.strokeRect(xB, yA, x1 - xB, b); g.strokeRect(xB, yB, x1 - xB, b);
+    g.beginPath(); g.moveTo(xB, yA - 2); g.lineTo(xB, yB + b + 2); g.stroke(); g.setLineDash([]);
+    const dTxt = (z.dP ? dP + '人' : 'ちがい') + (z.dT ? '（' + dT + '分ぶん）' : '');
+    if (big) tagT(z.dP ? 'dP' : 'dT', 'ちがい' + (z.dP ? dP + '人' : '？人') + (z.dT ? '（' + dT + '分ぶん）' : ''), x1, yB + b + 10, 'right');
+    else if (x1 - xB > 40) txt(z.dP ? String(dP) : '？', xB + (x1 - xB) / 2, yB + b / 2 + 1, 14, COL.ink, 'center', 900);
+    else if (dTxt && !big) { /* せまいときは上の札に出る */ }
+  }
+};
+// 線分図（窓口はいくつ）：1本目＝はじめの量を、めあての時間で同じに分ける。2本目＝1に入るといい量（ならぶ分＋へらす分）。
+// 3本目＝窓口1つぶんの箱。2本目の右はしが何こめの箱に入るかで、まにあう数が見える（切り上げ）
+const drawZuNeed = (L, y0, h) => {
+  const P = R.rd.P, z = R.zu, lk = R.lk || [], sc = scOf(), d = P.N / P.T, o = d + P.a;
+  const x0 = L.pad + 6, x1 = W - L.pad - 10, zs = (x1 - x0) / (4 * P.r), bw = (x1 - x0) / P.T;
+  const on = k => lk.includes(k);
+  const tagT = (k, s, x, y, al) => { g.font = FONT(900, 15); const tw = g.measureText(s).width, bx = al === 'right' ? x - tw : al === 'center' ? x - tw / 2 : x; if (on(k)) { g.fillStyle = 'rgba(255,207,63,.8)'; rr(bx - 5, y - 10, tw + 10, 20, 8); g.fill(); } txt(s, x, y, 15, COL.ink, al || 'left', 900); };
+  const big = h >= 124, b = big ? (h >= 230 ? 26 : 18) : Math.max(14, Math.min(22, (h - 16) / 3)), labH = big ? 19 : 0, gap = big ? (h >= 230 ? 10 : 4) : 6;
+  const sep = big ? 12 : 4;   // 1本目（はじめの量）は、2・3本目と目もりがちがうので、すこしはなして線で分ける
+  const rowH = labH + b, top = y0 + Math.max(0, (h - rowH * 3 - gap * 2 - sep) / 2), ys = [0, 1, 2].map(i => top + i * (rowH + gap) + labH + (i ? sep : 0));
+  { const yl = ys[0] + b + (gap + sep) / 2 + 1; g.strokeStyle = 'rgba(106,113,144,.45)'; g.lineWidth = 1; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(x0, yl); g.lineTo(x1, yl); g.stroke(); g.setLineDash([]); }
+  // 1本目
+  if (big) { txt(sc.Nc + P.N + sc.u, x0, ys[0] - labH / 2, 14, COL.sub, 'left', 900); tagT('dn', sc.per + 'に' + (z.d ? d : '？') + sc.u + 'へらす', x1, ys[0] - labH / 2, 'right'); }
+  if (on('N')) { g.fillStyle = 'rgba(255,207,63,.75)'; g.fillRect(x0 - 3, ys[0] - 3, x1 - x0 + 6, b + 6); }
+  g.fillStyle = COL.bar1; g.fillRect(x0, ys[0], x1 - x0, b);
+  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 2;
+  for (let i = 1; i < P.T; i++) { g.beginPath(); g.moveTo(x0 + i * bw, ys[0]); g.lineTo(x0 + i * bw, ys[0] + b); g.stroke(); }
+  if (on('T') || on('dn')) { g.strokeStyle = '#ffcf3f'; g.lineWidth = 3; g.strokeRect(x0 + 1, ys[0] + 1, bw - 2, b - 2); }
+  if (z.d && bw >= 24) txt(String(d), x0 + bw / 2, ys[0] + b / 2 + 1, 14, '#fff', 'center', 900);
+  else if (!big && !z.d && x1 - x0 > 120) txt('はじめ' + P.N + sc.u, x0 + (x1 - x0) / 2, ys[0] + b / 2 + 1, 14, '#fff', 'center', 900);
+  // 2本目：ならぶ分（わかっている）→ へらす分（答えたら）
+  if (big) { txt(sc.per + 'に' + sc.gate + 'ぜんぶで' + sc.eat + sc.amt, x0, ys[1] - labH / 2, 14, COL.sub, 'left', 900); tagT('on', (z.o ? o : '？') + sc.u, x1, ys[1] - labH / 2, 'right'); }
+  const wa = P.a * zs, wd = d * zs;
+  if (on('a')) { g.fillStyle = 'rgba(255,207,63,.85)'; g.fillRect(x0 - 3, ys[1] - 3, wa + 6, b + 6); }
+  g.fillStyle = COL.bar2; g.fillRect(x0, ys[1], wa, b); if (wa >= 20) txt(String(P.a), x0 + wa / 2, ys[1] + b / 2 + 1, 14, COL.ink, 'center', 900);
+  if (z.d) {
+    if (on('dn')) { g.fillStyle = 'rgba(255,207,63,.85)'; g.fillRect(x0 + wa - 1, ys[1] - 3, wd + 4, b + 6); }
+    g.fillStyle = COL.bar1; g.fillRect(x0 + wa, ys[1], wd, b); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0 + wa, ys[1]); g.lineTo(x0 + wa, ys[1] + b); g.stroke();
+    if (wd >= 20) txt(String(d), x0 + wa + wd / 2, ys[1] + b / 2 + 1, 14, '#fff', 'center', 900);
+  } else { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(106,113,144,.6)'; g.lineWidth = 1.5; g.strokeRect(x0 + wa, ys[1], Math.min(x1 - x0 - wa, Math.max(40, (x1 - x0) * .35)), b); g.setLineDash([]); txt('？', x0 + wa + 18, ys[1] + b / 2 + 1, 14, COL.sub, 'center', 900); }
+  if (!big && z.o && x1 - (x0 + wa + wd) > 46) txt('計' + o, x1, ys[1] + b / 2 + 1, 14, COL.ink, 'right', 900);
+  // 3本目：窓口1つぶんの箱
+  if (big) { txt(sc.gate + sc.one + 'で' + sc.per + 'に' + P.r + sc.u, x0, ys[2] - labH / 2, 14, COL.sub, 'left', 900); if (z.k) txt(sc.gate + P.k + sc.gc + 'で、まにあう！', x1, ys[2] - labH / 2, 14, '#12804d', 'right', 900); }
+  const bx = P.r * zs, sn = scnOf();
+  for (let j = 0; j < 4; j++) {
+    const x = x0 + j * bx;
+    if (z.k && j < P.k) { g.fillStyle = sn.gate; g.fillRect(x, ys[2], bx, b); }
+    if (on('r')) { g.fillStyle = 'rgba(255,207,63,.55)'; g.fillRect(x, ys[2], bx, b); }
+    g.strokeStyle = sn.edge; g.lineWidth = 2; g.strokeRect(x + 1, ys[2] + 1, bx - 2, b - 2);
+    if (bx >= 26) txt((j + 1) + (bx >= 44 ? sc.gc : ''), x + bx / 2, ys[2] + b / 2 + 1, 14, COL.ink, 'center', 900);
+  }
+  if (z.o) { const xo = x0 + o * zs; g.setLineDash([5, 4]); g.strokeStyle = COL.flag; g.lineWidth = 2; g.beginPath(); g.moveTo(xo, ys[1] - 3); g.lineTo(xo, ys[2] + b + 3); g.stroke(); g.setLineDash([]); }
 };
 // スタンプ・うかぶ字・紙ふぶき
 const drawFx = now => {
@@ -47826,7 +48137,7 @@ const loop = now => {
    紙は入場口の図（#newtonStage）。ボタンは答えの行の右はし。数を入れる問い・予想の問いのあいだだけ出す。書いた線はその回のあいだ残る（つぎの回で白にもどる）。
    ためしの動きのあいだは書くのを休む。ヒントには数えない（★・記録は今のまま）。NekoMemo がない本体では、ボタンを出さない。 */
 const memoB = $n('newtonMemo');
-const memoWanted = () => !!(memo && R && R.S && (R.ph === 'num' || ((R.ph === 'pick' || R.ph === 'gates') && R.S.memo)));
+const memoWanted = () => !!(memo && R && R.S && (R.ph === 'num' || R.ph === 'exam' || ((R.ph === 'pick' || R.ph === 'gates') && R.S.memo)));
 const syncMemo = () => { const w = memoWanted(); if (memoB.hidden === w) memoB.hidden = !w; syncRow(); };
 const syncRow = () => { const row = $n('newtonAnsRow'), on = !!exEl.innerHTML || !$n('newtonHt').hidden || !memoB.hidden; if (row.hidden === on) row.hidden = !on; };
 if (window.NekoMemo && typeof window.NekoMemo.attach === 'function') {
@@ -47846,7 +48157,8 @@ const renderChips = () => {
   if (!R) { el.innerHTML = ''; return; }
   const lk = R.lk || [];
   const chip = (c, cls) => '<span class="newtonChip' + (cls ? ' ' + cls : '') + (lk.includes(c.key) ? ' newtonLkOn' : '') + '" data-lk="' + c.key + '">' + esc(c.pre) + '<b>' + esc(c.v) + '</b>' + esc(c.post) + '</span>';
-  const ch = R.rd.chips.map(c => c.key === 'N' && R.rd.zu === 'rev' && R.zu.N ? Object.assign({}, c, { v: R.rd.P.N }) : c);
+  if (R.exam && !R.together) { el.innerHTML = ''; return; }
+  const ch = R.rd.chips.map(c => (c.reveal && R.zu[c.reveal]) ? Object.assign({}, c, { v: c.real }) : c.key === 'N' && R.rd.zu === 'rev' && R.zu.N ? Object.assign({}, c, { v: R.rd.P.N }) : c);
   el.innerHTML = ch.map(c => chip(c, c.goal ? 'newtonGoal' : '')).join('') +
     R.notes.map(n => chip({ key: n.key, pre: n.label, v: n.f ? n.f + NW.EQ + n.v : n.v, post: n.unit }, 'newtonNote')).join('');
   if (el.scrollHeight > el.clientHeight + 1) { const t = el.querySelector('.newtonLkOn') || (R.notes.length ? el.lastElementChild : null); el.scrollTop = t ? Math.max(0, t.offsetTop - el.offsetTop - 2) : 0; }
@@ -47872,18 +48184,20 @@ const renderDock = () => {
     h = '<div class="newtonDr">' + Array.from({ length: S.kmax }, (_, j) => btn('窓口' + (j + 1), 'g' + j, R.gOpen[j] ? 'on sm' : 'sm', ' aria-pressed="' + R.gOpen[j] + '"')).join('') + '</div>' +
       '<div class="newtonDr">' + btn('▶スタート', 'start', 'go') + '</div>';
   } else if (ph === 'gates') {
-    const kb = k => btn('窓口' + k + 'つ' + (R.tried[k] ? '✕' : ''), 'k' + k, 'sm' + (R.tried[k] ? ' tried' : ''), R.tried[k] ? ' disabled aria-label="窓口' + k + 'つ（ためした）"' : '');
+    const gn = k => scOf().gate + k + scOf().gc;
+    const kb = k => btn(gn(k) + (R.tried[k] ? '✕' : ''), 'k' + k, 'sm' + (R.tried[k] ? ' tried' : ''), R.tried[k] ? ' disabled aria-label="' + gn(k) + '（ためした）"' : '');
     h = '<div class="newtonDr">' + S.ks.slice(0, 2).map(kb).join('') + '</div><div class="newtonDr">' + S.ks.slice(2).map(kb).join('') + '</div>';
   } else if (ph === 'build') {
     const cards = R.cards;
     h = '<div class="newtonDr">' + cards.map((c, i) => btn(c, 'c' + i, 'num' + (R.used.includes(i) ? ' used' : ''), ' aria-label="数の札' + c + '"')).join('') + btn('⌫', 'del', 'sm', ' aria-label="1つけす"') + '</div>' +
       '<div class="newtonDr">' + ['+', '-', '*', '/'].map(o => btn(NW.SHOW[o], 'o' + o, 'op')).join('') + btn('式ができた', 'built', 'go') + '</div>';
-  } else if (ph === 'num') {
+  } else if (ph === 'num' || ph === 'exam') {
     h = '<div class="newtonDr">' + [1, 2, 3, 4, 5].map(d => btn(d, 'n' + d)).join('') + btn('⌫', 'nd', 'sm', ' aria-label="1つけす"') + '</div>' +
       '<div class="newtonDr">' + [6, 7, 8, 9, 0].map(d => btn(d, 'n' + d)).join('') + btn('こたえる', 'ans', 'go') + '</div>';
   } else if (ph === 'pick') {
     const ch = S.choices.map((c, i) => btn(esc(c), 'p' + i, 'sm' + (R.tried[i] ? ' tried' : ''), R.tried[i] ? ' disabled' : ''));
-    h = '<div class="newtonDr">' + ch.join('') + '</div>';
+    const long = S.choices.some(c => c.length > 5);
+    h = long ? '<div class="newtonDr newtonDrW">' + ch.join('') + '</div>' : '<div class="newtonDr">' + ch.join('') + '</div>';
   } else if (ph === 'run') {
     h = '<div class="newtonDr">' + btn('⏩とばす', 'skip', 'sm') + '</div>';
   } else if (ph === 'after') {
@@ -47905,9 +48219,11 @@ const renderAsk = () => {
     ex = '<span>' + esc(show(R.expr)) + NW.EQ + '</span><span class="newtonBox" id="newtonTyped">' + esc(R.typed || '') + '</span><span>' + esc(S.unit) + '</span>';
   } else if (ph === 'numDone') {
     ex = '<span>' + esc(show(R.expr)) + NW.EQ + '</span><span class="newtonBox ok">' + S.val + '</span><span>' + esc(S.unit) + '</span>';
+  } else if (ph === 'exam') {
+    ex = '<span>こたえ</span><span class="newtonBox" id="newtonTyped">' + esc(R.typed || '') + '</span><span>' + esc(S.unit) + '</span>';
   }
   exEl.innerHTML = ex;
-  const ht = $n('newtonHt'); ht.hidden = !(ph === 'build' || ph === 'num' || ph === 'pick' || (ph === 'gates' && !S.touch));
+  const ht = $n('newtonHt'); ht.hidden = !(ph === 'build' || ph === 'num' || ph === 'exam' || ph === 'pick' || (ph === 'gates' && !S.touch));
   syncMemo();
 };
 const renderAll = () => { renderStat(); renderChips(); renderAsk(); renderDock(); placeHand(); kick(); };
@@ -47934,25 +48250,54 @@ const startPlay = id => {
 };
 const startRound = () => {
   const rd = PL.rounds[PL.ri];
-  const gst = NW.guestPick(st.zk, rnd);
-  R = { rd, si: -1, S: null, ph: '', q: '', notes: [], zu: {}, zuOn: rd.zu === 'rev', guest: gst, wrong: 0, help: 0, tried: {}, lk: [], flag: null, sim: null };
+  const gst = rd.sc === 'q' ? NW.guestPick(st.zk, rnd) : null;   // お客さんは入場口の回だけ
+  R = { rd, sc: NW.SC[rd.sc || 'q'], si: -1, S: null, ph: '', q: '', notes: [], zu: {}, zuOn: rd.zu === 'rev' || rd.zu === 'two' || rd.zu === 'need', guest: gst, wrong: 0, help: 0, tried: {}, lk: [], flag: null, sim: null,
+    exam: !!rd.exam, together: false, examDone: false };
   if (rd.zu === 'fwd') R.zu = {};
-  const kShow = rd.kind === 'free' ? rd.steps[0].kmax : rd.kind === 'gates' ? 4 : rd.P.k;
-  const kOpen = rd.kind === 'calc' ? rd.P.k : 0;
+  const kShow = rd.kShow || (rd.kind === 'free' ? rd.steps[0].kmax : rd.kind === 'gates' ? 4 : rd.P.k);
+  const kOpen = rd.kShow ? (rd.kOpen || 0) : rd.kind === 'calc' ? rd.P.k : 0;
   R.sim = newSim(rd, kShow, kOpen);
-  if (rd.kind === 'gates') R.flag = rd.P.T;
-  if (rd.zu === 'rev') R.flag = rd.P.T;
+  if (rd.kind === 'gates' || rd.zu === 'rev' || rd.zu === 'need') R.flag = rd.P.T;
   $n('newtonRk').textContent = PL.id + '-' + PL.ri + '-' + pid;
+  fx = fx.filter(f => f.k !== 'float');   // 前の回のうかぶ数を、つぎの回に残さない
+  prob.hidden = true; prob.innerHTML = '';
   say('');
+  if (R.exam) { showExam(); return; }
   nextStep();
+};
+// 力だめし：入試の形の文章を読んで、答えの数だけを入れる（図・札は出さない）
+const prob = $n('newtonProb');
+const showExam = () => {
+  const ex = R.rd.exam;
+  prob.innerHTML = '<p>' + esc(ex.text) + '</p><p class="newtonPa">' + esc(ex.ask) + '</p>'; prob.hidden = false; prob.scrollTop = 0;
+  R.S = { kind: 'exam', key: 'exam', val: ex.val, unit: ex.unit, q: ex.ask }; R.q = ex.ask; R.typed = ''; R.hint = 0; R.stepWrong = 0;
+  setPh('exam'); say(memo ? '計算スペース（✏️）で解いて、答えの数を入れよう。' : '紙に書いて解いて、答えの数を入れよう。');
+  renderAll();
+};
+const answerExam = () => {
+  const S = R.S, rd = R.rd; if (!R.typed) { say('数のキーで、答えを入れよう。'); return; }
+  if (+R.typed === S.val) {
+    goodStep(); sfx('ok'); R.examDone = true; prob.hidden = true; R.zu.N = true; R.zu.a = true; R.zu.k = true;
+    setPh('wait'); R.q = 'せいかい！' + S.val + S.unit; say('せいかい！' + S.val + esc(S.unit) + '。ためしてみよう。', 'ok'); renderAll();
+    later(() => { if (rd.run === 'need') needRun(rd.P.k, true); else finalRun(); }, 900);
+    return;
+  }
+  badStep(true); sfx('ng'); R.typed = '';
+  say('おしい！もう一度考えてみよう。💡ヒントも使えるよ。', 'ng'); renderAsk(); renderStat();
+};
+// むずかしいとき：いっしょに一歩ずつ（いつもの段で）
+const together = () => {
+  R.together = true; prob.hidden = true; R.si = -1; R.typed = '';
+  nextStep(); say(esc('いっしょに、一歩ずつ解こう。' + msgEl.textContent), 'ok');
 };
 const nextStep = () => {
   R.si++; R.S = R.rd.steps[R.si] || null; R.lk = []; R.hint = 0; R.stepWrong = 0; R.tried = {};
   const S = R.S;
-  if (!S) { if (R.rd.run) finalRun(); else roundDone(); return; }
+  if (!S) { if (R.rd.run === 'need') needRun(R.rd.P.k, true); else if (R.rd.run) finalRun(); else roundDone(); return; }
   R.q = S.q;
+  if (S.pre) R.zu[S.pre] = true;
   if (S.kind === 'free') { R.gOpen = Array(S.kmax).fill(false); R.sim.gOpen = R.gOpen.slice(); setPh('free'); if (!st.seen) handAt = 'g0'; say('窓口を1つ以上あけてから、▶スタート。'); }
-  else if (S.kind === 'gates') { setPh('gates'); say(S.touch ? '窓口の数をえらぶと、すぐにためせるよ。' : 'メモ（✏️）で計算してから、窓口の数をえらぼう。'); }
+  else if (S.kind === 'gates') { setPh('gates'); say(S.touch ? '窓口の数をえらぶと、すぐにためせるよ。' : 'メモ（✏️）で計算してから、' + scOf().gate + 'の数をえらぼう。'); }
   else if (S.kind === 'build') {
     R.cards = NW.cardsOf(S); R.built = Array(NW.slotsOf(S)).fill(null); R.used = []; R.order = [];
     setPh('build');
@@ -48000,14 +48345,14 @@ const checkBuilt = () => {
   badStep(res.count); if (res.count !== false) sfx('ng');
   say(esc(res.msg), res.count === false ? '' : 'ng'); renderStat();
 };
-const typeDigit = d => { if (R.ph !== 'num') return; if ((R.typed || '').length >= 4) return; R.typed = (R.typed === '0' ? '' : R.typed || '') + d; sfx('tap'); renderAsk(); };
+const typeDigit = d => { if (R.ph !== 'num' && R.ph !== 'exam') return; if ((R.typed || '').length >= 4) return; R.typed = (R.typed === '0' ? '' : R.typed || '') + d; sfx('tap'); renderAsk(); };
 const answerNum = () => {
   const S = R.S; if (!R.typed) { say('数のキーで、答えを入れよう。'); return; }
   if (+R.typed === S.val) {
     goodStep(); sfx('ok');
     addNote(S, show(R.expr)); if (S.zu) R.zu[S.zu] = true;
     setPh('numDone'); renderAll();
-    const fn = { d: '1分で' + S.val + '人へる！', T: S.val + '分でからっぽ！', o: '1分に' + S.val + '人入る！', in: S.val + '人入った！', up: S.val + '人ならんだ！', N: 'はじめは' + S.val + '人！' }[S.key];
+    const fn = S.yay ? S.yay[0] + S.val + S.yay[1] : { d: '1分で' + S.val + '人へる！', T: S.val + '分でからっぽ！', o: '1分に' + S.val + '人入る！', in: S.val + '人入った！', up: S.val + '人ならんだ！', N: 'はじめは' + S.val + '人！' }[S.key];
     say(esc(fn || 'せいかい！'), 'ok');
     if (S.after === 'run1') later(() => runOne(), 700);
     else if (S.after === 'run') later(() => midRun(), 700);
@@ -48027,13 +48372,18 @@ const hint = () => {
     else if (h === 2) { R.lk = S.look || []; say('💡' + esc(S.mean)); }
     else if (h === 3) say('💡' + esc(NW.opHint(S)));
     else { if (R.hint === 4) useHelp(); say('💡' + esc(NW.ansHint(S))); }
+  } else if (R.ph === 'exam') {
+    const ex = R.rd.exam;
+    if (R.hint === 1) say('💡' + esc(ex.h1));
+    else if (R.hint === 2) say('💡' + esc(ex.h2) + 'つぎの💡で、いっしょに一歩ずつ解くよ。');
+    else { useHelp(); together(); }
   } else if (R.ph === 'num') {
     if (R.hint === 1) say('💡' + (memo ? 'メモ（✏️）に、式を書いて計算してみよう。' : '紙に書いて計算してみよう。'));
     else { if (R.hint === 2) useHelp(); say('💡こたえは' + S.val + esc(S.unit) + 'だよ。入れてみよう。'); }
   } else if (R.ph === 'pick' || R.ph === 'gates') {
     if (R.hint === 1) { R.lk = S.look || ['N', 'a', 'r', 'T']; say('💡' + esc(S.see)); }
     else if (R.hint === 2) say('💡' + esc(S.mean));
-    else { if (R.hint === 3) useHelp(); say('💡答えは「' + esc(S.kind === 'gates' ? '窓口' + S.ok + 'つ' : S.choices[S.ok]) + '」だよ。'); }
+    else { if (R.hint === 3) useHelp(); say('💡答えは「' + esc(S.kind === 'gates' ? scOf().gate + S.ok + scOf().gc : S.choices[S.ok]) + '」だよ。'); }
   }
   renderStat(); renderChips(); kick();
 };
@@ -48079,6 +48429,27 @@ const gatesRun = k => {
     setPh('gates'); R.q = S.q; renderAll();
   } });
 };
+// 窓口はいくつ：えらんだ数で、めあての時間までためす。いちばん少ない数でまにあえば正解
+const needRun = (k, fin) => {
+  const rd = R.rd, S = R.S, sc = scOf(), P = rd.P;
+  resetSim(k); R.sim.kOpen = k; R.flag = P.T;
+  setPh('run'); R.q = sc.gate + k + sc.gc + 'で、ためしてみよう！'; renderAll();
+  const o = k * P.r, oc = NW.needOutcome(P.N, P.a, o, P.T), end = NW.runEnd(P.N, P.a, o, P.T);
+  startRun(R.sim, { end, T: P.T, onDone: s => {
+    if (fin || k === P.k) {
+      if (!fin) goodStep();
+      R.zu.k = true; R.passedNow = s.went;
+      const just = s.m === P.T, w = just ? 'ぴったり！' : 'まにあった！';
+      stamp(w, { px: 40 }); sfx('just'); confetti(70);
+      say(w + sc.gate + k + sc.gc + 'で、' + s.m + sc.t + 'で' + sc.empD + '！' + (just ? '' : 'めあての' + P.T + sc.t + 'より前だね。'), 'ok');
+      later(() => roundDone(), 1300); setPh('wait'); renderAll(); return;
+    }
+    badStep(true); R.tried[k] = oc; sfx('boing');
+    if (oc === 'late') { s.mood = '💦'; stamp('まにあわない…', { col: '#c0392b', px: 30 }); say(P.T + sc.t + 'たっても、まだ' + s.line.length + sc.u + 'のこってる。ほかの数でためそう。', 'ng'); }
+    else { stamp('多すぎ！', { col: '#c0392b', px: 30 }); say('まにあったけど、もっと少ない' + sc.gate + 'でも、まにあうよ。いちばん少ない数は？', 'ng'); }
+    setPh('gates'); R.q = S.q; renderAll();
+  } });
+};
 // 段階2：1分だけ動かして、へった人数を見る
 const runOne = () => {
   setPh('run'); R.q = '1分だけ、ためしてみよう。'; renderAll();
@@ -48115,11 +48486,12 @@ const midRun = () => {
 const finalRun = () => {
   const rd = R.rd;
   resetSim(rd.P.k); R.flag = rd.P.T; if (rd.zu) { R.zuOn = !!rd.zu; }
-  R.S = null; setPh('run'); R.q = rd.zu === 'rev' ? 'はじめ' + rd.P.N + '人で、ためしてみよう！' : rd.P.T + '分でからっぽになるか、ためしてみよう！'; renderAll();
+  const sc = scOf();
+  R.S = null; setPh('run'); R.q = (rd.zu === 'rev' || rd.zu === 'two') ? sc.cN[0] + rd.P.N + sc.u + 'で、ためしてみよう！' : rd.P.T + sc.t + 'で' + sc.emp + 'か、ためしてみよう！'; renderAll();
   startRun(R.sim, { end: rd.P.T, T: rd.P.T, onDone: s => {
     R.passedNow = s.went;
     stamp('ぴったり！', { px: 40 }); sfx('just'); confetti(70);
-    say('ぴったり！' + rd.P.T + '分で、ちょうどからっぽ！', 'ok');
+    say('ぴったり！' + rd.P.T + sc.t + 'で、ちょうど' + sc.empD + '！', 'ok');
     later(() => roundDone(), 1200); setPh('wait'); renderAll();
   } });
 };
@@ -48129,6 +48501,7 @@ const pickAns = i => {
   if (i === S.ok) {
     goodStep(); sfx('ok');
     if (S.key === 'cmp') { R.zu.eq = true; stamp('同じ長さ！', { px: 30, col: '#12804d' }); say(esc(S.why), 'ok'); }
+    else if (S.why) { if (S.onOk) R.zu[S.onOk] = true; say(esc(S.why), 'ok'); }
     else say('せいかい！', 'ok');
     R.canNext = true; R.again = false; R.afterNext = 'step'; setPh('after'); renderAll();
     return;
@@ -48140,18 +48513,21 @@ const pickAns = i => {
 const roundDone = () => {
   const rd = R.rd, gst = R.guest;
   const kira = R.wrong === 0 && R.help === 0 && rd.kind !== 'free';
-  const passed = R.passedNow || NW.passedOf(rd) || 0;
+  const passed = gst ? (R.passedNow || NW.passedOf(rd) || 0) : 30;   // 牧場・水そうの回は、ごほうびに30人
   const rk0 = NW.rankOf(st.g);
   st.g += passed; PL.passed += passed;
-  const z = st.zk[gst.id], isNew = !z;
-  const recTxt = rd.kind === 'free' ? 'はじめ' + rd.P.N + '人・1分に' + rd.P.a + '人ならぶ' :
-    (o => 'はじめ' + rd.P.N + '人・1分に' + rd.P.a + '人ならぶ・窓口ぜんぶで1分に' + o + '人入る→1分で' + (o - rd.P.a) + '人へる→' + rd.P.T + '分でからっぽ')(rd.kind === 'gates' ? rd.steps[0].ok * rd.P.r : rd.o);
-  st.zk[gst.id] = { n: (z && z.n || 0) + 1, k: (z && z.k) || (kira ? 1 : 0), r: recTxt };
-  if (isNew) PL.newG.push(gst.id);
+  let isNew = false;
+  if (gst) {
+    const z = st.zk[gst.id]; isNew = !z;
+    const recTxt = rd.kind === 'free' ? 'はじめ' + rd.P.N + '人・1分に' + rd.P.a + '人ならぶ' :
+      (o => 'はじめ' + rd.P.N + '人・1分に' + rd.P.a + '人ならぶ・窓口ぜんぶで1分に' + o + '人入る→1分で' + (o - rd.P.a) + '人へる→' + NW.emptyAt(rd.P.N, rd.P.a, o) + '分でからっぽ')(rd.kind === 'gates' ? rd.steps[0].ok * rd.P.r : rd.o);
+    st.zk[gst.id] = { n: (z && z.n || 0) + 1, k: (z && z.k) || (kira ? 1 : 0), r: recTxt };
+    if (isNew) PL.newG.push(gst.id);
+  }
   save();
   const rk1 = NW.rankOf(st.g);
-  setPh('after'); R.S = null; R.q = gst.e + gst.n + 'が入場！' + (isNew ? '（図鑑に入った）' : '');
-  say((kira ? '✨ヒントなし・まちがいなしで、キラキラになった！' : 'この回で' + passed + '人が入場したよ。'), 'ok');
+  setPh('after'); R.S = null; R.q = gst ? gst.e + gst.n + 'が入場！' + (isNew ? '（図鑑に入った）' : '') : (rd.sc === 'kusa' ? '🐄牛たち、おなかいっぱい！' : '🚰水そう、からっぽ！');
+  say(kira ? (gst ? '✨ヒントなし・まちがいなしで、キラキラになった！' : '✨ヒントなし・まちがいなし！ごほうびに、入場口に' + passed + '人入ったよ。') : gst ? 'この回で' + passed + '人が入場したよ。' : 'ごほうびに、入場口に' + passed + '人入ったよ。', 'ok');
   if (kira) { sfx('kira'); floatTxt('✨キラ✨', W / 2, H * .28, { px: 22, col: '#c77d00' }); }
   if (rk1 > rk0) later(() => { stamp('ランクアップ！', { px: 30, col: '#7b3fe4', dur: 1800 }); sfx('rank'); say('🏮' + esc(NW.RANKS[rk1].name) + 'になった！', 'ok'); renderStat(); }, 500);
   R.canNext = true; R.again = false; R.afterNext = 'round';
@@ -48182,13 +48558,13 @@ const stageDone = () => {
     '<div class="newtonRow">' + (nx ? '<button class="newtonB" data-a="play" data-id="' + nx + '">つぎの段階へ</button>' : '') +
     '<button class="newtonB sub" data-a="play" data-id="' + id + '">もう一度</button><button class="newtonB sub" data-a="sheet">段階をえらぶ</button></div></div>';
   panel.hidden = false;
-  R = null; PL = null; combo = 0; setPh('result');
+  R = null; PL = null; combo = 0; prob.hidden = true; setPh('result');
   qEl.textContent = ''; exEl.innerHTML = ''; say(''); dock.innerHTML = ''; $n('newtonHt').hidden = true; renderStat(); renderChips(); kick();
 };
 
 /* ---------- はじめの画面・段階えらび・図鑑 ---------- */
 const showIntro = () => {
-  R = null; PL = null; setPh('intro'); renderStat(); renderChips();
+  R = null; PL = null; prob.hidden = true; setPh('intro'); renderStat(); renderChips();
   qEl.textContent = ''; exEl.innerHTML = ''; say(''); dock.innerHTML = ''; $n('newtonHt').hidden = true;
   const id = unlocked(st.sel) ? st.sel : '1', S = stageOf(id), nz = Object.keys(st.zk).length;
   const panel = $n('newtonPanel');
@@ -48236,7 +48612,7 @@ const onAct = (a, el) => {
     if (a[0] === 'g') { const j = +a.slice(1); R.gOpen[j] = !R.gOpen[j]; R.sim.kOpen = R.gOpen.filter(Boolean).length; R.sim.gOpen = R.gOpen.slice(); sfx('tap'); if (handAt === 'g0') handAt = 'start'; renderDock(); placeHand(); kick(); return; }
     if (a === 'start') { freeRun(); return; }
   }
-  if (R.ph === 'gates' && a[0] === 'k') { const k = +a.slice(1); if (!R.tried[k]) gatesRun(k); return; }
+  if (R.ph === 'gates' && a[0] === 'k') { const k = +a.slice(1); if (!R.tried[k]) (R.S.mode === 'need' ? needRun(k) : gatesRun(k)); return; }
   if (R.ph === 'build') {
     if (a[0] === 'c') placeCard(+a.slice(1));
     else if (a[0] === 'o') placeOp(a.slice(1));
@@ -48245,10 +48621,10 @@ const onAct = (a, el) => {
     else if (a === 'built') checkBuilt();
     return;
   }
-  if (R.ph === 'num') {
+  if (R.ph === 'num' || R.ph === 'exam') {
     if (a[0] === 'n' && a !== 'nd') typeDigit(a.slice(1));
     else if (a === 'nd') { R.typed = (R.typed || '').slice(0, -1); renderAsk(); }
-    else if (a === 'ans') answerNum();
+    else if (a === 'ans') (R.ph === 'exam' ? answerExam() : answerNum());
     return;
   }
   if (R.ph === 'pick' && a[0] === 'p') { const i = +a.slice(1); if (!R.tried[i]) pickAns(i); }
@@ -48257,7 +48633,7 @@ root.addEventListener('click', e => { const el = e.target.closest('[data-a]'); i
 stage.addEventListener('pointerdown', () => { if (R && R.sim && R.sim.running) skipRun(R.sim); });
 document.addEventListener('keydown', e => {
   if (!open || !R || !sheet.hidden) return;
-  if (R.ph === 'num') { if (/^[0-9]$/.test(e.key)) { typeDigit(e.key); e.preventDefault(); } else if (e.key === 'Backspace') { R.typed = (R.typed || '').slice(0, -1); renderAsk(); e.preventDefault(); } else if (e.key === 'Enter') { answerNum(); e.preventDefault(); } }
+  if (R.ph === 'num' || R.ph === 'exam') { if (/^[0-9]$/.test(e.key)) { typeDigit(e.key); e.preventDefault(); } else if (e.key === 'Backspace') { R.typed = (R.typed || '').slice(0, -1); renderAsk(); e.preventDefault(); } else if (e.key === 'Enter') { (R.ph === 'exam' ? answerExam() : answerNum()); e.preventDefault(); } }
   else if (R.ph === 'build') { if (e.key === 'Backspace') { delLast(); e.preventDefault(); } else if (e.key === 'Enter') { checkBuilt(); e.preventDefault(); } }
 });
 document.addEventListener('visibilitychange', () => { if (!open) return; if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else { if (R && R.sim && R.sim.running) R.sim.mt0 = performance.now() - R.sim.u * (MS() || 1); kick(); } });
@@ -48274,7 +48650,7 @@ const openGame = () => {
 };
 const closeGame = () => {
   stopTimers(); if (R && R.sim) R.sim.running = false;
-  R = null; PL = null; open = false; root.hidden = true; closeSheet(); setPh('closed');
+  R = null; PL = null; open = false; root.hidden = true; closeSheet(); prob.hidden = true; setPh('closed');
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
 };
 (window.NekoPlay = window.NekoPlay || []).push({ id: 'newton', title: 'しゅるしゅる行列', sub: '窓口をあけて、ふえる行列をぴったりからっぽにしよう', icon: '🎟️', open: () => openGame(), cleared });
@@ -48289,13 +48665,28 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
       q: qEl.textContent, msg: msgEl.textContent, ex: exEl.textContent, chips: $n('newtonChips').textContent, W, H, drawn: LAST.map(x => x.s), drawnPx: LAST.map(x => x.px) };
     if (R) {
       const S = R.S, rd = R.rd;
-      o.kind = rd.kind; o.P = rd.P; o.step = S ? { kind: S.kind, key: S.key, ans: S.ans, val: S.val, ok: S.ok, use: S.use } : null;
+      o.kind = rd.kind; o.P = rd.P; o.sc = rd.sc; o.zuKind = rd.zu || null; o.step = S ? { kind: S.kind, key: S.key, ans: S.ans, val: S.val, ok: S.ok, use: S.use, mode: S.mode || null } : null;
+      o.exam = rd.exam ? { together: R.together, done: R.examDone, val: rd.exam.val } : null; o.lk = (R.lk || []).slice(); o.tried = Object.assign({}, R.tried);
+      // もれの見張り：まだ子どもが出していない数（unk）と、見えてよい数（known）
+      const nums = t => (String(t == null ? '' : t).match(/\d+/g) || []).map(Number), known = [], unk = [];
+      rd.chips.forEach(c => [c.pre, c.v, c.post].forEach(t => known.push(...nums(t))));
+      if (rd.exam) known.push(...nums(rd.exam.text + rd.exam.ask));
+      const live = ['build', 'num', 'pick', 'gates', 'exam'].includes(R.ph), hideAll = R.exam && !R.together && !R.examDone;
+      rd.steps.forEach((t, i) => {
+        const need = t.kind === 'gates' && t.mode === 'need'; if (need) known.push(...t.ks);
+        const v = t.kind === 'build' ? t.val : need ? t.ok : null; if (v == null) return;
+        (hideAll || i > R.si || (i === R.si && live) ? unk : known).push(v);
+      });
+      rd.chips.forEach(c => { if (c.reveal && !R.zu[c.reveal]) unk.push(c.real); });
+      if (rd.zu === 'rev' && !R.zu.N) unk.push(rd.P.N);
+      if (hideAll) unk.push(rd.exam.val);
+      o.unk = unk; o.known = known;
       o.cards = R.cards || null; o.built = R.built ? R.built.map(x => x ? x.v : '') : null; o.typed = R.typed; o.wrong = R.wrong; o.help = R.help;
       o.sim = { m: R.sim.m, L: R.sim.line.length, running: R.sim.running, kOpen: R.sim.kOpen }; o.notes = R.notes.map(n => n.key + '=' + n.v); o.zu = Object.assign({}, R.zu);
       o.play = PL ? { wrong: PL.wrong, help: PL.help, passed: PL.passed } : null;
     }
     o.dock = [...dock.querySelectorAll('[data-a]')].map(b => ({ a: b.getAttribute('data-a'), t: b.textContent, r: rc(b), d: b.disabled }));
-    o.memoBtn = !memoB.hidden;
+    o.memoBtn = !memoB.hidden; o.prob = prob.hidden ? '' : prob.textContent;
     return o;
   };
 }
