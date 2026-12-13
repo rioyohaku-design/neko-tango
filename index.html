@@ -1602,6 +1602,20 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .chisoPad button.go{background:#ffe27a;color:#5a3a00}
 .chisoPad button:disabled{opacity:.45;cursor:default}
 .chisoPad button:active{transform:translateY(2px)}
+.chisoSq{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:7px}
+.chisoSq button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:78px;border-radius:14px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;line-height:1.2;box-shadow:0 3px 0 var(--deep);padding:6px 2px 7px;word-break:keep-all}
+.chisoSq button:active{transform:translateY(2px)}
+.chisoSq button b{position:absolute;top:3px;left:4px;min-width:24px;height:24px;border-radius:12px;background:#ffe27a;color:#5a3a00;font-size:16px;line-height:24px;text-align:center}
+.chisoSq button b:empty{display:none}
+.chisoSq button.used{background:#e9edf7;color:#6b7590;box-shadow:none}
+.chisoSq button.undo{background:#dfe6fb}
+.chisoSq button:disabled{cursor:default}
+.chisoSq button:disabled:not(.used){opacity:.55}
+.chisoSq button.hint,.chisoPad button.hint{box-shadow:0 0 0 4px #ffb02e,0 3px 0 var(--deep);animation:chisoHintB 1s ease-in-out infinite alternate}
+.chisoPad.sk{grid-template-columns:repeat(6,minmax(0,1fr))}
+.chisoPad.sk button{font-size:20px}
+.chisoPad.sk button.del{grid-column:span 1;font-size:16px}
+@media (prefers-reduced-motion:reduce){.chisoSq button.hint,.chisoPad button.hint{animation:none}}
 </style>
 <style id="baibaiCss">
 /* ---------- shop game (ねこのお店・売買損益): its own full-screen layer, ids, classes and keyframes start with "baibai" ---------- */
@@ -8517,6 +8531,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 49, d: '12/13', t: '地層ストン：段階9・10', s: '地層ストンに段階9・10がふえたよ。地図と柱から、地下の火山灰の層をさがして、深さを当てよう。' },
   { id: 50, d: '12/13', t: 'ねこ探偵：問いを読む・答えのおわり', s: '新しい事件13「探偵メモ」では、本文を読む前に問いを読んで、何を聞いているか・答え方・条件をメモするよ。事件14「答えのおわり」では、問いに合わせて「〜から。」「〜気持ち。」などのおわりをつけて答えるよ。事件13は、最初からえらべるよ。' },
   { id: 51, d: '12/13', t: 'ねこ探偵：どこまでふくめる・札でくみ立てる', s: '新しい事件15「どこまでふくめる」では、「〜から。」に続くように、のような答えの形に合わせて、ぬき出す所を決めるよ。事件16「札でくみ立てる」では、本文の言葉の札をならべて短い答えを書き、答える前に「たしかめ」をするよ。' },
+  { id: 52, d: '12/13', t: '地層ストン：段階11・12', s: '地層ストンに段階11・12がふえたよ。崖にかくれた「できごとの順番」を、カードでためして当てよう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -14534,7 +14549,9 @@ const CHISOCORE = (() => {
      {t:'fold', amp, wl, ph}       everything is bent up and down: y + amp·sin(2πx/wl + ph)
      {t:'fault', x, y, dip, dir, s} a fault plane through (x, y), dip from the level, going down to the right when dir = +1.
                                    The block above the plane (the hanging wall, 上盤) slides s along the plane: s > 0 down (正断層), s < 0 up (逆断層)
-     {t:'erode', lvl, amp, wl, ph, lvl0} everything above the wavy level lvl + amp·sin(2πx/wl + ph) is taken away (lvl0: where the cutting starts in an animation) */
+     {t:'erode', lvl, amp, wl, ph, lvl0} everything above the wavy level lvl + amp·sin(2πx/wl + ph) is taken away (lvl0: where the cutting starts in an animation)
+     {t:'intr', k, x, tn, hw, cap}     火成岩：マグマが入りこんで冷えて固まった。帯（中心の線 x + (y − 30)·tn、横のはば 2·hw）の中で、その時にあった地層を
+                                   火成岩 k にかえる。高さ cap より上には届かない（cap は capIntr で、入りこんだときの地表から4下に決める） */
   const prep = evs => {
     for (const e of evs) if (e.t === 'fault') {
       const c = Math.cos(e.dip), s = Math.sin(e.dip);
@@ -14544,7 +14561,7 @@ const CHISOCORE = (() => {
     return evs;
   };
   const hanging = (e, x, y) => (x - e.x) * e.nx + (y - e.y) * e.ny > 0;
-  const O = { x: 0, y: 0 };                 // where the rock at the last point asked was laid down (for the patterns)
+  const O = { x: 0, y: 0, hw: 0 };          // where the rock at the last point asked was laid down (for the patterns); hw: 1 if it was in the hanging wall of a fault (崖のできごとの図で、断層の線をかくため)
   let EV = null, LAST = -1, U = 1;
   const back = (i, x, y) => {
     for (let k = i - 1; k >= 0; k--) {
@@ -14552,25 +14569,28 @@ const CHISOCORE = (() => {
       if (e.t === 'dep') {
         const top = k === LAST && e.top0 !== undefined ? e.top0 + (e.top - e.top0) * u : e.top;
         if (y >= top) return -1;
-        const r = back(k, x, y);
+        const h0 = O.hw, r = back(k, x, y);
         if (r >= 0) return r;
-        O.x = x; O.y = y; return k;
+        O.hw = h0; O.x = x; O.y = y; return k;
       } else if (e.t === 'tilt') {
         const a = -e.a * u, c = Math.cos(a), s = Math.sin(a), dx = x - e.cx, dy = y - e.cy;
         x = e.cx + dx * c - dy * s; y = e.cy + dx * s + dy * c;
       } else if (e.t === 'fold') {
         y -= e.amp * u * Math.sin(2 * Math.PI * x / e.wl + e.ph);
       } else if (e.t === 'fault') {
-        if (hanging(e, x, y)) { x -= e.s * u * e.dx; y -= e.s * u * e.dy; }
+        if (hanging(e, x, y)) { O.hw = 1; x -= e.s * u * e.dx; y -= e.s * u * e.dy; }
       } else if (e.t === 'erode') {
         const lvl = k === LAST && e.lvl0 !== undefined ? e.lvl0 + (e.lvl - e.lvl0) * u : e.lvl;
         if (y > lvl + e.amp * Math.sin(2 * Math.PI * x / e.wl + e.ph)) return -1;
+      } else if (e.t === 'intr') {
+        const cap = k === LAST ? -2 + (e.cap + 2) * u : e.cap;   // 入りこむとき：下からのぼってくる
+        if (y <= cap && Math.abs(x - e.x - (y - 30) * e.tn) < e.hw) { const h0 = O.hw, r = back(k, x, y); if (r >= 0) { O.hw = h0; O.x = x; O.y = y; return k; } return r; }
       }
     }
     return -2;
   };
   // which deposit (its index in evs) is at (x, y) after the first n events, the last of them only u of the way; -1 / -2 = nothing there
-  const at = (evs, n, u, x, y) => { EV = evs; LAST = n - 1; U = u; return back(n, x, y); };
+  const at = (evs, n, u, x, y) => { EV = evs; LAST = n - 1; U = u; O.hw = 0; return back(n, x, y); };
   // the top of the rock at x (for the land / sea line), searching down from yTop
   const surface = (evs, n, u, x, yTop, yBot) => {
     let lo = yBot, hi = yTop;
@@ -14607,9 +14627,11 @@ const CHISOCORE = (() => {
     { name: 'ぜんぶミックス', learn: '下の層ほど古い。つぶが細かいほど深い所で積もる。火山灰の層は、はなれた場所の地層をくらべる目印。' },
     // ここから後ろに足す（段階の番号は記録・おさいふの id なので、前の段階の番号は変えない）
     { name: 'ボーリング調査', learn: '火山灰の層の標高＝地表の標高−深さ。地点ごとに標高をくらべると、地層が低くなる方位が分かる。高さが変わらない向きにならぶ地点は、火山灰の層も同じ標高。' },
-    { name: '地図と柱状図', learn: '等高線で地表の標高を読み、柱状図で深さを読む。ひき算で火山灰の層の標高を出して、東西・南北にくらべる。まだ調べていない地点は、同じ標高になる地点から深さを出す。' }
+    { name: '地図と柱状図', learn: '等高線で地表の標高を読み、柱状図で深さを読む。ひき算で火山灰の層の標高を出して、東西・南北にくらべる。まだ調べていない地点は、同じ標高になる地点から深さを出す。' },
+    { name: '崖のできごと', learn: '切っているほうが、あとにできた。不整合面で切られている断層や火成岩は、けずられる前。上の地層までつらぬいていれば、上の地層が積もったあと。' },
+    { name: '崖のスケッチ', learn: '下の層ほど古い。断層や火成岩は、切っている層より新しい。不整合面は、隆起して陸でけずられ、沈降してまた海の底になったしるし。' }
   ];
-  const MIX = 7, BORE = 8, BOREX = 9;   // ぜんぶミックス・ボーリング調査・地図と柱状図（入試の形）
+  const MIX = 7, BORE = 8, BOREX = 9, SEQ = 10, SKETCH = 11;   // ぜんぶミックス・ボーリング調査・地図と柱状図（入試の形）・崖のできごと・崖のスケッチ（入試の形）
   const OWN = [
     ['sort', 'sort', 'sortAsk', 'src', 'sort', 'oldest'],
     ['build', 'read', 'tap', 'build', 'read', 'tap'],
@@ -15022,6 +15044,219 @@ const CHISOCORE = (() => {
     return q;
   };
 
+  /* ---------- 崖のできごと（段階11）・崖のスケッチ（段階12。入試の形） ----------
+     下の地層（9枚）→（かたむく・しゅう曲・断層・火成岩）→隆起してけずられる（不整合面）→沈降して上の地層（3枚）→（断層・火成岩）。
+     きまり：切っているほうが、あとにできた。不整合面で切られているものは、けずられる前。上の地層までつらぬくものは、上の地層が積もったあと。
+     ためす（段階11）：下の地層が積もった所から、子どもがカードの順にできごとを起こす。めあての崖と同じ形かを、格子の点の地層でくらべる（seqSame）。
+     ためすでは「隆起してけずられる」と「沈降して上の地層が積もる」を1枚のカード（unc：不整合ができる）にする（陸のあいだに入りこんだ火成岩は、
+     けずられた火成岩と見分けられないので、その順はためせないようにする）。入試の形（段階12）では、2つは別のできごととしてならべる。 */
+  const STPL = [
+    ['dep1', 'intr', 'erode', 'dep2'],            // 0 火成岩は不整合面で切られている
+    ['dep1', 'erode', 'dep2', 'intr'],            // 1 火成岩は上の地層までつらぬく
+    ['dep1', 'fault', 'intr', 'erode', 'dep2'],   // 2 火成岩は断層を切る（ずれていない）
+    ['dep1', 'intr', 'fault', 'erode', 'dep2'],   // 3 火成岩が断層でずれている
+    ['dep1', 'fault', 'erode', 'dep2', 'intr'],   // 4 断層は不整合面で止まり、火成岩は上の地層までつらぬく
+    ['dep1', 'intr', 'erode', 'dep2', 'fault'],   // 5 火成岩は不整合面で切られ、断層は上の地層まで切る
+    ['dep1', 'tilt', 'erode', 'dep2', 'intr'],    // 6
+    ['dep1', 'fold', 'erode', 'dep2', 'intr'],    // 7
+    ['dep1', 'tilt', 'erode', 'dep2', 'fault'],   // 8
+    ['dep1', 'fold', 'erode', 'dep2', 'fault']    // 9
+  ];
+  const SCARD = { dep1: '下の地層が積もる', tilt: 'かたむく', fold: 'しゅう曲', fault: '断層ができる', intr: '火成岩が入りこむ', erode: '隆起してけずられる', dep2: '沈降して上の地層が積もる', unc: '隆起してけずられ、沈降して上の地層が積もる' };
+  const unMerge = order => order.reduce((a, id) => a.concat(id === 'unc' ? ['erode', 'dep2'] : [id]), []);
+  const toCards = tpl => { const out = []; for (const id of tpl) { if (id === 'dep1' || id === 'dep2') continue; out.push(id === 'erode' ? 'unc' : id); } return out; };
+  // 火成岩の高さの上限：入りこんだときの地表（帯の中心、高さ40の所）まで。地層がなければ、どこにも入らない
+  const capIntr = evs => {
+    for (let k = 0; k < evs.length; k++) {
+      const e = evs[k]; if (e.t !== 'intr') continue;
+      const s = surface(evs, k, 1, e.x + 10 * e.tn, 70, -5);
+      e.cap = s > -4.9 ? s + 1 : -99;
+    }
+    return evs;
+  };
+  const seqParts = (r, tpl) => {
+    const P = {};
+    P.dep1 = colOf(r, 9, GRAINS).map((k, i) => ({ t: 'dep', k, top: 7 * (i + 1), top0: 7 * i - (i ? 0 : 8), grp: 1, id: 'L' + i }));
+    if (tpl.includes('tilt')) P.tilt = [{ t: 'tilt', a: (r() < .5 ? 1 : -1) * (15 + r() * 8) * D2R, cx: 50, cy: 26, id: 'tilt' }];
+    if (tpl.includes('fold')) P.fold = [{ t: 'fold', amp: 5 + r() * 1.5, wl: 62 + r() * 24, ph: r() * Math.PI * 2, id: 'fold' }];
+    let f = null;
+    const er0 = tpl.indexOf('erode'), cross = tpl.includes('intr') && tpl.includes('fault') && tpl.indexOf('fault') < er0 && tpl.indexOf('intr') < er0;   // 断層と火成岩が交わる（2・3）：ずれが火成岩のはばより大きく見えるように、ずれを大きく・火成岩を細く
+    if (tpl.includes('fault')) {
+      const rev = r() < .5;
+      f = { t: 'fault', x: 40 + r() * 20, y: 26, dip: (56 + r() * 10) * D2R, dir: r() < .5 ? 1 : -1, s: (rev ? -1 : 1) * (cross ? 8.6 + r() : 6.4 + r() * 1.2), id: 'fault' };
+      prep([f]); P.fault = [f];
+    }
+    P.erode = [{ t: 'erode', lvl: 33, amp: 1.3, wl: 17 + r() * 8, ph: r() * Math.PI * 2, lvl0: 64, id: 'erode' }];
+    const a = pick(r, ['suna', 'doro']), up = ['reki', a, pick(r, GRAINS.filter(k => k !== a))];   // 不整合面のすぐ上は、れき
+    P.dep2 = [38, 44, 50].map((top, i) => ({ t: 'dep', k: up[i], top, top0: i ? top - 6 : 30, grp: 2, id: 'U' + i }));
+    if (tpl.includes('intr')) {
+      const hw = cross ? 1.9 + r() * .3 : 2.7 + r() * .5, early = i => tpl.indexOf(i) < tpl.indexOf('erode');
+      const fx = y => f.x + f.dx * (y - f.y) / f.dy;   // 断層面の、高さ y の所
+      let x, tn;
+      if (f && early('fault') && early('intr')) {   // 断層と火成岩が、下の地層の中で交わる。火成岩は断層と逆向きにかたむけて、ずれがよく見えるように
+        tn = f.dir * (.32 + r() * .18);
+        const yc = 11 + r() * 10; x = fx(yc) - (yc - 30) * tn;
+      } else {
+        tn = (r() - .5) * .36;
+        for (let t = 0; t < 40; t++) {
+          x = 20 + r() * 60;
+          if (!f) break;
+          let far = true; for (let y = 4; y <= 48; y += 4) if (Math.abs(x + (y - 30) * tn - fx(y)) < 12) far = false;   // 断層のすぐそばには入れない
+          if (far) break;
+        }
+      }
+      P.intr = [{ t: 'intr', k: 'kasei', x, tn, hw, id: 'R' }];
+    }
+    return P;
+  };
+  // カードの順（dep1 から）で、できごとを起こした崖
+  const seqEvs = (parts, order) => { const evs = []; for (const id of order) for (const e of parts[id] || []) evs.push(Object.assign({}, e)); return capIntr(prep(evs)); };
+  // 格子の点（x 1〜99 を2おき、y 1〜56.5 を1.5おき）の地層の名前（L0…・U0…・R、空は '-'）
+  const seqIds = evs => { const out = []; for (let y = 1; y <= 57; y += 1.5) for (let x = 1; x <= 99; x += 2) { const i = at(evs, evs.length, 1, x, y); out.push(i >= 0 ? evs[i].id : i === -1 ? '-' : '='); } return out; };
+  const seqDiff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n / a.length; };
+  const seqSame = (q, cardOrder) => seqDiff(q.ids, seqIds(seqEvs(q.parts, ['dep1'].concat(unMerge(cardOrder))))) < .001;
+  // 前後を決める手がかり（はじめの1つが、いちばん決め手）
+  const seqClues = tpl => {
+    const ix = id => tpl.indexOf(id), er = ix('erode'), out = [];
+    const hasF = ix('fault') >= 0, hasR = ix('intr') >= 0;
+    if (hasF && hasR && ix('fault') < er && ix('intr') < er) out.push(ix('fault') < ix('intr') ? '火成岩は、断層でずれていない。断層ができたあとに入りこんだ' : '火成岩が、断層でずれている。火成岩が入りこんだあとに、断層ができた');
+    const one = (id, nm, cut, thr) => { if (ix(id) < 0) return; out.push(ix(id) < er ? nm + 'は、不整合面で' + cut + '。けずられる前に' + (id === 'intr' ? '入りこんだ' : 'できた') : nm + 'は、上の地層まで' + thr + '。上の地層が積もったあとに' + (id === 'intr' ? '入りこんだ' : 'できた')); };
+    const late = ['fault', 'intr'].filter(id => ix(id) > er), early = ['fault', 'intr'].filter(id => ix(id) >= 0 && ix(id) < er);
+    for (const id of late.concat(out.length ? [] : early)) one(id, id === 'fault' ? '断層' : '火成岩', id === 'fault' ? '止まっている' : 'けずられている', id === 'fault' ? '切っている' : 'つらぬいている');
+    if (ix('tilt') >= 0) out.push('上の地層は水平。かたむいたのは、けずられる前');
+    if (ix('fold') >= 0) out.push('上の地層は曲がっていない。しゅう曲したのは、けずられる前');
+    return out;
+  };
+  Q.seq = (r, ti) => {
+    const tpl = STPL[ti], parts = seqParts(r, tpl), evs = seqEvs(parts, tpl), cl = seqClues(tpl);
+    return {
+      kind: 'seq', ti, tpl: tpl.join(','), ans: tpl.slice(), cardAns: toCards(tpl), cards: shuffle(r, toCards(tpl)), parts, evs, ids: seqIds(evs),
+      fault: parts.fault ? (parts.fault[0].s > 0 ? 'normal' : 'reverse') : '',
+      prompt: 'めあての崖は、どんな順でできた？', sub: '下の地層に、できごとを順に起こしてためそう',
+      ok: cl[0], why: cl.slice(0, 2).join('。') + '。'
+    };
+  };
+  // 入試の形の図（段階12）：層の記号（下の層から A, B, …）、断層 P–Q、火成岩 R、不整合面 X–Y
+  const sketchFig = (r, ti) => {
+    const tpl = STPL[ti], parts = seqParts(r, tpl), evs = seqEvs(parts, tpl), ids = seqIds(evs);
+    const f = parts.fault ? parts.fault[0] : null, R = parts.intr ? parts.intr[0] : null;
+    // 断層の記号 P（上のはし）・Q（下のはし）。画面はこの場所に書く。P は、けずられる前の断層なら不整合面との交わり
+    let pq = null;
+    if (f) {
+      const fx0 = y => f.x + f.dx * (y - f.y) / f.dy, ie = evs.findIndex(e => e.t === 'intr'), early = ie >= 0 && ie < evs.findIndex(e => e.t === 'erode');
+      let yTop = 50;
+      if (tpl.indexOf('fault') < tpl.indexOf('erode')) {
+        const x0 = fx0(33); yTop = 33;
+        for (let x = 0; x <= 100; x += 1.25) { let prev = ''; for (let y = 52; y > 8; y -= .2) { const i = at(evs, evs.length, 1, x, y), id = i >= 0 ? evs[i].id : '-'; if (id[0] === 'L' || (early && id === 'R')) { if (prev[0] === 'U' && Math.abs(x - x0) < 1) yTop = y; break; } if (id === 'R') break; prev = id; } }
+      }
+      const d = f.dir > 0 ? 1 : -1;
+      pq = { P: { x: fx0(yTop), y: yTop, ox: -10 * d, oy: -9 }, Q: { x: fx0(0), y: 0, ox: 11 * d, oy: -10 } };
+    }
+    // 記号の白い札が重ならないように（画面の大きさ：図のはば220〜300px・たてののばし1〜1.4倍。ox・oy は画面での少しのずらし）
+    const SKS = []; for (const sc of [2.2, 2.4, 2.6, 2.8, 3]) for (const k of [1, 1.1, 1.2, 1.3, 1.4]) SKS.push([sc, sc * k]);
+    const clash = (a, b) => SKS.some(([sc, sy]) => Math.abs((a.x - b.x) * sc + (a.ox || 0) - (b.ox || 0)) < (a.w + b.w) / 2 + 2 && Math.abs((b.y - a.y) * sy + (a.oy || 0) - (b.oy || 0)) < (a.h + b.h) / 2 + 2);
+    const placed = pq ? [Object.assign({ w: 17, h: 21 }, pq.P), Object.assign({ w: 17, h: 21 }, pq.Q)] : [];
+    // 火成岩Rの記号：Rのすぐ横で、断層からはなれた高さ（交わる所をかくさない）。P・Qの札と重ねない。層の記号より先に決める
+    let labR = null;
+    if (R) {
+      const eR = tpl.indexOf('intr') < tpl.indexOf('erode'), fxf = y => f.x + f.dx * (y - f.y) / f.dy;
+      for (let y = 5; y <= (eR ? 27 : 45); y += 1) for (const side of [1, -1]) {
+        let a = null, b = null;   // その高さで、本当に火成岩がある所（断層でずれた所もふくむ）。いちばん長い1つづき
+        { let s0 = null, best = 0; for (let x = 1; x <= 99.01; x += .5) { const k = at(evs, evs.length, 1, x, y), on = k >= 0 && evs[k].id === 'R'; if (on && s0 === null) s0 = x; if ((!on || x > 99) && s0 !== null) { const e = on ? x : x - .5; if (e - s0 >= best) { best = e - s0; a = s0; b = e; } s0 = null; } } }
+        if (a === null) continue;
+        const c = (a + b) / 2, x = side > 0 ? b + 4.5 : a - 4.5;
+        if (x < 6 || x > 94) continue;
+        const dF = f ? Math.abs(x - fxf(y)) : 99, same = !f || Math.sign(x - fxf(y)) === Math.sign(c - fxf(y));
+        if (dF < 7 || !same || placed.some(p => clash(p, { x, y, w: 17, h: 21 }))) continue;
+        const sc = Math.min(dF, 16) - Math.abs(y - (eR ? 16 : 26)) * .15;
+        if (!labR || sc > labR.sc) labR = { x, y, sc, dF };
+      }
+    }
+    if (labR) placed.push({ x: labR.x, y: labR.y, w: 17, h: 21 });
+    // 層の記号を書く場所：その層が、たてにいちばん厚い所（断層・火成岩・ふちから少しはなす）。図の枠からはみ出さず、ほかの札と重ならない所
+    const lab = {};
+    const all = evs.filter(e => e.t === 'dep').map(e => e.id);
+    const fxl = y => f.x + f.dx * (y - f.y) / f.dy;
+    const farAll = x => ![5, 15, 25, 35, 45].some(y => (f && Math.abs(x - fxl(y)) < 8) || (R && Math.abs(x - R.x - (y - 30) * R.tn) < R.hw + 5));   // 前からの決まり（どの層に記号を書くか）
+    const roomAt = (x, y) => !f || [y - 5, y, y + 5].every(v => v > pq.P.y + 2 || Math.abs(x - fxl(v)) >= 8);   // その高さの近くで、断層からはなれている（断層がある高さだけ。火成岩は下の noR で、本当にある所を見る）
+    const noR = (x, y) => { if (!R) return true; for (let u = x - 5; u <= x + 5.01; u += 1) for (let v = y - 6; v <= y + 6.01; v += 1.5) { const k = at(evs, evs.length, 1, u, v); if (k >= 0 && evs[k].id === 'R') return false; } return true; };   // 札が火成岩（断層でずれた所も）にかからない
+    // 1回め：層ごとに、記号を書ける候補を集める（重なりはまだ見ない）
+    const cands = {}, anyOf = {};
+    for (const id of all) {
+      const cs = []; let any = null;
+      for (let x = 6; x <= 94; x += 2) {
+        const fa = farAll(x);
+        let run = 0, lo = 0;
+        for (let y = 0.5; y <= 56.5; y += .5) {
+          const i = at(evs, evs.length, 1, x, y), on = i >= 0 && evs[i].id === id;
+          if (on) { if (!run) lo = y; run += .5; }
+          if ((!on || y >= 56.5) && run) {
+            const mid = lo + run / 2 - .25, y0 = Math.max(lo, 4.7), y1 = Math.min(lo + run - .5, 46.3), inF = y0 <= y1, yc = inF ? Math.min(y1, Math.max(y0, mid)) : mid;
+            if (fa && (!any || run > any.h)) any = { x, y: yc, h: run };
+            if (inF) { const ys = []; for (let dy = 0; dy <= y1 - y0 + .01; dy += .5) for (const v of dy ? [yc - dy, yc + dy] : [yc]) if (v >= y0 - 1e-9 && v <= y1 + 1e-9 && roomAt(x, v)) ys.push(v); if (ys.length) cs.push({ x, h: run, ys }); }   // 火成岩にかかるかは、置くときに見る（重い）
+            run = 0;
+          }
+        }
+      }
+      cs.sort((p, q2) => q2.h - p.h || p.x - q2.x);   // 厚い所から。同じなら左から
+      cands[id] = cs; anyOf[id] = any;
+    }
+    // 2回め：候補の少ない層から、ほかの札と重ならない所に置く（どの層に記号を書くかは前からの決まりのまま）
+    const order = all.filter(id => anyOf[id] && anyOf[id].h >= 4.5).map((id, k) => [id, k]).sort((p, q2) => cands[p[0]].length - cands[q2[0]].length || p[1] - q2[1]).map(p => p[0]);
+    for (const id of order) {
+      let pk = null;
+      for (const cd of cands[id]) { const v = cd.ys.find(v2 => !placed.some(p => clash(p, { x: cd.x, y: v2, w: 16, h: 20 })) && noR(cd.x, v2)); if (v !== undefined) { pk = { x: cd.x, y: v, h: cd.h }; break; } }
+      pk = pk || anyOf[id]; lab[id] = pk; placed.push({ x: pk.x, y: pk.y, w: 16, h: 20 });
+    }
+    const low = all.filter(id => id[0] === 'L' && lab[id]), upp = all.filter(id => id[0] === 'U' && lab[id]);
+    const L = 'ABCDEFGHIJK', name = {};
+    low.concat(upp).forEach((id, i) => { name[id] = L[i]; });
+    const rng2 = a => name[a[0]] + '〜' + name[a[a.length - 1]];
+    return { ti, tpl, parts, evs, ids, lab, labR, pq, name, low, upp, lowR: rng2(low), uppR: rng2(upp), fault: f ? (f.s > 0 ? 'normal' : 'reverse') : '' };
+  };
+  // 入試の形の問い。part 1＝断層と火成岩のどちらが先か　2＝不整合面の上に積もるまでの土地の動き　3＝古い順にならべる（ア〜オ）　4（表には（2））＝RかP–Qができたのは、いつか
+  const SKX = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ'];
+  Q.sketch = (m, part, no, who) => {
+    const tpl = m.tpl, ix = id => tpl.indexOf(id), er = ix('erode');
+    const q = { kind: 'sketch', part, no, fig: m, tpl: tpl.join(','), evs: m.evs };
+    const text = { dep1: m.lowR + 'の層が積もった', fault: '断層P–Qができた', intr: '火成岩Rが入りこんだ', erode: '隆起して、陸でけずられた', dep2: '沈降して、' + m.uppR + 'の層が積もった' };
+    const cl = seqClues(tpl);
+    if (part === 1) {
+      const fFirst = ix('fault') < ix('intr');
+      Object.assign(q, {
+        ans: fFirst ? 0 : 1, choices: ['断層P–Qが先', '火成岩Rが先'],
+        prompt: '断層P–Qと火成岩Rでは、どちらが先にできた？', sub: '切っているほうが、あとにできた',
+        ok: cl[0], why: cl.slice(0, 2).join('。') + '。'
+      });
+    } else if (part === 2) {
+      const e0 = m.parts.erode[0], ch = shuffle(rng(Math.round((e0.wl * 3001 + e0.ph * 911) % 4294967296) >>> 0), ['隆起して、そのあと沈降した', '沈降して、そのあと隆起した', 'ずっと海の底だった']);   // 答えのボタンの場所は図ごとにちがう
+      Object.assign(q, {
+        ans: ch.indexOf('隆起して、そのあと沈降した'), choices: ch,
+        prompt: 'X–Yの面の上に' + m.uppR + 'の層が積もるまでに、土地はどう動いた？', sub: 'X–Yの面は、でこぼこにけずられた面',
+        ok: '隆起して陸になり、けずられた。そのあと沈降して、海の底で' + m.uppR + 'の層が積もった',
+        why: 'X–Yのような面（不整合面）は、陸になってけずられたしるし。そのあと沈降して海の底にもどり、' + m.uppR + 'の層が積もった。'
+      });
+    } else if (part === 4) {
+      const late = ix(who) > er, nm = who === 'fault' ? '断層P–Q' : '火成岩R';
+      Object.assign(q, {
+        part: 2, sub2: who, ans: late ? 1 : 0, choices: ['X–Yの面ができる前', m.uppR + 'の層が積もったあと'],
+        prompt: nm + 'ができたのは、いつ？', sub: nm + 'が、どの層まで' + (who === 'fault' ? '切っているか' : 'つらぬいているか') + '見よう',
+        ok: cl.find(c => c.indexOf(who === 'fault' ? '断層は、' : '火成岩は、') === 0 && c.indexOf('不整合面') + c.indexOf('上の地層') > -2) || cl[0],
+        why: (late ? nm + 'は、' + m.uppR + 'の層まで' + (who === 'fault' ? '切っている' : 'つらぬいている') + '。' + m.uppR + 'の層が積もったあとにできた。' : nm + 'は、X–Yの面で' + (who === 'fault' ? '止まっている' : 'けずられている') + '。X–Yの面ができる前にできた。')
+      });
+    } else {
+      const ord = shuffle(K_RNG(m), tpl.slice());
+      Object.assign(q, {
+        letters: SKX.slice(0, tpl.length), opts: ord.map(id => text[id]), optIds: ord, ans: tpl.map(id => ord.indexOf(id)),
+        prompt: 'ア〜' + SKX[tpl.length - 1] + 'を、古いできごとから順にならべよう', sub: '記号を、古い順にタップ',
+        ok: '正しい順は、' + tpl.map(id => SKX[ord.indexOf(id)]).join('→'),
+        why: cl.slice(0, 2).join('。') + '。'   // 正しい順は、図の下の「答え：」の行に出る（せまい画面で図を小さくしないため、ここでは書かない）
+      });
+    }
+    return q;
+  };
+  const K_RNG = m => rng(Math.round((m.parts.erode[0].wl * 1000 + m.parts.erode[0].ph * 777) % 4294967296) >>> 0);
+
   /* ---------- one round: 6 questions (the stage's own kinds first, then a little review) ---------- */
   // ぜんぶミックスに出す種類は、v5 のときのまま（足した段階の種類は入れない）
   const KINDS = OWN.reduce((a, k) => a.concat(k), []).filter((k, i, a) => a.indexOf(k) === i);
@@ -15033,6 +15268,18 @@ const CHISOCORE = (() => {
       if (!m1 || !m2) return [];
       const x1 = lvl >= 1 ? Math.floor(r() * 3) : 0, x2 = 1 + Math.floor(r() * 2);
       return [Q.borex(m1, 1, x1, 1), Q.borex(m1, 2, 0, 1), Q.borex(m1, 3, 0, 1), Q.borex(m2, 1, x2, 2), Q.borex(m2, 2, 0, 2), Q.borex(m2, 3, 0, 2)];
+    }
+    if (stage === SEQ) {   // 崖のできごと：ためすを3つ（やさしい→ふつう→断層と火成岩が交わる）と、ふく習の短い問い3つ
+      const ladder = [pick(r, [0, 1, 6, 7]), pick(r, [4, 5, 8, 9]), pick(r, [2, 3])];
+      const earlier = KINDS.filter(k => k !== 'order' && k !== 'key' && k !== 'cliff');
+      const list = ['seq', 'seq'].concat(shuffle(r, ['seq', pick(r, earlier), pick(r, earlier), pick(r, earlier)]));
+      const out = []; let ns = 0;
+      for (const k of list) { const q = k === 'seq' ? Q.seq(r, ladder[ns++]) : make(k, r, lvl); if (q) out.push(q); }
+      return out;
+    }
+    if (stage === SKETCH) {   // 崖のスケッチ（入試の形）：図を2つ。1つの図で（1）（2）（3）
+      const f1 = sketchFig(r, pick(r, [2, 3])), f2 = sketchFig(r, pick(r, [4, 5])), who = r() < .5 ? 'intr' : 'fault';
+      return [Q.sketch(f1, 1, 1), Q.sketch(f1, 2, 1), Q.sketch(f1, 3, 1), Q.sketch(f2, 1, 2), Q.sketch(f2, 4, 2, who), Q.sketch(f2, 3, 2)];
     }
     let list;
     if (stage === MIX) list = shuffle(r, shuffle(r, KINDS.filter(k => k !== 'order' && k !== 'key')).slice(0, 4).concat(['order', 'key']));   // one of each long one
@@ -15050,7 +15297,7 @@ const CHISOCORE = (() => {
     return out;
   };
 
-  return { rng, shuffle, ROCK, GRAINS, LET, prep, at, O, surface, hanging, FOS, ERA, ENV, STAGES, OWN, KINDS, Q, round, springAt, trendOf, TREND, CARD, TPL, CNAME, CFORCE, MIX, BORE, BOREX, BDIR, BDIRS, boreMap, naiveDir };
+  return { rng, shuffle, ROCK, GRAINS, LET, prep, at, O, surface, hanging, FOS, ERA, ENV, STAGES, OWN, KINDS, Q, round, springAt, trendOf, TREND, CARD, TPL, CNAME, CFORCE, MIX, BORE, BOREX, BDIR, BDIRS, boreMap, naiveDir, SEQ, SKETCH, STPL, SCARD, unMerge, toCards, seqParts, seqEvs, seqIds, seqDiff, seqSame, seqClues, sketchFig, capIntr };
 })();
 /* ---------- 地層ストン: the game layer (opened from the app's play menu, window.NekoPlay) ---------- */
 {
@@ -15090,7 +15337,7 @@ const CHISOCORE = (() => {
   const springy = u => u >= 1 ? 1 : 1 - Math.exp(-5.5 * u) * Math.cos(8.5 * u);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // line breaks: the words break only after 、。！？ or after a particle that comes before a kanji / katakana (the CSS says keep-all)
-  const jw = s => String(s).split(/(<[^>]*>)/).map(x => x[0] === '<' ? x : x.replace(/([、。！？：])(?=[^」』）、。！？])/g, '$1<wbr>').replace(/([をはがにでとへもやて])(?=[一-龯々ァ-ヺ「（])/g, '$1<wbr>')).join('');
+  const jw = s => String(s).split(/(<[^>]*>)/).map(x => x[0] === '<' ? x : x.replace(/([A-Z])–([A-Z])/g, '$1\u2060–\u2060$2').replace(/([、。！？：])(?=[^」』）、。！？])/g, '$1<wbr>').replace(/([をはがにでとへもやて])(?=[一-龯々ァ-ヺ「（])/g, '$1<wbr>')).join('');
 
   /* ---------- the layer (made here, so the page markup does not change) ---------- */
   const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -15310,9 +15557,9 @@ const CHISOCORE = (() => {
   const idleOn = () => !!(sc && sc.idle && !touched && phase === 'play' && !reducedMo());
 
   /* ---------- rocks: colours and the usual map signs (れき ○, 砂 ・, どろ ー, 火山灰 v); the same in light and dark ---------- */
-  const RK = ['reki', 'suna', 'doro', 'ash'];
-  const RC = { reki: [230, 200, 158], suna: [246, 224, 142], doro: [184, 176, 164], ash: [247, 244, 239] };
-  const RI = { reki: [92, 70, 42], suna: [150, 110, 28], doro: [80, 72, 60], ash: [150, 96, 110] };
+  const RK = ['reki', 'suna', 'doro', 'ash', 'kasei'];   // kasei：火成岩（＋の模様。段階11・12）
+  const RC = { reki: [230, 200, 158], suna: [246, 224, 142], doro: [184, 176, 164], ash: [247, 244, 239], kasei: [226, 208, 226] };
+  const RI = { reki: [92, 70, 42], suna: [150, 110, 28], doro: [80, 72, 60], ash: [150, 96, 110], kasei: [112, 70, 120] };
   const hsh = (i, j) => { let h = (Math.imul(i | 0, 374761393) + Math.imul(j | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const md = (a, m) => ((a % m) + m) % m;
   const segD = (px, py, ax, ay, bx, by) => { const vx = bx - ax, vy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy))); return Math.hypot(px - ax - vx * t, py - ay - vy * t); };
@@ -15321,11 +15568,12 @@ const CHISOCORE = (() => {
     if (k === 'suna') { const s = 4.4, i = Math.floor(u / s), j = Math.floor(v / s), cx = (i + .5) * s + (hsh(i, j) - .5) * 2, cy = (j + .5) * s + (hsh(j + 9, i) - .5) * 2; return Math.hypot(u - cx, v - cy) < .8; }
     if (k === 'doro') { const fy = md(v, 5); if (fy < 2.05 || fy > 2.95) return false; return md(u + Math.floor(v / 5) * 3.7, 8) < 5.2; }
     if (k === 'ash') { const s = 9, j = Math.floor(v / s), lx = md(u + (j & 1 ? 4.5 : 0), s), ly = md(v, s); return segD(lx, ly, 2, 2.6, 4.5, 6.4) < .65 || segD(lx, ly, 4.5, 6.4, 7, 2.6) < .65; }
+    if (k === 'kasei') { const s = 8, j = Math.floor(v / s), lx = md(u + (j & 1 ? 4 : 0), s), ly = md(v, s); return (Math.abs(lx - 4) < .75 && Math.abs(ly - 4) < 2.6) || (Math.abs(ly - 4) < .75 && Math.abs(lx - 4) < 2.6); }
     return false;
   };
   // paint w×h (css px): f(u, v) puts the rock in RS.k (index in RK; -1 = nothing), where its pattern is in RS.u, RS.v, and a layer id in RS.id
   const RS = { k: -1, u: 0, v: 0, id: 0 };
-  const rast = (w, h, f, qq) => {
+  const rast = (w, h, f, qq, mono) => {   // mono：入試の図（白い紙に黒い模様）
     const q = qq || Math.min(2, Math.max(1, DPR));
     const pw = Math.max(1, Math.round(w * q)), ph = Math.max(1, Math.round(h * q));
     const c = document.createElement('canvas'); c.width = pw; c.height = ph;
@@ -15335,7 +15583,7 @@ const CHISOCORE = (() => {
       const o = j * pw + i;
       if (RS.k < 0) { ids[o] = -1; continue; }
       ids[o] = RS.id;
-      const kk = RK[RS.k], col = inkAt(kk, RS.u, RS.v) ? RI[kk] : RC[kk];
+      const kk = RK[RS.k], col = inkAt(kk, RS.u, RS.v) ? (mono ? [40, 34, 28] : RI[kk]) : (mono ? [255, 253, 247] : RC[kk]);
       d[o * 4] = col[0]; d[o * 4 + 1] = col[1]; d[o * 4 + 2] = col[2]; d[o * 4 + 3] = 255;
     }
     for (let j = 0; j < ph; j++) for (let i = 0; i < pw; i++) {   // the lines between layers and around the rock
@@ -15708,6 +15956,17 @@ const CHISOCORE = (() => {
       case 'bore': return q.ph === 'dir' ? ['火山灰の層は、どの方位に向かって低い？', q.tg ? 'いっしょに②：地図の黄色い数字をくらべよう' : '黄色い数字は、火山灰の層の標高']
         : q.ph === 'drill' ? ['D地点では、火山灰の層は地表から何m下？', q.tg ? 'いっしょに③：点線の高さまで、ドリルを下ろそう' : 'D地点のドリルを、下へ動かそう']
         : q.tg ? ['A地点の柱を、地表の高さに合わせよう', 'いっしょに①：柱のいちばん上が地表'] : ['D地点の火山灰の層は、地表から何m下？', 'まず、柱を上下に動かして、地表の標高に合わせよう'];
+      case 'seq': return q.tg === 1 ? ['めあての火成岩は、上の地層までつらぬいている？', 'いっしょに①：光っている所を見よう']
+        : q.tg === 2 ? ['火成岩と不整合、どちらが先？カードでためそう', 'いっしょに②：カードをタップすると起きる']
+        : ['めあての崖と同じになる順に、できごとを起こそう', 'カードをタップ。もどすで1つもどる'];
+      case 'sketch': {
+        const pre = '（' + q.part + '）', fg = q.fig, nm = q.sub2 === 'fault' ? '断層P–Q' : '火成岩R';
+        if (q.tg && q.part === 1 && q.step === 1) return [pre + '火成岩Rは、断層P–Qのところでずれている？', 'いっしょに①：光る所を見よう'];
+        if (q.part === 1) return [pre + '断層P–Qと火成岩Rでは、どちらが先にできた？', q.tg ? 'いっしょに②：切っているほうが、あと' : '切っているほうが、あとにできた'];
+        if (q.part === 2 && !q.sub2) return [pre + 'X–Yの上に' + fg.uppR + 'が積もるまで、土地はどう動いた？', 'X–Yは、でこぼこにけずられた面'];
+        if (q.part === 2) return [pre + nm + 'ができたのは、いつ？', nm + 'が、どの層まで' + (q.sub2 === 'fault' ? '切っているか見よう' : 'つらぬくか見よう')];
+        return [pre + 'ア〜' + q.letters[q.letters.length - 1] + 'を、古いできごとから順にならべよう', '記号を、古い順にタップ'];
+      }
       case 'borex': {
         const X = q.pts[q.xi || 0], pre = '（' + q.part + '）';
         if (q.tg && q.step === 1) return [pre + X.name + '地点の地表の標高は？', 'いっしょに①：' + X.name + 'を通る線を、ふちの数字までたどろう'];
@@ -15740,6 +15999,8 @@ const CHISOCORE = (() => {
       case 'order': return q.tg === 1 ? '地層の線が、ななめか水平かを見よう' : q.tg === 2 ? '上の地層は、水平だったね' : q.ans.includes('fault') ? '断層が上の地層まで切っているか見よう' : q.ans.includes('fold') ? '上の地層も曲がっているか見よう' : '上の地層もかたむいているか見よう';
       case 'key': return !askAlt ? '柱のいちばん上を、地表の標高に' : q.mode === 'depth' ? '水平な地層は、どこでも同じ標高' : '火山灰の層の標高をくらべよう';
       case 'bore': return q.ph === 'dir' ? '東西（AとB）と、南北（AとC）でくらべよう' : q.ph === 'drill' ? '地層が水平な向きにならぶ地点は、火山灰の層も同じ標高' : q.tg ? 'A地点の地表は、標高' + q.pts[0].E + 'm' : '柱のいちばん上を、その地点の地表の標高に';
+      case 'seq': return q.tg === 1 ? 'めあての火成岩の、上のはしを見よう' : '切っているほうが、あとにできた';
+      case 'sketch': return q.part === 3 ? '下の層ほど古い。切っているほうが新しい' : q.part === 2 && !q.sub2 ? 'X–Yの面は、陸でけずられたしるし' : q.part === 2 ? '切っているものは、切られた層よりあと' : q.tg && q.step === 1 ? '火成岩Rが、断層の左右でつながっているか' : '切っているほうが、あとにできた';
       case 'borex': return q.tg && q.step === 1 ? '等高線は、同じ標高の所をむすんだ線' : q.tg && q.step === 2 ? '柱状図のいちばん上が地表（深さ0m）' : q.tg && q.step === 3 ? '地表の標高から、深さをひこう'
         : q.part === 1 ? '標高＝地表の標高−深さ' : q.part === 2 ? '地点ごとに、火山灰の層の標高を出してくらべよう' : '地層が水平な向きで、D地点と同じ標高になる地点は？';
       case 'cliff': return q.step === 'name' ? '正断層と逆断層は、上盤の動きで決まる' : q.tg === 1 ? 'だいだい色の側の地層を、となりとくらべよう' : q.tg === 2 ? 'おすか引っぱるか、両方ためしてもいいよ' : q.type === 'fold' ? '上の崖は、ずれている？曲がっている？' : '上の崖の上盤は、上がった？下がった？';
@@ -15753,6 +16014,8 @@ const CHISOCORE = (() => {
       case 'kfos': return q.ans === 0 ? '短い間に広くいた生き物は、時代の目印' : 'すめる所が決まった生き物は、環境の目印';
       case 'cliff': return q.step === 'name' ? '上盤が下がるのが正断層、上がるのが逆断層' : q.tg === 1 ? '同じ色の地層を、断層の左右でたどろう' : q.type === 'fold' ? '地層が、波のように曲がっているよ' : q.type === 'normal' ? '上盤は、となりより下がっているよ' : '上盤は、となりより上がっているよ';
       case 'order': if (q.tg === 1) return '上の地層の線は、水平だよ'; break;
+      case 'seq': if (q.tg === 1) return 'めあての火成岩と不整合面を光らせたよ'; break;
+      case 'sketch': if (q.part === 2 && !q.sub2) return 'けずられるのは陸の上、積もるのは海の底'; if (q.part === 1 && !(q.tg && q.step === 1)) return '火成岩Rが断層でずれていれば、Rが先'; if (q.part === 2) return 'X–Yの面で止まっていれば、X–Yより前'; break;
       case 'read': if (q.tg === 1) return '下の層と上の層だけ、くらべよう'; if (q.tg === 2) return q.dir === 'deep' ? 'つぶは細かくなった。細かいつぶは深い海' : 'つぶは大きくなった。大きいつぶは浅い海'; break;
     }
     return 'ちがうものを1つ、うすくしたよ';
@@ -15830,6 +16093,9 @@ const CHISOCORE = (() => {
     // 段階9（ボーリング調査）と段階10（地図と柱状図）も、1問めは「いっしょに」（1回だけ。見終わったら、つぎからは自分で）
     if (q.kind === 'bore' && stage === K.BORE && !st.t.includes('tgbore') && !qs.some(x => x.tg)) q.tg = 1;
     if (q.kind === 'borex' && stage === K.BOREX && qi === 0 && !st.t.includes('tgborex')) q.tg = 1;
+    // 段階11（崖のできごと）・段階12（崖のスケッチ）も、1問めは「いっしょに」（1回だけ）。段階11のいっしょには、火成岩が不整合面で切られている崖
+    if (q.kind === 'seq' && stage === K.SEQ && qi === 0 && !st.t.includes('tgseq')) { const g2 = K.Q.seq(K.rng(((q.evs.length + 1) * 2654435761 + Math.round(q.parts.erode[0].ph * 1e6)) >>> 0), 0); g2.tg = 1; g2.miss = false; g2.fixed = false; g2.fail = false; qs[qi] = q = g2; }
+    if (q.kind === 'sketch' && stage === K.SKETCH && qi === 0 && !st.t.includes('tgsketch')) q.tg = 1;
     if (q.kind === 'age') q.top = qs.slice(0, qi).filter(x => x.kind === 'age').length % 2 === 1;   // 化石は「いちばん古い」と「いちばん新しい」をかわりばんこに
     sc = (SCENE[q.kind] || SCENE.bins)();
     setAsk(); dockSet(''); if (sc.dock) sc.dock();
@@ -17660,6 +17926,338 @@ const CHISOCORE = (() => {
       }
     };
     if (isF && (step === 1 || q.lvl < 1)) slide();
+    return S;
+  };
+
+  /* ---------- 崖のできごと（段階11）・崖のスケッチ（段階12。入試の形） ----------
+     段階11（ためす）：上に「めあての崖」、下に「ためす地層」（下の地層が積もっただけ）。カードをタップすると、そのできごとが下の地層で起きる（「もどす」で1つもどる）。
+     カードを全部使うと、めあてと同じ形かをくらべる。ちがえば、両方のちがう所を光らせて、下の地層だけにもどしてもう1回
+     （まちがいは1つまで。2回目は、アプリが正しい順でやって見せる）。不整合（隆起してけずられ、沈降してまた積もる）は1枚のカード。
+     いっしょに（段階の1問め）：① めあての火成岩は、上の地層までつらぬいている？（絵の2択。火成岩と不整合面が光る）→ ② カードでためす（指のお手本）
+     段階12（入試の形）：紙の図（白黒の模様・層の記号・断層P–Q・火成岩R・不整合面X–Y・凡例）。1つの図で（1）（2）（3）。
+     （1）（2）は2〜3つからえらぶ。（3）はア〜オのできごとを、古い順に記号でタップ（「けす」で1つもどる）。
+     いっしょに（段階の1問め）：① 火成岩Rは、断層P–Qのところでずれている？ → ② どちらが先？ */
+  const SQY = 56, SKT = 51;   // 図に入れる高さ（ためす：0〜56。入試の図：0〜51＝地表の少し上まで）
+  const KASEI = '火成岩';
+  const SQL = { tilt: ['かたむく'], fold: ['しゅう曲'], fault: ['断層が', 'できる'], intr: ['火成岩が', '入りこむ'], unc: ['不整合が', 'できる'] };
+  const ICO2 = (() => {
+    const svg = b => '<svg class="chisoIco" viewBox="0 0 32 24" aria-hidden="true">' + b + '</svg>';
+    const ln = (d, c) => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>';
+    return {
+      intr: svg(ln('M3 20H29', '#d9a640') + ln('M3 13H29', '#8e8474') + ln('M3 6H29', '#b9875a') + '<path d="M13 23.5L18 .5" stroke="#9a6fb0" stroke-width="6"/>'),
+      unc: svg(ln('M3 21H29', '#8e8474') + '<path d="M2 15Q6 11 10 14T18 14T25 13T30 15" fill="none" stroke="#ff4d6d" stroke-width="2"/>' + ln('M3 9H29', '#d9a640') + ln('M3 3H29', '#b9875a'))
+    };
+  })();
+  const sqIco = id => ICO2[id] || ICO[id] || '';
+  // 断層の上盤・下盤で id を分けて、断層の線もかく（K.O.hw）。mono：入試の図（白い紙に黒い模様）
+  const sqPic = (evs, n, u, w, h, s, qq, mono, sy) => { sy = sy || s; return rast(w, h, (a, b) => {
+    const i = K.at(evs, n, u, a / s, SQY - b / sy);
+    if (i >= 0) { RS.k = RK.indexOf(evs[i].k); RS.id = i * 2 + K.O.hw; RS.u = K.O.x * s; RS.v = -K.O.y * sy; }
+  }, qq, mono); };
+  // めあてとためした崖で、地層がちがう所（うすいだいだい）
+  const diffPic = (A, B, w, h, s) => {
+    const pw = Math.max(1, Math.round(w / 2)), ph = Math.max(1, Math.round(h / 2)), c = document.createElement('canvas'); c.width = pw; c.height = ph;
+    const x = c.getContext('2d'), img = x.createImageData(pw, ph), d = img.data;
+    const idOf = (E, a, b) => { const i = K.at(E, E.length, 1, a, b); return i >= 0 ? E[i].id : '-'; };
+    for (let j = 0; j < ph; j++) for (let i = 0; i < pw; i++) {
+      const a = (i + .5) * w / pw / s, b = SQY - (j + .5) * h / ph / s;
+      if (idOf(A, a, b) !== idOf(B, a, b)) { const o = (j * pw + i) * 4; d[o] = 255; d[o + 1] = 150; d[o + 2] = 40; d[o + 3] = 200; }
+    }
+    x.putImageData(img, 0, 0); return c;
+  };
+  // 不整合面（上の地層のすぐ下）の線：x 0〜100
+  // 不整合面の線：上から見て、上の地層のすぐ下にある下の地層（けずられる前の火成岩も）。上の地層までつらぬく火成岩の所は、線を切る
+  const uncLine = evs => {
+    const pts = [], ie = evs.findIndex(e => e.t === 'intr'), early = ie >= 0 && ie < evs.findIndex(e => e.t === 'erode');
+    for (let x = 0; x <= 100; x += 1.25) { let prev = ''; for (let y = 52; y > 8; y -= .2) { const i = K.at(evs, evs.length, 1, x, y), id = i >= 0 ? evs[i].id : '-'; if (id[0] === 'L' || (early && id === 'R')) { if (prev[0] === 'U') pts.push([x, y]); break; } if (id === 'R') break; prev = id; } }
+    return pts;
+  };
+  const uncPath = (pts, X, Y) => { g.beginPath(); let px = -9, py = 0; for (const [x, y] of pts) { if (x - px > 2 || Math.abs(y - py) > 2.5) g.moveTo(X(x), Y(y)); else g.lineTo(X(x), Y(y)); px = x; py = y; } };
+  const drawUnc = (pts, G, col, lw) => { if (!pts.length) return; g.save(); g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; uncPath(pts, x => G.x + x * G.s, y => G.y + (SQY - y) * G.s); g.stroke(); g.restore(); };
+  // ある地層だけを光らせる（火成岩など）
+  const idMask = (evs, w, h, s, test, rgba) => {
+    const pw = Math.max(1, Math.round(w / 2)), ph = Math.max(1, Math.round(h / 2)), c = document.createElement('canvas'); c.width = pw; c.height = ph;
+    const x = c.getContext('2d'), img = x.createImageData(pw, ph), d = img.data;
+    for (let j = 0; j < ph; j++) for (let i = 0; i < pw; i++) { const k = K.at(evs, evs.length, 1, (i + .5) * w / pw / s, SQY - (j + .5) * h / ph / s); if (k >= 0 && test(evs[k])) { const o = (j * pw + i) * 4; d[o] = rgba[0]; d[o + 1] = rgba[1]; d[o + 2] = rgba[2]; d[o + 3] = rgba[3]; } }
+    x.putImageData(img, 0, 0); return c;
+  };
+  // いっしょに①の絵：火成岩が不整合面で止まっている／上の地層までつらぬいている
+  const dikeSvg = stop => {
+    const ln = (d, c) => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="butt"/>';
+    let b = '<svg viewBox="0 0 96 56" aria-hidden="true"><rect x="2" y="2" width="92" height="52" rx="5" fill="#3c4a7a"/>' + ln('M4 50H92', '#e6c89e') + ln('M4 42H92', '#bdb3a3') + ln('M4 34H92', '#f0d98c');
+    b += ln('M4 22H92', '#e6c89e') + ln('M4 13H92', '#bdb3a3');
+    b += '<path d="M3 28Q15 24 27 28T51 28T75 28T93 27" fill="none" stroke="#ff4d6d" stroke-width="2.5"/>';
+    b += stop ? '<path d="M43 54V28.5" stroke="#c9a0dc" stroke-width="9"/>' : '<path d="M43 54V9" stroke="#c9a0dc" stroke-width="9"/>';
+    return b + '</svg>';
+  };
+  const shortClue = s => String(s || '').split('。')[0];
+
+  SCENE.seq = () => {
+    const N = q.evs.length, tg = !!q.tg, low = K.seqEvs(q.parts, ['dep1']);
+    let applied = [], tryE = low, cur = { n: low.length, u: 1 }, live = false, done = false, diffOn = false, okShow = false, step = tg ? 1 : 0, tgT = now();
+    const uncT = uncLine(q.evs);
+    const geo = () => {
+      const lab = 24, gap = 10, s = Math.min((W - 12) / 100, (H - 2 * lab - gap - 6) / (2 * SQY)), w = 100 * s, h = SQY * s, x = (W - w) / 2;
+      const y1 = Math.max(lab, (H - 2 * h - 2 * lab - gap) / 2 + lab);
+      return { s, w, h, A: { x, y: y1, s, w, h }, B: { x, y: y1 + h + gap + lab, s, w, h } };
+    };
+    const rebuild = () => { tryE = K.seqEvs(q.parts, ['dep1'].concat(K.unMerge(applied))); cur = { n: tryE.length, u: 1 }; };
+    const durOf = e => (e.t === 'dep' ? 300 : e.t === 'erode' ? 850 : e.t === 'fault' ? 650 : e.t === 'intr' ? 750 : 800);
+    const runCard = async (id, gg) => {
+      const before = tryE.length; applied.push(id); rebuild(); const after = tryE.length;
+      live = true;
+      for (let k = before; k < after; k++) {
+        const e = tryE[k];
+        if (!skipping) { if (e.t === 'erode') sfx('crumble'); else if (e.t === 'dep') sfx(e.k === 'reki' || e.k === 'suna' || e.k === 'doro' ? e.k : 'ston', 6); else { sfx('rumble'); if (!reducedMo()) shake = e.t === 'fault' ? 7 : 3; } }
+        await play(durOf(e), u => { cur = { n: k + 1, u }; });
+        if (gg !== gen) return;
+      }
+      live = false; cur = { n: tryE.length, u: 1 };
+    };
+    const syncDock = () => {
+      dock.querySelectorAll('button[data-card]').forEach(b => {
+        const id = b.dataset.card;
+        if (id === 'undo') { b.disabled = busy || done || !applied.length; b.classList.toggle('hint', hintN >= 3 && !done && !isPrefix()); return; }
+        const k = applied.indexOf(id); b.disabled = busy || done || k >= 0; b.classList.toggle('used', k >= 0);
+        const bd = b.querySelector('b'); if (bd) bd.textContent = k >= 0 ? String(k + 1) : '';
+        b.classList.toggle('hint', hintN >= 3 && !done && isPrefix() && q.cardAns[applied.length] === id);
+      });
+    };
+    const isPrefix = () => applied.every((id, i) => q.cardAns[i] === id);
+    const finishTg = () => { if (tg && !st.t.includes('tgseq')) { st.t.push('tgseq'); saveSt(); } };
+    const check = async () => {
+      const gg = gen; busy = true; syncDock(); renderHint();
+      if (K.seqSame(q, applied)) {
+        okShow = true; sfx('fan'); burst(W / 2, geo().B.y + 20, 24, SPARK, 4); tipAsk('同じ形になった！');
+        await wait(700); if (gg !== gen) return;
+        done = true; busy = false; finishTg(); got(); return;
+      }
+      diffOn = true; kick();
+      if (retry('おしい！光る所が、めあてとちがうよ。もう1回')) {
+        await wait(1800); if (gg !== gen) return;
+        diffOn = false; applied = []; rebuild(); busy = false; syncDock(); renderHint(); kick(); return;
+      }
+      q.fail = true; sfx('bad'); await wait(1500); if (gg !== gen) return;
+      diffOn = false; applied = []; rebuild(); syncDock();
+      tipAsk('正しい順で、やってみせるね');
+      await autoRun(async () => { for (const id of q.cardAns) { await runCard(id, gg); if (gg !== gen) return; syncDock(); await wait(250); if (gg !== gen) return; } });
+      if (gg !== gen) return;
+      done = true; busy = false; finishTg(); judge(false);
+    };
+    const tapCard = async id => {
+      if (busy || done || phase !== 'play' || step === 1) return;
+      touched = true; endCoach(); const gg = gen;
+      if (id === 'undo') { if (!applied.length) return; applied.pop(); rebuild(); sfx('swish'); syncDock(); kick(); return; }
+      if (applied.includes(id)) return;
+      busy = true; syncDock(); sfx('pick');
+      await runCard(id, gg); if (gg !== gen) return;
+      busy = false; syncDock(); renderHint(); kick();
+      if (applied.length === q.cardAns.length) { await wait(450); if (gg !== gen || applied.length !== q.cardAns.length || busy || done) return; check(); }
+    };
+    const cardDock = () => {
+      dockSet('<div class="chisoSq">' + q.cards.map(id => '<button type="button" data-card="' + id + '"><b></b>' + sqIco(id) + '<span>' + SQL[id].map(esc).join('<br>') + '</span></button>').join('') +
+        '<button type="button" data-card="undo" class="undo">' + '<svg class="chisoIco" viewBox="0 0 32 24" aria-hidden="true"><path d="M12 5L5 11L12 17M6 11H22Q28 11 28 17" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>もどす</span></button></div>');
+      syncDock();
+    };
+    const picDock = () => dockSet('<div class="chisoCh pic">' + [[dikeSvg(true), '不整合面で止まる'], [dikeSvg(false), '上の地層もつらぬく']].map((x, i) => '<button data-ch="' + i + '"' + (hintN >= 3 && i === (q.ti === 0 ? 0 : 1) ? ' class="hint"' : '') + '>' + x[0] + '<span>' + x[1] + '</span></button>').join('') + '</div>');
+    const toStep2 = () => { step = 2; q.tg = 2; hintN = 0; askTip = ''; setAsk(); cardDock(); renderHint(); kick(); setTimeout(() => { if (sc === S && step === 2) startCoach(true); }, 400); };
+    const S = {
+      get locked() { return busy || done; },
+      down() { return false; }, move() {}, up() {},
+      live: () => live || diffOn || (step === 1) || hintN >= 2,
+      card: id => tapCard(id),
+      pick: async i => {
+        if (step !== 1 || busy) return;
+        touched = true; endCoach(); const gg = gen, want = q.ti === 0 ? 0 : 1;
+        if (i === want) { sfx('kachi'); markChoice(i, want); busy = true; tipAsk(want === 0 ? '火成岩は、不整合面でけずられているね' : '火成岩は、上の地層までつらぬいているね'); await wait(900); if (gg !== gen) return; busy = false; toStep2(); return; }
+        if (retry('おしい！光る火成岩の上のはしを見よう')) { const b = dock.querySelector('button[data-ch="' + i + '"]'); if (b) { b.classList.add('ng'); setTimeout(() => b.classList.remove('ng'), 600); } tgT = now(); kick(); return; }
+        markChoice(i, want); busy = true; await wait(1000); if (gg !== gen) return; busy = false; toStep2();
+      },
+      draw(t) {
+        const G = geo();
+        for (const [F, nm] of [[G.A, 'めあての崖'], [G.B, 'ためす地層']]) {
+          g.fillStyle = 'rgba(90,170,250,.42)'; rr(F.x, F.y, F.w, F.h, 8); g.fill();
+          txt(nm, F.x + 4, F.y - 13, { size: 16, al: 'left', plate: F === G.A ? '#ffe27a' : '#cfe2ff', col: F === G.A ? '#5a3a00' : '#13306b' });
+        }
+        const fin = cached('sq-fin|' + G.w.toFixed(1), () => sqPic(q.evs, N, 1, G.w, G.h, G.s));
+        g.drawImage(fin, G.A.x, G.A.y, G.w, G.h);
+        drawUnc(uncT, G.A, '#ff4d6d', 2.5);
+        // めあての火成岩・決め手を光らせる（いっしょに①・ヒントの2段め）
+        if ((step === 1 || hintN >= 2) && !done) {
+          const a = reducedMo() ? .6 : .45 + .3 * Math.sin((t - tgT) / 230);
+          const glowIds = q.parts.intr ? ['R'] : [];
+          if (glowIds.length) { const m = cached('sq-glow|' + G.w.toFixed(1), () => idMask(q.evs, G.w, G.h, G.s, e => glowIds.includes(e.id), [255, 236, 120, 210])); g.save(); g.globalAlpha = a; g.drawImage(m, G.A.x, G.A.y, G.w, G.h); g.restore(); }
+          drawUnc(uncT, G.A, '#ffe27a', 4.5);
+          const f = q.parts.fault && q.parts.fault[0];
+          if (f && step !== 1) {   // 断層も光らせる（けずられる前の断層は、不整合面まで）
+            const fx = y => f.x + f.dx * (y - f.y) / f.dy, early = q.tpl.indexOf('fault') < q.tpl.indexOf('erode');
+            let top = 54; if (early) { const x0 = fx(33); for (const [x, y] of uncT) if (Math.abs(x - x0) < 1) top = y; if (top === 54) top = 33; }
+            g.save(); g.strokeStyle = '#ffe27a'; g.lineWidth = 4.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(G.A.x + fx(0) * G.s, G.A.y + SQY * G.s); g.lineTo(G.A.x + fx(top) * G.s, G.A.y + (SQY - top) * G.s); g.stroke(); g.restore();
+          }
+          if (step === 1) { const p = uncT[Math.floor(uncT.length * .08)]; if (p) txt('不整合面', G.A.x + p[0] * G.s + 6, G.A.y + (SQY - p[1]) * G.s - 13, { size: 14, al: 'left', plate: '#ff4d6d', col: '#fff' }); }
+        }
+        const pic = live ? sqPic(tryE, cur.n, cur.u, G.w, G.h, G.s, 1) : cached('sq-try|' + applied.join() + '|' + G.w.toFixed(1), () => sqPic(tryE, tryE.length, 1, G.w, G.h, G.s));
+        g.drawImage(pic, G.B.x, G.B.y, G.w, G.h);
+        if (diffOn) {
+          const a = reducedMo() ? .75 : .55 + .35 * Math.sin(t / 200);
+          const dp = cached('sq-diff|' + applied.join() + '|' + G.w.toFixed(1), () => diffPic(q.evs, tryE, G.w, G.h, G.s));
+          g.save(); g.globalAlpha = a; g.drawImage(dp, G.A.x, G.A.y, G.w, G.h); g.drawImage(dp, G.B.x, G.B.y, G.w, G.h); g.restore();
+          txt('ちがう所', G.B.x + G.w - 4, G.B.y - 13, { size: 15, al: 'right', plate: '#ff9a1f', col: '#3a1d00' });
+        }
+        if (okShow) { g.save(); g.strokeStyle = '#9be38f'; g.lineWidth = 4; rr(G.B.x - 2, G.B.y - 2, G.w + 4, G.h + 4, 9); g.stroke(); g.restore(); }
+        // ためした順（図の下のはしに小さく）
+        if (applied.length && !diffOn) {
+          const nm = applied.map(id => SQL[id].join('').replace('ができる', '').replace('が入りこむ', '')).join('→');
+          g.font = font(14); const full = '下の地層→' + nm, lab = g.measureText(full).width + 14 <= G.w ? full : nm;
+          txt(lab, G.B.x + 6, G.B.y + G.h - 12, { size: 14, al: 'left', plate: 'rgba(20,32,80,.78)', col: '#fff' });
+        }
+      },
+      dock() { if (step === 1) picDock(); else cardDock(); },
+      hint: n2 => {
+        if (step === 1) { if (n2 >= 3) picDock(); return n2 === 2 ? 'めあての火成岩と不整合面を光らせたよ' : '光っているボタンが答えだよ'; }
+        syncDock();
+        if (n2 === 2) return shortClue(q.ok);
+        return isPrefix() ? '光っているカードを、順にタップしよう' : 'もどすを押して、やり直そう';
+      },
+      coachId: () => step === 1 ? null : 'seqtap',
+      coach() {
+        const b0 = dock.querySelector('button[data-card]:not(.undo)'), bu = dock.querySelector('button[data-card="undo"]'); if (!b0 || !bu) return null;
+        const r = cv.getBoundingClientRect(), P = el => { const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
+        const p = P(b0), u = P(bu), G = geo(), m = [G.B.x + G.w / 2, G.B.y + G.h / 2];
+        return { word: 'タップすると、下の地層で起きる', up: true, kf: [[0, p[0] + 30, p[1] - 30, 0], [350, p[0], p[1], 0], [480, p[0], p[1], 1], [640, p[0], p[1], 0], [1300, m[0], m[1], 0], [1900, m[0], m[1], 0], [2500, u[0], u[1], 0], [2620, u[0], u[1], 1], [2780, u[0], u[1], 0], [3100, u[0], u[1], 0]] };
+      },
+      hits: () => {
+        const r = cv.getBoundingClientRect(), P = el => { if (!el) return null; const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
+        const cards = {}; dock.querySelectorAll('button[data-card]').forEach(b => { cards[b.dataset.card] = P(b); });
+        return { step, tg, ti: q.ti, cards, applied: applied.join(), ans: q.cardAns.join(), btn: [0, 1].map(i => P(dock.querySelector('button[data-ch="' + i + '"]'))), want: q.ti === 0 ? 0 : 1, same: K.seqSame(q, applied), diffOn, done };
+      }
+    };
+    return S;
+  };
+
+  /* 崖のスケッチ（段階12。入試の形） */
+  SCENE.sketch = () => {
+    const m = q.fig, evs = m.evs, N = evs.length, tg = !!q.tg && q.part === 1;
+    let done = false, answered = false, seqL = [], wrongShow = false;
+    q.step = tg ? 1 : 0;
+    const f = m.parts.fault ? m.parts.fault[0] : null, R = m.parts.intr ? m.parts.intr[0] : null, ix = id => m.tpl.indexOf(id), er = ix('erode');
+    const uncT = uncLine(evs);
+    const nOpt = q.part === 3 ? q.opts.length : 0;
+    const geo = () => {
+      // （3）は答えたあとも、ア〜オの文を残す（説明の記号が読めるように）。答えたあとは行を少しつめて、図のはばを保つ
+      const LH = q.part === 3 && answered ? 19 : 22, list = q.part === 3 ? nOpt * LH + (answered ? 28 : 34) : 0, pad = 6, side = 18, legH = 24;
+      const availW = W - 2 * pad - 2 * side, availH = H - 2 * pad - legH - list - 10;
+      // 入試の図のように、たてを少しのばす（たて1.4倍まで。模様はのばさない）
+      const s = Math.max(1, Math.min(availW / 100, availH / SKT)), sy = Math.max(s, Math.min(1.4 * s, availH / SKT)), w = 100 * s, h = SKT * sy;
+      const x = (W - w) / 2, y = pad + 8 + Math.max(0, (H - 2 * pad - legH - list - 18 - h) / 3);
+      return { s, sy, w, h, x, y, legY: y + h + 16, listY: y + h + legH + 14, pad, LH };
+    };
+    const P = (G, x, y) => [G.x + x * G.s, G.y + (SKT - y) * G.sy];
+    const fx = y => f.x + f.dx * (y - f.y) / f.dy;
+    const end = ok => { done = true; busy = false; if (tg && !st.t.includes('tgsketch')) { st.t.push('tgsketch'); saveSt(); } if (q.fail || !ok) judge(false); else got(); };
+    const letKeys = () => dockSet('<div class="chisoPad sk">' + q.letters.map((L, i) => '<button data-k="' + i + '">' + L + '</button>').join('') + '<button data-k="x" class="del">けす</button></div>');
+    const syncKeys = () => dock.querySelectorAll('button[data-k]').forEach(b => { const k = b.dataset.k; if (k === 'x') b.disabled = busy || done || answered || !seqL.length; else { b.disabled = busy || done || answered || seqL.includes(+k); b.classList.toggle('hint', hintN >= 3 && !answered && seqL.every((v, i) => v === q.ans[i]) && q.ans[seqL.length] === +k); } });
+    const tgCh = ['ずれている', 'ずれていない'], tgWant = ix('intr') < ix('fault') ? 0 : 1;
+    const S = {
+      get locked() { return busy || done || answered; },
+      down() { return false; }, move() {}, up() {},
+      live: () => (tg && q.step === 1) || hintN >= 2,
+      dock() { if (tg) choiceDock(tgCh); else if (q.part === 3) { letKeys(); syncKeys(); } else choiceDock(q.choices); },
+      pick: async i => {
+        if (busy || done || answered || q.part === 3) return;
+        touched = true; const gg = gen;
+        if (tg && q.step === 1) {
+          if (i === tgWant) { markChoice(i, i); sfx('kachi'); busy = true; tipAsk(tgWant === 0 ? '火成岩Rが、断層で切られてずれている' : '火成岩Rは、断層を切ってのびている'); await wait(1000); if (gg !== gen) return; busy = false; q.step = 2; askTip = ''; hintN = 0; setAsk(); choiceDock(q.choices); renderHint(); kick(); return; }
+          if (retry('光る所で、火成岩Rが左右でつながっているか見よう')) { offCh(i); return; }
+          q.fail = true; markChoice(i, tgWant); sfx('bad'); busy = true; await wait(1100); if (gg !== gen) return; busy = false; q.step = 2; askTip = ''; hintN = 0; setAsk(); choiceDock(q.choices); renderHint(); kick(); return;
+        }
+        if (i === q.ans) { markChoice(i, q.ans); sfx('kachi'); answered = true; busy = true; await wait(350); if (gg !== gen) return; end(true); return; }
+        const tip = q.part === 1 ? (ix('fault') < er && ix('intr') < er ? '火成岩Rが、断層でずれているか見よう' : 'X–Yの面で止まっているほうが、先にできた')
+          : q.sub2 ? 'X–Yの面より上の層まで、とどいている？' : 'けずられるのは陸の上。積もるのは海の底';
+        if (retry(tip)) { offCh(i); return; }
+        q.fail = true; markChoice(i, q.ans); sfx('bad'); answered = true; busy = true; await wait(500); if (gg !== gen) return; end(false);
+      },
+      key: async k => {
+        if (busy || done || answered || q.part !== 3) return;
+        touched = true; const gg = gen;
+        if (k === 'x') { seqL.pop(); sfx('swish'); syncKeys(); kick(); return; }
+        const i = +k; if (!(i >= 0 && i < nOpt) || seqL.includes(i)) return;
+        seqL.push(i); sfx('tick'); syncKeys(); kick();
+        if (seqL.length < nOpt) return;
+        busy = true; syncKeys(); await wait(350); if (gg !== gen) return;
+        if (seqL.every((v, j) => v === q.ans[j])) { sfx('kachi'); answered = true; busy = false; kick(); await wait(300); if (gg !== gen) return; end(true); return; }
+        const wi = seqL.findIndex((v, j) => v !== q.ans[j]);
+        busy = false;
+        if (retry(wi === 0 ? 'いちばん古いのは、いちばん下の層が積もったこと' : (wi + 1) + '番めから、ちがうよ。もう1回')) { seqL = []; syncKeys(); kick(); return; }
+        q.fail = true; wrongShow = true; sfx('bad'); seqL = q.ans.slice(); answered = true; kick(); await wait(500); if (gg !== gen) return; end(false);
+      },
+      numOn: () => false,
+      draw(t) {
+        const G = geo();
+        // 紙
+        g.fillStyle = PAPER; rr(G.pad, G.pad, W - 2 * G.pad, H - 2 * G.pad, 12); g.fill(); g.strokeStyle = 'rgba(80,60,30,.6)'; g.lineWidth = 1.5; rr(G.pad + .75, G.pad + .75, W - 2 * G.pad - 1.5, H - 2 * G.pad - 1.5, 12); g.stroke();
+        const pic = cached('sk|' + G.w.toFixed(1) + '|' + G.h.toFixed(1), () => sqPic(evs, N, 1, G.w, SQY * G.sy, G.s, undefined, true, G.sy));
+        g.save(); g.beginPath(); g.rect(G.x, G.y, G.w, G.h); g.clip(); g.drawImage(pic, G.x, G.y - (SQY - SKT) * G.sy, G.w, SQY * G.sy); g.restore();
+        g.strokeStyle = INK; g.lineWidth = 1.6; g.strokeRect(G.x, G.y, G.w, G.h);
+        // 不整合面 X–Y（線は地層の境目のまま。記号だけ）
+        const ul = uncT[0], ur = uncT[uncT.length - 1];
+        if (ul) { const a = P(G, 0, ul[1]); ptx('X', a[0] - 9, a[1], { size: 15, w: 900 }); }
+        if (ur) { const b = P(G, 100, ur[1]); ptx('Y', b[0] + 9, b[1], { size: 15, w: 900 }); }
+        g.save(); g.strokeStyle = INK; g.lineWidth = 1.8; g.lineJoin = 'round'; uncPath(uncT, x => G.x + x * G.s, y => G.y + (SKT - y) * G.sy); g.stroke(); g.restore();
+        // 断層 P–Q
+        if (f) {
+          const yTop = m.pq.P.y;   // 上のはし（けずられる前の断層は不整合面まで）。P・Qの場所はコアが決める（層の記号の札と重ならないように）
+          const a = P(G, m.pq.P.x, yTop), b = P(G, m.pq.Q.x, 0), cut = ix('intr') > ix('fault');   // あとから入った火成岩の中では、断層の線をかかない
+          g.save(); g.strokeStyle = INK; g.lineWidth = 2.6; g.beginPath(); let on = false;
+          for (let y = yTop; y >= -1e-9; y -= .25) { const k = cut ? K.at(evs, N, 1, fx(y), y) : -1, inR = k >= 0 && evs[k].id === 'R', c = P(G, fx(y), y); if (inR) { on = false; continue; } if (on) g.lineTo(c[0], c[1]); else { g.moveTo(c[0], c[1]); on = true; } }
+          g.stroke(); g.restore();
+          ptx('P', a[0] + m.pq.P.ox, a[1] + m.pq.P.oy, { size: 15, w: 900, plate: '#fffdf7' });
+          ptx('Q', b[0] + m.pq.Q.ox, b[1] + m.pq.Q.oy, { size: 15, w: 900, plate: '#fffdf7' });
+        }
+        // 火成岩 R
+        if (R && m.labR) { const c = P(G, m.labR.x, m.labR.y); ptx('R', c[0], c[1], { size: 15, w: 900, plate: '#fffdf7' }); }
+        // 層の記号
+        for (const id of Object.keys(m.name)) { const L = m.lab[id]; if (!L) continue; const c = P(G, L.x, L.y); ptx(m.name[id], c[0], c[1], { size: 14, w: 900, plate: '#fffdf7' }); }
+        // 光らせる（いっしょに①・ヒント）
+        if (!answered && ((tg && q.step === 1) || hintN >= 2) && q.part !== 2) {
+          const a = hintA(t);
+          if (R && f && (q.part === 1 && ix('fault') < er && ix('intr') < er)) {
+            const yc = (() => { let best = 15, bd = 1e9; for (let y = 3; y <= 30; y += .5) { const d = Math.abs(R.x + (y - 30) * R.tn - fx(y)); if (d < bd) { bd = d; best = y; } } return best; })();
+            const c = P(G, fx(yc), yc); g.save(); g.globalAlpha = .55 + .4 * a; g.strokeStyle = '#ff9a1f'; g.lineWidth = 4; g.beginPath(); g.ellipse(c[0], c[1], 7 * G.s, 7 * G.sy, 0, 0, 7); g.stroke(); g.restore();
+          } else if (q.part !== 3) {
+            g.save(); g.globalAlpha = .55 + .4 * a; g.strokeStyle = '#ff9a1f'; g.lineWidth = 4; g.lineJoin = 'round'; uncPath(uncT, x => G.x + x * G.s, y => G.y + (SKT - y) * G.sy); g.stroke(); g.restore();
+          }
+        }
+        // 凡例
+        const items = [['reki', 'れき'], ['suna', '砂'], ['doro', 'どろ'], ['kasei', KASEI]];
+        const iw = (G.w + 2 * 18) / items.length; let lx = G.x - 18;
+        for (const [k, nm] of items) {
+          g.drawImage(cached('sklg|' + k, () => rast(18, 14, (u, v) => { RS.k = RK.indexOf(k); RS.u = u; RS.v = v; RS.id = 0; }, undefined, true)), lx + 4, G.legY - 7, 18, 14);
+          g.strokeStyle = INK; g.lineWidth = 1; g.strokeRect(lx + 4, G.legY - 7, 18, 14);
+          ptx(nm, lx + 27, G.legY, { size: 14, al: 'left', w: 700 }); lx += iw;
+        }
+        // （3）ア〜オのできごと・答えの記号
+        if (q.part === 3) {
+          let y = G.listY;
+          for (let i = 0; i < nOpt; i++) { ptx(q.letters[i] + '　' + q.opts[i], G.x - 14, y + 4, { size: answered ? 15 : 16, al: 'left', w: 700 }); y += G.LH; }
+          const show = seqL.map(i => q.letters[i]);
+          const line = '答え：' + (show.length ? show.join('→') : '') + (answered ? '' : '…');
+          ptx(line, G.x - 14, y + (answered ? 8 : 10), { size: 16, al: 'left', w: 900, col: wrongShow ? '#b33a00' : INK });
+          if (!answered && hintN >= 3) ptx('答えは' + q.ans.map(i => q.letters[i]).join('→'), G.x + G.w + 14, y + 10, { size: 15, al: 'right', w: 900, plate: 'rgba(255,226,122,.95)', col: '#3a2500' });
+          else if (!answered && hintN === 2) ptx('いちばん古いのは' + q.letters[q.ans[0]], G.x + G.w + 14, y + 10, { size: 15, al: 'right', w: 900, plate: 'rgba(255,226,122,.95)', col: '#3a2500' });
+        }
+      },
+      hint: n2 => {
+        if (q.part === 3) { syncKeys(); kick(); return n2 === 2 ? 'いちばん古いできごとを出したよ' : '答えを出したよ'; }
+        if (tg && q.step === 1) { if (n2 >= 3) hintCh(tgWant); return n2 === 2 ? '火成岩Rと断層P–Qが交わる所を光らせたよ' : '光っているボタンが答えだよ'; }
+        if (n2 === 2) { if (q.part === 2 && !q.sub2) { offCh(q.choices.indexOf('ずっと海の底だった')); return 'ちがうものを1つ、うすくしたよ'; } return q.part === 1 && ix('fault') < er && ix('intr') < er ? '交わる所を光らせたよ。ずれているのは？' : 'X–Yの面を光らせたよ'; }
+        hintCh(q.ans); return '光っているボタンが答えだよ';
+      },
+      coachId: () => null,
+      hits: () => { const G = geo(), r = cv.getBoundingClientRect(), Pp = el => { if (!el) return null; const e = el.getBoundingClientRect(); return [e.left - r.left + e.width / 2, e.top - r.top + e.height / 2]; };
+        return { part: q.part, step: q.step, tg, ans: q.ans, tgWant, fig: [G.x, G.y, G.w, G.h], keys: (q.letters || []).map((_, i) => Pp(dock.querySelector('button[data-k="' + i + '"]'))), del: Pp(dock.querySelector('button[data-k="x"]')), btn: [0, 1, 2].map(i => Pp(dock.querySelector('button[data-ch="' + i + '"]'))), seq: seqL.join(), answered, done, qi };
+      }
+    };
     return S;
   };
 
