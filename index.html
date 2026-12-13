@@ -3883,6 +3883,37 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .hitoMemoPaper[hidden]{display:none!important}
 .hitoMemoPaper.isGrid{height:auto;aspect-ratio:8/7;background-size:12.5% calc(100%/7);background-position:0 0}
 .hitoV.isSpaceW #hitoTask .hitoEntry,.hitoV.isSpaceW #hitoTask .hitoPad,.hitoV.isSpaceW #hitoTask .hitoAction{display:none}
+/* 第5版：式を組み立てる段（shiki）。式の欄（□と○）・数の札・記号・ヒントの段・図の光・指のお手本 */
+.hitoSk{position:relative}
+.hitoSkLead{margin:0 0 6px;text-align:center;font-size:14px;color:#3e5481}
+.hitoSkLine{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;min-height:48px;margin:0 0 9px;font-size:22px;font-weight:750;color:var(--hInk)}
+.hitoSkLine>span{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:42px;min-height:42px;padding:0 6px;border-radius:10px}
+.hitoSkLine .hitoSkN{border:2px dashed #9db3e0;color:#9db3e0;background:#fff}
+.hitoSkLine .hitoSkO{min-width:34px;border:2px dashed #e2b47a;color:#d6a15e;background:#fff}
+.hitoSkLine .isNext{border-style:solid;box-shadow:0 0 0 3px #ffdc69}
+.hitoSkLine .hitoSkF{background:#edf2ff;border:2px solid #2045bc;color:#14294b}
+.hitoSkLine .hitoSkFo{min-width:34px;background:#fff2db;border:2px solid #c5650f;color:#7a3a05}
+.hitoSkLine .hitoSkEq{min-width:0;padding:0 2px;font-size:19px;color:#6b7fa6}
+.hitoSkTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 7px}
+.hitoV .hitoSkTiles button{min-width:60px;min-height:48px;padding:4px 10px;font-size:22px;background:#fff;color:#14294b;box-shadow:inset 0 0 0 2px #9db3e0,0 2px 0 #c8d5f3}
+.hitoV .hitoSkTiles button:disabled{opacity:.3;box-shadow:inset 0 0 0 2px #d6e1ff;cursor:default}
+.hitoSkOps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.hitoSkOps.isParen{grid-template-columns:repeat(6,minmax(0,1fr))}
+.hitoV .hitoSkOps button{min-height:48px;padding:2px;font-size:25px;background:#fff2db;color:#7a3a05;box-shadow:inset 0 -2px 0 #f0cf9c}
+.hitoV .hitoAction #hitoSkDel:disabled{opacity:.45;cursor:default}
+.hitoFr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.68em}
+.hitoFr i{font-style:normal}.hitoFr i:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.hitoSkDone{font-weight:750;color:#14294b}
+.hitoSkX{white-space:nowrap}
+.hitoSkLv{flex:none;align-self:flex-start;font-size:13px;background:#ffdc69;color:#5b3200;border-radius:8px;padding:1px 7px}
+.hitoSkHand{position:absolute;z-index:2;pointer-events:none;font-size:30px;line-height:1}
+@media(prefers-reduced-motion:no-preference){.hitoSkHand{animation:hitoSkTapK 1s ease-in-out 3}@keyframes hitoSkTapK{0%,100%{transform:translateY(6px)}50%{transform:translateY(-5px)}}}
+#hitoDraw text.hitoGlow,#hitoDraw tspan.hitoGlow{font-weight:800;stroke:#ffd23f;stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+#hitoDraw .hitoGlow:not(text):not(tspan){background:#ffe680;border-radius:5px;box-shadow:0 0 0 3px #ffe680}
+@media(prefers-reduced-motion:no-preference){#hitoDraw .hitoGlow{animation:hitoGlowK 1.1s ease-in-out 2}@keyframes hitoGlowK{50%{opacity:.5}}}
+@media(max-width:795px){.hitoSkLead{font-size:13px;margin-bottom:4px}.hitoSkLine{min-height:42px;margin-bottom:7px;font-size:20px}.hitoSkLine>span{min-width:38px;min-height:38px}.hitoV .hitoSkTiles button{min-width:54px;min-height:44px;font-size:20px}.hitoV .hitoSkOps button{min-height:44px;font-size:23px}}
+@media(max-width:360px){.hitoSkLine{gap:3px;font-size:18px}.hitoSkLine>span{min-width:33px;padding:0 4px}.hitoSkLine .hitoSkO,.hitoSkLine .hitoSkFo{min-width:28px}.hitoV .hitoSkTiles button{min-width:48px;padding:4px 7px}}
+@media(max-width:795px) and (max-height:735px){.hitoSkLine{min-height:38px}.hitoSkLine>span{min-height:36px}.hitoV .hitoSkTiles button,.hitoV .hitoSkOps button{min-height:40px}}
 </style>
 <style id="gyakuCss">
 /* ---------- 一歩ずつ逆算（gyakuCss）：補助輪の共通部品の画面（#hitoView）の中の、逆算の式と答える所。と、計算の画面の「一歩ずつ」ボタン #gyGo。名前はどれも gy で始める ---------- */
@@ -4138,7 +4169,18 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .shokuenLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none;white-space:nowrap}
 .shokuenLv svg{width:14px;height:14px}
 .shokuenLv:active,.shokuenB:active{transform:translateY(2px)}
-.shokuenStat{display:flex;align-items:center;gap:8px;min-height:32px;margin:4px 0 6px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden}
+.shokuenStat{position:relative;display:flex;align-items:center;gap:8px;min-height:36px;margin:2px 0 6px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden}
+.shokuenSA{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* お客さんの列：いまのお客さん（大きい丸）と、まっている人（小さい丸） */
+.shokuenGs{display:flex;align-items:center;flex:none}
+.shokuenGs:empty{display:none}
+.shokuenG{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-9px;background:#ccd;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.shokuenG.on{width:34px;height:34px;margin:0 3px 0 0;border-color:#ffcf3f;box-shadow:0 0 0 2px rgba(255,207,63,.45)}
+.shokuenG.on+.shokuenG{margin-left:0}
+.shokuenG.pop{animation:shokuenHop .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes shokuenHop{0%,100%{transform:none}40%{transform:translateY(-6px) scale(1.12)}}
+.shokuenSay{position:absolute;left:42px;top:50%;transform:translateY(-50%);z-index:2;max-width:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;background:#fffbe6;color:#6b3a00;border:2px solid #e0b84a;border-radius:12px;padding:1px 10px;font-size:16px;font-weight:900;line-height:1.35}
+.shokuenStat .shokuenSay[hidden]{display:none}
 .shokuenStat span[hidden]{display:none}
 .shokuenStat .shokuenCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px}
 .shokuenStat .shokuenCb.pop,.shokuenXt.pop{animation:shokuenPop .3s cubic-bezier(.2,.9,.3,1.4)}
@@ -4150,7 +4192,19 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .shokuenProb{margin:0;font-weight:700;font-size:16px;line-height:1.45;color:var(--sub);word-break:normal;text-wrap:pretty}
 .shokuenProb b{display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:7px;padding:0 6px;margin-right:6px;line-height:1.35;font-weight:900}
 .shokuenQ{margin:2px 0 0;font-weight:900;font-size:20px;line-height:1.38;word-break:normal;text-wrap:pretty}
-.shokuenAns{margin:4px 0 0;font-weight:900;font-size:18px;line-height:1.4}
+.shokuenAns{display:flex;align-items:center;gap:6px;min-height:36px;margin:4px 0 0;font-weight:900;font-size:18px;line-height:1.4}
+.shokuenAnsT{flex:0 1 auto;min-width:0}
+.shokuenKv.ok{color:#12804d}
+/* 計算スペースのボタン（本体の NekoMemo のボタン。字の大きさは本体のまま。小さい説明の字は出さない） */
+#shokuenView .shokuenAns .nmemo-btn{flex:none;min-width:0;min-height:36px;margin-left:auto;padding:2px 10px;border-radius:12px;background:#fff;color:#1d3cb4;box-shadow:inset 0 0 0 2px #b9c8f2}
+#shokuenView .shokuenAns .nmemo-btn[aria-pressed=true]{background:#1d3cb4;color:#fff;box-shadow:none}
+#shokuenView .shokuenAns .nmemo-btn small{display:none}
+#shokuenView .shokuenAns .nmemo-btn[hidden]{display:none}
+#shokuenView .shokuenAns.nmemo-row>:first-child{margin-left:0}
+/* 紙はラボの台。台はいつも明るい色なので、線もいつも青（端末が暗い画面でも） */
+#shokuenView .nmemo-cv{--nmemo-ink:#1f4fd8}
+#shokuenView .nmemo-card.nmemo-on{outline-color:rgba(31,79,216,.45)}
+#shokuenView .nmemo-cv.nmemo-off{opacity:.3}
 .shokuenAns[hidden]{display:none!important}
 .shokuenAns.shake{animation:shokuenShake .32s}
 .shokuenKv{display:inline-block;min-width:2.6em;margin:0 2px;text-align:center;color:var(--ink);font-size:20px;line-height:1.2;border-bottom:2px solid currentColor}
@@ -4163,7 +4217,13 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @keyframes shokuenShake{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
 .shokuenStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:#eef3ff}
 .shokuenStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.shokuenDockW{position:relative;flex:none}
+.shokuenDock.shokuenKeepH{align-items:center}
 .shokuenDock{display:flex;gap:8px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+/* 広く書くあいだ：数のキーは見えないまま高さを残し（台の大きさを変えない）、その上に道具の列を出す */
+#shokuenView .shokuenDock.nmemo-tucked:not([hidden]){display:flex!important;visibility:hidden}
+.shokuenMemoDock{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;padding:10px 0 0}
+.shokuenMemoDock[hidden]{display:none!important}
 .shokuenDock:empty::before{content:"";flex:1;min-height:58px}
 .shokuenB{flex:1;min-width:0;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1.2;padding:0 6px;transition:transform .08s;white-space:nowrap;touch-action:none}
 .shokuenB.go{background:#ffcf3f;color:#5a3a00;box-shadow:0 4px 0 #b37a00;font-weight:900;font-size:20px;flex:1.4}
@@ -4200,6 +4260,8 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .shokuenMemo span{display:block;font-weight:700;font-size:16px;line-height:1.55}
 .shokuenTtl{margin:8px 0 0;font-weight:900;font-size:16px;line-height:1.45}
 .shokuenTtl b{display:block;color:var(--red);font-size:17px}
+.shokuenTtl span{display:block;color:var(--sub)}
+.shokuenNw{font-style:normal;white-space:nowrap}
 .shokuenSh{position:fixed;inset:0;z-index:6;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
 .shokuenSh[hidden]{display:none!important}
 .shokuenShIn{line-break:strict;word-break:normal;background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -4214,10 +4276,15 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .shokuenLk svg{width:22px;height:22px}
 .shokuenShNote{margin:4px 0 10px;font-weight:900;font-size:16px;color:var(--sub)}
 .shokuenShIn .shokuenB.ghost{width:100%;border-color:var(--sub);color:var(--ink);flex:none}
-@media (prefers-color-scheme:dark){.shokuenStN{background:#fff;color:#101b4d}.shokuenMsg .ok{color:#7be3a8}.shokuenMsg .hint{color:#a9bcff}.shokuenOpen{background:#1f4d36;color:#d8f5e6}}
-@media (prefers-reduced-motion:reduce){.shokuenCard{animation:none}.shokuenAns.shake{animation:none}.shokuenStat .shokuenCb.pop,.shokuenXt.pop{animation:none}}
-@media (max-width:359px){.shokuenRes h3{font-size:21px}.shokuenRes .shokuenStars svg{width:26px;height:26px}.shokuenCard{padding:12px 12px 10px}.shokuenBar{gap:6px}.shokuenTitle{font-size:17px}.shokuenLv{padding:0 8px;gap:2px}.shokuenLv svg{width:12px;height:12px}.shokuenStat{gap:6px}.shokuenB{font-size:17px}.shokuenB.go{font-size:18px}.shokuenDock{gap:6px}.shokuenAsk{padding:6px 10px 5px}.shokuenQ{font-size:19px}.shokuenKp{grid-template-columns:76px repeat(5,minmax(0,1fr));gap:5px}.shokuenDock .shokuenB{padding:0 4px}.shokuenB.tool{flex:1.2}.shokuenB.sm{font-size:16px}}
+@media (prefers-color-scheme:dark){.shokuenKv.ok{color:#7be3a8}.shokuenStN{background:#fff;color:#101b4d}.shokuenMsg .ok{color:#7be3a8}.shokuenMsg .hint{color:#a9bcff}.shokuenOpen{background:#1f4d36;color:#d8f5e6}}
+@media (prefers-reduced-motion:reduce){.shokuenG.pop{animation:none}.shokuenCard{animation:none}.shokuenAns.shake{animation:none}.shokuenStat .shokuenCb.pop,.shokuenXt.pop{animation:none}}
+@media (max-width:359px){.shokuenKv{min-width:2.1em}.shokuenKc{margin-left:5px;padding:0 7px}.shokuenAns{gap:4px}#shokuenView .shokuenAns .nmemo-btn{padding:2px 8px}.shokuenRes h3{font-size:21px}.shokuenRes .shokuenStars svg{width:26px;height:26px}.shokuenCard{padding:12px 12px 10px}.shokuenBar{gap:6px}.shokuenTitle{font-size:17px}.shokuenLv{padding:0 8px;gap:2px}.shokuenLv svg{width:12px;height:12px}.shokuenStat{gap:6px}.shokuenB{font-size:17px}.shokuenB.go{font-size:18px}.shokuenDock{gap:6px}.shokuenAsk{padding:6px 10px 5px}.shokuenQ{font-size:19px}.shokuenKp{grid-template-columns:76px repeat(5,minmax(0,1fr));gap:5px}.shokuenDock .shokuenB{padding:0 4px}.shokuenB.tool{flex:1.2}.shokuenB.sm{font-size:16px}}
 @media (max-height:620px){.shokuenDock{padding-top:8px}.shokuenAsk{margin-bottom:6px}.shokuenKp .shokuenB{min-height:42px}.shokuenMsg{min-height:1.45em}.shokuenRes h3{margin-bottom:0}.shokuenRes .shokuenStars svg{width:24px;height:24px}.shokuenRow{margin:2px 0 4px}.shokuenMemo{padding:6px 9px;margin-bottom:0}.shokuenNew{margin:0 0 2px}.shokuenTtl{margin-top:4px}.shokuenOpen{margin-top:4px}}
+/* 高さの低い画面（幅320のiPhoneでSafariのバーが出ているときなど）：上のバー・問い・キーをつめて、図の高さを残す。字は16px以上のまま */
+@media (max-height:520px){.shokuenV{padding-top:max(6px,env(safe-area-inset-top))}.shokuenBar{min-height:40px}.shokuenIc{width:38px;height:38px}.shokuenLv{min-height:38px}.shokuenStat{min-height:30px;margin:0 0 4px}.shokuenG.on{width:28px;height:28px}.shokuenG{width:20px;height:20px}.shokuenSay{left:36px}.shokuenAsk{padding:4px 10px 3px;margin-bottom:5px}.shokuenQ{font-size:18px;line-height:1.3}.shokuenProb{line-height:1.35}.shokuenAns{min-height:32px;margin-top:2px}#shokuenView .shokuenAns .nmemo-btn{min-height:32px}.shokuenMsg{margin-top:1px;line-height:1.35;min-height:1.35em}.shokuenDock{padding-top:6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.shokuenMemoDock{padding-top:6px}.shokuenKp{gap:5px}.shokuenKp .shokuenB{min-height:40px}.shokuenB{min-height:50px}.shokuenCard{padding:10px 12px 8px}.shokuenCard h3{margin-bottom:2px}.shokuenMemo span{line-height:1.4}.shokuenTtl{margin-top:2px;line-height:1.35}.shokuenRow{gap:0 10px}}
+/* 幅320で高さも低いとき：結果のカードがスクロールしないよう、つぎのランクまでの行はしまう（お店の名前とお客さんの数は出す） */
+@media (max-width:359px) and (max-height:620px){.shokuenTtl span{display:none}}
+@media (max-width:359px) and (max-height:520px){.shokuenDi{display:none}}
 </style>
 <style id="shokaCss">
 /* ---------- digestion game (消化モグモグ): its own full-screen layer, ids, classes and keyframes start with "shoka" ---------- */
@@ -4743,7 +4810,9 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
      確かめ（item.checks の「ここを練習する」でその段へもどる。欄の下書きは残す）、答え合わせの中身（plug.answer）、困った所だけ（blank.help: 'step'）。
      回転体の口：段の space:'open'（方眼8×7の紙を白紙で開き、数のキーは「答えを入れる」まで出さない。段を出たら白紙）、どの段でも plug.trail と plug.trailLabel、
      おわりの画面の plug.fin(ctx)。閉じたあとの click でも例外を出さない。
-     記録は今までどおり f と h だけ（社会の答え・本人の文は保存しない）。ctx の名前と中身は第3版のまま（足しただけ）。 */
+     記録は今までどおり f と h だけ（社会の答え・本人の文は保存しない）。ctx の名前と中身は第3版のまま（足しただけ）。
+   - 第5版（hito-v5、12/13）：式を組み立てる段。数を入れる段（num）と1つ選ぶ段（pick）に shiki があれば、先に本人が数の札と＋−×÷で式を作り、
+     合ってから今までの答える所へ。式は見せない（ヒント④まで）。記録・ﾊﾑｺｲﾝ・f と h の決まりは今のまま。くわしくは下の「式を組み立てる段」。 */
 const $h = id => document.getElementById(id);
 const hesc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const prog = () => { try { return typeof window.__nekoProg === 'function' ? window.__nekoProg() : null; } catch (e) { return null; } };
@@ -4886,10 +4955,10 @@ let one = false;
 // route：どこから開いたか（redo＝解き直しの回／card＝カードの問題／items＝さしこむ部分がその場で渡した問題）。run：閉じたときに onClose へ渡す結果
 let route = 'redo', from = '', run = { done: false, wrong: false, hint: false, model: false, help: false };
 // sel・no：いま答えている段で、選んでいる選択肢・まちがえて印を付けた選択肢。ps：さしこむ部分の問題ごとの途中（ctx.state）。model：さしこむ部分のお手本
-const fresh = () => ({ n: 0, buf: '', fail: false, hint: 0, help: new Set(), used: new Set(), sel: new Set(), no: new Set(), ps: {}, model: null });
-const NOST = { n: 0, buf: '', fail: false, hint: 0, help: new Set(), used: new Set(), sel: new Set(), no: new Set(), ps: {}, model: null, items: [] };
+const fresh = () => ({ n: 0, buf: '', fail: false, hint: 0, help: new Set(), used: new Set(), sel: new Set(), no: new Set(), ps: {}, model: null, sk: null });
+const NOST = { n: 0, buf: '', fail: false, hint: 0, help: new Set(), used: new Set(), sel: new Set(), no: new Set(), ps: {}, model: null, sk: null, items: [] };
 // 段をかえたとき（進む・もどる・もう一度）に、その段の答えかけを消す
-const clr = s => Object.assign(s, { buf: '', fail: false, hint: 0, sel: new Set(), no: new Set(), model: null });
+const clr = s => Object.assign(s, { buf: '', fail: false, hint: 0, sel: new Set(), no: new Set(), model: null, sk: null });
 const st = () => mode === 'guided' ? states[topic] : bk.run || NOST;
 const list = () => mode === 'guided' ? books[topic].items : (bk.run || NOST).items;
 const cur = () => list()[st().n];
@@ -5046,6 +5115,7 @@ const draw = () => {
   const h = fc && fc.path ? pathH(fc.path, it.e.steps.length) : board ? callPlug(board, 'board', ctxOf(board, board.bare ? 'bare' : 'main')) : '';
   $h('hitoDraw').innerHTML = h || '';
   $h('hitoDraw').parentNode.hidden = !h;
+  skGlow();
 };
 const nextLabel = () => {
   const s = st(), a = list();
@@ -5071,10 +5141,220 @@ const taskH = (it, ctx) => {
     '<div class="hitoAction"><button type="button" id="hitoCheck" class="hitoSubmit">言えた・決めた</button></div>';
   if (x.kind === 'picks') return h + choicesH(x.choices, 'hpk', s.sel, s.no) + '<div class="hitoAction"><button type="button" id="hitoPicked" class="hitoSubmit">これで決める</button></div>';
   if (x.kind === 'topic') return h + choicesH(x.choices, 'htp', null, null);
-  if (x.choices) return h + choicesH(x.choices, 'hopt', null, s.no);
-  const at = x.eq.indexOf('□'), l = x.eq.slice(0, at), r = x.eq.slice(at + 1);
-  return h + '<div class="hitoEntry">' + (l ? '<span>' + hesc(l) + '</span>' : '') + '<output class="hitoSlot" id="hitoSlot" aria-label="いまの答え">' + hesc(s.buf || '？') + '</output>' + (r ? '<span>' + hesc(r) + '</span>' : '') + '</div>' +
+  // 第5版：shiki のある段は、式が合うまで組み立てる所だけ。合ったら、本人の式を答えの欄の前（選ぶ段は選択肢の上）に出す
+  const K = skOf(x), sk = K ? skSt() : null;
+  if (K && !sk.ok) return h + '<div class="hitoSk" id="hitoSk">' + skBody(it) + '</div>';
+  const made = K ? '<div class="hitoEntry hitoSkDone" aria-label="作った式"><span>' + skHtml(sk.toks) + '</span></div>' : '';
+  if (x.choices) return h + made + choicesH(x.choices, 'hopt', null, s.no);
+  const at = x.eq.indexOf('□'), l = x.eq.slice(0, at), r = x.eq.slice(at + 1), pre = K && !at ? '<span class="hitoSkX">' + skHtml(sk.toks) + '＝</span>' : '';
+  return h + (K && at ? made : '') + '<div class="hitoEntry">' + pre + (l ? '<span>' + hesc(l) + '</span>' : '') + '<output class="hitoSlot" id="hitoSlot" aria-label="いまの答え">' + hesc(s.buf || '？') + '</output>' + (r ? '<span>' + hesc(r) + '</span>' : '') + '</div>' +
     padH(/\./.test(x.a || '')) + '<div class="hitoAction"><button type="button" id="hitoDel" aria-label="1文字消す">⌫　消す</button><button type="button" id="hitoCheck" class="hitoSubmit">図に書きこむ</button></div>';
+};
+/* ---------- 式を組み立てる段（第5版、12/13） ----------
+   ご家庭「算数の補助輪なんだけど、式まで書いてしまっていて、その式を計算すれば先に進めるようになってるところがあるから、それはダメだと思う　式を立てられるように誘導してあげたい」。
+   段に shiki があるとき（数を入れる段 num・1つ選ぶ段 pick）、先に本人が数の札と＋−×÷で式を組み立てる。合ったら、今までの答える所（数のキー・選択肢）へ進む。
+   shiki = { use:[式に使う数（同じ数を2回使うなら2回書く）], ans:'式', more?:[ほかに正しい式], fake?:[まぎらわしい数の札], see?:'ヒント①の一言',
+             look?:[ヒント①で光らせる図の文字], mean:'ヒント②ことばで意味', miss?:{ '式':'一言', '数':'一言', flip:'一言', op:'一言' } }
+   ・たし算・かけ算の入れかえ（3×6と6×3、79−36−10と79−10−36）は同じ式とみる。（）の中も同じ。式の形（□○□）は ans の数の個数。ans に（）があれば（）の札も出して、順に並べる。
+   ・ヒントは段ずつ：①図の数が光る（look か、use の数）＋see → ②mean → ③記号だけ → ④式。①〜③は記録に数えない。④は今のヒントと同じ扱い（run.hint・助けの印）。
+   ・まちがえた式は、今のまちがいと同じ扱い（run.wrong）。返す一言は miss（その式→使った札の数→わる数・ひく数の逆 flip→記号ちがい op）→mean。式そのものは言わない。
+   ・数を入れる段の eq は、式のあとの所（「□cm」）。式が合ったら「6×3＝□cm」の形で答えを入れる。解けたあとの note・図は今のまま。
+   ・形の読めない shiki は使わない（今までの段のまま）。組み立てかけはメモリだけ（保存しない）。指のお手本は、アプリを開いているあいだの最初の1回だけ。 */
+const SK_OP = { '＋': '+', '+': '+', '−': '-', '－': '-', '-': '-', '×': '*', '*': '*', '÷': '/' };
+const SK_SYM = { '+': '＋', '-': '−', '*': '×', '/': '÷' };
+const SK_NAME = { '+': 'たし算', '-': 'ひき算', '*': 'かけ算', '/': 'わり算' };
+const SK_NUM = /^\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?$/;
+// 式の文字を、数・記号・かっこの並びにする（分数 1/3 は1つの数）。読めない文字があれば null
+const skLex = str => {
+  const s = String(str == null ? '' : str), t = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i], m = /^\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?/.exec(s.slice(i));
+    if (m) { t.push({ k: 'n', v: m[0] }); i += m[0].length; }
+    else if (SK_OP[c]) { t.push({ k: 'o', v: SK_OP[c] }); i++; }
+    else if (c === '（' || c === '(') { t.push({ k: '(' }); i++; }
+    else if (c === '）' || c === ')') { t.push({ k: ')' }); i++; }
+    else if (c === '　' || c === ' ') i++;
+    else return null;
+  }
+  return t;
+};
+// 並びを式の木にする。＋−どうし・×÷どうしは、（）の中も1つの並びにのばして、入れかえてよい所をそろえる。読めなければ null
+const skFlat = (kind, items) => {
+  const one = kind === 's' ? '+' : '*', inv = kind === 's' ? '-' : '/', out = [];
+  for (const [g, nd] of items) {
+    if (nd.t === kind) for (const [g2, n2] of nd.items) out.push([g === g2 ? one : inv, n2]);
+    else out.push([g, nd]);
+  }
+  return out.length === 1 && out[0][0] === one ? out[0][1] : { t: kind, items: out };
+};
+const skTree = toks => {
+  if (!Array.isArray(toks) || !toks.length) return null;
+  let i = 0;
+  const atom = () => {
+    const t = toks[i]; if (!t) return null;
+    if (t.k === 'n') { i++; return { t: 'n', v: t.v }; }
+    if (t.k !== '(') return null;
+    i++; const e = sum(); if (!e || !toks[i] || toks[i].k !== ')') return null;
+    i++; return e;
+  };
+  const chain = (kind, sub, ops) => {
+    const items = []; let g = kind === 's' ? '+' : '*';
+    for (;;) {
+      const a = sub(); if (!a) return null; items.push([g, a]);
+      const t = toks[i]; if (t && t.k === 'o' && ops.indexOf(t.v) >= 0) { g = t.v; i++; } else return skFlat(kind, items);
+    }
+  };
+  const prod = () => chain('p', atom, '*/'), sum = () => chain('s', prod, '+-');
+  const e = sum(); return e && i === toks.length ? e : null;
+};
+const skStr = nd => nd.t === 'n' ? nd.v : nd.t + '(' + nd.items.map(([g, n]) => g + skStr(n)).sort().join(',') + ')';
+const skVal = v => { const m = /^(.+)\/(.+)$/.exec(v); return m ? Number(m[1]) / Number(m[2]) : Number(v); };
+// 見せ方：分数の札は上下に。式の文字は ＋−×÷ にそろえる
+const skNumH = v => { const m = /^(.+)\/(.+)$/.exec(v); return m ? '<span class="hitoFr"><i>' + hesc(m[1]) + '</i><i>' + hesc(m[2]) + '</i></span>' : hesc(v); };
+const skSay = v => String(v).replace(/^(.+)\/(.+)$/, '$2分の$1');
+const skTokT = t => t.k === 'n' ? t.v : t.k === 'o' ? SK_SYM[t.v] : t.k === '(' ? '（' : '）';
+const skText = toks => (toks || []).map(skTokT).join('');
+const skHtml = toks => (toks || []).map(t => t.k === 'n' ? skNumH(t.v) : skTokT(t)).join('');
+// 段の shiki を読む（形がおかしければ null＝今までの段のまま）。段ごとに1回だけ
+const skMemo = new WeakMap();
+const skOf = x => {
+  if (!x || typeof x !== 'object' || !x.shiki || typeof x.shiki !== 'object') return null;
+  if (skMemo.has(x)) return skMemo.get(x);
+  let r = null;
+  try {
+    const k = x.shiki, use = Array.isArray(k.use) ? k.use.map(String) : [], fake = Array.isArray(k.fake) ? k.fake.map(String) : [];
+    const at = skLex(k.ans), tr = at && skTree(at), nums = at ? at.filter(t => t.k === 'n').map(t => t.v) : [], rest = use.slice();
+    const inUse = nums.every(v => { const j = rest.indexOf(v); if (j < 0) return false; rest.splice(j, 1); return true; });
+    const kindOk = x.kind === 'num' ? isNum(x) : x.kind === 'pick' && isChoice(x, false);
+    if (kindOk && tr && nums.length >= 2 && inUse && use.concat(fake).every(v => SK_NUM.test(v)) && typeof k.mean === 'string' && k.mean) {
+      const ok = new Set([skStr(tr)]);
+      (Array.isArray(k.more) ? k.more : []).forEach(m => { const t = skTree(skLex(m)); if (t) ok.add(skStr(t)); });
+      const ops = at.filter(t => t.k === 'o').map(t => t.v);
+      r = { k, ok, nums, n: nums.length, ans: skText(at), paren: at.some(t => t.k === '('), ops: [...new Set(ops)], opl: ops.slice().sort().join(''),
+        tiles: use.concat(fake).map((v, j) => ({ v, j, n: skVal(v) })).sort((a, b) => a.n - b.n || a.j - b.j) };
+    }
+  } catch (e) { r = null; }
+  skMemo.set(x, r); return r;
+};
+let skDemo = false;   // 指のお手本（アプリを開いているあいだの最初の1回だけ。保存しない）
+const skSt = () => { const s = st(); return s.sk || (s.sk = { toks: [], ok: false, lv: 0, warn: false }); };
+// いま答えている段（いっしょに解こう・少し助けての段）が shiki の段なら、その段
+const skIt = () => { if (!books.length && !bk) return null; const it = mode === 'guided' || (bk && bk.phase === 'step') ? cur() : null; return it && it.s && !it.resume && skOf(it.s) ? it : null; };
+const skBuilding = it => !!(it && it.s && !it.resume && skOf(it.s) && !(st().sk && st().sk.ok));
+const skCalc = it => !!(it && it.s && !it.resume && skOf(it.s) && st().sk && st().sk.ok);
+// 組み立てる所（式の欄・数の札・記号・消す・式ができた）
+const skBody = it => {
+  const x = it.s, K = skOf(x), sk = skSt(), used = new Set(sk.toks.filter(t => t.k === 'n').map(t => t.j));
+  let line = '';
+  if (K.paren) line = sk.toks.map(t => '<span class="' + (t.k === 'n' ? 'hitoSkF' : 'hitoSkFo') + '">' + skHtml([t]) + '</span>').join('') + '<span class="hitoSkN isNext" aria-hidden="true">□</span>';
+  else for (let p = 0; p < 2 * K.n - 1; p++) {
+    const t = sk.toks[p], num = p % 2 === 0;
+    line += t ? '<span class="' + (num ? 'hitoSkF' : 'hitoSkFo') + '">' + skHtml([t]) + '</span>'
+      : '<span class="' + (num ? 'hitoSkN' : 'hitoSkO') + (p === sk.toks.length ? ' isNext' : '') + '" aria-hidden="true">' + (num ? '□' : '○') + '</span>';
+  }
+  const tail = x.kind === 'num' && x.eq.indexOf('□') === 0 ? '<span class="hitoSkEq">＝' + hesc(x.eq.replace('□', '？')) + '</span>' : '';
+  return '<p class="hitoSkLead">数の札と記号を順に押して、式を作ろう</p>' +
+    '<div class="hitoSkLine" role="status" aria-label="作っている式：' + hesc(sk.toks.length ? skText(sk.toks) : 'まだない') + '">' + line + tail + '</div>' +
+    '<div class="hitoSkTiles" role="group" aria-label="数の札">' + K.tiles.map(t => '<button type="button" data-hsk="' + t.j + '" aria-label="' + hesc(skSay(t.v)) + (used.has(t.j) ? '（使った）" disabled' : '"') + '>' + skNumH(t.v) + '</button>').join('') + '</div>' +
+    '<div class="hitoSkOps' + (K.paren ? ' isParen' : '') + '" role="group" aria-label="記号">' + ['+', '-', '*', '/'].map(o => '<button type="button" data-hso="' + o + '" aria-label="' + SK_NAME[o] + '">' + SK_SYM[o] + '</button>').join('') +
+      (K.paren ? '<button type="button" data-hso="(" aria-label="かっこ">（</button><button type="button" data-hso=")" aria-label="かっことじ">）</button>' : '') + '</div>' +
+    '<div class="hitoAction"><button type="button" id="hitoSkDel"' + (sk.toks.length ? '' : ' disabled') + '>⌫　消す</button><button type="button" id="hitoSkGo" class="hitoSubmit">式ができた</button></div>';
+};
+// 組み立てる所だけを描きなおす（画面を動かさない）。押したボタンに、できればフォーカスをもどす
+const skPaint = foc => {
+  const it = skIt(), b = $h('hitoSk'); if (!it || !b) return;
+  b.innerHTML = skBody(it);
+  const f = foc && b.querySelector(foc);
+  if (f && !f.disabled) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+};
+// 下の一言。lv＝ヒントの段（1〜4）。warn＝置き方の注意（次に正しく置いたら消す）
+const skTip = (msg, lv, warn) => {
+  const sk = skSt(); sk.warn = !!warn;
+  $h('hitoTip').innerHTML = (lv ? '<b class="hitoSkLv">ヒント' + '①②③④'[lv - 1] + '</b>' : '') + '<span>' + hesc(msg) + '</span>';
+  $h('hitoTip').scrollIntoView({ block: 'nearest' });
+};
+const skPut = tk => {
+  const it = skIt(); if (!it || !skBuilding(it)) return;
+  const K = skOf(it.s), sk = skSt(), p = sk.toks.length;
+  if (tk.k === 'n' && sk.toks.some(t => t.k === 'n' && t.j === tk.j)) return;
+  if (!K.paren) {
+    if (p >= 2 * K.n - 1) { skTip('式の□がいっぱいだよ。「消す」で直せるよ。', 0, true); return; }
+    if (tk.k === 'n' && p % 2) { skTip('次は記号（＋−×÷）を置こう。', 0, true); return; }
+    if (tk.k !== 'n' && !(p % 2)) { skTip('先に数の札を置こう。', 0, true); return; }
+  } else if (p >= 4 * K.n + 4) return;
+  sk.toks.push(tk);
+  if (sk.warn) { $h('hitoTip').innerHTML = ''; sk.warn = false; }
+  skPaint(tk.k === 'n' ? '[data-hso]' : '[data-hsk]:not([disabled])');
+};
+const skDel = () => {
+  const it = skIt(); if (!it || !skBuilding(it)) return;
+  const sk = skSt(); if (!sk.toks.length) return;
+  sk.toks.pop();
+  if (sk.warn) { $h('hitoTip').innerHTML = ''; sk.warn = false; }
+  skPaint('#hitoSkDel');
+};
+// まちがえた式への一言（式そのものは言わない）
+const skWhy = (K, toks, tr) => {
+  const m = K.k.miss && typeof K.k.miss === 'object' ? K.k.miss : {}, me = skStr(tr);
+  for (const key of Object.keys(m)) {
+    if (key === 'flip' || key === 'op' || SK_NUM.test(key)) continue;
+    const t = skTree(skLex(key)); if (t && skStr(t) === me) return String(m[key]);
+  }
+  const want = K.nums.slice(), extra = [];
+  toks.filter(t => t.k === 'n').forEach(t => { const j = want.indexOf(t.v); if (j >= 0) want.splice(j, 1); else extra.push(t.v); });
+  if (extra.length) return String(m[extra[0]] || '「' + skSay(extra[0]) + '」は、ここで使う数かな？図で、何の数か見てみよう。');
+  if (want.length) return K.k.mean;
+  const opl = toks.filter(t => t.k === 'o').map(t => t.v).sort().join('');
+  if (opl === K.opl) return String(m.flip || (K.opl.indexOf('/') >= 0 ? 'わる数とわられる数が、入れかわっているよ。どちらを分けるのか、図で見よう。'
+    : K.opl.indexOf('-') >= 0 ? 'ひく数とひかれる数が、入れかわっているよ。どちらが大きいか、図で見よう。' : K.k.mean));
+  return String(m.op || '記号をもう一度考えよう。' + K.k.mean);
+};
+const skGo = () => {
+  const it = skIt(); if (!it || !skBuilding(it)) return;
+  const K = skOf(it.s), sk = skSt();
+  if (!sk.toks.length || (!K.paren && sk.toks.length < 2 * K.n - 1)) { skTip('□や○が、まだあいているよ。', 0, true); return; }
+  const tr = skTree(sk.toks);
+  if (!tr) { skTip('（と）の組や、記号の続き方を見なおそう。', 0, true); return; }
+  helpUsed(it);
+  if (K.ok.has(skStr(tr))) { sk.ok = true; render(); skTip(it.s.kind === 'pick' ? '式ができたね。こんどは答えを選ぼう。' : '式ができたね。こんどは計算しよう。'); return; }
+  run.wrong = true;
+  skTip(skWhy(K, sk.toks, tr));
+};
+// ヒントは段ずつ。①〜③は記録に数えない。④（式を見せる）で、今のヒントと同じ扱い
+const skHint = it => {
+  const K = skOf(it.s), sk = skSt();
+  if (sk.lv < 4) sk.lv++;
+  if (sk.lv === 4) { run.hint = true; helpUsed(it); st().help.add(keyOf(it)); }
+  draw();
+  const lit = $h('hitoDraw').querySelectorAll('.hitoGlow').length;
+  const msg = sk.lv === 1 ? (K.k.see ? String(K.k.see) : lit ? '図の光っている数を見よう。' : '図の数を、もう一度見よう。')
+    : sk.lv === 2 ? String(K.k.mean)
+    : sk.lv === 3 ? K.ops.map(o => SK_NAME[o] + '（' + SK_SYM[o] + '）').join('と') + 'を使うよ。'
+    : '式は「' + K.ans + '」だよ。札で作ってみよう。';
+  skTip(msg, sk.lv);
+};
+// ヒント①：図の中で、式に使う数（look があればその文字）が書いてある所を光らせる。中に要素のない文字だけ。どの教科の図でも同じ
+const skGlow = () => {
+  const it = skIt(); if (!it || !skBuilding(it)) return;
+  const sk = st().sk; if (!sk || sk.lv < 1) return;
+  const K = skOf(it.s), keys = (Array.isArray(K.k.look) && K.k.look.length ? K.k.look : K.nums).map(String);
+  $h('hitoDraw').querySelectorAll('text,tspan,span,div,b,strong,em,li,p,td,th').forEach(el => {
+    if (el.children.length) return;
+    const t = el.textContent || '', ns = t.match(/\d+(?:\.\d+)?/g) || [];
+    if (keys.some(k => SK_NUM.test(k) ? ns.indexOf(k) >= 0 : t.indexOf(k) >= 0)) el.classList.add('hitoGlow');
+  });
+};
+// 指のお手本：最初の組み立てで、数の札の下で指が2〜3回うごく（押すまで・3秒あまりで消える）
+const skHand = () => {
+  if (skDemo) return;
+  const it = skIt(); if (!it || !skBuilding(it) || skSt().toks.length) return;
+  const b = $h('hitoSk'), t = b && b.querySelector('[data-hsk]'); if (!t) return;
+  skDemo = true;
+  const f = document.createElement('span'), br = b.getBoundingClientRect(), tr = t.getBoundingClientRect();
+  f.className = 'hitoSkHand'; f.setAttribute('aria-hidden', 'true'); f.textContent = '👆';
+  f.style.left = Math.round(tr.left - br.left + tr.width / 2 - 13) + 'px'; f.style.top = Math.round(tr.bottom - br.top - 10) + 'px';
+  b.appendChild(f);
+  setTimeout(() => { if (f.parentNode) f.parentNode.removeChild(f); }, 3400);
 };
 // 計算スペースを開いているときの、いまの段の見分け（同じ段の描きなおしでは画面を動かさないため）
 let fitKey = '';
@@ -5201,7 +5481,7 @@ const memoToAns = () => {
 // 別の問題に移ったら、白にもどす（紙は出したまま）
 const memoKeep = k => { if (k === memoKey) return; memoKey = k; if (memo) memo.clear(); };
 // space の段に入った・出たとき（描くたびに呼ぶ。同じ段の描きなおしでは何もしない）
-const spaceOf = it => !!(it && it.s && it.s.space === 'open' && !it.resume);
+const spaceOf = it => !!(it && it.s && it.s.space === 'open' && !it.resume && !skBuilding(it));
 const spaceOff = () => {
   if (memoG) { memoG.clear(); memoG.close(); }
   grid = false; keysOut = false; root.classList.remove('isSpaceW');
@@ -5338,7 +5618,7 @@ const onInput = ev => {
   if (ak.fix[i]) ak.fix[i] = false;
   slotSync(ak, i); $h('hitoTip').innerHTML = '';
 };
-const render = () => { cheerStop(); if (mode === 'guided') { if (books.length) renderGuided(); } else if (bk) renderBlank(); };
+const render = () => { cheerStop(); if (mode === 'guided') { if (books.length) renderGuided(); } else if (bk) renderBlank(); skHand(); };
 const renderGuided = () => {
   const s = st(), a = list(), it = a[s.n], e = it.e, x = it.fin || it.s;
   finC = it.fin ? cheerOf(it) : null;
@@ -5360,7 +5640,7 @@ const renderGuided = () => {
   $h('hitoStep').innerHTML = '<span>' + (it.fin ? 'ここまでできたね' : it.ask ? akStepT(akNow()) : (at + 1) + '／' + total + 'ステップ') + '</span>' + progH(at, total);
   $h('hitoTip').innerHTML = '';
   const cu = customPlug(it);
-  $h('hitoBack').hidden = false; $h('hitoBack').disabled = s.n === 0 && !(cu && typeof cu.undo === 'function');
+  $h('hitoBack').hidden = false; $h('hitoBack').disabled = s.n === 0 && !(cu && typeof cu.undo === 'function') && !skCalc(it);
   $h('hitoTrail').disabled = s.n === 0 && !trailPlug(it); trailLab(it);
   $h('hitoHint').disabled = false; $h('hitoHint').textContent = it.fin || it.ask ? 'もう一度' : 'ヒント';
   let h;
@@ -5456,7 +5736,7 @@ const renderBlank = () => {
   if (inStep && it.resume) bk.last = it.look;
   draw();
   const cu = inStep ? customPlug(it) : null;
-  $h('hitoBack').hidden = !inStep; $h('hitoBack').disabled = !inStep || (st().n === 0 && !(cu && typeof cu.undo === 'function'));
+  $h('hitoBack').hidden = !inStep; $h('hitoBack').disabled = !inStep || (st().n === 0 && !(cu && typeof cu.undo === 'function') && !skCalc(it));
   $h('hitoTrail').disabled = !bk.learned.length && !(inStep && it && it.s && trailPlug(it)); trailLab(inStep && it && it.s ? it : null);
   $h('hitoHint').textContent = inStep && it && it.s ? 'ヒント' : '少し助けて';
   $h('hitoHint').disabled = bk.phase === 'done' || bk.phase === 'checks' || bk.phase === 'helpq' || bk.phase === 'list' || (bk.phase === 'ask' && (!hasHelp() || (!!ak && ak.ph !== 'ask')));
@@ -5606,6 +5886,7 @@ const accept = v => {
 const keyIn = k => {
   if (mode !== 'guided' && bk.phase === 'ask' && !bk.ak) { askKey(k); return; }
   const s = st(), it = cur(); if (!it || !it.s || it.s.choices || it.s.kind === 'say' || it.s.kind === 'custom') return;
+  if (skBuilding(it)) { if (k === 'del') skDel(); else if (k === 'enter') skGo(); return; }
   if (k === 'enter') { accept(s.buf); return; }
   if (k === 'del') s.buf = s.buf.slice(0, -1);
   else if (/^[\d.]$/.test(k)) {
@@ -5696,6 +5977,7 @@ const solved = () => {
 // custom の段では、先にさしこむ部分の undo（小さな1手をもどす）を聞く。もどせたら描きなおすだけで、段はもどさない
 const goBack = () => {
   const s = st(), it = cur(), cu = customPlug(it);
+  if (skCalc(it)) { s.sk.ok = false; s.buf = ''; s.fail = false; render(); return; }
   if (cu && typeof cu.undo === 'function') { let r = false; try { r = !!cu.undo(ctxOf(it)); } catch (e) {} if (r) { render(); return; } }
   if (!s.n) return;
   if (mode !== 'guided') bk.learned.pop();
@@ -5776,6 +6058,9 @@ const onClick = ev => {
     $h('hitoTip').innerHTML = '';
     return;
   }
+  // 第5版：式を組み立てる段の数の札・記号
+  if (b.dataset.hsk != null) { const y = skIt(), K = y && skOf(y.s), t = K && K.tiles.find(z => z.j === Number(b.dataset.hsk)); if (t) skPut({ k: 'n', v: t.v, j: t.j }); return; }
+  if (b.dataset.hso != null) { const o = b.dataset.hso; skPut(o === '(' || o === ')' ? { k: o } : { k: 'o', v: o }); return; }
   if (b.dataset.hkey != null) { keyIn(b.dataset.hkey); return; }
   if (b.dataset.hchk != null && bk) { const k = Number(b.dataset.hchk); bk.checked[k] = !bk.checked[k]; renderBlank(); return; }
   // 第4版：題材を選ぶ段・社会の答える所（欄・記号）・確かめ・ここを練習する・困った所だけ
@@ -5790,12 +6075,14 @@ const onClick = ev => {
     case 'hitoZoom': case 'hitoWhole': zoom(false); break;
     case 'hitoNear': zoom(true); break;
     case 'hitoHint':
-      if (mode === 'guided') { if (it.fin || it.ask) restart(); else { run.hint = true; hintFor(it); } }
-      else if (it && it.s) { run.hint = true; hintFor(it); }
+      if (mode === 'guided') { if (it.fin || it.ask) restart(); else if (skBuilding(it)) skHint(it); else { run.hint = true; hintFor(it); } }
+      else if (it && it.s) { if (skBuilding(it)) skHint(it); else { run.hint = true; hintFor(it); } }
       else if (bk.phase === 'ask' || (it && it.resume)) { if (!hasHelp() || (bk.ak && bk.ak.ph !== 'ask')) break; if (it && it.resume && !stepHelp()) nextHelp(); useHelp(); bk.phase = stepHelp() ? 'list' : 'helpq'; renderBlank(); }
       break;
     case 'hitoLearn': if (x) { run.model = true; modal('この一歩のお手本', '<p>' + hesc(st().model || x.model || x.h) + '</p><div class="hitoReview">' + hesc(x.note) + '</div><p>とじたら、同じところを自分で入れてみよう。</p>', 'learn'); } break;
     case 'hitoBack': goBack(); break;
+    case 'hitoSkDel': skDel(); break;
+    case 'hitoSkGo': skGo(); break;
     case 'hitoNext':
       if (mode !== 'guided') break;
       { const s = st(); if (s.n < list().length - 1) { s.n++; clr(s); } else if (books.length > 1) topic = (topic + 1) % books.length; }
@@ -6061,7 +6348,7 @@ document.addEventListener('click', ev => {
 // 答えたあと（答え合わせ・おわり）は、少し助けてをしまう
 { const v = $h('r2v'); if (v && typeof MutationObserver === 'function') new MutationObserver(() => { const row = $h('hitoR2Help'); if (row && !row.hidden && !r2Input()) row.hidden = true; }).observe(v, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); }
 
-window.NekoHojo = { can, register, open, close, entry, record, heldToday, helpUsedOn: helpOn, r2, r2Q, version: 4 };
+window.NekoHojo = { can, register, open, close, entry, record, heldToday, helpUsedOn: helpOn, r2, r2Q, version: 5 };
 // さしこむ部分が先に読みこまれていたとき（待ち行列）
 { const q = window.NekoHojoQ; window.NekoHojoQ = { push: p => register(p) }; if (Array.isArray(q)) q.forEach(register); }
 // 確かめるときだけ（手元のサーバーのとき）
@@ -6070,6 +6357,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   return { open: !root.hidden, route, from, run: Object.assign({}, run), sel: s ? [...s.sel] : [], no: s ? [...s.no] : [], fv: bk && bk.fv ? bk.fv.map(v => v.buf || [...v.sel].join('+')) : null, helped: bk ? bk.helped : null, mode, phase: bk ? bk.phase : null, hi: bk ? bk.hi : null, topics: books.map(b => b.gid), topic, n: s ? s.n : null,
     step: it ? (it.fin ? 'fin' : it.ask ? 'ask' : it.resume ? 'resume' : it.s.id) : null, ex: it ? it.e.id : bk ? bk.e.item.id : null,
     ak: (() => { const a = mode === 'guided' ? (it && it.ask ? akNow() : null) : bk && bk.ak; return a ? { ph: a.ph, fix: a.fix.slice(), ck: a.ck.slice(), pick: a.pick, no: [...a.no], home: a.home } : null; })(),
+    sk: (() => { const y = skIt(), k = y ? st().sk : null; return y ? { ph: k && k.ok ? 'calc' : 'build', expr: k ? skText(k.toks) : '', lv: k ? k.lv : 0 } : null; })(),
     vals: s && (books.length || bk) ? valsOf() : {}, one, sj: curSj, grid, keysOut, space: spKey ? 1 : 0, memoOpen: !memoW.hidden, trailLabel: $h('hitoTrail').textContent,
     buf: bk && mode !== 'guided' && bk.phase === 'ask' ? (bk.bufs ? bk.bufs.join(':') : bk.buf) : s ? s.buf : '', fail: s ? s.fail : false, hint: s ? s.hint : 0, pop: popKind, learned: bk ? bk.learned.length : 0 };
 };
@@ -10440,6 +10728,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 63, d: '12/13', t: 'あそぶに「消化モグモグ」', s: 'あそぶに「消化モグモグ」がふえたよ。「消化ってなに？」から始めて、食べ物をはさみで切って運んだり、だ液の試験管の表を読んだりするよ。脂肪は最後に何と何になる？も答えられるようになるよ。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ（13段階まで）。' },
   { id: 64, d: '12/13', t: '川くだり：新しい川と川がつくる地形', s: 'ねこの川くだりに、段階6「新しい川」と段階7「川がつくる地形」がふえたよ。地形を予想して当てると、目の前に地形ができていくよ。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ。' },
   { id: 65, d: '12/13', t: '地層ストン：式は自分で立てる', s: '地層ストンの標高や深さを出す段で、式を先に見せないようにしたよ。柱の横の「10m下」の矢印を見て、自分で式を立ててみよう。ヒントは、光る→意味→記号→式の順に出るよ。' },
+  { id: 66, d: '12/13', t: '算数の「ひとつずつ」：式は自分で作る', s: '算数の「いっしょに解こう」で、式が先に出なくなったよ。数の札と＋−×÷をならべて、自分で式を作ってから計算しよう。こまったら「ヒント」を押すと、図の見る所が光るよ。押すたびに、少しずつ教えてくれるよ。' },
+  { id: 67, d: '12/13', t: '食塩水ラボ：お客さんとメモ', s: 'ねこの食塩水ラボに、猫のお客さんが注文しに来るようになったよ。先に「何gでぴったり？」を数で答えると、ラボがその量でためしてくれるよ。当たると大当たり！お客さんがふえると、お店が屋台から食堂へ大きくなるよ。計算の回には「メモ」があって、指で書けるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -42027,10 +42317,13 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__kaitenState =
 </script>
 <script id="shokuenJs">
 {
-/* ---------- ねこの食塩水ラボ（第1便・2026-12-13）：塩をふる・水を注ぐ・熱する・まぜるで、ぴったりのこさを作るゲーム（さわる段階から計算の段階へ） ----------
+/* ---------- ねこの食塩水ラボ（第1便b・2026-12-13）：猫のお客さんの注文に、塩をふる・水を注ぐ・熱する・まぜるで、ぴったりのこさを作るゲーム（さわる段階から、予想して確かめる計算の段階へ） ----------
+   印：shokuen-1b（二度当てを見分ける）。計算の回には本体の計算スペース（window.NekoMemo）を付ける。
    自分の全画面の層（ids・classes は "shokuen" で始まる）。記録は tangocho-shokuen-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
    ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
-/* ---------- ねこの食塩水ラボ（第1便）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
+/* ---------- ねこの食塩水ラボ（第1便b）：中身（画面にはさわらない。試験は node でこのまま読む） ----------
+   第1便b：さわるだけの回を短くし、「予想→ためす」の回（pred：先に数で答えてから、注いで・ふって・熱して確かめる）を足した。
+   計算の回の最後の問い（こさ）には、正しく答えたときにメーターで確かめる「ためし」（sim）を付ける。
    重さはすべて g の整数、こさは％。問題はすべてこのゲームのために作ったもの（入試の形だけまねた類題）。
    こさの比べは整数で行う（食塩×1000 と 帯の端（0.1％単位）×食塩水）。小数の誤差で「ぴったり」がずれないように。
    とける量をこえないように、こさはどこでも25％まで（食塩水の全体の4分の1まで）。 */
@@ -42050,13 +42343,12 @@ const okMax = (s, T) => s * 100 <= MAXP * T;
 const STAGES = [
   { id: 1, name: 'ふって、ぴったり', short: 'さわってみる', cat: 'momo',
     goal: 'メーターの緑の所で止める',
-    intro: '塩をふると、メーターが上がるよ。緑の所で指をはなそう',
+    intro: '塩をふると、メーターが上がるよ。緑の所で指をはなそう。そのあとは、ふる前に何gか当てよう',
     memo: ['塩を入れるほど、こくなる', '水が2倍なら、同じこさにする塩も2倍いる'],
     rounds: [
       { t: 'shake', w0: 100, s0: 0, band: [40, 60], demo: 1, q: '塩をふって、メーターを緑の所に！' },
-      { t: 'shake', w0: 100, s0: 0, band: [90, 110], q: 'こんどは、もっとこい緑の所！' },
-      { t: 'shake', w0: 200, s0: 0, band: [90, 110], q: '水が2倍！さっきと同じ緑の所に', after: 'twice', say: '水が2倍だと、塩も2倍くらいいるね' },
-      { t: 'shake', w0: 100, s0: 0, band: [190, 210], q: 'しょっぱいのが好きなねこの注文！' }
+      { t: 'shake', w0: 200, s0: 0, pred: { ref: { w: 100, s: 5 }, view: 'touch' }, q: 'お手本と同じこさに！' },
+      { t: 'shake', w0: 300, s0: 0, pred: { ref: { w: 100, s: 10 }, view: 'touch' }, q: 'お手本と同じこさに！' }
     ] },
   { id: 2, name: 'こさってなに？', short: 'こさのことば', cat: 'nozoki',
     goal: 'こさ＝食塩÷食塩水ぜんたい',
@@ -42074,7 +42366,7 @@ const STAGES = [
     memo: ['水をたしても、食塩の重さは変わらない', '食塩水がふえるので、こさは下がる'],
     rounds: [
       { t: 'pour', w0: 90, s0: 10, band: [49, 51], demo: 1, q: '10％の食塩水100g。水を注いで5％に！', after: 'pour' },
-      { t: 'pour', w0: 138, s0: 12, band: [59, 61], q: '8％の食塩水150g。水を注いで6％に！', after: 'pour1' },
+      { t: 'pour', w0: 138, s0: 12, pred: { p: 6 }, q: '水を何g注げば6％？', alt: [{ w0: 108, s0: 12, pred: { p: 8 }, q: '水を何g注げば8％？' }] },
       { t: 'calc', f: 'addw', p: 15, T: 200, w: 100, m: 'full', alt: [{ p: 8, T: 150, w: 50 }] },
       { t: 'calc', f: 'addw', p: 20, T: 50, w: 150, m: 'one', alt: [{ p: 12, T: 100, w: 300 }, { p: 9, T: 200, w: 100 }] }
     ] },
@@ -42084,7 +42376,7 @@ const STAGES = [
     memo: ['じょうはつでへるのは水だけ。食塩はのこる', '食塩水がへるので、こさは上がる'],
     rounds: [
       { t: 'heat', w0: 192, s0: 8, band: [95, 105], demo: 1, q: '4％の食塩水200g。熱して10％に！', after: 'heat' },
-      { t: 'heat', w0: 282, s0: 18, band: [116, 124], q: '6％の食塩水300g。熱して12％に！', after: 'heat1' },
+      { t: 'heat', w0: 288, s0: 12, pred: { p: 6 }, q: '水を何gじょうはつさせれば6％？', alt: [{ w0: 380, s0: 20, pred: { p: 8 }, q: '水を何gじょうはつさせれば8％？' }] },
       { t: 'calc', f: 'evap', p: 8, T: 250, e: 50, m: 'full', alt: [{ p: 5, T: 240, e: 40 }] },
       { t: 'calc', f: 'evap', p: 3, T: 400, e: 100, m: 'one', alt: [{ p: 6, T: 200, e: 80 }, { p: 4, T: 300, e: 150 }] }
     ] },
@@ -42094,9 +42386,9 @@ const STAGES = [
     memo: ['塩をたすと、食塩も食塩水ぜんたいもふえる', 'こさは、ふえたあとの食塩÷ふえたあとの食塩水'],
     rounds: [
       { t: 'shake', w0: 96, s0: 4, band: [197, 203], demo: 1, q: '4％の食塩水100g。塩をふって20％に！', after: 'adds' },
-      { t: 'shake', w0: 162, s0: 18, band: [188, 192], q: '10％の食塩水180g。塩をふって19％に！', after: 'adds1' },
       { t: 'calc', f: 'adds', p: 10, T: 90, x: 10, m: 'full', alt: [{ p: 10, T: 140, x: 10 }] },
-      { t: 'calc', f: 'adds', p: 4, T: 250, x: 50, m: 'one', alt: [{ p: 10, T: 280, x: 20 }, { p: 2, T: 300, x: 50 }] }
+      { t: 'calc', f: 'adds', p: 4, T: 250, x: 50, m: 'one', alt: [{ p: 10, T: 280, x: 20 }] },
+      { t: 'calc', f: 'adds', p: 2, T: 300, x: 50, m: 'one', alt: [{ p: 4, T: 150, x: 30 }] }
     ] },
   { id: 6, name: '2つをまぜる', short: 'まぜる', cat: 'nozoki',
     goal: '食塩どうし、食塩水どうしをたす',
@@ -42123,7 +42415,10 @@ const WHY = {
   allup: () => '塩を入れると、食塩水ぜんたいもふえるよ',
   avg: () => 'こさは、たして2で割れない。食塩どうし・食塩水どうしをたそう',
   sum: () => 'こさはたさないよ。食塩どうし・食塩水どうしをたそう',
-  wrongT: () => '水と食塩をたしたのが、食塩水ぜんたいだよ'
+  wrongT: () => '水と食塩をたしたのが、食塩水ぜんたいだよ',
+  sameT: () => 'こさが変わったから、食塩水ぜんたいの重さも変わるよ',
+  diff: () => 'それは、あとの食塩水ぜんたいの重さ。はじめとのちがいを出そう',
+  same: () => '水がふえたら、同じこさにする塩もふえるよ'
 };
 
 /* ---------- 手でさわる回：はじめの量・ねらい・答え ---------- */
@@ -42131,6 +42426,7 @@ const STEP = { shake: 1, pour: 10, heat: 10, mixb: 10, mixall: 10 };
 const dirOf = t => (t === 'shake' || t === 'heat') ? 1 : -1;      // こさが上がる（1）か下がる（-1）か
 // 手の回の「ぴったり」になる回数（ふった g・注いだ g・じょうはつさせた g）の一覧
 const hitsOf = r => {
+  if (r.pred) return [predAns(r)];
   const out = [];
   if (r.t === 'shake') {
     if (r.goal) return [r.goal];
@@ -42154,6 +42450,7 @@ const capOf = r => {
 };
 // 手の回で、x だけふった（注いだ）ときに帯に入っているか（整数で比べる。mixb は食塩×100 で）
 const bandAt = (r, x) => {
+  if (r.pred) return predHit(r, x);
   if (r.t === 'mixb') { const s100 = r.A.p * r.A.T + r.B.p * x, T = r.A.T + x; return s100 * 10 >= r.band[0] * T && s100 * 10 <= r.band[1] * T; }
   if (r.t === 'shake' && r.goal) return x === r.goal;
   const n = nowOf(r, x); return inBand(n.s, n.T, r.band);
@@ -42165,6 +42462,25 @@ const nowOf = (r, x) => {
   if (r.t === 'heat') return { s: r.s0, T: r.w0 + r.s0 - x };
   if (r.t === 'mixb') return { s: r.A.p * r.A.T / 100 + r.B.p * x / 100, T: r.A.T + x };
   return { s: 0, T: 0 };
+};
+
+/* ---------- 予想の回（pred）：先に数で答えて（何gふる・注ぐ・じょうはつさせる）、そのあと、その量でためす ----------
+   ref：お手本（水 ref.w に塩 ref.s）と同じこさ（段階1。水だけの器に塩をふる）／ p：食塩水をこさ p％にする（段階3・4）。
+   ぴったりは整数で比べる：お手本なら 食塩×ref.w＝ref.s×水、こさ p なら 食塩×100＝p×食塩水 */
+const predGoal = r => {   // ねらいのこさ（見せるだけ）
+  const pr = r.pred;
+  return pr.ref ? pr.ref.s * 100 / (pr.ref.w + pr.ref.s) : pr.p;
+};
+const predHit = (r, x) => {
+  const pr = r.pred, n = nowOf(r, x);
+  if (!(n.T > 0)) return false;
+  return pr.ref ? n.s * pr.ref.w === pr.ref.s * (n.T - n.s) : n.s * 100 === pr.p * n.T;
+};
+const predAns = r => {
+  const pr = r.pred, T0 = r.w0 + r.s0;
+  if (pr.ref) return r.w0 * pr.ref.s / pr.ref.w - r.s0;
+  const T1 = r.s0 * 100 / pr.p;
+  return r.t === 'pour' ? T1 - T0 : T0 - T1;
 };
 
 /* ---------- 問い（一歩ずつ）：k は図のどこに数を残すか ---------- */
@@ -42198,7 +42514,7 @@ const calcOf = r => {   // 計算の回（または手の回のあと）の、�
     const sq = ask('この中の食塩は何g？', s, 'g', ['a.s', 'bar.s'], { hints: ['こさ' + pc(p) + 'は、食塩水100gに食塩' + g(p), g(T) + 'は100gの' + (T / 100) + '倍', p + TIMES + (T / 100) + 'を計算しよう'] });
     trap(sq, p, WHY.pct({ T }));
     if (r.m === 'full') {
-      const hq = ask('こさ' + pc(p) + 'なら、食塩水100gに食塩は何g？', p, 'g', [], { hints: ['こさは、食塩水ぜんたいのうち食塩が何％か', '100gの' + pc(p) + 'が食塩', '100' + TIMES + p + DIV + '100を計算しよう'] });
+      const hq = ask('こさ' + pc(p) + 'なら、食塩水100gに食塩は何g？', p, 'g', [], { note: '100gに食塩' + g(p),  hints: ['こさは、食塩水ぜんたいのうち食塩が何％か', '100gの' + pc(p) + 'が食塩', '100' + TIMES + p + DIV + '100を計算しよう'] });
       sq.q = 'では、食塩水' + g(T) + 'の中の食塩は何g？';
       out.steps = [hq, sq];
     } else out.steps = [sq];
@@ -42247,7 +42563,19 @@ const calcOf = r => {   // 計算の回（または手の回のあと）の、�
     } else out.steps = [pq];
     out.q = out.text + '。こさは何％？';
   }
+  const last = out.steps[out.steps.length - 1], sim = simOf(r);
+  if (last && sim && last.unit === '％') last.test = { pct: true, sim };
   return out;
+};
+// 計算の回を、手でさわる回の形にしたもの（正しく答えたあと、メーターで確かめる。x はふる・注ぐ・熱する量）
+const simOf = r => {
+  const f = r.f;
+  if (f === 'conc') { const w = r.w != null ? r.w : r.T - r.s; return { r: { t: 'shake', w0: w, s0: 0 }, x: r.s }; }
+  if (f === 'addw') { const s = r.p * r.T / 100; return { r: { t: 'pour', w0: r.T - s, s0: s }, x: r.w }; }
+  if (f === 'evap') { const s = r.p * r.T / 100; return { r: { t: 'heat', w0: r.T - s, s0: s }, x: r.e }; }
+  if (f === 'adds') { const s = r.p * r.T / 100; return { r: { t: 'shake', w0: r.T - s, s0: s }, x: r.x }; }
+  if (f === 'mix') return { r: { t: 'mixall', A: r.A, B: r.B }, xa: r.A.T, xb: r.B.T };
+  return null;
 };
 
 // 手の回のあとの問い（ぴったりにしたあと。答えは帯の中のただ1つの量。試験で、帯に入る量が1つだけなことを確かめる）
@@ -42293,6 +42621,33 @@ const afterOf = r => {
   return out;
 };
 
+// 予想の回の、問題文・図・問い（最後の問いが予想。答えたら、その量でためす：test.amt）
+const predOf = r => {
+  const pr = r.pred, a = predAns(r), T0 = r.w0 + r.s0, out = { f: 'pred', text: '', jars: [], op: null, bar: null, steps: [], view: pr.view || 'calc', goal: predGoal(r) };
+  if (pr.ref) {
+    const k = r.w0 / pr.ref.w;
+    out.text = 'お手本の、水' + g(pr.ref.w) + 'に塩' + g(pr.ref.s) + 'と同じこさにする';   // 幅320でも問いの欄が3行にならないように、水の量は問いの行へ
+    const q = ask('水' + g(r.w0) + 'なら、塩は何g？', a, 'g', [], { test: { amt: true }, hints: ['水が' + k + '倍なら、同じこさにする塩も' + k + '倍', '水' + g(r.w0) + 'は、お手本の水' + g(pr.ref.w) + 'の' + k + '倍', pr.ref.s + TIMES + k + 'を計算しよう'] });
+    trap(q, pr.ref.s, WHY.same());
+    out.steps = [q];
+  } else {
+    const p0 = exactPct(r.s0, T0), s = r.s0, T1 = s * 100 / pr.p, m = s / pr.p, k = T0 / 100;
+    const pour = r.t === 'pour';
+    out.text = sol(p0, T0) + (pour ? 'に水を注いで' : 'から水をじょうはつさせて') + pc(pr.p) + 'にする';
+    out.jars = [{ id: 'a', tag: 'はじめ', s, T: T0, p: p0, know: { s: false, T: true, p: true } }, { id: 'b', tag: 'あと', s, T: T1, p: pr.p, know: { s: false, T: false, p: true } }];
+    out.op = pour ? { k: 'water', v: a, t: '水' + PLUS + '？g' } : { k: 'heat', v: a, t: '水' + MINUS + '？g' };
+    const sq = ask('この食塩水の食塩は何g？', s, 'g', ['a.s', 'b.s'], { hints: ['こさ' + pc(p0) + 'は、食塩水100gに食塩' + g(p0), g(T0) + 'は100gの' + k + '倍', p0 + TIMES + k + 'を計算しよう'] });
+    trap(sq, p0, WHY.pct({ T: T0 }));
+    const tq = ask(pc(pr.p) + 'で食塩' + g(s) + 'なら、食塩水ぜんたいは何g？', T1, 'g', ['b.T'], { hints: ['こさ' + pc(pr.p) + 'は、食塩水100gに食塩' + g(pr.p), '食塩' + g(s) + 'は、' + g(pr.p) + 'の' + m + '倍', '100' + TIMES + m + 'を計算しよう'] });
+    trap(tq, T0, WHY.sameT());
+    const xq = ask(pour ? '注ぐ水は何g？' : 'じょうはつさせる水は何g？', a, 'g', ['op'], { test: { amt: true }, hints: [pour ? '水を注いだ分だけ、食塩水がふえる' : 'じょうはつした分だけ、食塩水がへる', 'はじめは' + g(T0) + '、あとは' + g(T1), (pour ? T1 + MINUS + T0 : T0 + MINUS + T1) + 'を計算しよう'] });
+    trap(xq, T1, WHY.diff());
+    out.steps = [sq, tq, xq];
+  }
+  out.q = out.text;
+  return out;
+};
+
 // 回を作る：alt があれば、rnd（0〜1）でどれか1つ（はじめの数もふくめて）
 const roundOf = (S, i, rnd) => {
   const base = S.rounds[i];
@@ -42304,7 +42659,7 @@ const roundOf = (S, i, rnd) => {
   return r;
 };
 // その回の問い（手の回は、さわる部分のあとの問い）
-const stepsOf = r => r.t === 'calc' ? calcOf(r) : afterOf(r);
+const stepsOf = r => r.t === 'calc' ? calcOf(r) : r.pred ? predOf(r) : afterOf(r);
 // 回のはじめの器（手の回）
 const startOf = r => {
   if (r.t === 'shake' || r.t === 'pour' || r.t === 'heat') return { s: r.s0, T: r.w0 + r.s0 };
@@ -42315,6 +42670,7 @@ const startOf = r => {
 // 手の回のヒント（3段）
 const touchHints = r => {
   const h = hitsOf(r), x = h[0], now = x != null ? nowOf(r, x) : null;
+  if (r.pred) return [];
   if (r.t === 'shake' && r.goal) return ['ふった数は、さじの横に出るよ', 'ちょうど' + g(r.goal) + 'でとまるよ', 'ふり終わったら、問いに答えよう'];
   if (r.t === 'shake' && !r.after) return ['ふったら、指をはなしてメーターを見よう', 'メーターが緑に入ったら、それでぴったり', 'こすぎたら「やりなおす」'];
   if (r.t === 'shake') return ['塩をふると、食塩水ぜんたいもふえるよ', '少しずつふって、メーターを見よう', 'メーターが緑に入ったら、指をはなそう'];
@@ -42325,9 +42681,11 @@ const touchHints = r => {
   return [];
 };
 
-return { MINUS, EQ, PLUS, TIMES, DIV, STAGES, isInt, pctOf, inBand, bandAt, exactPct, okMax, MAXP, STEP, dirOf, hitsOf, capOf, nowOf, calcOf, afterOf, roundOf, stepsOf, startOf, touchHints, WHY };
+return { MINUS, EQ, PLUS, TIMES, DIV, STAGES, isInt, pctOf, inBand, bandAt, exactPct, okMax, MAXP, STEP, dirOf, hitsOf, capOf, nowOf, calcOf, afterOf, predOf, predAns, predHit, predGoal, simOf, roundOf, stepsOf, startOf, touchHints, WHY };
 })();
 /* ---------- ねこの食塩水ラボ：画面（自分の全画面の層。記録は tangocho-shokuen-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
+   第1便b：注文するのは猫のお客さん（実写）。出すたびにお客さんの数がふえて、お店（食堂）のランクが上がり、新しいお客さん・料理がひらく。
+   計算の回には本体の計算スペース（window.NekoMemo）を付ける（その回のあいだだけ。保存しない。ヒントには数えない）。
    ラボの台に、ビーカー・塩のびん・水さし・アルコールランプ・こさメーター。絵は canvas に図形で描く（猫は写真だけ）。
    食塩は白いつぶで描く（つぶの数＝食塩の重さ、ビーカーの液の高さ＝食塩水の重さ。だから、つぶのこみ具合がこさ）。
    音はページの中で作り、アプリの消音に従う。外への通信はしない。ﾊﾑｺｲﾝはゲームの中では出さない。 */
@@ -42345,13 +42703,14 @@ const readRec = () => {
   if (raw == null) return {};
   try { const o = JSON.parse(raw); return isObj(o) ? o : null; } catch (e) { return null; }
 };
-// 記録の欄：star：{ 段階の id: ★1〜3 } / xt：結晶の数 / cb：さいだいのれんぞく / op：開いた回数 / sel：えらんだ段階の id / dm：指のお手本を見た段階 / n：最後まで遊んだ回数
+// 記録の欄：star：{ 段階の id: ★1〜3 } / xt：結晶の数（お店の売り上げ） / cb：さいだいのれんぞく / op：開いた回数 / sel：えらんだ段階の id / dm：指のお手本を見た段階 / n：最後まで遊んだ回数
+// 第1便bで足した欄：cust：料理を出したお客さんの数（お店のランク。v は 1 のまま）
 // 知らない欄（あとの版で足すもの）は消さずに残す
 const st = Object.assign({}, readRec() || {});
 st.v = 1;
 if (!isObj(st.star)) st.star = {};
 for (const k of Object.keys(st.star)) if (SIDS.includes(+k) && !s123(st.star[k])) delete st.star[k];   // a bad value of a known stage goes; other keys stay (the next version adds stages)
-for (const f of ['xt', 'cb', 'op', 'n']) if (!(Number.isInteger(st[f]) && st[f] >= 0 && st[f] <= 999999)) st[f] = 0;
+for (const f of ['xt', 'cb', 'op', 'n', 'cust']) if (!(Number.isInteger(st[f]) && st[f] >= 0 && st[f] <= 999999)) st[f] = 0;
 if (!isObj(st.dm)) st.dm = {};
 if (!SIDS.includes(st.sel)) st.sel = SIDS[0];
 const starOf = id => st.star[id] || 0;
@@ -42365,11 +42724,15 @@ const cleared = () => {
 const openOf = id => { const i = SIDS.indexOf(id); return i === 0 || (i > 0 && starOf(SIDS[i - 1]) > 0); };
 const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const pick = a => a[Math.floor(Math.random() * a.length)];
+// 乱数：ふだんは Math.random。この PC で確かめるときだけ、試験が決めた乱数にできる（下の localhost のところ）
+let rnd = Math.random;
+const pick = a => a[Math.floor(Math.random() * a.length)];   // ふきだしの一言など（見た目だけ）
+const pickR = a => a[Math.floor(rnd() * a.length)];          // 回の数・お客さん・料理（試験で決められる）
 const ease = u => 1 - Math.pow(1 - u, 3);
 
-/* ---------- 猫の写真（アプリの cats/photos の実写を 128×128 にしたもの：momo 008eb5b3d191.jpg、nozoki 5450afe8e2dd.jpg、chai e3a18ae9fd6f.jpg、mike eb9a7063abe9.jpg） ---------- */
-const PHOTO = {"momo":"data:image/jpeg;base64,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","nozoki":"data:image/jpeg;base64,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","chai":"data:image/jpeg;base64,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","mike":"data:image/jpeg;base64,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"};
+/* ---------- 猫の写真（アプリの cats/photos の実写を 128×128 にしたもの：momo 008eb5b3d191.jpg、nozoki 5450afe8e2dd.jpg、chai e3a18ae9fd6f.jpg、mike eb9a7063abe9.jpg、
+   kuro 170784baf7d7.jpg、tora 0b31bde83278.jpg、yuki 3a1817946c1a.jpg、gure bb669f0ed18e.jpg） ---------- */
+const PHOTO = {"momo":"data:image/jpeg;base64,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","nozoki":"data:image/jpeg;base64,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","chai":"data:image/jpeg;base64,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","mike":"data:image/jpeg;base64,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","kuro":"data:image/jpeg;base64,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","tora":"data:image/jpeg;base64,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","yuki":"data:image/jpeg;base64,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","gure":"data:image/jpeg;base64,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"};
 const IMG = {};
 for (const k of Object.keys(PHOTO)) { const im = new Image(); im.onload = () => kick(); im.src = PHOTO[k]; IMG[k] = im; }
 
@@ -42387,11 +42750,22 @@ const CAT = {
   shake: ['ふりふり〜', 'さらさら〜'],
   mix: ['まざる〜', 'ぐるぐる〜']
 };
+CAT.yum = ['おいしい！', 'これこれ〜！', 'ごちそうさま！', 'また来るね！'];
+CAT.big = ['大当たり！おかわり！', 'ぴったり！おかわり！', '天才！おかわり！'];
+CAT.thanks = ['ありがとう！', 'おいしそう！', 'いいこさ！'];
 const COMBO_WORD = { 3: 'いいね！', 5: 'ノリノリ！', 8: 'しおマスター！', 12: '伝説のラボ長！' };
 const comboWord = n => COMBO_WORD[n] || (n > 12 && n % 5 === 2 ? 'すごすぎる！' : '');
-const TITLES = [[0, 'しおみならい'], [10, 'さじ係'], [25, 'メーター番'], [45, '水さし名人'], [70, 'こさの名人'], [100, '食塩水はかせ'], [140, '結晶コレクター'], [200, 'ラボの王さま']];
-const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
-const JOKE_RES = { 3: ['パーフェクト！', '猫たち、大よろこび！'], 2: ['いいこさ！', 'あと少しでパーフェクト！'], 1: ['ラボはいつでも待ってるよ', 'もう1回、ふってみよう！'] };
+// お店のランク（料理を出したお客さんの数で上がる）と、ランクでひらくお客さん（猫の実写）・料理（ゲームの中の飾り。ﾊﾑｺｲﾝとは関係ない）
+const RANKS = [[0, '屋台'], [5, '小さな食堂'], [15, '町の食堂'], [30, '人気の食堂'], [50, '行列の食堂'], [80, '大きな食堂'], [120, '有名な食堂'], [200, '伝説の食堂']];
+const rankOf = n => RANKS.filter(t => n >= t[0]).pop()[1];
+const nextRank = n => RANKS.find(t => t[0] > n) || null;
+const GUESTS = [
+  { k: 'momo', n: 'モモ', at: 0 }, { k: 'nozoki', n: 'チラ', at: 0 }, { k: 'chai', n: 'チャイ', at: 0 }, { k: 'mike', n: 'ミケ', at: 0 },
+  { k: 'kuro', n: 'クロ', at: 5 }, { k: 'tora', n: 'トラ', at: 15 }, { k: 'yuki', n: 'ユキ', at: 30 }, { k: 'gure', n: 'グレ', at: 50 }
+];
+const DISHES = [{ n: 'スープ', at: 0 }, { n: 'おすいもの', at: 0 }, { n: 'うどんのつゆ', at: 0 }, { n: 'ラーメンスープ', at: 15 }, { n: 'つけもの汁', at: 30 }, { n: '海の水', at: 50 }];
+const guestsOpen = () => GUESTS.filter(c => st.cust >= c.at);
+const JOKE_RES = { 3: ['パーフェクト！', 'お客さん、大よろこび！'], 2: ['いいこさ！', 'あと少しでパーフェクト！'], 1: ['お店はいつでも待ってるよ', 'もう1回、作ってみよう！'] };
 
 /* ---------- 画面の層 ---------- */
 const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -42410,12 +42784,15 @@ root.innerHTML =
   '<div class="shokuenIn">' +
     '<div class="shokuenBar"><button class="shokuenIc" id="shokuenX" aria-label="もどる">×</button><b class="shokuenTitle">食塩水ラボ</b>' +
       '<button class="shokuenLv" id="shokuenLv" aria-label="段階をえらぶ"></button><button class="shokuenIc" id="shokuenMu"></button></div>' +
-    '<div class="shokuenStat"><span id="shokuenSA"></span><span class="shokuenCb" id="shokuenSC" hidden></span><span class="shokuenXt" id="shokuenXt"></span></div>' +
+    '<div class="shokuenStat"><span class="shokuenGs" id="shokuenGs" aria-hidden="true"></span><span class="shokuenSA" id="shokuenSA"></span><span class="shokuenCb" id="shokuenSC" hidden></span><span class="shokuenXt" id="shokuenXt"></span>' +
+      '<span class="shokuenSay" id="shokuenSay" role="status" aria-live="polite" hidden></span></div>' +
     '<div class="shokuenAsk" id="shokuenAsk" hidden><p class="shokuenProb" id="shokuenProb"></p><p class="shokuenQ" id="shokuenQ"></p>' +
-      '<p class="shokuenAns" id="shokuenAns" hidden></p><p class="shokuenMsg" id="shokuenMsg" role="status" aria-live="polite"></p></div>' +
+      '<p class="shokuenAns" id="shokuenAns" hidden><span class="shokuenAnsT" id="shokuenAnsT"></span><button type="button" class="nmemo-btn shokuenMemoB" id="shokuenMemo" hidden></button></p>' +
+      '<p class="shokuenMsg" id="shokuenMsg" role="status" aria-live="polite"></p></div>' +
     '<div class="shokuenStage" id="shokuenStage"><canvas id="shokuenCv" role="img" aria-label="ラボの台の図"></canvas>' +
       '<div class="shokuenPanel" id="shokuenPanel" hidden></div></div>' +
-    '<div class="shokuenDock" id="shokuenDock"></div>' +
+    '<div class="shokuenDockW"><div class="shokuenDock" id="shokuenDock"></div><div class="shokuenMemoDock" id="shokuenMemoDock" hidden></div></div>' +
+    '<i id="shokuenPh" hidden></i>' +
     '<div class="shokuenSh" id="shokuenSh" hidden><div class="shokuenShIn" id="shokuenShIn"></div></div>' +
   '</div>';
 document.body.appendChild(root);
@@ -42464,6 +42841,7 @@ const sfx = (kind, n) => {
     else if (kind === 'pop') tone(a, t, 520, .12, 'sine', .12, 880);
     else if (kind === 'xt') { [1568, 2093, 2637].forEach((f, i) => tone(a, t + i * .05, f, .12, 'triangle', .06)); }
     else if (kind === 'combo') { tone(a, t, 330, .3, 'sawtooth', .04, 990); [659.25, 830.6, 987.8, 1318.5].forEach((f, i) => tone(a, t + .2 + i * .06, f, .2, 'triangle', .1)); }
+    else if (kind === 'jackpot') { noise(a, t, .06, 6000, 3000, .12); tone(a, t, 1975.5, .08, 'square', .05); tone(a, t + .07, 2637, .25, 'triangle', .09); [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => tone(a, t + .18 + i * .07, f, .18, 'triangle', .12)); [1046.5, 1318.5, 1568, 2093].forEach(f => tone(a, t + .64, f, .9, 'triangle', .06)); }
     else if (kind === 'party') { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(a, t + i * .1, f, .16, 'triangle', .13)); [1046.5, 1318.5, 1568].forEach(f => tone(a, t + .56, f, 1, 'triangle', .08)); }
   } catch (e) {}
 };
@@ -42493,35 +42871,67 @@ window.addEventListener('resize', () => { if (open) resize(); });
 
 /* ---------- 状態 ---------- */
 let open = false, raf = 0;
+let memo = null;       // 本体の計算スペース（NekoMemo.attach の返り値。ない本体では null）
 let R = null;          // the stage being played (null = before a stage)
 let fx = [];           // stamps, rings, grains, steam, confetti, flying crystals
 let timers = [];
 let LAST = null;       // the boxes drawn in the last frame (labels, tools) for checking
 const later = (f, ms) => { const r = R; const id = setTimeout(() => { timers = timers.filter(x => x !== id); if (R === r && open) f(); }, ms); timers.push(id); };
 const RN = () => R && R.r;
+const TR = () => R && (R.tr || R.r);   // 図に描く手の回（ためしのあいだは、ためしの回）
 const C = () => R && R.C;
 const step = () => R && R.C && R.phase === 'ask' ? R.C.steps[R.si] : null;
+const curQ = () => R && R.C ? R.C.steps[Math.min(R.si, R.C.steps.length - 1)] : null;   // 見せるだけ（答えを待っていないときも）
+const guest = () => R && R.guests ? R.guests[Math.min(R.i, R.guests.length - 1)] : null;
 
 /* ---------- 文を出す ---------- */
 const setMsg = (t, cls) => { const m = $s('shokuenMsg'); m.innerHTML = t ? (cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t)) : ''; };
 const showAsk = on => { askEl.hidden = !on; };
 const setProb = t => { $s('shokuenProb').innerHTML = t; };
 const setQ = t => { $s('shokuenQ').textContent = t || ''; };
+let sayT = 0;   // お客さんの一言を消すタイマー（statSet でも止める）
+// お客さんの列：いまのお客さん（大きい丸）と、まっている人（小さい丸）。注文がすすむと列がへる
+let gsKey = '';
+const guestRow = () => {
+  const el = $s('shokuenGs'), inRound = R && R.guests && R.view !== 'none';
+  const k = inRound ? R.i + '|' + R.guests.map(c => c.k).join(',') : '';
+  if (k === gsKey) return;
+  gsKey = k;
+  el.innerHTML = inRound ? R.guests.slice(R.i, R.i + 3).map((c, j) => '<img class="shokuenG' + (j ? '' : ' on') + '" src="' + PHOTO[c.k] + '" alt="">').join('') : '';
+};
 const statSet = () => {
-  if (!R) { $s('shokuenSA').textContent = ''; $s('shokuenSC').hidden = true; }
+  if (!R || R.view === 'none') { $s('shokuenSA').textContent = ''; $s('shokuenSC').hidden = true; clearTimeout(sayT); $s('shokuenSay').hidden = true; }   // 結果・せつめいのカードでは、お客さんの一言を出さない
   else {
     $s('shokuenSA').textContent = '注文' + Math.min(R.i + 1, R.rounds.length) + '/' + R.rounds.length;
     const c = $s('shokuenSC'); c.hidden = R.combo < 2; c.textContent = R.combo + 'れんぞく';
   }
+  guestRow();
   $s('shokuenXt').innerHTML = CUBE + '<span>' + st.xt + '</span>';
 };
+// お客さんの一言：ラボの台に猫がいる図（手の回・ためし）では猫のふきだし、計算の図では上の列のふきだし
+const say = (t, ms, dom) => {
+  if (!R) return;
+  if (!dom && (R.view === 'touch' || R.view === 'mix')) { bubble(t, ms); return; }
+  const el = $s('shokuenSay'); clearTimeout(sayT);
+  el.textContent = t; el.hidden = false;
+  const g0 = $s('shokuenGs').querySelector('.on');
+  if (g0 && !reducedMo()) { g0.classList.remove('pop'); void g0.offsetWidth; g0.classList.add('pop'); }
+  sayT = setTimeout(() => { el.hidden = true; }, ms || 1600);
+};
+const orderPill = () => { const gu = guest(), di = R && R.dishes ? R.dishes[R.i] : ''; return '<b>' + (gu && di ? esc(gu.n) + '<span class="shokuenDi">の' + esc(di) + '</span>' : esc(gu ? gu.n + 'の注文' : '注文')) + '</b>'; };   // 高さの低い幅320では、料理の名前はしまう   // 「ミケのおすいもの」（幅320で問いの欄がのびないよう短く）
 const lvButton = () => { $s('shokuenLv').innerHTML = '段階' + posOf(st.sel) + DOWN; };
 const bubble = (t, ms) => { if (R) { R.bub = { t, t0: performance.now(), ms: ms || 1700 }; kick(); } };
 
 /* ---------- ラボの道具の場所（毎回、画面の大きさから決める） ---------- */
 const L = {};
+// 計算スペースを開いているあいだは、図を上の6わりくらいにまとめて、下を書く所にする（紙の大きさは、書く形・答える形で変わらない）
+const memoOn = () => root.classList.contains('nmemo-open');
+// 図に要る高さ（これより小さくはしない。のこりが書く所。のこりが少ない画面では、図の上にも書ける）
+const needH = () => { if (!R) return H; if (R.view === 'calc') { const c = C(); return c && c.bar && c.jars.length > 1 ? 192 : 140; } return 170; };
+const layH = () => memoOn() && R && R.view !== 'none' ? Math.min(H, Math.max(Math.round(H * .62), needH())) : H;
 const layout = () => {
-  const r = RN(), view = R ? R.view : 'none';
+  const H = layH();
+  const r = TR(), view = R ? R.view : 'none';
   L.view = view;
   const pad = Math.max(8, Math.min(W, H) * .03);
   if (view === 'touch') {
@@ -42529,9 +42939,9 @@ const layout = () => {
     L.meter = { x: W - mw - pad, y: pad + 4, w: mw, h: H - pad * 2 - 8 };
     const lw = L.meter.x - pad * 2;
     const tool = r.t;
-    const top = tool === 'heat' ? pad + 46 : clamp(H * .26, 56, 96) + pad;
+    const top = tool === 'heat' ? pad + 46 : clamp(H * .26, H < 200 ? 48 : 56, 96) + pad;
     const bot = tool === 'heat' ? clamp(H * .22, 46, 80) : 26;
-    const bh = clamp(H - top - bot - pad - 22, 60, 190), bw = clamp(Math.min(lw * .58, bh * .95), 64, 170);
+    const bh = clamp(H - top - bot - pad - 22, H < 200 ? 34 : 60, 190), bw = clamp(Math.min(lw * .58, bh * .95), 64, 170);
     L.beaker = { x: pad + (lw - bw) / 2 + 6, y: top, w: bw, h: bh };
     const b = L.beaker;
     if (tool === 'shake') L.tool = { k: 'shake', x: Math.min(b.x + b.w * .74 - 26, L.meter.x - 60), y: Math.max(pad, top - 70), w: 52, h: 62 };
@@ -42557,14 +42967,25 @@ const layout = () => {
     const colW = (W - pad * 2 - gap * (n - 1)) / n;
     const lab = 2 * 20 + 6;
     const barH = c.bar ? 54 : 0;
-    const jh = clamp(H - top - lab - barH - pad - 6, 44, 150);
+    const jh = clamp(H - top - lab - barH - pad - 6, 30, 150);
     const jw = clamp(Math.min(colW * .8, jh * .9), 40, 120);
     L.jars = c.jars.map((j, i) => ({ j, x: pad + i * (colW + gap) + (colW - jw) / 2, y: top, w: jw, h: jh, cx: pad + i * (colW + gap) + colW / 2, colW }));
     L.ops = [];
     for (let i = 0; i + 1 < n; i++) L.ops.push({ x: pad + (i + 1) * colW + i * gap + gap / 2, y: top + jh * .5 });
     L.bar = c.bar ? { x: pad + 6, y: top + jh + lab + 10, w: W - pad * 2 - 12, h: 22 } : null;
+    // 高さの低い台（幅320・高さ460など）：器の下の2行を器の右に出して、器を高くする（器が札だけにならないように）
+    if (H < 175 && n <= 2 && !(c.bar && n > 1)) {
+      const jhS = clamp(H - top - pad - 6, 30, 150), jwS = clamp(Math.min(colW * .4, jhS * .9), 34, 70), lw = 64;
+      L.jars.forEach((J, i) => {
+        const c0 = pad + i * (colW + gap), x = c.bar ? pad + 8 : c0 + Math.max(0, (colW - jwS - 6 - lw) / 2);
+        Object.assign(J, { x, y: top, w: jwS, h: jhS, cx: x + jwS / 2, side: true, lx: x + jwS + 6, colW });
+      });
+      L.ops.forEach(o => { o.y = top + jhS * .5; });
+      if (c.bar) { const bx = L.jars[0].lx + lw + 8; L.bar = { x: bx, y: top + jhS * .38, w: W - bx - pad - 6, h: 22 }; }
+      return;
+    }
     if (c.bar && n === 1) {   // one jar: the jar on the left, the bar on the right when there is room
-      const jw1 = clamp(Math.min(W * .32, (H - top - lab - pad) * .9), 44, 120), jh1 = clamp(H - top - lab - pad - 6, 44, 150);
+      const jw1 = clamp(Math.min(W * .32, (H - top - lab - pad) * .9), 44, 120), jh1 = clamp(H - top - lab - pad - 6, 30, 150);
       L.jars[0].x = pad + 8; L.jars[0].w = jw1; L.jars[0].h = jh1; L.jars[0].cx = pad + 8 + jw1 / 2; L.jars[0].colW = jw1 + 20;
       const bx = pad + 8 + jw1 + 26;
       L.bar = { x: bx, y: top + jh1 * .38, w: W - bx - pad - 6, h: 22 };
@@ -42672,13 +43093,16 @@ const drawMeter = (m, v, band, opt) => {
   text('こさ', m.x + m.w / 2, m.y + 12, 14, COL.sub, 'center', 'middle', 900);
   rr(tx, ty, tw, th, 9); g.fillStyle = '#eef2fb'; g.fill(); g.strokeStyle = '#b9c7e8'; g.stroke();
   if (band && !opt.hide) { const y1 = Yv(band[1] / 10), y0 = Yv(band[0] / 10); g.fillStyle = COL.band; g.fillRect(tx - 6, y1 - 2, tw + 12, Math.max(6, y0 - y1 + 4)); g.strokeStyle = COL.bandL; g.lineWidth = 2; g.strokeRect(tx - 6, y1 - 2, tw + 12, Math.max(6, y0 - y1 + 4)); }
+  if (opt.goal != null && !opt.hide) { const y = Yv(opt.goal); g.fillStyle = COL.band; g.fillRect(tx - 8, y - 5, tw + 16, 10); g.fillStyle = COL.bandL; g.fillRect(tx - 8, y - 1.5, tw + 16, 3); }
   if (!opt.hide) {
     const y = Yv(v);
     const grd = g.createLinearGradient(0, ty + th, 0, ty); grd.addColorStop(0, '#6ec3ff'); grd.addColorStop(.45, '#ffd34d'); grd.addColorStop(1, '#ff6a3d');
     g.save(); rr(tx + 3, ty + 3, tw - 6, th - 6, 6); g.clip(); g.fillStyle = grd; g.fillRect(tx + 3, y, tw - 6, ty + th - y); g.restore();
     g.fillStyle = COL.ink; g.beginPath(); g.moveTo(tx - 9, y - 6); g.lineTo(tx - 1, y); g.lineTo(tx - 9, y + 6); g.closePath(); g.fill();
   } else text('？', tx + tw / 2, ty + th / 2, 22, COL.unknown);   // 管の上に（目もりの数にかからない）
-  if (opt.nums) for (let p = 0; p <= MMAX; p += 5) { const y = Yv(p); g.strokeStyle = '#8fa0c8'; g.lineWidth = 1; g.beginPath(); g.moveTo(tx + tw, y); g.lineTo(tx + tw + 3, y); g.stroke(); text(String(p), tx + tw + 4, y, 14, COL.sub, 'left', 'middle', 700); }
+  if (opt.flag != null) { const y = Yv(clamp(opt.flag, 0, MMAX)); g.fillStyle = '#ff8a2a'; g.strokeStyle = '#a84d00'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(tx + tw + 12, y - 7); g.lineTo(tx + tw + 1, y); g.lineTo(tx + tw + 12, y + 7); g.closePath(); g.fill(); g.stroke(); }
+  const stp = th / (MMAX / 5) >= 17 ? 5 : th / (MMAX / 10) >= 17 ? 10 : MMAX;   // 管が短いとき（高さの低い画面）は、10ごと・はしだけ
+  if (opt.nums) for (let p = 0; p <= MMAX; p += stp) { const y = Yv(p); g.strokeStyle = '#8fa0c8'; g.lineWidth = 1; g.beginPath(); g.moveTo(tx + tw, y); g.lineTo(tx + tw + 3, y); g.stroke(); text(String(p), tx + tw + 4, y, 14, COL.sub, 'left', 'middle', 700); }
   if (opt.read && !opt.hide) { const t = (Math.round(v * 10) / 10) + '％'; text(t, m.x + m.w / 2, m.y + 31, 14, COL.ink, 'center', 'middle', 900); }
   g.restore();
   return { Yv };
@@ -42748,9 +43172,15 @@ const drawJars = () => {
     // 下の2行：食塩水・食塩
     const cT = cellOf(j.id, 'T'), cS = cellOf(j.id, 's');
     const l1 = cT === 'no' ? '？g' : j.T + 'g', l2 = '食塩' + (cS === 'no' ? '？g' : j.s + 'g');
-    const fs = J.colW < 84 ? 14 : 16;
-    text(l1, J.cx, J.y + J.h + 12, fs, cT === 'no' ? COL.unknown : cT === 'new' ? COL.ok : COL.ink);
-    text(l2, J.cx, J.y + J.h + 12 + fs + 6, fs, cS === 'no' ? COL.unknown : cS === 'new' ? COL.ok : COL.sub);
+    const fs = J.side ? 15 : J.colW < 84 ? 14 : 16;
+    if (J.side) {   // 器の右に2行
+      const y1 = J.y + J.h * .5 - fs * .6;
+      text(l1, J.lx, y1, fs, cT === 'no' ? COL.unknown : cT === 'new' ? COL.ok : COL.ink, 'left');
+      text(l2, J.lx, y1 + fs + 6, fs, cS === 'no' ? COL.unknown : cS === 'new' ? COL.ok : COL.sub, 'left');
+    } else {
+      text(l1, J.cx, J.y + J.h + 12, fs, cT === 'no' ? COL.unknown : cT === 'new' ? COL.ok : COL.ink);
+      text(l2, J.cx, J.y + J.h + 12 + fs + 6, fs, cS === 'no' ? COL.unknown : cS === 'new' ? COL.ok : COL.sub);
+    }
   });
   // 矢印・＋
   const op = c.op;
@@ -42802,7 +43232,7 @@ const frame = now => {
   let busy = false;
   if (R && R.view !== 'none') {
     layout();
-    const r = RN();
+    const r = TR();
     if (R.view === 'touch') {
       const nw = SH.nowOf(r, R.x);
       // メーターの動き（ばねのように追いかける）
@@ -42813,7 +43243,7 @@ const frame = now => {
       // 量の札
       const showNum = R.S.id !== 1;
       if (r.t === 'heat') { text('食塩' + nw.s + 'g', b.x + b.w / 2, b.y - 28, 16, COL.ink); text('食塩水' + nw.T + 'g', b.x + b.w / 2, b.y - 10, 15, COL.sub); }
-      else { text('食塩' + nw.s + 'g', b.x + b.w / 2, b.y + b.h + 12, 16, COL.ink); if (showNum) text('食塩水' + nw.T + 'g', b.x + b.w / 2, b.y + b.h + 31, 15, COL.sub); }
+      else { text('食塩' + nw.s + 'g', b.x + b.w / 2, b.y + b.h + 12, 16, COL.ink); if (b.y + b.h + 40 > H) { /* 低い台：2行目は問いの欄にある数なのでしまう */ } else if (showNum) text('食塩水' + nw.T + 'g', b.x + b.w / 2, b.y + b.h + 31, 15, COL.sub); else if (r.pred) text('水' + r.w0 + 'g', b.x + b.w / 2, b.y + b.h + 31, 15, COL.sub); }
       const tl = L.tool;
       if (r.t === 'shake') { const a = R.acting && !reducedMo() ? Math.sin(now / 45) * .35 + 2.6 : 2.9; drawShaker(tl, R.acting ? a : 2.9, R.acting); }
       else if (r.t === 'pour') { drawPitcher(tl, R.acting ? .75 : .1); if (R.acting) { g.save(); g.strokeStyle = COL.water2; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(tl.x + 6, tl.y + tl.h * .5); g.quadraticCurveTo(tl.x - 6, tl.y + tl.h, b.x + b.w * .62, bi.top); g.stroke(); g.restore(); busy = true; } }
@@ -42821,8 +43251,8 @@ const frame = now => {
         drawBurner(tl, R.acting);
         if (R.acting) { busy = true; if (!reducedMo() && Math.random() < .5) fx.push({ k: 'steam', x: b.x + b.w * (.3 + Math.random() * .4), y: bi.top - 4, t0: now }); if (!reducedMo() && Math.random() < .5) fx.push({ k: 'bub', x: bi.ix + 6 + Math.random() * (bi.iw - 12), y: bi.ib - 4, top: bi.top, t0: now }); }
       }
-      drawMeter(L.meter, R.mv, r.band || null, { nums: R.S.id !== 1, read: R.S.id >= 3, hide: R.mhide });
-      drawCat(L.cat, R.S.cat, R.bub && now - R.bub.t0 < R.bub.ms ? R.bub.t : '');
+      drawMeter(L.meter, R.mv, r.band || null, { nums: R.S.id !== 1, read: R.S.id >= 3, hide: R.mhide, goal: R.goalP, flag: R.flag });
+      drawCat(L.cat, guest() ? guest().k : R.S.cat, R.bub && now - R.bub.t0 < R.bub.ms ? R.bub.t : '');
       if (R.bub && now - R.bub.t0 < R.bub.ms) busy = true;
     } else if (R.view === 'mix') {
       const sa0 = r.A.p * r.A.T / 100, sb0 = r.B.p * r.B.T / 100;
@@ -42844,11 +43274,19 @@ const frame = now => {
         if (tilt) { g.save(); g.strokeStyle = COL.water2; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); const sx = k === 'A' ? J.x + J.w : J.x, sy = J.y + 6; g.moveTo(sx, sy); g.quadraticCurveTo(sx + (k === 'A' ? 16 : -16), sy + 10, L.beaker.x + L.beaker.w * (k === 'A' ? .35 : .65), bi.top); g.stroke(); g.restore(); busy = true; }
       });
       text('まぜた食塩水' + T + 'g', L.beaker.x + L.beaker.w / 2, L.beaker.y + L.beaker.h + 12, 15, COL.ink);
-      drawMeter(L.meter, R.mv, r.band || null, { nums: true, read: true, hide: false });
-      drawCat(L.cat, R.S.cat, R.bub && now - R.bub.t0 < R.bub.ms ? R.bub.t : '');
+      drawMeter(L.meter, R.mv, r.band || null, { nums: true, read: true, hide: false, flag: R.flag });
+      drawCat(L.cat, guest() ? guest().k : R.S.cat, R.bub && now - R.bub.t0 < R.bub.ms ? R.bub.t : '');
       if (R.bub && now - R.bub.t0 < R.bub.ms) busy = true;
     } else if (R.view === 'calc') {
       drawJars();
+      // わかったこと：図の数にならない答え（「100gに食塩12g」など）も、つぎの問いのあいだ見えるように残す
+      if (R.notes && R.notes.length && !(L.jars && L.jars[0] && L.jars[0].side)) {
+        const n1 = L.jars && L.jars.length === 1 && L.bar && L.bar.x > W * .3;
+        const x = n1 ? L.bar.x : 12, y0 = n1 ? L.bar.y + L.bar.h + 46 : layH() - 12 - R.notes.length * 20;
+        const y = Math.min(y0, layH() - 14 - R.notes.length * 20);
+        text('わかったこと', x, y, 14, COL.sub, 'left');
+        R.notes.forEach((t, i) => text(t, x, y + 20 + i * 20, 16, COL.ok, 'left', 'middle', 800));
+      }
     }
     // 指のお手本（はじめての段階の、手の回）
     if (R.demo && (R.view === 'touch' || R.view === 'mix') && R.phase === 'touch') {
@@ -42862,6 +43300,12 @@ const frame = now => {
         busy = true;
       }
     }
+  }
+  // 計算スペースを開いているとき：図の下に、書く所の線
+  if (R && R.view !== 'none' && memoOn() && H - layH() >= 44) {
+    const y = layH() + 2;
+    g.save(); g.setLineDash([6, 6]); g.strokeStyle = 'rgba(29,60,180,.35)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(10, y); g.lineTo(W - 10, y); g.stroke(); g.restore();
+    text('ここに書けるよ', 12, y + 14, 14, 'rgba(29,60,180,.55)', 'left', 'middle', 700);
   }
   // 演出
   fx = fx.filter(f => now - f.t0 < (f.d || 900));
@@ -42903,8 +43347,14 @@ const gainXt = (x, y) => {
 /* ---------- 段階と回 ---------- */
 const newStage = id => {
   const S = stageOf(id);
-  const rounds = S.rounds.map((b, i) => SH.roundOf(S, i, Math.random()));
-  R = { S, rounds, i: 0, r: null, view: 'none', phase: 'intro', miss: 0, hintN: 0, combo: 0, maxC: 0, xtGot: 0, known: new Set(), dots: dotsFor(140), dotsAB: { A: dotsFor(60), B: dotsFor(61) }, k: 2, mv: 0, mvV: 0, x: 0, xa: 0, xb: 0, cap: 100, bub: null, demo: false };
+  const rounds = S.rounds.map((b, i) => SH.roundOf(S, i, rnd()));
+  // お客さんと料理：ひらいている中から、となりが同じにならないように
+  const gs = guestsOpen(), ds = DISHES.filter(d => st.cust >= d.at), guests = [], dishes = [];
+  rounds.forEach((r, i) => {
+    let c = pickR(gs); for (let t = 0; t < 6 && guests[i - 1] === c; t++) c = pickR(gs); guests.push(c);
+    let d = pickR(ds); for (let t = 0; t < 6 && dishes[i - 1] && dishes[i - 1] === d.n; t++) d = pickR(ds); dishes.push(d.n);
+  });
+  R = { S, rounds, guests, dishes, i: 0, r: null, view: 'none', phase: 'intro', miss: 0, hintN: 0, combo: 0, maxC: 0, xtGot: 0, known: new Set(), dots: dotsFor(140), dotsAB: { A: dotsFor(60), B: dotsFor(61) }, k: 2, mv: 0, mvV: 0, x: 0, xa: 0, xb: 0, cap: 100, bub: null, demo: false };
 };
 const maxSalt = r => {
   if (r.t === 'shake') return r.s0 + SH.capOf(r);
@@ -42912,51 +43362,72 @@ const maxSalt = r => {
   if (r.t === 'mixall' || r.t === 'mixb') return r.A.p * r.A.T / 100 + r.B.p * r.B.T / 100;
   const c = SH.stepsOf(r); return c ? Math.max(...c.jars.map(j => j.s)) : 10;
 };
+// 手の回の器の大きさ・つぶの数・メーターのはじめ（ためしの回にも使う。v はためす量）
+const prepTouch = (r, v) => {
+  const hit = (r.band || r.goal || r.pred || r.t === 'mixall') ? SH.hitsOf(r)[0] || 0 : 0, x = Math.max(v || 0, hit);
+  if (r.t === 'shake') R.cap = r.w0 + r.s0 + Math.max(SH.capOf(r), x);
+  else if (r.t === 'pour') R.cap = v != null || r.pred ? (r.w0 + r.s0 + x) * 1.12 : r.w0 + r.s0 + hit * 2;
+  else if (r.t === 'heat') R.cap = (r.w0 + r.s0) * 1.12;
+  else if (r.t === 'mixb') R.cap = (r.A.T + r.B.T) * 1.05;
+  else R.cap = (r.A.T + r.B.T) * 1.12;
+  const ms = r.t === 'shake' ? r.s0 + Math.max(SH.capOf(r), x) : maxSalt(r);
+  R.k = clamp(Math.floor(64 / Math.max(1, ms) * 10) / 10, .4, 4);
+  R.x = 0; R.xa = 0; R.xb = 0; R.over = false; R.capMsg = false;
+  const nw = r.t === 'mixall' ? { s: 0, T: 0 } : r.t === 'mixb' ? { s: r.A.p * r.A.T / 100, T: r.A.T } : SH.nowOf(r, 0);
+  R.mv = SH.pctOf(nw.s, nw.T); R.mvV = 0;
+};
+const VERB = { shake: 'ふって', pour: '注いで', heat: '熱して' };
 const startRound = () => {
   const r = R.rounds[R.i];
-  R.r = r; R.x = 0; R.xa = 0; R.xb = 0; R.over = false; R.hint = 0; R.ok = false; R.known = new Set(); R.si = 0; R.inp = ''; R.wrong = 0; R.bub = null; R.acting = null;
+  R.r = r; R.tr = null; R.flag = null; R.goalP = r.pred ? SH.predGoal(r) : null; R.testV = null; R.testHow = null;
+  R.x = 0; R.xa = 0; R.xb = 0; R.over = false; R.hint = 0; R.ok = false; R.known = new Set(); R.si = 0; R.inp = ''; R.wrong = 0; R.bub = null; R.acting = null; R.good = false; R.cele = false; R.notes = [];
   R.C = SH.stepsOf(r);
   R.k = clamp(Math.floor(64 / Math.max(1, maxSalt(r)) * 10) / 10, .4, 4);   // 食塩1g のつぶの数（つぶは多くて64こくらい）
+  clearTimeout(sayT); $s('shokuenSay').hidden = true;
+  if (memo) memo.clear();   // 計算スペースは、お客さん（回）ごとに白にもどす（一歩ずつの問いのあいだは残す）
   $s('shokuenPanel').hidden = true;
   showAsk(true);
   if (r.t === 'calc') { R.view = 'calc'; R.phase = 'ask'; R.mhide = false; startSteps(); }
-  else {
+  else if (r.pred) {   // 予想の回：先に数で答える（段階1は、ビーカーとメーターを見ながら。ほかは器の図で一歩ずつ）
+    prepTouch(r); R.view = R.C.view === 'touch' ? 'touch' : 'calc'; R.phase = 'ask'; R.mhide = false; R.demo = false;
+    startSteps();
+  } else {
     R.view = (r.t === 'mixall' || r.t === 'mixb') ? 'mix' : 'touch';
     R.phase = 'touch';
-    const hit = SH.hitsOf(r)[0];
-    if (r.t === 'shake') R.cap = r.w0 + r.s0 + SH.capOf(r);
-    else if (r.t === 'pour') R.cap = r.w0 + r.s0 + hit * 2;
-    else if (r.t === 'heat') R.cap = (r.w0 + r.s0) * 1.12;
-    else R.cap = (r.A.T + r.B.T) * 1.12;
-    if (r.t === 'mixb') R.cap = (r.A.T + r.B.T) * 1.05;
-    const nw = r.t === 'mixall' ? { s: 0, T: 0 } : r.t === 'mixb' ? { s: r.A.p * r.A.T / 100, T: r.A.T } : SH.nowOf(r, 0);
-    R.mv = SH.pctOf(nw.s, nw.T); R.mvV = 0;
+    prepTouch(r);
     R.mhide = !!(r.goal);   // 段階2のはじめ：こさは計算してから見せる
     R.demo = !!(r.demo && !st.dm[R.S.id]);
-    setProb('<b>めあて</b>' + esc(R.S.goal));
+    setProb(orderPill());
     setQ(r.q); setMsg(R.demo ? '光っている所を、指で長おししてみよう' : '');
     $s('shokuenAns').hidden = true;
-    bubble(pick(CAT.thin), 1400);
+    if (!R.demo) bubble(pick(['おねがい！', 'ください！', 'たのしみ〜！']), 1400);   // 指のお手本の回は、お手本の字とかさならないように出さない
   }
   statSet(); setDock(); resize(); kick();
 };
 const startSteps = () => {
-  const c = R.C; R.si = 0; R.inp = ''; R.wrong = 0; R.hint = 0;
-  setProb('<b>問題</b>' + esc(c.text) + '。');
+  const c = R.C; R.si = 0; R.inp = ''; R.wrong = 0; R.hint = 0; R.askView = R.view;
+  setProb(orderPill() + esc(c.text) + '。');
   showStep();
 };
 const showStep = () => {
   R.phase = 'ask';
   const q = step(); if (!q) return;
-  setQ(q.q); R.inp = ''; R.wrong = 0; R.hint = 0;
-  setMsg(R.C.steps.length > 1 ? '一歩ずつ考えよう（' + (R.si + 1) + '/' + R.C.steps.length + '）' : 'ヒントは3つまで使えるよ');
+  setQ(q.q); R.inp = ''; R.wrong = 0; R.hint = 0; R.good = false;
+  const n = R.C.steps.length;
+  layout();
+  const sideNote = R.notes && R.notes.length && L.jars && L.jars[0] && L.jars[0].side;   // 低い台：わかったことは、図ではなく下の行に
+  setMsg(sideNote ? 'わかったこと：' + R.notes.join('、') : q.test && q.test.amt ? (n > 1 ? '最後は、答えた量で' : '答えたら、その量で') + VERB[R.r.t] + 'みるよ' : n > 1 ? '一歩ずつ考えよう（' + (R.si + 1) + '/' + n + '）' : 'ヒントは3つまで使えるよ');
   ansLine(); setDock(); kick();
 };
+// 答えの行：計算の部分のあいだは、ずっと出しておく（行が出たり消えたりして、図の高さが変わらないように）
 const ansLine = () => {
-  const q = step(), a = $s('shokuenAns');
-  if (!q) { a.hidden = true; return; }
+  const q = curQ(), a = $s('shokuenAns'), t = $s('shokuenAnsT');
+  if (!R || !q || R.phase === 'touch' || R.phase === 'okT' || R.phase === 'intro' || R.phase === 'end') { a.hidden = true; syncMemo(); return; }
   a.hidden = false;
-  a.innerHTML = '答え［<span class="shokuenKv">' + esc(R.inp || '　') + '</span>］' + esc(q.unit) + '<button class="shokuenKc" data-a="kpClr"' + (R.inp ? '' : ' disabled') + '>けす</button>';
+  const live = R.phase === 'ask';
+  t.innerHTML = '答え［<span class="shokuenKv' + (R.good ? ' ok' : '') + '">' + esc(R.inp || '　') + '</span>］' + esc(q.unit) +
+    (live ? '<button class="shokuenKc" data-a="kpClr"' + (R.inp ? '' : ' disabled') + '>けす</button>' : '');
+  syncMemo();
 };
 
 /* ---------- 手の回：長おしでふる・注ぐ・熱する ---------- */
@@ -43043,9 +43514,8 @@ const success = () => {
   if (r.goal) R.mhide = false;
   const say = r.say ? r.say : r.t === 'pour' ? '食塩はそのまま。食塩水がふえて、うすくなった' : r.t === 'heat' ? '食塩はそのまま。食塩水がへって、こくなった' : r.t === 'mixall' ? 'まざったこさは、AとBのあいだになった' : r.t === 'mixb' ? 'Bを注ぐほど、Bのこさに近づくね' : r.goal ? '食塩を10g入れたよ。こさは何％かな？' : r.s0 ? '塩を入れると、食塩水ぜんたいもふえるよ' : 'ぴったりのこさ！';
   setMsg(say, 'ok');
-  if (R.C) { later(() => { fx = fx.filter(f => f.k !== 'stamp' && f.k !== 'ring'); R.view = 'calc'; R.phase = 'ask'; startSteps(); statSet(); kick(); }, reducedMo() ? 250 : 900); }
-  else { R.phase = 'done'; }
-  setDock(); statSet(); kick();
+  if (R.C) { later(() => { fx = fx.filter(f => f.k !== 'stamp' && f.k !== 'ring'); R.view = 'calc'; R.phase = 'ask'; startSteps(); statSet(); kick(); }, reducedMo() ? 250 : 900); setDock(); statSet(); kick(); }
+  else { R.cele = true; roundDone(); }
 };
 const comboFx = () => {
   const w = comboWord(R.combo);
@@ -43066,43 +43536,63 @@ const resetRound = () => {
 /* ---------- 問い：数を入れる ---------- */
 const kpDigit = d => { if (!step()) return; if (R.inp.length >= 4) { sfx('bad'); return; } R.inp = (R.inp === '0' ? '' : R.inp) + d; sfx('tick'); ansLine(); setDock(); };
 const kpClear = () => { if (!step() || !R.inp) return; R.inp = ''; sfx('click'); ansLine(); setDock(); };
+const lastStep = () => R.si + 1 >= R.C.steps.length;
+// 正しく答えた（一歩ずつの途中・最後）。first：その問いではじめての答え
+const addNote = q => { if (q.note && !R.notes.includes(q.note)) R.notes.push(q.note); };
+const goodStep = q => {
+  for (const f of q.fill.concat(q.show || [])) R.known.add(f);
+  addNote(q);
+  R.good = true;
+  if (R.wrong === 0) { R.combo++; R.maxC = Math.max(R.maxC, R.combo); const J = L.jars && L.jars[L.jars.length - 1]; gainXt(J ? J.cx : W / 2, J ? J.y + J.h / 2 : H / 2); R.xtGot++; }
+  sfx('ok', R.combo); comboFx();
+  statSet();
+};
+const nextStep = () => { R.si++; R.phase = 'wait'; ansLine(); setDock(); later(showStep, reducedMo() ? 200 : 650); };
 const answer = () => {
   const q = step(); if (!q || !R.inp) return;
   const v = parseInt(R.inp, 10);
+  if (q.test && q.test.amt) { runTest(v, q, 'amt'); return; }   // 予想：当たっても外れても、その量でためす
   if (v === q.a) {
-    for (const f of q.fill.concat(q.show || [])) R.known.add(f);
-    if (R.wrong === 0) { R.combo++; R.maxC = Math.max(R.maxC, R.combo); const J = L.jars && L.jars[L.jars.length - 1]; gainXt(J ? J.cx : W / 2, J ? J.y + J.h / 2 : H / 2); R.xtGot++; }
-    sfx('ok', R.combo); comboFx();
+    const first = R.wrong === 0;
+    goodStep(q);
+    if (q.test && q.test.pct) {   // 計算の回の最後（こさ）：メーターで確かめる。ぴったり止まったら、お祝い
+      setMsg('せいかい！' + q.a + q.unit + '。メーターも見よう', 'ok');
+      R.phase = 'test'; R.firstTry = first; ansLine(); setDock(); kick();
+      later(() => runTest(v, q, 'pct'), reducedMo() ? 100 : 380);
+      return;
+    }
     stamp(pick(CAT.calc), { px: 24, y: H * .3, d: 800 });
     if (!reducedMo()) { const J = L.jars && L.jars[L.jars.length - 1]; if (J) fx.push({ k: 'ring', x: J.cx, y: J.y + J.h * .6, t0: performance.now(), d: 600 }); }
-    const last = R.si + 1 >= R.C.steps.length;
-    setMsg('せいかい！' + q.a + q.unit + (last ? '' : '。つぎへ'), 'ok');
-    statSet();
-    if (last) roundDone();
-    else { R.si++; later(showStep, reducedMo() ? 200 : 650); R.phase = 'wait'; ansLine2(); setDock(); }
+    setMsg('せいかい！' + q.a + q.unit + (lastStep() ? '' : '。つぎへ'), 'ok');
+    if (lastStep()) roundDone(); else nextStep();
     kick();
     return;
   }
-  // まちがい：理由のカード→もう一度（3回で答えを見せて先へ）
+  wrongStep(q, v);
+};
+// まちがい：理由のカード→もう一度（3回で答えを見せて先へ）。why0：ためしで見せた、どちらにずれたか
+const wrongStep = (q, v, why0) => {
   R.miss++; R.wrong++; R.combo = 0; statSet();
-  sfx('bad');
+  if (!why0) sfx('bad');
   const why = q.traps[v];
   R.inp = '';
   if (R.wrong >= 3) {
     for (const f of q.fill.concat(q.show || [])) R.known.add(f);
+    addNote(q);
     setMsg('答えは' + q.a + q.unit + '。' + q.hints[2].replace('を計算しよう', EQ + q.a), 'hint');
-    const last = R.si + 1 >= R.C.steps.length;
-    if (last) roundDone(); else { R.si++; R.phase = 'wait'; ansLine2(); later(showStep, 1800); }
-    setDock(); kick();
+    if (q.test && q.test.amt) { R.inp = String(q.a); R.good = true; R.phase = 'wait'; ansLine(); setDock(); later(() => runTest(q.a, q, 'show'), 1500); return; }
+    R.inp = String(q.a); R.good = true;
+    if (lastStep()) roundDone(); else { R.si++; R.phase = 'wait'; ansLine(); setDock(); later(showStep, 1800); }
+    kick();
     return;
   }
-  if (why) setMsg(why, 'no');
-  else if (R.wrong === 2 && R.hint < 2) { R.hint = Math.max(R.hint, 1); R.hintN++; setMsg('ちがうよ。ヒント：' + q.hints[R.hint - 1], 'no'); }
-  else setMsg('ちがうよ。' + pick(['もう一度考えよう', 'ヒントも使えるよ']), 'no');
+  const pre = why0 ? why0 + '。' : 'ちがうよ。';
+  if (why) setMsg((why0 ? pre : '') + why, 'no');
+  else if (R.wrong === 2 && R.hint < 2) { R.hint = Math.max(R.hint, 1); R.hintN++; setMsg(pre + 'ヒント：' + q.hints[R.hint - 1], 'no'); }
+  else setMsg(pre + pick(['もう一度考えよう', 'ヒントも使えるよ']), 'no');
   ansLine(); setDock();
   const a = $s('shokuenAns'); a.classList.remove('shake'); if (!reducedMo()) { void a.offsetWidth; a.classList.add('shake'); }
 };
-const ansLine2 = () => { $s('shokuenAns').hidden = true; };
 const useHint = () => {
   const q = step(), r = RN();
   if (R.phase === 'touch') {
@@ -43113,9 +43603,86 @@ const useHint = () => {
   R.hint++; R.hintN++;
   setMsg('ヒント' + R.hint + '：' + q.hints[R.hint - 1], 'hint'); sfx('pop'); setDock();
 };
+
+/* ---------- ためす：予想した量で注ぐ・ふる・熱する（how 'amt'）、こさの答えをメーターで確かめる（'pct'）、3回まちがえたあとに正しい量で見せる（'show'） ----------
+   演出は1秒くらい（動きをへらす設定ではすぐ）。待たせない：はずれたら1秒ちょっとで、答える画面にもどる */
+const runTest = (v, q, how) => {
+  const r = RN();
+  const tr = how === 'pct' ? q.test.sim.r : r;
+  if (how !== 'pct' && tr.t === 'heat' && v >= tr.w0) {   // 水より多くはじょうはつできない（ためさずに、まちがいにする）
+    R.phase = 'ask'; wrongStep(q, v, '水は' + tr.w0 + 'gしかないよ'); return;
+  }
+  R.phase = 'test'; R.tr = tr; R.testV = v; R.testHow = how;
+  R.view = tr.t === 'mixall' ? 'mix' : 'touch';
+  prepTouch(tr, how === 'pct' ? q.test.sim.x : v);
+  R.mhide = false; R.demo = false;
+  R.flag = how === 'pct' ? v : null; R.goalP = how === 'pct' ? null : SH.predGoal(r);
+  const D = reducedMo() ? 0 : 1000, t0 = performance.now();
+  const tx = how === 'pct' ? (tr.t === 'mixall' ? 0 : q.test.sim.x) : v;
+  let lastS = 0;
+  const tick = () => {
+    if (!R || R.phase !== 'test' || R.tr !== tr) return;
+    const now = performance.now(), u = D ? Math.min(1, (now - t0) / D) : 1;
+    if (tr.t === 'mixall') { R.xa = Math.round(tr.A.T * Math.min(1, u * 2)); R.xb = Math.round(tr.B.T * Math.max(0, u * 2 - 1)); R.acting = u >= 1 ? null : u < .5 ? 'A' : 'B'; }
+    else { R.x = u >= 1 ? tx : Math.round(tx * u); R.acting = u >= 1 ? null : tr.t; }
+    if (u < 1 && now - lastS > 110) { lastS = now; sfx(tr.t === 'mixall' ? 'pour' : tr.t); if (tr.t === 'shake' && L.beaker && L.tool && !reducedMo()) fx.push({ k: 'grain', x: L.tool.x + L.tool.w * (.3 + Math.random() * .4), y: L.tool.y + L.tool.h * .8, vy: .3, to: L.beaker.y + L.beaker.h * .6, t0: now, d: 600 }); }
+    kick();
+    if (u < 1) later(tick, 40); else later(resolveTest, reducedMo() ? 150 : 420);
+  };
+  setDock(); ansLine(); tick();
+};
+const resolveTest = () => {
+  const q = curQ(), r = RN(), tr = R.tr, v = R.testV, how = R.testHow;
+  if (!q || !tr) return;
+  R.acting = null;
+  if (how === 'pct') { setMsg('メーターも' + v + '％。ぴったり！', 'ok'); cele(R.firstTry ? 'big' : 'mid'); roundDone(); return; }
+  if (how === 'show' || v === q.a) {
+    if (how !== 'show') goodStep(q);
+    cele(how === 'show' ? 'mid' : R.wrong === 0 ? 'big' : 'mid');
+    setMsg(how === 'show' ? 'これで、ぴったり' : '予想どおり！' + q.a + q.unit + 'でぴったり', 'ok');
+    roundDone();
+    return;
+  }
+  // はずれ：メーターがどちらにずれたか（ねらいより こい／うすい）を見せて、もう一度
+  const n = SH.nowOf(tr, R.x), pr = r.pred;
+  const hi = pr.ref ? n.s * pr.ref.w > pr.ref.s * (n.T - n.s) : n.s * 100 > pr.p * n.T;
+  R.shk = { t0: performance.now() };
+  if (hi) { bubble(pick(CAT.salty), 1500); sfx('salty'); stamp(r.t === 'shake' ? 'しょっぱ〜！' : 'こすぎ〜！', { bg: '#ffe1db', line: '#e0573a', col: '#b3260f', px: 26, d: 900 }); }
+  else { bubble(pick(CAT.watery), 1500); sfx('watery'); stamp('うすすぎ〜！', { bg: '#dcefff', line: '#4a8fd6', col: '#1d4f9a', px: 26, d: 900 }); }
+  R.phase = 'wait'; setDock();
+  wrongStep(q, v, hi ? 'こすぎた' : 'うすすぎた');
+  if (R.wrong < 3) later(backToAsk, reducedMo() ? 500 : 1200);
+};
+const backToAsk = () => {
+  const r = RN();
+  R.tr = null; R.flag = null; R.goalP = r.pred ? SH.predGoal(r) : null; R.acting = null;
+  R.view = R.askView || 'calc'; R.phase = 'ask';
+  if (R.view === 'touch') prepTouch(r);
+  ansLine(); setDock(); kick();
+};
+// お祝い：big（予想・こさがはじめての答えでぴったり＝いちばん大きい）／mid（ぴったり）
+const cele = lvl => {
+  const b = L.beaker || { x: W / 2, y: H / 2, w: 0, h: 0 }, cx = b.x + b.w / 2, cy = b.y + b.h * .45;
+  R.hop = { t0: performance.now() }; R.cele = true;
+  if (!reducedMo()) fx.push({ k: 'ring', x: cx, y: cy, t0: performance.now(), d: 800 });
+  if (lvl === 'big') {
+    stamp('大当たり！', { px: 34, x: W * .42, y: Math.min(H * .38, cy), d: 1700 });
+    confetti(90); sfx('jackpot');
+    bubble(pick(CAT.big), 1900);
+    gainXt(cx, cy); R.xtGot++; later(() => { gainXt(cx, cy); R.xtGot++; }, 160);   // おかわりの分（売り上げ＝結晶が2つふえる）
+  } else {
+    stamp('ぴったり！', { x: cx, y: cy }); sfx('ok', R.combo); bubble(pick(CAT.yum), 1500);
+  }
+};
+// 回のおわり：お客さんに出す（お客さんの数がふえる。ランクが上がったら知らせる）
 const roundDone = () => {
-  R.phase = 'done'; $s('shokuenAns').hidden = true;
-  setDock(); kick();
+  R.phase = 'done';
+  const r0 = rankOf(st.cust), g0 = guestsOpen().length;
+  st.cust = Math.min(999999, st.cust + 1); saveSt();
+  if (!R.cele) say(pick(CAT.thanks), 1500);
+  const r1 = rankOf(st.cust), g1 = guestsOpen().length;
+  if (r1 !== r0) later(() => { stamp('お店が「' + r1 + '」に！', { px: 22, y: H * .22, d: 1500, bg: '#e8f6ff', line: '#3b8fd9', col: '#134a85' }); sfx('combo'); if (g1 > g0) say(GUESTS[g1 - 1].n + 'が来るようになった！', 1800, true); }, reducedMo() ? 0 : 900);
+  ansLine(); setDock(); statSet(); kick();
 };
 const nextRound = () => {
   if (R.i + 1 >= R.rounds.length) { endStage(); return; }
@@ -43138,20 +43705,19 @@ const showIntro = () => {
 };
 const endStage = () => {
   const S = R.S, star = R.miss === 0 && R.hintN === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !starOf(S.id);
-  const t0 = titleOf(st.xt);
   if (!starOf(S.id) || star > starOf(S.id)) st.star[S.id] = star;
   st.n++; st.cb = Math.max(st.cb, R.maxC); saveSt();
   R.phase = 'end'; R.view = 'none';
   showAsk(false);
-  const t1 = titleOf(st.xt), next = SIDS[SIDS.indexOf(S.id) + 1];
+  const rk = rankOf(st.cust), nr = nextRank(st.cust), next = SIDS[SIDS.indexOf(S.id) + 1];
   const p = $s('shokuenPanel');
   p.innerHTML = '<div class="shokuenCard shokuenRes"><h3>クリア！</h3>' +
     '<div class="shokuenTop">' + stars(star) + '</div>' +
     (first ? '<div class="shokuenNew">はじめてのクリア！</div>' : '') +
-    '<div class="shokuenRow"><span>まちがい' + R.miss + '</span><span>ヒント' + R.hintN + '</span><span>さいだい' + R.maxC + 'れんぞく</span><span>結晶' + PLUS + R.xtGot + '</span></div>' +
+    '<div class="shokuenRow"><span>まちがい' + R.miss + '</span><span>ヒント' + R.hintN + '</span><span>さいだい' + R.maxC + 'れんぞく</span><span>売り上げ' + PLUS + R.xtGot + '</span></div>' +
     (star < 3 && R.miss === 0 ? '<div class="shokuenNote">ヒントなしでできたら★3</div>' : '') +
     '<div class="shokuenMemo"><b>' + esc(S.memo[0]) + '</b><span>' + esc(S.memo[1]) + '</span></div>' +
-    '<div class="shokuenTtl"><b>' + esc(t1 !== t0 ? '称号アップ！「' + t1 + '」' : '称号「' + t1 + '」' + (next && first ? '' : '　' + pick(JOKE_RES[star]))) + '</b></div>' +
+    '<div class="shokuenTtl"><b>' + esc('お店「' + rk + '」') + '　<i class="shokuenNw">' + esc('お客さん' + st.cust + '人') + '</i></b>' + (next && first ? '' : '<span>' + esc(nr ? 'つぎの「' + nr[1] + '」まで、あと' + (nr[0] - st.cust) + '人' : pick(JOKE_RES[star])) + '</span>') + '</div>' +
     (next && first ? '<div class="shokuenOpen">段階' + posOf(next) + 'がひらいた！</div>' : '') + '</div>';
   p.hidden = false; setDock('result');
   confetti(star === 3 ? 90 : 50); sfx('party');
@@ -43169,6 +43735,9 @@ const btn = (a, cls, label, dis) => '<button class="shokuenB ' + cls + '" data-a
 const TOOL_LABEL = { shake: '塩をふる', pour: '水を注ぐ', heat: '熱する', mixb: 'Bを注ぐ' };
 const setDock = mode => {
   const d = $s('shokuenDock');
+  if (!R || R.phase !== 'done') { d.style.minHeight = ''; d.classList.remove('shokuenKeepH'); }
+  $s('shokuenPh').className = 'p-' + (R ? R.phase : 'none');   // 計算スペースが、休む・休まないを見る
+  syncMemo();
   if (mode === 'intro') { d.innerHTML = btn('sheet', 'ghost', '段階をえらぶ') + btn('start', 'go', 'はじめる'); return; }
   if (mode === 'result') {
     const next = SIDS[SIDS.indexOf(R.S.id) + 1];
@@ -43183,14 +43752,24 @@ const setDock = mode => {
     else d.innerHTML = hb + btn('hold:' + r.t, 'tool', TOOL_LABEL[r.t]) + btn('reset', R.over ? 'go sm' : 'ghost sm', 'やりなおす', R.x === 0);
     return;
   }
-  if (R.phase === 'okT' || R.phase === 'wait') { d.innerHTML = ''; return; }
-  if (R.phase === 'ask') {
-    const q = step(), hint = btn('hint', 'ghost kpH', 'ヒント', !q || R.hint >= 3);
-    d.innerHTML = '<div class="shokuenKp">' + hint + [1, 2, 3, 4, 5].map(n => btn('kp' + n, 'ghost kpN', n)).join('') +
-      btn('kpOk', 'go kpOk', 'こたえる', !R.inp) + [6, 7, 8, 9, 0].map(n => btn('kp' + n, 'ghost kpN', n)).join('') + '</div>';
+  if (R.phase === 'okT') { d.innerHTML = ''; return; }
+  // 数を入れる部分：つぎの問いを待つあいだ・ためしのあいだも、キーを（押せない形で）出したままにする。下の高さが変わって図がゆれないように
+  if (R.phase === 'ask' || R.phase === 'wait' || R.phase === 'test') {
+    const live = R.phase === 'ask', q = step(), hint = btn('hint', 'ghost kpH', 'ヒント', !live || !q || R.hint >= 3);
+    const kb = n => btn('kp' + n, 'ghost kpN', n, !live);
+    d.innerHTML = '<div class="shokuenKp">' + hint + [1, 2, 3, 4, 5].map(kb).join('') +
+      btn('kpOk', 'go kpOk', 'こたえる', !live || !R.inp) + [6, 7, 8, 9, 0].map(kb).join('') + '</div>';
+    d.style.minHeight = '';
     return;
   }
-  if (R.phase === 'done') { d.innerHTML = btn('nextR', 'go', R.i + 1 >= R.rounds.length ? 'けっかを見る' : 'つぎの注文へ'); return; }
+  if (R.phase === 'done') {
+    // 数を入れた回は、キーの高さのまま「つぎの注文へ」を出す（お祝いのあいだに図の大きさが変わらないように）
+    const h = R.C && d.querySelector('.shokuenKp') ? d.offsetHeight : 0;
+    d.innerHTML = btn('nextR', 'go', R.i + 1 >= R.rounds.length ? 'けっかを見る' : 'つぎの注文へ');
+    d.style.minHeight = h ? h + 'px' : '';
+    d.classList.toggle('shokuenKeepH', !!h);
+    return;
+  }
   d.innerHTML = '';
 };
 
@@ -43200,7 +43779,7 @@ const openSheet = () => {
   sh.innerHTML = '<h3>段階をえらぶ</h3>' + STAGES.map(S => {
     const ok = openOf(S.id), n = starOf(S.id);
     return '<button class="shokuenSt' + (S.id === st.sel ? ' on' : '') + '" data-n="' + S.id + '"' + (ok ? '' : ' disabled') + '><span class="shokuenStN">段階' + posOf(S.id) + '</span><span class="shokuenStT">' + esc(S.name) + '</span>' + (ok ? stars(n) : '<span class="shokuenLk">' + LOCK + '</span>') + '</button>';
-  }).join('') + '<p class="shokuenShNote">' + esc('結晶' + st.xt + 'こ　称号「' + titleOf(st.xt) + '」') + '</p><button class="shokuenB ghost" id="shokuenShX">とじる</button>';
+  }).join('') + '<p class="shokuenShNote">' + esc('お店「' + rankOf(st.cust) + '」　お客さん' + st.cust + '人　売り上げ' + st.xt) + '</p><button class="shokuenB ghost" id="shokuenShX">とじる</button>';
   $s('shokuenSh').hidden = false;
 };
 const closeSheet = () => { $s('shokuenSh').hidden = true; };
@@ -43278,6 +43857,26 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => { if (!open) return; if (document.hidden) { stopAct(); if (raf) { cancelAnimationFrame(raf); raf = 0; } } else kick(); });
 
+/* ---------- 計算スペース（本体の NekoMemo を、ラボの台に付ける。ご家庭「暗算がきつい　計算スペースがないと」） ----------
+   - 紙はラボの台（#shokuenStage）。開いているあいだ、図は上にまとめ、下を書く所にする。書いた線は、その回（お客さん1人）のあいだ残る（一歩ずつの問いのあいだも）。端末には保存しない。
+   - ボタンは答えの行の右はし。計算の部分（数を入れる問い）のあいだだけ出す（回がおわると、ボタンがかくれて紙もとじる）。
+   - 「書く」の形では、数のキーを見えないまま高さを残してしまい（台の大きさを変えない＝書いた線がずれない）、その場所に道具の列を出す。道具の列の右はしで答える形にもどる（線は残る）。
+   - ためしの演出のあいだは書くのを休む（線はうすく残す）。ヒントには数えない（★・記録は今のまま）。NekoMemo がない本体では、ボタンを出さない。 */
+const memoB = $s('shokuenMemo');
+const memoWanted = () => !!(memo && R && R.C && (R.phase === 'ask' || R.phase === 'wait' || R.phase === 'test'));
+function syncMemo() { const w = memoWanted(); if (memoB.hidden === w) memoB.hidden = !w; }
+if (window.NekoMemo && typeof window.NekoMemo.attach === 'function') {
+  try {
+    memo = window.NekoMemo.attach({
+      card: stage, button: memoB, tuck: $s('shokuenDock'), toolsIn: $s('shokuenMemoDock'), ownDock: true, view: root,
+      wideAria: 'メモに書く。数のキーをしまって、書く道具を出す',
+      restOn: () => !R || !R.C || R.phase === 'test' || R.phase === 'done', restSee: [$s('shokuenPh')]
+    });
+  } catch (e) { memo = null; }
+}
+// 紙を開く・とじると、図のまとめ方が変わるので描き直す
+new MutationObserver(() => { if (open) kick(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+
 /* ---------- 開く・とじる ---------- */
 const openGame = () => {
   open = true; root.hidden = false; renderMute();
@@ -43298,6 +43897,7 @@ const closeGame = () => {
 (window.NekoPlay = window.NekoPlay || []).push({ id: 'shokuen', title: 'ねこの食塩水ラボ', sub: '塩をふって、水を注いで、ぴったりのこさを作ろう', icon: '🧂', open: () => openGame(), cleared });
 // for checking on this computer only (it shows the answers): not made on the published page
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.__shokuenSeed = n => { let sd = (n >>> 0) % 2147483646 + 1; rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }; };   // 試験で乱数を決める
   window.__shokuenState = () => {
     const rc = el => { const b = el.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; };
     const cr = cv.getBoundingClientRect(), sc = b => b ? [Math.round(cr.left + b.x + b.w / 2), Math.round(cr.top + b.y + b.h / 2)] : null;
@@ -43307,7 +43907,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
       labels: (LAST || []).map(b => ({ t: b.t, s: b.s, b: b.b || 0, r: [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)] })) };
     if (R) {
       const r = RN();
-      Object.assign(o, { stageId: R.S.id, i: R.i, n: R.rounds.length, phase: R.phase, view: R.view, x: R.x, xa: R.xa, xb: R.xb, miss: R.miss, hintN: R.hintN, combo: R.combo, maxC: R.maxC, demo: R.demo, over: !!R.over, inp: R.inp, si: R.si,
+      Object.assign(o, { guests: (R.guests || []).map(c => c.k), dishes: R.dishes, goalP: R.goalP, flag: R.flag, testHow: R.testHow, tr: R.tr ? R.tr.t : null, known: [...R.known], askView: R.askView || null,
+        memo: memo ? { btn: !memoB.hidden, open: memo.isOpen(), wide: memo.isWide(), cls: root.className } : null, say: $s('shokuenSay').hidden ? null : $s('shokuenSay').textContent, gsN: $s('shokuenGs').children.length,
+        ansBox: $s('shokuenAns').hidden ? null : rc($s('shokuenAns')), memoDock: $s('shokuenMemoDock').hidden ? null : rc($s('shokuenMemoDock')),
+        stageId: R.S.id, i: R.i, n: R.rounds.length, phase: R.phase, view: R.view, x: R.x, xa: R.xa, xb: R.xb, miss: R.miss, hintN: R.hintN, combo: R.combo, maxC: R.maxC, demo: R.demo, over: !!R.over, inp: R.inp, si: R.si, nSteps: R.C ? R.C.steps.length : 0, notes: R.notes || [], wrong: R.wrong,
         r: r ? JSON.parse(JSON.stringify(r)) : null, hits: r && r.t !== 'calc' ? SH.hitsOf(r) : null, step: step() ? { q: step().q, a: step().a, unit: step().unit, traps: Object.keys(step().traps || {}) } : null,
         tool: sc(L.tool), A: sc(L.A), B: sc(L.B), keep: [L.view === 'touch' && L.tool && L.tool.k !== 'heat' ? L.tool : null, L.view === 'mix' ? L.A : null, L.view === 'mix' ? L.B : null].filter(Boolean).map(b => [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)]), beaker: L.beaker ? [Math.round(L.beaker.x), Math.round(L.beaker.y), Math.round(L.beaker.w), Math.round(L.beaker.h)] : null,
         meter: L.meter ? [Math.round(L.meter.x), Math.round(L.meter.y), Math.round(L.meter.w), Math.round(L.meter.h)] : null, cat: L.cat ? [Math.round(L.cat.x), Math.round(L.cat.y), Math.round(L.cat.r)] : null });
