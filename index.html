@@ -4838,6 +4838,11 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (max-height:520px){.shitsudoPicks.two{gap:5px}.shitsudoPicks.two .shitsudoB.sm{min-height:42px}}
 .shitsudoAns.nm{flex-wrap:wrap}
 @media (max-width:359px){#shitsudoView .shitsudoAns.hu .nmemo-btn b{font-size:0;gap:0}#shitsudoView .shitsudoAns.hu .nmemo-btn{padding:2px 9px}}
+.shitsudoPgs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.shitsudoPgs .shitsudoPgB{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 4px;font-size:16px;line-height:1.2}
+.shitsudoPgs .shitsudoPgB.no{opacity:.4}
+.shitsudoPgs .shitsudoPgB svg{flex:none}
+@media (max-height:620px){.shitsudoPgs .shitsudoPgB{min-height:58px}}
 </style>
 </head>
 <body>
@@ -11120,6 +11125,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 73, d: '12/13', t: 'あそぶに「しゅるしゅる行列」', s: 'あそぶに新しいゲームが入ったよ。お祭りの入場口の窓口をあけて、どんどんふえる行列を、ぴったりの時間でからっぽにしよう。線分図まで5段階。' },
   { id: 74, d: '12/13', t: 'あそぶに「ねこの肉球まど」', s: 'あそぶに湿度のゲームがふえたよ。温度計を動かすと、空気に入る水蒸気の入れ物が大きくなったり小さくなったりするよ。猫のお客さんの注文どおりに水蒸気を入れて、あと何g入るか、何％満ちているかを当てよう。ぴったりだと、猫がまどに肉球をぺたっ。いまは4段階まで。' },
   { id: 75, d: '12/13', t: 'しゅるしゅる行列：段階6〜9', s: 'しゅるしゅる行列に段階6〜9がふえたよ。2つの話をくらべて、はじめの人数を線分図で見つけよう。牧場の牛や水そうのポンプ、まにあう窓口の数、さいごは入試の形の力だめし（メモに書いて解けるよ）。' },
+  { id: 76, d: '12/13', t: 'ねこの肉球まど：段階5〜9', s: 'ねこの肉球まどに段階5〜9がふえたよ。温度計を下げると、入りきれなくなった水蒸気が水のつぶになって、まどが白くなるよ。うかんだ肉球は、だれのかな？何℃で白くなるか、グラフ、部屋ぜんぶの水蒸気、2本の温度計、さいごは入試の形の力だめし。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -48695,10 +48701,11 @@ renderMute();
 </script>
 <script id="shitsudoJs">
 {
-/* ---------- ねこの肉球まど（第1便・2026-12-13）：温度で大きさが変わる入れ物（空気1m³に入る水蒸気の限度）に、猫のお客さんの注文どおり水蒸気を入れるゲーム ----------
-   印：shitsudo-1（二度当てを見分ける）。段階1〜4：つぶを数える → 入れ物の大きさ（表を読む）→ あと何g入る？ → 満ちぐあいは何％？
+/* ---------- ねこの肉球まど（第2便・2026-12-13）：温度で大きさが変わる入れ物（空気1m³に入る水蒸気の限度）に、猫のお客さんの注文どおり水蒸気を入れるゲーム ----------
+   印：shitsudo-2（二度当てを見分ける）。段階1〜4：つぶを数える → 入れ物の大きさ → あと何g入る？ → 満ちぐあいは何％？
+   第2便で足した段階：冷やすとどうなる？（水てき）→ 何℃で白くなる？（露点）→ 力だめし（問題ごとの表・四捨五入・部屋ぜんぶ）。くもったまどの肉球当て。
    計算の段は答える前に式を見せない（式は子どもが札で組み立てる）。数を入れる段には本体の計算スペース（window.NekoMemo）を付ける。
-   自分の全画面の層（ids・classes は "shitsudo" で始まる）。記録は tangocho-shitsudo-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
+   自分の全画面の層（ids・classes は "shitsudo" で始まる）。記録は tangocho-shitsudo-v1 だけ（第1便の記録をそのまま引きつぐ）。入口は「あそぶ」（window.NekoPlay）。
    ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
 /* ---------- ねこの肉球まど：中身（段階・回・問い・ヒント・わなの数・式の札の判定）。画面はさわらない（node でも試せる） ----------
    数は「十分の一g」の整数で持って計算する（小数のずれを出さない）。答えは g なら小数第1位まで、％は整数、温度は整数。
@@ -48851,7 +48858,23 @@ const STAGES = [
     memo: ['あと何g入るか＝入れ物のすき間', '飽和水蒸気量から、いまある水蒸気量をひいた分。温度が上がると、すき間も大きくなる'] },
   { id: 4, name: '満ちぐあいは何％？', goal: '入れ物がどれだけ満ちているかを、％で当てよう',
     intro: '入れ物が、どれだけ満ちているかを見よう。半分なら50％。当てた％でメーターをためすよ。',
-    memo: ['満ちぐあい＝湿度', '湿度（％）＝水蒸気量÷その温度の飽和水蒸気量×100。わる数は、その時の温度の飽和水蒸気量'] }
+    memo: ['満ちぐあい＝湿度', '湿度（％）＝水蒸気量÷その温度の飽和水蒸気量×100。わる数は、その時の温度の飽和水蒸気量'] },
+  // 第2便（段階5から）。名前・めあて・説明には、気づく前の名前（水てき・くもる・露点・かん球・しつ球）を出さない
+  { id: 5, name: '冷やすとどうなる？', goal: 'まどのそばの空気を冷やすと、どうなる？',
+    intro: 'まどのそばの空気は、外の寒さで冷えるよ。温度計を指で下げて、入れ物と、まどを見てみよう。',
+    memo: ['水てき＝いまある量−冷やしたあとの飽和水蒸気量', '冷えて入れ物が小さくなり、入りきれない分が水てきになる'] },
+  { id: 6, name: '何℃で白くなる？', goal: 'まどが白くなりはじめる温度を当てよう',
+    intro: '空気を少しずつ冷やすと、ある温度で、まどが白くなりはじめるよ。その温度を予想して、ためそう。',
+    memo: ['露点＝くもりはじめる温度', 'いまある量が、ちょうど飽和水蒸気量になる温度。湿度は100％'] },
+  { id: 7, name: '部屋ぜんぶと1日', goal: '部屋ぜんぶの水蒸気と、晴れた日の1日を見よう',
+    intro: '部屋は、空気1m³の箱がいくつも集まったもの。どの箱にも同じだけ水蒸気があるよ。あとで、晴れた日の1日のグラフも見よう。',
+    memo: ['部屋ぜんぶ＝1m³の量×体積', '晴れた日は、気温が上がると湿度が下がる（水蒸気の量はほぼ同じ）'] },
+  { id: 8, name: '2本の温度計', goal: '2本の温度計と表で、湿度を当てよう',
+    intro: '温度計が2本あるよ。1本には、水でぬらした布をまくよ。2本の温度のちがいを見て、表で湿度を読もう。',
+    memo: ['乾湿計は、かん球の温度と差で表を読む', '差が大きいほど湿度は低い（水がよく蒸発して、しつ球が下がる）'] },
+  { id: 9, name: '力だめし', goal: '問題の中の表を使って、続けて解こう',
+    intro: '表は、問題ごとに出るよ。表の数をよく見て、1つずつ解こう。図の入れ物も、その表の数で動くよ。',
+    memo: ['表は、その問題のものを使う', '冷やすときは冷やしたあとの飽和水蒸気量。四捨五入は小数第1位を見る'] }
 ];
 const stageInfo = id => STAGES.find(S => S.id === id);
 
@@ -48988,6 +49011,15 @@ const roundsOf = (id, rnd) => {
     R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '湿度を出すとき、わる数は？', choices: ['その時の温度の飽和水蒸気量', 'いまある水蒸気量', '100'], ok: 0, final: true,
       hints: ['満ちぐあいは、入れ物の大きさの、どれだけ入っているか。', '入れ物の大きさ＝その温度で入る限度だよ。'],
       why: ['', 'いまある量でわると、100％より大きくなってしまうよ。', '100はさいごに％にするときに使う数だよ。'] }] });
+  } else if (id === 5) roundsOf5(R, rnd);
+  else if (id === 6) roundsOf6(R, rnd);
+  else if (id === 7) roundsOf7(R, rnd); else if (id === 8) roundsOf8(R, rnd); else if (id === 9) roundsOf9(R, rnd);
+  // えらぶ問いは、正しい答えの場所を毎回まぜる（いつも1番目にならないように）
+  for (const r of R) for (const st of r.steps || []) if (st.k === 'pick') {
+    const ix = shuffle(rnd, st.choices.map((_, i) => i));
+    st.choices = ix.map(i => st.choices[i]);
+    if (st.why) st.why = ix.map(i => st.why[i] || '');
+    st.ok = ix.indexOf(st.ok);
   }
   // わなの数：答えと同じもの・かさなるものは外す（まちがいの理由が、答えや別の理由とまざらないように）
   for (const r of R) for (const st of r.steps || []) if (st.traps) {
@@ -49030,6 +49062,371 @@ function revOne(a10, b10, p, t) {
   s.traps = s.traps.concat(neighborTraps(rowsNear([t]), t).map(x => trap(Math.round(x.v * 10 * p / 10) / 100, 'となりの温度の飽和水蒸気量で出した数だよ。' + t + '℃のところを見よう。', .06)));
   return s;
 }
+/* ---------- 第2便：冷やす・水てき（段階5）、くもりはじめる温度（段階6）、力だめし（段階9） ---------- */
+const range = (a, b) => { const o = []; for (let i = a; i <= b; i++) o.push(i); return o; };
+const isTbl = a10 => TBL.some(v => Math.round(v * 10) === a10);
+// 冷やしたときの水てきの式の札（いまある量−冷やしたあとの飽和水蒸気量）
+const dropBuild = (a10, b10, fakes, miss) => ({
+  k: 'build', known: null,
+  q: '水てきが何gかを出す式を、札で作ろう',
+  build: { use: [f1(a10), f1(b10)], ans: f1(a10) + MINUS + f1(b10), fake: fakes,
+    see: '図の「いま」と、冷やしたあとのふち（点線）を見よう。', look: ['amt', 'lim2'],
+    mean: '水てきになるのは、冷やしたあとの小さな入れ物に入りきれずに、あふれた分だよ。',
+    sym: 'ひき算（' + MINUS + '）を使うよ。',
+    miss: Object.assign({ flip: 'いまある量のほうが大きいよ。大きいほうから考えよう。', plus: 'たすと、空気にあった量より多くなるよ。あふれた分を考えよう。' }, miss || {}) }
+});
+// 冷やしたあとの温度の飽和水蒸気量を表で読む段（図には、冷やしたあとのふちが点線で出る）
+const coolRead = (c, rows) => Object.assign(readStep(c, rows, true), { known: 'lim2', row: c, q: '冷やしたあとの' + c + '℃の飽和水蒸気量は何g？' });
+const DROP_SUM_TR = (aT, aC) => trap((aT - aC) / 10, '飽和水蒸気量どうしをひいたよ。いまある量からひこう。');
+
+function roundsOf5(R, rnd) {
+  // 回1（さわる）：温度計を下げる。入れ物が、いまの量より小さくなると、入りきれない分が、まどの水のつぶになる（整数g）
+  const T0 = pk(rnd, [24, 25, 26, 27, 28]), C1 = pk(rnd, [5, 8, 10, 12]), d1 = ri(rnd, 3, 6), a1 = L10(C1) + d1 * 10;
+  R.push({ t: 'cool', touch: true, T: T0, target: C1, C: C1, amt10: a1, prob: '@の部屋：' + T0 + '℃。空気1m³に水蒸気' + f1(a1) + 'g。「まどのそばは寒いよ」',
+    name: 'まどについた水のつぶを「水てき」、まどが白くなることを「くもる」というよ。',
+    steps: [{ k: 'num', unit: 'g', a: d1, final: true, q: 'まどについた水のつぶは、何g？', look: ['tube', 'a0'],
+      hints: ['右の細い入れ物に、まどの水がたまったよ。1gずつの線があるよ。', 'はじめの点線から、いまの入れ物のふちまでの分が、入りきれずに水のつぶになったよ。', '水は' + d1 + 'gの線まで入っているよ。'],
+      traps: [trap(a1 / 10, 'それは、はじめに空気にあった水蒸気ぜんぶだよ。入りきれなかった分は？'), trap(L10(C1) / 10, 'それは冷やしたあとの入れ物の大きさだよ。入りきれなかった分は？'), trap((L10(T0) - L10(C1)) / 10, 'それは、入れ物が小さくなった分だよ。はじめは満タンではなかったよ。')] }] });
+  // 回2：表を読む→式の札→計算。にせの札は、冷やす前の温度の飽和水蒸気量（取りちがえやすい数）
+  let T2, C2, a2;
+  for (let k = 0; k < 80; k++) { T2 = ri(rnd, 21, 30); C2 = ri(rnd, 5, 15); a2 = L10(C2) + ri(rnd, 20, 80); if (C2 !== C1 && a2 <= L10(T2) - 20 && !isTbl(a2)) break; }
+  const rows2 = rowsNear([C2, T2]);
+  const B2 = dropBuild(a2, L10(C2), [f1(L10(T2))], { [f1(L10(T2))]: f1(L10(T2)) + 'は冷やす前の' + T2 + '℃の飽和水蒸気量。冷やしたあとの入れ物を見よう。' });
+  R.push({ t: 'drop', T: T2, C: C2, amt10: a2, table: { rows: rows2, head: '飽和水蒸気量' }, prob: '@の部屋：' + T2 + '℃。空気1m³に水蒸気' + f1(a2) + 'g。まどのそばで' + C2 + '℃まで冷える',
+    steps: [coolRead(C2, rows2), B2,
+      { k: 'num', unit: 'g', a: (a2 - L10(C2)) / 10, final: true, q: '{式}の答えは、水てき何g？', look: ['amt', 'lim2'],
+        hints: ['メモで、小数点の位置をそろえて計算しよう。', '答えに、冷やしたあとの' + f1(L10(C2)) + 'gをたすと、はじめの' + f1(a2) + 'gになるはずだよ。'],
+        traps: [DROP_SUM_TR(L10(T2), L10(C2)), trap((a2 + L10(C2)) / 10, 'たすと、空気にあった量より多くなるよ。')] }],
+    test: { k: 'cool' } });
+  // 回3：冷やしても入りきれる（くもらない）。指で温度を動かして確かめられる
+  let T3, C3, a3;
+  for (let k = 0; k < 80; k++) { T3 = ri(rnd, 22, 28); C3 = ri(rnd, 10, 16); a3 = L10(C3) - ri(rnd, 6, 25); if (C3 !== C2 && a3 >= 40) break; }
+  R.push({ t: 'nodrop', T: T3, C: C3, amt10: a3, explore: true, prob: '@の部屋：' + T3 + '℃。空気1m³に水蒸気' + f1(a3) + 'g。「まどをくもらせないで」',
+    steps: [{ k: 'pick', q: C3 + '℃まで冷やすと、まどはどうなる？', choices: ['くもらない', 'くもる'], ok: 0, final: true, look: ['thermo'],
+      hints: ['温度計を' + C3 + '℃まで下げて、入れ物のふちと、いまの量をくらべよう。', 'ふちが、いまの量より下にならなければ、ぜんぶ入りきれる。水てきはできないよ。'],
+      why: ['', 'もう一度、' + C3 + '℃まで下げてみよう。ふちは、いまの量より上？下？'] }] });
+  // 回4：問い1つ（表から）
+  let T4, C4, a4;
+  for (let k = 0; k < 80; k++) { T4 = ri(rnd, 20, 31); C4 = ri(rnd, 4, 14); a4 = L10(C4) + ri(rnd, 15, 90); if (C4 !== C2 && T4 !== T2 && a4 <= L10(T4) - 15 && !isTbl(a4)) break; }
+  const rows4 = rowsNear([C4, T4]), d4 = a4 - L10(C4);
+  R.push({ t: 'drop', T: T4, C: C4, amt10: a4, table: { rows: rows4, head: '飽和水蒸気量' }, prob: '@の部屋：' + T4 + '℃。空気1m³に水蒸気' + f1(a4) + 'g。夜、まどのそばが' + C4 + '℃に',
+    steps: [{ k: 'num', unit: 'g', a: d4 / 10, final: true, q: C4 + '℃まで冷えると、水てきは何g？', look: ['row:' + C4, 'amt'],
+      hints: ['表で、冷やしたあとの' + C4 + '℃の飽和水蒸気量を見つけよう。', '水てきになるのは、冷やしたあとの入れ物に入りきれずに、あふれた分だよ。', 'ひき算（' + MINUS + '）を使うよ。', '式は「' + f1(a4) + MINUS + f1(L10(C4)) + '」だよ。'],
+      traps: [DROP_SUM_TR(L10(T4), L10(C4)), trap((L10(T4) - a4) / 10, 'それは、はじめの部屋で、あと何g入るかだよ。'), trap(a4 / 10, 'それは、空気にあった水蒸気ぜんぶだよ。'), trap(L10(C4) / 10, 'それは' + C4 + '℃の飽和水蒸気量。入りきれなかった分は？')]
+        .concat(rows4.filter(u => Math.abs(u - C4) === 1 && L10(u) < a4).map(u => trap((a4 - L10(u)) / 10, 'それは' + u + '℃の数で出したよ。' + C4 + '℃のところを見よう。'))) }],
+    test: { k: 'cool' } });
+  R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '冷やしたときの水てき。いまある量からひくのは？', choices: ['冷やしたあとの温度の飽和水蒸気量', 'はじめの温度の飽和水蒸気量', '100'], ok: 0, final: true,
+    hints: ['水てきになるのは、どの入れ物からあふれた分だった？', '冷やすと入れ物が小さくなる。小さくなったあとの入れ物と、いまある量をくらべたね。'],
+    why: ['', 'はじめの入れ物には、まだすき間があったよ。', '100は、％を出すときに使う数だよ。'] }] });
+}
+
+function roundsOf6(R, rnd) {
+  // 回1（さわる）：めあての温度まで下げる。とちゅう、いまの量とふちが同じになる温度で、まどが白くなりはじめる
+  const T0 = ri(rnd, 23, 28), d1 = ri(rnd, 9, 16), c1 = d1 - ri(rnd, 3, 5);
+  R.push({ t: 'dewT', touch: true, T: T0, target: c1, td: d1, amt10: L10(d1), explore: true, prob: '@の部屋：' + T0 + '℃。空気1m³に水蒸気' + f1(L10(d1)) + 'g',
+    name: 'くもりはじめる温度を「露点（ろてん）」というよ。',
+    steps: [{ k: 'num', unit: '℃', a: d1, final: true, q: 'まどが白くなりはじめたのは、何℃？', look: ['thermo', 'amt'],
+      hints: ['温度計を上げ下げして、まどが白くなりはじめる所を見よう。', '入れ物のふちが、いまの量とぴったり同じになる温度だよ。', 'ふちが' + f1(L10(d1)) + 'gになる温度をさがそう。'],
+      traps: [trap(T0, 'それは、はじめの部屋の温度だよ。'), trap(c1, 'それは、冷やしたさいごの温度だよ。白くなりはじめたのは、もっと前。'), trap(d1 - 1, 'その温度では、もう水てきがたれているよ。もう少し上。'), trap(d1 + 1, 'その温度では、まだ白くならないよ。もう少し下。')] }],
+    test: { k: 'dew' } });
+  // 回2：表を逆に読む（いまの量と同じ数の温度）
+  let T2, d2;
+  for (let k = 0; k < 60; k++) { T2 = ri(rnd, 20, 30); d2 = ri(rnd, 4, 18); if (d2 !== d1 && T2 - d2 >= 5) break; }
+  const rows2 = rowsNear([d2, T2]);
+  R.push({ t: 'dew', T: T2, td: d2, amt10: L10(d2), table: { rows: rows2, head: '飽和水蒸気量' }, prob: '@の部屋：' + T2 + '℃。空気1m³に水蒸気' + f1(L10(d2)) + 'g',
+    steps: [{ k: 'num', unit: '℃', a: d2, final: true, q: '何℃まで冷やすと、まどがくもりはじめる？', look: ['row:' + d2, 'amt'],
+      hints: ['表の右の数で、いまの量' + f1(L10(d2)) + 'をさがそう。', 'くもりはじめるのは、いまある量が、ちょうど飽和水蒸気量になる温度。', f1(L10(d2)) + 'の左は' + d2 + '℃だよ。'],
+      traps: [trap(T2, 'それは、いまの部屋の温度だよ。'), trap(L10(d2) / 10, f1(L10(d2)) + 'は水蒸気の量（g）。答えは温度（℃）。')]
+        .concat(rows2.filter(u => Math.abs(u - d2) === 1).map(u => trap(u, u > d2 ? u + '℃では、まだ白くならないよ。' : u + '℃では、もう水てきがたれているよ。'))) }],
+    test: { k: 'dew' } });
+  // 回3：逆向き（露点から、いまある量）
+  let T3, d3;
+  for (let k = 0; k < 60; k++) { T3 = ri(rnd, 20, 30); d3 = ri(rnd, 4, 18); if (d3 !== d2 && d3 !== d1 && T3 - d3 >= 5 && T3 !== T2) break; }
+  const rows3 = rowsNear([d3, T3]);
+  R.push({ t: 'dewAmt', T: T3, td: d3, amt10: L10(d3), frost: true, hideAmt: true, table: { rows: rows3, head: '飽和水蒸気量' }, prob: '@の部屋：' + T3 + '℃。露点は' + d3 + '℃',
+    steps: [{ k: 'num', unit: 'g', a: L10(d3) / 10, final: true, known: 'amt', q: 'この空気1m³には、水蒸気が何gある？', look: ['row:' + d3],
+      hints: ['表で、露点の' + d3 + '℃のところを見よう。', '露点では、いまある水蒸気の量が、ちょうど飽和水蒸気量になるよ。', d3 + '℃の右の数だよ。'],
+      traps: [trap(L10(T3) / 10, 'それは、いまの' + T3 + '℃の飽和水蒸気量だよ。露点の' + d3 + '℃を見よう。'), trap(d3, 'それは温度だよ。答えは水蒸気の量（g）。')].concat(neighborTraps(rows3, d3)) }],
+    test: { k: 'fillAt' } });
+  // 回4：11℃の朝（飽和水蒸気量10.0g）。露点→いまある量→湿度（わり切れる）
+  const d4 = pk(rnd, [2, 3, 4, 5, 6, 7, 8, 9].filter(t => t !== d3)), a4 = L10(d4), rows4 = rowsNear([d4, 11]);
+  const B4 = pctBuild(a4, L10(11), ['11'], { '11': '11は温度だよ。ここで使う数かな？' });
+  R.push({ t: 'dewPct', T: 11, td: d4, amt10: a4, frost: true, hideAmt: true, table: { rows: rows4, head: '飽和水蒸気量' }, prob: '@の部屋：11℃の朝。露点は' + d4 + '℃',
+    steps: [{ k: 'num', unit: 'g', a: a4 / 10, known: 'amt', row: d4, q: 'この空気1m³の水蒸気は何g？', look: ['row:' + d4],
+        hints: ['露点の' + d4 + '℃のところを、表で見よう。', '露点では、いまある量が、ちょうどその温度の飽和水蒸気量。', d4 + '℃の右の数だよ。'],
+        traps: [trap(10, 'それは11℃の飽和水蒸気量だよ。露点の' + d4 + '℃を見よう。'), trap(d4, 'それは温度だよ。答えは水蒸気の量（g）。')].concat(neighborTraps(rows4, d4)) },
+      B4, pctNum(a4, L10(11), a4, null)], test: { k: 'meter' } });
+  // 回5：飽和水蒸気量のグラフ。指でなぞると、5℃ごとの入れ物のふちに点がのこる→つなぐとグラフ。
+  //       グラフの「いま」の点を左へ（冷やす）→線にぶつかる温度が露点（5℃ごとの温度で、グラフで読める）
+  const d5 = pk(rnd, [5, 10, 15, 20].filter(t => t !== d1 && t !== d2)), T5 = d5 + pk(rnd, [10, 15].filter(k => d5 + k <= 35));
+  R.push({ t: 'curve', touch: true, explore: true, target: 35, T: T5, td: d5, amt10: L10(d5), prob: '@の部屋：' + T5 + '℃。空気1m³に水蒸気' + f1(L10(d5)) + 'g',
+    name: 'ふちの点をつないだ線を、飽和水蒸気量のグラフというよ。',
+    steps: [{ k: 'num', unit: '℃', a: d5, final: true, q: 'グラフで読むと、何℃まで冷やすとまどがくもりはじめる？', look: ['now', 'curve'],
+      hints: ['グラフの「いま」の点を見よう。冷やすと、点は左へすすむよ。', 'いまの量は' + f1(L10(d5)) + 'gのまま。点がグラフの線にぶつかった所で、くもりはじめるよ。', 'ぶつかった所から、まっすぐ下の温度を読もう。'],
+      traps: [trap(T5, 'それは、いまの部屋の温度だよ。冷やすと、点は左へすすむよ。'), trap(L10(d5) / 10, f1(L10(d5)) + 'は水蒸気の量（g）。答えは温度（℃）。')]
+        .concat([d5 - 5, d5 + 5].filter(u => u >= 0 && u !== T5 && u * 10 !== L10(d5)).map(u => trap(u, u > d5 ? u + '℃では、点はまだ線にとどかないよ。' : u + '℃では、もう線をこえて、水てきがたれているよ。'))) }],
+    test: { k: 'curveDew' } });
+  R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '露点のとき、湿度は何％？', choices: ['100％', '50％', '0％'], ok: 0, final: true,
+    hints: ['露点では、入れ物はどうなっていた？', 'いまある量と、飽和水蒸気量が同じ。満ちぐあいは？'],
+    why: ['', '露点では、入れ物がちょうど満タンだよ。', '水蒸気はあるよ。入れ物がちょうど満タン。'] }] });
+}
+
+/* ---------- 力だめし：表は問題ごと（本物の値 real か、切りのよい整数の表 round）。値は十分の一gの整数 ---------- */
+/* ---------- 段階7：部屋ぜんぶ（体積をかける）・晴れた日の1日のグラフ ---------- */
+const VOLS = [20, 25, 30, 40, 50, 60, 80, 100];
+const roomBuild = (a10, V, fakes, miss, own) => ({   // own：子どもが計算した数（「5」と答えたら札も「5」）
+  k: 'build', known: null,
+  q: '部屋ぜんぶの量を出す式を、札で作ろう',
+  build: { use: [own ? fn(a10 / 10) : f1(a10), String(V)], ans: (own ? fn(a10 / 10) : f1(a10)) + TIMES + V, fake: fakes,
+    see: '「部屋' + V + 'm³」と、1m³の量を見よう。', look: ['room', 'amt'],
+    mean: '部屋は、空気1m³の箱が' + V + 'こ集まったもの。どの箱にも同じだけ水蒸気があるよ。',
+    sym: 'かけ算（' + TIMES + '）を使うよ。',
+    miss: Object.assign({ plus: 'たすと、箱1こ分に' + V + 'gふえただけになるよ。箱は' + V + 'こあるよ。' }, miss || {}) }
+});
+const roomNum = (a10, V, extra) => ({ k: 'num', unit: 'g', a: a10 * V / 10, final: true, big: true, q: '{式}の答えは、部屋ぜんぶで何g？', look: ['room', 'amt'],
+  hints: ['メモで計算しよう。小数のかけ算だよ。', '1m³の量が' + V + 'こ分だよ。'],
+  traps: [trap(a10 / 10, 'それは1m³の量だよ。部屋には1m³の箱が' + V + 'こあるよ。'), trap(a10 / 10 / V, 'わり算になっているよ。部屋ぜんぶは1m³の量より多いはず。', .05)].concat(extra || []) });
+// 晴れた日：6時〜18時（2時間ごと）。水蒸気の量は1日ほぼ同じ。14時が一番高い温度
+const HOURS = [6, 8, 10, 12, 14, 16, 18];
+function dayData(rnd) {
+  for (let k = 0; k < 200; k++) {
+    const [T14, p14] = pk(rnd, PAIRS.filter(([t, p]) => t >= 22 && t <= 30 && p >= 35 && p <= 60));
+    const a10 = amt10Of(T14, p14), d6 = ri(rnd, 8, 11), d18 = ri(rnd, 4, 6);
+    const temps = HOURS.map(h => h <= 14 ? Math.round(T14 - d6 * Math.pow((14 - h) / 8, 1.4)) : Math.round(T14 - d18 * (h - 14) / 4));
+    const hums = temps.map(t => Math.min(100, Math.round(a10 * 100 / L10(t))));
+    if (temps[0] < TMIN || temps.some((t, i) => i && i <= 4 && t <= temps[i - 1]) || hums[0] < 70 || hums[0] > 98) continue;
+    hums[4] = p14;
+    return { T14, p14, a10, temps, hums };
+  }
+  return { T14: 25, p14: 40, a10: 92, temps: [15, 18, 21, 23, 25, 23, 21], hums: [72, 60, 50, 44, 40, 44, 50] };
+}
+function roundsOf7(R, rnd) {
+  const used = [];
+  const pair = okT => { const [t, p] = pickPair(rnd, used, { okT }); return [t, p, amt10Of(t, p)]; };
+  // 回1：部屋ぜんぶ（1m³の量はそのまま書いてある）。にせの札は、その温度の飽和水蒸気量
+  const [T1, p1, a1] = pair(t => t >= 14 && t <= 30), V1 = pk(rnd, [20, 25, 40, 50]), rows1 = rowsNear([T1]);
+  R.push({ t: 'room', T: T1, V: V1, amt10: a1, table: { rows: rows1, head: '飽和水蒸気量' }, prob: '@の部屋：' + T1 + '℃。空気1m³に水蒸気' + f1(a1) + 'g。部屋は' + V1 + 'm³',
+    steps: [roomBuild(a1, V1, [f1(L10(T1))], { [f1(L10(T1))]: f1(L10(T1)) + 'は' + T1 + '℃の飽和水蒸気量だよ。いまある量は、問題に書いてあるよ。' }), roomNum(a1, V1, [trap(L10(T1) * V1 / 10, 'それは飽和水蒸気量に体積をかけた数だよ。いまある量を使おう。', .05)])],
+    test: { k: 'tally' } });
+  // 回2：部屋ぜんぶを冷やす（1m³の水てき→体積をかける）
+  let T2, C2, a2, V2;
+  for (let k = 0; k < 80; k++) { T2 = ri(rnd, 20, 30); C2 = ri(rnd, 4, 14); a2 = L10(C2) + 10 * ri(rnd, 2, 6); V2 = pk(rnd, [20, 25, 40, 50, 100]); if (a2 <= L10(T2) - 15 && T2 !== T1) break; }
+  const rows2 = rowsNear([C2, T2]), d2 = a2 - L10(C2);
+  R.push({ t: 'roomDrop', T: T2, C: C2, V: V2, amt10: a2, coolShow: 'drop', table: { rows: rows2, head: '飽和水蒸気量' }, prob: '@の部屋：' + T2 + '℃。空気1m³に水蒸気' + f1(a2) + 'g。' + V2 + 'm³の部屋を' + C2 + '℃まで冷やす',
+    steps: [{ k: 'num', unit: 'g', a: d2 / 10, known: 'drop', q: '空気1m³から、水てきは何g？', look: ['row:' + C2, 'amt'],
+        hints: ['表で、冷やしたあとの' + C2 + '℃の飽和水蒸気量を見つけよう。', '1m³の箱1こで考えよう。冷やしたあとの入れ物からあふれた分が水てきだよ。', 'ひき算（' + MINUS + '）を使うよ。', '式は「' + f1(a2) + MINUS + f1(L10(C2)) + '」だよ。'],
+        traps: [DROP_SUM_TR(L10(T2), L10(C2)), trap(d2 * V2 / 10, 'それは部屋ぜんぶの量。まず1m³で考えよう。'), trap(a2 / 10, 'それは、空気にあった水蒸気ぜんぶだよ。')] },
+      Object.assign(roomBuild(d2, V2, [f1(a2)], { [f1(a2)]: f1(a2) + 'は、はじめにあった水蒸気。水てきは、あふれた分だけ。' }, true), { q: '部屋ぜんぶの水てきを出す式を、札で作ろう' }),
+      Object.assign(roomNum(d2, V2, [trap((L10(T2) - L10(C2)) * V2 / 10, '飽和水蒸気量どうしをひいた数に、体積をかけたよ。いまある量を使おう。', .05)]), { q: '{式}の答えは、部屋ぜんぶの水てき何g？' })],
+    test: { k: 'tally' } });
+  // 回3：逆向き（部屋ぜんぶの量から、1m³の量→湿度）
+  const [T3, p3, a3] = pair(t => t >= 14 && t <= 30 && t !== T1), V3 = pk(rnd, [20, 25, 40, 50]), tot3 = a3 * V3 / 10, rows3 = rowsNear([T3]);   // tot3：部屋ぜんぶ（g）
+  const B3 = pctBuild(a3, L10(T3), [String(V3)], { [String(V3)]: V3 + 'は部屋の体積だよ。湿度は1m³どうしでくらべるよ。' });
+  R.push({ t: 'roomRev', T: T3, V: V3, p: p3, amt10: a3, frost: true, hideAmt: true, table: { rows: rows3, head: '飽和水蒸気量' }, prob: '@の部屋：' + T3 + '℃。' + V3 + 'm³の部屋に、水蒸気がぜんぶで' + fn(tot3) + 'g',
+    steps: [{ k: 'num', unit: 'g', a: a3 / 10, known: 'amt', q: '空気1m³あたりは、水蒸気何g？', look: ['room'],
+        hints: ['「部屋' + V3 + 'm³」を見よう。', '部屋は1m³の箱が' + V3 + 'こ。ぜんぶを、' + V3 + 'こに同じだけ分けよう。', 'わり算（' + DIV + '）を使うよ。', '式は「' + fn(tot3) + DIV + V3 + '」だよ。'],
+        traps: [trap(tot3 * V3, 'かけ算になっているよ。1m³あたりは、ぜんぶより少ないはず。'), trap(tot3 - V3, 'ひき算ではなく、' + V3 + 'こに分けよう。'), trap(tot3, 'それは部屋ぜんぶの量だよ。')] },
+      B3, pctNum(a3, L10(T3), p3, null)],
+    test: { k: 'meter' } });
+  // 回4：晴れた日のグラフ。時こくを指で動かして読む→気温が上がると湿度は？→14時の水蒸気の量（逆向き）
+  const D = dayData(rnd), rows4 = rowsNear([D.T14]);
+  const B4 = revBuild(L10(D.T14), D.p14, [String(D.T14)], { [String(D.T14)]: D.T14 + 'は気温（℃）だよ。表で飽和水蒸気量を見よう。' });
+  B4.build.see = 'グラフの14時の気温と湿度、表の' + D.T14 + '℃の飽和水蒸気量を見よう。'; B4.build.look = ['dT', 'dH', 'row:' + D.T14];
+  R.push({ t: 'day', touch: true, explore: true, target: 14, T: D.T14, p: D.p14, amt10: D.a10, day: D, table: { rows: rows4, head: '飽和水蒸気量' }, prob: '@の部屋：晴れた日の、気温と湿度のグラフ',
+    steps: [{ k: 'pick', q: '気温が上がると、湿度はどうなった？', choices: ['下がった', '上がった', 'かわらない'], ok: 0, look: ['graph'],
+        hints: ['時こくを指で動かして、赤い線（気温）と青い線（湿度）を見よう。', '6時から14時まで、気温は上がっていく。そのとき青い線は？'],
+        why: ['', 'もう一度、6時から14時へ動かしてみよう。青い線は上がる？下がる？', 'もう一度、6時から14時へ動かしてみよう。青い線は上がる？下がる？'] },
+      Object.assign(B4, { q: '14時の空気1m³の水蒸気の量を出す式を、札で作ろう' }),
+      Object.assign(revNum(D.a10, L10(D.T14), D.p14, D.T14), { q: '{式}の答えは、何g？', look: ['row:' + D.T14, 'graph'] })],
+    test: { k: 'dayAmt' } });
+  R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '部屋ぜんぶの水蒸気の量は？', choices: ['1m³の量×体積', '1m³の量÷体積', '1m³の量＋体積'], ok: 0, final: true,
+    hints: ['部屋は、1m³の箱がいくつ集まったもの？', 'どの箱にも同じだけ。箱の数は体積と同じだよ。'],
+    why: ['', 'わると、1m³の量より少なくなるよ。部屋ぜんぶは、1m³より多いはず。', 'gとm³は、たせないよ。箱の数だけ、何こ分？'] }] });
+}
+
+/* ---------- 段階8：乾湿計（2本の温度計） ----------
+   湿度表は、空気の湿度を出す式で作った（作り方は報告に書く）。ぬれた温度計の水蒸気の圧力 es(しつ球) から、
+   かん球としつ球の差に比例する分（0.0008×1013.25hPa×差）をひいて、かん球の温度の飽和の圧力でわる。
+   四捨五入でどちらにもなりうる数（小数第1位が3〜6）のますは、問いの答えに使わない（表にはそのまま出す）。 */
+const ES = t => 6.1078 * Math.pow(10, 7.5 * t / (t + 237.3));
+const PSY_RAW = (t, d) => 100 * (ES(t - d) - 0.0008 * 1013.25 * d) / ES(t);
+const PSY = (t, d) => d === 0 ? 100 : Math.round(PSY_RAW(t, d));
+const psyOk = (t, d) => { if (d === 0) return true; const f = PSY_RAW(t, d) % 1; return f < .35 || f > .65; };
+const PSY_T = [10, 30], PSY_D = 6;
+const psyCols = d => { const a = Math.max(0, Math.min(PSY_D - 4, d - 2)); return range(a, a + 4); };   // 列は5つ（せまい画面で読めるように）
+const psyRows = t => range(Math.max(PSY_T[0], t - 1), Math.min(PSY_T[1], t + 1));
+const psyTable = (t, d) => ({ rows: psyRows(t), cols: psyCols(d), head: '湿度表（％）' });
+function psyPick(rnd, avoid) {
+  for (let k = 0; k < 200; k++) { const t = ri(rnd, 12, 28), d = ri(rnd, 1, 5); if (psyOk(t, d) && !(avoid || []).some(([a, b]) => a === t && b === d)) return [t, d]; }
+  return [20, 2];
+}
+const psyTraps = (t, d, rows, cols, unnamed) => {   // unnamed：名前（かん球・しつ球）を言う前（回1）
+  const h = PSY(t, d), tr = [], add = (v, msg) => { if (v !== h && !tr.some(x => x.v === v)) tr.push(trap(v, msg)); };
+  const DRY = unnamed ? '左の温度計' : 'かん球', WET = unnamed ? '右の温度計' : 'しつ球';
+  if (t - d >= PSY_T[0]) add(PSY(t - d, d), 'それは、' + WET + 'の' + (t - d) + '℃の行を見たよ。行は' + DRY + 'の温度だよ。');
+  for (const u of rows) if (u !== t) add(PSY(u, d), 'それは' + u + '℃の行だよ。' + DRY + 'の' + t + '℃の行を見よう。');
+  for (const c of cols) if (c !== d) add(PSY(t, c), 'それは差が' + c + '℃の列だよ。差は' + d + '℃。');
+  return tr;
+};
+function roundsOf8(R, rnd) {
+  // 回1（さわる）：布をぬらすと、右の温度計だけ下がる。差→表
+  const [t1, d1] = psyPick(rnd), h1 = PSY(t1, d1);
+  R.push({ t: 'wick', touch: true, T: t1, d: d1, tw: t1 - d1, psy: psyTable(t1, d1), prob: '@の部屋：温度計が2本。右の1本に、布をまいたよ',
+    name: 'ぬらしたほうを「しつ球」、ふつうのほうを「かん球」、2本で「乾湿計」というよ。',
+    steps: [{ k: 'num', unit: '℃', a: d1, known: 'diff', q: '2本の温度計の温度の差は、何℃？', look: ['dry', 'wet'],
+        hints: ['左の温度計と、右の温度計の上の数を見よう。', '大きいほうから小さいほうをひくよ。', t1 + '℃と' + (t1 - d1) + '℃だよ。'],
+        traps: [trap(t1 - d1, 'それは右の温度計の温度だよ。2本の差は？'), trap(t1, 'それは左の温度計の温度だよ。2本の差は？'), trap(2 * t1 - d1, 'たしたよ。差はひき算。')] },
+      { k: 'num', unit: '％', a: h1, final: true, q: '表で読むと、湿度は何％？', look: ['row:' + t1, 'col:' + d1],
+        hints: ['表の左のはしで、左の温度計の' + t1 + '℃の行をさがそう。', '表の上のはしで、差の' + d1 + '℃の列をさがそう。行と列が交わるますが湿度だよ。', t1 + '℃の行と、' + d1 + '℃の列が交わるますだよ。'],
+        traps: psyTraps(t1, d1, psyRows(t1), psyCols(d1), true) }],
+    test: { k: 'cell' } });
+  // 回2：温度計を読んで、表で湿度
+  const [t2, d2] = psyPick(rnd, [[t1, d1]]), h2 = PSY(t2, d2);
+  R.push({ t: 'psy', T: t2, d: d2, tw: t2 - d2, psy: psyTable(t2, d2), prob: '@の部屋：かん球' + t2 + '℃、しつ球' + (t2 - d2) + '℃',
+    steps: [{ k: 'num', unit: '％', a: h2, final: true, q: '湿度は何％？', look: ['row:' + t2, 'col:' + d2],
+      hints: ['まず、かん球としつ球の温度の差を出そう。', '行はかん球の温度、列は差だよ。', '差は' + d2 + '℃。' + t2 + '℃の行と' + d2 + '℃の列だよ。'],
+      traps: psyTraps(t2, d2, psyRows(t2), psyCols(d2)) }],
+    test: { k: 'cell' } });
+  // 回3：逆向き（湿度から、しつ球の温度）
+  let t3, d3;
+  for (let k = 0; k < 200; k++) { [t3, d3] = psyPick(rnd, [[t1, d1], [t2, d2]]); const row = range(0, PSY_D).map(c => PSY(t3, c)); if (row.filter(v => v === PSY(t3, d3)).length === 1) break; }
+  const h3 = PSY(t3, d3);
+  R.push({ t: 'psyRev', T: t3, d: d3, tw: t3 - d3, hideWet: true, psy: psyTable(t3, d3), prob: '@の部屋：かん球' + t3 + '℃。湿度は' + h3 + '％',
+    steps: [{ k: 'num', unit: '℃', a: d3, known: 'diff', q: '表で、かん球としつ球の差は何℃？', look: ['row:' + t3],
+        hints: ['表で、かん球の' + t3 + '℃の行をさがそう。', 'その行の中で、' + h3 + 'のますをさがして、上の差を読もう。', h3 + 'の上の数は' + d3 + 'だよ。'],
+        traps: [trap(h3, 'それは湿度（％）だよ。答えは温度の差（℃）。')].concat(psyCols(d3).filter(c => c !== d3).map(c => trap(c, '差が' + c + '℃なら、湿度は' + PSY(t3, c) + '％だよ。'))) },
+      { k: 'num', unit: '℃', a: t3 - d3, final: true, q: 'しつ球の温度は何℃？', look: ['dry', 'diff'],
+        hints: ['かん球の温度と、表で見つけた差を見よう。', 'しつ球は、ぬれているのでかん球より温度が低いよ。差の分だけ低い。', 'ひき算（' + MINUS + '）を使うよ。', '式は「' + t3 + MINUS + d3 + '」だよ。'],
+        traps: [trap(t3 + d3, 'しつ球はかん球より低いよ。たすのではなく、ひこう。'), trap(d3, 'それは差だよ。しつ球の温度は？')] }],
+    test: { k: 'wetTo' } });
+  // 回4：差が大きいと湿度は？（表を見て気づく）
+  R.push({ t: 'psyPick', T: t2, d: d2, tw: t2 - d2, psy: { rows: psyRows(t2), cols: psyCols(2), head: '湿度表（％）' }, prob: '@の部屋：湿度表を見よう',
+    steps: [{ k: 'pick', q: 'かん球としつ球の差が大きいほど、湿度は？', choices: ['低い', '高い', 'かわらない'], ok: 0, final: true, look: ['row:' + t2],
+      hints: ['表の1つの行を、左から右へ見ていこう。', '右へいくほど差が大きい。数はどうなっていく？'],
+      why: ['', '表の行を左から右へ見てみよう。数は大きくなる？小さくなる？', '表の行を左から右へ見てみよう。数はかわらない？'] }] });
+  R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '乾湿計の表は、どこを見る？', choices: ['かん球の温度の行と、差の列', 'しつ球の温度の行と、差の列', 'かん球の温度の行と、しつ球の温度の列'], ok: 0, final: true,
+    hints: ['表の左のはしは、どちらの温度計の温度だった？', '表の上のはしは、2本の温度の差だったね。'],
+    why: ['', '行はかん球（ぬれていないほう）の温度だよ。', '列はしつ球の温度ではなく、2本の差だよ。'] }] });
+}
+const examTb = kind => { const o = {}; for (let t = TMIN; t <= TMAX; t++) o[t] = kind === 'round' ? Math.round(TBL[t]) * 10 : L10(t); return o; };
+const examRows = (rnd, need) => {   // 問いで使う温度と、まぎらわしい行（5℃ごと）。7行まで
+  const s = new Set(need), lo = Math.max(TMIN, Math.min(...need) - 5), hi = Math.min(TMAX, Math.max(...need) + 5);
+  for (let t = Math.ceil(lo / 5) * 5; t <= hi; t += 5) s.add(t);
+  const a = [...s].sort((x, y) => x - y);
+  while (a.length > 7) { const extra = a.filter(t => !need.includes(t)); a.splice(a.indexOf(pk(rnd, extra)), 1); }
+  return a;
+};
+// n10÷d10×100（％）。tr1：小数第1位まで（その先は切りすて）、rd：小数第1位を四捨五入した整数、dg：小数第1位の数、h：小数第2位の数
+const pctRound = (n10, d10) => { const q = Math.floor(n10 * 1000 / d10); return { tr1: q / 10, rd: Math.floor((q + 5) / 10), dg: q % 10, h: Math.floor(n10 * 10000 / d10) % 10, exact: (n10 * 1000) % d10 === 0 }; };
+const roundHints = dg => ['小数第1位の数を見よう。', '小数第1位が5以上なら一の位を1ふやし、4以下ならそのまま。小数第1位から下はすてるよ。', '小数第1位は' + dg + 'だよ。'];
+const roundTraps = pr => [pr.dg >= 5 ? trap(Math.floor(pr.tr1), '小数第1位は' + pr.dg + '。5以上なので、一の位を1ふやそう。') : trap(Math.floor(pr.tr1) + 1, '小数第1位は' + pr.dg + '。4以下なので、一の位はそのままだよ。'), trap(pr.tr1, '小数第1位を四捨五入して、整数にしよう。')];
+const examHead = (r, kind) => Object.assign(r, { tb: examTb(kind), tbInt: kind === 'round', table: { rows: r.rowsX, head: '飽和水蒸気量' } });
+const FX = (kind, x) => kind === 'round' && x % 10 === 0 ? String(x / 10) : f1(x);    // 表の数の書き方（切りのよい表は整数）
+
+function roundsOf9(R, rnd) {
+  const kinds = shuffle(rnd, ['real', 'round', 'real', 'round']);
+  // 形A：気温・湿度→いまある量→冷やしたときの1m³の水てき→部屋ぜんぶ（体積をかける）
+  {
+    const kind = kinds[0], tb = examTb(kind);
+    let T, C, p, a, V;
+    for (let k = 0; k < 400; k++) {
+      if (kind === 'round') { T = pk(rnd, [20, 25, 30, 35]); p = pk(rnd, [50, 60, 70, 80, 90]); }
+      else { const pr = pk(rnd, PAIRS.filter(q => q[0] >= 15 && q[1] >= 40 && q[1] <= 90)); T = pr[0]; p = pr[1]; }
+      C = pk(rnd, [0, 5, 10, 15].filter(c => c <= T - 8));
+      if (C == null || tb[T] * p % 100) continue;
+      a = tb[T] * p / 100;
+      if (a - tb[C] >= 10 && tb[C] * p % 10 === 0) break;   // 水てき1g以上。わなの数（ちがう温度の限度で出したもの）も小数第2位まで
+    }
+    V = pk(rnd, [20, 30, 40, 50, 60, 80, 100]);
+    const d = a - tb[C], F = x => FX(kind, x);
+    R.push(examHead({ t: 'exA', T, C, p, V, amt10: a, rowsX: examRows(rnd, [C, T]), frost: true, hideAmt: true, coolShow: 'drop',
+      prob: '@の部屋：気温' + T + '℃、湿度' + p + '％、' + V + 'm³の部屋を、' + C + '℃まで冷やす',
+      steps: [
+        { k: 'num', unit: 'g', a: a / 10, known: 'amt', q: '気温' + T + '℃の空気1m³に、水蒸気は何gある？', look: ['row:' + T],
+          hints: ['表で、気温' + T + '℃の飽和水蒸気量を見つけよう。', '湿度' + p + '％は、飽和水蒸気量を100こに分けたうちの' + p + 'こ分だけ入っていること。', 'かけ算（' + TIMES + '）と、わり算（' + DIV + '）を使うよ。', '式は「' + F(tb[T]) + TIMES + p + DIV + '100」だよ。'],
+          traps: [trap(tb[C] * p / 1000, 'それは冷やしたあとの' + C + '℃で出した数だよ。いまの気温は' + T + '℃。', .05), trap(tb[T] * p / 10, '100でわるのをわすれているよ。'), trap(tb[T] / 10, 'それは満タン（100％）の量だよ。')] },
+        { k: 'num', unit: 'g', a: d / 10, known: 'drop', q: C + '℃まで冷やすと、1m³の空気から水てきは何g？', look: ['row:' + C, 'amt'],
+          hints: ['表で、冷やしたあとの' + C + '℃の飽和水蒸気量を見つけよう。', '水てきは、冷やしたあとの入れ物に入りきれずに、あふれた分。', 'ひき算（' + MINUS + '）を使うよ。', '式は「' + f1(a) + MINUS + F(tb[C]) + '」だよ。'],
+          traps: [DROP_SUM_TR(tb[T], tb[C]), trap(a / 10, 'それは、空気にあった水蒸気ぜんぶだよ。'), trap(tb[C] / 10, 'それは' + C + '℃の飽和水蒸気量。入りきれなかった分は？')] },
+        { k: 'num', unit: 'g', a: d * V / 10, final: true, q: '部屋ぜんぶ（' + V + 'm³）では、水てきは何g？', look: ['room'], big: true,
+          hints: ['部屋は、空気1m³の箱が' + V + 'こ集まったもの。', '1m³から出る水てきが、箱の数だけ出るよ。', 'かけ算（' + TIMES + '）を使うよ。', '式は「' + f1(d) + TIMES + V + '」だよ。'],
+          traps: [trap(d / 10, 'それは1m³の箱の分だよ。部屋は' + V + 'm³。'), trap(a * V / 10, 'それは部屋ぜんぶの水蒸気だよ。水てきの分は？'), trap((tb[T] - tb[C]) * V / 10, '飽和水蒸気量どうしをひいた数で出しているよ。')] }],
+      test: { k: 'tally' } }, kind));
+  }
+  // 形B：気温・露点→いまある量→湿度（小数第1位まで→四捨五入）
+  {
+    const kind = kinds[1], tb = examTb(kind);
+    let T, td, pr;
+    const up = rnd() < .7;   // 7わりは切り上がる組（切りすてとの差が出る）、3わりは切りすてる組
+    for (let k = 0; k < 400; k++) {
+      T = pk(rnd, [20, 25, 30, 35]); td = pk(rnd, [0, 5, 10, 15, 20].filter(t => t <= T - 5));
+      pr = pctRound(tb[td], tb[T]);
+      if (!pr.exact && pr.h < 5 && pr.rd < 100 && pr.dg !== 0 && ((up ? pr.dg >= 5 : pr.dg <= 4) || k > 300)) break;
+    }
+    const F = x => FX(kind, x);
+    R.push(examHead({ t: 'exB', T, td, amt10: tb[td], rowsX: examRows(rnd, [td, T]), frost: true, hideAmt: true,
+      prob: '@の部屋：気温' + T + '℃、露点' + td + '℃。湿度は、小数第1位を四捨五入して整数で',
+      steps: [
+        { k: 'num', unit: 'g', a: tb[td] / 10, known: 'amt', row: td, q: 'この空気1m³の水蒸気は何g？', look: ['row:' + td],
+          hints: ['露点の' + td + '℃のところを、表で見よう。', '露点では、いまある量が、ちょうどその温度の飽和水蒸気量。', td + '℃の右の数だよ。'],
+          traps: [trap(tb[T] / 10, 'それは気温' + T + '℃の飽和水蒸気量だよ。露点の' + td + '℃を見よう。'), trap(td, 'それは温度だよ。答えは水蒸気の量（g）。')] },
+        { k: 'num', unit: '％', a: pr.tr1, dec: true, over100: true, q: '湿度を、小数第1位まで計算すると何％？', look: ['amt', 'lim'],
+          hints: ['メモで計算しよう。わり算から先にするよ。', 'わり算の答えを100倍すると％。小数第1位まで出したら、その先は切りすててよいよ。', 'わり算（' + DIV + '）と、かけ算（' + TIMES + '）を使うよ。', '式は「' + F(tb[td]) + DIV + F(tb[T]) + TIMES + '100」だよ。'],
+          traps: [trap(pr.tr1 / 100, 'それは「何倍か」。100倍して％にしよう。', .006), trap(pr.rd, '先に、小数第1位まで出そう。')] },
+        { k: 'num', unit: '％', a: pr.rd, final: true, q: '小数第1位を四捨五入すると、何％？', look: ['amt', 'lim'], hints: roundHints(pr.dg), traps: roundTraps(pr) }],
+      test: { k: 'meter' } }, kind));
+  }
+  // 形C：いまある量→湿度（四捨五入を1つの問いで）→くもりはじめる温度
+  {
+    const kind = kinds[2], tb = examTb(kind);
+    let T, td, pr;
+    const up = rnd() < .7;
+    for (let k = 0; k < 400; k++) {
+      T = pk(rnd, [20, 25, 30, 35]); td = pk(rnd, [5, 10, 15, 20].filter(t => t <= T - 5));
+      pr = pctRound(tb[td], tb[T]);
+      if (!pr.exact && pr.rd < 100 && pr.dg !== 0 && ((up ? pr.dg >= 5 : pr.dg <= 4) || k > 300)) break;
+    }
+    const rows = examRows(rnd, [td, T]), F = x => FX(kind, x);
+    R.push(examHead({ t: 'exC', T, td, amt10: tb[td], rowsX: rows, frost: true,
+      prob: '@の部屋：気温' + T + '℃。空気1m³に水蒸気' + F(tb[td]) + 'g',
+      steps: [
+        { k: 'num', unit: '％', a: pr.rd, q: '湿度は何％？（小数第1位を四捨五入して整数で）', look: ['row:' + T, 'amt'], over100: true,
+          hints: ['表で、気温' + T + '℃の飽和水蒸気量を見つけよう。', '湿度は、いまある量が飽和水蒸気量のどれだけかを、％で表したもの。小数第1位を四捨五入する。', 'わり算（' + DIV + '）と、かけ算（' + TIMES + '）を使うよ。', '式は「' + F(tb[td]) + DIV + F(tb[T]) + TIMES + '100」だよ。'],
+          traps: roundTraps(pr).concat([trap(pr.tr1 / 100, 'それは「何倍か」。100倍して％にしよう。', .006)]) },
+        { k: 'num', unit: '℃', a: td, final: true, q: '何℃まで冷やすと、くもりはじめる？', look: ['row:' + td, 'amt'],
+          hints: ['表の右の数で、いまの量' + F(tb[td]) + 'をさがそう。', 'くもりはじめるのは、いまある量が、ちょうど飽和水蒸気量になる温度（露点）。', F(tb[td]) + 'の左は' + td + '℃だよ。'],
+          traps: [trap(T, 'それは、いまの気温だよ。'), trap(tb[td] / 10, F(tb[td]) + 'は水蒸気の量（g）。答えは温度（℃）。')].concat(rows.filter(u => u !== td && u !== T && tb[u] !== tb[td]).map(u => trap(u, u > td ? u + '℃では、まだくもらないよ。' : u + '℃では、もう水てきがたれているよ。'))) }],
+      test: { k: 'dew' } }, kind));
+  }
+  // 形D：朝と昼。昼の湿度→昼の空気1m³の水蒸気→部屋ぜんぶ（ちがう温度の飽和水蒸気量を使わない）
+  {
+    const kind = kinds[3], tb = examTb(kind);
+    let T, T1, p, a;
+    for (let k = 0; k < 400; k++) {
+      if (kind === 'round') { T = pk(rnd, [20, 25, 30, 35]); p = pk(rnd, [30, 40, 50, 60, 70]); }
+      else { const pr = pk(rnd, PAIRS.filter(q => q[0] >= 15 && q[1] >= 30 && q[1] <= 75)); T = pr[0]; p = pr[1]; }
+      T1 = pk(rnd, [5, 10, 15].filter(t => t <= T - 8));
+      if (T1 == null || tb[T] * p % 100) continue;
+      a = tb[T] * p / 100;
+      if (a < tb[T1] && tb[T1] * p % 10 === 0) break;   // 朝も水てきなし
+    }
+    const V = pk(rnd, [20, 30, 40, 50, 60, 80, 100]), F = x => FX(kind, x);
+    R.push(examHead({ t: 'exD', T, T2: T1, p, V, amt10: a, rowsX: examRows(rnd, [T1, T]), frost: true, hideAmt: true,
+      prob: '@の部屋：朝は' + T1 + '℃、昼は' + T + '℃。昼の湿度' + p + '％、' + V + 'm³の部屋',
+      steps: [
+        { k: 'num', unit: 'g', a: a / 10, known: 'amt', q: '昼の空気1m³に、水蒸気は何gある？', look: ['row:' + T],
+          hints: ['表で、昼の' + T + '℃の飽和水蒸気量を見つけよう。', '湿度' + p + '％は、飽和水蒸気量を100こに分けたうちの' + p + 'こ分。', 'かけ算（' + TIMES + '）と、わり算（' + DIV + '）を使うよ。', '式は「' + F(tb[T]) + TIMES + p + DIV + '100」だよ。'],
+          traps: [trap(tb[T1] * p / 1000, 'それは朝の' + T1 + '℃の飽和水蒸気量で出した数だよ。湿度' + p + '％は昼の湿度。', .05), trap(tb[T] * p / 10, '100でわるのをわすれているよ。'), trap(tb[T] / 10, 'それは満タン（100％）の量だよ。')] },
+        { k: 'num', unit: 'g', a: a * V / 10, final: true, q: '部屋ぜんぶ（' + V + 'm³）の水蒸気は何g？', look: ['room'], big: true,
+          hints: ['部屋は、空気1m³の箱が' + V + 'こ集まったもの。', '1m³の箱の水蒸気が、箱の数だけあるよ。', 'かけ算（' + TIMES + '）を使うよ。', '式は「' + f1(a) + TIMES + V + '」だよ。'],
+          traps: [trap(a / 10, 'それは1m³の箱の分だよ。部屋は' + V + 'm³。'), trap(tb[T] * V / 10, 'それは部屋ぜんぶが満タン（100％）のときの量だよ。')] }],
+      test: { k: 'tally' } }, kind));
+  }
+  R.push({ t: 'sum', prob: 'まとめ', steps: [{ k: 'pick', q: '冷やしたときの部屋ぜんぶの水てきは？', choices: ['1m³の水てき×体積', '1m³の水てきだけ', '限度の差×体積'], ok: 0, final: true,
+    hints: ['1m³の箱から出る水てきは、どうやって出した？', '部屋は、1m³の箱が体積の数だけ集まったもの。'],
+    why: ['', 'それは1m³の箱の分だけだよ。部屋は箱がたくさん。', '限度どうしではなく、いまある量からひこう。'] }] });
+}
+
 // 式の札の段のヒント（①光る②意味③記号④式）
 const hintsOf = s => s.k === 'build' ? [s.build.see, s.build.mean, s.build.sym, modelOf(s.build)] : (s.hints || []);
 // 数の答えを見る：{ ok } か { trap: 理由 } か {}
@@ -49046,7 +49443,7 @@ const answerText = s => {
   return '答えは' + fn(s.a) + u + '。';
 };
 
-return { MINUS, TIMES, DIV, PLUS, EQ, TBL, TMIN, TMAX, L10, f1, fn, STAGES, stageInfo, roundsOf, judgeBuild, judgeNum, parseIn, evalT, tokOf, hintsOf, answerText, shuffle, PAIRS, UNUSUAL, QUARTER, rowsNear, feq, fr };
+return { MINUS, TIMES, DIV, PLUS, EQ, TBL, TMIN, TMAX, L10, f1, fn, PSY, PSY_RAW, psyOk, HOURS, STAGES, stageInfo, roundsOf, judgeBuild, judgeNum, parseIn, evalT, tokOf, hintsOf, answerText, shuffle, PAIRS, UNUSUAL, QUARTER, rowsNear, feq, fr };
 })();
 /* ---------- ねこの肉球まど：画面（自分の全画面の層。記録は tangocho-shitsudo-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
    台は「まど」。左に指で動かす温度計、まん中に「空気1m³」の箱と、温度で大きさが変わる入れ物（入る限度）、右にその回の表。
@@ -49066,7 +49463,7 @@ const readRec = () => {
   try { const o = JSON.parse(raw); return isObj(o) ? o : null; } catch (e) { return null; }
 };
 // 記録の欄：star：{ 段階の id: ★1〜3 } / cb：さいだいのれんぞく / op：開いた回数 / sel：えらんだ段階 / dm：指のお手本を見た段階 / n：最後まで遊んだ回数
-// cust：迎えたお客さんの数（宿のランク） / paw：{ 猫: 肉球スタンプの数 }（肉球図鑑）。知らない欄（あとの版で足すもの）は消さずに残す
+// cust：迎えたお客さんの数（宿のランク） / paw：{ 猫: 肉球スタンプの数 }（肉球図鑑） / pg：{ 猫: くもったまどの肉球を当てた数 }。知らない欄（あとの版で足すもの）は消さずに残す
 const st = Object.assign({}, readRec() || {});
 st.v = 1;
 if (!isObj(st.star)) st.star = {};
@@ -49075,6 +49472,8 @@ for (const f of ['cb', 'op', 'n', 'cust']) if (!(Number.isInteger(st[f]) && st[f
 if (!isObj(st.dm)) st.dm = {};
 if (!isObj(st.paw)) st.paw = {};
 for (const k of Object.keys(st.paw)) if (!(Number.isInteger(st.paw[k]) && st.paw[k] >= 0 && st.paw[k] <= 999999)) delete st.paw[k];
+if (!isObj(st.pg)) st.pg = {};   // pg：{ 猫: くもったまどの肉球を当てた数 }（第2便）
+for (const k of Object.keys(st.pg)) if (!(Number.isInteger(st.pg[k]) && st.pg[k] >= 0 && st.pg[k] <= 999999)) delete st.pg[k];
 if (!SIDS.includes(st.sel)) st.sel = SIDS[0];
 const starOf = id => st.star[id] || 0;
 const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
@@ -49144,6 +49543,8 @@ const pawParts = p => {
     { x: -.5 * sp, y: -.12, rx: .15, ry: .2, r: -.35 }, { x: -.19 * sp, y: -.42, rx: .15, ry: .21, r: -.12 },
     { x: .19 * sp, y: -.42, rx: .15, ry: .21, r: .12 }, { x: .5 * sp, y: -.12, rx: .15, ry: .2, r: .35 }];
 };
+const pawG = p => ({ rot: p.rot * 2.5, sp: 1 + (p.sp - 1) * 3, s: 1, col: p.col });
+const pawFar = (a, b) => Math.abs(a.rot - b.rot) * 2.5 / 20 + Math.abs(a.sp - b.sp) * 3 / .25;   // 1.2以上なら、ひと目でちがう
 const pawSvg = (p, sz, ink) => {
   const parts = pawParts(p).map(e => '<ellipse cx="' + e.x.toFixed(3) + '" cy="' + e.y.toFixed(3) + '" rx="' + e.rx + '" ry="' + e.ry + '" transform="rotate(' + ((e.r || 0) * 57.3).toFixed(1) + ' ' + e.x.toFixed(3) + ' ' + e.y.toFixed(3) + ')"/>').join('');
   return '<svg class="shitsudoPawI" viewBox="-1 -1 2 2" width="' + sz + '" height="' + sz + '" aria-hidden="true"><g fill="' + (ink || p.col) + '" transform="rotate(' + p.rot + ') scale(' + (p.s * .82).toFixed(3) + ')">' + parts + '</g></svg>';
@@ -49223,7 +49624,7 @@ const renderMute = () => { const m = muted(); $s('shitsudoMu').innerHTML = m ? S
 const COL = {
   sky: '#e3f1ff', sky2: '#f6fbff', frame: '#c7d4ea', frame2: '#aebfdc', ink: '#18213a', sub: '#4f5a78', glass: 'rgba(80,110,165,.8)', glassF: 'rgba(255,255,255,.5)',
   vap: '#4aa3f0', vap2: 'rgba(74,163,240,.28)', vapL: '#1c6fc4', ok: '#14995a', okBg: '#d8f5e6', no: '#d83a22', hint: '#1d3cb4', unk: '#e0670f',
-  red: '#e2413a', red2: '#ff9a8f', tube: '#ffffff', box: 'rgba(60,100,170,.55)', boxF: 'rgba(255,255,255,.35)', meter: '#ff9f2e', meterBg: '#ffffff',
+  red: '#e2413a', blueT: '#1d5fc4', red2: '#ff9a8f', tube: '#ffffff', box: 'rgba(60,100,170,.55)', boxF: 'rgba(255,255,255,.35)', meter: '#ff9f2e', meterBg: '#ffffff',
   font: '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif'
 };
 const FZMIN = 14;   // 図の中の数字・ラベルは14px以上
@@ -49255,6 +49656,13 @@ const step = () => R && R.phase === 'ask' ? curStep() : null;
 const curStep = () => { const r = RN(); return r && r.steps ? r.steps[Math.min(R.si, r.steps.length - 1)] : null; };
 const isFinal = s => !!s && !!s.final;
 const guest = () => R && R.guests ? R.guests[Math.min(R.i, R.guests.length - 1)] : null;
+// その回の表の数（十分の一gの整数）。力だめしは問題ごとの表を使う（図と判定を同じ表で）
+const LIM10 = t => { const r = R && RN(); return r && r.tb ? r.tb[t] : SD.L10(t); };
+const tblTxt = v => { const r = R && RN(); return r && r.tbInt && v % 10 === 0 ? String(v / 10) : f1(v); };
+const COOLS = ['cool', 'drop', 'nodrop', 'dewT', 'dew', 'dewAmt', 'exA', 'exC', 'roomDrop'];   // 冷やすと、入りきれない分が水てきになる回
+const PSYS = ['wick', 'psy', 'psyRev', 'psyPick'];   // 2本の温度計（乾湿計）の回
+const HOURS = SD.HOURS;                               // 晴れた日のグラフの時こく（2時間ごと）
+const THERMO_TOUCH = ['thermo', 'cool', 'dewT'];                                   // 温度計を指で動かす、さわる回
 
 /* ---------- 描く：まど（いつも明るい） ---------- */
 const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
@@ -49279,6 +49687,16 @@ const drawWindow = () => {
     const u = reducedMo() ? 1 : clamp((performance.now() - s.t0) / 260, 0, 1);
     drawPaw(s.x * W, s.y * H, s.sz * (1.6 - .6 * ease(u)), guestOf(s.k).paw, .55 * u);
   }
+  // くもり（冷えて入りきれなくなった水蒸気が、まどにつく）。くもりの中に、ガラスに残っていた肉球の跡がうかぶ
+  const fa = R && R.vs ? R.vs.fogA || 0 : 0;
+  if (fa > .01) {
+    g.fillStyle = 'rgba(250,252,255,' + (.62 * fa).toFixed(3) + ')'; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,' + (.55 * fa).toFixed(3) + ')';
+    for (let i = 0; i < 30; i++) { g.beginPath(); g.arc((i * .618034 % 1) * W, ((i * .37 + .11) % 1) * H, 2 + (i % 3), 0, Math.PI * 2); g.fill(); }
+    if (R.hidPos && R.hidK) drawPaw(R.hidPos[0] * W, R.hidPos[1] * H, R.hidSz, pawG(guestOf(R.hidK).paw), Math.min(1, .5 + fa), 'rgba(90,120,180,.9)');
+    const dr = R.vs.dropA || 0;   // たれる水のすじ（入りきれない分が多いほど長い）
+    if (dr > .2) { g.strokeStyle = 'rgba(130,168,222,' + (.6 * fa).toFixed(3) + ')'; g.fillStyle = g.strokeStyle; g.lineWidth = 2.5; for (let i = 0; i < 7; i++) { const x = ((i * .29 + .07) % 1) * W, y0 = ((i * .53 + .05) % .5) * H, len = Math.min(H * .35, 8 + dr * 8); g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0 + len); g.stroke(); g.beginPath(); g.arc(x, y0 + len, 3, 0, Math.PI * 2); g.fill(); } }
+  }
 };
 // 図の中の札（ラベル）。LAST に入れる（字の大きさ・重なりを試験で見る）
 const label = (txt, x, y, o) => {
@@ -49300,7 +49718,7 @@ const label = (txt, x, y, o) => {
 
 // 計算スペースを広く開いているあいだは、図を台の上の6わりにまとめ、下を書く所にする
 const memoWide = () => { try { return !!(memo && open && R && memo.isOpen() && memo.isWide()); } catch (e) { return false; } };
-const HH = () => memoWide() ? Math.max(170, Math.round(H * .6)) : H;
+const HH = () => memoWide() ? Math.min(H, Math.max(170, Math.round(H * .6))) : H;
 const drawWriteZone = () => {
   const hh = HH(); if (hh >= H - 40) return;
   g.setLineDash([6, 5]); g.strokeStyle = 'rgba(29,60,180,.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(10, hh + 4); g.lineTo(W - 10, hh + 4); g.stroke(); g.setLineDash([]);
@@ -49398,15 +49816,16 @@ const cupLayout = () => {
   const sc = g.measureText('30').width + 12;                                 // 入れ物の目もりの字（g）
   const mw = vs.meter ? 10 + 14 + 5 + g.measureText('100％').width + 4 : 0;  // メーターと、その％の字
   const kw = vs.kettleSide ? clamp(W * .2, 60, 86) : 0;
+  const uw = vs.cool ? 12 + 20 + 5 + g.measureText('10').width + 4 : 0;   // 水てきの細い入れ物と、その目もりの字
   let tw = vs.table ? clamp(W * .3, 78, 116) : 0;
-  const over = left + sc + 44 + mw + kw + (tw ? tw + 6 : 0) + pad - W;
+  const over = left + sc + 44 + mw + kw + uw + (tw ? tw + 6 : 0) + pad - W;
   if (over > 0 && tw) tw = Math.max(68, tw - over);                         // せまい画面では表を細くする
   const right = W - pad - (tw ? tw + 6 : 0);
-  const avail = right - left - mw - kw;
+  const avail = right - left - mw - kw - uw;
   const cw = clamp((avail - sc) * .7, 40, 104);
   const cx = left + sc + Math.max(0, (avail - sc - cw) / 2);
   const yB = hh - 16, yT = 56;
-  return { th, cup: { x: cx, w: cw, yB, yT }, meter: mw ? { x: cx + cw + 10, w: 14 } : null, table: tw ? { x: W - pad - tw, w: tw } : null, kettle: kw ? { x: right - kw - 2, y: Math.max(40, yT - 6), w: kw, h: Math.min(80, (yB - yT) * .5) } : null };
+  return { th, cup: { x: cx, w: cw, yB, yT }, meter: mw ? { x: cx + cw + 10, w: 14 } : null, tube: uw ? { x: cx + cw + 12 + mw, w: 20 } : null, table: tw ? { x: W - pad - tw, w: tw } : null, kettle: kw ? { x: right - kw - 2, y: Math.max(40, yT - 6), w: kw, h: Math.min(80, (yB - yT) * .5) } : null };
 };
 const drawThermo = th => {
   const vs = R.vs, T = vs.tA;
@@ -49420,7 +49839,7 @@ const drawThermo = th => {
   for (let t = 0; t <= 35; t += 5) {
     const y = tY(t, th);
     g.beginPath(); g.moveTo(th.x + th.w, y); g.lineTo(th.x + th.w + 5, y); g.stroke();
-    if (t % step === 0 && !(vs.t2 != null && Math.abs(y - tY(vs.t2, th)) < 20)) label(String(t), th.x + th.w + 7, y, { align: 'left', px: 14, bg: null, pad: 0, col: COL.sub, keep: false });
+    if (t % step === 0 && !(vs.t2 != null && Math.abs(y - tY(vs.t2, th)) < 20) && !(vs.c != null && Math.abs(y - tY(vs.c, th)) < 20)) label(String(t), th.x + th.w + 7, y, { align: 'left', px: 14, bg: null, pad: 0, col: COL.sub, keep: false });
   }
   // 液（赤）
   const y = tY(clamp(T, 0, 35), th);
@@ -49430,7 +49849,7 @@ const drawThermo = th => {
   if (vs.drag) { g.fillStyle = '#fff'; g.beginPath(); g.arc(th.cx, y, 9, 0, Math.PI * 2); g.fill(); g.strokeStyle = COL.red; g.lineWidth = 3; g.stroke(); }
   // めあてを図に：温度計の回は、めあての温度に印（左の三角）
   const r0 = RN();
-  if (r0 && r0.t === 'thermo' && R.phase === 'touch') {
+  if (r0 && THERMO_TOUCH.includes(r0.t) && R.phase === 'touch') {
     const yT = tY(r0.target, th);
     g.fillStyle = '#ff7a00'; g.beginPath(); g.moveTo(th.x - 2, yT); g.lineTo(th.x - 11, yT - 6); g.lineTo(th.x - 11, yT + 6); g.closePath(); g.fill();
   }
@@ -49440,10 +49859,24 @@ const drawThermo = th => {
     g.strokeStyle = '#3b7bd9'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(th.x - 4, y2); g.lineTo(th.x + th.w + 4, y2); g.stroke();
     label('朝', th.x + th.w + 6, y2, { align: 'left', px: 14, pad: 3, col: '#1d4f9e', bg: 'rgba(232,242,255,.95)', line: '#3b7bd9', key: 'tempA' });
   }
+  // 冷やす温度（冷やす回）
+  if (vs.c != null) {
+    const yc = tY(vs.c, th);
+    g.strokeStyle = '#2a8fbf'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(th.x - 4, yc); g.lineTo(th.x + th.w + 4, yc); g.stroke();
+    R.cmarkAt = { x: th.x + th.w + 6, y: yc, c: vs.c };   // 字は、入れ物の札のあとで（drawCupView のおわり）
+  }
   const tl = (vs.t2 != null ? '昼' : '') + Math.round(T) + '℃';
   const tb = label(tl, th.cx - 6, 18, { align: 'left', px: 18, col: COL.red, bg: 'rgba(255,255,255,.92)', key: 'temp' });
   L.tempBox = tb;
-  if (vs.t2 != null) label('朝' + vs.t2 + '℃', tb.x + tb.w + 6, 18, { align: 'left', px: 16, col: '#1d4f9e', bg: 'rgba(232,242,255,.95)', line: '#3b7bd9', key: 'tempA2' });
+  const t2b = vs.t2 != null ? label('朝' + vs.t2 + '℃', tb.x + tb.w + 6, 18, { align: 'left', px: 16, col: '#1d4f9e', bg: 'rgba(232,242,255,.95)', line: '#3b7bd9', key: 'tempA2' }) : tb;
+  // 部屋の体積（部屋ぜんぶの回）。表にかかるときは、入れ物の上へ
+  const r1 = RN();
+  if (r1 && r1.V) {
+    const txt = '部屋' + r1.V + 'm³', tbx = L.lay && L.lay.table ? L.lay.table.x : W;
+    g.font = font(15); const bw = g.measureText(txt).width + 10;
+    if (t2b.x + t2b.w + 6 + bw < tbx - 4) label(txt, t2b.x + t2b.w + 6, 18, { align: 'left', px: 15, col: '#5a3d00', bg: 'rgba(255,244,214,.96)', line: '#e0a640', key: 'room' });
+    else if (L.tableBox && L.tableBox.y + L.tableBox.h + 30 < HH()) label(txt, L.tableBox.x + L.tableBox.w / 2, L.tableBox.y + L.tableBox.h + 16, { px: 15, col: '#5a3d00', bg: 'rgba(255,244,214,.96)', line: '#e0a640', key: 'room' });
+  }
   L.th = { x: th.x - 14, y: th.top - 16, w: th.w + 40, h: th.bot - th.top + 44 };
 };
 const scaleStep = k => [1, 2, 5, 10, 20, 50].find(s => s * k >= 18) || 50;
@@ -49494,7 +49927,7 @@ const drawCup = (C, M) => {
     g.strokeStyle = glow ? '#f0a800' : COL.glass; g.lineWidth = glow ? 4 : 2.5;
     g.beginPath(); g.moveTo(C.x - 3, rimY); g.lineTo(C.x, rimY + 2); g.lineTo(C.x, C.yB - 10); g.quadraticCurveTo(C.x, C.yB, C.x + 10, C.yB); g.lineTo(C.x + C.w - 10, C.yB); g.quadraticCurveTo(C.x + C.w, C.yB, C.x + C.w, C.yB - 10); g.lineTo(C.x + C.w, rimY + 2); g.lineTo(C.x + C.w + 3, rimY); g.stroke();
     g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(C.x + 7, rimY + 8); g.lineTo(C.x + 7, C.yB - 14); g.stroke();
-    if (frost) { const qh = C.yB - rimY, qp = qh < 100 ? 20 : 26; label('？', C.x + C.w / 2, vs.amtShow ? rimY + (qh - 24) / 2 : (rimY + C.yB) / 2, { px: qp, col: COL.unk, bg: null }); }   // 「いま」の札（下）にかからない所
+    if (frost) { const qh = C.yB - rimY, qp = qh < 100 ? 20 : 26; label('？', C.x + C.w / 2, vs.amtShow ? rimY + (qh - 24) / 2 : (rimY + C.yB) / 2, { px: qp, col: COL.unk, bg: null, key: 'qm' }); }   // 「いま」の札（下）にかからない所
     // あふれた水蒸気（ためしで入れすぎたとき）
     if (vs.over > 0) {
       const ou = vs.overT ? clamp((now - vs.overT) / 900, 0, 1) : 1;
@@ -49502,18 +49935,74 @@ const drawCup = (C, M) => {
       for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1, x = C.x + C.w / 2 + side * (C.w / 2 + 6 + (i % 3) * 5) * (.4 + .6 * ou), y = rimY - 6 + ou * (20 + (i * 13) % 40); g.beginPath(); g.arc(x, y, 3.2, 0, Math.PI * 2); g.fill(); }
     }
   }
+  // 冷やす回：はじめの量（点線）・入りきれない分（ななめの線）・冷やしたあとのふち（点線）・水てきの細い入れ物（入れ物と同じ目もり）
+  const U = L.lay && L.lay.tube;
+  let a0Y = null, l2Y = null;
+  L.tube = null;
+  if (vs.cool && !vs.hideCup) {
+    const ov = Math.max(0, amtG - limG);
+    if (ov > .04) {
+      a0Y = Math.max(C.yT - 14, C.yB - amtG * k);
+      g.save(); g.beginPath(); g.rect(C.x + 2, a0Y, C.w - 4, rimY - a0Y); g.clip();
+      g.strokeStyle = 'rgba(74,163,240,.6)'; g.lineWidth = 2;
+      for (let x = C.x - (rimY - a0Y); x < C.x + C.w; x += 9) { g.beginPath(); g.moveTo(x, rimY); g.lineTo(x + (rimY - a0Y), a0Y); g.stroke(); }
+      g.restore();
+      g.strokeStyle = R.glow.includes('a0') ? '#f0a800' : '#1c6fc4'; g.lineWidth = 2; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(C.x - 4, a0Y); g.lineTo(C.x + C.w + 4, a0Y); g.stroke(); g.setLineDash([]);
+      // 入りきれない分が、つぶになって細い入れ物へ（冷えたばかりのあいだだけ）
+      if (U && !reducedMo() && vs.dropT0 && now - vs.dropT0 < 1400) {
+        const u0 = (now - vs.dropT0) / 1400, x0 = C.x + C.w * .75, y0 = (a0Y + rimY) / 2, x1 = U.x + U.w / 2, y1 = C.yB - 12;
+        g.fillStyle = 'rgba(40,120,215,.9)';
+        for (let i = 0; i < 4; i++) { const u = (u0 * 2 + i / 4) % 1; g.beginPath(); g.arc(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - Math.sin(u * Math.PI) * 24, 3.5, 0, Math.PI * 2); g.fill(); }
+      }
+    }
+    if (vs.known.lim2 && vs.c != null) {
+      l2Y = C.yB - LIM10(vs.c) / 10 * k;
+      g.strokeStyle = R.glow.includes('lim2') ? '#f0a800' : '#2a8fbf'; g.lineWidth = 2.5; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(C.x - 6, l2Y); g.lineTo(C.x + C.w + 6, l2Y); g.stroke(); g.setLineDash([]);
+    }
+    if (U) {
+      const cap = Math.max(4, vs.kA * .5), tTop = C.yB - cap * k, wv = Math.min(ov, cap * 1.1), glowU = R.glow.includes('tube');
+      g.fillStyle = 'rgba(255,255,255,.88)'; rr(U.x, tTop, U.w, C.yB - tTop, 6); g.fill();
+      if (wv > 0) { g.save(); rr(U.x + 2, tTop, U.w - 4, C.yB - tTop - 1, 5); g.clip(); g.fillStyle = 'rgba(40,120,215,.85)'; g.fillRect(U.x, C.yB - wv * k, U.w, wv * k); g.restore(); }
+      g.strokeStyle = glowU ? '#f0a800' : COL.glass; g.lineWidth = glowU ? 3.5 : 2; rr(U.x, tTop, U.w, C.yB - tTop, 6); g.stroke();
+      const r = RN(), oneG = r && r.t === 'cool', ss = scaleStep(k);
+      g.strokeStyle = 'rgba(30,60,120,.55)'; g.lineWidth = 1.2;
+      for (let v = 1; v < cap; v++) if (oneG || v % ss === 0) { const y = C.yB - v * k; g.beginPath(); g.moveTo(U.x + 3, y); g.lineTo(U.x + U.w - 3, y); g.stroke(); }
+      L.tube = { x: U.x, y: tTop, w: U.w, h: C.yB - tTop, cap, ss };
+    }
+  }
   // 札：限度・いまある・すき間
   if (!vs.hideCup) {
     const kn = vs.known;
-    const limTxt = '限度' + (kn.lim ? f1(Math.round(vs.limT * 10)) + 'g' : '？g');
+    const limTxt = '限度' + (kn.lim && !vs.limHide ? tblTxt(Math.round(vs.limT * 10)) + 'g' : '？g');
     label(limTxt, C.x + C.w / 2, rimY - 15, { px: 15, col: kn.lim ? (vs.newK === 'lim' ? COL.ok : COL.ink) : COL.unk, key: 'lim', line: kn.lim ? null : '#f0a060' });
     if (vs.amtShow && amtG > 0 && !(vs.frost && !vs.reveal)) {
-      const txt = 'いま' + (kn.amt ? f1(Math.round(vs.amtT * 10)) + 'g' : '？g');
+      const txt = 'いま' + (kn.amt ? f1(Math.round((vs.cool && !vs.limHide ? Math.min(vs.amtT, vs.limT) : vs.amtT) * 10)) + 'g' : '？g');
       const ly = fillY + 14 < C.yB - 6 ? fillY + 13 : fillY - 13;
       label(txt, C.x + C.w / 2, clamp(ly, rimY + 12, C.yB - 10), { px: 14, col: COL.vapL, key: 'amt' });
     } else if (vs.amtShow && vs.frost && !vs.reveal) {
-      label('いま' + f1(Math.round(vs.amtT * 10)) + 'g', C.x + C.w / 2, C.yB - 14, { px: 14, col: COL.vapL, key: 'amt' });
+      label('いま' + (kn.amt ? f1(Math.round(vs.amtT * 10)) + 'g' : '？g'), C.x + C.w / 2, C.yB - 14, { px: 14, col: COL.vapL, key: 'amt' });
     }
+  }
+  // 冷やす回の札（ほかの札にかからない所へ）
+  if (vs.cool && !vs.hideCup) {
+    const keys = ['lim', 'amt', 'temp', 'tempA2', 'line', 'a0', 'lim2', 'cmark', 'tube', 'room', 'qm'];
+    const place = (txt, x, ys, o) => {   // ys：y の候補（数）か、[x, y] の候補
+      const pts = ys.map(v => Array.isArray(v) ? [v[0], clamp(v[1], 12, H - 12)] : [x, clamp(v, 12, H - 12)]);
+      const q = pts.find(([px, py]) => !hitsAny(boxOf(txt, px, py, o.px), keys));
+      if (!q && o.skip) return null;   // 見出しだけの札は、入る所がなければかかない
+      return label(txt, (q || pts[0])[0], (q || pts[0])[1], o);
+    };
+    if (a0Y != null) place('はじめ' + f1(Math.round(vs.amtT * 10)) + 'g', C.x + C.w / 2, [a0Y - 13, a0Y + 13, a0Y - 31], { px: 14, col: '#0b4f99', bg: 'rgba(235,245,255,.95)', line: '#1c6fc4', key: 'a0' });
+    if (L.tube) {
+      const named = R.S.id > 5 || R.i > 0 || R.phase === 'done', tx = L.tube.x + L.tube.w / 2, ty = [L.tube.y - 12, L.tube.y - 30, L.tube.y - 48].flatMap(v => [[tx, v], [tx + 14, v]]);
+      if (vs.tubeLine != null) {   // 子どもの答えの線（細い入れ物の上に、答えの札）
+        const y = C.yB - Math.min(vs.tubeLine, L.tube.cap * 1.15) * k;
+        g.strokeStyle = vs.lineCol || '#ff7a00'; g.lineWidth = 2.5; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(L.tube.x - 5, y); g.lineTo(L.tube.x + L.tube.w + 5, y); g.stroke(); g.setLineDash([]);
+        place('答え' + fn(vs.tubeLine) + 'g', tx, ty.map(([a, b]) => [a, Math.min(b, y - 14)]), { px: 15, col: '#8a3d00', bg: 'rgba(255,240,220,.95)', line: '#ff9a3c', key: 'line' });
+      } else place(named ? '水てき' : 'まどの水', tx, ty, { px: 14, col: '#0b4f99', bg: 'rgba(255,255,255,.92)', key: 'tube', skip: named });
+    }
+    // 冷やしたあとのふち：まだ冷やしていないあいだだけ札を出す（冷えたら、入れ物のふちそのものになる）
+    if (l2Y != null && Math.abs(vs.limA - LIM10(vs.c) / 10) > .05) place(vs.c + '℃で' + tblTxt(LIM10(vs.c)) + 'g', C.x + C.w / 2, [l2Y + 14, l2Y - 14, l2Y + 32], { px: 14, col: '#0d5a80', bg: 'rgba(225,245,255,.95)', line: '#2a8fbf', key: 'lim2' });
   }
   // ためしの線（子どもが答えた量・％の高さ）。札は「限度」「いま」の札にかからない所へ
   if (vs.line != null) {
@@ -49526,11 +50015,17 @@ const drawCup = (C, M) => {
       label(vs.lineTxt, C.x + C.w / 2, ly, { px: 15, col: '#8a3d00', bg: 'rgba(255,240,220,.95)', line: '#ff9a3c', key: 'line' });
     }
   }
+  drawCmark();
   // 入れ物の目もりの字（札にかかるものはかかない）
   scl.forEach(([v, y]) => {
     g.font = font(14); const w = g.measureText(String(v)).width;
-    if (!hitsAny({ x: C.x - 8 - w, y: y - 9, w, h: 18 }, ['lim', 'amt', 'line', 'temp', 'tempA2'])) label(String(v), C.x - 8, y, { align: 'right', px: 14, bg: null, pad: 0, col: COL.sub, keep: false });
+    if (!hitsAny({ x: C.x - 8 - w, y: y - 9, w, h: 18 }, ['lim', 'amt', 'line', 'temp', 'tempA2', 'tempA', 'cmark', 'a0', 'lim2', 'tube', 'room'])) label(String(v), C.x - 8, y, { align: 'right', px: 14, bg: null, pad: 0, col: COL.sub, keep: false });
   });
+  // 水てきの細い入れ物の目もりの字
+  if (L.tube) for (let v = L.tube.ss; v < L.tube.cap; v += L.tube.ss) {
+    const y = C.yB - v * k; g.font = font(14); const w = g.measureText(String(v)).width;
+    if (!hitsAny({ x: L.tube.x + L.tube.w + 3, y: y - 9, w, h: 18 }, ['lim', 'amt', 'line', 'a0', 'lim2', 'tube', 'tcap', 'th1', 'th2'])) label(String(v), L.tube.x + L.tube.w + 3, y, { align: 'left', px: 14, bg: null, pad: 0, col: COL.sub, keep: false });
+  }
   // メーター（満ちぐあい％）
   if (M && !vs.hideCup) {
     const mh = C.yB - rimY;
@@ -49556,8 +50051,9 @@ const drawTable = T => {
   const fit = Math.max(2, Math.floor((hh - 22) / 16) - 1);
   if (rows.length > fit) {
     // 図がとても低いときだけ。問いに要る行（その温度・ねらいの量・光っている行・まとめの10℃ごと）は必ず残す
-    const r = RN() || {}, need = t => R.glow.includes('row:' + t) || vs.rowOn === t || t === r.T || t === r.T2 || (r.target10 != null && SD.L10(t) === r.target10) || (r.t === 'sum' && t % 10 === 0);
-    const must = rows.filter(need), rest = rows.filter(t => !need(t)), st2 = Math.ceil(rest.length / Math.max(1, fit - must.length));
+    const r = RN() || {}, need = t => R.glow.includes('row:' + t) || vs.rowOn === t || t === r.T || t === r.T2 || t === r.C || t === r.td || (r.target10 != null && LIM10(t) === r.target10) || (r.t === 'sum' && t % 10 === 0);
+    const top = t => R.glow.includes('row:' + t) || vs.rowOn === t ? 0 : 1;   // 入りきらないときは、光っている行から
+    const must = rows.filter(need).sort((a, b) => top(a) - top(b)).slice(0, fit), rest = rows.filter(t => !need(t)), st2 = Math.ceil(rest.length / Math.max(1, fit - must.length));
     rows = must.concat(fit > must.length ? rest.filter((t, i) => i % st2 === 0).slice(0, fit - must.length) : []).sort((a, b) => a - b);
   }
   const n = rows.length;
@@ -49569,6 +50065,7 @@ const drawTable = T => {
   const tot = rh * (n + 1 + capN) + 4;
   let y = Math.max(10, (hh - tot) / 2 - 4);
   const c1 = Math.round(T.w * .45);
+  L.tableBox = { x: T.x, y, w: T.w, h: tot };
   g.fillStyle = 'rgba(255,255,255,.95)'; rr(T.x, y, T.w, tot, 10); g.fill();
   g.strokeStyle = '#9fb3d6'; g.lineWidth = 1.4; g.stroke();
   for (let i = 0; i < capN; i++) { label(cap[i], T.x + T.w / 2, y + rh / 2 + 2, { px: 14, h: lh, bg: null, pad: 0, col: COL.sub, key: 'tcap' }); y += rh; }
@@ -49581,22 +50078,305 @@ const drawTable = T => {
     const key = 'row:' + t, glow = R.glow.includes(key), hit = vs.rowOn === t;
     if (glow || hit) { g.fillStyle = glow ? '#ffe27a' : '#e3f6ea'; rr(T.x + 3, y, T.w - 6, rh, 6); g.fill(); }
     label(t + '℃', T.x + c1 / 2, y + rh / 2 + 1, { px, h: lh, bg: null, pad: 0, col: COL.ink, key });
-    label(f1(SD.L10(t)), T.x + c1 + (T.w - c1) / 2, y + rh / 2 + 1, { px, h: lh, bg: null, pad: 0, col: COL.ink, key: key + 'v' });
+    label(tblTxt(LIM10(t)), T.x + c1 + (T.w - c1) / 2, y + rh / 2 + 1, { px, h: lh, bg: null, pad: 0, col: COL.ink, key: key + 'v' });
     L.rows[t] = { x: T.x, y, w: T.w, h: rh };
     y += rh;
   });
 };
+/* ---------- 描く：晴れた日の気温と湿度のグラフ（段階7） ---------- */
+const DAY_T = [10, 35];
+const dayLayout = () => {
+  const hh = HH(), pad = 10, showT = R.si >= 1 || R.phase === 'done' || R.phase === 'test' || R.phase === 'wait';
+  const tw = showT && R.vs.table ? clamp(W * .27, 70, 108) : 0;
+  g.font = font(14);
+  const short = hh < 230, lw = g.measureText(short ? '35℃' : '35').width + 10, rw = g.measureText(short ? '100％' : '100').width + 10;
+  return { short, x0: pad + lw, x1: W - pad - (tw ? tw + 8 : 0) - rw, y0: short ? 42 : 66, y1: hh - (short ? 32 : 36), table: tw ? { x: W - pad - tw, w: tw } : null };
+};
+const dX = (G, h) => G.x0 + (h - 6) / 12 * (G.x1 - G.x0);
+const dYT = (G, t) => G.y1 - (t - DAY_T[0]) / (DAY_T[1] - DAY_T[0]) * (G.y1 - G.y0);
+const dYH = (G, p) => G.y1 - p / 100 * (G.y1 - G.y0);
+const drawDay = () => {
+  const r = RN(), D = r && r.day; if (!D) return;
+  const G = dayLayout(), vs = R.vs, now = performance.now(); L.lay = G;
+  L.graph = { x: G.x0 - 8, y: G.y0 - 12, w: G.x1 - G.x0 + 16, h: G.y1 - G.y0 + 34 };
+  if (G.table) drawTable(G.table);
+  const glow = R.glow.includes('graph');
+  g.fillStyle = 'rgba(255,255,255,.93)'; rr(G.x0 - 8, G.y0 - 12, G.x1 - G.x0 + 16, G.y1 - G.y0 + 20, 10); g.fill();
+  g.strokeStyle = glow ? '#f0a800' : '#9fb3d6'; g.lineWidth = glow ? 3.5 : 1.4; g.stroke();
+  // 目もり：5本の線を、左（気温10〜35℃）と右（湿度0〜100％）で同じにする
+  g.strokeStyle = 'rgba(120,140,180,.35)'; g.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const y = G.y1 - i / 5 * (G.y1 - G.y0);
+    g.beginPath(); g.moveTo(G.x0, y); g.lineTo(G.x1, y); g.stroke();
+    if ((G.y1 - G.y0) / 5 < 19 && i % 2 === 0) continue;   // 低いときは字を1本おき（15・25・35℃と20・60・100％）
+    const top = G.short && i === 5;
+    label(String(DAY_T[0] + i * 5) + (top ? '℃' : ''), G.x0 - 10, y, { align: 'right', px: 14, bg: null, pad: 0, col: COL.red, keep: false, key: 'dax' });
+    label(String(i * 20) + (top ? '％' : ''), G.x1 + 10, y, { align: 'left', px: 14, bg: null, pad: 0, col: COL.blueT, keep: false, key: 'dax' });
+  }
+  if (!G.short) {
+    label('気温℃', G.x0 - 8, G.y0 - 28, { align: 'left', px: 14, col: COL.red, bg: 'rgba(255,255,255,.9)', key: 'dTu' });
+    label('湿度％', G.x1 + 8, G.y0 - 28, { align: 'right', px: 14, col: COL.blueT, bg: 'rgba(255,255,255,.9)', key: 'dHu' });
+  }
+  g.strokeStyle = 'rgba(120,140,180,.6)';
+  const hStep = dX(G, 10) - dX(G, 6) >= 46 ? 4 : 6;   // せまいときは6・12・18時だけ
+  for (const h of HOURS) { const x = dX(G, h); g.beginPath(); g.moveTo(x, G.y1); g.lineTo(x, G.y1 + 4); g.stroke(); if ((h - 6) % hStep === 0) label(h + '時', h === HOURS[0] ? x - 4 : h === HOURS[HOURS.length - 1] ? x + 4 : x, G.y1 + 15, { align: h === HOURS[0] ? 'left' : h === HOURS[HOURS.length - 1] ? 'right' : null, px: 14, bg: null, pad: 0, col: COL.sub, keep: false, key: 'dax' }); }
+  // めあての時こく（さわる回）
+  if (R.phase === 'touch') { const xt = dX(G, r.target); g.fillStyle = '#ff7a00'; g.beginPath(); g.moveTo(xt, G.y1 + 2); g.lineTo(xt - 7, G.y1 + 12); g.lineTo(xt + 7, G.y1 + 12); g.closePath(); g.fill(); }
+  // 線：気温（赤）・湿度（青の点線）
+  const line = (ys, col, dash) => {
+    g.strokeStyle = col; g.lineWidth = 3; g.setLineDash(dash || []); g.beginPath();
+    HOURS.forEach((h, i) => { const x = dX(G, h); if (i) g.lineTo(x, ys[i]); else g.moveTo(x, ys[i]); }); g.stroke(); g.setLineDash([]);
+    g.fillStyle = col; HOURS.forEach((h, i) => { g.beginPath(); g.arc(dX(G, h), ys[i], 3.5, 0, Math.PI * 2); g.fill(); });
+  };
+  const yT = D.temps.map(t => dYT(G, t)), yH = D.hums.map(p => dYH(G, p));
+  line(yT, COL.red); line(yH, COL.blueT, [7, 4]);
+  // 水蒸気の量（ためしのとき）：どの時こくも、ほとんど同じ高さ
+  const B = vs.dayBars;
+  if (B) {
+    const u = reducedMo() ? 1 : clamp((now - B.t0) / B.d, 0, 1), hmax = (G.y1 - G.y0) * .32, sc = hmax / 20;
+    HOURS.forEach((h, i) => {
+      const a = SD.L10(D.temps[i]) * D.hums[i] / 1000, bh = Math.min(hmax * 1.3, (i === 4 ? r.amt10 / 10 : a) * sc * ease(u)), x = dX(G, h);
+      g.fillStyle = i === 4 ? 'rgba(30,150,90,.85)' : 'rgba(30,150,90,.45)'; rr(x - 6, G.y1 - bh, 12, bh, 3); g.fill();
+    });
+    const x4 = dX(G, 14);
+    if (u >= 1 && B.ok) label('14時' + fn(r.amt10 / 10) + 'g', x4, G.y1 - (r.amt10 / 10) * sc - 14, { px: 14, col: '#0f6b3c', bg: 'rgba(230,248,238,.95)', line: '#2a9a5c', key: 'dBar' });
+    const yv = G.y1 - Math.min(B.v, 26) * sc;
+    g.strokeStyle = B.col || '#ff7a00'; g.lineWidth = 2.5; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(x4 - 14, yv); g.lineTo(x4 + 14, yv); g.stroke(); g.setLineDash([]);
+  }
+  // 時こく（指で動かす）と、そのときの気温・湿度
+  const hi = Math.max(0, HOURS.indexOf(vs.hour)), x = dX(G, vs.hour), cg = R.glow.includes('cursor');
+  g.strokeStyle = cg ? '#f0a800' : '#ff7a00'; g.lineWidth = cg ? 4 : 2.5; g.beginPath(); g.moveTo(x, G.y0 - 8); g.lineTo(x, G.y1); g.stroke();
+  if (vs.drag) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x, G.y1 - 2, 8, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#ff7a00'; g.lineWidth = 3; g.stroke(); }
+  L.tempBox = label(vs.hour + '時', x, 18, { px: 18, col: '#8a3d00', bg: 'rgba(255,240,220,.95)', line: '#ff9a3c', key: 'hour' });
+  const side = hi >= 4 ? 'right' : 'left', ox = side === 'left' ? x + 8 : x - 8;
+  const keys = ['dT', 'dH', 'dBar', 'dTu', 'dHu', 'hour', 'dax'];
+  const put = (txt, y, o) => { const ys = [y, y - 20, y + 20, y - 40, y + 40, y - 60]; const b0 = yy => { const b = boxOf(txt, ox, yy, 15); b.x = side === 'left' ? ox : ox - b.w; return b; }; const yy = ys.find(v => v > G.y0 - 4 && v < G.y1 + 2 && !hitsAny(b0(v), keys)); return label(txt, ox, yy != null ? yy : y, Object.assign({ align: side, px: 15 }, o)); };
+  put(D.temps[hi] + '℃', yT[hi], { col: COL.red, bg: 'rgba(255,240,240,.95)', line: '#e06060', key: 'dT' });
+  put(D.hums[hi] + '％', yH[hi], { col: COL.blueT, bg: 'rgba(232,242,255,.95)', line: '#3b7bd9', key: 'dH' });
+};
+
+/* ---------- 描く：飽和水蒸気量のグラフ（段階6）。5℃ごとの入れ物のふち→点をつなぐと線 ---------- */
+const curveLayout = () => {
+  const hh = HH(), pad = 10; g.font = font(14);
+  const short = hh < 230, lw = g.measureText(short ? '40g' : '40').width + 10;
+  return { short, x0: pad + lw + 4, x1: W - pad - 24, y0: short ? 40 : 72, y1: hh - (short ? 32 : 36) };
+};
+const cX = (G, t) => G.x0 + t / 35 * (G.x1 - G.x0);
+const cY = (G, v) => G.y1 - v / 40 * (G.y1 - G.y0);
+const Lf = t => { const a = Math.floor(clamp(t, 0, 35)), b = Math.min(35, a + 1), f = clamp(t, 0, 35) - a; return (SD.L10(a) + (SD.L10(b) - SD.L10(a)) * f) / 10; };
+const drawCurve = () => {
+  const r = RN(); if (!r) return;
+  const G = curveLayout(), vs = R.vs, now = performance.now(); L.lay = G;
+  L.graph = { x: G.x0 - 8, y: G.y0 - 12, w: G.x1 - G.x0 + 16, h: G.y1 - G.y0 + 34 };
+  const glow = R.glow.includes('graph'), glowC = R.glow.includes('curve');
+  g.fillStyle = 'rgba(255,255,255,.93)'; rr(G.x0 - 8, G.y0 - 12, G.x1 - G.x0 + 16, G.y1 - G.y0 + 20, 10); g.fill();
+  g.strokeStyle = glow ? '#f0a800' : '#9fb3d6'; g.lineWidth = glow ? 3.5 : 1.4; g.stroke();
+  // 目もり：たては5gごと（字は10gごと）、よこは5℃ごと
+  g.strokeStyle = 'rgba(120,140,180,.3)'; g.lineWidth = 1;
+  const vStep = (G.y1 - G.y0) / 4 >= 19 ? 10 : 20;
+  for (let v = 0; v <= 40; v += 5) { const y = cY(G, v); g.beginPath(); g.moveTo(G.x0, y); g.lineTo(G.x1, y); g.stroke(); if (v % vStep === 0) label(String(v) + (G.short && v === 40 ? 'g' : ''), G.x0 - 10, y, { align: 'right', px: 14, bg: null, pad: 0, col: COL.sub, keep: false, key: 'cax' }); }
+  for (let t = 0; t <= 35; t += 5) { const x = cX(G, t); g.beginPath(); g.moveTo(x, G.y0); g.lineTo(x, G.y1 + 4); g.stroke(); label(String(t), x, G.y1 + 15, { px: 14, bg: null, pad: 0, col: COL.sub, keep: false, key: 'cax' }); }
+  label('℃', G.x1 + 10, G.y1 + 15, { align: 'left', px: 14, bg: null, pad: 0, col: COL.sub, keep: false, key: 'cax' });
+  if (!G.short) label('飽和水蒸気量（g）', G.x0 - 8, G.y0 - 30, { align: 'left', px: 14, col: COL.blueT, bg: 'rgba(255,255,255,.9)', key: 'cCap' });
+  // 5℃ごとの入れ物（なぞった所まで）と、ふちの点
+  const maxT = vs.cvMax == null ? 0 : vs.cvMax, ja = vs.cvJoin == null ? 0 : reducedMo() ? 1 : clamp((now - vs.cvJoin) / 900, 0, 1);
+  for (let t = 0; t <= Math.min(35, maxT); t += 5) {
+    const x = cX(G, t), y = cY(G, SD.L10(t) / 10), a = 1 - ja * .65;
+    g.fillStyle = 'rgba(80,150,230,' + (.18 * a) + ')'; rr(x - 7, y, 14, G.y1 - y, 3); g.fill();
+    g.strokeStyle = 'rgba(60,110,190,' + (.75 * a) + ')'; g.lineWidth = 1.5; g.stroke();
+    g.fillStyle = COL.blueT; g.beginPath(); g.arc(x, y, 4.5, 0, Math.PI * 2); g.fill();
+  }
+  // 点をつないだ線（なめらかに、0℃から35℃へのびる）
+  if (ja > 0) {
+    g.strokeStyle = glowC ? '#f0a800' : COL.blueT; g.lineWidth = glowC ? 5 : 3; g.beginPath();
+    const tEnd = 35 * ease(ja);
+    for (let t = 0; t <= tEnd + 1e-9; t += .5) { const x = cX(G, t), y = cY(G, Lf(t)); if (t) g.lineTo(x, y); else g.moveTo(x, y); }
+    g.stroke();
+  }
+  // 指で動かす温度と、その温度の入れ物（さわる回・答える前）
+  if ((R.phase === 'touch' || R.phase === 'okT' || (R.phase === 'ask' && vs.drag)) && vs.cvT != null) {
+    const t = vs.cvT, x = cX(G, t), lim = SD.L10(t) / 10, y = cY(G, lim), cg = R.glow.includes('cursor');
+    g.fillStyle = 'rgba(255,150,60,.16)'; rr(x - 9, y, 18, G.y1 - y, 4); g.fill();
+    g.strokeStyle = cg ? '#f0a800' : '#ff7a00'; g.lineWidth = cg ? 4 : 2.5; g.stroke();
+    g.setLineDash([4, 4]); g.beginPath(); g.moveTo(x, G.y0 - 8); g.lineTo(x, y); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(x, G.y1 - 2, 8, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#ff7a00'; g.lineWidth = 3; g.stroke();
+    L.tempBox = label(t + '℃', x, 18, { px: 18, col: '#8a3d00', bg: 'rgba(255,240,220,.95)', line: '#ff9a3c', key: 'cT' });
+    const side = x > (G.x0 + G.x1) / 2 ? 'right' : 'left';
+    label('限度' + f1(SD.L10(t)) + 'g', side === 'left' ? x + 13 : x - 13, Math.max(G.y0 + 2, y - 2), { align: side, px: 15, col: COL.blueT, bg: 'rgba(232,242,255,.95)', line: '#3b7bd9', key: 'cG' });
+  }
+  // いまの空気の点。冷やすと左へすすみ、線にぶつかった所でくもりはじめる
+  if (R.phase !== 'touch' && R.phase !== 'okT' && r.T != null) {
+    const a = r.amt10 / 10, C = vs.cvDew, xa = cX(G, r.T), ya = cY(G, a);
+    let tNow = r.T, u = 0;
+    if (C) {
+      u = reducedMo() ? 1 : clamp((now - C.t0) / C.d, 0, 1); tNow = r.T + (C.v - r.T) * ease(u);
+      g.strokeStyle = 'rgba(70,80,110,.65)'; g.lineWidth = 2; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(xa, ya); g.lineTo(cX(G, Math.max(tNow, Math.min(r.T, r.td))), ya); g.stroke(); g.setLineDash([]);
+      if (tNow < r.td) {   // 線をこえた：点は線にそって下がる。下がった分が水てき
+        g.strokeStyle = 'rgba(40,120,215,.9)'; g.lineWidth = 5; g.beginPath();
+        for (let t = r.td; t >= tNow - 1e-9; t -= .25) { const x = cX(G, t), y = cY(G, Lf(t)); if (t === r.td) g.moveTo(x, y); else g.lineTo(x, y); }
+        g.stroke();
+        const xn = cX(G, tNow); g.strokeStyle = 'rgba(40,120,215,.75)'; g.lineWidth = 3; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(xn, ya); g.lineTo(xn, cY(G, Lf(tNow))); g.stroke(); g.setLineDash([]);
+        if (u >= 1) label('水てき', xn + 8, (ya + cY(G, Lf(tNow))) / 2, { align: 'left', px: 14, col: COL.blueT, bg: 'rgba(232,242,255,.95)', key: 'cDrop' });
+      }
+      if (u >= 1) {   // 答えの温度から、まっすぐ上へ
+        const xv = cX(G, C.v); g.strokeStyle = C.col; g.lineWidth = 2.5; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(xv, G.y1); g.lineTo(xv, cY(G, tNow < r.td ? Lf(tNow) : a)); g.stroke(); g.setLineDash([]);
+        if (C.v === r.td) { g.strokeStyle = COL.ok; g.lineWidth = 3.5; g.beginPath(); g.arc(cX(G, r.td), ya, 12, 0, Math.PI * 2); g.stroke();
+          // 線の右下→右上→左上（線・目もりの字・水てきの札をよける）
+          const dT = '露点' + r.td + '℃', dx = cX(G, r.td), dC = [[dx + 14, ya + 21, 'left'], [dx + 14, ya - 21, 'left'], [dx - 14, ya - 21, 'right']].find(([x, y, al]) => { const b = boxOf(dT, 0, y, 15); b.x = al === 'left' ? x : x - b.w; return y > 10 && y < G.y1 + 2 && b.x > 2 && b.x + b.w < W - 2 && !hitsAny(b, ['cax', 'cG', 'cDrop', 'cT']); }) || [dx + 14, ya + 21, 'left'];
+          label(dT, dC[0], dC[1], { align: dC[2], px: 15, col: COL.ok, bg: COL.okBg, key: 'cDew' }); }
+      }
+    }
+    const yN = cY(G, tNow < r.td ? Lf(tNow) : a), xN = cX(G, tNow);
+    g.fillStyle = '#e0503c'; g.beginPath(); g.arc(xN, yN, 6.5, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+    // いまの点の札：右上（右はしに近いときは左上）→下→横。限度の札・目もりの字にかからない所
+    const sideN = r.T >= 25 ? 'right' : 'left', nTxt = 'いま' + f1(r.amt10) + 'g', nx = sideN === 'left' ? xa + 10 : xa - 10;
+    const nKeys = ['cG', 'cT', 'cax', 'cCap', 'cDew', 'cDrop'];
+    const ny = [ya - 15, ya + 15, ya].find(y => { const b = boxOf(nTxt, 0, y, 15); if (sideN === 'left') b.x = nx; else b.x = nx - b.w; return y > 10 && y < G.y1 && !hitsAny(b, nKeys); });
+    label(nTxt, nx, ny != null ? ny : ya - 15, { align: sideN, px: 15, col: '#a3301f', bg: 'rgba(255,238,234,.95)', line: '#e0503c', key: 'now' });
+  }
+};
+
+/* ---------- 描く：2本の温度計（乾湿計）と湿度表（段階8） ---------- */
+const psyLayout = () => {
+  const hh = HH(), pad = 10;
+  g.font = font(14);
+  const sw = g.measureText('35').width;
+  const dry = { x: pad + 6, w: 12, top: 60, bot: hh - 46 };
+  const wet = { x: dry.x + dry.w + 7 + sw + 22, w: 12, top: 60, bot: hh - 46 };
+  dry.cx = dry.x + dry.w / 2; wet.cx = wet.x + wet.w / 2;
+  const tx = wet.x + wet.w + 16;
+  return { dry, wet, th: dry, table: { x: tx, w: W - pad - tx } };
+};
+const drawPsyTh = (th, T, o) => {
+  const glow = R.glow.includes(o.key);
+  g.fillStyle = COL.tube; rr(th.x, th.top - 8, th.w, th.bot - th.top + 18, 6); g.fill();
+  g.strokeStyle = glow ? '#f0a800' : '#8ea3c8'; g.lineWidth = glow ? 3 : 1.6; g.stroke();
+  const span = th.bot - th.top, step = span / 7 >= 17 ? 5 : span / 3.5 >= 17 ? 10 : 35;
+  g.strokeStyle = '#8ea3c8'; g.lineWidth = 1.2;
+  for (let t = 0; t <= 35; t += 5) {
+    const y = tY(t, th);
+    g.beginPath(); g.moveTo(th.x + th.w, y); g.lineTo(th.x + th.w + 5, y); g.stroke();
+    if (o.scale && t % step === 0) {
+      const b = boxOf(String(t), 0, y, 14, 0); b.x = th.x + th.w + 7;
+      if (o.avoid && b.x < o.avoid.x + o.avoid.w && o.avoid.x < b.x + b.w && b.y < o.avoid.y + o.avoid.h && o.avoid.y < b.y + b.h) continue;   // 差の札の下になる数字は書かない
+      label(String(t), th.x + th.w + 7, y, { align: 'left', px: 14, bg: null, pad: 0, col: COL.sub, keep: false });
+    }
+  }
+  if (!o.hide) { const y = tY(clamp(T, 0, 35), th); g.fillStyle = COL.red; rr(th.x + 3, y, th.w - 6, th.bot - y + 6, 3); g.fill(); }
+  else if (!o.noQ) label('？', th.cx, (th.top + th.bot) / 2, { px: 20, col: COL.unk, bg: null });
+  g.fillStyle = o.hide ? '#c9d3e6' : COL.red; g.beginPath(); g.arc(th.cx, th.bot + 14, 12, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#8ea3c8'; g.lineWidth = 1.6; g.stroke();
+};
+const psyNamed = () => { const r = RN(); return R.S.id !== 8 || R.phase === 'done' || !r || r.t !== 'wick'; };   // かん球・しつ球の名前は、回1のおわりから
+const drawPsy = () => {
+  const r = RN(), vs = R.vs; if (!vs.psy) return;
+  const P = psyLayout(); L.lay = P;
+  drawPsyTable(P.table);
+  const named = psyNamed();
+  const showD = vs.known.diff || R.glow.includes('diff'), dy1 = tY(vs.dryT, P.dry), dy2 = vs.hideWet ? dy1 + 20 : tY(vs.wA, P.wet);
+  const dTxt = '差' + r.d + '℃', dX0 = (P.dry.x + P.wet.x + P.wet.w) / 2, dY0 = Math.min(P.dry.bot, dy2 + 16);
+  const dBox = vs.known.diff ? boxOf(dTxt, dX0, dY0, 14) : null;
+  drawPsyTh(P.dry, vs.dryT, { key: 'dry', scale: true, avoid: dBox });
+  drawPsyTh(P.wet, vs.wA, { key: 'wet', hide: vs.hideWet, noQ: !!dBox });
+  // ぬらした布と、水の入れ物（右の温度計）
+  const wt = P.wet, wg = R.glow.includes('wick');
+  if (vs.wet || R.phase === 'touch') {
+    g.fillStyle = vs.wet ? 'rgba(120,180,240,.75)' : 'rgba(235,235,225,.95)'; rr(wt.cx - 15, wt.bot - 4, 30, 34, 8); g.fill();
+    g.strokeStyle = wg ? '#f0a800' : 'rgba(90,120,170,.7)'; g.lineWidth = wg ? 3 : 1.4; g.stroke();
+    g.fillStyle = 'rgba(80,150,230,.85)'; rr(wt.cx - 16, wt.bot + 30, 32, 12, 4); g.fill();
+    L.wick = { x: wt.cx - 22, y: wt.bot - 10, w: 44, h: 56 };
+  }
+  // 温度の字・名前
+  const wl = vs.hideWet ? '？℃' : Math.round(vs.wA) + '℃';
+  label(Math.round(vs.dryT) + '℃', P.dry.cx, 18, { px: 17, col: COL.red, bg: 'rgba(255,255,255,.92)', key: 'dryT' });
+  L.tempBox = label(wl, P.wet.cx, 18, { px: 17, col: vs.hideWet ? COL.unk : COL.red, bg: 'rgba(255,255,255,.92)', key: 'wetT' });
+  if (named) { label('かん球', P.dry.cx, 41, { px: 14, col: COL.sub, bg: null, pad: 1, key: 'nDry' }); label('しつ球', P.wet.cx, 41, { px: 14, col: COL.blueT, bg: null, pad: 1, key: 'nWet' }); }
+  // 差（分かったら、2本のあいだに出す）
+  if (showD) {
+    g.strokeStyle = '#7a3cd0'; g.lineWidth = 2; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(P.dry.x + P.dry.w, dy1); g.lineTo(P.wet.x, dy1); g.moveTo(P.wet.x - 4, dy1); g.lineTo(P.wet.x - 4, dy2); g.stroke(); g.setLineDash([]);
+    if (vs.known.diff) label(dTxt, dX0, dY0, { px: 14, col: '#4d1f99', bg: 'rgba(243,236,255,.96)', line: '#7a3cd0', key: 'diff' });
+  }
+  L.th = { x: P.dry.x - 14, y: P.dry.top - 16, w: P.wet.x + P.wet.w - P.dry.x + 28, h: P.dry.bot - P.dry.top + 60 };
+};
+const drawPsyTable = T => {
+  const vs = R.vs, ps = vs.psy, hh = HH(), rows = ps.rows, cols = ps.cols, n = rows.length;
+  const rh = clamp((hh - 24) / (n + 3), 18, 28), tot = rh * (n + 3) + 6, px = rh >= 22 ? 15 : 14, lh = Math.min(px * 1.32, rh);
+  let y = Math.max(8, (hh - tot) / 2);
+  g.font = font(14); const c0 = Math.round(Math.max(T.w * .24, g.measureText('かん球').width + 10)), cw = (T.w - c0 - 4) / cols.length;
+  L.tableBox = { x: T.x, y, w: T.w, h: tot };
+  g.fillStyle = 'rgba(255,255,255,.95)'; rr(T.x, y, T.w, tot, 10); g.fill(); g.strokeStyle = '#9fb3d6'; g.lineWidth = 1.4; g.stroke();
+  label(ps.head, T.x + T.w / 2, y + rh / 2 + 3, { px: 14, h: lh, bg: null, pad: 0, col: COL.sub, key: 'tcap' }); y += rh;
+  const nm = psyNamed();
+  label('温度の差（℃）', T.x + c0 + (T.w - c0) / 2, y + rh / 2 + 2, { px: 14, h: lh, bg: null, pad: 0, col: COL.sub, key: 'th2' }); y += rh;
+  const cx = c => T.x + c0 + cw * (cols.indexOf(c) + .5);
+  L.cols = {};
+  cols.forEach(c => {
+    const gl = R.glow.includes('col:' + c);
+    if (gl) { g.fillStyle = 'rgba(255,226,122,.75)'; rr(cx(c) - cw / 2 + 1, y, cw - 2, rh * (n + 1), 6); g.fill(); }
+    label(String(c), cx(c), y + rh / 2 + 2, { px, h: lh, bg: null, pad: 0, col: COL.ink, key: 'ch:' + c });
+    L.cols[c] = cx(c);
+  });
+  label(nm ? 'かん球' : '左', T.x + c0 / 2 + 2, y + rh / 2 + 2, { px: 14, h: lh, bg: null, pad: 0, col: COL.sub, key: 'th1' });
+  g.strokeStyle = '#c3d0e8'; g.lineWidth = 1; g.beginPath(); g.moveTo(T.x + 4, y + rh + 1); g.lineTo(T.x + T.w - 4, y + rh + 1); g.moveTo(T.x + c0, y - rh + 4); g.lineTo(T.x + c0, y + rh * (n + 1)); g.stroke();
+  y += rh + 2;
+  L.rows = {};
+  rows.forEach(t => {
+    const gl = R.glow.includes('row:' + t);
+    if (gl) { g.fillStyle = 'rgba(255,226,122,.75)'; rr(T.x + 3, y, T.w - 6, rh, 6); g.fill(); }
+    label(t + '℃', T.x + c0 / 2 + 2, y + rh / 2 + 1, { px, h: lh, bg: null, pad: 0, col: COL.ink, key: 'row:' + t });
+    cols.forEach(c => {
+      const on = vs.cellOn && vs.cellOn.some(q => q[0] === t && q[1] === c);
+      if (on) { const q = vs.cellOn.find(q => q[0] === t && q[1] === c); g.strokeStyle = q[2] || COL.ok; g.lineWidth = 3; rr(cx(c) - cw / 2 + 2, y + 1, cw - 4, rh - 2, 6); g.stroke(); }
+      label(String(SD.PSY(t, c)), cx(c), y + rh / 2 + 1, { px, h: lh, bg: null, pad: 0, col: on ? '#0f5132' : COL.ink, key: 'cell' });
+    });
+    L.rows[t] = y + rh / 2; y += rh;
+  });
+};
+
+// 部屋ぜんぶのためし：1m³の箱が体積の数だけならび、順に光って合計がふえる
+const drawTally = () => {
+  const T = R.vs.tally; if (!T) return;
+  if (R.pg && !R.pg.done && performance.now() - T.t0 > T.d + 1300) return;
+  const u = clamp((performance.now() - T.t0) / T.d, 0, 1), n = Math.min(T.V, 100), cols = 10, rows = Math.ceil(n / cols);
+  const cs = clamp(Math.floor((Math.min(W - 40, 220) - 20) / cols) - 2, 7, 14), gw = cols * (cs + 2) - 2, gh = rows * (cs + 2) - 2;
+  const pw = gw + 24, ph = gh + 70, px = (W - pw) / 2, py = clamp(HH() * .5 - ph / 2, 6, HH() - ph - 4);
+  g.fillStyle = 'rgba(236,244,255,.86)'; g.fillRect(0, 0, W, HH()); LAST = [];   // うしろの図は、うすくおおう（字も見えなくする）
+  g.fillStyle = 'rgba(255,255,255,.97)'; rr(px, py, pw, ph, 12); g.fill(); g.strokeStyle = '#e0a640'; g.lineWidth = 2; g.stroke();
+  const per = T.a / T.V, want = clamp(T.v / per, 0, T.V), litF = want * u * n / T.V, lit = Math.floor(litF + 1e-9);
+  for (let i = 0; i < n; i++) {
+    const x = px + 12 + (i % cols) * (cs + 2), y = py + 34 + Math.floor(i / cols) * (cs + 2);
+    g.fillStyle = 'rgba(150,175,215,.35)'; g.fillRect(x, y, cs, cs);
+    const f = i < lit ? 1 : i === lit ? litF - lit : 0;
+    if (f > 0) { g.fillStyle = 'rgba(40,120,215,.85)'; g.fillRect(x, y + cs * (1 - f), cs, cs * f); }
+  }
+  const ok = Math.abs(T.v - T.a) < 1e-9, done = u >= 1;
+  label('1m³の箱' + T.V + 'こ（1こ' + fn(per) + 'g）', px + pw / 2, py + 17, { px: 14, bg: null, pad: 0, col: COL.sub, key: 'tallyH' });
+  const txt = !done ? '答え' + fn(T.v) + 'g' : ok ? '部屋ぜんぶ' + fn(T.a) + 'g' : T.v > T.a ? '答え' + fn(T.v) + 'gは多すぎ' : '答え' + fn(T.v) + 'g＝箱' + fn(Math.round(want * 10) / 10) + 'こ分';
+  label(txt, px + pw / 2, py + ph - 18, { px: 16, col: done ? (ok ? COL.ok : COL.no) : COL.ink, bg: done && ok ? COL.okBg : null, key: 'tally' });
+};
+// 温度計の「冷やす」の札：入れ物の札にかからない字（冷やす→○℃→字なし）。1回だけかく
+const drawCmark = () => {
+  const M = R.cmarkAt; if (!M || M.done) return; M.done = true;
+  const keys = ['lim', 'amt', 'a0', 'lim2', 'tube', 'line', 'room', 'qm', 'temp'];
+  const t = ['冷やす', M.c + '℃'].find(t => { const b = boxOf(t, 0, M.y, 14, 3); b.x = M.x; return !hitsAny(b, keys); });
+  if (t) label(t, M.x, M.y, { align: 'left', px: 14, pad: 3, col: '#0d5a80', bg: 'rgba(225,245,255,.95)', line: '#2a8fbf', key: 'cmark' });
+};
 const drawCupView = () => {
   const C = cupLayout(); L.lay = C;
   if (R.vs.table) drawTable(C.table);
+  R.cmarkAt = null;
   drawThermo(C.th);
   drawCup(C.cup, C.meter);
+  drawCmark();   // 入れ物がないときなど、まだかいていなければ
   if (R.vs.kettleSide || R.vs.pour) {
     const K = C.kettle || { x: C.cup.x + C.cup.w * .55, y: Math.max(8, L.cup.y - 70), w: 64, h: 56 };
     L.kettle = K;
     drawKettle(K, R.vs.pour ? 1 : (R.acting ? .6 : 0), 'fill');
     if (R.vs.pour && !reducedMo()) { g.strokeStyle = 'rgba(120,190,255,.8)'; g.lineWidth = 3; g.setLineDash([3, 6]); g.beginPath(); g.moveTo(L.spout.x, L.spout.y); g.quadraticCurveTo(L.spout.x - 10, (L.spout.y + L.cup.y) / 2, L.cup.x + L.cup.w / 2, L.cup.y + 8); g.stroke(); g.setLineDash([]); }
   }
+  drawTally();
+  // くもったら、かくれていた肉球の跡の場所をきめる（入れ物・表・温度計にかからない所）
+  if (R.vs.fogT > 0 && R.hidK && !R.hidPos) { R.hidSz = clamp(Math.min(W, H) * .14, 44, 56); R.hidPos = pawSpot(R.hidSz * .9); }
 };
 
 /* ---------- 描く：猫・ふきだし・紙ふぶき・判 ---------- */
@@ -49616,6 +50396,12 @@ const drawFx = () => {
       g.strokeStyle = f.line || '#f0a800'; g.lineWidth = 3; g.stroke();
       g.fillStyle = f.col || '#b05a00'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(f.txt, 0, 2); g.restore();
       (LAST = LAST || []).push({ t: f.txt, s: f.px || 26, x: W / 2 - tw / 2 - 14, y: (f.y || H * .3) - 24, w: tw + 28, h: 48, key: 'stamp', fx: 1 });
+    } else if (f.k === 'photo') {   // 肉球を当てた猫の、本物の写真
+      const im = IMG[f.key], r0 = clamp(Math.min(W, HH()) * .24, 40, 80), sc = reducedMo() ? 1 : Math.min(1, .6 + u / .12 * .4);
+      g.save(); g.globalAlpha = u > .85 ? (1 - u) / .15 : 1; g.translate(W / 2, HH() * .45); g.scale(sc, sc);
+      g.beginPath(); g.arc(0, 0, r0, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+      g.save(); g.clip(); if (im && im.complete && im.naturalWidth) g.drawImage(im, -r0, -r0, r0 * 2, r0 * 2); g.restore();
+      g.lineWidth = 5; g.strokeStyle = '#ffcf3f'; g.beginPath(); g.arc(0, 0, r0, 0, Math.PI * 2); g.stroke(); g.restore();
     }
   }
 };
@@ -49629,12 +50415,16 @@ const drawFinger = () => {
   if (!R || !R.demo || R.phase !== 'touch') return;
   const r = RN(), now = performance.now(), u = reducedMo() ? .5 : (now % 1500) / 1500;
   let x, y, txt;
-  if (r.t === 'thermo' && L.th) { x = L.th.x + 20; y = L.th.y + L.th.h * (.75 - .45 * Math.sin(u * Math.PI)); txt = '指で上下になぞる'; }
+  if (THERMO_TOUCH.includes(r.t) && L.th) { x = L.th.x + 20; y = r.t === 'thermo' ? L.th.y + L.th.h * (.75 - .45 * Math.sin(u * Math.PI)) : L.th.y + L.th.h * (.3 + .45 * u); txt = r.t === 'thermo' ? '指で上下になぞる' : '指で下になぞる'; }
+  else if (r.t === 'day' && L.graph) { x = L.graph.x + L.graph.w * (.12 + .6 * u); y = L.graph.y + L.graph.h * .55; txt = '指で左右になぞる'; }
+  else if (r.t === 'curve' && L.graph) { x = L.graph.x + L.graph.w * (.08 + .7 * u); y = L.graph.y + L.graph.h * .78; txt = '指で右へなぞる'; }
+  else if (r.t === 'wick' && L.wick) { x = L.wick.x + L.wick.w / 2; y = L.wick.y + L.wick.h * .4; txt = 'ここをタップ'; }
   else if (L.kettle) { x = L.kettle.x + L.kettle.w * .55; y = L.kettle.y + L.kettle.h * .62; txt = 'ここをタップ'; }
   else return;
   g.strokeStyle = 'rgba(255,170,0,' + (1 - u) + ')'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 16 + u * 22, 0, Math.PI * 2); g.stroke();
   g.fillStyle = 'rgba(255,170,0,.85)'; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill();
-  if (r.t === 'thermo' && L.tempBox) label(txt, L.tempBox.x + L.tempBox.w + 8, L.tempBox.y + L.tempBox.h / 2, { align: 'left', px: 16, col: '#7a4300', bg: 'rgba(255,246,214,.96)', line: '#f0a800', key: 'demo' });
+  if (r.t === 'wick') return;   // 布の所の輪だけ（問いの文に「布をタップ」と書いてある）
+  if ((THERMO_TOUCH.includes(r.t) || r.t === 'day' || r.t === 'curve') && L.tempBox) label(txt, L.tempBox.x + L.tempBox.w + 8, L.tempBox.y + L.tempBox.h / 2, { align: 'left', px: 16, col: '#7a4300', bg: 'rgba(255,246,214,.96)', line: '#f0a800', key: 'demo' });
   else {
     const keys = ['lim', 'amt', 'temp', 'tempA2', 'line', 'tcap', 'th1', 'th2'], K = L.kettle;
     const cand = [[x, y - 40, 'center'], [x, K.y + K.h + 14, 'center'], [K.x - 6, y, 'right'], [x, y + 40, 'center']];
@@ -49654,12 +50444,29 @@ function frame() {
   if (R && R.vs) {
     const vs = R.vs, sp = reducedMo() ? 1 : .2;
     for (const [a, t] of [['tA', 'tT'], ['limA', 'limT'], ['amtA', 'amtT'], ['kA', 'kT'], ['mA', 'mT']]) { const nv = animTo(vs[a], vs[t], sp); if (nv !== vs[a]) busy = true; vs[a] = nv; }
+    if (vs.wT != null && vs.wA !== vs.wT) {   // しつ球：水が蒸発して、ゆっくり下がる（1.5秒くらい）
+      const st0 = reducedMo() ? 99 : .12; vs.wA = Math.abs(vs.wT - vs.wA) <= st0 ? vs.wT : vs.wA + Math.sign(vs.wT - vs.wA) * st0; busy = true;
+      if (vs.wA === vs.wT && R.phase === 'touch' && RN().t === 'wick') later(() => { if (R && R.phase === 'touch' && R.vs.wA === R.vs.wT && R.vs.wet) touchOk(); }, 400);
+    }
+    if (vs.dayBars && performance.now() - vs.dayBars.t0 < vs.dayBars.d + 50) busy = true;
+    // くもり：入れ物のふちが、いまの量と同じか下になると、まどが白くなる（入りきれない分が多いほど白い）
+    const ov = vs.cool ? vs.amtA - vs.limA : -1;
+    vs.fogT = vs.cool && ov > -0.002 ? .4 + Math.min(.5, Math.max(0, ov) / 6) : 0;
+    vs.dropA = Math.max(0, ov);
+    const nf = animTo(vs.fogA || 0, vs.fogT, reducedMo() ? 1 : .15); if (nf !== vs.fogA) busy = true; vs.fogA = nf;
+    if (vs.tally && performance.now() - vs.tally.t0 < vs.tally.d + 1300) busy = true;
+    if (vs.cvJoin && performance.now() - vs.cvJoin < 1000) busy = true;
+    if (vs.cvDew && performance.now() - vs.cvDew.t0 < vs.cvDew.d + 100) busy = true;
+    if (vs.dropT0 && performance.now() - vs.dropT0 < 1500 && !reducedMo()) busy = true;
   }
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   LAST = []; L = {};
   drawWindow();
   if (R && R.view === 'box') drawBox();
   else if (R && R.view === 'cup') drawCupView();
+  else if (R && R.view === 'day') drawDay();
+  else if (R && R.view === 'curve') drawCurve();
+  else if (R && R.view === 'psy') drawPsy();
   if (R) drawWriteZone();
   drawFinger();
   drawFx();
@@ -49700,12 +50507,18 @@ const askSet = () => {
   $s('shitsudoProb').innerHTML = (r.t === 'sum' ? '<b>まとめ</b>' : '<b>' + esc(gst ? gst.n : '') + '</b>') + esc(r.t === 'sum' ? '気づいたことを、たしかめよう' : probText(r).replace(/^[^：]*：/, ''));
   const s = curStep();
   if (R.phase === 'touch') $s('shitsudoQ').textContent = touchQ(r);
+  else if (R.phase === 'done' && R.pg && !R.pg.done) $s('shitsudoQ').textContent = 'まどにうかんだ肉球は、だれの？形をくらべよう';
   else if (s) $s('shitsudoQ').textContent = qText(s);
   ansLine();
 };
 const touchQ = r => r.t === 'puff' ? 'やかんをタップして、水蒸気を' + r.target + 'g入れよう。入れたら「できた」' :
   r.t === 'thermo' ? '温度計を指で動かして、' + r.target + '℃にしよう' :
-  r.t === 'fill' ? '入れ物がちょうどいっぱいになるまで、やかんで水蒸気を入れよう' : '';
+  r.t === 'fill' ? '入れ物がちょうどいっぱいになるまで、やかんで水蒸気を入れよう' :
+  r.t === 'cool' ? '温度計を指で下げて、' + r.target + '℃まで冷やそう。まどを見ていてね' :
+  r.t === 'dewT' ? '温度計をゆっくり下げて、' + r.target + '℃まで冷やそう。まどはいつ白くなる？' :
+  r.t === 'day' ? 'グラフを指で左右になぞって、' + r.target + '時に合わせよう' :
+  r.t === 'curve' ? 'グラフの上を指で右へなぞって、0℃から35℃まで入れ物を見ていこう' :
+  r.t === 'wick' ? '右の温度計の布を、水でぬらそう（布をタップ）' : '';
 // 短い選択肢は2列にならべ、ヒントもその中に入れる（図を大きく残す）
 const pickTwo = s => s.k === 'pick' && s.choices.every(c => c.length <= 8);
 const ansLine = () => {
@@ -49728,14 +50541,16 @@ const ansLine = () => {
 
 /* ---------- 段階・回のはじめ ---------- */
 const newVs = () => ({ tA: 20, tT: 20, t2: null, limA: SD.L10(20) / 10, limT: SD.L10(20) / 10, amtA: 0, amtT: 0, kA: 20, kT: 20, mA: 0, mT: 0, table: null, meter: false, div10: false,
-  hideCup: false, frost: false, reveal: false, known: {}, newK: '', amtShow: true, line: null, lineTxt: '', pTarget: null, drag: false, over: 0, overT: 0, pour: false, kettleSide: false, rowOn: null });
+  hideCup: false, frost: false, reveal: false, known: {}, newK: '', amtShow: true, line: null, lineTxt: '', pTarget: null, drag: false, over: 0, overT: 0, pour: false, kettleSide: false, rowOn: null,
+  cool: false, c: null, fogT: 0, fogA: 0, dropA: 0, dropT0: 0, tubeLine: null, tally: null });
 const newStage = id => {
   const S = SD.stageInfo(id);
   const rounds = SD.roundsOf(id, rnd);
   const og = guestsOpen(), guests = [];
   let last = null;
   for (let i = 0; i < rounds.length; i++) { let c; for (let k = 0; k < 9; k++) { c = og[Math.floor(rnd() * og.length)]; if (c !== last) break; } guests.push(c); last = c; }
-  R = { S, rounds, guests, i: 0, si: 0, miss: 0, hintN: 0, combo: 0, maxC: 0, paws: 0, served: 0, stamps: [], glow: [], phase: 'none', view: id === 1 ? 'box' : 'cup', vs: newVs(), dots: [], hint: 0, wrong: 0, inp: '', toks: [], expr: '', demo: false, x: 0, picked: [] };
+  R = { S, rounds, guests, i: 0, si: 0, miss: 0, hintN: 0, combo: 0, maxC: 0, paws: 0, served: 0, stamps: [], glow: [], phase: 'none', view: id === 1 ? 'box' : 'cup', vs: newVs(), dots: [], hint: 0, wrong: 0, inp: '', toks: [], expr: '', demo: false, x: 0, picked: [],
+    hidK: null, hidPos: null, hidSz: 36, pg: null, fogSaid: false, pgN: 0 };
 };
 // つぶの場所（重ならないように、ます目に少しずらして置く）
 const layDots = (nb, ns) => {
@@ -49749,25 +50564,39 @@ const startRound = () => {
   memoClear();
   R.si = 0; R.hint = 0; R.wrong = 0; R.inp = ''; R.toks = []; R.expr = ''; R.glow = []; R.x = 0; R.picked = []; R.lastOk = false; R.gather = null; R.firstTry = true;
   vs.line = null; vs.lineTxt = ''; vs.over = 0; vs.pour = false; vs.reveal = false; vs.newK = ''; vs.drag = false; vs.rowOn = null; vs.mT = 0; vs.pTarget = null; vs.kettleSide = false; vs.t2 = null; vs.hideCup = false; vs.frost = false; vs.div10 = false;
+  vs.cool = false; vs.c = null; vs.tubeLine = null; vs.tally = null; vs.limHide = false; vs.dropT0 = 0; vs.fogA = 0; vs.fogT = 0; vs.dropA = 0; R.hidPos = null; R.pg = null; R.fogSaid = false;
+  // くもったまどに、かくれている肉球（その回のお客さんとはちがう猫。来るようになった猫の中から）
+  R.hidK = null;
+  if (R.S.id >= 5 && COOLS.includes(r.t)) { const gs = guestsOpen().filter(c => !guest() || c.k !== guest().k); R.hidK = gs.length ? gs[Math.floor(rnd() * gs.length)].k : null; }
   setMsg('');
+  vs.dayBars = null; vs.cellOn = null; vs.wT = null; vs.psy = null; vs.hideWet = false; vs.wet = false;
   if (r.t === 'puff' || r.t === 'count') { R.view = 'box'; R.dots = r.t === 'count' ? layDots(r.big, r.small) : []; }
-  else if (r.t !== 'sum') R.view = 'cup';
+  else if (r.t === 'curve') {   // 飽和水蒸気量のグラフ：0℃からなぞる
+    R.view = 'curve'; vs.cvT = 0; vs.cvMax = 0; vs.cvJoin = null; vs.cvDew = null; vs.drag = true; vs.known = {};
+  } else if (r.t === 'day') {   // 晴れた日のグラフ：6時から。表は式の段から出す
+    R.view = 'day'; vs.hour = HOURS[0]; vs.table = r.table; vs.drag = true; vs.known = {};
+  } else if (PSYS.includes(r.t)) {   // 2本の温度計と湿度表
+    R.view = 'psy'; vs.psy = r.psy; vs.dryT = r.T; vs.wet = r.t !== 'wick'; vs.wT = r.t === 'wick' ? r.T : r.tw; vs.wA = vs.wT; vs.hideWet = !!r.hideWet; vs.known = {}; vs.drag = false;
+  } else if (r.t !== 'sum') R.view = 'cup';
   if (R.view === 'cup' && r.t !== 'sum') {
     const T = r.T != null ? r.T : r.from != null ? r.from : vs.tT;
     vs.tT = T; if (R.i === 0 || reducedMo()) vs.tA = T;
     vs.t2 = r.T2 != null ? r.T2 : null;
-    vs.limT = SD.L10(T) / 10; vs.amtT = (r.amt10 || 0) / 10;
+    vs.limT = LIM10(T) / 10; vs.amtT = (r.amt10 || 0) / 10;
     vs.table = r.table || null;
-    vs.meter = R.S.id >= 4;
+    vs.meter = R.S.id === 4 || !!(r.test && r.test.k === 'meter');
     vs.div10 = !!(r.show && r.show.div10);
-    vs.known = { lim: !!(r.show && r.show.lim) || r.t === 'thermo' || r.t === 'fill', amt: true };
+    vs.known = { lim: !!(r.show && r.show.lim) || r.t === 'thermo' || r.t === 'fill' || (R.S.id >= 5 && !/^ex/.test(r.t)), amt: !r.hideAmt };
+    vs.cool = COOLS.includes(r.t);
+    vs.c = r.C != null && r.t !== 'cool' ? r.C : null;
+    if (vs.cool) { vs.limA = vs.limT; vs.amtA = vs.amtT; }   // 前の回の入れ物から動くあいだに、まどが白くならないように
     vs.amtShow = r.t !== 'read' && r.t !== 'rlook' && (r.amt10 || 0) > 0;
     // 入れ物の目もりの大きさ（その回で使う限度が、図いっぱいに近くなるように）
-    const need = r.t === 'thermo' ? 40 : r.t === 'rlook' ? 40 : Math.max(SD.L10(T) / 10, r.T2 != null ? SD.L10(r.T2) / 10 : 0);
+    const need = r.t === 'thermo' ? 40 : r.t === 'rlook' ? 40 : Math.max(LIM10(T) / 10, r.T2 != null ? LIM10(r.T2) / 10 : 0, (r.amt10 || 0) / 10);
     vs.kT = Math.max(6, need * 1.08); if (R.i === 0 || reducedMo()) vs.kA = vs.kT;
     vs.hideCup = r.t === 'read' || r.t === 'rlook';
-    vs.frost = r.t === 'pct';
-    vs.drag = r.t === 'thermo';
+    vs.frost = r.t === 'pct' || !!r.frost;
+    vs.drag = THERMO_TOUCH.includes(r.t) || !!r.explore;
     vs.kettleSide = r.t === 'fill';
     if (r.t === 'rev') { vs.amtT = 0; vs.pTarget = r.p; vs.known.pct = true; }
     if (r.t === 'rlook') { vs.limT = 0; vs.line = r.target10 / 10; vs.lineTxt = f1(r.target10) + 'g'; vs.lineCol = '#7a3cd0'; vs.hideCup = true; }
@@ -49779,7 +50608,7 @@ const startRound = () => {
   }
   if (r.touch) {
     R.phase = 'touch';
-    R.demo = !st.dm[R.S.id];
+    R.demo = !st.dm[r.t === 'curve' ? 'cv' : R.S.id];
     if (r.t === 'fill') vs.amtT = r.amt10 / 10;
   } else R.phase = 'ask';
   askSet(); setDock(); statSet(); kick();
@@ -49787,6 +50616,9 @@ const startRound = () => {
 };
 const startStep = () => {
   R.hint = 0; R.wrong = 0; R.inp = ''; R.toks = []; R.glow = []; R.firstTry = true;
+  const r0 = RN();
+  if (r0 && r0.t === 'day' && R.si >= 1) { R.vs.hour = r0.target; R.vs.drag = false; }   // 式の段からは、14時にもどして止める
+  if (r0 && r0.t === 'curve') { R.vs.cvT = r0.T; R.vs.cvMax = 35; if (!R.vs.cvJoin) R.vs.cvJoin = performance.now() - 2000; }   // 答える前は、いまの温度の入れ物から
   askSet(); setDock(); kick();
 };
 
@@ -49828,15 +50660,45 @@ const puffDone = () => {
   else if (R.x < r.target) { sfx('under'); say('まだ足りないよ〜', 1100); setMsg('つぶを数えてみよう。' + r.target + 'こ（' + r.target + 'g）になったら「できた」。', 'no'); }
   else { sfx('over'); say('多すぎ〜', 1100); setMsg('入れすぎたよ。「へらす」で、もどせるよ。', 'no'); }
 };
-const canDrag = () => { const r = R && RN(); return !!r && ((R.phase === 'touch' && r.t === 'thermo') || (R.phase === 'ask' && !!r.explore)); };
+const canDrag = () => { const r = R && RN(); return !!r && ((R.phase === 'touch' && THERMO_TOUCH.includes(r.t)) || (R.phase === 'ask' && !!r.explore && R.view !== 'day' && R.view !== 'curve')); };
+const canCurve = () => { const r = R && RN(); return !!r && r.t === 'curve' && (R.phase === 'touch' || (R.phase === 'ask' && R.si === 0)); };
+const setCurve = t => {
+  const r = RN(); if (!canCurve()) return;
+  t = clamp(Math.round(t), 0, 35); const vs = R.vs; if (t === vs.cvT) return;
+  if (R.demo) { R.demo = false; st.dm.cv = 1; saveSt(); }
+  const was = vs.cvMax || 0; vs.cvT = t; vs.cvMax = Math.max(was, t);
+  if (Math.floor(vs.cvMax / 5) > Math.floor(was / 5) || t % 5 === 0) sfx('tick');
+  if (R.phase === 'touch') { clearTimeout(judgeT); if (vs.cvMax >= 35) judgeT = setTimeout(() => { if (R && R.phase === 'touch' && R.vs.cvMax >= 35) touchOk(); }, 420); askSet(); }
+  kick();
+};
+const canHour = () => { const r = R && RN(); return !!r && r.t === 'day' && (R.phase === 'touch' || (R.phase === 'ask' && R.si === 0)); };
+const setHour = h => {
+  const r = RN(); if (!canHour()) return;
+  h = HOURS.reduce((a, b) => Math.abs(b - h) < Math.abs(a - h) ? b : a, HOURS[0]);
+  const vs = R.vs; if (h === vs.hour) return;
+  if (R.demo) { R.demo = false; st.dm[R.S.id] = 1; saveSt(); }
+  vs.hour = h; sfx('tick');
+  if (R.phase === 'touch') { clearTimeout(judgeT); if (h === r.target) judgeT = setTimeout(() => { if (R && R.phase === 'touch' && R.vs.hour === r.target) touchOk(); }, 520); askSet(); }
+  kick();
+};
+const wetIt = () => {
+  const r = RN(); if (!R || R.phase !== 'touch' || r.t !== 'wick' || R.vs.wet) return;
+  if (R.demo) { R.demo = false; st.dm[R.S.id] = 1; saveSt(); }
+  R.vs.wet = true; R.vs.wT = r.tw; sfx('pour'); say('布がぬれた。右の温度計を見ていてね', 1500, true); setDock(); kick();
+};
 const setTemp = (T, fromDrag) => {
   const r = RN(); if (!canDrag()) return;
   T = clamp(Math.round(T), SD.TMIN, SD.TMAX);
   const vs = R.vs; if (T === vs.tT) return;
   if (R.demo) { R.demo = false; st.dm[R.S.id] = 1; saveSt(); }
   const up = T > vs.tT;
-  vs.tT = T; vs.limT = SD.L10(T) / 10; if (!fromDrag || reducedMo()) vs.tA = T;
+  vs.tT = T; vs.limT = LIM10(T) / 10; if (!fromDrag || reducedMo()) vs.tA = T;
   sfx('tick');
+  // 入れ物のふちが、いまの量まで下がった：まどが白くなりはじめる（1回だけ知らせる）
+  if (vs.cool && LIM10(T) <= Math.round(vs.amtT * 10)) {
+    vs.dropT0 = performance.now();
+    if (!R.fogSaid) { R.fogSaid = true; sfx('pop'); say('あっ、まどが白くなってきた！', 1400, true); }
+  }
   if (T >= 28 && up && Math.random() < .3) say(pick(CAT.hot), 700); else if (T <= 6 && !up && Math.random() < .3) say(pick(CAT.cold), 700);
   if (R.phase === 'touch') {
     clearTimeout(judgeT);
@@ -49849,9 +50711,10 @@ let judgeT = 0;
 const touchOk = () => {
   const r = RN(); if (!R || R.phase !== 'touch') return;
   R.phase = 'okT'; R.demo = false; R.glow = [];
+  if (r.t === 'curve') { R.vs.cvMax = 35; R.vs.cvJoin = performance.now(); }
   sfx('ok', 3); stamp(pick(CAT.ok), { px: 24, y: H * .28 }); say(pick(CAT.thanks), 1200, true);
   if (!reducedMo()) fx.push({ k: 'ring', x: W / 2, y: H / 2, t0: performance.now(), d: 700 });
-  setMsg('<span class="ok">できた！</span>' + (r.t === 'puff' ? 'つぶ' + r.target + 'こ＝水蒸気' + r.target + 'g。' : r.t === 'fill' ? 'すき間は' + r.gap + 'gだったね。' : r.target + '℃になったよ。'));
+  setMsg('<span class="ok">できた！</span>' + (r.t === 'puff' ? 'つぶ' + r.target + 'こ＝水蒸気' + r.target + 'g。' : r.t === 'fill' ? 'すき間は' + r.gap + 'gだったね。' : r.t === 'cool' || r.t === 'dewT' ? r.target + '℃になったよ。まどを見て！' : r.t === 'day' ? r.target + '時になったよ。' : r.t === 'curve' ? '入れ物のふちの点が、なめらかな線でつながったよ！' : r.t === 'wick' ? '右の温度計が' + r.tw + '℃まで下がったよ。' : r.target + '℃になったよ。'));
   setDock(); kick();
   later(() => {
     if (r.steps && r.steps.length) { R.phase = 'ask'; R.si = 0; startStep(); }
@@ -49872,9 +50735,24 @@ const okStep = () => {
   const s = curStep();
   if (R.firstTry) { R.combo++; R.maxC = Math.max(R.maxC, R.combo); const w = comboWord(R.combo); if (w) { sfx('combo'); stamp(R.combo + 'れんぞく！' + w, { px: 22, y: H * .2, bg: '#fff0f6', line: '#ff6b8b', col: '#b0244e' }); } }
   sfx('ok', R.combo);
-  if (s.known) { R.vs.known[s.known] = true; R.vs.newK = s.known; if (s.known === 'lim' && RN().T != null) R.vs.rowOn = RN().T; }
+  learn(s);
   const c = $s('shitsudoSC'); c.classList.remove('pop'); if (!reducedMo()) { void c.offsetWidth; c.classList.add('pop'); }
 };
+// 分かった数を図にのこす（限度・冷やしたあとのふち・いまある量・水てき）
+const coolTo = c => {
+  const vs = R.vs; vs.c = c; vs.tT = c; vs.limT = LIM10(c) / 10; vs.dropT0 = performance.now();
+  if (reducedMo()) { vs.tA = c; vs.limA = vs.limT; }
+  kick();
+};
+function learn(s) {
+  if (!s || !s.known) return;
+  const vs = R.vs, r = RN();
+  vs.known[s.known] = true; vs.newK = s.known;
+  const rowT = s.row != null ? s.row : r.T;
+  if ((s.known === 'lim' || s.known === 'lim2') && rowT != null) vs.rowOn = rowT;
+  if (s.known === 'amt' && !(r.test && r.test.k === 'meter')) vs.frost = false;
+  if (s.known === 'drop' && r.C != null) { vs.known.lim2 = true; coolTo(r.C); }
+}
 const nextStep = () => {
   const r = RN();
   if (R.si + 1 >= r.steps.length) { roundDone(true); return; }
@@ -49917,7 +50795,7 @@ const revealAnswer = () => {
   const s = curStep(), r = RN();
   setMsg('答えは' + fn(s.a) + s.unit + '。' + (s.k === 'num' && s.revealWhy ? s.revealWhy : ''), 'hint');
   R.inp = fn(s.a); R.lastOk = true;
-  if (s.known) { R.vs.known[s.known] = true; R.vs.newK = s.known; }
+  if (!(isFinal(s) && r.test)) learn(s);
   if (isFinal(s) && r.test) { R.phase = 'test'; R.noJack = true; setDock(); ansLine(); later(() => runTest(s.a, true, true), 900); return; }
   R.phase = 'wait'; setDock(); ansLine();
   later(() => nextStep2(), 1600);
@@ -49926,7 +50804,12 @@ const nextStep2 = () => { const r = RN(); if (R.si + 1 >= r.steps.length) roundD
 const canTest = (r, v) => {
   const k = r.test.k;
   if (k === 'gather') return false;                         // 数え直すと答えが見えるので、まちがいはためさない
-  if (k === 'tempTo') return Number.isInteger(v) && v >= SD.TMIN && v <= SD.TMAX;
+  if (k === 'tempTo' || k === 'dew') return Number.isInteger(v) && v >= SD.TMIN && v <= SD.TMAX;
+  if (k === 'tally') return v <= 99999;
+  if (k === 'cool' || k === 'fillAt' || k === 'dayAmt') return v <= 99;
+  if (k === 'cell') return Number.isInteger(v) && v <= 100;
+  if (k === 'curveDew') return Number.isInteger(v) && v <= 35;
+  if (k === 'wetTo') return Number.isInteger(v) && v >= SD.TMIN && v <= RN().T;
   return v <= 999;
 };
 
@@ -49942,25 +50825,55 @@ const runTest = (v, ok, shown) => {
     vs.line = Math.min(v, vs.kT * 1.15); vs.lineTxt = '答え' + fn(v) + 'g'; vs.lineCol = '#ff7a00';
     dir = v > s.a ? 1 : v < s.a ? -1 : 0; sfx('pour');
   } else if (k === 'tempTo') {
-    vs.hideCup = false; vs.tT = v; vs.limT = SD.L10(v) / 10; if (reducedMo()) { vs.tA = v; vs.limA = vs.limT; } else vs.limA = 0;
+    vs.hideCup = false; vs.tT = v; vs.limT = LIM10(v) / 10; if (reducedMo()) { vs.tA = v; vs.limA = vs.limT; } else vs.limA = 0;
     dir = v > s.a ? 1 : v < s.a ? -1 : 0; sfx('tick');
   } else if (k === 'pour') {
-    vs.pour = true; const cap = SD.L10(r.T) / 10, tot = r.amt10 / 10 + v;
+    vs.pour = true; const cap = LIM10(r.T) / 10, tot = r.amt10 / 10 + v;
     vs.amtT = Math.min(cap, tot);
     dir = tot > cap + 1e-9 ? 1 : tot < cap - 1e-9 ? -1 : 0;
     sfx('pour'); later(() => sfx('pour'), 300); later(() => sfx('pour'), 600);
   } else if (k === 'meter') {
     vs.reveal = true; vs.mT = Math.min(v, 125); if (reducedMo()) vs.mA = vs.mT;
-    vs.line = (SD.L10(r.T) / 10) * Math.min(v, 125) / 100; vs.lineTxt = '答え' + fn(v) + '％'; vs.lineCol = '#ff7a00';
+    vs.line = (LIM10(r.T) / 10) * Math.min(v, 125) / 100; vs.lineTxt = '答え' + fn(v) + '％'; vs.lineCol = '#ff7a00';
     dir = v > s.a ? 1 : v < s.a ? -1 : 0; sfx('pour');
   } else if (k === 'pourPct') {
-    vs.pour = true; const cap = SD.L10(r.T) / 10;
+    vs.pour = true; const cap = LIM10(r.T) / 10;
     vs.amtT = Math.min(cap, v); vs.over = v > cap ? 1 : 0; vs.overT = performance.now();
     vs.mT = Math.min(125, v / cap * 100); if (reducedMo()) vs.mA = vs.mT;
     dir = v > s.a + 1e-9 ? 1 : v < s.a - 1e-9 ? -1 : 0; sfx('pour');
+  } else if (k === 'cool') {   // 冷やしたあとの温度まで下げて、入りきれない分を細い入れ物にためる。答えの線とくらべる
+    const d = (r.amt10 - LIM10(r.C)) / 10;
+    vs.tubeLine = v; vs.lineCol = '#ff7a00'; vs.known.lim2 = true; coolTo(r.C);
+    dir = v > d + 1e-9 ? 1 : v < d - 1e-9 ? -1 : 0; sfx('pour');
+  } else if (k === 'dew') {    // 答えの温度まで冷やす（ちょうど露点なら、そこでくもりはじめる）
+    coolTo(v); vs.c = r.C != null ? r.C : null;
+    dir = v > r.td ? 1 : v < r.td ? -1 : 0; sfx('tick');
+  } else if (k === 'fillAt') { // 露点の温度の入れ物に、答えの量を入れる
+    vs.frost = false; vs.known.amt = true; vs.amtT = v; if (reducedMo()) vs.amtA = v;
+    coolTo(r.td); vs.c = null; vs.limHide = true;
+    dir = v * 10 > LIM10(r.td) + 1e-6 ? 1 : v * 10 < LIM10(r.td) - 1e-6 ? -1 : 0; sfx('pour');
+  } else if (k === 'tally') {  // 部屋ぜんぶ：1m³の箱が順に光って、合計がふえる。答えの量で止まる（少なすぎると、箱が少ししか光らない）
+    vs.tally = { a: s.a, v, V: r.V, t0: performance.now(), d: reducedMo() ? 1 : 1000 };
+    dir = v > s.a + 1e-9 ? 1 : v < s.a - 1e-9 ? -1 : 0; sfx('pour'); later(() => sfx('pour'), 400);
+  } else if (k === 'dayAmt') { // 晴れた日：どの時こくも、水蒸気の量はほとんど同じ
+    vs.dayBars = { v, t0: performance.now(), d: reducedMo() ? 1 : 900, col: '#ff7a00' };
+    dir = v > s.a + 1e-9 ? 1 : v < s.a - 1e-9 ? -1 : 0; sfx('pour');
+  } else if (k === 'curveDew') {   // グラフ：いまの点が、答えの温度まで左へ（冷やす）
+    vs.cvDew = { v, t0: performance.now(), d: reducedMo() ? 1 : 1100, col: '#ff7a00' };
+    dir = v > r.td ? 1 : v < r.td ? -1 : 0; sfx('tick');
+  } else if (k === 'cell') {   // 湿度表：答えの数のますに輪（見たますが分かる）
+    const h = SD.PSY(r.T, r.d), cells = [];
+    if (v === h) cells.push([r.T, r.d, COL.ok]);
+    else for (const t of vs.psy.rows) for (const c of vs.psy.cols) if (SD.PSY(t, c) === v) cells.push([t, c, '#ff7a00']);
+    vs.cellOn = cells;
+    dir = v > h ? 1 : v < h ? -1 : 0; sfx('tick');
+  } else if (k === 'wetTo') {  // しつ球を答えの温度にして、表の列を光らせる
+    vs.hideWet = false; vs.wT = v; vs.known.diff = true;
+    const c = r.T - v; vs.cellOn = vs.psy.cols.includes(c) ? [[r.T, c, v === r.tw ? COL.ok : '#ff7a00']] : [];
+    dir = v > r.tw ? 1 : v < r.tw ? -1 : 0; sfx('tick');
   }
   kick();
-  later(() => resolveTest(v, ok, dir, shown), D + 150);
+  later(() => resolveTest(v, ok, dir, shown), D + (k === 'tally' ? 350 : 150));
 };
 const resolveTest = (v, ok, dir, shown) => {
   const r = RN(), vs = R.vs, s = curStep(), k = r.test.k;
@@ -49989,7 +50902,13 @@ const resolveTest = (v, ok, dir, shown) => {
       }
       const w = comboWord(R.combo); if (w) later(() => { sfx('combo'); stamp(R.combo + 'れんぞく！' + w, { px: 22, y: H * .2, bg: '#fff0f6', line: '#ff6b8b', col: '#b0244e', d: 1000 }); }, reducedMo() ? 0 : 900);
     } else { sfx('ok', R.combo); stamp(pick(CAT.ok), { px: 24, y: H * .28 }); say(pick(CAT.thanks), 1200); }
-    const okLine = k === 'pour' ? 'ちょうど満タン！' : k === 'meter' ? '満ちぐあいとメーターがぴったり！' : k === 'pourPct' ? 'ちょうど' + r.p + '％！' : k === 'tempTo' ? '入れ物がぴったり！' : k === 'grow' ? '入れ物がぴったり！' : 'ぴったり！';
+    if (k === 'cool' || k === 'fillAt' || k === 'dew') vs.lineCol = COL.ok;
+    vs.limHide = false;
+    if (k === 'dayAmt' && vs.dayBars) { vs.dayBars.col = COL.ok; vs.dayBars.ok = true; }
+    if (k === 'curveDew' && vs.cvDew) vs.cvDew.col = COL.ok;
+    const okLine = k === 'pour' ? 'ちょうど満タン！' : k === 'meter' ? '満ちぐあいとメーターがぴったり！' : k === 'pourPct' ? 'ちょうど' + r.p + '％！' : k === 'tempTo' ? '入れ物がぴったり！' : k === 'grow' ? '入れ物がぴったり！' :
+      k === 'cool' ? 'まどに水てき' + fn(s.a) + 'g、ぴったり！' : k === 'dew' ? 'ちょうど' + r.td + '℃で、くもりはじめた！' : k === 'fillAt' ? '露点の入れ物に、ちょうど満タン！' : k === 'tally' ? '部屋ぜんぶで' + fn(s.a) + 'g、ぴったり！' : k === 'dayAmt' ? '14時は' + fn(s.a) + 'g。ほかの時こくも、ほとんど同じ量！' :
+      k === 'cell' ? '表のますと、ぴったり！' : k === 'curveDew' ? 'ちょうど' + r.td + '℃で、点がグラフの線にぶつかった！' : k === 'wetTo' ? 'しつ球' + r.tw + '℃で、湿度' + SD.PSY(r.T, r.d) + '％。ぴったり！' : 'ぴったり！';
     setMsg((shown ? '答えは' + fn(s.a) + s.unit + '。' : '<span class="ok">' + (jack ? '大当たり！' : 'せいかい！') + '</span>') + okLine);
     statSet(); roundDone(true); return;
   }
@@ -49999,11 +50918,22 @@ const resolveTest = (v, ok, dir, shown) => {
     tempTo: dir > 0 ? '入れ物が大きすぎ〜（温度が高すぎ）' : '入れ物が小さすぎ〜（温度が低すぎ）',
     pour: dir > 0 ? pick(CAT.over) : pick(CAT.under),
     meter: v > 100 ? '100％をこえちゃった〜' : dir > 0 ? 'メーターが多すぎ〜' : 'メーターが少なすぎ〜',
-    pourPct: dir > 0 ? '入れすぎ〜' : 'まだ足りないよ〜'
+    pourPct: dir > 0 ? '入れすぎ〜' : 'まだ足りないよ〜',
+    cool: dir > 0 ? '水てきは、もっと少ないよ〜' : '水てきは、もっと多いよ〜',
+    dew: dir > 0 ? 'まだくもらないよ〜（温度が高すぎ）' : 'もう水てきがたれてる〜（温度が低すぎ）',
+    fillAt: dir > 0 ? 'あふれて、水てきになっちゃう〜' : 'まだすき間があるよ〜',
+    tally: dir > 0 ? '部屋ぜんぶは、もっと少ないよ〜' : '部屋ぜんぶは、もっと多いよ〜',
+    dayAmt: dir > 0 ? '14時の水蒸気は、もっと少ないよ〜' : '14時の水蒸気は、もっと多いよ〜',
+    cell: dir > 0 ? '湿度は、もっと低いよ〜' : '湿度は、もっと高いよ〜',
+    curveDew: dir > 0 ? 'くもりはじめるのは、もっと低い温度だよ〜' : 'くもりはじめるのは、もっと高い温度だよ〜',
+    wetTo: dir > 0 ? 'しつ球は、もっと低いよ〜' : 'しつ球は、もっと高いよ〜'
   }[k] || 'ちがうよ';
-  const sayTxt = { grow: dir > 0 ? 'もっと小さいよ〜' : 'もっと大きいよ〜', tempTo: dir > 0 ? '入れ物が大きすぎ〜' : '入れ物が小さすぎ〜', meter: v > 100 ? '100％をこえた〜' : dir > 0 ? '多すぎ〜' : '少なすぎ〜', pourPct: dir > 0 ? '入れすぎ〜' : 'まだ足りないよ〜' }[k] || dirTxt;
+  const sayTxt = { grow: dir > 0 ? 'もっと小さいよ〜' : 'もっと大きいよ〜', tempTo: dir > 0 ? '入れ物が大きすぎ〜' : '入れ物が小さすぎ〜', meter: v > 100 ? '100％をこえた〜' : dir > 0 ? '多すぎ〜' : '少なすぎ〜', pourPct: dir > 0 ? '入れすぎ〜' : 'まだ足りないよ〜',
+    cool: dir > 0 ? 'もっと少ないよ〜' : 'もっと多いよ〜', dew: dir > 0 ? 'まだくもらない〜' : 'もうたれてる〜', fillAt: dir > 0 ? 'あふれちゃう〜' : 'まだ入るよ〜', tally: dir > 0 ? '多すぎ〜' : '少なすぎ〜',
+    dayAmt: dir > 0 ? '多すぎ〜' : '少なすぎ〜', cell: dir > 0 ? '高すぎ〜' : '低すぎ〜', curveDew: dir > 0 ? 'まだ線にとどかない〜' : 'もう線をこえてる〜', wetTo: dir > 0 ? '高すぎ〜' : '低すぎ〜' }[k] || dirTxt;
   sfx(dir > 0 ? 'over' : 'under'); say(sayTxt, 1400, true);
-  setMsg(dirTxt + (R.pendMsg ? '　' + R.pendMsg : ''), 'no');
+  const joinMsg = m => m ? (R.S.id >= 5 ? m : dirTxt + '　' + m) : dirTxt;   // 段階5から：わなの理由だけにして、図を広く
+  setMsg(joinMsg(R.pendMsg), 'no');
   later(() => {
     // もとの図にもどす
     if (k === 'grow') { vs.hideCup = true; vs.line = null; }
@@ -50011,19 +50941,31 @@ const resolveTest = (v, ok, dir, shown) => {
     if (k === 'pour') { vs.amtT = r.amt10 / 10; vs.over = 0; }
     if (k === 'meter') { vs.reveal = false; vs.mT = 0; vs.line = null; }
     if (k === 'pourPct') { vs.amtT = 0; vs.mT = 0; vs.over = 0; }
+    if (k === 'cool' || k === 'dew' || k === 'fillAt') {   // はじめの温度にもどす
+      vs.tT = r.T; vs.limT = LIM10(r.T) / 10; vs.tubeLine = null; vs.c = r.C != null ? r.C : null;
+      if (k === 'fillAt') { vs.amtT = r.amt10 / 10; vs.frost = true; vs.known.amt = false; vs.limHide = false; }
+      if (reducedMo()) { vs.tA = vs.tT; vs.limA = vs.limT; vs.amtA = vs.amtT; }
+    }
+    if (k === 'tally') vs.tally = null;
+    if (k === 'dayAmt') vs.dayBars = null;
+    if (k === 'cell') vs.cellOn = null;
+    if (k === 'curveDew') vs.cvDew = null;
+    if (k === 'wetTo') { vs.cellOn = null; vs.wT = r.tw; vs.wA = r.tw; vs.hideWet = true; }
     const m = R.pendMsg; R.pendMsg = '';
-    afterWrong(m ? dirTxt + '　' + m : dirTxt);
+    afterWrong(joinMsg(m));
     kick();
   }, reducedMo() ? 700 : 1000);
 };
 // 肉球スタンプを押す場所（入れ物・温度計・表にかからない所を、まどの上のほうから）
-const pawSpot = () => {
-  const avoid = [L.cup, L.th, L.meter, L.box, L.kettle].filter(Boolean).map(b => ({ x: b.x - 20, y: b.y - 20, w: b.w + 40, h: b.h + 40 }));
+const pawSpot = rad => {
+  const m = rad || 20;
+  const avoid = [L.cup, L.th, L.meter, L.box, L.kettle, L.tube, L.tableBox, L.graph].concat(rad ? (LAST || []).filter(b => !b.fx) : []).filter(Boolean).map(b => ({ x: b.x - m, y: b.y - m, w: b.w + m * 2, h: b.h + m * 2 }));
   if (L.meter) avoid.push({ x: L.meter.x - 20, y: L.meter.y - 30, w: L.meter.w + 90, h: L.meter.h + 60 });   // メーターの％の字も
   if (L.lay && L.lay.table) avoid.push({ x: L.lay.table.x - 20, y: 0, w: L.lay.table.w + 40, h: H });
   if (L.lay && L.lay.cup) { const c = L.lay.cup; avoid.push({ x: c.x - 56, y: c.yT - 40, w: c.w + 76, h: c.yB - c.yT + 60 }); }   // 入れ物と目もりの字
   for (let k = 0; k < 40; k++) {
     const x = .1 + Math.random() * .8, y = .1 + Math.random() * .8, px = x * W, py = y * H;
+    if (rad && (px < rad || px > W - rad || py < rad + 28 || py > HH() - rad)) continue;
     if (!avoid.some(b => px > b.x && px < b.x + b.w && py > b.y && py < b.y + b.h) && !R.stamps.some(s => Math.hypot((s.x - x) * W, (s.y - y) * H) < 40)) return [x, y];
   }
   return [.12 + Math.random() * .2, .12 + Math.random() * .2];
@@ -50071,14 +51013,19 @@ const choose = i => {
 const TOUCH_HINTS = {
   puff: r => ['やかんをタップすると、つぶが1こ（1g）入るよ。', 'つぶを数えよう。' + r.target + 'こになったら「できた」。'],
   thermo: r => ['温度計を指で上下になぞろう。「上げる」「下げる」でも1℃ずつ動くよ。', '上の温度の字が' + r.target + '℃になるまで動かそう。'],
-  fill: r => ['やかんをタップすると、1gずつ入るよ。', '入れ物のすき間は、目もりで' + r.gap + 'gくらい。']
+  fill: r => ['やかんをタップすると、1gずつ入るよ。', '入れ物のすき間は、目もりで' + r.gap + 'gくらい。'],
+  cool: r => ['温度計を指で下になぞろう。「下げる」でも1℃ずつ動くよ。', '上の温度の字が' + r.target + '℃になるまで下げよう。'],
+  dewT: r => ['温度計を指で、ゆっくり下になぞろう。「下げる」でも1℃ずつ動くよ。', '上の温度の字が' + r.target + '℃になるまで下げよう。とちゅうで、まどを見てね。'],
+  day: r => ['グラフの上を、指で左右になぞろう。「すすむ」でも2時間ずつ動くよ。', '上の時こくの字が' + r.target + '時になるまで動かそう。'],
+  curve: r => ['グラフの上を、指で右へなぞろう。「すすむ」でも5℃ずつ動くよ。', '35℃まで行くと、入れ物のふちの点がつながるよ。'],
+  wick: r => ['右の温度計の下にある布をタップしよう。「布をぬらす」でもいいよ。', 'ぬらしたら、右の温度計の上の数を見ていよう。']
 };
 const useHint = () => {
   if (!R) return;
   const r = RN();
   if (R.phase === 'touch') {
     const hs = TOUCH_HINTS[r.t](r); if (R.hint >= hs.length) return;
-    R.glow = [r.t === 'thermo' ? 'thermo' : 'kettle'];
+    R.glow = [THERMO_TOUCH.includes(r.t) ? 'thermo' : r.t === 'day' || r.t === 'curve' ? 'cursor' : r.t === 'wick' ? 'wick' : 'kettle'];
     setMsg('ヒント' + (R.hint + 1) + '：' + hs[R.hint], 'hint'); R.hint++;
     if (R.hint === hs.length) R.hintN++;
     sfx('pop'); setDock(); kick(); return;
@@ -50101,7 +51048,29 @@ const roundDone = () => {
   const r1 = rankOf(st.cust), g1 = guestsOpen().length;
   if (r1 !== r0) later(() => { stamp('宿が「' + r1 + '」に！', { px: 22, y: H * .22, bg: '#e8f6ff', line: '#3b8fd9', col: '#134a85', d: 1100 }); sfx('combo'); if (g1 > g0) say(GUESTS[g1 - 1].n + 'が来るようになった！', 1800, true); }, reducedMo() ? 0 : 900);
   if (r.name) later(() => { const m = $s('shitsudoMsg'); m.innerHTML += '<span class="shitsudoName">' + esc(r.name) + '</span>'; }, reducedMo() ? 0 : 700);
-  statSet(); setDock(); ansLine(); kick();
+  // くもったまどに肉球がうかんだ回：だれの肉球か当てる（まちがいには数えない）
+  if (R.hidK && R.hidPos && R.vs.fogT > 0) R.pg = { k: R.hidK, opts: pawOpts(R.hidK), miss: [], done: false };
+  statSet(); setDock(); ansLine(); askSet(); kick();
+};
+// 肉球当ての3びき：うかんだ肉球と、向きか大きさがはっきりちがう2ひき（来るようになった猫の中から）
+// 来るようになった猫だけから。うかんだ肉球と、向きか指の開きがはっきりちがう2ひき（2ひきどうしも、はっきりちがう）
+const pawOpts = k => {
+  const me = guestOf(k).paw, cand = SD.shuffle(rnd, guestsOpen().filter(c => c.k !== k)).sort((a, b) => (pawFar(b.paw, me) >= 1.2) - (pawFar(a.paw, me) >= 1.2));
+  const o = [];
+  for (const c of cand) if (o.length < 2 && pawFar(c.paw, me) >= 1.2 && o.every(q => pawFar(guestOf(q).paw, c.paw) >= 1.2)) o.push(c.k);
+  for (const c of cand.slice().sort((a, b) => pawFar(b.paw, me) - pawFar(a.paw, me))) if (o.length < 2 && !o.includes(c.k)) o.push(c.k);
+  return SD.shuffle(rnd, o.concat([k]));
+};
+const pawGuess = k => {
+  if (!R || !R.pg || R.pg.done || R.pg.miss.includes(k) || R.phase !== 'done') return;
+  if (k !== R.pg.k) { R.pg.miss.push(k); sfx('bad'); say('ちがうみたい', 900); setMsg('ちがうみたい。指の開き方・向き・大きさを、まどの跡とくらべよう。', 'no'); setDock(); return; }
+  const c = guestOf(k);
+  R.pg.done = true; R.pgN++;
+  st.pg[k] = (st.pg[k] || 0) + 1; saveSt();
+  sfx('paw'); confetti(40); fx.push({ k: 'photo', key: k, t0: performance.now(), d: 1800 });
+  say(c.n + 'の肉球だった！', 1500, true);
+  setMsg('<span class="ok">当たり！</span>' + esc(c.n) + 'の肉球だったよ。肉球図鑑に入ったよ。');
+  setDock(); askSet(); statSet(); kick();
 };
 const nextRound = () => {
   if (R.i + 1 >= R.rounds.length) { endStage(); return; }
@@ -50112,7 +51081,7 @@ const showIntro = () => {
   newStage(st.sel);
   const S = R.S, p = $s('shitsudoPanel');
   showAsk(false);
-  if (S.id >= 2) { R.view = 'cup'; R.vs.tT = R.vs.tA = 20; R.vs.limT = R.vs.limA = SD.L10(20) / 10; R.vs.amtT = R.vs.amtA = 9; R.vs.kT = R.vs.kA = 40; R.vs.known = { lim: true, amt: true }; R.vs.meter = S.id >= 4; R.vs.mT = R.vs.mA = 0; }
+  if (S.id >= 2) { R.view = 'cup'; R.vs.tT = R.vs.tA = 20; R.vs.limT = R.vs.limA = SD.L10(20) / 10; R.vs.amtT = R.vs.amtA = 9; R.vs.kT = R.vs.kA = 40; R.vs.known = { lim: true, amt: true }; R.vs.meter = S.id === 4; R.vs.mT = R.vs.mA = 0; }
   else { R.view = 'box'; R.dots = layDots(9, 0); }
   p.innerHTML = '<div class="shitsudoCard"><h3><span>段階' + posOf(S.id) + '</span>' + esc(S.name) + '</h3>' +
     '<div class="shitsudoTop">' + stars(starOf(S.id)) + '</div>' +
@@ -50133,7 +51102,7 @@ const endStage = () => {
   p.innerHTML = '<div class="shitsudoCard shitsudoRes"><h3>クリア！</h3>' +
     '<div class="shitsudoTop">' + stars(star) + '</div>' +
     (first ? '<div class="shitsudoNew">はじめてのクリア！</div>' : '') +
-    '<div class="shitsudoRow"><span>まちがい' + R.miss + '</span><span>ヒント' + R.hintN + '</span><span>さいだい' + R.maxC + 'れんぞく</span><span>肉球' + PLUS + R.paws + '</span></div>' +
+    '<div class="shitsudoRow"><span>まちがい' + R.miss + '</span><span>ヒント' + R.hintN + '</span><span>さいだい' + R.maxC + 'れんぞく</span><span>肉球' + PLUS + (R.paws + R.pgN) + '</span></div>' +
     (star < 3 && R.miss === 0 ? '<div class="shitsudoNote">ヒントなしでできたら★3</div>' : '') +
     '<div class="shitsudoMemo"><b>' + esc(S.memo[0]) + '</b><span>' + esc(S.memo[1]) + '</span></div>' +
     '<div class="shitsudoTtl"><b>' + esc('宿「' + rk + '」') + '　<i class="shitsudoNw">' + esc('お客さん' + st.cust + '人') + '</i></b><span>' + esc(nr ? 'つぎの「' + nr[1] + '」まで、あと' + (nr[0] - st.cust) + '人' : pick(JOKE_RES[star])) + '</span></div>' +
@@ -50162,13 +51131,21 @@ const setDock = mode => {
   const r = RN();
   if (R.phase === 'touch' || R.phase === 'okT') {
     const live = R.phase === 'touch', hs = TOUCH_HINTS[r.t](r), hb = btn('hint', 'ghost sm', 'ヒント', !live || R.hint >= hs.length);
-    if (r.t === 'thermo') d.innerHTML = hb + btn('tdown', 'tool', '下げる', !live) + btn('tup', 'tool', '上げる', !live);
+    if (THERMO_TOUCH.includes(r.t)) d.innerHTML = hb + btn('tdown', 'tool', '下げる', !live) + btn('tup', 'tool', '上げる', !live);
+    else if (r.t === 'curve') d.innerHTML = hb + btn('cprev', 'tool', '◀もどす', !live || R.vs.cvT <= 0) + btn('cnext', 'tool', 'すすむ▶', !live || R.vs.cvT >= 35);
+    else if (r.t === 'day') d.innerHTML = hb + btn('hprev', 'tool', '◀もどす', !live || R.vs.hour <= HOURS[0]) + btn('hnext', 'tool', 'すすむ▶', !live || R.vs.hour >= HOURS[HOURS.length - 1]);
+    else if (r.t === 'wick') d.innerHTML = hb + btn('wet', 'tool', '布をぬらす', !live || R.vs.wet);
     else if (r.t === 'puff') d.innerHTML = hb + btn('unpuff', 'ghost sm', 'へらす', !live || R.x === 0) + btn('puff', 'tool', 'やかん', !live) + btn('puffOk', 'go', 'できた', !live || R.x === 0);
     else d.innerHTML = hb + btn('unpuff', 'ghost sm', 'へらす', !live || R.x === 0) + btn('puff', 'tool', 'やかん', !live);
     return;
   }
   if (R.phase === 'done') {
     const h = d.offsetHeight > 70 ? d.offsetHeight : 0;
+    if (R.pg && !R.pg.done) {   // 肉球当て：肉球の形と名前（写真は当てたときに出す）
+      d.innerHTML = '<div class="shitsudoPgs">' + R.pg.opts.map(k => { const c = guestOf(k), no = R.pg.miss.includes(k); return btn('pg:' + k, 'tool shitsudoPgB' + (no ? ' no' : ''), pawSvg(pawG(c.paw), 44, '#4f6690') + '<span>' + esc(c.n) + '</span>', no); }).join('') + '</div>';
+      d.style.minHeight = h ? h + 'px' : ''; d.classList.toggle('shitsudoKeepH', !!h);
+      return;
+    }
     d.innerHTML = btn('nextR', 'go', R.i + 1 >= R.rounds.length ? 'けっかを見る' : 'つぎのお客さんへ');
     d.style.minHeight = h ? h + 'px' : ''; d.classList.toggle('shitsudoKeepH', !!h);
     return;
@@ -50203,11 +51180,12 @@ const openSheet = () => {
 const openZukan = () => {
   const sh = $s('shitsudoShIn');
   const tot = Object.values(st.paw).reduce((a, b) => a + b, 0);
-  sh.innerHTML = '<h3>肉球図鑑</h3><p class="shitsudoShNote">予想で「大当たり！」を出すと、お客さんが、まどに肉球をぺたっとおしてくれるよ。いままで' + tot + 'こ。</p><div class="shitsudoZk">' +
+  sh.innerHTML = '<h3>肉球図鑑</h3><p class="shitsudoShNote">予想で「大当たり！」を出すと、お客さんが、まどに肉球をぺたっとおしてくれるよ。いままで' + tot + 'こ。' + (SIDS.some(id => id >= 5 && openOf(id)) ? 'くもったまどにうかんだ肉球を当てても、図鑑に入るよ。' : '') + '</p><div class="shitsudoZk">' +
     GUESTS.map(c => {
       const op = st.cust >= c.at, n = st.paw[c.k] || 0;
       if (!op) { const rk = RANKS.find(t => t[0] >= c.at); return '<div class="shitsudoZc lk"><span class="shitsudoZq">？</span><b>まだ来ていない</b><small>' + esc('宿が「' + (rk ? rk[1] : '') + '」になると来るよ') + '</small></div>'; }
-      return '<div class="shitsudoZc"><img alt="" src="' + PHOTO[c.k] + '"><b>' + esc(c.n) + '</b>' + (n ? pawSvg(c.paw, 34) + '<small>ぺたっ×' + n + '</small>' : '<small>まだ肉球なし</small>') + '</div>';
+      const q = st.pg[c.k] || 0;
+      return '<div class="shitsudoZc"><img alt="" src="' + PHOTO[c.k] + '"><b>' + esc(c.n) + '</b>' + (n || q ? pawSvg(c.paw, 34) + (n ? '<small>ぺたっ×' + n + '</small>' : '') + (q ? '<small>当てた×' + q + '</small>' : '') : '<small>まだ肉球なし</small>') + '</div>';
     }).join('') + '</div><button class="shitsudoB ghost" id="shitsudoZkX">もどる</button>';
 };
 const closeSheet = () => { $s('shitsudoSh').hidden = true; };
@@ -50230,6 +51208,11 @@ const onAct = a => {
   else if (a === 'puffOk') puffDone();
   else if (a === 'tup') setTemp(R.vs.tT + 1);
   else if (a === 'tdown') setTemp(R.vs.tT - 1);
+  else if (a === 'cprev') { setCurve(Math.ceil(R.vs.cvT / 5) * 5 - 5); setDock(); }
+  else if (a === 'cnext') { setCurve(Math.floor(R.vs.cvT / 5) * 5 + 5); setDock(); }
+  else if (a === 'hprev') { setHour(R.vs.hour - 2); setDock(); }
+  else if (a === 'hnext') { setHour(R.vs.hour + 2); setDock(); }
+  else if (a === 'wet') wetIt();
   else if (/^kp[0-9]$/.test(a)) kpDigit(a.slice(2));
   else if (a === 'kpDot') kpDigit('.');
   else if (a === 'kpClr') kpClear();
@@ -50238,6 +51221,7 @@ const onAct = a => {
   else if (a === 'tkBack') tokBack();
   else if (a === 'tkOk') buildDone();
   else if (/^pk:/.test(a)) choose(+a.slice(3));
+  else if (/^pg:/.test(a)) pawGuess(a.slice(3));
 };
 let dockDown = null, dockUp = 0, downAt = 0;
 root.addEventListener('pointerdown', () => { downAt = performance.now(); }, true);
@@ -50271,12 +51255,29 @@ cv.addEventListener('pointerdown', e => {
   if (!R || !RN()) return;
   const rc = cv.getBoundingClientRect(), px = e.clientX - rc.left, py = e.clientY - rc.top, r = RN();
   if (R.phase === 'touch' && (r.t === 'puff' || r.t === 'fill') && (inBox(L.kettle, px, py, 12) || (r.t === 'puff' && inBox(L.box, px, py, 0)))) { e.preventDefault(); ac(); puffOnce(); return; }
+  if (R.phase === 'touch' && r.t === 'wick' && (inBox(L.wick, px, py, 14) || inBox(L.th, px, py, 0))) { e.preventDefault(); ac(); wetIt(); return; }
+  if (canCurve() && inBox(L.graph, px, py, 14)) {
+    e.preventDefault(); ac(); try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+    cvPtr = e.pointerId; setCurve(cvAtX(px)); return;
+  }
+  if (canHour() && inBox(L.graph, px, py, 14)) {
+    e.preventDefault(); ac(); try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+    cvPtr = e.pointerId; setHour(hourAtX(px)); return;
+  }
   if (canDrag() && inBox(L.th, px, py, 18)) {
     e.preventDefault(); ac(); try { cv.setPointerCapture(e.pointerId); } catch (er) {}
     cvPtr = e.pointerId; const T = tempAtY(py); if (T != null) setTemp(T, true);
   }
 });
-cv.addEventListener('pointermove', e => { if (cvPtr === null || e.pointerId !== cvPtr) return; const rc = cv.getBoundingClientRect(), T = tempAtY(e.clientY - rc.top); if (T != null) setTemp(T, true); });
+const cvAtX = px => { const G = L.lay; if (!G || G.x1 == null) return 0; return (px - G.x0) / (G.x1 - G.x0) * 35; };
+const hourAtX = px => { const G = L.lay; if (!G || G.x1 == null) return HOURS[0]; return 6 + (px - G.x0) / (G.x1 - G.x0) * 12; };
+cv.addEventListener('pointermove', e => {
+  if (cvPtr === null || e.pointerId !== cvPtr) return;
+  const rc = cv.getBoundingClientRect();
+  if (R && R.view === 'day') { setHour(hourAtX(e.clientX - rc.left)); return; }
+  if (R && R.view === 'curve') { setCurve(cvAtX(e.clientX - rc.left)); return; }
+  const T = tempAtY(e.clientY - rc.top); if (T != null) setTemp(T, true);
+});
 const cvEnd = e => { if (cvPtr === null || e.pointerId !== cvPtr) return; cvPtr = null; };
 cv.addEventListener('pointerup', cvEnd); cv.addEventListener('pointercancel', cvEnd); cv.addEventListener('lostpointercapture', cvEnd);
 document.addEventListener('keydown', e => {
@@ -50284,6 +51285,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (!$s('shitsudoSh').hidden) closeSheet(); else closeGame(); return; }
   const s = step();
   if (R && canDrag() && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); setTemp(R.vs.tT + (e.key === 'ArrowUp' ? 1 : -1)); return; }
+  if (R && canCurve() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); setCurve(R.vs.cvT + (e.key === 'ArrowRight' ? 1 : -1)); return; }
+  if (R && canHour() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); setHour(R.vs.hour + (e.key === 'ArrowRight' ? 2 : -2)); return; }
   if (!s || s.k !== 'num') return;
   if (/^[0-9]$/.test(e.key)) kpDigit(e.key);
   else if (e.key === '.') kpDigit('.');
@@ -50345,9 +51348,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
       Object.assign(o, { stageId: R.S.id, i: R.i, n: R.rounds.length, t: r ? r.t : null, phase: R.phase, view: R.view, si: R.si, miss: R.miss, hintN: R.hintN, hint: R.hint, combo: R.combo, maxC: R.maxC, paws: R.paws, demo: R.demo, x: R.x, inp: R.inp, toks: R.toks.slice(), expr: R.expr, wrong: R.wrong, glow: R.glow.slice(),
         guests: (R.guests || []).map(c => c.k), say: $s('shitsudoSay').hidden ? null : $s('shitsudoSay').textContent, stamps: R.stamps.length,
         memo: memo ? { btn: !memoB.hidden, open: memo.isOpen(), wide: memo.isWide() } : null,
-        vs: { tT: R.vs.tT, limT: R.vs.limT, amtT: R.vs.amtT, mT: R.vs.mT, known: R.vs.known, hideCup: R.vs.hideCup, frost: R.vs.frost, reveal: R.vs.reveal, table: R.vs.table ? R.vs.table.rows : null, t2: R.vs.t2 },
+        vs: { tT: R.vs.tT, limT: R.vs.limT, amtT: R.vs.amtT, mT: R.vs.mT, known: R.vs.known, hideCup: R.vs.hideCup, frost: R.vs.frost, reveal: R.vs.reveal, table: R.vs.table ? R.vs.table.rows : null, t2: R.vs.t2, cool: R.vs.cool, c: R.vs.c, fogA: R.vs.fogA, dropA: R.vs.dropA, tally: !!R.vs.tally },
+        pg: R.pg ? { k: R.pg.k, opts: R.pg.opts.slice(), done: R.pg.done } : null, view: R.view, cvT: R.vs.cvT, cvMax: R.vs.cvMax, cvJoin: !!R.vs.cvJoin, cvDew: !!R.vs.cvDew, hour: R.vs.hour, wA: R.vs.wA, wT: R.vs.wT, wet: R.vs.wet, hideWet: R.vs.hideWet, cellOn: R.vs.cellOn, dayBars: !!R.vs.dayBars,
+        graph: L.graph ? [Math.round(cr.left + L.graph.x), Math.round(cr.top + L.graph.y), Math.round(L.graph.w), Math.round(L.graph.h)] : null, lay: L.lay && L.lay.x0 != null ? { x0: Math.round(cr.left + L.lay.x0), x1: Math.round(cr.left + L.lay.x1) } : null, wick: sc(L.wick), hid: R.hidPos ? { k: R.hidK, x: Math.round(R.hidPos[0] * W), y: Math.round(R.hidPos[1] * H), sz: R.hidSz } : null, tube: L.tube ? [Math.round(L.tube.x), Math.round(L.tube.y), Math.round(L.tube.w), Math.round(L.tube.h)] : null,
         step: s ? { k: s.k, q: s.q, a: s.a, unit: s.unit, use: s.build ? s.build.use : null, ans: s.build ? s.build.ans : null, fake: s.build ? s.build.fake : null, ok: s.ok, choices: s.choices || null, traps: (s.traps || []).map(t => t.v), final: !!s.final } : null,
-        r: r ? { t: r.t, target: r.target, gap: r.gap, T: r.T, T2: r.T2, amt10: r.amt10, p: r.p, big: r.big, small: r.small, target10: r.target10 } : null,
+        r: r ? { t: r.t, target: r.target, gap: r.gap, T: r.T, T2: r.T2, C: r.C, td: r.td, V: r.V, d: r.d, tw: r.tw, amt10: r.amt10, p: r.p, big: r.big, small: r.small, target10: r.target10, explore: !!r.explore, test: r.test ? r.test.k : null } : null,
         kettle: sc(L.kettle), th: L.th ? { x: Math.round(cr.left + L.th.x), y: Math.round(cr.top + L.th.y), w: Math.round(L.th.w), h: Math.round(L.th.h), top: L.lay ? Math.round(cr.top + L.lay.th.top) : 0, bot: L.lay ? Math.round(cr.top + L.lay.th.bot) : 0 } : null,
         cup: L.cup ? [Math.round(L.cup.x), Math.round(L.cup.y), Math.round(L.cup.w), Math.round(L.cup.h)] : null, box: L.box ? [Math.round(L.box.x), Math.round(L.box.y), Math.round(L.box.w), Math.round(L.box.h)] : null });
     }
