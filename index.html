@@ -4842,6 +4842,8 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .shitsudoPgs .shitsudoPgB{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 4px;font-size:16px;line-height:1.2}
 .shitsudoPgs .shitsudoPgB.no{opacity:.4}
 .shitsudoPgs .shitsudoPgB svg{flex:none}
+.shitsudoPgs .shitsudoPgI{display:flex;align-items:center;justify-content:center;gap:4px}
+.shitsudoPgs .shitsudoPgI img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(0,0,0,.25)}
 @media (max-height:620px){.shitsudoPgs .shitsudoPgB{min-height:58px}}
 </style>
 </head>
@@ -11126,6 +11128,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 74, d: '12/13', t: 'あそぶに「ねこの肉球まど」', s: 'あそぶに湿度のゲームがふえたよ。温度計を動かすと、空気に入る水蒸気の入れ物が大きくなったり小さくなったりするよ。猫のお客さんの注文どおりに水蒸気を入れて、あと何g入るか、何％満ちているかを当てよう。ぴったりだと、猫がまどに肉球をぺたっ。いまは4段階まで。' },
   { id: 75, d: '12/13', t: 'しゅるしゅる行列：段階6〜9', s: 'しゅるしゅる行列に段階6〜9がふえたよ。2つの話をくらべて、はじめの人数を線分図で見つけよう。牧場の牛や水そうのポンプ、まにあう窓口の数、さいごは入試の形の力だめし（メモに書いて解けるよ）。' },
   { id: 76, d: '12/13', t: 'ねこの肉球まど：段階5〜9', s: 'ねこの肉球まどに段階5〜9がふえたよ。温度計を下げると、入りきれなくなった水蒸気が水のつぶになって、まどが白くなるよ。うかんだ肉球は、だれのかな？何℃で白くなるか、グラフ、部屋ぜんぶの水蒸気、2本の温度計、さいごは入試の形の力だめし。' },
+  { id: 77, d: '12/13', t: 'ねこの肉球まど：肉球当てに写真', s: 'ねこの肉球まどの肉球当てに、猫の写真がつくようになったよ。写真と肉球の形を見くらべて、まどの跡がだれのものか当てよう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -48701,9 +48704,9 @@ renderMute();
 </script>
 <script id="shitsudoJs">
 {
-/* ---------- ねこの肉球まど（第2便・2026-12-13）：温度で大きさが変わる入れ物（空気1m³に入る水蒸気の限度）に、猫のお客さんの注文どおり水蒸気を入れるゲーム ----------
-   印：shitsudo-2（二度当てを見分ける）。段階1〜4：つぶを数える → 入れ物の大きさ → あと何g入る？ → 満ちぐあいは何％？
-   第2便で足した段階：冷やすとどうなる？（水てき）→ 何℃で白くなる？（露点）→ 力だめし（問題ごとの表・四捨五入・部屋ぜんぶ）。くもったまどの肉球当て。
+/* ---------- ねこの肉球まど（第2便の直し・2026-12-13）：温度で大きさが変わる入れ物（空気1m³に入る水蒸気の限度）に、猫のお客さんの注文どおり水蒸気を入れるゲーム ----------
+   印：shitsudo-3（二度当てを見分ける）。段階1〜4：つぶを数える → 入れ物の大きさ → あと何g入る？ → 満ちぐあいは何％？
+   第2便で足した段階：冷やすとどうなる？（水てき）→ 何℃で白くなる？（露点）→ 力だめし（問題ごとの表・四捨五入・部屋ぜんぶ）。くもったまどの肉球当て（直し：ボタンに猫の写真、当てたあとも問いは肉球のまま）。
    計算の段は答える前に式を見せない（式は子どもが札で組み立てる）。数を入れる段には本体の計算スペース（window.NekoMemo）を付ける。
    自分の全画面の層（ids・classes は "shitsudo" で始まる）。記録は tangocho-shitsudo-v1 だけ（第1便の記録をそのまま引きつぐ）。入口は「あそぶ」（window.NekoPlay）。
    ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。外への通信・外からの読みこみはしない（猫の写真はここに埋めこんだもの）。 */
@@ -50507,7 +50510,7 @@ const askSet = () => {
   $s('shitsudoProb').innerHTML = (r.t === 'sum' ? '<b>まとめ</b>' : '<b>' + esc(gst ? gst.n : '') + '</b>') + esc(r.t === 'sum' ? '気づいたことを、たしかめよう' : probText(r).replace(/^[^：]*：/, ''));
   const s = curStep();
   if (R.phase === 'touch') $s('shitsudoQ').textContent = touchQ(r);
-  else if (R.phase === 'done' && R.pg && !R.pg.done) $s('shitsudoQ').textContent = 'まどにうかんだ肉球は、だれの？形をくらべよう';
+  else if (R.phase === 'done' && R.pg) $s('shitsudoQ').textContent = 'まどにうかんだ肉球は、だれの？形をくらべよう';   // 当てたあとも、肉球の問いのまま
   else if (s) $s('shitsudoQ').textContent = qText(s);
   ansLine();
 };
@@ -51141,8 +51144,8 @@ const setDock = mode => {
   }
   if (R.phase === 'done') {
     const h = d.offsetHeight > 70 ? d.offsetHeight : 0;
-    if (R.pg && !R.pg.done) {   // 肉球当て：肉球の形と名前（写真は当てたときに出す）
-      d.innerHTML = '<div class="shitsudoPgs">' + R.pg.opts.map(k => { const c = guestOf(k), no = R.pg.miss.includes(k); return btn('pg:' + k, 'tool shitsudoPgB' + (no ? ' no' : ''), pawSvg(pawG(c.paw), 44, '#4f6690') + '<span>' + esc(c.n) + '</span>', no); }).join('') + '</div>';
+    if (R.pg && !R.pg.done) {   // 肉球当て：猫の写真（小さな丸）・肉球の形・名前。当てると写真が大きく出る
+      d.innerHTML = '<div class="shitsudoPgs">' + R.pg.opts.map(k => { const c = guestOf(k), no = R.pg.miss.includes(k); return btn('pg:' + k, 'tool shitsudoPgB' + (no ? ' no' : ''), '<span class="shitsudoPgI"><img alt="" src="' + PHOTO[c.k] + '">' + pawSvg(pawG(c.paw), 40, '#4f6690') + '</span><span>' + esc(c.n) + '</span>', no); }).join('') + '</div>';
       d.style.minHeight = h ? h + 'px' : ''; d.classList.toggle('shitsudoKeepH', !!h);
       return;
     }
