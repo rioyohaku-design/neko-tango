@@ -4216,6 +4216,203 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (max-width:359px){.shokuenRes h3{font-size:21px}.shokuenRes .shokuenStars svg{width:26px;height:26px}.shokuenCard{padding:12px 12px 10px}.shokuenBar{gap:6px}.shokuenTitle{font-size:17px}.shokuenLv{padding:0 8px;gap:2px}.shokuenLv svg{width:12px;height:12px}.shokuenStat{gap:6px}.shokuenB{font-size:17px}.shokuenB.go{font-size:18px}.shokuenDock{gap:6px}.shokuenAsk{padding:6px 10px 5px}.shokuenQ{font-size:19px}.shokuenKp{grid-template-columns:76px repeat(5,minmax(0,1fr));gap:5px}.shokuenDock .shokuenB{padding:0 4px}.shokuenB.tool{flex:1.2}.shokuenB.sm{font-size:16px}}
 @media (max-height:620px){.shokuenDock{padding-top:8px}.shokuenAsk{margin-bottom:6px}.shokuenKp .shokuenB{min-height:42px}.shokuenMsg{min-height:1.45em}.shokuenRes h3{margin-bottom:0}.shokuenRes .shokuenStars svg{width:24px;height:24px}.shokuenRow{margin:2px 0 4px}.shokuenMemo{padding:6px 9px;margin-bottom:0}.shokuenNew{margin:0 0 2px}.shokuenTtl{margin-top:4px}.shokuenOpen{margin-top:4px}}
 </style>
+<style id="shokaCss">
+/* ---------- digestion game (消化モグモグ): its own full-screen layer, ids, classes and keyframes start with "shoka" ---------- */
+.shokaV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.shokaV[hidden]{display:none!important}
+.shokaIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.shokaBar{display:flex;align-items:center;gap:8px;min-height:48px}
+.shokaIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:26px;line-height:1;flex:none;display:grid;place-items:center;color:#fff}
+.shokaIc svg{width:24px;height:24px}
+.shokaTitle{flex:1;font-weight:900;font-size:20px;white-space:nowrap;overflow:hidden}
+.shokaLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;padding:0 14px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none}
+.shokaLv svg{width:14px;height:14px}
+.shokaLv:active,.shokaB:active,.shokaName button:active{transform:translateY(2px)}
+.shokaStat{display:flex;align-items:center;gap:8px;min-height:32px;margin:6px 0 6px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden}
+.shokaStat i{font-style:normal;font-weight:700;opacity:.85;margin-left:4px}
+.shokaStat .shokaCb{background:#ffe27a;color:#6b3a00;border-radius:12px;padding:1px 10px;font-size:16px}
+.shokaStat .shokaCb.pop{animation:shokaPop .3s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes shokaPop{from{transform:scale(1.45)}to{transform:none}}
+.shokaStat .shokaTm{margin-left:auto;font-variant-numeric:tabular-nums}
+.shokaStat .shokaSt{color:#ffe27a;letter-spacing:1px}
+.shokaStage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;touch-action:none;background:var(--paper)}
+.shokaStage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.shokaStage.shake{animation:shokaShake .32s}
+@keyframes shokaShake{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.shokaInfo{position:relative;height:74px;flex:none;display:flex;align-items:center;padding:4px 2px 0;overflow:hidden}
+.shokaMsg{flex:1;margin:0;font-weight:700;font-size:16px;line-height:1.4;text-wrap:pretty}
+.shokaMsg b{display:block;font-size:19px;line-height:1.25;font-weight:900;color:#ffe27a}
+.shokaMsg b.no{color:#ffb3a3}
+.shokaMsg small{display:block;font-size:16px;line-height:1.38;opacity:.95}
+.shokaTmr{position:absolute;left:2px;right:2px;bottom:0;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.shokaTmr[hidden]{display:none}
+.shokaTmr i{position:absolute;left:0;top:0;bottom:0;width:100%;background:#ffe27a;border-radius:3px;transform-origin:left center}
+.shokaDock{display:flex;gap:12px;padding:10px 0 max(16px,env(safe-area-inset-bottom))}
+.shokaB{flex:1;min-height:58px;border-radius:18px;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 8px;transition:transform .08s}
+.shokaB small{font-size:16px;font-weight:700}
+.shokaB.main{background:#fff;color:var(--btn);box-shadow:0 4px 0 var(--deep);font-weight:900}
+.shokaB.ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
+.shokaB.oxY{background:#1f9d61;color:#fff;box-shadow:0 4px 0 #11603a;font-weight:900;font-size:24px}
+.shokaB.oxN{background:#5d6884;color:#fff;box-shadow:0 4px 0 #343c52;font-weight:900;font-size:24px}
+.shokaB:disabled{opacity:.45}
+/* the juice cards (stage 3): one row over the bottom of the picture */
+.shokaName{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.shokaName[hidden]{display:none}
+.shokaName button{min-height:52px;border-radius:14px;background:var(--btn);color:#fff;font-weight:900;font-size:16px;white-space:nowrap;padding:0 2px;box-shadow:0 3px 0 var(--deep)}
+.shokaName button:disabled{opacity:.35}
+.shokaName button.ok{opacity:1;background:#1f9d61;color:#fff}
+.shokaName button.ng{opacity:1;background:#d83a22;color:#fff}
+.shokaName button.no{animation:shokaShake .32s}
+.shokaName.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shokaName.c2 button{white-space:normal;line-height:1.25;padding:4px 6px;font-size:17px}
+@media (prefers-color-scheme:dark){.shokaName button{background:#fff;color:#101b4d;box-shadow:0 3px 0 rgba(0,0,0,.4)}}
+/* the card before and after a round (over the picture) */
+.shokaPanel{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
+.shokaPanel[hidden]{display:none!important}
+.shokaCard{position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 0 rgba(10,18,54,.28);animation:shokaIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes shokaIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.shokaCard h3{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.35;color:var(--ink)}
+.shokaCard h3 em{font-style:normal;display:inline-block;background:#ffcf3f;color:#5a3a00;border-radius:8px;padding:0 8px;margin-right:6px;font-size:16px;vertical-align:2px}
+.shokaCard p{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.55}
+.shokaLeg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font-weight:900;font-size:16px}
+.shokaLeg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.shokaLeg i{width:22px;height:10px;border-radius:5px;display:inline-block;flex:none}
+.shokaNote{margin:0 0 8px;font-weight:700;font-size:16px;line-height:1.5;color:var(--sub);background:var(--rule);border-radius:12px;padding:7px 10px}
+.shokaBest{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-weight:900;font-size:16px}
+.shokaBest .shokaStars{margin-left:auto}
+.shokaStars{display:inline-flex;gap:1px;vertical-align:-3px}
+.shokaStars svg{width:20px;height:20px}
+.shokaRes{text-align:center}
+.shokaRes h3{font-size:24px;color:var(--red);margin-bottom:2px}
+.shokaRes .shokaTime{font-size:34px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.shokaRes .shokaTime small{font-size:16px;margin-left:2px}
+.shokaRes .shokaStars svg{width:30px;height:30px}
+.shokaTop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.shokaRow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin:4px 0 8px;font-weight:900;font-size:16px}
+.shokaRow span{white-space:nowrap}
+.shokaNew{display:inline-block;background:#ff9db0;color:#5a1020;font-size:16px;font-weight:900;border-radius:8px;padding:1px 8px;margin:2px 0 4px}
+.shokaMemo{text-align:left;background:var(--rule);border-radius:12px;padding:8px 10px;margin:0 0 6px}
+.shokaMemo b{display:block;font-size:16px;font-weight:900;color:var(--red)}
+.shokaMemo span{display:block;font-weight:700;font-size:16px;line-height:1.5}
+.shokaOpen{margin:0 0 6px;font-weight:900;font-size:16px;color:var(--ink)}
+/* the list of stages */
+.shokaSh{position:absolute;left:-16px;right:-16px;top:-10px;bottom:0;z-index:6;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
+.shokaSh[hidden]{display:none!important}
+.shokaShIn{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.shokaShTop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.shokaShTop b{flex:1;font-size:20px;font-weight:900}
+.shokaShTop .shokaIc{background:var(--rule);color:var(--ink)}
+.shokaList{display:flex;flex-direction:column;gap:8px}
+.shokaList button{display:flex;align-items:center;gap:10px;min-height:58px;border-radius:14px;background:var(--rule);color:var(--ink);padding:6px 12px;text-align:left;font-weight:900;font-size:16px;line-height:1.3}
+.shokaList button:active{transform:translateY(2px)}
+.shokaList button[aria-current=true]{outline:3px solid var(--red);outline-offset:-3px}
+.shokaList button:disabled{opacity:.5}
+.shokaList .shokaNo{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:17px}
+.shokaList .shokaTx{flex:1}
+.shokaList small{display:block;font-size:16px;font-weight:700;color:var(--sub)}
+.shokaList .shokaStars svg{width:18px;height:18px}
+@media (prefers-color-scheme:dark){.shokaList .shokaNo{background:#fff;color:#101b4d}.shokaCard h3 em{background:#ffcf3f}}
+.shokaStage.fever{box-shadow:0 0 0 3px #ffcf3f,inset 0 0 22px 3px rgba(255,207,63,.5);animation:shokaFev .55s ease-in-out infinite alternate}
+@keyframes shokaFev{from{box-shadow:0 0 0 3px #ffcf3f,inset 0 0 16px 2px rgba(255,207,63,.35)}to{box-shadow:0 0 0 5px #ffe27a,inset 0 0 30px 6px rgba(255,207,63,.65)}}
+.shokaStage.bonus{box-shadow:0 0 0 3px #fff3a8,inset 0 0 24px 4px rgba(255,214,90,.55)}
+.shokaGo{background:var(--rule);border-radius:14px;padding:8px 12px;margin:0 0 10px}
+.shokaGo b{display:block;font-size:17px;font-weight:900;color:var(--red)}
+.shokaGo small{display:block;font-size:16px;font-weight:700;color:var(--sub);word-break:keep-all}
+@media (prefers-reduced-motion:reduce){.shokaCard{animation:none}.shokaStage.shake{animation:none}.shokaStat .shokaCb.pop{animation:none}.shokaStage.fever{animation:none}}
+@media (max-width:359px){.shokaRes h3{font-size:21px}.shokaRes .shokaTime{font-size:29px}.shokaRes .shokaStars svg{width:26px;height:26px}.shokaMemo span{font-size:16px}.shokaCard{padding:12px 12px 10px}.shokaBar{gap:6px}.shokaTitle{font-size:17px}.shokaLv{padding:0 10px;font-size:16px}.shokaStat{font-size:16px;gap:6px}.shokaMsg b{font-size:17px}.shokaMsg small{font-size:16px}.shokaB{font-size:17px}.shokaB.oxY,.shokaB.oxN{font-size:22px}.shokaName{gap:4px;left:6px;right:6px}.shokaName button{font-size:16px}.shokaCard p{font-size:16px}}
+.shokaStat span[hidden]{display:none}
+@media (max-height:620px){.shokaRes h3{margin-bottom:0}.shokaRes .shokaTime{font-size:27px}.shokaRes .shokaStars svg{width:24px;height:24px}.shokaRow{margin:2px 0 4px}.shokaNew{margin:0 0 2px}.shokaOpen{font-size:16px;margin-bottom:4px}.shokaMemo{padding:6px 9px;margin-bottom:0}.shokaMemo span{line-height:1.5}}
+/* the questions over the picture (3つの養分・肝臓のしごと・名前で答える・実験と表) */
+.shokaQ{position:absolute;inset:0;z-index:2;background:var(--paper);color:var(--ink);padding:8px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
+.shokaQ[hidden]{display:none!important}
+.shokaQ button{font-weight:900;font-size:17px;line-height:1.25;color:var(--ink);transition:transform .08s}
+.shokaQ button:active{transform:translateY(2px)}
+/* baskets */
+.shokaSort{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.shokaItemBox{flex:1;display:flex;align-items:center;justify-content:center;min-height:84px}
+.shokaItem{max-width:94%;background:#fff6d6;color:#3a2a00;border:3px solid #e0b400;border-radius:18px;padding:12px 16px;font-weight:900;font-size:21px;line-height:1.35;text-align:center;box-shadow:0 5px 0 rgba(10,18,54,.18);touch-action:none;cursor:grab;position:relative;z-index:2}
+.shokaItem.drag{box-shadow:0 12px 18px rgba(10,18,54,.28);cursor:grabbing}
+.shokaItem.gone{opacity:0}
+.shokaItem.gold{background:#ffe27a;border-color:#c98a00;box-shadow:0 0 0 4px #fff3a8,0 5px 0 rgba(10,18,54,.18)}
+.shokaBins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.shokaSort.four .shokaBins{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shokaBin{position:relative;min-height:84px;border-radius:16px;background:var(--rule);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px}
+.shokaSort.four .shokaBin{min-height:70px;padding:16px 6px 6px}
+.shokaBin svg{width:58px;height:24px}
+.shokaBin b{display:block;max-width:100%;font-size:17px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.shokaQ button,.shokaItem{white-space:normal}
+.shokaBin i{position:absolute;right:6px;top:4px;font-style:normal;font-size:16px;color:var(--sub)}
+.shokaBin.over{border-color:#ffb000}
+.shokaBin.ok{border-color:#1f9d61}
+.shokaBin.hint{border-color:#ffb000;animation:shokaGlow .5s ease-in-out infinite alternate}
+.shokaBin.no{border-color:#d83a22;animation:shokaShake .32s}
+@keyframes shokaGlow{from{box-shadow:0 0 0 0 rgba(255,176,0,.2)}to{box-shadow:0 0 0 5px rgba(255,176,0,.45)}}
+/* names: choices → letters with boxes → no hint */
+.shokaRec{flex:1;display:flex;flex-direction:column;gap:8px}
+.shokaRlv{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 4px;font-weight:900;font-size:16px;color:var(--sub)}
+.shokaRlv span{border-radius:10px;padding:1px 8px}
+.shokaRlv span.on{background:#ffcf3f;color:#5a3a00}
+.shokaRlv span.done{color:#1f9d61}
+.shokaRlv i{font-style:normal;opacity:.6}
+.shokaAns{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:52px}
+.shokaBx{display:inline-flex;gap:3px}
+.shokaBx b{width:34px;height:42px;border-radius:9px;border:2px dashed var(--sub);display:grid;place-items:center;font-size:21px;font-weight:900}
+.shokaAns.ok .shokaBx b{border:2px solid #1f9d61;background:rgba(31,157,97,.12)}
+.shokaAns.ng .shokaBx b{border:2px solid #d83a22;background:rgba(216,58,34,.1)}
+.shokaTo{font-size:19px;font-weight:900}
+.shokaAns.line span{min-width:60%;min-height:46px;border-bottom:3px solid var(--sub);display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;letter-spacing:1px}
+.shokaAns.line em{font-style:normal;font-size:16px;color:var(--sub);letter-spacing:0}
+.shokaAns.line.ok span{border-color:#1f9d61;color:#1f9d61}
+.shokaAns.line.ng span{border-color:#d83a22}
+.shokaTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.shokaTiles button{width:44px;height:46px;border-radius:12px;background:var(--btn);color:#fff;font-size:21px;box-shadow:0 3px 0 var(--deep)}
+.shokaTiles button:disabled{opacity:.25}
+.shokaRow2{display:flex;justify-content:center;gap:8px}
+.shokaRow2 button{min-height:44px;border-radius:14px;background:var(--rule);padding:0 14px;font-size:16px}
+.shokaRow2 button.go{background:#1f9d61;color:#fff}
+.shokaYour{margin:0;text-align:center;font-weight:700;font-size:16px;color:var(--sub)}
+.shokaCh{display:grid;gap:6px;margin-top:auto}
+.shokaCh.cr{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.shokaCh.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shokaCh.c1{grid-template-columns:minmax(0,1fr)}
+.shokaCh button{min-height:50px;border-radius:14px;background:var(--btn);color:#fff;padding:4px 6px;box-shadow:0 3px 0 var(--deep)}
+.shokaCh button.ok{background:#1f9d61;box-shadow:0 3px 0 #11603a}
+.shokaCh button.ng{background:#d83a22;box-shadow:0 3px 0 #8a2414}
+.shokaCh button:disabled{opacity:.35}
+.shokaRec .shokaCh{margin-top:6px}
+/* the exam form */
+.shokaEx{flex:1;display:flex;flex-direction:column;gap:6px}
+.shokaEx table{width:100%;border-collapse:collapse;table-layout:fixed;font-weight:700;font-size:16px;line-height:1.25;text-align:center}
+.shokaEx caption{font-weight:900;font-size:16px;text-align:left;padding:0 0 4px}
+.shokaEx th,.shokaEx td{border:1.5px solid var(--sub);padding:3px 2px}
+.shokaXT th:first-child{width:19%}
+.shokaXT .shokaTb{width:16px;height:32px}
+.shokaXT tr.hd th{text-align:left;padding:3px 6px;background:var(--rule)}
+.shokaTb{width:20px;height:40px;display:inline-block;vertical-align:middle;color:var(--sub)}
+.shokaLgd{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;font-weight:700;font-size:16px;line-height:1.35}
+.shokaLgd span{display:inline-flex;align-items:center;gap:4px}
+.shokaLgd .shokaTb{width:13px;height:26px}
+.shokaOT th:first-child{width:20%}
+.shokaEx th{font-feature-settings:'palt';letter-spacing:-.3px;word-break:keep-all;overflow-wrap:anywhere}
+.shokaEx em{font-style:normal;font-weight:900;color:var(--sub)}
+.shokaEx em.ask{display:inline-block;min-width:30px;border-radius:8px;background:#ffcf3f;color:#5a3a00}
+.shokaEx b.ok{color:#1f9d61}.shokaEx b.ng{color:#d83a22}
+.shokaChain{display:flex;flex-direction:column;align-items:center;gap:2px}
+.shokaChain .bx{border:2px solid var(--sub);border-radius:10px;padding:3px 12px;font-weight:900;font-size:17px;line-height:1.3;text-align:center}
+.shokaChain .ar{font-weight:700;font-size:16px;line-height:1.3;color:var(--sub);text-align:center}
+.shokaChain em.ask{padding:0 6px}
+/* the picture book in the list of stages */
+.shokaZk{background:var(--rule);border-radius:14px;padding:8px 12px;margin:0 0 10px}
+.shokaZk b{display:block;font-size:17px;font-weight:900;color:var(--red);margin-bottom:4px}
+.shokaZk span{display:flex;flex-wrap:wrap;gap:4px 6px}
+.shokaZk i{font-style:normal;font-weight:900;font-size:16px;background:#fff1a8;color:#5a3a00;border-radius:8px;padding:1px 8px}
+.shokaZk i.no{background:transparent;border:2px dashed var(--sub);color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.shokaBin.hint,.shokaBin.no{animation:none}}
+@media (max-width:359px){.shokaTitle{font-size:16px;letter-spacing:-.5px}.shokaLv{padding:0 8px}}
+/* a short screen: the card after a round (and a tall card before one) also uses the room of the words under the picture */
+@media (max-height:620px){.shokaV:has(#shokaPanel:not([hidden]) .shokaRes) .shokaInfo,.shokaV:has(#shokaPanel:not([hidden]) .shokaRes) .shokaStat,.shokaV:has(#shokaPanel:not([hidden]) .shokaCard.tall) .shokaInfo{display:none}}
+@media (max-width:359px){.shokaTiles{gap:5px}.shokaTiles button{width:40px;height:42px;font-size:19px}.shokaBx{gap:2px}.shokaBx b{width:29px;height:38px;font-size:19px}.shokaAns{gap:4px;min-height:44px}.shokaRec{gap:4px}.shokaRow2 button{min-height:44px}.shokaQ{padding:6px}}
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -10237,6 +10434,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   { id: 60, d: '12/13', t: 'あそぶに「ねこの食塩水ラボ」', s: 'あそぶに「ねこの食塩水ラボ」がふえたよ。塩をふって、水を注いで、熱して、ぴったりのこさを作ろう。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ（6段階まで）。' },
   { id: 61, d: '12/13', t: 'きょうの算数', s: 'カードのいちばん上に「きょうの算数」ができたよ。考え方を1つずつ答えて、1問ごとに+10ﾊﾑｺｲﾝ。1問でやめてもいいよ。ヒントは式を言わずに、考える手がかりだけにしたよ。苦手をたおすと大きいお祝い、解くたびに「算数ねこ図鑑」にねこが来るよ。' },
   { id: 62, d: '12/13', t: '地層ストン：段階10を1つずつ', s: '地層ストンの段階10「地図と柱状図」を、1つずつ考える形にしたよ。地表の高さ・深さ・火山灰の層の高さが、地図の札と小さな表にたまっていくよ。1つの段で答えるのは1つだけ。2地点ずつくらべて、地図に矢印を残そう。' },
+  { id: 63, d: '12/13', t: 'あそぶに「消化モグモグ」', s: 'あそぶに「消化モグモグ」がふえたよ。「消化ってなに？」から始めて、食べ物をはさみで切って運んだり、だ液の試験管の表を読んだりするよ。脂肪は最後に何と何になる？も答えられるようになるよ。段階をはじめてクリアするたびに、ﾊﾑｺｲﾝが入るよ（13段階まで）。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -42797,6 +42995,2058 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     return o;
   };
 }
+}
+</script>
+<script id="shokaJs">
+{
+/* ---------- digestion game (消化モグモグ): digestion and absorption, from "what digestion is" up to the questions as they come in the exam, one idea per stage.
+   Cut the nutrients with the scissors of the enzymes and carry the pieces yourself; then the juices, the absorption, the liver, the names, the figure and the table of an experiment.
+   Its own full-screen layer (ids, classes and keyframes start with "shoka"). The only storage key is tangocho-shoka-v1. The way in is the app's play menu (window.NekoPlay).
+   Pictures are drawn on a canvas or in SVG (no image files, no photos); sounds are made in the page and follow the app's mute switch.
+   The first clear of each stage earns pocket money through the app's wallet: cleared() in the registration gives the ids of the stages cleared (the ids never change).
+   Nothing is sent or loaded from outside. ---------- */
+const SKEY = 'tangocho-shoka-v1';
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const loadSt = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return isObj(o) ? o : {}; } catch (e) { return {}; } };
+const reducedMo = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+/* ---------- the science (the words follow the app's science cards; checked by the tests: every wrong move has a reason) ---------- */
+// Drawn as seen from the front: the liver is on the left of the picture, the stomach on the right.
+const NAME = { mo: '口', es: '食道', st: '胃', du: '十二指腸', si: '小腸', li: '大腸', an: 'こう門', lv: '肝臓', gb: 'たんのう', pc: 'すい臓', mn: '門脈' };
+const PATH = ['mo', 'st', 'si', 'li', 'an'];       // the way of the food
+const OFF = ['lv', 'gb', 'pc'];                     // the food never goes through these (their juices come in at the duodenum)
+const PLACES = PATH.concat(OFF);
+const NEXT = { mo: 'st', st: 'si', si: 'li', li: 'an' };
+const VIA = { mo: 'es', st: 'du', si: 'sl', li: 're' };   // the way out: 食道, 十二指腸, the end of the small intestine, the end of the large intestine
+const TUBES = ['es', 'du', 'mn'];                   // tubes with a name (for the tap quiz and the labels)
+const BYWAY = { mo: '食道を通って胃へ行くよ', st: '十二指腸を通って小腸へ行くよ', si: '大腸へ行くよ', li: 'こう門から出されるよ' };
+const OFFWHY = { lv: '肝臓は、たん汁をつくる所。食べ物は通らないよ', gb: 'たんのうは、たん汁をためる袋。食べ物は通らないよ', pc: 'すい臓は、すい液をつくる所。食べ物は通らないよ' };
+// a wrong move from a to b (carry: what is carried: 'food' / 'nut' = the nutrients taken in by the small intestine / 'rest' = what is left): [title, why, kind]
+const why = (a, b, carry) => {
+  if (carry === 'nut') return [b === 'li' ? '養分は大腸へ行かないよ' : '養分の行き先は…', '吸収したブドウ糖とアミノ酸は、門脈を通って肝臓へ', 'nut'];
+  if (carry === 'rest' && b === 'lv') return ['養分はもう運んだよ', 'のこりは、小腸から大腸へ行くよ', 'rest'];
+  if (OFF.includes(b)) return ['そこは通り道じゃない', OFFWHY[b], 'off'];
+  if (PATH.indexOf(b) < PATH.indexOf(a)) return ['逆もどり', '食べ物は、口→食道→胃→小腸→大腸と、一方通行だよ', 'back'];
+  return ['とびこえた', NAME[a] + 'の次は、' + BYWAY[a], 'skip'];
+};
+// a right move: [title, why] (stage 1 says the why; later stages only the title). 'sn' = the nutrients: small intestine → liver
+const GOOD = {
+  mo: ['食道→胃', '胃液のペプシンが、タンパク質をペプトンに変える'],
+  st: ['十二指腸→小腸', '十二指腸で、たん汁とすい液がまざる'],
+  si: ['小腸→大腸', '小腸のじゅう毛で、養分の大部分を吸収した。のこりは大腸へ'],
+  sn: ['門脈→肝臓', 'ブドウ糖とアミノ酸は、毛細血管から門脈を通って肝臓へ'],
+  li: ['大腸→こう門', '大腸では、おもに水分を吸収。のこりは、こう門から出される']
+};
+const FOODS = [
+  { id: 'rice', n: 'おにぎり', s: 'よくかむと甘くなるのは、だ液がデンプンを麦芽糖に変えるから' },
+  { id: 'imo', n: 'さつまいも', s: 'さつまいもは、炭水化物が多い食べ物' },
+  { id: 'kara', n: 'からあげ', s: '肉は、タンパク質が多い食べ物' },
+  { id: 'tofu', n: 'とうふ', s: 'とうふの元のダイズは、タンパク質が多い' }
+];
+// the juices (stage 3: where each comes out; stage 4: what each breaks down)
+const JN = { sa: 'だ液', ga: '胃液', bi: 'たん汁', pa: 'すい液' };
+const JUICES = ['sa', 'ga', 'bi', 'pa'];
+const JUICE_OK = { sa: 'だ液のアミラーゼが、デンプンを麦芽糖に変える', ga: '胃液のペプシンが、タンパク質をペプトンに変える', bi: 'たん汁に消化酵素はない。脂肪を細かくして、分解を助ける', pa: 'すい液は、デンプン・タンパク質・脂肪のすべてにはたらく' };
+const JUICE_WHY = { sa: 'だ液は、口で出る液', ga: '胃液は、胃で出る液', bi: 'たん汁は、肝臓でつくられ、たんのうから十二指腸に出される', pa: 'すい液は、すい臓でつくられ、十二指腸に出される' };
+const JQ = { mo: ['口で出る消化液は？', 'えらぶと、食べ物が進めるよ'], st: ['胃で出る消化液は？', 'えらぶと、食べ物が進めるよ'], du: ['十二指腸に出される消化液は？', '2つえらぼう'] };
+const JNEED = { mo: ['sa'], st: ['ga'], du: ['bi', 'pa'] };
+const JHINT = { sa: '口の中に出る液だよ', ga: '胃で出る液だよ', bi: '肝臓でつくられる液だよ', pa: 'すい臓でつくられる液だよ', two: '肝臓でつくる液と、すい臓でつくる液' };
+const JORG = { sa: ['mo'], ga: ['st'], bi: ['lv', 'gb'], pa: ['pc'] };   // where each juice is made (it glows in stage 4)
+const NUT = { de: 'デンプン', ta: 'タンパク質', fa: '脂肪' };
+const NUTS = ['de', 'ta', 'fa'];
+const OX = { sa: { de: 1, ta: 0, fa: 0 }, ga: { de: 0, ta: 1, fa: 0 }, bi: { de: 0, ta: 0, fa: 0 }, pa: { de: 1, ta: 1, fa: 1 } };
+const OXTXT = {
+  sa: { de: 'だ液のアミラーゼが、デンプンを麦芽糖に変える', ta: 'だ液は、デンプンにだけはたらく', fa: 'だ液は、デンプンにだけはたらく' },
+  ga: { de: '胃液は、タンパク質にだけはたらく', ta: '胃液のペプシンが、タンパク質をペプトンに変える', fa: '胃液は、タンパク質にだけはたらく' },
+  bi: { de: 'たん汁には、消化酵素がふくまれない', ta: 'たん汁には、消化酵素がふくまれない', fa: 'たん汁は分解しない。脂肪を細かくして、分解を助ける' },
+  pa: { de: 'すい液は、3つの養分すべてにはたらく', ta: 'すい液は、3つの養分すべてにはたらく', fa: 'すい液のリパーゼが、脂肪を脂肪酸とモノグリセリドに' }
+};
+// stage 5: tap the answer in the picture
+const TAPQ = [
+  { q: 'たん汁をつくる器官は？', a: ['lv'], s: 'つくるのは肝臓、ためておくのはたんのう' },
+  { q: 'たん汁をためて、十二指腸へ出す袋は？', a: ['gb'], s: 'たん汁は肝臓でつくられ、たんのうにたくわえられる' },
+  { q: 'すい液をつくる器官は？', a: ['pc'], s: 'すい液は、デンプン・タンパク質・脂肪のすべてにはたらく' },
+  { q: '消化された養分の大部分を吸収する器官は？', a: ['si'], s: '小腸のじゅう毛が、表面積を大きくしている' },
+  { q: 'おもに水分を吸収する器官は？', a: ['li'], s: '養分の吸収は小腸、大腸はのこりから水分を吸収する' },
+  { q: '小腸のはじめの部分は？', a: ['du'], s: 'たん汁とすい液は、十二指腸に出される' },
+  { q: '塩酸をふくむ消化液を出す器官は？', a: ['st'], s: '胃液の塩酸は、食物の殺きんもする' },
+  { q: 'タンパク質をペプトンに変える消化液を出す器官は？', a: ['st'], s: '胃液のペプシンが、タンパク質をペプトンに変える' },
+  { q: 'ごはんをよくかむと甘くなる。この消化液が出る所は？', a: ['mo'], s: 'だ液のアミラーゼが、デンプンを麦芽糖に変える' },
+  { q: '小腸で吸収した養分を、肝臓へ運ぶ血管は？', a: ['mn'], s: '食後、門脈には養分を最も多くふくむ血液が流れる' },
+  { q: 'アンモニアを、毒性の低い尿素に変える器官は？', a: ['lv'], s: 'タンパク質の分解でできるアンモニアを、肝臓が尿素に変える' },
+  { q: '口と胃をつなぐ管は？', a: ['es'], s: '食べ物は、食道を通って胃へ送られる' },
+  { q: '小腸で吸収した養分が、心臓より先に運ばれる器官は？', a: ['lv'], s: '養分は、まず肝臓に運ばれてたくわえられる' },
+  { q: '大腸で水分を吸収したのこりが、出される所は？', a: ['an'], s: 'のこりは、こう門から体の外へ出される' }
+];
+/* ---------- the lab (消化ってなに？・最後の形・酵素のはさみ・じゅう毛で吸収): the nutrients up close ---------- */
+// a piece: { k: 'row', u: ['g', 'g', 'g'] } (g = ブドウ糖, a0…a3 = アミノ酸 of four colours) / { k: 'fat', tails: [1, 1, 1] } (the body of a fat with three tails = 脂肪酸)
+// / { k: 'tail' } (one 脂肪酸) / { k: 'blob' } (a big lump of fat) / { k: 'drop' } (a small drop of fat after たん汁). nm: a name given when it was made (ペプトン and so on)
+const PN = { g: 'ブドウ糖', a: 'アミノ酸', f: '脂肪酸', m: 'モノグリセリド', mal: '麦芽糖', pep: 'ペプトン', bit: 'もっと小さなかけら', de: 'デンプン', ta: 'タンパク質', fa: '脂肪', drop: '細かい脂肪のつぶ' };
+const pieceIs = P => {
+  if (P.nm) return P.nm;
+  if (P.k === 'blob') return 'fa';
+  if (P.k === 'drop') return 'drop';
+  if (P.k === 'tail') return 'f';
+  if (P.k === 'fat') return P.tails[0] + P.tails[1] + P.tails[2] === 1 && P.tails[1] ? 'm' : 'fa';
+  const gl = P.u[0] === 'g';
+  if (P.u.length === 1) return gl ? 'g' : 'a';
+  return gl ? (P.u.length === 2 ? 'mal' : 'de') : 'ta';
+};
+const SMALL = ['g', 'a', 'f', 'm'];   // only these go through the wall of the small intestine
+const COLS = ['g', 'a', 'f', 'm', 'mal', 'pep', 'drop'];   // the picture book: what you have made at least once
+const LABFOOD = {
+  imi: [{ id: 'rice', n: 'ごはん', nut: 'de', len: 3 }, { id: 'kara', n: 'からあげ', nut: 'ta', len: 3 }],
+  cut: [{ id: 'rice', n: 'ごはん', nut: 'de', len: 3 }, { id: 'tofu', n: 'とうふ', nut: 'ta', len: 3 }, { id: 'butter', n: 'バター', nut: 'fa' }]
+};
+// asked after moving: c = choices, a = the right one, s = the reason
+const IMIQ = [
+  { q: '食べ物を、体に吸収できる小さな形にすることを何という？', c: ['消化', '吸収', '呼吸'], a: 0, s: '大きいままでは、小腸のかべを通れない。小さくすることが消化' },
+  { q: '小さくなった養分が、小腸のかべから体に取りこまれることを何という？', c: ['消化', '吸収', '呼吸'], a: 1, s: '小腸のかべから、体の中へ取りこむことが吸収' }
+];
+const LASTQ = {
+  de: { q: 'デンプンは、最後に何になった？', c: ['ブドウ糖', '麦芽糖', 'アミノ酸', 'グリコーゲン'], a: 0, s: 'デンプンは、ブドウ糖まで分解されて吸収される' },
+  ta: { q: 'タンパク質は、最後に何になった？', c: ['ペプトン', 'アミノ酸', 'ブドウ糖', '尿素'], a: 1, s: 'タンパク質は、アミノ酸まで分解されて吸収される' },
+  fa: { q: '脂肪は、最後に何と何になった？', c: ['脂肪酸とモノグリセリド', 'ブドウ糖とアミノ酸', '脂肪酸とアミノ酸', 'グリコーゲン'], a: 0, s: '脂肪は、脂肪酸とモノグリセリドに分解されて吸収される' }
+};
+// the scissors (酵素のはさみ)
+const ENZ = {
+  am: { n: 'アミラーゼ', why: 'アミラーゼは、デンプンを切るはさみ' },
+  pe: { n: 'ペプシン', why: 'ペプシンは、胃液の中の、タンパク質を切るはさみ' },
+  tr: { n: 'トリプシン', why: 'トリプシンは、すい液の中の、タンパク質を切るはさみ' },
+  li: { n: 'リパーゼ', why: 'リパーゼは、すい液の中の、脂肪を切るはさみ' },
+  bi: { n: 'たん汁', why: 'たん汁に消化酵素（はさみ）はない' },
+  sk: { n: '小腸の酵素', why: '小腸のかべの消化酵素は、小腸での最後のしあげ' }
+};
+const ENZAT = { '胃:tr': 'トリプシンは、すい液のはさみ。胃で出るのは胃液', '十二指腸:pe': 'ペプシンは、胃液のはさみ。十二指腸に出るのはすい液', '小腸:tr': '小腸での最後のしあげは、小腸のかべの消化酵素', '小腸:am': '麦芽糖をブドウ糖にするのは、小腸のかべの消化酵素', '口:pe': 'ペプシンは、胃液の中のはさみ。口で出るのはだ液' };
+// one round: the way through the gut. at: the place, j: the juice there, m: what comes in, c: the four scissors, a: the right one, cut: how it splits, ok: what happened
+const rowOf = (t, n, nm) => ({ k: 'row', u: Array.from({ length: n }, (_, i) => t === 'g' ? 'g' : 'a' + (i % 4)), nm });
+const ENZQ = [
+  { at: '口', j: 'だ液', m: () => [rowOf('g', 6)], c: ['am', 'pe', 'li', 'tr'], a: 'am', cut: 2, out: 'mal', ok: 'だ液のアミラーゼで、デンプンが麦芽糖に' },
+  { at: '胃', j: '胃液', m: () => [rowOf('a', 6)], c: ['am', 'pe', 'tr', 'li'], a: 'pe', cut: 3, out: 'pep', ok: '胃液のペプシンで、タンパク質がペプトンに' },
+  { at: '十二指腸', j: 'たん汁とすい液', m: () => [{ k: 'blob' }], c: ['bi', 'li', 'am', 'pe'], a: 'bi', cut: 'drop', out: 'drop', q: '大きな脂肪のかたまり。まず細かくするのは？', ok: 'たん汁に消化酵素はない。脂肪を細かいつぶにして、分解を助ける' },
+  { at: '十二指腸', j: 'すい液', m: () => [{ k: 'fat', tails: [1, 1, 1] }], c: ['am', 'tr', 'li', 'pe'], a: 'li', cut: 'tails', out: 'f', ok: 'すい液のリパーゼで、脂肪が脂肪酸とモノグリセリドに' },
+  { at: '十二指腸', j: 'すい液', m: () => [rowOf('g', 6)], c: ['tr', 'am', 'li', 'pe'], a: 'am', cut: 2, out: 'mal', ok: 'すい液にもアミラーゼ。デンプンが麦芽糖に' },
+  { at: '十二指腸', j: 'すい液', m: () => [rowOf('a', 4, 'pep')], c: ['pe', 'li', 'tr', 'am'], a: 'tr', cut: 2, out: 'bit', ok: 'すい液のトリプシンで、ペプトンがもっと小さく' },
+  { at: '小腸', j: '小腸のかべの消化酵素', m: () => [rowOf('g', 2), rowOf('g', 2)], c: ['am', 'li', 'pe', 'sk'], a: 'sk', cut: 1, out: 'g', ok: '小腸のかべの消化酵素で、麦芽糖がブドウ糖に' },
+  { at: '小腸', j: '小腸のかべの消化酵素', m: () => [rowOf('a', 2, 'bit'), rowOf('a', 2, 'bit')], c: ['tr', 'sk', 'pe', 'li'], a: 'sk', cut: 1, out: 'a', ok: '小腸のかべの消化酵素で、アミノ酸に' }
+];
+// absorption (じゅう毛で吸収): r = the blood capillaries, y = the lymph vessel
+const ABS = ['g', 'a', 'f', 'g', 'm', 'a', 'f'];
+const ABSTO = { g: 'r', a: 'r', f: 'y', m: 'y' };
+const ABSWHY = { r: 'ブドウ糖とアミノ酸は、毛細血管へ。門脈を通って肝臓へ運ばれる', y: 'じゅう毛の中で脂肪にもどって、リンパ管へ' };
+const ABSQ = [
+  { q: 'ブドウ糖とアミノ酸が入った管は？', c: ['毛細血管', 'リンパ管'], a: 0, s: '毛細血管から門脈を通って、肝臓へ運ばれる' },
+  { q: '脂肪酸とモノグリセリドは、じゅう毛の中で何にもどった？', c: ['脂肪', 'デンプン', 'タンパク質'], a: 0, s: 'じゅう毛の中で脂肪にもどり、リンパ管へ入る' }
+];
+
+/* ---------- sorting into baskets (3つの養分・肝臓のしごと) ---------- */
+const SORT = {
+  food: {
+    bins: [['de', 'デンプン'], ['ta', 'タンパク質'], ['fa', '脂肪']], per: 3,
+    items: [['ごはん', 'de'], ['パン', 'de'], ['さつまいも', 'de'], ['うどん', 'de'], ['じゃがいも', 'de'],
+      ['魚', 'ta'], ['とうふ', 'ta'], ['肉の赤身', 'ta'], ['なっとう', 'ta'],
+      ['バター', 'fa'], ['サラダ油', 'fa'], ['肉のあぶら身', 'fa']],
+    why: { de: 'デンプン（炭水化物）が多い食べ物', ta: 'タンパク質が多い食べ物', fa: '脂肪が多い食べ物' }
+  },
+  liver: {
+    bins: [['gly', 'グリコーゲンにしてたくわえる'], ['nyo', 'アンモニアを尿素に変える'], ['tan', 'たん汁をつくる'], ['doku', '毒を消す']], per: 2,
+    items: [['食後、門脈からとどいた、たくさんのブドウ糖', 'gly', 'ブドウ糖は、グリコーゲンに変えてたくわえる'],
+      ['おなかがすいて、血液のブドウ糖がへってきた', 'gly', 'たくわえたグリコーゲンを、ブドウ糖にもどして血液へ送り出す'],
+      ['タンパク質が分解されてできた、有害なアンモニア', 'nyo', 'アンモニアを、毒性の低い尿素に変える'],
+      ['アミノ酸が体で使われて出た、アンモニア', 'nyo', 'アンモニアは、肝臓で尿素になる'],
+      ['十二指腸で、脂肪を細かくする液がいる', 'tan', 'たん汁は肝臓でつくられ、たんのうにためられる'],
+      ['たんのうに、ためておく液', 'tan', 'つくるのは肝臓、ためるのはたんのう'],
+      ['体に入った、アルコールなどの毒', 'doku', '肝臓は、体に害のあるものを分解して、毒を消す'],
+      ['食べ物といっしょに入った、体に害のあるもの', 'doku', '毒を消すのも、肝臓のしごと']]
+  }
+};
+
+/* ---------- the names, from choices up to no hint (名前で答える) ---------- */
+// a: the answer (two parts: either order); c: three wrong choices. rc (in the record): 0 = choices, 1 = letters with boxes, 2 = letters, no hint, 3 = learnt
+const RECALL = [
+  { id: 'r1', q: '脂肪は、最後に何と何に分解される？', a: ['脂肪酸', 'モノグリセリド'], c: ['ブドウ糖とアミノ酸', '脂肪酸とアミノ酸', 'アミノ酸とモノグリセリド'] },
+  { id: 'r2', q: 'デンプンは、最後に何まで分解される？', a: 'ブドウ糖', c: ['麦芽糖', 'アミノ酸', 'グリコーゲン'] },
+  { id: 'r3', q: 'タンパク質は、最後に何まで分解される？', a: 'アミノ酸', c: ['ペプトン', 'ブドウ糖', '脂肪酸'] },
+  { id: 'r4', q: 'だ液にふくまれ、デンプンを分解する消化酵素は？', a: 'アミラーゼ', c: ['ペプシン', 'リパーゼ', 'トリプシン'] },
+  { id: 'r5', q: '胃液にふくまれ、タンパク質を分解する消化酵素は？', a: 'ペプシン', c: ['アミラーゼ', 'リパーゼ', 'トリプシン'] },
+  { id: 'r6', q: 'すい液にふくまれ、脂肪を分解する消化酵素は？', a: 'リパーゼ', c: ['アミラーゼ', 'ペプシン', 'トリプシン'] },
+  { id: 'r7', q: 'すい液にふくまれ、タンパク質を分解する消化酵素は？', a: 'トリプシン', c: ['ペプシン', 'アミラーゼ', 'リパーゼ'] },
+  { id: 'r8', q: 'だ液でデンプンが分解されてできる、おもな糖は？', a: '麦芽糖', c: ['ブドウ糖', 'グリコーゲン', 'ペプトン'] },
+  { id: 'r9', q: '胃液のペプシンで、タンパク質は何に変わる？', a: 'ペプトン', c: ['アミノ酸', '麦芽糖', '脂肪酸'] },
+  { id: 'r10', q: 'たん汁をつくる器官は？', a: '肝臓', c: ['たんのう', 'すい臓', '胃'] },
+  { id: 'r11', q: 'たん汁をためて、十二指腸へ出す袋は？', a: 'たんのう', c: ['肝臓', 'すい臓', 'ぼうこう'] },
+  { id: 'r12', q: '小腸の内側にある、小さな突起は？', a: 'じゅう毛', c: ['肺胞', '弁', '気孔'] },
+  { id: 'r13', q: 'じゅう毛で、ブドウ糖とアミノ酸が入る管は？', a: '毛細血管', c: ['リンパ管', '門脈', '大動脈'] },
+  { id: 'r14', q: 'じゅう毛で、脂肪酸とモノグリセリドが入る管は？', a: 'リンパ管', c: ['毛細血管', '門脈', '輸尿管'] },
+  { id: 'r15', q: '小腸と肝臓をつなぐ血管は？', a: '門脈', c: ['大動脈', '肝静脈', 'じん静脈'] },
+  { id: 'r16', q: '肝臓で、ブドウ糖は何に変えてたくわえられる？', a: 'グリコーゲン', c: ['デンプン', '麦芽糖', '尿素'] },
+  { id: 'r17', q: '肝臓で、アンモニアは何に変えられる？', a: '尿素', c: ['尿', 'アミノ酸', 'グリコーゲン'] },
+  { id: 'r18', q: '小腸のはじめの部分は？', a: '十二指腸', c: ['食道', '大腸', 'たんのう'] },
+  { id: 'r19', q: 'デンプン・タンパク質・脂肪のすべてにはたらく消化液は？', a: 'すい液', c: ['だ液', '胃液', 'たん汁'] },
+  { id: 'r20', q: '食べ物を、吸収できる小さな形にすることを何という？', a: '消化', c: ['吸収', '呼吸', '排出'] },
+  { id: 'r21', q: '大腸が、おもに吸収するものは？', a: '水分', c: ['養分', '脂肪', 'ブドウ糖'] }
+];
+const RLV = ['えらぶ', '文字をならべる', 'ヒントなし'];
+
+/* ---------- the figure with letters (図と記号) ---------- */
+const ZPARTS = ['mo', 'es', 'st', 'du', 'si', 'li', 'an', 'lv', 'gb', 'pc', 'mn'];
+const ZKANA = 'アイウエオカキクケコサ';
+
+/* ---------- the exam form (実験と表) ---------- */
+// the experiment: starch solution in four tubes A–D. what was added, and the temperature. Results: p = 青むらさき色, r = 赤かっ色, '' = 変化なし
+const XTUBE = { A: ['だ液', '40℃'], B: ['水', '40℃'], C: ['だ液', '5℃'], D: ['熱しただ液', '40℃'] };
+const RES = { i: { A: '', B: 'p', C: 'p', D: 'p' }, b: { A: 'r', B: '', C: '', D: '' } };
+const EXP = [
+  { show: 'i', q: 'ヨウ素液の色が変わらなかったのは、どれ？', c: ['A', 'B', 'C', 'D'], a: 0, s: 'デンプンがなくなったのは、だ液が40℃ではたらいたAだけ' },
+  { show: 'b', q: '糖ができたのは、どれ？', c: ['A', 'B', 'C', 'D'], a: 0, s: 'ベネジクト液が赤かっ色になったのは、Aだけ' },
+  { show: '', q: 'デンプンを変化させたのがだ液だと確かめるには、Aとどれをくらべる？', c: ['B', 'C', 'D'], a: 0, s: 'AとBは、だ液か水かだけがちがう' },
+  { show: '', q: 'AとCで、ちがう条件は？', c: ['温度', 'だ液のあるなし'], a: 0, s: 'どちらもだ液。40℃と5℃のちがい' },
+  { show: 'i', q: 'Cを40℃にもどし、しばらくしてからヨウ素液を加えると？', c: ['青むらさき色', '変化なし'], a: 1, s: '5℃では止まっていただけ。40℃にもどすと、だ液がはたらく' },
+  { show: '', q: 'Dで、デンプンが分解されなかったのはなぜ？', c: ['熱して、だ液のはたらきが失われたから', '温度が低すぎたから'], a: 0, s: '60℃以上に熱すると、だ液ははたらかなくなり、もどらない' },
+  { show: '', q: 'だ液が最もよくはたらく温度は？', c: ['5℃ぐらい', '40℃ぐらい', '80℃ぐらい'], a: 1, s: '体温ぐらいで、よくはたらく' },
+  { show: 'b', q: 'ベネジクト液で糖を調べるとき、液を加えたあとにすることは？', c: ['熱する', '冷やす'], a: 0, s: '加えて熱すると、糖があれば赤かっ色になる' }
+];
+// the steps of digestion and absorption, with a blank
+const CHAIN = [
+  { rows: ['デンプン', '↓だ液・すい液のアミラーゼ', '［ア］', '↓小腸のかべの消化酵素', 'ブドウ糖'], q: '［ア］に入る物質は？', c: ['麦芽糖', 'ペプトン', 'グリコーゲン', 'アミノ酸'], a: 0, s: 'デンプン→麦芽糖→ブドウ糖' },
+  { rows: ['タンパク質', '↓胃液のペプシン', '［イ］', '↓すい液のトリプシン・小腸のかべの消化酵素', 'アミノ酸'], q: '［イ］に入る物質は？', c: ['麦芽糖', 'ペプトン', '尿素', 'グリコーゲン'], a: 1, s: 'タンパク質→ペプトン→アミノ酸' },
+  { rows: ['脂肪', '↓たん汁（細かくする）', '細かい脂肪のつぶ', '↓すい液の［ウ］', '脂肪酸とモノグリセリド'], q: '［ウ］に入る消化酵素は？', c: ['リパーゼ', 'ペプシン', 'アミラーゼ', 'トリプシン'], a: 0, s: '脂肪を分解するのは、すい液のリパーゼ' },
+  { rows: ['脂肪', '↓たん汁・すい液のリパーゼ', '脂肪酸と［エ］'], q: '［エ］に入る物質は？', c: ['モノグリセリド', 'アミノ酸', 'ブドウ糖', 'グリコーゲン'], a: 0, s: '脂肪は、脂肪酸とモノグリセリドに分解される' },
+  { rows: ['ブドウ糖・アミノ酸', '↓じゅう毛の［オ］', '門脈', '↓', '［カ］'], q: '［オ］に入る管は？', c: ['毛細血管', 'リンパ管', '大動脈', '輸尿管'], a: 0, s: 'ブドウ糖とアミノ酸は、毛細血管から門脈へ' },
+  { rows: ['ブドウ糖・アミノ酸', '↓じゅう毛の毛細血管', '門脈', '↓', '［カ］'], q: '［カ］に入る器官は？', c: ['肝臓', 'じん臓', '心臓', '肺'], a: 0, s: '門脈は、小腸と肝臓をつなぐ血管' },
+  { rows: ['脂肪酸・モノグリセリド', '↓じゅう毛の中で脂肪にもどる', '［キ］', '↓', '心臓の近くの静脈'], q: '［キ］に入る管は？', c: ['リンパ管', '毛細血管', '門脈', '肝静脈'], a: 0, s: '脂肪はリンパ管を通って、心臓の近くの静脈で血液に入る' }
+];
+
+/* ---------- the stages: one idea each, in this order (the ids go to the wallet: they never change; a stage put in later gets a new id) ---------- */
+const STAGES = [
+  { id: 'imi', kind: 'lab', mode: 'imi', t: '消化ってなに？', guide: true,
+    p: 'ごはんを、小腸のかべまで運んでみよう。通れなかったら…？つなぎ目を指でなぞると、切れるよ。',
+    memo: ['消化と吸収', '食べ物を、体に吸収できる小さな形にすることが消化。小さくなって、小腸のかべから取りこまれることが吸収。'] },
+  { id: 'michi', kind: 'link', t: '食べ物の通り道', guide: true, labels: true, foods: 3,
+    p: '食べ物を、次に通る所へ、指でつなごう。光っている所が次だよ。',
+    memo: ['食べ物の通り道', '口→食道→胃→小腸→大腸→こう門。肝臓・たんのう・すい臓は通らない。'] },
+  { id: 'yobun', kind: 'sort', set: 'food', t: '3つの養分',
+    p: '食べ物を、いちばん多くふくむ養分のかごへ運ぼう。かごをタップしてもいいよ。',
+    memo: ['3つの養分', 'デンプン（炭水化物）・タンパク質・脂肪。ごはんやいもはデンプン、肉や魚やとうふはタンパク質、バターや油は脂肪が多い。'] },
+  { id: 'katachi', kind: 'lab', mode: 'cut', t: '最後の形',
+    p: '消化酵素のはさみで、つなぎ目を切って、小腸のかべへ運ぼう。大きいままでは通れないよ。',
+    memo: ['消化された最後の形', 'デンプンはブドウ糖、タンパク質はアミノ酸、脂肪は脂肪酸とモノグリセリドになって吸収される。'] },
+  { id: 'eki', kind: 'link', t: '消化液が出る所', guide: false, labels: true, juice: true, foods: 2,
+    p: '口・胃・十二指腸で、そこに出る消化液をえらぼう。えらぶと、食べ物が進むよ。',
+    memo: ['消化液が出る所', '口でだ液、胃で胃液。十二指腸には、肝臓でつくるたん汁と、すい臓でつくるすい液が出る。'] },
+  { id: 'koso', kind: 'lab', mode: 'enz', t: '酵素のはさみ', q: ENZQ.length,
+    p: 'その場所に出る消化液の、どのはさみ（消化酵素）で切る？えらぶと、チョキン！',
+    memo: ['消化酵素', 'だ液のアミラーゼ、胃液のペプシン、すい液のアミラーゼ・トリプシン・リパーゼ。たん汁に消化酵素はない。小腸のかべの消化酵素で最後の形になる。'] },
+  { id: 'ox', kind: 'ox', t: '分解する？しない？', q: 12,
+    p: '消化液が、その養分を分解するか、○×で答えよう。だんだん速くなるよ。後半は表が消えるよ。',
+    memo: ['消化液のはたらき', 'だ液はデンプン、胃液はタンパク質、すい液は3つすべてにはたらく。たん汁は消化酵素がなく、脂肪を細かくする。'] },
+  { id: 'kyushu', kind: 'lab', mode: 'abs', t: 'じゅう毛で吸収',
+    p: '小さくなった養分を、じゅう毛の中の管へ運ぼう。赤い管と黄色い管、どっちかな？',
+    memo: ['吸収する管', 'ブドウ糖とアミノ酸は毛細血管へ。脂肪酸とモノグリセリドは、じゅう毛の中で脂肪にもどってリンパ管へ。'] },
+  { id: 'yukue', kind: 'link', t: '養分のゆくえ', guide: false, labels: false, nut: true, foods: 2,
+    p: '名前がかくれているよ。小腸で吸収した養分も運ぼう。こまったら「ヒント」（＋3秒）。',
+    memo: ['吸収した養分のゆくえ', 'ブドウ糖とアミノ酸は、門脈を通って肝臓へ。脂肪酸とモノグリセリドは、リンパ管へ。'] },
+  { id: 'kanzo', kind: 'sort', set: 'liver', t: '肝臓のしごと',
+    p: '肝臓にとどいたものを、どのしごとのかごへ運ぶ？かごをタップしてもいいよ。',
+    memo: ['肝臓のはたらき', 'ブドウ糖をグリコーゲンにしてたくわえる・アンモニアを尿素に変える・たん汁をつくる・毒を消す。'] },
+  { id: 'namae', kind: 'recall', t: '名前で答える', q: 8,
+    p: '名前を答えよう。正解するたびに、えらぶ→文字をならべる→ヒントなし、と上がるよ。まちがえた問題は、また出るよ。',
+    memo: ['入試で聞かれる名前', '脂肪は脂肪酸とモノグリセリドに。デンプンはブドウ糖、タンパク質はアミノ酸に。'] },
+  { id: 'zu', kind: 'tap', t: '図と記号', q: 8,
+    p: '図の記号で答えよう。答えの所を、図の中でタップ。名前も聞かれるよ。',
+    memo: ['図で答える', '入試では、図の記号と名前の両方を聞かれることが多い。記号は図ごとにちがうので、場所で覚えよう。'] },
+  { id: 'jikken', kind: 'exam', t: '実験と表', q: 8,
+    p: 'だ液の実験の結果や、消化の表を読んで答えよう。入試の形の力だめし！',
+    memo: ['だ液のはたらき', 'ヨウ素液はデンプンがあると青むらさき色。ベネジクト液は、糖があると熱したとき赤かっ色（フェーリング液でも同じ）。だ液は40℃ぐらいでよくはたらく。'] }
+];
+const NST = STAGES.length;
+const SIDX = {}; STAGES.forEach((S, i) => { S.n = i + 1; SIDX[S.id] = i; });
+
+/* ---------- the record (tangocho-shoka-v1) ---------- */
+// v: 2 / sel: the id of the stage on screen / best: { id: seconds } (rounds with 2 misses or fewer only) / star: { id: 1…3 } (3 = no miss, 2 = 2 misses or fewer = cleared, 1 = played to the end)
+// n: rounds played to the end / kira: golden rice balls (and bonus questions) caught, all together / col: { what: 1 } made at least once (the picture book)
+// rc: { name question: 0…3 } how far it has climbed / rx: { name question: misses } (missed ones come back more often)
+// Version 1 (stage numbers 1–5) was never published: its stages are dropped; the counts stay.
+const st0 = loadSt();
+const st = st0.v === 2 ? st0 : { v: 2, n: st0.n, kira: st0.kira };
+const okInt = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+for (const k of ['best', 'star', 'col', 'rc', 'rx']) if (!isObj(st[k])) st[k] = {};
+if (!okInt(st.n, 0, 1e9)) st.n = 0;
+if (!okInt(st.kira, 0, 1e9)) st.kira = 0;
+for (const k of Object.keys(st.best)) if (!(k in SIDX && Number.isFinite(st.best[k]) && st.best[k] > 0)) delete st.best[k];
+for (const k of Object.keys(st.star)) if (!(k in SIDX && [1, 2, 3].includes(st.star[k]))) delete st.star[k];
+for (const k of Object.keys(st.col)) if (!(COLS.includes(k) && st.col[k] === 1)) delete st.col[k];
+const RIDS = RECALL.map(r => r.id);
+for (const k of Object.keys(st.rc)) if (!(RIDS.includes(k) && okInt(st.rc[k], 0, 3))) delete st.rc[k];
+for (const k of Object.keys(st.rx)) if (!(RIDS.includes(k) && okInt(st.rx[k], 0, 99))) delete st.rx[k];
+const saveSt = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+// a stage is cleared with 2 misses or fewer (star 2 or 3). The next stage opens then. The wallet uses the same rule (cleared)
+const isClr = id => (st.star[id] || 0) >= 2;
+const isOpen = id => { const i = SIDX[id]; return i === 0 || isClr(STAGES[i - 1].id) || !!st.star[id]; };
+const frontier = () => { let f = STAGES[0].id; for (const S of STAGES) if (isOpen(S.id)) f = S.id; return f; };
+const cleared = () => STAGES.filter(S => isClr(S.id)).map(S => S.id);
+if (!(st.sel in SIDX) || !isOpen(st.sel)) st.sel = frontier();
+const SEL = () => STAGES[SIDX[st.sel]];
+
+/* ---------- the fun: jokes instead of scolding (the reason always stays underneath), combo words, titles to collect ---------- */
+const FUN = { rare: .18, bonusQ: .6, fever: 10 };   // a food that is a golden rice ball / a round of stage 4 or 5 with a bonus question / the combo that starts the fever
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const JOKE_OFF = ['そこは通行止め〜', 'ブブー！通り道じゃない', '食べ物「ここ、入れない〜」', 'おっとっと、寄り道〜'];
+const JOKE_JUICE = ['おしい！別の消化液', 'それは別の場所の液〜', 'ニアミス！'];
+const JOKE_OX = ['ひっかかった〜！', 'おしい！反対〜！', '逆だった〜！'];
+const JOKE_TIME = ['時間切れ〜！', 'のんびりさん！'];
+const JOKE_RES = { 3: ['食べ物もびっくりの速さ！', '胃も小腸も、大よろこび！', 'パーフェクト！モグモグ！'], 2: ['いい流れ！おなかもごきげん', 'あと少しでパーフェクト！'], 1: ['食べ物「もう1回いこう！」', 'おなかはいつでも待ってるよ'] };
+const COMBO_WORD = { 5: 'モグモグ！', 10: 'フィーバー！', 15: '絶好調！', 20: '消化の神！' };   // 6 letters at most: they fit in the band under the small intestine
+const TITLES = [[0, 'モグモグみならい'], [5, '食道たんけん隊'], [10, '胃液の番人'], [15, 'はさみ名人'], [21, 'じゅう毛名人'], [27, '肝臓の大臣'], [33, '消化はかせ'], [39, '消化と吸収の王さま']];   // by all the stars (13 stages × 3)
+const KIRA = '金のおにぎり';
+const starSum = () => Object.values(st.star).reduce((a, v) => a + v, 0);
+const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
+// a wrong move, as shown: [title, the reason]. The title may joke; the reason is the science (from why)
+const missText = (a, b, carry) => {
+  const w = why(a, b, carry);
+  if (w[2] === 'off') return [pick(JOKE_OFF), w[1]];
+  if (w[2] === 'back') return ['逆もどり禁止〜！', w[1]];
+  if (w[2] === 'skip') return ['ワープはできないよ〜', w[1]];
+  return [w[0], w[1]];
+};
+
+/* ---------- the picture: a 300 × 400 plan (seen from the front) ---------- */
+const LW = 300, LH = 400;
+const MOUTH = [150, 32, 28, 14];                      // x, y, rx, ry
+const SG = [[110, 47], [190, 47]];                    // the salivary glands
+const LIVER = [[22, 110], [34, 96], [96, 92], [146, 98], [168, 110], [146, 120], [126, 133], [88, 148], [46, 158], [24, 140]];   // drawn as a smooth shape through these points
+const GB = [130, 143, 9, 13];                         // the gall bladder: x, y, rx, ry
+const PANC = [156, 200, 94, 16];                      // x, y, w, h
+const SI = [92, 244, 116, 72];
+const ANUS = [150, 389];
+const CEN = { mo: [150, 34], st: [228, 150], si: [150, 286], li: [190, 226], an: [150, 389], lv: [86, 122], gb: [130, 143], pc: [206, 208] };   // where the food sits / the middle of each part
+const TP = {   // tubes: the food, the juices or the blood go along them
+  es: [[150, 46], [150, 84], [162, 98], [194, 104]],
+  du: [[178, 188], [156, 189], [145, 203], [147, 224], [160, 244]],
+  mn: [[94, 300], [50, 300], [50, 154]],
+  bd: [[133, 155], [146, 206]],                       // the bile duct: gall bladder → duodenum
+  pd: [[162, 209], [149, 210]],                       // the pancreatic duct
+  co: [[74, 330], [74, 226], [226, 226], [226, 338], [208, 360], [160, 360], [150, 370], [150, 386]]   // the large intestine
+};
+// the way from each place to the next (the food follows it)
+const LEG = {
+  mo: [CEN.mo, ...TP.es, CEN.st],
+  st: [CEN.st, [204, 186], ...TP.du, CEN.si],
+  si: [CEN.si, [106, 308], [84, 326], [74, 330], [74, 226], CEN.li],
+  sn: [CEN.si, ...TP.mn, CEN.lv],
+  li: [CEN.li, [226, 226], [226, 338], [208, 360], [160, 360], [150, 370], CEN.an]
+};
+const LEGTUBE = { mo: 'es', st: 'du', sn: 'mn' };
+const DUR = { mo: 700, st: 650, si: 800, sn: 650, li: 800 };
+const VLAB = { es: [142, 68, 'r'], du: [136, 202, 'r'], mn: [10, 232, 'l'] };   // the names of the tubes
+const LBL = { mo: [100, 27, 'r'], st: [232, 124, 'c'], si: [150, 259, 'c'], li: [240, 292, 'l'], an: [161, 390, 'l'], lv: [84, 118, 'c'], gb: [118, 163, 'r'], pc: [212, 208, 'c'] };   // the names of the parts
+const BAND = [150, 338];   // the band under the small intestine: big words go here
+const polyLen = P => { let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return L; };
+const polyAt = (P, d) => {
+  for (let i = 1; i < P.length; i++) {
+    const a = P[i - 1], b = P[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (d <= l || i === P.length - 1) { const u = l ? clamp(d / l, 0, 1) : 0; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
+    d -= l;
+  }
+  return P[P.length - 1];
+};
+const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy; const u = l2 ? clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2, 0, 1) : 0; return Math.hypot(p[0] - a[0] - dx * u, p[1] - a[1] - dy * u); };
+const polyDist = (p, P) => { let d = Infinity; for (let i = 1; i < P.length; i++) d = Math.min(d, segDist(p, P[i - 1], P[i])); return d; };
+const LEGLEN = {}, TUBEAT = {};   // TUBEAT: how far along the way its tube starts
+for (const k of Object.keys(LEG)) {
+  LEGLEN[k] = polyLen(LEG[k]);
+  const t = LEGTUBE[k]; if (t) { const i = LEG[k].indexOf(TP[t][0]); TUBEAT[k] = polyLen(LEG[k].slice(0, i + 1)); }
+}
+const paramAt = (leg, q) => { let best = 0, bd = Infinity; for (let i = 0; i <= 200; i++) { const p = polyAt(LEG[leg], LEGLEN[leg] * i / 200); const e = Math.hypot(p[0] - q[0], p[1] - q[1]); if (e < bd) { bd = e; best = i / 200; } } return best; };
+const DUMID = paramAt('st', TP.du[2]);   // the middle of the duodenum: the juices come in here (stage 3: the food waits here)
+// the place at a point of the plan (for joining) / the part at a point (for the tap quiz)
+const inRect = (p, r, m) => p[0] >= r[0] - m && p[0] <= r[0] + r[2] + m && p[1] >= r[1] - m && p[1] <= r[1] + r[3] + m;
+const inPoly = (p, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+const AREA = { mo: [118, 14, 64, 38], st: [190, 86, 76, 112], si: SI, lv: [22, 92, 152, 64], pc: PANC };
+const placeAt = (p, m) => {
+  if (((p[0] - GB[0]) / (GB[2] + m * .7)) ** 2 + ((p[1] - GB[1]) / (GB[3] + m * .7)) ** 2 <= 1) return 'gb';
+  if (Math.hypot(p[0] - ANUS[0], p[1] - ANUS[1]) < 9 + m) return 'an';
+  let best = null, bd = Infinity;
+  for (const k of ['mo', 'st', 'si', 'lv', 'pc']) {
+    const r = AREA[k]; if (!inRect(p, r, m)) continue;
+    const inside = k === 'lv' ? inPoly(p, LIVER) : inRect(p, r, 0);
+    const d = Math.hypot(p[0] - CEN[k][0], p[1] - CEN[k][1]) - (inside ? 1000 : 0);
+    if (d < bd) { bd = d; best = k; }
+  }
+  if (best && bd < -500) return best;
+  if (polyDist(p, TP.co) < 9 + m) return 'li';
+  return best;
+};
+const ellIn = (p, e, m) => ((p[0] - e[0]) / (e[2] + m)) ** 2 + ((p[1] - e[1]) / (e[3] + m)) ** 2 <= 1;
+const organIn = p => {   // the organ the point is inside (no margin)
+  if (ellIn(p, GB, 0)) return 'gb';
+  if (inPoly(p, LIVER)) return 'lv';
+  for (const k of ['mo', 'st', 'si', 'pc']) if (inRect(p, AREA[k], 0)) return k;
+  return null;
+};
+const partAt = p => {
+  if (Math.hypot(p[0] - ANUS[0], p[1] - ANUS[1]) < 10) return 'an';
+  let bt = null, bd = 8; for (const t of TUBES) { const d = polyDist(p, TP[t]); if (d < bd) { bd = d; bt = t; } }
+  const org = organIn(p);
+  if (bt && (!org || bd < 3.5)) return bt;   // the end of a tube inside an organ: the organ, unless right on the tube
+  return org || placeAt(p, 3);
+};
+// is the point on k, with room for a finger (m: how much room, in the plan's units)? Used first for the place or part that is right
+const near = (k, p, m) => {
+  if (k === 'an') return Math.hypot(p[0] - ANUS[0], p[1] - ANUS[1]) < 9 + m || polyDist(p, TP.co.slice(-3)) < 6 + m * .5;   // the last stretch of the large intestine counts
+  if (k === 'gb') return ellIn(p, GB, m * .7);
+  if (k === 'lv') return inPoly(p, LIVER) || polyDist(p, LIVER.concat([LIVER[0]])) < m;
+  if (k === 'li') return polyDist(p, TP.co) < 9 + m * .8;
+  if (TP[k]) return polyDist(p, TP[k]) < 8 + m;
+  return !!AREA[k] && inRect(p, AREA[k], m);
+};
+
+/* ---------- words: Japanese breaks only between phrases (same rule as the cut corner) ---------- */
+const JW_NEXT = /[一-龯々〆ヶァ-ヺー0-9A-Za-z０-９①-⑳○「『（]/, JW_H = /[ぁ-ゖ]/, JW_P = 'をはがにでとへもやねよ', JW_STOP = '、。！？：→・', JW_CLOSE = '」』）、。！？：・';
+const JW_WORDS = /たん汁|たんのう|すい液|すい臓|こう門|じゅう毛|だ液|消化液/g;   // names in kana and kanji: never broken inside, may start a line
+const jwText = t => {
+  const keep = new Uint8Array(t.length + 1);   // 1 = no break before this letter (inside a short 「」 or a name)
+  const head = new Uint8Array(t.length + 1);   // 1 = a name starts here
+  t.replace(/「([^」]{1,9})」/g, (m, inner, at) => { for (let k = at + 2; k < at + 1 + inner.length; k++) keep[k] = 1; return m; });
+  t.replace(JW_WORDS, (m, at) => { head[at] = 1; for (let k = at + 1; k < at + m.length; k++) keep[k] = 1; return m; });
+  let out = t[0] || '', run = JW_H.test(t[0] || '') ? 1 : 0;
+  for (let i = 1; i < t.length; i++) {
+    const a = t[i - 1], b = t[i];
+    if (!keep[i] && ((JW_STOP.includes(a) && !JW_CLOSE.includes(b)) || (run && (JW_NEXT.test(b) || head[i]) && (JW_P.includes(a) || (run >= 3 && a !== 'の'))))) out += '<wbr>';
+    out += b; run = JW_H.test(b) ? run + 1 : 0;
+  }
+  return out;
+};
+const jw = html => String(html).split(/(<[^>]*>)/).map(x => x[0] === '<' ? x : jwText(x)).join('');
+
+/* ---------- the layer ---------- */
+const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const DOWN = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const starSvg = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="' + (on ? '#ffcf3f' : 'none') + '" stroke="' + (on ? '#d18a00' : 'currentColor') + '" stroke-width="1.6" stroke-linejoin="round" opacity="' + (on ? 1 : .45) + '"/></svg>';
+const stars = n => '<span class="shokaStars" role="img" aria-label="星' + n + 'つ">' + [1, 2, 3].map(i => starSvg(i <= n)).join('') + '</span>';
+const root = document.createElement('section');
+root.className = 'shokaV'; root.id = 'shokaView'; root.hidden = true;
+root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', '消化モグモグ');
+root.setAttribute('data-neko-play', 'shoka');   // 「きょう使った時間」の内訳が、あそぶのゲームとして見分ける印
+root.innerHTML =
+  '<div class="shokaIn">' +
+    '<div class="shokaBar"><button class="shokaIc" id="shokaX" aria-label="もどる">×</button><b class="shokaTitle">消化モグモグ</b>' +
+      '<button class="shokaLv" id="shokaLv" aria-label="段階をえらぶ"></button><button class="shokaIc" id="shokaMu"></button></div>' +
+    '<div class="shokaStat" id="shokaStat"><span id="shokaSA"></span><span class="shokaCb" id="shokaSC" hidden></span><span class="shokaTm" id="shokaST"></span></div>' +
+    '<div class="shokaStage" id="shokaStage"><canvas id="shokaCv" role="img" aria-label="消化と吸収の図"></canvas>' +
+      '<div class="shokaQ" id="shokaQ" hidden></div>' +
+      '<div class="shokaName" id="shokaName" hidden role="group" aria-label="えらぶ"></div>' +
+      '<div class="shokaPanel" id="shokaPanel" hidden></div></div>' +
+    '<div class="shokaInfo"><p class="shokaMsg" id="shokaMsg" role="status" aria-live="polite"></p><div class="shokaTmr" id="shokaTmr" hidden><i id="shokaTmrI"></i></div></div>' +
+    '<div class="shokaDock" id="shokaDock"></div>' +
+    '<div class="shokaSh" id="shokaSh" hidden><div class="shokaShIn" id="shokaShIn"></div></div>' +
+  '</div>';
+document.body.appendChild(root);
+const $s = id => document.getElementById(id);
+const cv = $s('shokaCv'), stage = $s('shokaStage');
+const g = cv.getContext('2d');
+
+/* ---------- sound: made in the page, follows the app's mute switch ---------- */
+let lmute = false;   // only used when the page has no mute switch (a test page)
+const muted = () => { const m = document.getElementById('mute'); return m ? m.getAttribute('aria-pressed') === 'false' : lmute; };
+let actx = null, noiseBuf = null;
+const ac = () => {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } }
+  if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+  return actx;
+};
+const tone = (a, t, f, d, type, vol, f2) => {
+  const o = a.createOscillator(), gn = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .008); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + d + .03);
+};
+const noise = (a, t, d, f1, f2, vol, q) => {
+  if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate * .5, a.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+  const s = a.createBufferSource(), bp = a.createBiquadFilter(), gn = a.createGain();
+  s.buffer = noiseBuf; bp.type = 'bandpass'; bp.Q.value = q || 1.2;
+  bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .012); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+  s.connect(bp); bp.connect(gn); gn.connect(a.destination); s.start(t); s.stop(t + d + .02);
+};
+const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31];   // the notes of a combo go up a five-note scale
+const sfx = (kind, n) => {
+  if (muted()) return;
+  try {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime + .005;
+    if (kind === 'guru') { const v = n || 1; tone(a, t, 120, .16, 'sine', .2 * v, 80); tone(a, t + .1, 150, .14, 'sine', .12 * v, 95); }   // the gut: a soft low gurgle
+    else if (kind === 'chew') [0, .16].forEach(d => { noise(a, t + d, .07, 900, 400, .14, 1.1); tone(a, t + d, 220, .06, 'triangle', .07, 150); });
+    else if (kind === 'gulp') { tone(a, t, 340, .22, 'sine', .2, 120); noise(a, t + .04, .14, 600, 250, .07, 1); }
+    else if (kind === 'squish') { noise(a, t, .26, 300, 1000, .16, 1.6); tone(a, t, 170, .2, 'sine', .14, 85); }
+    else if (kind === 'drip') [1760, 1320].forEach((f, i) => tone(a, t + i * .07, f, .08, 'triangle', .07, f * .8));
+    else if (kind === 'absorb') [880, 1174.7, 1568].forEach((f, i) => tone(a, t + i * .06, f, .12, 'triangle', .07));
+    else if (kind === 'ok') { const f = 523.25 * Math.pow(2, PENTA[Math.min(PENTA.length - 1, Math.max(0, (n || 1) - 1))] / 12); tone(a, t, f, .16, 'triangle', .15); tone(a, t + .05, f * 2, .12, 'sine', .05); }
+    else if (kind === 'flow') { noise(a, t, .3, 500, 2000, .1, 1); }
+    else if (kind === 'bad') { tone(a, t, 440, .16, 'sine', .13, 400); tone(a, t + .15, 330, .26, 'sine', .13, 300); }
+    else if (kind === 'pop') tone(a, t, 520, .12, 'sine', .12, 880);
+    else if (kind === 'snip') { noise(a, t, .05, 5200, 3000, .16, 2.4); noise(a, t + .07, .05, 4400, 2600, .13, 2.4); tone(a, t + .07, 1900, .05, 'square', .03, 1400); }
+    else if (kind === 'lap') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(a, t + i * .08, f, .16, 'triangle', .12)); noise(a, t, .5, 400, 2600, .08, .8); }
+    else if (kind === 'rare') { [1568, 1976, 2349, 3136, 2349, 3136].forEach((f, i) => tone(a, t + i * .055, f, .14, 'triangle', .07)); }
+    else if (kind === 'fever') { tone(a, t, 330, .42, 'sawtooth', .05, 990); [659.25, 830.6, 987.8, 1318.5].forEach((f, i) => tone(a, t + .3 + i * .07, f, .22, 'triangle', .11)); }
+    else if (kind === 'party') { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(a, t + i * .1, f, .16, 'triangle', .13)); [1046.5, 1318.5, 1568].forEach(f => tone(a, t + .56, f, 1, 'triangle', .08)); }
+  } catch (e) {}
+};
+const renderMute = () => { const m = muted(); $s('shokaMu').innerHTML = m ? SPK_OFF : SPK_ON; $s('shokaMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
+{ const m = document.getElementById('mute'); if (m && window.MutationObserver) new MutationObserver(() => { if (open) renderMute(); }).observe(m, { attributes: true, attributeFilter: ['aria-pressed'] }); }   // the app's switch changed somewhere else: show it
+
+/* ---------- colours (light and dark) ---------- */
+let COL = {};
+const readColors = () => {
+  const cs = getComputedStyle(document.documentElement);
+  const v = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
+  const dark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  COL = dark ? {
+    dark, ink: v('--ink', '#f3f0e6'), sub: v('--sub', '#b3bbd2'), paper: v('--paper', '#252c44'),
+    wall: '#d07a8e', tube: '#6b3a4f', lip: '#e0798c', lipIn: '#3a1520', gland: '#9a7a5a',
+    liver: '#7f3f37', liverL: '#c9705f', gbF: '#5d7f2a', gbL: '#a6cf5a', panc: '#7a6738', pancL: '#d8bd6e',
+    si: '#6e3a4c', siL: '#d98a9e', co: '#6f4a38', coL: '#d49a74', b: '#4f86ff', bL: '#c3d5ff',
+    faint: 'rgba(243,240,230,.17)', gold: '#ffd54a', hl: '#ffd54a', ok: '#5fd39a', no: '#ff7a63'
+  } : {
+    dark, ink: v('--ink', '#18213a'), sub: v('--sub', '#5d6884'), paper: v('--paper', '#fffdf7'),
+    wall: '#e58a9c', tube: '#ffe1e6', lip: '#e46a80', lipIn: '#7a2333', gland: '#f2c9a2',
+    liver: '#e3907c', liverL: '#a8493a', gbF: '#b6dc6a', gbL: '#5f8a1e', panc: '#f8dc95', pancL: '#c79a2c',
+    si: '#ffd3da', siL: '#d9738a', co: '#f7c9a6', coL: '#c57a4a', b: '#2563eb', bL: '#173f9e',
+    faint: 'rgba(24,33,58,.13)', gold: '#c98a00', hl: '#ffb000', ok: '#1f9d61', no: '#d83a22'
+  };
+  COL.font = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif';
+  COL.juice = { sa: '#5ab8ff', ga: '#7fd04a', bi: '#b5c21c', pa: dark ? '#e6f6ff' : '#8fd3f0' };
+};
+
+/* ---------- state ---------- */
+let W = 300, H = 400, DPR = 1, sx = 1, sy = 1, ox = 0, oy = 0, sc = 1;
+let open = false, raf = 0;
+let R = null;        // the round on screen (null = before / after a round)
+let A = null;        // the food running from one place to the next
+let finger = null;   // a finger joining: { id, x, y, over }
+let fx = [];         // pops of words, drops, rings, confetti
+let beatAt = 0, beatTimer = 0, bpm = 56;
+let timers = [];     // timeouts of this round (cleared when the round stops)
+let shakeT = 0, hidAt = 0;
+const later = (f, ms) => { const r = R; const id = setTimeout(() => { timers = timers.filter(x => x !== id); if (R === r && open) f(); }, ms); timers.push(id); };
+
+/* ---------- size ---------- */
+const fit = () => {   // the plan keeps its shape within a little: x and y may stretch a bit to fill the stage
+  let ax = (W - 8) / LW, ay = (H - 8) / LH;
+  if (ay > ax * 1.3) ay = ax * 1.3;
+  if (ax > ay * 1.15) ax = ay * 1.15;
+  sx = ax; sy = ay; sc = Math.min(ax, ay); ox = (W - LW * sx) / 2; oy = (H - LH * sy) / 2;
+};
+const X = x => ox + x * sx, Y = y => oy + y * sy;
+const toPlan = (px, py) => [(px - ox) / sx, (py - oy) / sy];
+const resize = () => {
+  const r = stage.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  fit(); kick();
+};
+if (window.ResizeObserver) new ResizeObserver(() => { if (open) resize(); }).observe(stage);
+window.addEventListener('resize', () => { if (open) resize(); });
+
+/* ---------- drawing ---------- */
+const fz = k => Math.round(clamp(15 * sc * (k || 1), 16, 19 * (k || 1)));   // the words a child reads: 16px or more
+const font = (px, w) => (w || 900) + ' ' + px + 'px ' + COL.font;
+const rr = (x, y, w, h, r) => {   // r: one radius or [tl, tr, br, bl]
+  const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r];
+  g.beginPath(); g.moveTo(x + a, y); g.lineTo(x + w - b, y); g.arcTo(x + w, y, x + w, y + b, b); g.lineTo(x + w, y + h - c); g.arcTo(x + w, y + h, x + w - c, y + h, c);
+  g.lineTo(x + d, y + h); g.arcTo(x, y + h, x, y + h - d, d); g.lineTo(x, y + a); g.arcTo(x, y, x + a, y, a); g.closePath();
+};
+const rectOf = (q, inset) => { const i = inset || 0; return [X(q[0]) + i, Y(q[1]) + i, q[2] * sx - 2 * i, q[3] * sy - 2 * i]; };
+const tracePoly = (P, r) => {
+  g.beginPath(); g.moveTo(X(P[0][0]), Y(P[0][1]));
+  for (let i = 1; i < P.length - 1; i++) g.arcTo(X(P[i][0]), Y(P[i][1]), X(P[i + 1][0]), Y(P[i + 1][1]), r);
+  g.lineTo(X(P[P.length - 1][0]), Y(P[P.length - 1][1]));
+};
+const pxLen = P => { let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot((P[i][0] - P[i - 1][0]) * sx, (P[i][1] - P[i - 1][1]) * sy); return L; };
+const ell = (c, rx, ry) => { g.beginPath(); g.ellipse(X(c[0]), Y(c[1]), rx * sx, ry * sy, 0, 0, 7); };
+const smoothPath = P => {   // a closed smooth shape: curves through the middles of the sides
+  const n = P.length, mid = i => [(P[i % n][0] + P[(i + 1) % n][0]) / 2, (P[i % n][1] + P[(i + 1) % n][1]) / 2];
+  g.beginPath(); const m0 = mid(0); g.moveTo(X(m0[0]), Y(m0[1]));
+  for (let i = 1; i <= n; i++) { const c = P[i % n], m = mid(i); g.quadraticCurveTo(X(c[0]), Y(c[1]), X(m[0]), Y(m[1])); }
+  g.closePath();
+};
+const stomachPath = () => {
+  g.beginPath();
+  g.moveTo(X(192), Y(104));
+  g.bezierCurveTo(X(200), Y(84), X(240), Y(80), X(254), Y(106));    // the top (the part that bulges up)
+  g.bezierCurveTo(X(266), Y(130), X(264), Y(176), X(234), Y(192));   // the long outer curve
+  g.bezierCurveTo(X(214), Y(200), X(192), Y(198), X(178), Y(194));   // to the way out (to the duodenum)
+  g.lineTo(X(178), Y(182));
+  g.bezierCurveTo(X(196), Y(178), X(206), Y(164), X(204), Y(140));   // the short inner curve
+  g.bezierCurveTo(X(203), Y(124), X(198), Y(112), X(192), Y(104));
+  g.closePath();
+};
+const pulse = now => {   // the gut moves a little with each gurgle
+  if (!beatAt || reducedMo()) return 0;
+  const d = now - beatAt;
+  return d < 0 ? 0 : Math.exp(-d / 180) * (d < 900 ? 1 : 0);
+};
+const idle = () => !R || R.phase === 'end';
+// the names: always before and after a round; stage 2 only the places already reached; stage 5 only the answer
+const showLabel = id => {
+  if (idle()) return true;
+  const S = R.S;
+  if (S.kind === 'link') {
+    if (S.labels) return true;
+    if (TUBES.includes(id)) return R.on.has(id);
+    return R.seen.has(id);
+  }
+  if (S.kind === 'ox') return true;
+  return !!(R.show && R.show.includes(id));
+};
+// 図と記号: a letter in a circle at each part (the letters change every round)
+const LET = { mo: [102, 22], es: [128, 70], st: [236, 120], du: [128, 214], si: [116, 262], li: [246, 270], an: [174, 390], lv: [60, 122], gb: [108, 166], pc: [234, 208], mn: [30, 214] };
+const drawLetters = now => {
+  if (!R || R.S.kind !== 'tap' || !R.let || idle()) return;
+  const rad = Math.max(13, 13 * sc);
+  for (const k of ZPARTS) {
+    const [x, y] = LET[k], hk = (R.show && R.show.includes(k)) || R.pick === k ? 'a' : R.bad && R.bad.id === k && now - R.bad.t < 700 ? 'x' : null;
+    g.beginPath(); g.arc(X(x), Y(y), rad, 0, 7); g.fillStyle = hk === 'a' ? COL.ok : hk === 'x' ? COL.no : (COL.dark ? '#ffffff' : '#18213a'); g.fill();
+    g.font = font(fz(1)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = hk ? '#fff' : (COL.dark ? '#101b4d' : '#ffffff'); g.fillText(R.let[k], X(x), Y(y) + 1);
+  }
+};
+const letterAt = p => { let best = null, bd = 17; for (const k of ZPARTS) { const d = Math.hypot(p[0] - LET[k][0], p[1] - LET[k][1]); if (d < bd) { bd = d; best = k; } } return best; };
+const hlOf = id => {   // a glowing outline: the next place (stage 1, or after a hint), the place under the finger, the question (stage 4), the answer (stage 5)
+  if (!R) return null;
+  if (R.S.kind === 'link' && R.phase === 'play' && !A) {
+    if (finger && finger.over === id) return 'f';
+    if ((R.S.guide || R.hintT) && (R.carry === 'nut' ? 'lv' : NEXT[R.cur]) === id) return 'g';
+  }
+  if (R.S.kind === 'ox' && R.q && !R.q.done && JORG[R.q.j].includes(id)) return 'q';
+  if (R.S.kind === 'tap' && R.show && R.show.includes(id)) return 'a';
+  if (R.bad && R.bad.id === id && performance.now() - R.bad.t < 700) return 'x';
+  return null;
+};
+const drawGlow = (kind, now, pathFn, lw) => {
+  const col = kind === 'x' ? COL.no : kind === 'a' ? COL.ok : COL.hl;
+  const k = kind === 'g' ? .55 + .45 * Math.sin(now / 180) : kind === 'q' ? .75 + .25 * Math.sin(now / 150) : 1;
+  g.save(); g.globalAlpha = k; g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; pathFn(); g.stroke(); g.restore();
+};
+const glowOf = (id, now, pathFn, lw) => { const hk = hlOf(id); if (hk) drawGlow(hk, now, pathFn, lw || 3.5); };
+const label = (txt, x, y, al, k) => {
+  g.font = font(fz(k || 1)); g.textAlign = al === 'l' ? 'left' : al === 'r' ? 'right' : 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = COL.paper; g.strokeText(txt, X(x), Y(y));
+  g.fillStyle = COL.ink; g.fillText(txt, X(x), Y(y));
+};
+const tw = () => Math.max(6, 8.5 * sc);
+// a tube of the gut (the food goes inside): a wall and a light inside
+const gutTube = (P, w, wall, inner) => {
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  tracePoly(P, 10 * sc); g.strokeStyle = wall; g.lineWidth = w + 4; g.stroke();
+  tracePoly(P, 10 * sc); g.strokeStyle = inner; g.lineWidth = w; g.stroke();
+};
+// light dashes going along a tube (where the food has gone in this food, or is going now)
+const flowDash = (P, w, col, now, speed) => {
+  tracePoly(P, 10 * sc); g.setLineDash([w * .5, w * 1.4]); g.lineDashOffset = -now / 24 * (speed || 1) * sc;
+  g.strokeStyle = col; g.lineWidth = w * .34; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+};
+const tubeOn = id => !idle() && R.S.kind === 'link' && (R.on.has(id) || (A && A.via === id));
+const drawEsophagus = now => {
+  const w = tw();
+  glowOf('es', now, () => tracePoly(TP.es, 10 * sc), w + 10);
+  gutTube(TP.es, w, COL.wall, COL.tube);
+  if (tubeOn('es') || idle()) flowDash(TP.es, w, COL.wall, now, 1 + (R ? Math.min(1.5, R.combo * .12) : 0));
+};
+const drawDuodenum = now => {
+  const w = tw();
+  glowOf('du', now, () => tracePoly(TP.du, 10 * sc), w + 10);
+  gutTube(TP.du, w, COL.wall, COL.tube);
+  if (tubeOn('du') || idle()) flowDash(TP.du, w, COL.wall, now, 1 + (R ? Math.min(1.5, R.combo * .12) : 0));
+};
+// the portal vein: a blood vessel (静脈血, blue). Stage 2 hides it until the nutrients go through it
+const drawPortal = now => {
+  const w = Math.max(4, 5.5 * sc);
+  const hide = !idle() && R.S.kind === 'link' && !R.S.labels && !R.on.has('mn') && !(A && A.via === 'mn');
+  if (hide) return;
+  glowOf('mn', now, () => tracePoly(TP.mn, 8 * sc), w + 9);
+  const lit = true;   // a blood vessel always carries blood; the gold dashes show the nutrients going to the liver
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  tracePoly(TP.mn, 8 * sc); g.strokeStyle = COL.paper; g.lineWidth = w + 5; g.stroke();
+  tracePoly(TP.mn, 8 * sc); g.strokeStyle = lit ? COL.bL : COL.faint; g.lineWidth = w + 2; g.stroke();
+  tracePoly(TP.mn, 8 * sc); g.strokeStyle = lit ? COL.b : COL.faint; g.lineWidth = w; g.stroke();
+  if (lit && (idle() || (A && A.via === 'mn') || (R.mnT && now - R.mnT < 1800))) flowDash(TP.mn, w * 1.6, COL.gold, now, 1.4);
+};
+const drawMouth = now => {
+  const chew = R && R.chewT && !reducedMo() ? Math.max(0, 1 - (now - R.chewT) / 700) : 0;
+  const open1 = .55 + .45 * Math.abs(Math.sin(chew * Math.PI * 2));   // the mouth opens and shuts twice while chewing
+  // the salivary glands and their little ducts
+  for (const p of SG) {
+    g.strokeStyle = COL.gland; g.lineWidth = Math.max(2, 2.4 * sc); g.lineCap = 'round';
+    g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(p[0] < 150 ? 125 : 175), Y(38)); g.stroke();
+    ell(p, 7, 6); g.fillStyle = COL.gland; g.fill();
+  }
+  glowOf('mo', now, () => ell(MOUTH, MOUTH[2] + 4, MOUTH[3] + 4));
+  ell(MOUTH, MOUTH[2], MOUTH[3]); g.fillStyle = COL.lip; g.fill();
+  ell(MOUTH, MOUTH[2] - 7, (MOUTH[3] - 6) * (chew ? open1 : 1)); g.fillStyle = COL.lipIn; g.fill();
+  g.fillStyle = '#ffffff'; rr(X(132), Y(25), 36 * sx, 4 * sy, 2 * sc); g.fill();   // the teeth
+};
+const drawLiver = now => {
+  glowOf('lv', now, () => smoothPath(LIVER), 8);
+  smoothPath(LIVER); g.fillStyle = COL.liver; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.liverL; g.lineJoin = 'round'; g.stroke();
+};
+const drawGB = now => {
+  // the bile duct to the duodenum (the juice of the liver goes this way)
+  g.strokeStyle = COL.gbL; g.lineWidth = Math.max(2, 2.6 * sc); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(X(TP.bd[0][0]), Y(TP.bd[0][1])); g.lineTo(X(TP.bd[1][0]), Y(TP.bd[1][1])); g.stroke();
+  glowOf('gb', now, () => ell(CEN.gb, GB[2] + 4, GB[3] + 4));
+  ell(CEN.gb, GB[2], GB[3]); g.fillStyle = COL.gbF; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.gbL; g.stroke();
+};
+const drawPancreas = now => {
+  g.strokeStyle = COL.pancL; g.lineWidth = Math.max(2, 2.6 * sc); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(X(TP.pd[0][0]), Y(TP.pd[0][1])); g.lineTo(X(TP.pd[1][0]), Y(TP.pd[1][1])); g.stroke();
+  const [x, y, w, h] = rectOf(PANC);
+  glowOf('pc', now, () => rr(x - 3, y - 3, w + 6, h + 6, (h + 6) / 2));
+  rr(x, y, w, h, [h / 2, h / 2.4, h / 2.4, h / 2]); g.fillStyle = COL.panc; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.pancL; g.stroke();
+};
+const drawStomach = now => {
+  const bump = R && R.bumpAt && !reducedMo() ? Math.max(0, 1 - (now - R.bumpAt) / 420) : 0;
+  const k = 1 + (R && R.fever ? .045 : .025) * pulse(now) - .07 * bump * Math.sin(bump * Math.PI), cx = X(222), cy = Y(146);
+  g.save(); g.translate(cx, cy); g.scale(k, 2 - k); g.translate(-cx, -cy);
+  glowOf('st', now, () => stomachPath(), 10);
+  stomachPath(); g.fillStyle = COL.tube; g.fill(); g.lineWidth = Math.max(3, 4 * sc); g.strokeStyle = COL.wall; g.lineJoin = 'round'; g.stroke();
+  // folds inside
+  g.save(); stomachPath(); g.clip(); g.strokeStyle = COL.wall; g.globalAlpha = .35; g.lineWidth = Math.max(1.5, 2 * sc);
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(X(214 + i * 9), Y(104 + i * 4)); g.quadraticCurveTo(X(230 + i * 6), Y(150), X(214 + i * 7), Y(186)); g.stroke(); }
+  g.restore();
+  g.restore();
+};
+const drawSmall = now => {
+  const [x, y, w, h] = rectOf(SI);
+  glowOf('si', now, () => rr(x - 3, y - 3, w + 6, h + 6, 18 * sc));
+  rr(x, y, w, h, 16 * sc); g.fillStyle = COL.si; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.siL; g.stroke();
+  // the coiled tube inside (it wiggles a little with each gurgle)
+  const p = reducedMo() ? 0 : pulse(now) * 2 + (R && R.fever ? Math.sin(now / 160) : 0);
+  g.save(); rr(x, y, w, h, 16 * sc); g.clip();
+  g.strokeStyle = COL.siL; g.lineWidth = Math.max(2.5, 3.6 * sc); g.lineCap = 'round'; g.lineJoin = 'round'; g.globalAlpha = .75;
+  g.beginPath();
+  const rows = 5;
+  for (let r = 0; r < rows; r++) {
+    const yy = SI[1] + 9 + r * (SI[3] - 18) / (rows - 1), dir = r % 2 ? -1 : 1;
+    for (let i = 0; i <= 24; i++) {
+      const u = i / 24, xx = dir > 0 ? SI[0] + 10 + u * (SI[2] - 20) : SI[0] + SI[2] - 10 - u * (SI[2] - 20);
+      const yw = yy + Math.sin(u * Math.PI * 6 + r + p) * 3.2;
+      if (r === 0 && i === 0) g.moveTo(X(xx), Y(yw)); else g.lineTo(X(xx), Y(yw));
+    }
+  }
+  g.stroke(); g.restore();
+};
+const drawColon = now => {
+  const w = Math.max(9, 13 * sc), P = TP.co;
+  glowOf('li', now, () => tracePoly(P, 14 * sc), w + 12);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  tracePoly(P, 14 * sc); g.strokeStyle = COL.coL; g.lineWidth = w + 4; g.stroke();
+  tracePoly(P, 14 * sc); g.strokeStyle = COL.co; g.lineWidth = w; g.stroke();
+  // little pouches along it
+  tracePoly(P, 14 * sc); g.setLineDash([Math.max(2, 2.2 * sc), Math.max(8, 11 * sc)]); g.strokeStyle = COL.coL; g.globalAlpha = .55; g.lineWidth = w; g.lineCap = 'butt'; g.stroke();
+  g.setLineDash([]); g.globalAlpha = 1; g.lineCap = 'round';
+  // the way in from the small intestine (the end of the small intestine joins the bottom of the large intestine)
+  const sl = [[106, 308], [84, 326], [76, 330]];
+  tracePoly(sl, 6 * sc); g.strokeStyle = COL.siL; g.lineWidth = Math.max(4, 5 * sc); g.stroke();
+  // こう門
+  glowOf('an', now, () => ell(ANUS, 9, 7));
+  ell(ANUS, 6, 4.5); g.fillStyle = COL.coL; g.fill();
+};
+// the table of stage 4 (which juice breaks down which nutrient): it fills in as you answer; it goes in the second half
+const drawTable = now => {
+  if (!R || R.S.kind !== 'ox' || R.noTable || idle()) return;
+  const fs = fz(.92), rh = fs + 6, cw = fs * 1.7, lw0 = fs * 3.3;
+  const x0 = W - 8 - lw0 - cw * 3, y0 = H - 10 - rh * 5;   // bottom right: over the end of the large intestine (not used in this stage)
+  g.save();
+  g.font = font(fs); g.textBaseline = 'middle';
+  rr(x0 - 4, y0 - 2, lw0 + cw * 3 + 8, rh * 5 + 4, 8); g.fillStyle = COL.dark ? 'rgba(37,44,68,.92)' : 'rgba(255,253,247,.92)'; g.fill();
+  g.lineWidth = 1.5; g.strokeStyle = COL.faint; g.stroke();
+  g.fillStyle = COL.sub; g.textAlign = 'center';
+  ['デ', 'タ', '脂'].forEach((t, i) => g.fillText(t, x0 + lw0 + cw * (i + .5), y0 + rh / 2));
+  JUICES.forEach((j, r) => {
+    const yy = y0 + rh * (r + 1.5);
+    g.textAlign = 'left'; g.fillStyle = COL.ink; g.fillText(JN[j], x0, yy);
+    NUTS.forEach((n, i) => {
+      const cx = x0 + lw0 + cw * (i + .5), v = R.paint[j + n];
+      if (R.q && !R.q.done && R.q.j === j && R.q.n === n) { g.strokeStyle = COL.hl; g.lineWidth = 2.5; rr(cx - cw / 2 + 2, yy - rh / 2 + 1, cw - 4, rh - 2, 5); g.stroke(); }
+      if (v) { g.textAlign = 'center'; g.fillStyle = v === 'o' ? COL.ok : COL.sub; g.fillText(v === 'o' ? '○' : '×', cx, yy + .5); }
+    });
+  });
+  g.restore();
+};
+// the food: what it looks like as it goes (a whole food in the mouth → swallowed → mushy after the stomach → the nutrients / what is left)
+const FOODCOL = { rice: '#ffffff', imo: '#9a55b8', kara: '#c47a2e', tofu: '#f6efd9' };
+const lookCol = (look, food) => look === 'bolus' ? (food === 'rice' || food === 'tofu' ? '#efe6cc' : FOODCOL[food]) : look === 'mush' ? '#e3cf96' : look === 'nut' ? '#ffcc2e' : look === 'rest' ? '#a77446' : look === 'dry' ? '#7a5130' : FOODCOL[food];
+const drawFoodIcon = (x, y, r, id, gold) => {
+  g.lineWidth = 2; g.strokeStyle = COL.dark ? '#ffffff' : '#3a2a1a';
+  if (id === 'rice') {
+    g.beginPath(); g.moveTo(x, y - r * 1.15); g.quadraticCurveTo(x + r * .2, y - r * 1.25, x + r * 1.15, y + r * .65); g.quadraticCurveTo(x + r * 1.15, y + r * .95, x + r * .8, y + r * .95);
+    g.lineTo(x - r * .8, y + r * .95); g.quadraticCurveTo(x - r * 1.15, y + r * .95, x - r * 1.15, y + r * .65); g.quadraticCurveTo(x - r * .2, y - r * 1.25, x, y - r * 1.15); g.closePath();
+    g.fillStyle = gold ? '#ffd23f' : '#ffffff'; g.fill(); g.stroke();
+    g.fillStyle = '#1e2b25'; g.fillRect(x - r * .45, y + r * .15, r * .9, r * .8);   // the seaweed
+  } else if (id === 'imo') {
+    g.beginPath(); g.ellipse(x, y, r * 1.25, r * .75, -.35, 0, 7); g.fillStyle = FOODCOL.imo; g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(x + r * .5, y - r * .2, r * .45, r * .35, -.35, 0, 7); g.fillStyle = '#ffd86b'; g.fill();
+  } else if (id === 'kara') {
+    g.beginPath(); for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 2, rr2 = r * (1 + (i % 2 ? .12 : -.06)); i ? g.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2) : g.moveTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); }
+    g.closePath(); g.fillStyle = FOODCOL.kara; g.fill(); g.stroke();
+    g.fillStyle = 'rgba(255,220,150,.7)'; g.beginPath(); g.arc(x - r * .3, y - r * .3, r * .25, 0, 7); g.fill();
+  } else {
+    rr(x - r * .95, y - r * .8, r * 1.9, r * 1.6, r * .25); g.fillStyle = FOODCOL.tofu; g.fill(); g.stroke();
+  }
+};
+// where the food is now (and how it looks)
+const IDLE_LEGS = ['mo', 'st', 'si', 'li'];
+const dropNow = now => {
+  if (A) {
+    const p = polyAt(LEG[A.leg], A.u * LEGLEN[A.leg]);
+    let look = R.look;
+    if (A.leg === 'li' && A.u > .5) look = 'dry';
+    return { p, look, food: R.food.id };
+  }
+  if (idle()) {   // before a round: a rice ball goes along by itself
+    const tot = IDLE_LEGS.reduce((s, k) => s + LEGLEN[k], 0);
+    let d = (now / 11000 % 1) * tot;
+    for (const k of IDLE_LEGS) {
+      if (d <= LEGLEN[k]) {
+        const u = d / LEGLEN[k];
+        const look = k === 'mo' ? (u < .06 ? 'whole' : 'bolus') : k === 'st' ? 'mush' : k === 'si' ? 'rest' : (u > .5 ? 'dry' : 'rest');
+        return { p: polyAt(LEG[k], d), look, food: 'rice' };
+      }
+      d -= LEGLEN[k];
+    }
+  }
+  if (R && R.S.kind === 'link' && R.food) return { p: CEN[R.cur], look: R.look, food: R.food.id };
+  return null;
+};
+const star4 = (x, y, s) => { g.beginPath(); g.moveTo(x, y - s); g.quadraticCurveTo(x, y, x + s, y); g.quadraticCurveTo(x, y, x, y + s); g.quadraticCurveTo(x, y, x - s, y); g.quadraticCurveTo(x, y, x, y - s); g.fill(); };
+const drawSparkle = (x, y, r, now) => {
+  const t = reducedMo() ? 0 : now / 600;
+  g.save(); g.shadowColor = 'transparent';
+  g.lineWidth = 3; g.strokeStyle = COL.gold; g.setLineDash([4, 5]); g.lineDashOffset = -t * 20;
+  g.beginPath(); g.arc(x, y, r + 6, 0, 7); g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+  g.fillStyle = COL.gold;
+  for (let i = 0; i < 3; i++) { const a = t + i * 2.094; star4(x + Math.cos(a) * r * 1.9, y + Math.sin(a) * r * .9, (3.5 + 1.5 * Math.sin(t * 3 + i)) * Math.max(1, sc)); }
+  g.restore();
+};
+const drawBall = (x, y, r, look, food, gold) => {
+  if (look === 'whole') { drawFoodIcon(x, y, r * 1.05, gold ? 'rice' : food, gold); return; }
+  const k = look === 'rest' ? .82 : look === 'dry' ? .68 : 1, rad = r * k;
+  g.beginPath();
+  if (look === 'mush' && !reducedMo()) { const t = performance.now() / 260; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI * 2, q = rad * (1 + .08 * Math.sin(a * 3 + t)); i ? g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) : g.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); }
+  else g.arc(x, y, rad, 0, 7);
+  g.fillStyle = gold && look !== 'nut' ? '#ffd23f' : lookCol(look, food); g.fill();
+  g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke();
+  if (look === 'nut') { g.fillStyle = '#fff6c8'; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x + Math.cos(i * 2.1) * rad * .45, y + Math.sin(i * 2.1) * rad * .45, rad * .18, 0, 7); g.fill(); } }
+  else { g.beginPath(); g.arc(x - rad * .32, y - rad * .34, rad * .26, 0, 7); g.fillStyle = 'rgba(255,255,255,.7)'; g.fill(); }
+};
+const drawFood = now => {
+  const D = dropNow(now); if (!D) return;
+  const x = X(D.p[0]), y = Y(D.p[1]), r = Math.max(7, 9.5 * sc) * (1 + (R && !A && !idle() ? .07 * Math.sin(now / 160) : 0));
+  g.save(); g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
+  const gold = !!(R && R.rare && R.S.kind === 'link');
+  // stage 2: in the small intestine, the nutrients go first; what is left waits beside them
+  if (R && R.carry === 'nut' && !A && R.cur === 'si') drawBall(X(182), Y(300), r * .9, 'rest', D.food, false);
+  drawBall(x, y, r, D.look, D.food, gold);
+  g.shadowColor = 'transparent';
+  if (gold) drawSparkle(x, y, r, now);
+  if (R && R.phase === 'juice') {   // waiting for its juice: a ring that breathes around the food
+    const k = reducedMo() ? .5 : .5 + .5 * Math.sin(now / 170);
+    g.globalAlpha = .55 + .45 * k; g.lineWidth = 3; g.strokeStyle = COL.hl;
+    g.beginPath(); g.arc(x, y, r + 5 + 3 * k, 0, 7); g.stroke(); g.globalAlpha = 1;
+  }
+  g.restore();
+};
+const drawFinger = () => {
+  if (!finger || !R || R.S.kind !== 'link' || R.phase !== 'play') return;
+  const D = dropNow(performance.now()); if (!D) return;
+  const x0 = X(D.p[0]), y0 = Y(D.p[1]);
+  g.save(); g.setLineDash([3, 7]); g.lineCap = 'round'; g.lineWidth = 5; g.strokeStyle = R.carry === 'nut' ? '#e0a800' : COL.wall;
+  g.globalAlpha = .75; g.beginPath(); g.moveTo(x0, y0); g.lineTo(finger.x, finger.y); g.stroke(); g.setLineDash([]);
+  g.globalAlpha = 1; g.beginPath(); g.arc(finger.x, finger.y, 10, 0, 7); g.lineWidth = 3; g.strokeStyle = COL.hl; g.stroke();
+  g.restore();
+};
+const drawLabels = () => {
+  for (const id of ['mo', 'st', 'si', 'li', 'an', 'lv', 'gb', 'pc']) if (showLabel(id)) { const [x, y, al] = LBL[id]; label(NAME[id], x, y, al, id === 'gb' || id === 'pc' ? .95 : 1.05); }
+  for (const id of TUBES) if (showLabel(id) && !(id === 'mn' && !idle() && R.S.kind === 'link' && !R.S.labels && !R.on.has('mn'))) { const [x, y, al] = VLAB[id]; label(NAME[id], x, y, al, .95); }
+};
+const drawFx = now => {
+  fx = fx.filter(f => now - f.t0 < f.dur);
+  for (const f of fx) {
+    const u = (now - f.t0) / f.dur;
+    if (u < 0) continue;   // not yet
+    if (f.k === 'txt') {
+      g.save(); g.globalAlpha = u < .75 ? 1 : 1 - (u - .75) / .25;
+      let s = f.big ? fz(1.7) : fz(f.sz || 1.05); g.font = font(s);
+      if (f.x === BAND[0] && Math.abs(f.y - BAND[1]) < 24) {   // the band under the small intestine: a long word gets a little smaller (never below 85 %)
+        const t = g.measureText(f.txt).width, lim = 136 * sc;
+        if (t > lim) { s = Math.max(s * lim / t, s * .85); g.font = font(s); }
+      }
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      const y = Y(f.y) - (f.big ? 0 : u * 18 * sc), x = clamp(X(f.x), 60, W - 60);
+      g.lineWidth = 5; g.strokeStyle = COL.paper; g.lineJoin = 'round'; g.strokeText(f.txt, x, y);
+      g.fillStyle = f.col; g.fillText(f.txt, x, y); g.restore();
+    } else if (f.k === 'drip') {   // a drop of juice (or a nutrient, or water) going along a little way
+      const e = ease(clamp(u, 0, 1)), p = polyAt(f.P, e * polyLen(f.P));
+      g.save(); g.globalAlpha = u < .85 ? 1 : (1 - u) / .15; g.beginPath(); g.arc(X(p[0]), Y(p[1]), (f.r || 3.4) * sc, 0, 7);
+      g.fillStyle = f.col; g.fill(); g.lineWidth = 1.2; g.strokeStyle = COL.dark ? 'rgba(255,255,255,.6)' : 'rgba(24,33,58,.35)'; g.stroke(); g.restore();
+    } else if (f.k === 'ring') {
+      g.save(); g.globalAlpha = 1 - u; g.lineWidth = 4 * (1 - u) + 1; g.strokeStyle = f.col;
+      g.beginPath(); g.arc(X(f.x), Y(f.y), (10 + 40 * u) * sc, 0, 7); g.stroke(); g.restore();
+    } else if (f.k === 'conf') {
+      const t = (now - f.t0) / 1000, x = f.x + f.vx * t, y = f.y + f.vy * t + 420 * t * t;
+      g.save(); g.translate(x, y); g.rotate(f.r + f.vr * t); g.globalAlpha = u < .8 ? 1 : (1 - u) / .2; g.fillStyle = f.col;
+      if (f.s) { g.beginPath(); g.arc(0, 0, 5, 0, 7); g.fill(); } else g.fillRect(-4, -6, 8, 12);
+      g.restore();
+    }
+  }
+};
+/* ---------- the lab: drawing (a close look: the inside of the small intestine, a villus, or the place where a juice comes out) ---------- */
+const SP = 30, UR = 12;          // the step between the units in a row, and the size of a unit (in the plan's units)
+const WALL_Y = 262;              // the wall of the small intestine (消化ってなに？・最後の形)
+const VY = { r: 318, y: 358 };   // under the wall: a blood capillary (red) and a lymph vessel (yellow); named in じゅう毛で吸収
+const ACOL = ['#6ec6ff', '#ff9db0', '#8fdc6a', '#c9a3ff'], ACOLD = ['#2a7fc0', '#c94a68', '#3f8f22', '#7a4fc0'];
+const RED = '#e04a5a', REDL = '#ffb3bb', YEL = '#f2c230', YELL = '#fff0b8';
+const VIL = [[40, 404], [50, 236], [66, 196], [104, 166], [150, 156], [196, 166], [234, 196], [250, 236], [260, 404]];   // the villus (じゅう毛で吸収)
+const CAP = [[84, 404], [86, 238], [110, 202], [150, 190], [190, 202], [214, 238], [216, 404]];                           // its blood capillary
+const LYM = [[150, 212], [150, 404]];                                                                                       // its lymph vessel
+const TRAY = { imi: [24, 276, 104, 64], cut: [24, 276, 104, 64], abs: [20, 280, 58, 52], enz: [20, 280, 122, 64] };     // x from, x to, y of the first row, the step between rows
+const unitAt = (P, i) => [P.x + (i - (P.u.length - 1) / 2) * SP, P.y];
+const pieceW = P => P.k === 'row' ? P.u.length * SP : P.k === 'fat' ? 3 * SP : P.k === 'blob' ? 100 : P.k === 'tail' ? 22 : 24;
+// where a piece can be cut: { P, i, x, y } (a row: between the units i and i+1; a fat: the top of tail i)
+const bondsOf = P => {
+  if (P.gone || P.pass) return [];
+  if (P.k === 'row') return P.u.slice(1).map((_, i) => { const a = unitAt(P, i); return { P, i, x: a[0] + SP / 2, y: a[1] }; });
+  if (P.k === 'fat') return [0, 1, 2].filter(i => P.tails[i]).map(i => ({ P, i, x: P.x + (i - 1) * SP, y: P.y + 14 }));
+  return [];
+};
+const pieceHit = (P, p) => {
+  if (P.gone || P.pass) return false;
+  if (P.k === 'row') return P.u.some((_, i) => { const q = unitAt(P, i); return Math.hypot(p[0] - q[0], p[1] - q[1]) < UR + 9; });
+  if (P.k === 'fat') return Math.abs(p[0] - P.x) < SP * 1.5 + 6 && p[1] > P.y - 18 && p[1] < P.y + 56;
+  if (P.k === 'tail') return Math.abs(p[0] - P.x) < 18 && Math.abs(p[1] - P.y) < 30;
+  return Math.hypot(p[0] - P.x, p[1] - P.y) < 22;
+};
+const live = () => R && R.L ? R.L.pieces.filter(P => !P.gone && !P.pass) : [];
+// the pieces wait in a row (or two) at the top; a piece goes there by itself after a cut or when let go
+const layout = () => {
+  const L = R.L, [x0, x1, y0, dy] = TRAY[R.S.mode];
+  const list = live().filter(P => !P.drag), rows = [[]];
+  let w = 0;
+  for (const P of list) { const pw = pieceW(P) + 14; if (w + pw > x1 - x0 + 14 && rows[rows.length - 1].length) { rows.push([]); w = 0; } rows[rows.length - 1].push(P); w += pw; }
+  rows.forEach((row, ri) => {
+    let x = (x0 + x1) / 2 - (row.reduce((a, P) => a + pieceW(P) + 14, -14)) / 2;
+    for (const P of row) { const pw = pieceW(P); P.tx = x + pw / 2; P.ty = y0 + ri * dy + (P.k === 'tail' ? 6 : P.k === 'fat' ? -12 : 0); x += pw + 14; }
+  });
+  L.rows = rows.length;
+};
+const hexPath = (x, y, r) => { g.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); };
+const drawUnit = (t, x, y, r) => {
+  if (t === 'g') { hexPath(x, y, r); g.fillStyle = '#fff1a8'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#c98a00'; g.stroke(); }
+  else { const c = +t[1] || 0; g.beginPath(); g.arc(x, y, r * .92, 0, 7); g.fillStyle = ACOL[c]; g.fill(); g.lineWidth = 2; g.strokeStyle = ACOLD[c]; g.stroke(); }
+};
+const zig = (x, y, len, s) => { g.beginPath(); g.moveTo(x, y); for (let i = 1; i <= 6; i++) g.lineTo(x + (i % 2 ? 4.5 : -4.5) * s, y + len * i / 6); };
+const fatBody = (x, y, w, s) => { rr(x - w / 2, y - 9 * s, w, 19 * s, 8 * s); g.fillStyle = '#ffe08a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#c98a00'; g.stroke(); };
+const drawPiece = (P, x, y) => {   // x, y: the place on the screen
+  const s = sc, r = UR * s;
+  if (P.k === 'row') {
+    g.lineWidth = 4 * s; g.strokeStyle = COL.dark ? '#d7dcea' : '#5d6884'; g.lineCap = 'round';
+    for (let i = 1; i < P.u.length; i++) { const a = X(unitAt(P, i - 1)[0]) - X(P.x) + x, b = X(unitAt(P, i)[0]) - X(P.x) + x; g.beginPath(); g.moveTo(a + r * .7, y); g.lineTo(b - r * .7, y); g.stroke(); }
+    P.u.forEach((t, i) => drawUnit(t, X(unitAt(P, i)[0]) - X(P.x) + x, y, r));
+  } else if (P.k === 'fat') {
+    g.lineWidth = 4.5 * s; g.strokeStyle = '#e0a800'; g.lineJoin = 'round'; g.lineCap = 'round';
+    P.tails.forEach((on, i) => { if (on) { zig(x + (i - 1) * SP * sx, y + 9 * s, 40 * s, s); g.stroke(); } });
+    fatBody(x, y, SP * 3 * sx - 10, s);
+  } else if (P.k === 'tail') {
+    g.lineWidth = 4.5 * s; g.strokeStyle = '#e0a800'; g.lineJoin = 'round'; g.lineCap = 'round';
+    zig(x, y - 18 * s, 40 * s, s); g.stroke();
+    g.beginPath(); g.arc(x, y - 20 * s, 5 * s, 0, 7); g.fillStyle = '#ffe08a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#c98a00'; g.stroke();
+  } else if (P.k === 'blob') {
+    const t = reducedMo() ? 0 : performance.now() / 300;
+    g.beginPath(); for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI * 2, q = 44 * s * (1 + .05 * Math.sin(a * 4 + t)); i ? g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q * .8) : g.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q * .8); }
+    g.closePath(); g.fillStyle = '#ffe08a'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#c98a00'; g.stroke();
+  } else {
+    g.beginPath(); g.arc(x, y, 9 * s, 0, 7); g.fillStyle = '#ffe08a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#c98a00'; g.stroke();
+  }
+};
+// a piece let through: along its way (the wall, then its vessel; or down the villus), then gone
+const PASSDUR = 950;
+const passWay = P => {
+  const a = P.pass.P0;
+  if (R.S.mode === 'abs') return P.pass.to === 'r' ? [a, [a[0] < 150 ? 86 : 214, Math.max(a[1], 250)], [a[0] < 150 ? 84 : 216, 420]] : [a, [150, Math.max(a[1], 230)], [150, 420]];
+  return [a, [a[0], WALL_Y + 8], [a[0] + 20, VY[P.pass.to]], [330, VY[P.pass.to]]];
+};
+const pieceNow = (P, now) => {
+  if (P.pass) { const u = clamp((now - P.pass.t0) / PASSDUR, 0, 1), W2 = passWay(P), q = polyAt(W2, ease(u) * polyLen(W2)); if (u >= 1) P.gone = true; return q; }
+  if (!P.drag) { const k = reducedMo() ? 1 : .28; P.x += (P.tx - P.x) * k; P.y += (P.ty - P.y) * k; }
+  return [P.x, P.y];
+};
+const tube2 = (P, w, col, colL, now, flow) => {   // a vessel: a light edge, the colour, and dashes going along when something goes in it
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  tracePoly(P, 10 * sc); g.strokeStyle = colL; g.lineWidth = w + 5; g.stroke();
+  tracePoly(P, 10 * sc); g.strokeStyle = col; g.lineWidth = w; g.stroke();
+  if (flow) { tracePoly(P, 10 * sc); g.setLineDash([w * .6, w * 1.3]); g.lineDashOffset = -now / 20 * sc; g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = w * .3; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0; }
+};
+const lbl2 = (txt, x, y, al, col) => {   // a name in the lab (16px or more)
+  g.font = font(fz(1.05)); g.textAlign = al === 'l' ? 'left' : al === 'r' ? 'right' : 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = COL.paper; g.strokeText(txt, X(x), Y(y));
+  g.fillStyle = col || COL.ink; g.fillText(txt, X(x), Y(y));
+};
+const flowing = (to, now) => !!(R && R.L && R.L.pieces.some(P => P.pass && !P.gone && P.pass.to === to));
+const drawWall = now => {
+  const L = R && R.L, glow = !!(R && L && !idle() && R.phase === 'play' && (L.mustBounce || (L.wallHint && now - L.wallHint < 2500) || (finger && finger.drag && finger.y > Y(WALL_Y - 50))));
+  g.fillStyle = COL.dark ? 'rgba(255,255,255,.04)' : 'rgba(255,211,218,.25)'; g.fillRect(0, 0, W, Y(WALL_Y - 20));
+  lbl2('小腸の中', 8, 16, 'l', COL.sub);
+  // under the wall: the inside of the body (a blood capillary and a lymph vessel, not named here)
+  lbl2('体の中', 8, 296, 'l', COL.sub);
+  tube2([[-10, VY.r], [310, VY.r]], Math.max(8, 11 * sc), RED, REDL, now, flowing('r', now));
+  tube2([[-10, VY.y], [310, VY.y]], Math.max(8, 11 * sc), YEL, YELL, now, flowing('y', now));
+  // the wall, with little bumps facing the inside
+  const y0 = Y(WALL_Y), h = 20 * sy;
+  g.beginPath(); g.moveTo(0, y0 + h);
+  for (let x = -6; x <= 306; x += 24) { g.lineTo(X(x), y0); g.quadraticCurveTo(X(x + 4), y0 - 22 * sy, X(x + 12), y0 - 22 * sy); g.quadraticCurveTo(X(x + 20), y0 - 22 * sy, X(x + 24), y0); }
+  g.lineTo(W, y0 + h); g.closePath();
+  if (glow) { g.save(); g.globalAlpha = .55 + .45 * Math.sin(now / 160); g.strokeStyle = COL.hl; g.lineWidth = 8; g.stroke(); g.restore(); }
+  g.fillStyle = COL.si; g.fill(); g.lineWidth = 2; g.strokeStyle = COL.siL; g.stroke();
+  lbl2('小腸のかべ', 292, WALL_Y + 10, 'r');
+};
+const absZone = p => {   // where a piece let go in the villus goes: 'y' = the lymph vessel (the middle), 'r' = the blood capillary
+  if (p[1] < 176 || !inPoly(p, VIL)) return null;
+  return Math.abs(p[0] - 150) < 26 && p[1] > 200 ? 'y' : 'r';
+};
+const drawVillus = now => {
+  const L = R && R.L;
+  lbl2('小腸の中', 8, 16, 'l', COL.sub);
+  const over = finger && finger.drag ? absZone(toPlan(finger.x, finger.y)) : null;
+  const bad = L && L.badZ && now - L.badZ.t < 700 ? L.badZ.z : null, hint = L && L.hintZ && now - L.hintZ.t < 2500 ? L.hintZ.z : null;
+  smoothPath(VIL); g.fillStyle = COL.si; g.fill(); g.lineWidth = 2.5; g.strokeStyle = COL.siL; g.stroke();
+  // the blood capillary: a red loop with a net between
+  g.save(); g.strokeStyle = RED; g.globalAlpha = .55; g.lineWidth = Math.max(1.5, 2 * sc);
+  for (const yy of [262, 302, 342, 382]) for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(X(150 + sd * 64), Y(yy)); g.quadraticCurveTo(X(150 + sd * 44), Y(yy + 12), X(150 + sd * 30), Y(yy - 6)); g.stroke(); }
+  g.restore();
+  const zoneGlow = z => (over === z ? 'f' : bad === z ? 'x' : hint === z ? 'g' : null);
+  for (const z of ['r', 'y']) { const k = zoneGlow(z); if (k) drawGlow(k, now, () => tracePoly(z === 'r' ? CAP : LYM, 10 * sc), z === 'r' ? 16 : 34 * sc); }
+  tube2(CAP, Math.max(5, 7 * sc), RED, REDL, now, flowing('r', now));
+  tube2(LYM, Math.max(16, 22 * sc), YEL, YELL, now, flowing('y', now));
+  // the names, with a line to each
+  g.save(); g.strokeStyle = COL.sub; g.lineWidth = 1.5; g.setLineDash([3, 4]);
+  g.beginPath(); g.moveTo(X(46), Y(150)); g.lineTo(X(88), Y(232)); g.stroke();
+  g.beginPath(); g.moveTo(X(254), Y(150)); g.lineTo(X(158), Y(236)); g.stroke(); g.restore();
+  lbl2('毛細血管', 8, 140, 'l', COL.dark ? '#ff8e99' : '#c0283a');
+  lbl2('リンパ管', 292, 140, 'r', COL.dark ? '#ffd54a' : '#9a7400');
+  lbl2('じゅう毛', 150, 174, 'c');
+  if (L && L.fatT) {   // the fat comes back together in the villus and goes down the lymph vessel
+    const u = clamp((now - L.fatT) / 1500, 0, 1);
+    if (u < 1) { g.save(); g.globalAlpha = u < .8 ? 1 : (1 - u) / .2; drawPiece({ k: 'fat', tails: [1, 1, 1] }, X(150), Y(236 + u * 150)); g.restore(); }
+  }
+};
+const drawPlace = now => {   // 酵素のはさみ: the place and its juice, at the top
+  const L = R && R.L, q = L && L.q;
+  if (!q) { lbl2('消化酵素のはさみ', 150, 30, 'c', COL.sub); return; }
+  const txt = q.at + '　' + q.j;
+  g.font = font(fz(1.1)); const tw2 = g.measureText(txt).width + 28, x = W / 2 - tw2 / 2, y = Y(12);
+  rr(x, y, tw2, 34 * sy, 17 * sy); g.fillStyle = COL.dark ? 'rgba(255,255,255,.1)' : 'rgba(255,207,63,.28)'; g.fill();
+  g.fillStyle = COL.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, W / 2, y + 17 * sy);
+};
+const drawScissors = (x, y, a, open1) => {   // a pair of scissors (the enzyme), at x, y on the screen
+  const s = Math.max(.9, sc);
+  g.save(); g.translate(x, y); g.rotate(a);
+  g.strokeStyle = COL.dark ? '#ffffff' : '#18213a'; g.lineWidth = 2.6 * s; g.lineCap = 'round';
+  for (const sd of [-1, 1]) {
+    g.save(); g.rotate(sd * open1 * .35);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(22 * s, 0); g.stroke();
+    g.beginPath(); g.arc(-8 * s, sd * 6 * s, 6 * s, 0, 7); g.stroke();
+    g.restore();
+  }
+  g.restore();
+};
+const drawLab = now => {
+  const m = R ? R.S.mode : SEL().mode;
+  if (m === 'abs') drawVillus(now); else if (m === 'enz') drawPlace(now); else drawWall(now);
+  if (!R || !R.L) return;
+  const L = R.L;
+  // the pieces (the one carried by the finger last)
+  const pos = new Map();
+  for (const P of L.pieces) if (!P.gone) pos.set(P, pieceNow(P, now));
+  g.save(); g.shadowColor = 'rgba(0,0,0,.22)'; g.shadowBlur = 5; g.shadowOffsetY = 2;
+  for (const P of L.pieces) if (!P.gone && !P.drag) { const q = pos.get(P); drawPiece(P, X(q[0]), Y(q[1])); }
+  for (const P of L.pieces) if (!P.gone && P.drag) { const q = pos.get(P); g.save(); g.shadowBlur = 12; g.shadowOffsetY = 6; drawPiece(P, X(q[0]), Y(q[1])); g.restore(); }
+  g.restore();
+  // the names under the pieces (酵素のはさみ, after a cut): one name for each kind, not on top of each other
+  if (m === 'enz' && L.named) {
+    const seen = [], put = [];
+    g.font = font(fz(1.05));
+    for (const P of live()) {
+      const k = pieceIs(P); if (seen.includes(k)) continue; seen.push(k);
+      const q = pos.get(P) || [P.x, P.y], hw = g.measureText(PN[k]).width / sx / 2 + 4, x = clamp(q[0], 8 + hw, 292 - hw);
+      let y = q[1] + 44;
+      for (let t = 0; t < 6 && put.some(o => Math.abs(o[0] - x) < o[2] + hw && Math.abs(o[1] - y) < 22); t++) y += 24;   // a name never on top of another
+      put.push([x, y, hw]); lbl2(PN[k], x, y, 'c', COL.ink);
+    }
+  }
+  // a help: where to cut (a hand going across the first join), where to carry (an arrow down to the wall)
+  const help = R.phase === 'play' && (R.S.guide || (L.hintT && now - L.hintT < 3000));
+  if (help && m !== 'enz' && !finger) {
+    const big = live().find(P => !SMALL.includes(pieceIs(P)));
+    const t = reducedMo() ? .5 : (now / 1100) % 1;
+    g.save(); g.globalAlpha = .9; g.strokeStyle = COL.hl; g.fillStyle = COL.hl; g.lineWidth = 3; g.setLineDash([5, 6]);
+    if (L.mustBounce || (!big && m !== 'abs')) {   // carry down to the wall
+      const P = L.mustBounce ? big : live()[0];
+      if (P) { const a = [X(P.x), Y(P.y + 30)], b = [X(P.x), Y(WALL_Y - 26)]; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(a[0], a[1] + (b[1] - a[1]) * t, 9, 0, 7); g.fill(); }
+    } else if (big && m !== 'abs') {                     // cut across a join
+      const b = bondsOf(big).find(x => !(big.k === 'fat' && x.i === 1));
+      if (b) { const x = X(b.x), y0 = Y(b.y - 26), y1 = Y(b.y + 26); g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1); g.stroke(); g.setLineDash([]); drawScissors(x, y0 + (y1 - y0) * t, Math.PI / 2, .6 + .4 * Math.sin(now / 90)); }
+    }
+    g.restore();
+  }
+  // the finger cutting: a short trail and the scissors
+  if (finger && finger.cut && finger.trail && finger.trail.length > 1) {
+    const tr = finger.trail;
+    g.save(); g.strokeStyle = COL.hl; g.lineWidth = 4; g.lineCap = 'round'; g.globalAlpha = .7;
+    g.beginPath(); tr.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.restore();
+    const a = tr[tr.length - 1], b = tr[Math.max(0, tr.length - 4)];
+    drawScissors(a[0], a[1], Math.atan2(a[1] - b[1], a[0] - b[0]), .5 + .5 * Math.abs(Math.sin(now / 70)));
+  }
+  // 酵素のはさみ: the scissors going across, when cut
+  if (L.snipT && now - L.snipT < 700) { const u = (now - L.snipT) / 700; drawScissors(X(30 + 240 * u), Y(TRAY.enz[2] - 34), 0, Math.abs(Math.sin(u * Math.PI * 4))); }
+};
+const draw = now => {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.clearRect(0, 0, W, H);
+  const sh = now - shakeT < 300 && !reducedMo() ? Math.sin((now - shakeT) / 18) * 4 * (1 - (now - shakeT) / 300) : 0;
+  if (sh) g.translate(sh, 0);
+  const S = R ? R.S : SEL();
+  if (S.kind === 'lab') { drawLab(now); drawFx(now); return; }
+  if (R && !idle() && (S.kind === 'sort' || S.kind === 'recall' || S.kind === 'exam')) { drawFx(now); return; }   // the questions are in the layer over the picture
+  drawDuodenum(now);
+  drawColon(now);
+  drawSmall(now);
+  drawPortal(now);
+  drawLiver(now); drawGB(now);
+  drawPancreas(now);
+  drawStomach(now);
+  drawEsophagus(now);
+  drawMouth(now);
+  drawLabels();
+  drawLetters(now);
+  drawTable(now);
+  drawFood(now); drawFinger(); drawFx(now);
+  // the way the picture is drawn: seen from the front
+  g.font = font(16, 700); g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillStyle = COL.sub;
+  g.fillText('正面から見た図', 8, H - 6);
+};
+const tick = now => {
+  raf = 0;
+  if (!open || document.hidden) return;
+  if (A) stepFlow(now);
+  if (R && R.S.kind === 'ox' && R.q && !R.q.done && R.phase === 'play') {
+    const left = 1 - (now - R.q.t0) / R.q.lim;
+    $s('shokaTmrI').style.transform = 'scaleX(' + clamp(left, 0, 1).toFixed(3) + ')';
+    if (left <= 0) answerOX(null);
+  }
+  drawStat(now);
+  draw(now);
+  raf = requestAnimationFrame(tick);
+};
+const kick = () => { if (!raf && open && !document.hidden) raf = requestAnimationFrame(tick); };
+
+/* ---------- the gut's gurgle: faster with every right move ---------- */
+const setBpm = () => { bpm = R ? Math.min(120, 56 + 5 * R.combo) : 56; };
+const beatLoop = () => {
+  beatTimer = 0;
+  if (!open || !R || R.phase === 'end' || document.hidden) return;
+  beatAt = performance.now();
+  sfx('guru', .7 + Math.min(.4, R.combo * .03));
+  beatTimer = setTimeout(beatLoop, 60000 / bpm);
+};
+const startBeat = () => { stopBeat(); beatTimer = setTimeout(beatLoop, 400); };
+const stopBeat = () => { if (beatTimer) clearTimeout(beatTimer); beatTimer = 0; };
+
+/* ---------- words under the picture, and the numbers above it ---------- */
+let msgKey = '';
+const setMsg = (b, s, no) => {
+  const h = (b ? '<b' + (no ? ' class="no"' : '') + '>' + jw(b) + '</b>' : '') + (s ? '<small>' + jw(s) + '</small>' : '');
+  if (h !== msgKey) { $s('shokaMsg').innerHTML = h; msgKey = h; }
+};
+let lastCombo = 0;
+const statSet = (id, h) => { const el = $s(id); if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; el.hidden = !h; } };
+const secs = now => R ? Math.max(0, (Math.min(now, R.tEnd || now) - R.t0) / 1000 + R.pen - R.bonus) : 0;
+const perFood = () => R.S.nut ? 5 : 4;
+const drawStat = now => {
+  stage.classList.toggle('fever', !!(R && R.fever && R.phase !== 'end'));
+  stage.classList.toggle('bonus', !!(R && R.q && R.q.bonus && !R.q.done && R.phase !== 'end'));
+  if (R && R.phase !== 'end') {
+    const S = R.S;
+    statSet('shokaSA', S.kind === 'link' ? R.lap + '食目<i>' + clamp(R.fk, 0, perFood()) + '/' + perFood() + '</i>'
+      : S.kind === 'lab' ? (S.mode === 'enz' ? Math.min(R.L.qi + 1, ENZQ.length) + '/' + ENZQ.length + '問' : S.mode === 'abs' ? '運んだ' + R.fk + '/' + ABS.length : (R.L.fi + 1) + 'つ目<i>' + R.L.food.n + '</i>')
+      : Math.min(R.qi + 1, R.qs.length) + '/' + R.qs.length + '問');
+    statSet('shokaSC', R.combo >= 2 ? R.combo + 'コンボ' : '');
+    statSet('shokaST', secs(now).toFixed(1) + '秒');
+    if (R.combo !== lastCombo) { lastCombo = R.combo; const c = $s('shokaSC'); c.classList.remove('pop'); if (R.combo >= 2 && !reducedMo()) { void c.offsetWidth; c.classList.add('pop'); } }
+  } else {
+    const S = SEL(), b = st.best[S.id];
+    statSet('shokaSA', '段階' + S.n + '「' + S.t + '」');
+    statSet('shokaSC', '');
+    statSet('shokaST', b ? 'ベスト' + b.toFixed(1) + '秒' : '');
+  }
+};
+const lvButton = () => { $s('shokaLv').innerHTML = '段階' + SEL().n + DOWN; };
+const setDock = kind => {
+  const d = $s('shokaDock');
+  const b = (a, cls, txt, sub) => '<button class="shokaB ' + cls + '" data-a="' + a + '">' + txt + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+  if (kind === 'intro') d.innerHTML = b('sheet', 'ghost', '段階をえらぶ') + b('start', 'main', 'スタート');
+  else if (kind === 'result') d.innerHTML = (R && R.openNext ? b('next', 'ghost', '段階' + (SEL().n + 1) + 'へ') : b('sheet', 'ghost', '段階をえらぶ')) + b('start', 'main', 'もう1回');
+  else if (kind === 'link' || kind === 'lab' || kind === 'sort') d.innerHTML = b('restart', 'ghost', 'はじめから') + b('hint', 'ghost', 'ヒント', R && R.S.guide ? '' : '＋3秒');
+  else if (kind === 'recall' || kind === 'exam') d.innerHTML = b('restart', 'ghost', 'はじめから') + b('pass', 'ghost', 'わからない');
+  else if (kind === 'ox') d.innerHTML = b('y', 'oxY', '○', '分解する') + b('n', 'oxN', '×', '分解しない');
+  else if (kind === 'tap') d.innerHTML = b('restart', 'ghost', 'はじめから') + b('pass', 'ghost', 'わからない');
+};
+
+/* ---------- panels: before a round, after a round, the list of stages ---------- */
+const showIntro = () => {
+  stopRound(); R = null;
+  const S = SEL(), b = st.best[S.id];
+  const p = $s('shokaPanel');
+  const rec = S.kind === 'recall' ? '<p class="shokaNote">' + jw('おぼえた名前' + RECALL.filter(r => (st.rc[r.id] || 0) >= 3).length + '/' + RECALL.length + '　ヒントなしまで上がると、おぼえたことになるよ') + '</p>' : '';
+  p.innerHTML = '<div class="shokaCard' + (rec ? ' tall' : '') + '"><h3><em>段階' + S.n + '</em>' + jw(S.t) + '</h3><p>' + jw(S.p) + '</p>' +
+    (S.id === 'michi' ? '<p class="shokaNote">' + jw('図は正面から見た形なので、肝臓は図の左がわ、胃は図の右がわ。') + '</p>' : '') + rec +
+    '<div class="shokaBest">' + (b ? 'ベスト' + b.toFixed(1) + '秒' : (S.n < NST && !isClr(S.id) ? jw('ミス2回までで、次の段階がひらくよ') : '')) + (st.star[S.id] ? stars(st.star[S.id]) : '') + '</div></div>';
+  p.hidden = false; lvButton();
+  setDock('intro'); $s('shokaTmr').hidden = true;
+  const n = starSum(), nx = TITLES.find(t => t[0] > n);
+  setMsg('称号「' + titleOf(n) + '」', '★' + n + '/' + NST * 3 + (nx ? '　あと★' + (nx[0] - n) + 'で「' + nx[1] + '」' : '　いちばん上の称号！'));
+  kick();
+};
+const showResult = res => {
+  const S = R.S, p = $s('shokaPanel');
+  p.innerHTML = '<div class="shokaCard shokaRes"><h3>' + (res.clear ? 'クリア！' : 'ゴール！') + '</h3>' +
+    '<div class="shokaTop"><span class="shokaTime">' + res.time.toFixed(1) + '<small>秒</small></span>' + stars(res.star) + '</div>' +
+    (res.best ? '<div class="shokaNew">ベスト更新！</div>' : res.first && !res.opened ? '<div class="shokaNew">はじめてのクリア！</div>' : '') +   // a new stage opened: that line says it
+    '<div class="shokaRow"><span>ミス' + res.miss + '回</span><span>さいだい' + res.maxC + 'コンボ</span>' + (res.pen ? '<span>ヒント＋' + res.pen + '秒</span>' : '') + '</div>' +
+    (res.opened ? '<p class="shokaOpen">' + jw('はじめてのクリア！段階' + (S.n + 1) + 'がひらいたよ') + '</p>' : (!res.clear && S.n < NST && !isClr(S.id) ? '<p class="shokaOpen">' + jw('ミス2回までで、次の段階がひらくよ') + '</p>' : '')) +
+    '<div class="shokaMemo"><b>' + S.memo[0] + '</b><span>' + jw(S.memo[1]) + '</span></div>' +
+    '</div>';
+  p.hidden = false; setDock('result'); setMsg('', '');
+};
+const openSheet = () => {
+  const el = $s('shokaShIn');
+  const n = starSum(), nx = TITLES.find(t => t[0] > n);
+  const nc = COLS.filter(k => st.col[k]).length;
+  el.innerHTML = '<div class="shokaShTop"><b>段階をえらぶ</b><button class="shokaIc" id="shokaShX" aria-label="とじる">×</button></div>' +
+    '<div class="shokaGo"><b>称号「' + titleOf(n) + '」</b><small>★' + n + '/' + NST * 3 + '　' + KIRA + '×' + st.kira + '</small>' + (nx ? '<small>あと★' + (nx[0] - n) + 'で「' + nx[1] + '」</small>' : '<small>いちばん上の称号！</small>') + '</div>' +
+    '<div class="shokaZk"><b>養分ずかん　' + nc + '/' + COLS.length + '</b><span>' + COLS.map(k => st.col[k] ? '<i>' + PN[k] + '</i>' : '<i class="no">？</i>').join('') + '</span></div><div class="shokaList">' +
+    STAGES.map(S => {
+      const lock = !isOpen(S.id), b = st.best[S.id];
+      return '<button data-id="' + S.id + '"' + (lock ? ' disabled' : '') + (S.id === st.sel ? ' aria-current="true"' : '') + '><span class="shokaNo">' + S.n + '</span><span class="shokaTx">' + S.t +
+        '<small>' + (lock ? '前の段階をクリアするとひらくよ' : b ? 'ベスト' + b.toFixed(1) + '秒' : 'まだクリアしていない') + '</small></span>' + (st.star[S.id] ? stars(st.star[S.id]) : '') + '</button>';
+    }).join('') + '</div>';
+  $s('shokaSh').hidden = false;
+};
+const closeSheet = () => { $s('shokaSh').hidden = true; };
+const confetti = n => {
+  if (reducedMo()) return;
+  const now = performance.now(), cols = ['#ffcf3f', '#ff9db0', '#5fd39a', '#6ec6ff', '#c47a2e'];
+  for (let i = 0; i < n; i++) fx.push({ k: 'conf', t0: now + Math.random() * 300, dur: 2200, x: Math.random() * W, y: -10 - Math.random() * 60, vx: (Math.random() - .5) * 80, vy: 40 + Math.random() * 90, r: Math.random() * 6, vr: (Math.random() - .5) * 8, col: cols[i % cols.length], s: i % 3 === 0 });
+};
+const popTxt = (txt, x, y, col, big, sz) => {
+  fx = fx.filter(f => !(f.k === 'txt' && Math.abs(f.y - y) < 24 && Math.abs(f.x - x) < 60));   // the same place: the newest word only (never two on top of each other)
+  fx.push({ k: 'txt', txt, x, y, col: col || COL.ink, big, sz, t0: performance.now(), dur: big ? 1100 : 1200 });
+};
+const drips = (P, col, n, r) => { const now = performance.now(); for (let i = 0; i < (n || 4); i++) fx.push({ k: 'drip', t0: now + i * 90, dur: 560, P, col, r }); };
+// the juices come out (pictures only): where each one comes from
+const juiceAnim = j => {
+  if (j === 'sa') { drips([SG[0], [125, 38], [138, 34]], COL.juice.sa, 3); drips([SG[1], [175, 38], [162, 34]], COL.juice.sa, 3); }
+  else if (j === 'ga') { for (const p of [[250, 120], [252, 168], [208, 128]]) drips([p, CEN.st], COL.juice.ga, 2); }
+  else if (j === 'bi') drips([[124, 134], CEN.gb, ...TP.bd, TP.du[2]], COL.juice.bi, 4);
+  else drips([[210, 208], ...TP.pd, TP.du[2]], COL.juice.pa, 4);
+};
+
+/* ---------- a round ---------- */
+const stopRound = () => {
+  timers.forEach(clearTimeout); timers = [];
+  stopBeat(); A = null; finger = null;
+  if (R && R.phase !== 'end') R = null;
+  $s('shokaName').hidden = true; $s('shokaQ').hidden = true; sdrag = null;
+};
+const startRound = () => {
+  stopRound(); closeSheet();
+  ac();   // the sound starts inside the tap (iPhone)
+  const S = SEL(), now = performance.now();
+  R = { S, t0: now, pen: 0, bonus: 0, kiraGot: 0, fever: false, rare: false, miss: 0, combo: 0, maxC: 0, phase: 'play', k: 0, fk: 0, lap: 1, hintT: 0, on: new Set(), seen: new Set() };
+  lastCombo = 0;
+  $s('shokaPanel').hidden = true; fx = [];
+  const bq = n => Math.random() < FUN.bonusQ ? 2 + Math.floor(Math.random() * (n - 2)) : -1;   // a bonus question (a golden rice ball)
+  if (S.kind === 'link') {
+    R.foods = shuffle(FOODS).slice(0, S.foods);
+    setDock('link');
+    newFood();
+  } else if (S.kind === 'lab') {
+    R.bonusQ = S.mode === 'enz' ? bq(ENZQ.length) : -1;
+    setDock('lab'); labStart();
+  } else if (S.kind === 'sort') {
+    R.bonusQ = bq(SORT[S.set].bins.length * SORT[S.set].per);
+    setDock('sort'); sortStart();
+  } else if (S.kind === 'recall') {
+    R.bonusQ = bq(S.q);
+    setDock('recall'); recStart();
+  } else if (S.kind === 'exam') {
+    R.bonusQ = bq(S.q);
+    setDock('exam'); exStart();
+  } else {
+    if (S.kind === 'ox') { R.qs = shuffle([].concat(...JUICES.map(j => NUTS.map(n => ({ j, n }))))); }
+    else {   // 図と記号: new letters every round; a name is asked after the letter when the question does not say it
+      R.qs = shuffle(TAPQ).slice(0, S.q).map(q => Object.assign({ nm: !q.q.includes(NAME[q.a[0]]) }, q));
+      R.let = {}; shuffle(ZPARTS).forEach((k, i) => { R.let[k] = ZKANA[i]; });
+    }
+    R.qi = -1; R.paint = {}; R.show = null; R.noTable = false;
+    R.bonusQ = Math.random() < FUN.bonusQ ? 2 + Math.floor(Math.random() * (R.qs.length - 2)) : -1;
+    if (R.bonusQ === 6 && S.kind === 'ox') R.bonusQ = 7;   // not with 「ここから表なし！」
+    setDock(S.kind);
+    nextQ();
+  }
+  setBpm(); startBeat(); sfx('pop'); kick();
+};
+const newFood = () => {
+  R.food = R.foods[R.lap - 1]; R.cur = 'mo'; R.carry = 'food'; R.look = 'whole'; R.fk = 0;
+  R.on = new Set(); R.seen = new Set(['mo']); R.phase = 'play'; R.hintT = 0; R.bad = null; R.mnT = 0;
+  R.rare = Math.random() < FUN.rare;
+  R.chewT = performance.now(); sfx('chew'); juiceAnim('sa');
+  if (R.rare) { popTxt(KIRA + '！', BAND[0], BAND[1], COL.gold, false, 1.15); sfx('rare'); }
+  else popTxt('モグモグ', 214, 26, COL.hl);
+  setMsg((R.rare ? KIRA : R.food.n) + '、いただきます！', R.rare ? 'ミスせずに、さいごまで運ぶと−1秒' : R.food.s);
+  if (R.S.juice) openJuice('mo');
+};
+const good = () => {
+  R.combo++; R.maxC = Math.max(R.maxC, R.combo); setBpm();
+  sfx('ok', R.combo);
+  if (R.combo > 0 && R.combo % 5 === 0) popTxt(COMBO_WORD[R.combo] || R.combo + 'コンボ！', BAND[0], BAND[1], COL.hl, true);   // the number is in the pill above the picture
+  if (R.combo === FUN.fever && !R.fever) { R.fever = true; sfx('fever'); }   // no confetti while playing: it would cover the names
+};
+const comboEnd = () => { R.combo = 0; setBpm(); R.fever = false; };   // the gold edge goes
+const missed = () => {
+  R.miss++; comboEnd(); sfx('bad'); shakeT = performance.now();
+  if (R.rare) { R.rare = false; const now = performance.now(), d = dropNow(now); if (d) fx.push({ k: 'ring', t0: now, dur: 520, x: d.p[0], y: d.p[1], col: COL.gold }); }
+};
+const gotKira = () => { R.bonus++; R.kiraGot++; st.kira++; saveSt(); sfx('rare'); };   // the words are under the picture
+
+/* joining (stages 1 to 3) */
+const want = () => R.carry === 'nut' ? 'lv' : NEXT[R.cur];
+const tryLink = to => {
+  if (!R || R.S.kind !== 'link') return;
+  if (A && R.phase === 'play') finishFlow();
+  if (R.phase !== 'play' || !to || to === R.cur) return;
+  const from = R.cur;
+  if (to !== want()) {
+    missed();
+    const w = missText(from, to, R.carry);
+    R.bad = { id: to, t: performance.now() };
+    setMsg(w[0], w[1], true);
+    return;
+  }
+  good(); sfx('flow');
+  R.hintT = 0; R.bad = null;
+  const leg = R.carry === 'nut' ? 'sn' : from, via = R.carry === 'nut' ? 'mn' : VIA[from];
+  R.k++; R.fk++; R.cur = to;
+  const waitJ = !!R.S.juice && leg === 'st';   // stage 3: the food waits in the duodenum for its juices
+  A = { leg, from, to, via, t0: performance.now(), dur: DUR[leg], u: 0, stop: waitJ ? DUMID : null, named: !waitJ, dripped: false, wet: false };
+  if (!waitJ) setMsg(GOOD[leg][0], R.S.guide ? GOOD[leg][1] : '');
+  if (leg === 'mo') { R.look = 'bolus'; sfx('gulp'); popTxt('ごっくん！', 204, 64, COL.hl); }
+  if (leg === 'st') { R.bumpAt = performance.now(); sfx('squish'); popTxt('ギュッ！', 250, 72, COL.hl, false, 1.2); }
+};
+const stepFlow = now => {
+  let u = (now - A.t0) / A.dur;
+  if (A.stop != null && !A.named && u >= A.stop) {
+    u = A.stop; A.t0 = now - A.stop * A.dur;
+    if (R.phase === 'play') openJuice('du');
+  }
+  if (A.leg === 'st' && !A.dripped && u >= DUMID - .02) { A.dripped = true; if (!R.S.juice) { juiceAnim('bi'); juiceAnim('pa'); sfx('drip'); } }
+  if (A.leg === 'li' && !A.wet && u >= .45) { A.wet = true; const now2 = performance.now(); for (let i = 0; i < 6; i++) fx.push({ k: 'drip', t0: now2 + i * 70, dur: 600, P: [[226, 250 + i * 14], [252, 244 + i * 14]], col: '#7cc8ff', r: 3 }); }
+  A.u = clamp(u, 0, 1);
+  if (u >= 1) endFlow();
+};
+const finishFlow = () => { if (A && A.named) { A.u = 1; endFlow(); } };
+const endFlow = () => {
+  const a = A; A = null;
+  R.on.add(a.via); R.seen.add(a.to);
+  const now = performance.now();
+  if (a.leg === 'sn') {   // the nutrients reached the liver: back to what is left in the small intestine
+    sfx('absorb'); fx.push({ k: 'ring', t0: now, dur: 500, x: CEN.lv[0], y: CEN.lv[1], col: COL.gold });
+    popTxt('肝臓に到着！', 96, 88, COL.gold);
+    R.carry = 'rest'; R.cur = 'si'; R.look = 'rest';
+    fx.push({ k: 'ring', t0: now + 200, dur: 500, x: CEN.si[0], y: CEN.si[1], col: COL.hl });
+    setMsg('のこりは、どこへ？', '小腸にのこった食べ物を、運ぼう');
+    return;
+  }
+  if (a.to === 'st') {   // the stomach: the juice of the stomach; the food gets mushy
+    R.look = 'mush'; R.bumpAt = now; juiceAnim('ga'); sfx('squish');
+    popTxt('グニュグニュ', 250, 72, COL.hl);
+    if (R.S.juice) { openJuice('st'); return; }
+  } else if (a.to === 'si') {   // the small intestine: the nutrients are taken in
+    sfx('absorb');
+    if (R.S.nut) { R.carry = 'nut'; R.look = 'nut'; popTxt('吸収！', BAND[0], BAND[1], COL.gold, false, 1.2); setMsg('養分を吸収！', 'ブドウ糖とアミノ酸は、どこへ運ばれる？'); }
+    else {
+      R.look = 'rest'; R.mnT = now; popTxt('吸収！', BAND[0], BAND[1], COL.gold, false, 1.2);
+      for (let i = 0; i < 5; i++) fx.push({ k: 'drip', t0: now + i * 120, dur: 900, P: [CEN.si, ...TP.mn, CEN.lv], col: '#ffcc2e', r: 3.6 });
+    }
+  } else if (a.to === 'an') { foodDone(); return; }
+  fx.push({ k: 'ring', t0: now, dur: 450, x: CEN[a.to][0], y: CEN[a.to][1], col: COL.hl });
+};
+const foodDone = () => {
+  R.phase = 'lapfx'; sfx('lap');
+  fx.push({ k: 'ring', t0: performance.now(), dur: 520, x: ANUS[0], y: ANUS[1], col: COL.hl });
+  if (R.rare) { R.rare = false; gotKira(); setMsg(KIRA + '！−1秒', KIRA + 'を、さいごまで運びきった'); }
+  popTxt(R.lap >= R.S.foods ? 'ごちそうさま！' : 'スッキリ！', BAND[0], BAND[1], COL.hl, true);
+  later(() => {
+    if (R.lap >= R.S.foods) { endRound(); return; }
+    R.lap++;
+    newFood();
+  }, 1100);
+};
+const openJuice = at => {
+  R.phase = 'juice'; R.jAt = at; R.need = JNEED[at].slice();
+  const el = $s('shokaName');
+  el.className = 'shokaName';
+  el.innerHTML = JUICES.map(j => '<button data-j="' + j + '">' + JN[j] + '</button>').join('');
+  el.hidden = false;
+  setMsg(JQ[at][0], JQ[at][1]);
+};
+const pickJuice = j => {
+  if (!R || R.phase !== 'juice') return;
+  const b = $s('shokaName').querySelector('[data-j="' + j + '"]');
+  if (R.need.includes(j)) {
+    R.need = R.need.filter(x => x !== j); good(); sfx('drip'); juiceAnim(j);
+    if (b) { b.disabled = true; b.classList.add('ok'); }
+    if (R.need.length) { setMsg(JN[j] + '！あと1つ', JUICE_OK[j]); return; }
+    $s('shokaName').hidden = true; R.phase = 'play';
+    setMsg(JN[j] + '！', JUICE_OK[j]);
+    if (A) A.named = true;   // the food goes on
+  } else {
+    missed();
+    setMsg(pick(JOKE_JUICE), JUICE_WHY[j], true);
+    if (b) { b.disabled = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
+  }
+};
+const hint = () => {
+  if (!R || R.S.kind !== 'link') return;
+  if (R.phase === 'juice') { R.pen += 3; comboEnd(); sfx('pop'); setMsg('ヒント', R.need.length > 1 ? JHINT.two : JHINT[R.need[0]]); return; }
+  if (R.phase !== 'play') return;
+  if (A) finishFlow();
+  if (R.phase !== 'play') return;
+  if (!R.S.guide) { R.pen += 3; comboEnd(); }
+  R.hintT = performance.now(); sfx('pop');
+  const to = want();
+  setMsg('次は' + (showLabel(to) ? NAME[to] : '光っている所'), R.carry === 'nut' ? '門脈という血管を通るよ' : BYWAY[R.cur]);
+};
+
+/* the questions (stages 4 and 5) */
+const nextQ = () => {
+  R.qi++;
+  if (R.qi >= R.qs.length) { endRound(); return; }
+  const now = performance.now();
+  R.show = null; R.bad = null; R.pick = null; R.phase = 'play'; $s('shokaName').hidden = true;
+  const bonus = R.qi === R.bonusQ;
+  if (bonus) { popTxt('ボーナス問題！', BAND[0], BAND[1], COL.gold, false, 1.35); sfx('rare'); }
+  if (R.S.kind === 'ox') {
+    if (R.qi === 6) { R.noTable = true; popTxt('ここから表なし！', BAND[0], BAND[1], COL.hl, true); }
+    R.q = Object.assign({ t0: now, lim: Math.max(2600, 6200 - 240 * R.combo), done: false, bonus }, R.qs[R.qi]);
+    $s('shokaTmr').hidden = false;
+    setMsg(JN[R.q.j] + 'は、' + NUT[R.q.n] + 'を分解する？', '○（分解する）か、×（分解しない）か');
+  } else {
+    R.q = Object.assign({ t0: now, done: false, bonus }, R.qs[R.qi]);
+    setMsg(R.q.q, '図の記号をタップしよう');
+  }
+};
+const answerOX = c => {
+  if (!R || R.S.kind !== 'ox' || !R.q || R.q.done || R.phase !== 'play') return;
+  const q = R.q, right = !!OX[q.j][q.n];
+  q.done = true; R.paint[q.j + q.n] = right ? 'o' : 'x'; $s('shokaTmr').hidden = true;   // the words of the answer get the whole box
+  const ok = c === right, now = performance.now();
+  const what = JN[q.j] + 'は' + NUT[q.n] + 'を' + (right ? '分解する' : '分解しない');
+  if (ok) {
+    good(); const at = CEN[JORG[q.j][0]]; fx.push({ k: 'ring', t0: now, dur: 450, x: at[0], y: at[1], col: COL.ok });
+    if (q.bonus) { gotKira(); setMsg(KIRA + 'ゲット！−1秒', OXTXT[q.j][q.n]); } else setMsg(what, OXTXT[q.j][q.n]);
+  } else { missed(); R.bad = { id: JORG[q.j][0], t: now }; setMsg((c === null ? pick(JOKE_TIME) : pick(JOKE_OX)) + '答えは' + (right ? '○' : '×'), OXTXT[q.j][q.n], true); }
+  R.phase = 'wait';
+  later(nextQ, ok ? 520 : 1900);
+};
+const tapAnswer = part => {
+  if (!R || R.S.kind !== 'tap' || !R.q || R.q.done || R.phase !== 'play') return;
+  const q = R.q; q.done = true;
+  const ok = !!part && q.a.includes(part), L1 = R.let[q.a[0]];
+  R.phase = 'wait';
+  if (ok && q.nm) {   // the letter is right: then its name (exam form: 記号と名前). The name stays hidden in the picture until it is answered
+    good(); R.pick = part;
+    if (q.bonus) gotKira();
+    setMsg((q.bonus ? KIRA + 'ゲット！' : '正解！') + L1, 'では、その名前は？');
+    const others = shuffle(ZPARTS.filter(k => NAME[k] !== NAME[part])).slice(0, 3).map(k => NAME[k]), c = shuffle([NAME[part]].concat(others));
+    later(() => askChoice({ q: L1 + 'の名前は？', c, a: c.indexOf(NAME[part]), s: q.s }, nextQ), 700);
+    return;
+  }
+  R.show = ok ? [part] : q.a.slice();
+  if (ok) { good(); if (q.bonus) { gotKira(); setMsg(KIRA + 'ゲット！−1秒', q.s); } else setMsg('正解！' + L1 + '（' + NAME[part] + '）', q.s); }
+  else { missed(); if (part) R.bad = { id: part, t: performance.now() }; setMsg('答えは' + L1 + '（' + NAME[q.a[0]] + '）', q.s, true); }
+  later(nextQ, ok ? 1500 : 2600);
+};
+const endRound = () => {
+  const S = R.S, now = performance.now();
+  R.tEnd = now;
+  const time = Math.round(secs(now) * 10) / 10;
+  const clear = R.miss <= 2, star = R.miss === 0 ? 3 : clear ? 2 : 1;
+  const old = st.best[S.id], title0 = titleOf(starSum()), nextS = STAGES[S.n], wasOpen = !!nextS && isOpen(nextS.id);
+  const best = clear && !!old && time < old, first = clear && !old;
+  if (clear && (!old || time < old)) st.best[S.id] = time;
+  st.star[S.id] = Math.max(st.star[S.id] || 0, star);
+  st.n++;
+  const opened = !!nextS && !wasOpen && isOpen(nextS.id);
+  R.openNext = clear && !!nextS && isOpen(nextS.id);
+  saveSt();
+  R.phase = 'end'; stopBeat(); $s('shokaTmr').hidden = true; $s('shokaName').hidden = true; $s('shokaQ').hidden = true; sdrag = null;
+  timers.forEach(clearTimeout); timers = [];
+  const title1 = titleOf(starSum()), up = title1 !== title0;
+  R.fever = false;
+  showResult({ time, miss: R.miss, maxC: R.maxC, pen: R.pen, clear, star, best, first, opened });
+  const joke = pick(JOKE_RES[star]), kira = R.kiraGot ? KIRA + '×' + R.kiraGot + 'で−' + R.kiraGot + '秒。' : '';
+  setMsg(up ? '称号アップ！「' + title1 + '」' : joke, kira + (up ? joke : ''));
+  if (clear) { sfx('party'); confetti(best || first || up || star === 3 ? 70 : 36); } else sfx('pop');
+};
+
+/* ---------- a question with choices in the strip over the bottom of the picture (asked after moving: 消化ってなに？・最後の形・じゅう毛で吸収・図と記号) ---------- */
+const JOKE_ASK = ['おしい〜！', 'ざんねん〜！', 'あと一歩！'];
+const stripOf = (items, attr, cls) => {
+  const el = $s('shokaName');
+  el.className = 'shokaName' + (cls ? ' ' + cls : '');
+  el.innerHTML = items.map((c, i) => '<button data-' + attr + '="' + i + '">' + jw(c) + '</button>').join('');
+  el.hidden = false;
+};
+const askChoice = (Q, after) => {
+  R.phase = 'ask'; R.ask = { Q, after };
+  stripOf(Q.c, 'c', 'c2');
+  setMsg(Q.q, '');
+};
+const pickChoice = i => {
+  if (!R || R.phase !== 'ask') return;
+  const { Q, after } = R.ask;
+  R.phase = 'wait';
+  $s('shokaName').querySelectorAll('button').forEach((b, k) => { b.disabled = true; if (k === Q.a) b.classList.add('ok'); else if (k === i) b.classList.add('ng'); });
+  const go = () => { $s('shokaName').hidden = true; after(); };
+  if (i === Q.a) { good(); setMsg('正解！', Q.s); later(go, 1500); }
+  else { missed(); setMsg(pick(JOKE_ASK), Q.s, true); later(go, 2700); }
+};
+// the picture book: what you made for the first time
+const collect = k => {
+  if (!COLS.includes(k) || st.col[k]) return;
+  st.col[k] = 1; saveSt(); sfx('rare');
+  popTxt('ずかんに登録！' + PN[k], BAND[0], 236, COL.gold, false, 1.05);
+};
+
+/* ---------- the lab: a round ---------- */
+const JOKE_BIG = ['大きすぎ〜！', 'つっかえた〜！', 'ムギュッ、通れない！'];
+const JOKE_ABS = ['そっちじゃない〜！', 'おしい！となりの管〜', '管ちがい〜！'];
+const JOKE_ENZ = ['刃が合わない〜！', 'そのはさみじゃない〜', 'チョキ…ン？切れない！'];
+const labStart = () => {
+  const m = R.S.mode;
+  R.L = { pieces: [], fi: -1, qi: -1, named: false, rows: 1 };
+  if (m === 'imi' || m === 'cut') { R.L.foods = LABFOOD[m]; labFood(); }
+  else if (m === 'abs') { R.L.pieces = ABS.map(k => k === 'g' || k === 'a' ? rowOf(k, 1) : k === 'f' ? { k: 'tail' } : { k: 'fat', tails: [0, 1, 0] }); R.L.pieces.forEach(P => { P.x = 150; P.y = -40; }); R.L.fatIn = 0; layout(); R.phase = 'play'; setMsg('小さくなった養分が、じゅう毛にとどいた！', 'ブドウ糖・アミノ酸・脂肪酸・モノグリセリドを、管へ運ぼう'); }
+  else enzNext();
+};
+const labFood = () => {
+  const L = R.L; L.fi++;
+  const F = L.foods[L.fi], P = F.nut === 'fa' ? { k: 'fat', tails: [1, 1, 1] } : rowOf(F.nut === 'de' ? 'g' : 'a', F.len);
+  P.x = 150; P.y = -40; L.pieces = [P]; L.food = F; layout();
+  L.mustBounce = R.S.mode === 'imi' && L.fi === 0;   // the very first food: carry it whole first, and see that it does not go through
+  R.phase = 'play'; R.fk = 0;
+  setMsg(F.n + 'の' + PN[F.nut] + '！', L.mustBounce ? 'このまま、小腸のかべまで指で運んでみよう' : 'つなぎ目を指でなぞって、切ろう');
+};
+const cutBond = b => {
+  if (!R || R.phase !== 'play') return;
+  const L = R.L, P = b.P;
+  if (L.mustBounce) { setMsg('まずは、このまま運んでみよう', '小腸のかべまで、指で運んでね'); return; }
+  if (P.k === 'fat') {
+    if (b.i === 1) { if (!P.mid) { P.mid = 1; sfx('pop'); setMsg('まん中の1本は、切らないよ', '1本ついたままの形が、モノグリセリド'); } return; }
+    P.tails[b.i] = 0;
+    const T = { k: 'tail', x: P.x + (b.i - 1) * SP, y: P.y + 30 };
+    L.pieces.splice(L.pieces.indexOf(P) + (b.i ? 1 : 0), 0, T);
+    collect('f'); if (pieceIs(P) === 'm') collect('m');
+  } else {
+    const A2 = { k: 'row', u: P.u.slice(0, b.i + 1), y: P.y }, B2 = { k: 'row', u: P.u.slice(b.i + 1), y: P.y };
+    A2.x = P.x - (P.u.length - A2.u.length) * SP / 2 - 8; B2.x = P.x + (P.u.length - B2.u.length) * SP / 2 + 8;
+    L.pieces.splice(L.pieces.indexOf(P), 1, A2, B2);
+    for (const Q of [A2, B2]) collect(pieceIs(Q));
+  }
+  R.fk++; good(); sfx('snip'); popTxt('チョキン！', b.x, b.y - 30, COL.hl);
+  layout();
+  const big = live().filter(Q => !SMALL.includes(pieceIs(Q)));
+  if (!big.length) {
+    const ks = [...new Set(live().map(pieceIs))];
+    setMsg(ks.map(k => PN[k]).join('と') + 'になった！', '1つずつ、小腸のかべへ運ぼう');
+  } else setMsg('まだ大きいよ', 'ほかのつなぎ目も切ろう');
+};
+const labDrop = (P, p) => {
+  const L = R.L, m = R.S.mode, now = performance.now();
+  P.drag = false;
+  if (m === 'abs') {
+    const z = absZone(p);
+    if (!z) { layout(); setMsg('じゅう毛の中まで運ぼう', '赤い管か、黄色い管の上で指をはなそう'); return; }
+    const want = ABSTO[pieceIs(P)];
+    if (z !== want) { missed(); L.badZ = { z, t: now }; setMsg(pick(JOKE_ABS), ABSWHY[want], true); layout(); return; }
+    P.pass = { t0: now, P0: [P.x, P.y], to: z }; R.fk++;
+    good(); sfx('absorb'); popTxt(z === 'r' ? '毛細血管へ！' : 'リンパ管へ！', p[0], p[1] - 30, COL.gold);
+    setMsg(PN[pieceIs(P)] + '→' + (z === 'r' ? '毛細血管' : 'リンパ管'), ABSWHY[z]);
+    if (z === 'y' && ++L.fatIn === 3) later(() => { L.fatT = performance.now(); sfx('lap'); popTxt('また脂肪にもどった！', BAND[0], 236, COL.gold, true); setMsg('また脂肪にもどった！', 'じゅう毛の中で脂肪にもどって、リンパ管を流れていく'); }, 900);
+    layout();
+    if (!live().length) { R.phase = 'wait'; later(() => askChoice(ABSQ[0], () => askChoice(ABSQ[1], endRound)), 2600); }
+    return;
+  }
+  if (p[1] < WALL_Y - 46) { layout(); return; }   // not at the wall yet: back to the top, no miss
+  const k = pieceIs(P);
+  if (!SMALL.includes(k)) {
+    if (L.mustBounce) { L.mustBounce = false; sfx('squish'); setMsg('大きすぎて、通れない！', 'つなぎ目を指でなぞって、小さく切ってみよう'); }
+    else { missed(); setMsg(pick(JOKE_BIG), '大きいままでは、小腸のかべを通れない。切ってから運ぼう', true); }
+    L.badT = now; shakeT = now; layout(); return;
+  }
+  P.pass = { t0: now, P0: [P.x, Math.min(P.y, WALL_Y - 20)], to: ABSTO[k] }; R.fk++;
+  good(); sfx('absorb'); popTxt(PN[k] + '！', P.x, WALL_Y - 40, COL.gold);
+  layout();
+  if (!live().length) { R.phase = 'wait'; later(labFoodDone, 1100); }
+  else setMsg('ちゅるん！吸収！', PN[k] + 'は、小腸のかべを通れる');
+};
+const labFoodDone = () => {
+  const L = R.L, m = R.S.mode, more = L.fi < L.foods.length - 1;
+  const next = () => { if (more) labFood(); else if (m === 'imi') askChoice(IMIQ[0], () => askChoice(IMIQ[1], endRound)); else endRound(); };
+  popTxt(more ? 'スッキリ！' : 'ごちそうさま！', BAND[0], 236, COL.hl, true); sfx('lap');
+  if (m === 'cut') later(() => askChoice(LASTQ[L.food.nut], next), 700);
+  else later(next, 900);
+};
+const enzNext = () => {
+  const L = R.L; L.qi++;
+  if (L.qi >= ENZQ.length) { endRound(); return; }
+  const q = ENZQ[L.qi];
+  L.q = q; L.named = false; L.pieces = q.m().map(P => Object.assign(P, { x: 150, y: TRAY.enz[2] })); layout();
+  R.phase = 'play'; R.qi = L.qi;
+  R.q = { bonus: L.qi === R.bonusQ };
+  if (R.q.bonus) { popTxt('ボーナス問題！', BAND[0], 236, COL.gold, false, 1.35); sfx('rare'); }
+  stripOf(q.c.map(k => ENZ[k].n), 'e', 'c2');
+  setMsg(q.q || q.at + 'には、' + q.j + '。どのはさみで切る？', '');
+};
+const enzPick = i => {
+  if (!R || R.phase !== 'play' || R.S.mode !== 'enz') return;
+  const L = R.L, q = L.q, k = q.c[i], b = $s('shokaName').querySelector('[data-e="' + i + '"]');
+  if (k !== q.a) {
+    missed(); setMsg(pick(JOKE_ENZ), ENZAT[q.at + ':' + k] || ENZ[k].why, true);
+    if (b) { b.disabled = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
+    return;
+  }
+  good(); $s('shokaName').hidden = true; R.phase = 'wait';
+  // the cut: rows into pieces of q.cut units, the fat loses its two outer tails, the big lump of fat goes into small drops
+  const out = [];
+  for (const P of L.pieces) {
+    if (q.cut === 'drop') { for (let i = 0; i < 7; i++) out.push({ k: 'drop', x: P.x + (i - 3) * 14, y: P.y }); }
+    else if (q.cut === 'tails') { out.push({ k: 'tail', x: P.x - SP, y: P.y + 30 }); P.tails = [0, 1, 0]; out.push(P); out.push({ k: 'tail', x: P.x + SP, y: P.y + 30 }); }
+    else for (let i = 0; i < P.u.length; i += q.cut) out.push({ k: 'row', u: P.u.slice(i, i + q.cut), x: P.x + (i - P.u.length / 2) * SP, y: P.y, nm: q.out === 'pep' || q.out === 'bit' ? q.out : undefined });
+  }
+  L.pieces = out; layout(); L.named = true; L.snipT = performance.now();
+  sfx(q.cut === 'drop' ? 'drip' : 'snip'); later(() => sfx('snip'), 180);
+  popTxt(q.cut === 'drop' ? 'パラパラ！' : 'チョキン！', BAND[0], 236, COL.hl, true);
+  for (const P of out) collect(pieceIs(P));
+  if (R.q.bonus) { gotKira(); setMsg(KIRA + 'ゲット！−1秒', q.ok); } else setMsg(ENZ[k].n + '！', q.ok);
+  later(enzNext, 1900);
+};
+const labHint = () => {
+  const L = R.L, m = R.S.mode, now = performance.now();
+  if (m === 'enz') { if (R.phase !== 'play') return; R.pen += 3; comboEnd(); sfx('pop'); setMsg('ヒント', ENZ[L.q.a].why); return; }
+  if (R.phase !== 'play') return;
+  if (!R.S.guide) { R.pen += 3; comboEnd(); }
+  sfx('pop'); L.hintT = now;
+  if (m === 'abs') { const P = live()[0]; if (P) { const z = ABSTO[pieceIs(P)]; L.hintZ = { z, t: now }; setMsg('ヒント：' + PN[pieceIs(P)], ABSWHY[z]); } return; }
+  const big = live().find(P => !SMALL.includes(pieceIs(P)));
+  if (L.mustBounce) setMsg('ヒント', 'まずは、このまま小腸のかべまで運んでみよう');
+  else if (big) setMsg('ヒント', big.k === 'fat' ? '両はしの2本のしっぽの、つけ根をなぞって切ろう' : 'つなぎ目（棒の所）を、指でたてになぞって切ろう');
+  else { L.wallHint = now; setMsg('ヒント', '小さくなったものを、小腸のかべまで運ぼう'); }
+};
+
+/* ---------- sorting into baskets: a round ---------- */
+const JOKE_SORT = ['ブブー！ちがうかご', 'おしい〜！', 'そっちじゃないよ〜'];
+const binSvg = b => b === 'de' ? '<svg viewBox="0 0 66 24" aria-hidden="true"><g fill="#fff1a8" stroke="#c98a00" stroke-width="2">' + [11, 33, 55].map(x => '<path d="M' + x + ' 3l9 5v9l-9 5-9-5V8z"/>').join('') + '</g></svg>'
+  : b === 'ta' ? '<svg viewBox="0 0 66 24" aria-hidden="true">' + [11, 33, 55].map((x, i) => '<circle cx="' + x + '" cy="12" r="9" fill="' + ACOL[i] + '" stroke="' + ACOLD[i] + '" stroke-width="2"/>').join('') + '</svg>'
+  : b === 'fa' ? '<svg viewBox="0 0 66 30" aria-hidden="true"><g fill="none" stroke="#e0a800" stroke-width="3" stroke-linejoin="round">' + [15, 33, 51].map(x => '<path d="M' + x + ' 10l4 4-8 4 8 4-4 4"/>').join('') + '</g><rect x="5" y="2" width="56" height="10" rx="5" fill="#ffe08a" stroke="#c98a00" stroke-width="2"/></svg>' : '';
+const sortStart = () => {
+  const T = SORT[R.S.set];
+  R.qs = shuffle([].concat(...T.bins.map(([b]) => shuffle(T.items.filter(it => it[1] === b)).slice(0, T.per))));
+  R.qi = -1; R.cnt = {};
+  const q = $s('shokaQ');
+  q.innerHTML = '<div class="shokaSort' + (T.bins.length > 3 ? ' four' : '') + '"><div class="shokaItemBox"><div class="shokaItem" id="shokaItem" role="button" tabindex="-1"></div></div><div class="shokaBins">' +
+    T.bins.map(([b, n]) => '<button class="shokaBin" data-b="' + b + '">' + binSvg(b) + '<b>' + jw(n) + '</b><i id="shokaBn' + b + '"></i></button>').join('') + '</div></div>';
+  q.hidden = false;
+  sortNext();
+};
+const sortNext = () => {
+  R.qi++;
+  if (R.qi >= R.qs.length) { endRound(); return; }
+  const it = R.qs[R.qi], el = $s('shokaItem');
+  R.phase = 'play'; R.q = { it, bonus: R.qi === R.bonusQ, done: false };
+  el.className = 'shokaItem'; el.style.transform = ''; el.innerHTML = jw(it[0]);
+  for (const b of $s('shokaQ').querySelectorAll('.shokaBin')) b.classList.remove('ok', 'no', 'hint');
+  if (R.q.bonus) { el.classList.add('gold'); sfx('rare'); }
+  setMsg(R.S.set === 'food' ? 'いちばん多くふくむ養分は？' : '肝臓の、どのしごと？', R.q.bonus ? 'ボーナス問題！' : '');
+};
+const sortWhy = it => it[2] || it[0] + 'は、' + SORT.food.why[it[1]];
+const binEl = b => $s('shokaQ').querySelector('.shokaBin[data-b="' + b + '"]');
+const flyTo = (el, b) => {   // the card goes into its basket
+  const a = el.getBoundingClientRect(), t = binEl(b).getBoundingClientRect();
+  el.style.transition = reducedMo() ? 'none' : 'transform .38s cubic-bezier(.4,0,.6,1), opacity .38s';
+  el.style.transform = 'translate(' + Math.round(t.left + t.width / 2 - a.left - a.width / 2) + 'px,' + Math.round(t.top + t.height / 2 - a.top - a.height / 2) + 'px) scale(.3)';
+  el.classList.add('gone');
+};
+const sortPick = b => {
+  if (!R || R.S.kind !== 'sort' || R.phase !== 'play' || R.q.done) return;
+  const it = R.q.it, el = $s('shokaItem'), ok = b === it[1];
+  R.q.done = true; R.phase = 'wait';
+  if (ok) {
+    good(); R.cnt[b] = (R.cnt[b] || 0) + 1; $s('shokaBn' + b).textContent = '×' + R.cnt[b]; binEl(b).classList.add('ok');
+    flyTo(el, b);
+    if (R.q.bonus) { gotKira(); setMsg(KIRA + 'ゲット！−1秒', sortWhy(it)); } else setMsg('正解！', sortWhy(it));
+    later(sortNext, 1000);
+  } else {
+    missed(); const be = binEl(b); be.classList.remove('no'); void be.offsetWidth; be.classList.add('no'); binEl(it[1]).classList.add('hint');
+    el.style.transition = 'transform .2s'; el.style.transform = '';
+    setMsg(pick(JOKE_SORT), sortWhy(it), true);
+    later(() => { flyTo(el, it[1]); R.cnt[it[1]] = (R.cnt[it[1]] || 0) + 1; $s('shokaBn' + it[1]).textContent = '×' + R.cnt[it[1]]; }, 1300);
+    later(sortNext, 2500);
+  }
+};
+const sortHint = () => {
+  if (!R || R.phase !== 'play') return;
+  R.pen += 3; comboEnd(); sfx('pop');
+  binEl(R.q.it[1]).classList.add('hint');
+  setMsg('ヒント', R.S.set === 'food' ? '光っているかごだよ' : sortWhy(R.q.it));
+};
+// the card follows the finger; let go over a basket: put it there
+let sdrag = null;
+const sortDown = e => {
+  if (!R || R.S.kind !== 'sort' || R.phase !== 'play') return;
+  e.preventDefault(); ac();
+  const el = $s('shokaItem');
+  sdrag = { id: e.pointerId, x0: e.clientX, y0: e.clientY };
+  try { el.setPointerCapture(e.pointerId); } catch (er) {}
+  el.style.transition = 'none'; el.classList.add('drag');
+};
+const sortMove = e => {
+  if (!sdrag || e.pointerId !== sdrag.id) return;
+  const el = $s('shokaItem'), dx = e.clientX - sdrag.x0, dy = e.clientY - sdrag.y0;
+  el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+  for (const b of $s('shokaQ').querySelectorAll('.shokaBin')) { const r = b.getBoundingClientRect(); b.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom); }
+};
+const sortUp = e => {
+  if (!sdrag || e.pointerId !== sdrag.id) return;
+  const el = $s('shokaItem'), moved = Math.hypot(e.clientX - sdrag.x0, e.clientY - sdrag.y0);
+  sdrag = null; el.classList.remove('drag');
+  let hit = null;
+  for (const b of $s('shokaQ').querySelectorAll('.shokaBin')) { const r = b.getBoundingClientRect(); b.classList.remove('over'); if (e.type !== 'pointercancel' && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) hit = b.dataset.b; }
+  if (hit) { sortPick(hit); return; }
+  el.style.transition = 'transform .2s'; el.style.transform = '';
+  if (moved > 24 && R && R.phase === 'play') setMsg('もう少し！', 'かごの上で、指をはなそう');
+};
+
+/* ---------- the names: a round ---------- */
+const JOKE_REC = ['おしい〜！', 'ざんねん！', 'あと少し！'];
+const ansStr = r => Array.isArray(r.a) ? r.a.join('と') : r.a;
+const ansOk = (r, s) => Array.isArray(r.a) ? (s === r.a[0] + 'と' + r.a[1] || s === r.a[1] + 'と' + r.a[0]) : s === r.a;
+const kataCh = ch => /[ァ-ヺー]/.test(ch);
+const tilesFor = (r, lv) => {   // the letters of the answer and a few more (from the other answers; the same kind of letters first)
+  const need = [...(Array.isArray(r.a) ? r.a.join('') : r.a)];
+  if (lv === 2 && Array.isArray(r.a)) need.push('と');
+  const pool = [...new Set([...RECALL.filter(x => x !== r).map(x => Array.isArray(x.a) ? x.a.join('') : x.a).join('')])].filter(ch => !need.includes(ch));
+  const wantK = need.filter(kataCh).length * 2 > need.length;
+  const extra = shuffle(pool.filter(ch => kataCh(ch) === wantK)).concat(shuffle(pool.filter(ch => kataCh(ch) !== wantK))).slice(0, lv === 1 ? (need.length >= 9 ? 2 : 3) : need.length >= 8 ? 4 : 6);   // a long answer: fewer extra letters
+  return shuffle(need.concat(extra));
+};
+const recStart = () => {
+  const wt = r => { const lv = st.rc[r.id] || 0, mx = st.rx[r.id] || 0; return lv >= 3 ? .5 : 1 + 3 * Math.min(mx, 3) + (3 - lv) * 1.5; };
+  const pool = RECALL.slice(), qs = [];
+  while (qs.length < R.S.q && pool.length) {   // missed and new ones come more often
+    let tot = pool.reduce((a, r) => a + wt(r), 0), x = Math.random() * tot, i = 0;
+    for (; i < pool.length - 1; i++) { x -= wt(pool[i]); if (x <= 0) break; }
+    qs.push({ r: pool.splice(i, 1)[0] });
+  }
+  R.qs = qs; R.extra = 0; R.qi = -1;
+  $s('shokaQ').hidden = false;
+  recNext();
+};
+const recNext = () => {
+  R.qi++;
+  if (R.qi >= R.qs.length) { endRound(); return; }
+  const q = R.qs[R.qi], r = q.r, lv = Math.min(st.rc[r.id] || 0, 2);
+  Object.assign(q, { lv, built: [], done: false, bonus: R.qi === R.bonusQ });
+  R.q = q; R.phase = 'play';
+  if (q.bonus) { sfx('rare'); }
+  setMsg(r.q, (q.bonus ? 'ボーナス問題！' : '') + (q.again ? 'もう1回！' : ''));
+  recRender();
+};
+const recRender = (show) => {   // show: the answer is shown (after answering)
+  const q = R.q, r = q.r, el = $s('shokaQ');
+  let h = '<div class="shokaRec"><div class="shokaRlv">' + ['えらぶ', 'ならべる', 'ヒントなし'].map((t, i) => '<span' + (i === q.lv ? ' class="on"' : i < q.lv ? ' class="done"' : '') + '>' + t + '</span>').join('<i>→</i>') + '</div>';
+  if (q.lv === 0) {
+    if (!q.ch) q.ch = shuffle([ansStr(r)].concat(r.c));
+    h += '<div class="shokaCh c2">' + q.ch.map((c, i) => '<button data-x="' + i + '"' + (show ? (c === ansStr(r) ? ' class="ok"' : q.pickedI === i ? ' class="ng"' : '') : '') + '>' + jw(c) + '</button>').join('') + '</div>';
+  } else {
+    if (!q.tiles) q.tiles = tilesFor(r, q.lv);
+    const txt = show ? ansStr(r) : q.built.map(i => q.tiles[i]).join('');
+    if (q.lv === 1) {   // boxes: how many letters (two parts: the boxes of each part, with と between)
+      const parts = Array.isArray(r.a) ? r.a : [r.a];
+      let k = 0, bx = '';
+      parts.forEach((pt, pi) => { if (pi) bx += '<span class="shokaTo">と</span>'; bx += '<span class="shokaBx">' + [...pt].map(() => { const ch = show ? [...parts.join('')][k] : (q.built[k] != null ? q.tiles[q.built[k]] : ''); k++; return '<b>' + ch + '</b>'; }).join('') + '</span>'; });
+      h += '<div class="shokaAns' + (show ? (q.ok ? ' ok' : ' ng') : '') + '">' + bx + '</div>';
+    } else h += '<div class="shokaAns line' + (show ? (q.ok ? ' ok' : ' ng') : '') + '"><span>' + (txt || '<em>文字をタップ</em>') + '</span></div>';
+    if (!show) {
+      h += '<div class="shokaTiles">' + q.tiles.map((t, i) => '<button data-t="' + i + '"' + (q.built.includes(i) ? ' disabled' : '') + '>' + t + '</button>').join('') + '</div>';
+      h += '<div class="shokaRow2"><button data-k="back">1文字けす</button>' + (q.lv === 2 ? '<button data-k="go" class="go">これで答える</button>' : '') + '</div>';
+    } else if (!q.ok) h += '<p class="shokaYour">' + (q.lv === 1 || q.lv === 2 ? 'あなたの答え：' + (q.built.map(i => q.tiles[i]).join('') || '（なし）') : '') + '</p>';
+  }
+  el.innerHTML = h + '</div>';
+};
+const recAnswer = s => {
+  const q = R.q; if (!q || q.done) return;
+  q.done = true; R.phase = 'wait';
+  const r = q.r, ok = s != null && ansOk(r, s), lv0 = st.rc[r.id] || 0;
+  q.ok = ok;
+  if (ok) {
+    good(); st.rc[r.id] = Math.min(3, lv0 + 1);
+    const up = st.rc[r.id] >= 3 ? 'おぼえた！' : 'つぎは「' + RLV[st.rc[r.id]] + '」で出るよ';
+    if (q.bonus) { gotKira(); setMsg(KIRA + 'ゲット！−1秒', ansStr(r) + '。' + up); } else setMsg('正解！' + ansStr(r), up);
+  } else {
+    missed(); st.rc[r.id] = Math.max(0, lv0 - 1); st.rx[r.id] = Math.min(99, (st.rx[r.id] || 0) + 1);
+    if (!q.again && R.extra < 3) { R.qs.push({ r, again: true }); R.extra++; }
+    setMsg(pick(JOKE_REC) + '答えは「' + ansStr(r) + '」', q.again ? 'つぎの回にも、また出るよ' : 'このあと、もう1回出るよ', true);
+  }
+  saveSt(); recRender(true);
+  later(recNext, ok ? 1400 : 2900);
+};
+const recTap = t => {   // a letter
+  const q = R.q; if (!q || q.done || R.phase !== 'play') return;
+  if (q.built.includes(t)) return;
+  q.built.push(t); sfx('pop');
+  const need = Array.isArray(q.r.a) ? q.r.a.join('').length : q.r.a.length;
+  if (q.lv === 1 && q.built.length >= need) {   // all the boxes are filled: check
+    const parts = Array.isArray(q.r.a) ? q.r.a : [q.r.a];
+    let k = 0; const s = parts.map(pt => { const x = q.built.slice(k, k + pt.length).map(i => q.tiles[i]).join(''); k += pt.length; return x; }).join('と');
+    const all = q.built.map(i => q.tiles[i]).join('');
+    recAnswer(parts.length === 2 && all === parts[1] + parts[0] ? parts[1] + 'と' + parts[0] : s); return;   // the two parts the other way round: right too
+  }
+  recRender();
+};
+
+/* ---------- the exam form: a round ---------- */
+const JOKE_EX = ['おしい〜！', 'ひっかかった〜！', 'あと一歩！'];
+const tubeSvg = c => '<svg viewBox="0 0 22 44" class="shokaTb" aria-hidden="true"><path d="M4 2h14v30a7 7 0 0 1-14 0z" fill="' + c + '" stroke="currentColor" stroke-width="2"/>' + (c === '#c0582f' ? '<path d="M6 34h10a5 5 0 0 1-10 0z" fill="#7a2a10"/>' : '') + '</svg>';
+const RCOL = { p: '#5b3fb0', r: '#c0582f', iN: '#e3c27a', bN: '#5b9bd5', base: '#eef3ff' };
+const exStart = () => {
+  const ex = shuffle(EXP.map((q, i) => i)).slice(0, 4).sort((a, b) => a - b).map(i => Object.assign({ t: 'exp' }, EXP[i]));
+  const oxs = [0, 1].map(() => { const cells = shuffle([].concat(...JUICES.map(j => NUTS.map(n => [j, n])))).slice(0, 3); return { t: 'ox', cells, c: ['○', '×'], a: OX[cells[0][0]][cells[0][1]] ? 0 : 1, q: '表の［ア］に入るのは、○？×？', s: OXTXT[cells[0][0]][cells[0][1]] }; });
+  const ch = shuffle(CHAIN).slice(0, 2).map(q => Object.assign({ t: 'chain' }, q));
+  R.qs = ex.concat(oxs, ch); R.qi = -1;
+  $s('shokaQ').hidden = false;
+  exNext();
+};
+const exNext = () => {
+  R.qi++;
+  if (R.qi >= R.qs.length) { endRound(); return; }
+  const q = R.qs[R.qi];
+  R.q = Object.assign(q, { done: false, bonus: R.qi === R.bonusQ }); R.phase = 'play';
+  if (q.bonus) sfx('rare');
+  setMsg(q.q, q.bonus ? 'ボーナス問題！' : '');
+  exRender();
+};
+const exRender = show => {
+  const q = R.q, el = $s('shokaQ');
+  let h = '<div class="shokaEx">';
+  if (q.t === 'exp') {
+    const T = ['A', 'B', 'C', 'D'];
+    h += '<table class="shokaXT"><caption>' + jw('デンプン液を入れた試験管A〜D') + '</caption><tr><th></th>' + T.map(t => '<th>' + t + '</th>').join('') + '</tr>' +
+      '<tr><th>' + jw('加えた液') + '</th>' + T.map(t => '<td>' + jw(XTUBE[t][0].replace('熱した', '熱した<br>')) + '</td>').join('') + '</tr>' +
+      '<tr><th>温度</th>' + T.map(t => '<td>' + XTUBE[t][1] + '</td>').join('') + '</tr>';
+    if (q.show) {
+      const nm = q.show === 'i' ? 'ヨウ素液を加えると' : 'ベネジクト液を加えて熱すると', N = q.show === 'i' ? RCOL.iN : RCOL.bN, Y2 = q.show === 'i' ? RCOL.p : RCOL.r;
+      h += '<tr class="hd"><th colspan="5">' + jw(nm) + '</th></tr><tr><th></th>' + T.map(t => '<td>' + tubeSvg(RES[q.show][t] ? RCOL[RES[q.show][t]] : N) + '</td>').join('') + '</tr></table>' +
+        '<p class="shokaLgd"><span>' + tubeSvg(Y2) + (q.show === 'i' ? '青むらさき色' : '赤かっ色') + '</span><span>' + tubeSvg(N) + '変化なし</span></p>';
+    } else h += '</table><p class="shokaLgd"><span>' + jw('Dのだ液は、80℃で熱してから冷ましたもの') + '</span></p>';
+  } else if (q.t === 'ox') {
+    const mark = (j, n) => { const i = q.cells.findIndex(c => c[0] === j && c[1] === n); return i < 0 ? (OX[j][n] ? '○' : '×') : i === 0 && show ? '<b class="' + (q.ok ? 'ok' : 'ng') + '">' + (OX[j][n] ? '○' : '×') + '</b>' : '<em' + (i === 0 ? ' class="ask"' : '') + '>' + 'アイウ'[i] + '</em>'; };
+    h += '<table class="shokaOT"><caption>' + jw('消化液と、分解する養分（○は分解する）') + '</caption><tr><th></th>' + NUTS.map(n => '<th>' + NUT[n] + '</th>').join('') + '</tr>' +
+      JUICES.map(j => '<tr><th>' + JN[j] + '</th>' + NUTS.map(n => '<td>' + mark(j, n) + '</td>').join('') + '</tr>').join('') + '</table>';
+  } else {
+    h += '<div class="shokaChain">' + q.rows.map(t => t[0] === '↓' ? '<div class="ar">' + jw(t.slice(1) ? '↓　' + t.slice(1) : '↓') + '</div>' : '<div class="bx">' + jw(t).replace(/［([ア-キ])］/g, (m, k) => show ? '<b class="' + (q.ok ? 'ok' : 'ng') + '">' + q.c[q.a] + '</b>' : '<em class="ask">' + k + '</em>') + '</div>').join('') + '</div>';
+  }
+  const long = q.c.some(c => c.length > 8), mid = q.c.some(c => c.length > 5);
+  h += '<div class="shokaCh ' + (long ? 'c1' : mid ? 'c2' : 'cr') + '">' + q.c.map((c, i) => '<button data-x="' + i + '"' + (show ? (i === q.a ? ' class="ok"' : q.pickedI === i ? ' class="ng"' : ' disabled') : '') + '>' + jw(c) + '</button>').join('') + '</div></div>';
+  el.innerHTML = h;
+};
+const exAnswer = i => {
+  const q = R.q; if (!q || q.done || R.phase !== 'play') return;
+  q.done = true; q.pickedI = i; R.phase = 'wait';
+  q.ok = i === q.a;
+  if (q.ok) { good(); if (q.bonus) { gotKira(); setMsg(KIRA + 'ゲット！−1秒', q.s); } else setMsg('正解！', q.s); }
+  else { missed(); setMsg(pick(JOKE_EX), q.s, true); }   // the right answer is green in the panel
+  exRender(true);
+  later(exNext, q.ok ? 1500 : 3000);
+};
+
+/* ---------- the finger ---------- */
+const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  if (finger) return;   // a second finger is not used
+  ac();
+  if (!R || R.phase === 'end') return;
+  try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  const [x, y] = local(e);
+  finger = { id: e.pointerId, x, y, x0: x, y0: y, over: null };
+  if (R.S.kind === 'link') finger.over = overPlace(x, y);
+  if (R.S.kind === 'lab' && R.S.mode !== 'enz' && R.phase === 'play') {   // on a piece (not right on a join): carry it. Anywhere else: cut along the way of the finger
+    const p = toPlan(x, y), L = R.L, all = live();
+    const onBond = R.S.mode !== 'abs' && all.some(P => bondsOf(P).some(b => P.k === 'row' ? Math.abs(p[0] - b.x) < 4 && Math.abs(p[1] - b.y) < 16 : Math.hypot(p[0] - b.x, p[1] - b.y) < 12)   // right on the bar of a join (a row: a thin, tall band)
+      || P.k === 'fat' && (P.tails[0] || P.tails[2]) && pieceHit(P, p) && p[1] > P.y + 9);   // on a tail of the fat that can still be cut: a cut, not a carry (the bar carries it)
+    const P = onBond ? null : all.slice().reverse().find(Q => pieceHit(Q, p));
+    if (P) { finger.drag = P; P.drag = true; P.x0d = P.x; P.y0d = P.y; P.off = [P.x - p[0], P.y - p[1]]; sfx('pop'); }
+    else if (R.S.mode !== 'abs') { finger.cut = true; finger.last = p; finger.trail = [[x, y]]; }
+    L.hintT = 0;
+  }
+  kick();
+});
+const overPlace = (x, y) => {   // right inside another organ: that organ; otherwise the place it should go, with room for a finger
+  const p = toPlan(x, y), t = want(), org = organIn(p);
+  if (org) return org !== R.cur ? org : (t && near(t, p, 12) ? t : null);
+  if (t && near(t, p, 12)) return t;
+  const k = placeAt(p, 6); return k && k !== R.cur ? k : null;
+};
+cv.addEventListener('pointermove', e => {
+  if (!finger || e.pointerId !== finger.id) return;
+  const [x, y] = local(e); finger.x = x; finger.y = y;
+  if (R && R.S.kind === 'link') finger.over = overPlace(x, y);
+  if (R && R.S.kind === 'lab') {
+    const p = toPlan(x, y);
+    if (finger.drag) { const P = finger.drag; P.x = clamp(p[0] + P.off[0], 10, 290); P.y = clamp(p[1] + P.off[1], 10, 396); }
+    else if (finger.cut && R.phase === 'play') {   // every join the finger goes across is cut
+      for (const P of live()) for (const b of bondsOf(P)) if (segDist([b.x, b.y], finger.last, p) < 11) { cutBond(b); break; }
+      finger.last = p; finger.trail.push([x, y]); if (finger.trail.length > 8) finger.trail.shift();
+    }
+  }
+});
+const up = e => {
+  if (!finger || e.pointerId !== finger.id) return;
+  const f = finger; finger = null;
+  if (f.drag) { const P = f.drag; if (e.type === 'pointercancel' || !R || R.phase !== 'play') { P.drag = false; if (R && R.L) layout(); return; } }
+  if (e.type === 'pointercancel' || !R) return;
+  const [x, y] = local(e);
+  if (R.S.kind === 'lab') {
+    if (f.drag && Math.hypot(x - f.x0, y - f.y0) < 12 && R.phase === 'play') {   // a tap on a piece: a join close by is cut; the piece stays
+      const P = f.drag; P.drag = false; P.x = P.x0d; P.y = P.y0d;
+      const p = toPlan(f.x0, f.y0); let best = null, bd = 15;
+      for (const b of bondsOf(P)) { const d = Math.hypot(p[0] - b.x, p[1] - b.y); if (d < bd) { bd = d; best = b; } }
+      if (best) cutBond(best); else layout();
+      return;
+    }
+    if (f.drag) labDrop(f.drag, toPlan(x, y));
+    else if (f.cut && R.phase === 'play' && Math.hypot(x - f.x0, y - f.y0) < 12) {   // a tap right on a join cuts it too
+      const p = toPlan(x, y); let best = null, bd = 15;
+      for (const P of live()) for (const b of bondsOf(P)) { const d = Math.hypot(p[0] - b.x, p[1] - b.y); if (d < bd) { bd = d; best = b; } }
+      if (best) cutBond(best);
+    }
+    return;
+  }
+  if (R.S.kind === 'link') {   // let go over a place: join. Let go on nothing: no miss, only a word on where to let go
+    const k = overPlace(x, y);
+    if (k) tryLink(k);
+    else if (R.phase === 'play' && !A && Math.hypot(x - f.x0, y - f.y0) > 24) setMsg('もう少し！', '次に通る所の上で、指をはなそう');
+  }
+  else if (R.S.kind === 'tap' && Math.hypot(x - f.x0, y - f.y0) < 14 && R.q) {   // the right part is looked for first, with room for a finger; a tap on nothing: nothing happens
+    const p = toPlan(x, y), org = organIn(p);
+    const hit = letterAt(p) || R.q.a.find(k => TP[k] && polyDist(p, TP[k]) < 14)   // a letter; a thin tube: room for a finger, even over the organ beside it
+      || org || R.q.a.find(k => near(k, p, 10)) || partAt(p);
+    if (hit) tapAnswer(hit);
+  }
+};
+cv.addEventListener('pointerup', up);
+cv.addEventListener('pointercancel', up);
+cv.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- buttons ---------- */
+$s('shokaX').addEventListener('click', () => closeGame());
+$s('shokaMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('pop'); });
+$s('shokaLv').addEventListener('click', () => openSheet());
+$s('shokaDock').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'start') startRound();
+  else if (a === 'sheet') openSheet();
+  else if (a === 'next') { const nx = STAGES[SEL().n]; if (nx && isOpen(nx.id)) { st.sel = nx.id; saveSt(); } showIntro(); }
+  else if (a === 'restart') startRound();
+  else if (a === 'hint') { if (!R) return; if (R.S.kind === 'lab') labHint(); else if (R.S.kind === 'sort') sortHint(); else hint(); }
+  else if (a === 'y' || a === 'n') answerOX(a === 'y');
+  else if (a === 'pass') { if (!R) return; if (R.S.kind === 'tap') tapAnswer(null); else if (R.S.kind === 'recall') { if (R.phase === 'play') recAnswer(null); } else if (R.S.kind === 'exam') exAnswer(-1); }
+});
+$s('shokaName').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.j) pickJuice(b.dataset.j);
+  else if (b.dataset.c != null) pickChoice(+b.dataset.c);
+  else if (b.dataset.e != null) enzPick(+b.dataset.e);
+});
+$s('shokaQ').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled || !R) return;
+  if (b.dataset.b) sortPick(b.dataset.b);
+  else if (b.dataset.x != null) { const i = +b.dataset.x; if (R.S.kind === 'exam') exAnswer(i); else if (R.S.kind === 'recall' && R.q && !R.q.done) { R.q.pickedI = i; recAnswer(R.q.ch[i]); } }
+  else if (b.dataset.t != null) recTap(+b.dataset.t);
+  else if (b.dataset.k === 'back') { if (R.q && !R.q.done && R.q.built.length) { R.q.built.pop(); recRender(); } }
+  else if (b.dataset.k === 'go') { if (R.q && !R.q.done) recAnswer(R.q.built.map(i => R.q.tiles[i]).join('')); }
+});
+$s('shokaQ').addEventListener('pointerdown', e => { if (e.target.closest('#shokaItem')) sortDown(e); });
+$s('shokaQ').addEventListener('pointermove', sortMove);
+$s('shokaQ').addEventListener('pointerup', sortUp);
+$s('shokaQ').addEventListener('pointercancel', sortUp);
+$s('shokaSh').addEventListener('click', e => {
+  if (e.target.id === 'shokaSh' || e.target.closest('#shokaShX')) { closeSheet(); return; }
+  const b = e.target.closest('button[data-id]'); if (!b || b.disabled) return;
+  st.sel = b.dataset.id; saveSt(); closeSheet(); showIntro(); sfx('pop');
+});
+document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { if (!$s('shokaSh').hidden) closeSheet(); else closeGame(); } });
+document.addEventListener('visibilitychange', () => {
+  if (!open) return;
+  if (document.hidden) { hidAt = performance.now(); stopBeat(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  else {
+    if (R && R.phase !== 'end' && hidAt) { const d = performance.now() - hidAt; R.t0 += d; if (R.q) R.q.t0 += d; if (A) A.t0 += d; startBeat(); }
+    hidAt = 0; kick();
+  }
+});
+if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => { readColors(); kick(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener && mq.addListener(f); }
+
+/* ---------- open / close ---------- */
+const openGame = () => {
+  open = true; root.hidden = false; readColors(); renderMute(); lvButton();
+  resize(); showIntro(); kick();
+};
+const closeGame = () => {
+  stopRound(); R = null;
+  open = false; root.hidden = true; closeSheet();
+  if (raf) { cancelAnimationFrame(raf); raf = 0; }
+};
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'shoka', title: '消化モグモグ', sub: '消化と吸収を、切って運んで', icon: '🍙', open: () => openGame(), cleared });
+// for checking only: where things are on the screen
+window.__shokaState = () => {
+  const r = cv.getBoundingClientRect(), sp = p => [Math.round(r.left + X(p[0])), Math.round(r.top + Y(p[1]))];
+  const o = { open, stage: st.sel, n: SEL().n, kind: SEL().kind, rec: JSON.parse(JSON.stringify(st)), cleared: cleared(), phase: R ? R.phase : 'intro', W, H, sx: +sx.toFixed(3), sy: +sy.toFixed(3), msg: $s('shokaMsg').textContent };
+  if (R) Object.assign(o, { rare: R.rare, fever: R.fever, bonusQ: R.bonusQ, bonus: R.bonus, kiraGot: R.kiraGot, cur: R.cur, carry: R.carry, look: R.look, food: R.food && R.food.id, lap: R.lap, k: R.k, fk: R.fk, need: R.need, miss: R.miss, combo: R.combo, maxC: R.maxC, anim: !!A, qi: R.qi, q: R.q && JSON.parse(JSON.stringify(R.q, (k, v) => v instanceof Set ? [...v] : v)), let: R.let, ask: R.ask && R.ask.Q });
+  if (R && R.L) o.lab = { fi: R.L.fi, qi: R.L.qi, mustBounce: !!R.L.mustBounce, pieces: R.L.pieces.filter(P => !P.gone).map(P => ({ is: pieceIs(P), k: P.k, pass: !!P.pass, drag: !!P.drag, n: P.u ? P.u.length : 0, units: P.k === 'row' ? P.u.map((_, i) => sp(unitAt(P, i))) : null, at: sp([P.tx == null ? P.x : P.tx, P.ty == null ? P.y : P.ty]), bonds: bondsOf(P).map(b => ({ i: b.i, at: sp([b.x, b.y]) })) })), wall: sp([150, WALL_Y]), r: sp([100, 300]), y: sp([150, 330]), q: R.L.q && { at: R.L.q.at, a: R.L.q.a, c: R.L.q.c } };
+  if (R && R.S.kind === 'tap' && R.let) { o.letAt = {}; for (const k of ZPARTS) o.letAt[k] = sp(LET[k]); }
+  o.at = {}; for (const k of PLACES) o.at[k] = sp(CEN[k]);
+  o.at.es = sp(polyAt(TP.es, polyLen(TP.es) * .45)); o.at.du = sp(TP.du[2]); o.at.mn = sp([50, 232]); o.at.li2 = sp([74, 280]);
+  return o;
+};
+readColors();
 }
 </script>
 </body>
