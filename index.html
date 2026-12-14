@@ -1753,6 +1753,11 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .hrtNm .hrtB.nm{min-height:50px;font-size:18px;line-height:1.2;padding:0 4px}
 @media (prefers-reduced-motion:reduce){.hrtFx.no .hrtSl{animation:none}}
 @media (max-width:359px){.hrtLv{padding:0 8px;gap:2px}.hrtBar{gap:4px}}
+.hrtNw{white-space:nowrap}
+.hrtTray button.lg{font-size:17px}
+.hrtTray button.hrtGd{outline:4px solid #ffb000;outline-offset:2px;animation:hrtGd 1s ease-in-out infinite}
+@keyframes hrtGd{50%{outline-color:#fff3c4;transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.hrtTray button.hrtGd{animation:none}}
 </style>
 <style id="chisoCss">
 /* ---------- 地層ストン: its own full-screen layer; ids and classes start with "chiso" ---------- */
@@ -5031,12 +5036,78 @@ button.imozuruIt{background:#fff;box-shadow:0 0 0 2px #ffb03b,0 3px 0 #e08a00;cu
 .imozuruAnsRow[hidden],.imozuruAsk[hidden]{display:none}
 .imozuruAskS .imozuruAnsRow{position:absolute;right:8px;top:5px;min-height:0;margin:0}
 .imozuruAskS .imozuruQ{padding-right:50px;min-height:44px}
+/* 段階5〜8：もんだい文・つながりの図・表・てんびん・ならべる札・回す札 */
+.imozuruMulti .imozuruBody{display:flex;flex-direction:column;gap:6px}
+.imozuruTx{background:#fff;border-radius:12px;padding:5px 8px;box-shadow:0 2px 0 rgba(10,18,54,.1)}
+.imozuruTs{margin:1px 0;padding:1px 4px;border-radius:8px;font-weight:700;font-size:16px;line-height:1.5;color:#18213a;word-break:normal;text-wrap:pretty}
+.imozuruCh{display:flex;flex-direction:column;align-items:center}
+.imozuruBx{display:flex;align-items:center;gap:6px;width:min(100%,250px);min-height:44px;padding:2px 10px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #ffb03b,0 3px 0 rgba(224,138,0,.5);font-weight:900;color:#18213a}
+.imozuruBx.e{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 2px #c9b38a;justify-content:center}
+.imozuruBx.nx{box-shadow:inset 0 0 0 3px #ff9f43;background:#fff;animation:imozuruNx 1.3s ease-in-out infinite}
+@keyframes imozuruNx{50%{box-shadow:inset 0 0 0 3px #ff9f43,0 0 10px 3px rgba(255,159,67,.6)}}
+.imozuruBq{font-size:18px;color:#a08a60}
+.imozuruBe{font-size:28px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.imozuruBn{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imozuruBv{margin-left:auto;font-size:16px;white-space:nowrap}
+.imozuruBv b{font-size:21px;color:#1d3cb4}
+.imozuruAr{display:flex;align-items:center;gap:6px;min-height:28px;padding-left:34px;width:min(100%,250px)}
+.imozuruAr:before{content:"↓";flex:none;width:22px;text-align:center;font-size:24px;line-height:1;font-weight:900;color:#4f9a3e}
+.imozuruArL{display:inline-flex;align-items:baseline;gap:1px;background:#e9f7e2;color:#18213a;border-radius:10px;padding:0 8px;font-weight:700;font-size:16px;line-height:1.5;white-space:nowrap}
+.imozuruArL:empty{display:none}
+.imozuruArL b{font-size:17px;color:#1d3cb4}
+.imozuruTb{border-collapse:separate;border-spacing:4px;margin:0 auto}
+.imozuruTb th{min-width:62px;height:44px;border-radius:10px;background:#ffe7a3;font-size:28px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.imozuruTb th small{display:none}
+.imozuruTb th.e{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 2px #c9b38a;color:#a08a60;font-size:18px;font-family:inherit}
+.imozuruTb td{min-width:62px;height:40px;border-radius:10px;background:#fff;text-align:center;font-weight:900;font-size:16px;color:#18213a;box-shadow:0 2px 0 rgba(10,18,54,.1)}
+.imozuruTb td b{font-size:20px;color:#1d3cb4}
+.imozuruTb td.q{background:rgba(255,255,255,.6);color:#8a95b8;box-shadow:inset 0 0 0 2px #c9d2ec}
+.imozuruRev{background:#f1e8ff;box-shadow:inset 0 0 0 2px #a98be0}
+button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-items:center;padding:2px 10px;cursor:pointer}
+.imozuruFlipOn{background:#fff;box-shadow:0 0 0 3px #a98be0,0 3px 0 #7b5cc0;animation:imozuruFl2 1.3s ease-in-out infinite}
+@keyframes imozuruFl2{50%{box-shadow:0 0 0 4px #c3a8ff,0 0 12px 3px rgba(169,139,224,.7),0 3px 0 #7b5cc0}}
+.imozuruRv{font-style:normal;margin-left:4px;font-size:18px}
+.imozuruRule.imozuruNew{animation:imozuruTurn .55s ease-out}
+.imozuruK.imozuruFlipK{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;background:#fff;color:#18213a;box-shadow:0 0 0 3px #a98be0,0 3px 0 #7b5cc0;font-size:18px;white-space:normal}
+.imozuruFlR{font-weight:700}.imozuruFlR b{color:#1d3cb4}
+.imozuruFlA{font-size:16px;color:#5b3fa8}
+.imozuruTg{outline:3px dashed #ff9f43;outline-offset:2px}
+.imozuruTb td.imozuruTg{outline-offset:-1px}
+#imozuruView .imozuruStage.nmemo-fill{flex:1 1 0}
+@keyframes imozuruTurn{0%{transform:rotateX(90deg)}100%{transform:none}}
+.imozuruPool .imozuruK{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;font-size:26px;line-height:1.1}
+.imozuruPool .imozuruK span{font-size:16px;line-height:1.2;white-space:normal}
+.imozuruK.imozuruLkOn{background:#fff3c4;outline:3px solid #ff8a3d;outline-offset:1px}
+.imozuruSc{position:absolute;z-index:2;left:50%;top:44%;width:min(92%,340px);transform:translate(-50%,-50%);background:rgba(255,255,255,.97);border-radius:16px;padding:10px 10px 6px;box-shadow:0 4px 0 rgba(10,18,54,.22);text-align:center;color:#18213a;animation:imozuruScIn 1.7s ease-out forwards}
+@keyframes imozuruScIn{0%{opacity:0;transform:translate(-50%,-38%)}10%{opacity:1;transform:translate(-50%,-50%)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%)}}
+.imozuruScB{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 2px 3px;border-bottom:5px solid #8a5a2b;transform-origin:50% 100%}
+.imozuruScP{flex:1;min-width:0;min-height:38px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 6px;padding:3px;border-radius:10px 10px 4px 4px;background:#fff1d6}
+.imozuruScI{font-size:22px;font-weight:900;white-space:nowrap;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.imozuruScI b{font-size:18px;color:#1d3cb4;font-family:system-ui,sans-serif}
+.imozuruScW{font-size:18px;font-weight:900;color:#7a4a00;white-space:nowrap}
+.imozuruScF{width:0;height:0;margin:0 auto;border:12px solid transparent;border-bottom:18px solid #8a5a2b;border-top:0}
+.imozuruSc p{margin:4px 0 0;font-weight:900;font-size:18px}
+.imozuruSc.eq p{color:#12804d}
+.imozuruSc.tL .imozuruScB{animation:imozuruTL .6s ease-out .15s both}
+.imozuruSc.tR .imozuruScB{animation:imozuruTR .6s ease-out .15s both}
+.imozuruSc.wob .imozuruScB{animation:imozuruWob 1s ease-in-out .15s}
+.imozuruSc.eq .imozuruScB{animation:imozuruEq .9s ease-out .15s}
+@keyframes imozuruTL{100%{transform:rotate(-9deg)}}
+@keyframes imozuruTR{100%{transform:rotate(9deg)}}
+@keyframes imozuruWob{20%{transform:rotate(-5deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-3deg)}100%{transform:none}}
+@keyframes imozuruEq{25%{transform:rotate(4deg)}55%{transform:rotate(-2deg)}100%{transform:none}}
+.imozuruSc.imozuruStill.tL .imozuruScB{transform:rotate(-9deg)}
+.imozuruSc.imozuruStill.tR .imozuruScB{transform:rotate(9deg)}
 @media (max-width:430px){.imozuruTitle{display:none}}
 @media (max-width:360px){.imozuruQ{font-size:17px}.imozuruK{font-size:19px}.imozuruK.go{font-size:16px;flex:1.9}.imozuruSl{min-width:36px}.imozuruIt{font-size:27px;width:32px;height:32px}}
 @media (max-height:640px){.imozuruStat{min-height:22px;margin-bottom:2px}.imozuruChips{max-height:58px}.imozuruAsk{margin:4px 0}.imozuruDock,.imozuruMemoDock{min-height:93px;gap:5px}.imozuruCu{padding:5px 8px 2px}.imozuruCat{width:36px;height:36px}.zXL .imozuruIt{font-size:36px;width:46px;height:46px}}
 @media (max-height:540px){.imozuruV{padding-top:max(4px,env(safe-area-inset-top))}.imozuruStat{display:none}.imozuruBar{min-height:44px}.imozuruChips{margin-bottom:3px;gap:2px 4px;max-height:42px}.imozuruChip{line-height:1.25;padding:0 6px}.imozuruAsk{margin:3px 0;padding:3px 9px}.imozuruQ{font-size:17px;line-height:1.32}.imozuruAnsRow{min-height:44px;margin-top:2px}.imozuruSl{height:40px}.imozuruMsg{line-height:1.35;min-height:0;max-height:2.75em;overflow-y:auto}.imozuruDock,.imozuruMemoDock{min-height:90px;gap:4px}.imozuruK{min-height:42px}.imozuruReq{font-size:16px;line-height:1.3;padding:3px 8px}.imozuruCat{width:30px;height:30px}.imozuruIt,.zXL .imozuruIt{font-size:26px;width:34px;height:34px}.imozuruTipK{font-size:24px}}
 @media (prefers-color-scheme:dark){.imozuruBox.ok{color:#7be3a8;border-color:#7be3a8}.imozuruMsg .ok{color:#7be3a8}.imozuruMsg .ng{color:#ff9a8a}.imozuruSl{border-color:#7c86a8}.imozuruSl.f{background:#2a3c86;color:#f3f0e6;border-color:#9fb3ff}.imozuruSt{background:#2a3c86;color:#f3f0e6}.imozuruSt small{color:#b3bbd2}.imozuruZc{background:#2a3c86;color:#f3f0e6}.imozuruZc small{color:#b3bbd2}.imozuruZc.k{color:#18213a}.imozuruZc.k small{color:#4f5a78}.imozuruX2{background:#2a3c86;color:#f3f0e6}}
 @media (prefers-reduced-motion:reduce){.imozuruHand,.imozuruLkOn,button.imozuruIt,.imozuruTip.on,.imozuruPop,.imozuruNew{animation:none!important}.imozuruHand.imozuruDrag{transform:translate(-30%,10px)}}
+@media (max-width:360px){.imozuruPool .imozuruK span{font-size:15px;letter-spacing:-.03em}.imozuruTb th,.imozuruTb td{min-width:56px}}
+@media (max-height:640px){.imozuruTs{line-height:1.42}.imozuruBx{min-height:38px}.imozuruBe{font-size:24px}.imozuruAr{min-height:24px}.imozuruAr:before{font-size:20px}.imozuruTb th{height:38px;font-size:24px}.imozuruTb td{height:36px}.imozuruPool .imozuruK{min-height:50px;font-size:22px}}
+@media (max-height:500px){.imozuruHasTx .imozuruCu{display:none}}
+@media (prefers-reduced-motion:reduce){.imozuruBx.nx,.imozuruFlipOn,.imozuruRule.imozuruNew,.imozuruSc .imozuruScB{animation:none!important}}
 </style>
 </head>
 <body>
@@ -11324,6 +11395,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 78, d: '12/14', t: 'いもづる交換所：段階1〜4', s: 'あそぶに「いもづる交換所」ができたよ。1こが何こ分？つるをたどって、3つのしなものを1つにそろえよう。式は札で組んで、計算はメモで。' },
     { id: 79, d: '12/14', t: '心臓ドクドク：人体つなぎ', s: '心臓ドクドクに段階10〜13がふえたよ。酸素やブドウ糖を体の中で運ぶ旅、入試の表とグラフ、じん臓の計算は札で式をつくってから。さいごは力だめし。' },
     { id: 80, d: '12/14', t: 'ねこの肉球まど：段階1と5が新しく', s: 'ねこの肉球まどの段階1と5を作り直したよ。つぶを数えたり、ボタンを何回もおしたりしなくていいよ。先に予想して答えると、アプリが一気にためしてくれる。当たると部屋やまどで役に立って、外れるとちょっと困ったことが起きるよ。わかったことは「くらしの記録」にのこって、あとの問いで使えるよ。' },
+    { id: 81, d: '12/14', t: '心臓ドクドク：札が光って式づくり', s: 'ヒントを見たときや、式を2回まちがえたときは、式は出さずに、次に置く札が光るよ。光った札を自分で置いて式をつくろう。段階8の計算も、札で式をつくってから答えるよ。' },
+    { id: 82, d: '12/14', t: 'いもづる交換所：段階5〜8', s: 'いもづる交換所に段階5〜8がふえたよ。図と表、向きが逆の札、文章題、さいごは力だめし。答えを入れると交換台にのって、つりあえば交換成立だよ。ヒントでは式は見せずに、使う札が光るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -17191,6 +17264,7 @@ window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
    The blood carries little marks you can see: ○ oxygen and △ carbon dioxide (lungs: oxygen in, carbon dioxide out; the body: the other way).
    Stage 4 asks 「酸素が多い？少ない？」 (not the colour) and says why. Stages 6 to 9 (version 4b): the whole body, the exam look, the numbers, 力だめし. A finger shows each new move once; the goal sits on the picture.
    Version 5 (人体つなぎ): stages 10 to 13 (the trip through the body, the exam table and graph, the kidney with cards, 力だめし).
+   Version 6: no formula before the child makes it (the cards to use glow, one by one); stage 8 with the cards, stage 9 like stage 13.
    Its own full-screen layer (ids and classes start with "hrt"). The only storage key is tangocho-heart-v1. The way in is the app's play menu (window.NekoPlay).
    Pictures are drawn on a canvas (no image files); sounds are made in the page and follow the app's mute switch. ---------- */
 const SKEY = 'tangocho-heart-v1';
@@ -17354,7 +17428,7 @@ const STAGES = [
     p: '入試の図のように、血管は記号だけ。色もつぶもないよ。図を見て、答えの記号をえらぼう。',
     memo: ['入試の図の読み方', '矢印で血液の向きを見る。どこを出てすぐの血管かを考える。'] },
   { n: 8, kind: 'calc', t: '血液の量の計算',
-    p: '心臓が送り出す血液の量を計算しよう。数は図に書いてあるよ。数字をおして「こたえる」。',
+    p: '心臓が送り出す血液の量を計算しよう。図の数の札で式をつくってから、答えを入れるよ。',
     memo: ['1分間の量', '1分間の量＝1回の量×1分間の回数。1L＝1000mL。'] },
   { n: 9, kind: 'exam', t: '力だめし（入試の形）',
     p: '図・記号・計算・理由の、入試の形の問題10問。お手本はないよ。ヒントは1問に3回まで（★3はヒントなし）。',
@@ -17449,7 +17523,7 @@ const jwText = t => {
   }
   return out;
 };
-const jw = html => String(html).split(/(<[^>]*>)/).map(x => x[0] === '<' ? x : jwText(x)).join('');
+const jw = html => { let nw = 0; return String(html).split(/(<[^>]*>)/).map(x => { if (x[0] === '<') { if (x === '<span class="hrtNw">') nw = 1; else if (x === '</span>') nw = 0; return x; } return nw ? x : jwText(x); }).join(''); };   // version 6: no break inside a hrtNw (Chrome breaks at <wbr> even in nowrap)
 
 /* ---------- the layer ---------- */
 const SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -17911,6 +17985,7 @@ const drawFx = now => {
         const tw = g.measureText(f.txt).width, lim = 116 * sc;
         if (tw > lim) { s = Math.max(s * lim / tw, s * .85, 14); g.font = font(s); }
       }
+      if (f.fw) { const tw = g.measureText(f.txt).width, lim = f.fw * sx; if (tw > lim) { s = Math.max(s * lim / tw, 14); g.font = font(s); } }
       g.textAlign = 'center'; g.textBaseline = 'middle';
       const y = Y(f.y) - (f.big ? 0 : u * 18 * sc), x = clamp(X(f.x), 60, W - 60);
       g.lineWidth = 5; g.strokeStyle = COL.paper; g.strokeText(f.txt, x, y);
@@ -18144,9 +18219,9 @@ const confetti = n => {
   const now = performance.now(), cols = [COL.r, COL.b, '#ffcf3f', '#ff9db0', '#5fd39a'];
   for (let i = 0; i < n; i++) fx.push({ k: 'conf', t0: now + Math.random() * 300, dur: 2200, x: Math.random() * W, y: -10 - Math.random() * 60, vx: (Math.random() - .5) * 80, vy: 40 + Math.random() * 90, r: Math.random() * 6, vr: (Math.random() - .5) * 8, col: cols[i % cols.length], s: i % 3 === 0 });
 };
-const popTxt = (txt, x, y, col, big, sz) => {
+const popTxt = (txt, x, y, col, big, sz, fw) => {   // fw: the widest it may be (plan units; a long word gets smaller, never below 14px)
   fx = fx.filter(f => !(f.k === 'txt' && Math.abs(f.y - y) < 24 && Math.abs(f.x - x) < 60));   // the same place: the newest word only (never two on top of each other)
-  fx.push({ k: 'txt', txt, x, y, col: col || COL.ink, big, sz, t0: performance.now(), dur: big ? 1100 : 1200 });
+  fx.push({ k: 'txt', txt, x, y, col: col || COL.ink, big, sz, fw, t0: performance.now(), dur: big ? 1100 : 1200 });
 };
 
 /* ---------- the finger lessons: each new move is shown once (about 3 s), then a still arrow and the words stay until the child moves.
@@ -18456,42 +18531,10 @@ const CQ = {   // the parts of the blood (a letter on the picture of blood)
 // the numbers (stage 8 and 9). All of them are listed here, and the tests try every one: whole answers, the unit beside the box
 const CALC = {
   A: { v: [60, 70, 80], n: [60, 65, 70, 75, 80] },   // 1分間の量 = 1回の量 × 回数 (mL)
-  C: [16, 17, 18, 19, 20],   // 15秒の脈 → 1分間 (×4)
   E: [[5600, 80], [4200, 60], [4550, 65], [5250, 75], [4800, 80], [3900, 65], [4500, 75], [6000, 75], [5200, 65], [4800, 60]],   // 1回の量 = 1分間の量 ÷ 回数
-  F: [[70, 70], [60, 75], [80, 75], [80, 65], [60, 65], [70, 80], [60, 70], [60, 80], [80, 70]],   // 1時間の量 (L)
-  B: [[80, 75, 5], [60, 75, 3], [70, 80, 4.2], [70, 60, 3.5], [60, 80, 4], [80, 75, 4.5]]   // 体の血液を全部送り出す時間 (秒)
-};
-const gcd = (a, b) => b ? gcd(b, a % b) : a;
-const frac = (p, q) => { const d = gcd(p, q), a = p / d, b = q / d; return b === 1 ? String(a) : b + '分の' + a; };
-const qA = (v, n) => ({ kind: 'num', fig: 'calc', ty: 'A', unit: 'mL', a: v * n, v, n, icon: 'cup',
-  q: '1分間に送り出す血液は何mL？', tags: [['1回に' + v + 'mL', 'h'], ['1分間に' + n + '回', 'm'], ['1分間で？mL', 'c']], hl: ['h', 'm'],
-  h: ['光った2つを見よう。' + v + 'mLの' + n + 'こ分だよ', 'かけ算だよ', v + '×' + n + '＝？'],
-  wn: x => (x * 10 === v * n || x === v * n * 10) ? '0の数を、もう一度たしかめよう' : '1回に' + v + 'mLずつ、' + n + '回分の量だよ',
-  s: v + '×' + n + '＝' + v * n + '（1回の量×回数）' });
-const qC = m => ({ kind: 'num', fig: 'calc', ty: 'C', unit: '回', a: m * 4, m, icon: 'clock',
-  q: '1分間では、脈は何回？', tags: [['15秒で脈が' + m + '回', 'm'], ['1分間では？回', 'c']], hl: ['m'],
-  h: ['光った数を見よう。1分は、15秒の4こ分だよ', 'かけ算だよ', m + '×4＝？'],
-  wn: x => '15秒で' + m + '回。1分（60秒）は、15秒の4こ分だよ',
-  s: m + '×4＝' + m * 4 + '（60秒は15秒の4つ分）' });
-const qE = (Q, n) => ({ kind: 'num', fig: 'calc', ty: 'E', unit: 'mL', a: Q / n, Q, n, icon: 'cup',
-  q: '1回に送り出す血液は何mL？', tags: [['1回に？mL', 'h'], ['1分間に' + n + '回', 'm'], ['1分間で' + Q + 'mL', 'c']], hl: ['m', 'c'],
-  h: ['光った2つを見よう。' + Q + 'mLを' + n + '回に分けた1回分', 'わり算だよ', Q + '÷' + n + '＝？'],
-  wn: x => x > Q ? '1回分は、もっと少ないはずだよ' : '1分間の' + Q + 'mLを、' + n + '回で同じに分けるよ',
-  s: Q + '÷' + n + '＝' + Q / n + '（1分間の量÷回数）' });
-const qF = (v, n) => ({ kind: 'num', fig: 'calc', ty: 'F', unit: 'L', a: v * n * 60 / 1000, v, n, icon: 'cup',
-  q: '1時間に送り出す血液は何L？', tags: [['1回に' + v + 'mL', 'h'], ['1分間に' + n + '回', 'm'], ['1時間で？L', 'c']], hl: ['h', 'm', 'c'],
-  h: ['光った数を見よう。1時間は60分、1Lは1000mL', 'かけ算を2回。さいごに、mLをLになおす', v + '×' + n + '×60÷1000＝？'],
-  wn: x => x === v * n * 60 ? 'mLのままだよ。1Lは1000mL' : (x === v * n * 6 || x === v * n * 600) ? '1Lは1000mLで、たしかめよう' : x === v * n ? 'それは1分間の量。1時間は60分だよ' : 'まず、1分間に送り出す量を考えよう',
-  s: v * n + 'mL×60＝' + v * n * 60 + 'mL＝' + v * n * 60 / 1000 + 'L' });
-const qB = (v, n, BL) => { const Bm = Math.round(BL * 1000), Qm = v * n;
-  return { kind: 'num', fig: 'calc', ty: 'B', unit: '秒', a: Bm * 60 / Qm, v, n, BL, icon: 'cup',
-    q: '体の血液を全部送り出すのに、何秒かかる？', tags: [['1回に' + v + 'mL', 'h'], ['1分間に' + n + '回', 'm'], ['体の血液' + BL + 'L', 'c']], hl: ['h', 'm', 'c'],
-    h: ['光った数を見よう。1分間に送り出す量と、体の血液をくらべる', 'かけ算で1分間の量、わり算で何分か、さいごに秒になおす', Bm + '÷（' + v + '×' + n + '）×60＝？'],
-    wn: x => x > 60 ? '1分間に送る量のほうが多いよ。1分より短いはず' : '1分間の量と、体の血液をくらべよう',
-    s: Bm + '÷' + Qm + '＝' + frac(Bm, Qm) + '分＝' + Bm * 60 / Qm + '秒' }; };
+  F: [[70, 70], [60, 75], [80, 75], [80, 65], [60, 65], [70, 80], [60, 70], [60, 80], [80, 70]]   // 1時間の量 (L)
+};   // version 6: 15秒の脈 and 体の血液 are C8 and B8 (new6.js)
 const pickOf = a => a[Math.floor(Math.random() * a.length)];
-const randA = not => { let v, n; do { v = pickOf(CALC.A.v); n = pickOf(CALC.A.n); } while (not && not.v === v && not.n === n); return qA(v, n); };
-const randCalc = ty => ty === 'A' ? randA() : ty === 'C' ? qC(pickOf(CALC.C)) : ty === 'E' ? qE(...pickOf(CALC.E)) : ty === 'F' ? qF(...pickOf(CALC.F)) : qB(...pickOf(CALC.B));
 const mkTap = k => Object.assign({ kind: 'tap', fig: 'body', id: 't-' + k }, TQ[k]);
 const mkWhy = k => Object.assign({ kind: 'why', fig: 'why', id: 'w-' + k, a: 0 }, WQ[k]);
 const mkLet = k => Object.assign({ kind: 'pick', fig: 'body', id: 'l-' + k }, LQ[k], { ch: [LQ[k].a].concat(LQ[k].d) });
@@ -18506,10 +18549,10 @@ const build = n => {
     const rest = shuffle(['nut', 'urea'].map(k => mkLet(k)).concat(shuffle(['pa', 'pv', 'po', 'ka', 'ao']).slice(0, 3).map(mkLet), shuffle(PKEYS).slice(0, 2).map(k => mkPart(k, true))));
     return [mkLet('o2')].concat(rest);
   }
-  if (n === 8) { const a1 = st.tg2.calc ? randA() : qA(70, 70); return [a1, qC(pickOf(CALC.C)), randA(a1), qE(...pickOf(CALC.E)), qF(...pickOf(CALC.F)), qB(...pickOf(CALC.B))]; }
+  if (n === 8) return build8();   // version 6: with the cards (new6.js)
   // 9: four letters (different answers), two parts of the blood, two numbers, two reasons or orders
   const ls = []; for (const k of shuffle(Object.keys(LQ))) if (ls.length < 4 && !ls.some(e => LQ[e].a === LQ[k].a)) ls.push(k);
-  return shuffle(ls.map(mkLet).concat(shuffle(PKEYS).slice(0, 2).map(k => mkPart(k, false)), shuffle(['C', 'E', 'F', 'B', 'A']).slice(0, 2).map(randCalc), shuffle(Object.keys(WQ)).slice(0, 2).map(mkWhy)));
+  return shuffle(ls.map(mkLet).concat(shuffle(PKEYS).slice(0, 2).map(k => mkPart(k, false)), shuffle(['C', 'E', 'F', 'B', 'A']).slice(0, 2).map(k => X9[k]()), shuffle(Object.keys(WQ)).slice(0, 2).map(mkWhy)));
 };
 const isExam = () => { const n = R ? R.S.n : cur(); return n === 7 || n === 9; };
 const figNow = () => {
@@ -18670,7 +18713,8 @@ const drawCalc = now => {
   const f = fz(1.05), tags = tryOn ? [['1回に' + q.v + 'mL', 'h'], [R.cv + 'mL', 'c']] : q ? q.tags : [];
   for (const [t, w] of tags) {
     const at = w === 'h' ? [HC[0], 132] : w === 'm' ? [160, 30] : [248, 136];
-    pill(t, X(at[0]), Y(at[1]), 'c', f, false, 'tg-' + w);
+    g.font = font(f); const pw = g.measureText(t).width + 10, cx = clamp(X(at[0]), X(0) + pw / 2 + 2, X(PW) - pw / 2 - 2);   // version 6: a long number stays inside the picture
+    pill(t, cx, Y(at[1]), 'c', f, false, 'tg-' + w);
     const hk = !tryOn && hlB('tg-' + w), b = LBR['tg-' + w]; if (hk && b) drawGlow(hk, now, () => rr(b.x - 4, b.y - 4, b.w + 8, b.h + 8, 11), 4);   // hint 1: the numbers to look at
   }
 };
@@ -18744,10 +18788,11 @@ const nextQ2 = () => {
   if (memo) memo.clear();   // a new question: a new sheet
   const S = R.S, q = R.q = R.qs[R.qi];
   Object.assign(q, { done: false, missed: false, tries: 0, hn: 0, glow: null, t0: performance.now() });
+  if (q.kind === 'fc') fcInit(q);
   R.show = null; R.bad = null; R.inp = ''; R.phase = 'play';
-  q.tg = R.qi === 0 && ((S.n === 6 && !st.tg2.body) || (S.n === 7 && !st.tg2.pick) || (S.n === 8 && !st.tg2.calc));
+  q.tg = R.qi === 0 && ((S.n === 6 && !st.tg2.body) || (S.n === 7 && !st.tg2.pick) || (S.n === 8 && (!st.tg2.calc || !st.tg3.fuda)));
   if (S.n >= 10 && nextQ5(q)) return;
-  if (q.tg && S.n === 8) {   // try first: three beats into the cup, then the question
+  if (q.tg && S.n === 8 && !st.tg2.calc) {   // try first: three beats into the cup, then the question
     R.phase = 'try'; R.cv = 0; q.pn = 0;
     setAsk('心臓は1回に' + q.v + 'mLの血液を送り出すよ。心臓を3回タップしてみよう'); setWhy(); setCalc(); setDock2(); setHintB();
     setMsg('いっしょに：ためしてみよう', 'タップするたびに、' + q.v + 'mLずつたまるよ');
@@ -18756,7 +18801,7 @@ const nextQ2 = () => {
   setAsk(q.q); setWhy(); setCalc(); setDock2(); setHintB();
   const how = q.kind === 'nm' ? (q.tg ? '光った所を見て、下でえらぼう' : (q.fig === 'graph' ? 'グラフ' : '表') + 'を見て、下でえらぼう') : q.kind === 'fc' ? '札をタップして、式をつくろう' : q.kind === 'tap' ? (q.m ? '血管の中の' + MKN[q.m].slice(-2, -1) + 'の数をくらべよう' : '図の中でタップしよう') : q.kind === 'pick' ? '図を見て、記号をえらぼう' : q.kind === 'why' ? '1つえらぼう' : '数字をおして、こたえる';
   setMsg(q.tg ? 'いっしょに' : '', how);
-  if (q.tg && S.n !== 11) startTut(S.n === 6 ? 'body' : S.n === 12 ? 'fuda' : 'pick');
+  if (q.tg && S.n !== 11) startTut(S.n === 6 ? 'body' : q.kind === 'fc' ? 'fuda' : 'pick');
 };
 const pump = () => {
   const q = R.q; if (!q || R.phase !== 'try' || q.pn >= 3) return;
@@ -18764,7 +18809,8 @@ const pump = () => {
   q.pn++; R.cv += q.v; R.pumpT = performance.now(); sfx('beat', 1); popTxt('+' + q.v + 'mL', 156, 70, COL.r);
   if (q.pn < 3) { setMsg(q.pn + '回で' + R.cv + 'mL', 'もう' + (3 - q.pn) + '回タップ'); return; }
   setMsg('3回で' + R.cv + 'mLたまったね', '1分間に' + q.n + '回だと、何mLになる？'); st.tg2.calc = 1; saveSt();
-  later(() => { R.phase = 'play'; resumeClock(); setAsk(q.q); setCalc(); setDock2(); setHintB(); }, 1100);
+  later(() => { R.phase = 'play'; resumeClock(); setAsk(q.q); setCalc(); setDock2(); setHintB();
+    if (q.kind === 'fc') { setMsg(q.tg && !st.tg3.fuda ? 'いっしょに' : '', '札をタップして、式をつくろう'); if (q.tg && !st.tg3.fuda) startTut('fuda'); } }, 1100);
 };
 const answer2 = x => {
   if (!R || R.phase !== 'play' || !R.q || R.q.done) return;
@@ -18785,6 +18831,7 @@ const answer2 = x => {
   if (q.kind === 'pick' || q.kind === 'why' || q.kind === 'nm') markChoice(x, 'no');
   if (q.kind === 'tap') R.bad = { id: x, t: performance.now() };
   if (isNumQ(q)) { R.inp = ''; showInp(); }
+  if (q.tries >= 2 && q.xc) { const w = wrongWhy(q, x); setMsg('札をならべて、いっしょに解こう', w[1], true); toSteps(q); setHintB(); return; }   // version 6: the cards, not the formula
   if (q.tries >= 2 && !q.tg) {   // the answer, and on to the next
     q.done = true; R.show = q.a; if (q.kind === 'pick' || q.kind === 'why' || q.kind === 'nm') markChoice(q.a, 'ok');
     setMsg(q.kind === 'why' ? '答えは緑のボタン' : '答えは' + ansLabel(q), q.s, true);
@@ -18800,6 +18847,7 @@ const hint2 = () => {
   let t = q.kind === 'fc' ? fcHint(q) : q.kind === 'trip' ? (q.hn === 1 ? tripHint(q.tk, R.tr.at) : '光った所が、次に行く所') : q.h[q.hn - 1];
   if (q.kind === 'num' && q.hn === 1 && q.hl) { q.glow = q.hl.map(w => 'tg-' + w); kick(); }
   if (q.hn === 1 && q.look) { q.glow = lookKeys(q); kick(); }
+  if (q.kind === 'fc' && q.hn === 4) fGuide(q);
   if (q.kind === 'trip' && q.hn === 2) { q.glow = [q.a]; kick(); }
   if (q.hn === 3 && ['tap', 'pick', 'why', 'nm'].includes(q.kind)) {   // two left: the answer and one near it
     if (q.kind === 'tap') { q.glow = [q.a, q.d[0]]; t = '光った2つの、どちらか'; }
@@ -19049,7 +19097,7 @@ const build5 = n => {
   return shuffle(oq.map(mkOQ).concat(pickN(VTK, 2).map(mkVT), [pickOf([mkG1, mkG3])()], [mkK(kt)], xs, kw.map(mkKWhy)));
 };
 const nmName = k => KT[k] ? KT[k].n : k === 'ga' ? 'ア' : k === 'gb' ? 'イ' : nameOf(k);
-const lookKeys = q => q.fig === 'kid' ? q.look.map(w => 'tg-' + w) : q.look.slice();
+const lookKeys = q => q.fig === 'kid' || q.fig === 'calc' ? q.look.map(w => 'tg-' + w) : q.look.slice();
 function isNumQ(q) { return !!q && (q.kind === 'num' || (q.kind === 'fc' && q.ph === 'calc')); }   // declared as functions: the memo asks before this part runs
 function hmaxOf(q) { return q.kind === 'fc' && q.ph === 'calc' ? 0 : q.hmax || 3; }
 const missOnce = q => {   // one miss a question at most (and one for all the steps of a question of stage 13 made into cards)
@@ -19201,7 +19249,7 @@ const tripOrgAt = (px, py) => {
 const tripStart = () => {   // a new trip: its goal above the picture, the words of the start
   const q = R.q, T = TRIPS[q.tk];
   R.tr = { k: q.tk, at: q.from, trail: [], mv: null };
-  setAsk(T.goal); setMsg(T.start[0], T.start[1]);
+  setAsk(goalH(T.goal)); setMsg(T.start[0], T.start[1]);
   fx.push({ k: 'ring', t0: performance.now(), dur: 600, x: TNODE[q.from][0], y: TNODE[q.from][1], col: COL.hl });
 };
 const tripTap = org => {
@@ -19219,7 +19267,7 @@ const tripTap = org => {
       T.mv = null; T.at = q.to; T.trail.push(e);
       const c = TNODE[q.to]; fx.push({ k: 'ring', t0: performance.now(), dur: 450, x: c[0], y: c[1], col: COL.ok });
       if (q.last) {
-        const E = TRIPS[q.tk].end; popTxt(E[0], 150, 200, COL.ok, true); setMsg(E[0], E[1]); sfx('lap');
+        const E = TRIPS[q.tk].end; popTxt(POPW[E[0]] || E[0], POP10[0], POP10[1], COL.ok, true, 0, POP10[2]); setMsg(E[0], E[1]); sfx('lap');
         if (q.tg) { st.tg3.trip = 1; saveSt(); }
         R.phase = 'wait'; pauseClock(); setHintB(); later(nextQ2, 2300);
       } else nextQ2();
@@ -19238,7 +19286,7 @@ const fnum = x => String(x);
 const fcards = q => q.use.concat(q.fake || []).map(fnum).sort((a, b) => +a - +b);
 const fcInit = q => { q.ph = 'build'; q.sl = [null, null, null]; q.slI = [null, null, null]; q.usedC = fcards(q).map(() => false); q.bt = 0; };
 const setFx = () => {
-  const el = $h('hrtFx'), c = $h('hrtCalc'), q = R && R.q, on = !!(q && q.kind === 'fc' && q.ph === 'build' && R.phase !== 'end');   // working it out: the formula is in the words below, so the picture keeps the room it had
+  const el = $h('hrtFx'), c = $h('hrtCalc'), q = R && R.q, on = !!(q && q.kind === 'fc' && q.ph === 'build' && R.phase !== 'end' && R.phase !== 'try');   // working it out: the formula is in the words below, so the picture keeps the room it had
   el.hidden = !on; c.classList.toggle('fx', on); c.classList.toggle('bld', on);
   if (!on) { el.innerHTML = ''; return; }
   {
@@ -19246,8 +19294,10 @@ const setFx = () => {
     el.innerHTML = q.sl.map((x, i) => '<button class="hrtSl' + (i % 2 ? ' op' : '') + (x != null ? ' on' : '') + (i === nx ? ' nx' : '') + '" data-s="' + i + '" aria-label="' + (x != null ? x + '（とる）' : i % 2 ? '記号の場所' : '数の場所') + '">' + (x != null ? x : i % 2 ? '○' : '□') + '</button>').join('') + '<b>＝？</b>';
   }
 };
-const trayHtml = q => '<div class="hrtTray">' + fcards(q).map((c, i) => '<button data-f="n" data-v="' + c + '" data-i="' + i + '"' + (q.usedC[i] ? ' disabled' : '') + '>' + c + '</button>').join('') +
-  '<button data-f="del" class="del">けす</button>' + ['＋', '−', '×', '÷'].map(o => '<button data-f="o" data-v="' + o + '" class="op" aria-label="' + OPN[o] + '">' + o + '</button>').join('') + '</div>';
+const trayHtml = q => { const C = fcards(q), nd = q.gd ? fNeed(q) : null, gi = nd && !nd.op ? C.findIndex((c, i) => c === nd.v && !q.usedC[i]) : -1;
+  const cl = (c, i) => { const k = [i === gi ? 'hrtGd' : '', c.length > 4 ? 'lg' : ''].filter(Boolean).join(' '); return k ? ' class="' + k + '"' : ''; };
+  return '<div class="hrtTray">' + C.map((c, i) => '<button data-f="n" data-v="' + c + '" data-i="' + i + '"' + (q.usedC[i] ? ' disabled' : '') + cl(c, i) + '>' + c + '</button>').join('') +
+  '<button data-f="del" class="del">けす</button>' + ['＋', '−', '×', '÷'].map(o => '<button data-f="o" data-v="' + o + '" class="op' + (nd && nd.op && o === nd.v ? ' hrtGd' : '') + '" aria-label="' + OPN[o] + '">' + o + '</button>').join('') + '</div>'; };
 const fOut = j => { const q = R.q; if (q.slI[j] != null) q.usedC[q.slI[j]] = false; q.sl[j] = null; q.slI[j] = null; };
 const fRender = () => { setFx(); setDock2(); fit(); kick(); };
 const fTap = (kind, v, i) => {
@@ -19255,6 +19305,7 @@ const fTap = (kind, v, i) => {
   if (R.tut) endTut();
   if (kind === 'del') { for (let j = 2; j >= 0; j--) if (q.sl[j] != null) { fOut(j); break; } sfx('pop'); fRender(); return; }
   const nx = q.sl.findIndex(x => x == null); if (nx < 0) return;
+  if (q.gd) { const nd = fNeed(q); if (nd.op !== (kind === 'o') || String(v) !== nd.v) { setMsg('光っている札をタップしよう', nd.op ? '次は記号だよ' : '次は数の札だよ'); sfx('pop'); return; } }   // version 6: not a miss
   const wantOp = nx % 2 === 1;
   if (wantOp !== (kind === 'o')) { setMsg(wantOp ? '次は記号（＋−×÷）を置こう' : '次は数の札を置こう', '式は「数、記号、数」の順だよ', true); sfx('pop'); return; }   // not a miss
   q.sl[nx] = v; q.slI[nx] = kind === 'n' ? +i : null; if (kind === 'n') q.usedC[+i] = true; sfx('pop');
@@ -19282,16 +19333,11 @@ const fJudge = () => {
   q.bt++; q.judging = true;
   if (missOnce(q)) missed(); else { comboEnd(); sfx('bad'); shakeT = performance.now(); }
   el.classList.add('no');
-  if (q.bt >= 2 && !q.tg) {   // the formula is shown, and on to working it out
-    setMsg('式は「' + q.f.join('') + '」', fWhy(q, s), true);
-    later(() => toCalc(q), 2000);
-    return;
-  }
-  const w = fWhy(q, s);
+  const w = fWhy(q, s), gd = q.bt >= 2;   // version 6: the second time, the cards to use glow one by one (the formula is never shown)
   setMsg(q.tg ? 'もう一度！' : s[1] !== q.f[1] && w === q.mean ? '記号をもう一度考えよう' : 'その式ではないよ', w, true);
-  later(() => { if (R.q !== q || q.ph !== 'build') return; q.judging = false; el.classList.remove('no'); for (let j = 0; j < 3; j++) fOut(j); fRender(); }, 1300);
+  later(() => { if (R.q !== q || q.ph !== 'build') return; q.judging = false; el.classList.remove('no'); for (let j = 0; j < 3; j++) fOut(j); if (gd) fGuide(q, w); else fRender(); }, 1300);
 };
-const fcHint = q => [q.see, q.mean, 'つかう記号は「' + q.f[1] + '」（' + OPN[q.f[1]] + '）', '式は「' + q.f.join('') + '」。札をならべよう'][q.hn - 1];
+const fcHint = q => [q.see, q.mean, 'つかう記号は「' + q.f[1] + '」（' + OPN[q.f[1]].replace(/（.*$/, '') + '）', '光った札を、順に置こう'][q.hn - 1];
 // stage 13: the third hint makes the cards: the question becomes its steps (the first step takes its place)
 const toSteps = q => {
   const grp = { m: q.missed ? 1 : 0 };
@@ -19307,7 +19353,7 @@ const nextQ5 = q => {
   if (q.kind === 'nm' && q.tg) q.glow = lookKeys(q);
   if (q.kind !== 'trip') return false;
   setWhy(); setCalc(); setDock2(); setHintB();
-  if (q.i === 0) tripStart(); else setAsk(TRIPS[q.tk].goal);
+  if (q.i === 0) tripStart(); else setAsk(goalH(TRIPS[q.tk].goal));
   if (q.tg && q.i === 0) { setMsg('いっしょに：' + TRIPS.o2.start[0], 'すう息は、どこへ入る？図の中でタップ'); startTut('trip'); }
   return true;
 };
@@ -19319,6 +19365,89 @@ $h('hrtFx').addEventListener('click', e => {
   fOut(j); sfx('pop'); fRender();
 });
 const legend10 = () => '<div class="hrtLeg">' + [['o', '酸素'], ['c', '二酸化炭素'], ['n', 'ブドウ糖'], ['u', '尿素']].map(([k, t]) => '<span>' + molSvg(k) + t + '</span>').join('') + '</div>';
+
+/* ---------- version 6: no formula is shown before the child makes it ----------
+   - Hint ④, and the second wrong formula: the cards to use glow one by one, in the order of the formula, and the child puts them in (q.gd).
+     A card that does not glow is not taken (a word, not a miss). The second wrong formula does not count as a hint (the miss is there already).
+   - Stage 8 with the cards (札) too. A question of two steps is two card questions in a row, with one miss for both (grp).
+   - Stage 9 (力だめし): the numbers without cards, like stage 13. Hint 3, or the second wrong number, makes them cards. */
+const fNeed = q => { const nx = q.sl.findIndex(x => x == null); return nx < 0 ? null : { nx, v: fnum(q.f[nx]), op: nx % 2 === 1 }; };
+const fGuide = (q, why) => {   // from now on the cards glow (trayHtml). The cards already in stay while they are right
+  q.gd = true; if ((q.hn || 0) < hmaxOf(q)) q.hn = hmaxOf(q);
+  const bad = q.sl.findIndex((x, j) => x != null && String(x) !== fnum(q.f[j]));
+  if (bad >= 0) for (let j = bad; j < 3; j++) fOut(j);
+  if (why) setMsg('光った札を、順に置こう', why);
+  fRender(); setHintB();
+};
+// stage 10: the goal breaks only after its 「、」 (the end of it stays on one line)
+const goalH = t => { const i = t.lastIndexOf('、'); return i < 0 ? t : t.slice(0, i + 1) + '<wbr><span class="hrtNw">' + t.slice(i + 1) + '</span>'; };   // the break is only before the span
+// stage 10: the big words at the end of a trip (and a combo on the way) sit in the room right of the liver, never on a name
+const POP10 = [206, 157, 110];   // x, y, the widest it may be (plan units)
+const POPW = { '全身へとどいた！': 'とどいた！' };   // the big word on the picture, when the end word is too long for the room at 320 (the words below keep it whole)
+
+/* stage 8: the numbers (CALC and B8; the tests try every one). The words on the picture: h (left, under the heart), m (top), c (right, under the cup) */
+const C8 = [16, 17, 18, 20];   // 15秒の脈 (19 is not used: 19−15 would also give 4)
+const B8 = [[80, 75, 5], [60, 75, 3], [70, 60, 3.5], [60, 80, 3.6], [80, 75, 4.5], [80, 60, 4]];   // 体の血液: 1分間の量 ÷ 60 is whole, and the answer is under 60秒
+const MISS8 = { 60: '60は、1分の秒の数。この問いでは使わないよ', 1000: '1000は、mLをLになおす数。この問いでは使わないよ' };
+const c8 = o => fstep(Object.assign({ fig: 'calc', icon: 'cup' }, o, { miss: Object.assign({}, MISS8, o.miss || {}) }));
+const fk8 = (...use) => use.includes(60) ? 1000 : 60;   // a card not to use
+const f8A = (v, n) => c8({ id: 'A', v, n, q: '1分間に送り出す血液は何mL？', unit: 'mL', f: [v, '×', n], use: [v, n], fake: [fk8(v, n)],
+  tags: [['1回に' + v + 'mL', 'h'], ['1分間に' + n + '回', 'm'], ['1分間で？mL', 'c']], look: ['h', 'm'],
+  see: '1回の量と、1分間の回数を見よう', mean: '1回に' + v + 'mLずつ、' + n + '回分の量' });
+const f8C = m => { const grp = { m: 0 };
+  return [c8({ id: 'C1', grp, icon: 'clock', m, q: '1分は、15秒の何こ分？', unit: 'こ分', f: [60, '÷', 15], use: [60, 15], fake: [m],
+      tags: [['1分は60秒', 'h'], ['15秒で脈が' + m + '回', 'm'], ['？こ分', 'c']], look: ['h', 'm'],
+      see: '1分は60秒。15秒をいくつ集めると、60秒になる？', mean: '60秒を、15秒ずつに分ける',
+      miss: { [m]: m + '回は脈の数。いまは、1分が15秒の何こ分かを考えよう', 60: '60秒を、15秒ずつに分けるよ', flip: '60秒を、15秒ずつに分けるよ。何を、何でわる？' } }),
+    c8({ id: 'C2', grp, icon: 'clock', m, q: '1分間では、脈は何回？', unit: '回', f: [m, '×', 4], use: [m, 4], fake: [15],
+      tags: [['15秒が4こで1分', 'h'], ['15秒で脈が' + m + '回', 'm'], ['1分間で？回', 'c']], look: ['h', 'm'],
+      see: '15秒の脈の数と、1分が15秒の何こ分かを見よう', mean: '15秒で' + m + '回が、4こ分',
+      miss: { 15: '15は秒の数。脈の数を、4こ分にしよう' } })]; };
+const f8E = (Q, n) => c8({ id: 'E', Q, n, q: '1回に送り出す血液は何mL？', unit: 'mL', f: [Q, '÷', n], use: [Q, n], fake: [fk8(n)],
+  tags: [['1回に？mL', 'h'], ['1分間に' + n + '回', 'm'], ['1分間で' + Q + 'mL', 'c']], look: ['m', 'c'],
+  see: '1分間の量と、1分間の回数を見よう', mean: '1分間の' + Q + 'mLを、' + n + '回に同じに分けた1回分',
+  miss: { flip: '1回分は、' + Q + 'mLより少ないはず。何を、いくつに分ける？' } });
+const f8F = (v, n) => { const Q = v * n, H = Q * 60, grp = { m: 0 };
+  return [c8({ id: 'F1', grp, q: '1時間に送り出す血液は何mL？', unit: 'mL', f: [Q, '×', 60], use: [Q, 60], fake: [1000],
+      tags: [['1分間に' + Q + 'mL', 'h'], ['1時間は60分', 'm'], ['1時間で？mL', 'c']], look: ['h', 'm'],
+      see: '1分間の量と、1時間が何分かを見よう', mean: '1分間に' + Q + 'mLずつ、60分ぶん',
+      miss: { 1000: '1000は、mLをLになおす数。まず、1時間ぶんのmLを出そう', 60: '1時間は60分だよ' } }),
+    c8({ id: 'F2', grp, q: '1時間に送り出す血液は何L？', unit: 'L', f: [H, '÷', 1000], use: [H, 1000], fake: [60],
+      tags: [['1時間で' + H + 'mL', 'h'], ['1L＝1000mL', 'm'], ['1時間で？L', 'c']], look: ['h', 'm'],
+      see: '1時間のmLと、1Lが何mLかを見よう', mean: '1000mLで1L。' + H + 'mLは、1000mLの何こ分？',
+      miss: { 60: '60は、もう使ったよ。1L＝1000mLの数を使おう', 1000: '1000mLで1Lだよ', flip: '1Lは1000mL。' + H + 'mLを、1000mLずつに分けよう' } })]; };
+const f8B = (v, n, BL) => { const Q = v * n, s1 = Q / 60, Bm = Math.round(BL * 1000), grp = { m: 0 };
+  return [c8({ id: 'B1', grp, q: '1秒間に送り出す血液は何mL？', unit: 'mL', f: [Q, '÷', 60], use: [Q, 60], fake: [1000],
+      tags: [['1分間に' + Q + 'mL', 'h'], ['1分は60秒', 'm'], ['1秒間で？mL', 'c']], look: ['h', 'm'],
+      see: '1分間の量と、1分が何秒かを見よう', mean: '1分間の' + Q + 'mLを、60秒に同じに分ける',
+      miss: { 1000: '1000は、mLをLになおす数。いまは、1秒間の量を出そう', 60: '1分は60秒だよ', flip: '1秒間の量は、' + Q + 'mLより少ない。どちらを分ける？' } }),
+    c8({ id: 'B2', grp, q: '体の血液を全部送り出すのに、何秒かかる？', unit: '秒', f: [Bm, '÷', s1], use: [Bm, s1], fake: [60],
+      tags: [['1秒間に' + s1 + 'mL', 'h'], ['1L＝1000mL', 'm'], ['体の血液' + BL + 'L', 'c']], look: ['h', 'c'],
+      see: '1秒間の量と、体の血液を見よう。' + BL + 'Lは' + Bm + 'mL', mean: Bm + 'mLは、1秒間の' + s1 + 'mLの何こ分？',
+      miss: { 60: '60は、もう使ったよ。体の血液と、1秒間の量を使おう', flip: Bm + 'mLを、' + s1 + 'mLずつに分けると何こ分？' } })]; };
+// a round of stage 8: 1分間の量 (the first time: try it first), 脈 (2 steps), 1回の量, 1時間の量 (2 steps), 体の血液 (2 steps)
+const build8 = () => [st.tg2.calc ? f8A(pickOf(CALC.A.v), pickOf(CALC.A.n)) : f8A(70, 70)].concat(f8C(pickOf(C8)), [f8E(...pickOf(CALC.E))], f8F(...pickOf(CALC.F)), f8B(...pickOf(B8)));
+// stage 9: the same numbers without cards; 1時間 and 体の血液 start from 1回の量 and 回数, as in an exam (three steps when they become cards)
+const x9 = (id, q, steps, see, mean, wn, tags, look) => Object.assign(xcOf(id, q, steps, see, mean, wn), { icon: steps[0].icon }, tags ? { tags } : {}, { look });
+const X9 = {
+  A: () => { const v = pickOf(CALC.A.v), n = pickOf(CALC.A.n), S = [f8A(v, n)];
+    return x9('xA', S[0].q, S, '1回の量と、1分間の回数を見よう', '1回に' + v + 'mLずつ、' + n + '回分',
+      x => x * 10 === v * n || x === v * n * 10 ? '0の数を、もう一度たしかめよう' : '1回に' + v + 'mLずつ、' + n + '回分の量だよ', null, ['h', 'm']); },
+  C: () => { const m = pickOf(C8), S = f8C(m);
+    return x9('xC', '1分間では、脈は何回？', S, '15秒の脈の数を見よう。1分は60秒', '1分は、15秒の何こ分かを考える',
+      x => x === m ? 'それは15秒の数。1分間では？' : '15秒で' + m + '回。1分（60秒）は、15秒の何こ分？', [['15秒で脈が' + m + '回', 'm'], ['1分間で？回', 'c']], ['m']); },
+  E: () => { const [Q, n] = pickOf(CALC.E), S = [f8E(Q, n)];
+    return x9('xE', S[0].q, S, '1分間の量と、1分間の回数を見よう', Q + 'mLを、' + n + '回に同じに分ける',
+      x => x > Q ? '1回分は、もっと少ないはずだよ' : '1分間の' + Q + 'mLを、' + n + '回で同じに分けるよ', null, ['m', 'c']); },
+  F: () => { const [v, n] = pickOf(CALC.F), Q = v * n, S = [f8A(v, n)].concat(f8F(v, n));
+    return x9('xF', '1時間に送り出す血液は何L？', S, '1回の量と回数を見よう。1時間は60分', 'まず1分間の量、つぎに1時間ぶん、さいごにLになおす',
+      x => x === Q * 60 ? 'mLのままだよ。1Lは1000mL' : x === Q ? 'それは1分間の量。1時間は60分だよ' : 'まず、1分間に送り出す量を考えよう',
+      [['1回に' + v + 'mL', 'h'], ['1分間に' + n + '回', 'm'], ['1時間で？L', 'c']], ['h', 'm']); },
+  B: () => { const [v, n, BL] = pickOf(B8), Q = v * n, S = [f8A(v, n)].concat(f8B(v, n, BL));
+    return x9('xB', '体の血液を全部送り出すのに、何秒かかる？', S, '1回の量と回数、体の血液を見よう', 'まず1分間の量、つぎに1秒間の量を考える',
+      x => x > 60 ? '1分間に送る量のほうが多いよ。1分より短いはず' : x === Q / 60 ? 'それは1秒間の量。体の血液は、その何こ分？' : 'まず、1秒間に送り出す量を考えよう',
+      [['1回に' + v + 'mL', 'h'], ['1分間に' + n + '回', 'm'], ['体の血液' + BL + 'L', 'c']], ['h', 'm', 'c']); }
+};
 
 /* ---------- a round ---------- */
 const stopRound = () => {
@@ -19372,7 +19501,7 @@ const newLapState = () => {
 const good = () => {
   R.combo++; R.maxC = Math.max(R.maxC, R.combo); setBpm();
   sfx('ok', R.combo);
-  if (R.combo > 0 && R.combo % 5 === 0) popTxt(COMBO_WORD[R.combo] || R.combo + 'コンボ！', 150, figNow() === 'calc' ? 100 : figNow() === 'heart' ? 300 : 200, COL.hl, true);   // the number is in the pill above the picture
+  if (R.combo > 0 && R.combo % 5 === 0) { const fn = figNow(), p = fn === 'trip' ? POP10 : [150, fn === 'calc' ? 100 : fn === 'heart' ? 300 : 200, 0]; popTxt(COMBO_WORD[R.combo] || R.combo + 'コンボ！', p[0], p[1], COL.hl, true, 0, p[2]); }   // the number is in the pill above the picture
   if (R.combo === FUN.fever && !R.fever) { R.fever = true; sfx('fever'); }   // no confetti while playing: it would cover the names
 };
 const comboEnd = () => { R.combo = 0; setBpm(); R.fever = false; };   // the gold edge goes
@@ -52266,16 +52395,18 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
 <script id="imozuruJs">
 (() => {
 'use strict';
-/* ---------- いもづる交換所（いもずる算・置きかえ・第1便・2026-12-13）：お客さんのたのみで、しなものを「つるの札」どおりにかえて、1しゅるいにそろえるゲーム ----------
-   印：imozuru-1（二度当てを見分ける）。段階1〜4（2つ→3つ）。数を入れる段には本体の計算スペース（window.NekoMemo）を付ける。
-   自分の全画面の層（ids・classes・keyframes は "imozuru" で始まる）。記録は tangocho-imozuru-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
+/* ---------- いもづる交換所（いもずる算・置きかえ・第2便・2026-12-14）：お客さんのたのみで、しなものを「つるの札」どおりにかえて、1しゅるいにそろえるゲーム ----------
+   印：imozuru-2（二度当てを見分ける）。段階1〜8（2つ→3つ→図と表→逆の札→文章→力だめし）。数を入れる段には本体の計算スペース（window.NekoMemo）を付ける。
+   式は画面に出さない（ヒントでも、まちがえたあとでも。使う札が光るだけ）。最後の答えは、てんびん（交換台）でたしかめる。
+   自分の全画面の層（ids・classes・keyframes は "imozuru" で始まる）。記録は tangocho-imozuru-v1 だけ（第1便の記録をそのまま読む）。入口は「あそぶ」（window.NekoPlay）。
    ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。外への通信はしない。猫の写真はここに埋めこんだもの。 */
 /*IZ-START*/
 const IZ = (() => {
 /* ---------- いもづる交換所：中身（画面にはさわらない。試験は node でこのまま読む） ----------
    つる（置きかえ）の札：「大きいもの1こ＝小さいもの m こ」（同じねだん・同じ重さ）。数はすべて整数。
    式は子どもが札で組み立てる（共通部品の第5版「式を組み立てる段」と同じ決まり：札は小さい順・まぎらわしい札を1〜2枚・
-   たし算どうし・かけ算どうしの入れかえは同じ式・まちがいの一言で式そのものは言わない・式を見せるのは4つめのヒントだけ）。
+   たし算どうし・かけ算どうしの入れかえは同じ式・まちがいの一言で式そのものは言わない）。
+   式は画面に出さない（ご家庭の決まり 12/13）：ヒントの4つめも、使う数の札と記号の札が光るだけ（ならべ方は子どもが考える）。
    問題はすべてこのゲームのために作ったもの（入試の形だけまねた類題）。 */
 const PLUS = '＋', MINUS = '－', TIMES = '×', DIV = '÷', EQ = '＝';
 const SHOW = { '+': PLUS, '-': MINUS, '*': TIMES, '/': DIV };
@@ -52339,7 +52470,8 @@ const judge = (S, t) => {
   return { ok: false, count: true, msg: miss.op || ('記号をもう一度考えよう。' + S.mean) };
 };
 const opHint = S => { const o = tok(S.ans).find((x, i) => i % 2); return OPNAME[o] + 'を使うよ。'; };
-const ansHint = S => '式は「' + show(tok(S.ans)) + '」だよ。札で作ってみよう。';
+// 4つめのヒント：使う数の札と記号の札（式の形は見せない。光らせるだけ）
+const litOf = S => ({ nums: tok(S.ans).filter((x, i) => !(i % 2)), ops: tok(S.ans).filter((x, i) => i % 2) });
 
 /* ---------- しなもの（大・中・小の3つで1組。ねだん・重さの大きさの順） ---------- */
 const SETS = [
@@ -52357,9 +52489,14 @@ const STAGES = [
   { id: '1', name: 'こうかんしてみよう', sub: '1こが、何こ分？さわってかえよう' },
   { id: '2', name: '2つを1つにそろえる', sub: 'まざっているのを、そろえて数える' },
   { id: '3', name: 'つるをたどる', sub: '3つ目が出てきた！つるでつなごう' },
-  { id: '4', name: '3つを1つにそろえる', sub: 'どれにそろえる？ぜんぶでいくら？' }
+  { id: '4', name: '3つを1つにそろえる', sub: 'どれにそろえる？ぜんぶでいくら？' },
+  { id: '5', name: '図と表にまとめる', sub: 'ばらばらの札を、図にならべてたどろう' },
+  { id: '6', name: '向きが逆の札', sub: '「○こで△1こ」も、同じつながり' },
+  { id: '7', name: '文章から図にする', sub: '文章を読んで、自分で図にしよう' },
+  { id: '8', name: '力だめし', sub: '入試の形。文章と数字だけで解こう' }
 ];
 
+const rX = r => r.x || 1, rY = r => r.y != null ? r.y : r.m;   // 札「a の x こ＝b の y こ」（1このときは m）
 const pickOf = (rnd, a) => a[Math.floor(rnd() * a.length) % a.length];
 const S_ = String;
 // まぎらわしい札：候補 [[数, その札を使ったときの一言], …] から、使う札とかぶらない最初の1まい（どれもかぶるときは「1」。どの式でも使わない数）
@@ -52629,7 +52766,411 @@ T['4-4'] = (rnd, K) => {
   return form4('4-4', r1, r2, pickOf(rnd, [1, 2]), b, c, pickOf(rnd, [20, 30, 50]), 'g', true)(rnd, K);
 };
 
-const PLAN = { '1': ['1-1', '1-2', '1-3', '1-4'], '2': ['2-1', '2-2', '2-3', '2-4'], '3': ['3-1', '3-2', '3-3', '3-4', '3-5'], '4': ['4-1', '4-2', '4-3', '4-4'] };
+/* ---------- 段階5〜8（第2便）：図・表にまとめる・向きが逆の札・文章から図に・力だめし ----------
+   札は { a, b, m }（a の1こ＝b の m こ）か { a, b, x, y }（a の x こ＝b の y こ）。rev は言い方が逆（「b の y こで、a の x こ」）。
+   見せ方（view を配列にする）：text（もんだい文）・chain（つながりの図：上から下へ、ねだんが高い順の箱と矢印）・table（表）。
+   order（しなものを、ねだんが高い順に図・表へならべる）・flip（逆の札をさわって、くるっと回す）の手順を足す。
+   after：box（図の箱に数）・cell（表のます）・arrow（矢印に札の数を出す）・unit（札を「1こ分」の形にする）。
+   scale：最後の答えを入れると、てんびん（交換台）に入れた数だけのる。{ L: [[しなもの, 数]…], R: [[しなもの, 数か '?']…] }（'u' はお金・重さ）。
+   Q：問題の意味（試験で、文に出した数だけから解き直す）。 */
+const RU = (a, b, x, y, rev) => Object.assign(x === 1 ? { a, b, m: y } : { a, b, x, y }, rev ? { rev: true } : {});
+const shuf = (rnd, a) => { const o = a.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)) % (i + 1); const t = o[i]; o[i] = o[j]; o[j] = t; } return o; };
+const HI = sm => sm === '重さ' ? '重い' : '高い';
+// 文：form 0「A x こと、B y こは、同じねだん」・1「B y こで、A x こと同じねだん」（逆の言い方）・2「A x このねだんは、B y こ分」
+const sent = (K, r, form, sm) => {
+  const x = rX(r), y = rY(r), A = nm(K, r.a), B = nm(K, r.b);
+  if (sm === '重さ') {
+    if (form === 1) return B + y + 'この重さと、' + A + x + 'この重さは同じです。';
+    if (form === 2) return A + x + 'この重さは、' + B + y + 'こ分の重さです。';
+    return A + x + 'こと、' + B + y + 'こは、同じ重さです。';
+  }
+  if (form === 1) return B + y + 'こで、' + A + x + 'こと同じねだんです。';
+  if (form === 2) return A + x + 'このねだんは、' + B + y + 'こ分です。';
+  return A + x + 'こと、' + B + y + 'こは、同じねだんです。';
+};
+// しなものを、ねだん（重さ）が高い順にならべる手順
+const ORD = (sm, look, where, fromText) => ({ t: 'order', where: where || '図',
+  q: (sm === '重さ' ? '重い順に' : 'ねだんが高い順に') + '、' + (where === '表' ? '表の見出しを左から' : '上から図に') + 'ならべよう',
+  goal: where === '表' ? '表の見出しをつくる' : '図をつくる', word: 'ならべる', look,
+  see: fromText ? '文章の、同じ' + sm + 'になる文を見よう。' : '札を見て、同じ' + sm + 'になる2つをくらべよう。',
+  mean: '同じ' + sm + 'になるとき、数が少ない方が' + HI(sm) + 'よ。' + HI(sm) + 'ものから、つながる順にならべよう。' });
+const MISSUP = '小さいものを大きいものにかえると、数はへるはずだね。';
+const MISS1 = '1こ分にすると、数はへるはずだね。';
+const MISSG = '組にまとめると、数はへるはずだね。';
+// 4つで1組（段階8の4品）。組の番号は記録のキーで使うので、ならびを変えない（ふやすときは後ろに足す）
+const SETS4 = [
+  [{ e: '🍉', n: 'すいか' }, { e: '🍍', n: 'パイナップル' }, { e: '🍎', n: 'りんご' }, { e: '🍓', n: 'いちご' }],
+  [{ e: '🎃', n: 'かぼちゃ' }, { e: '🍠', n: 'さつまいも' }, { e: '🥕', n: 'にんじん' }, { e: '🌰', n: 'くり' }],
+  [{ e: '🍈', n: 'メロン' }, { e: '🍑', n: 'もも' }, { e: '🍊', n: 'みかん' }, { e: '🍒', n: 'さくらんぼ' }],
+  [{ e: '🍍', n: 'パイナップル' }, { e: '🍠', n: 'さつまいも' }, { e: '🥔', n: 'じゃがいも' }, { e: '🥜', n: 'ピーナッツ' }]
+];
+
+// 段階5：図と表にまとめる（札はばらばらのならびで出る）
+T['5-1'] = (rnd, K) => {
+  const r1 = 2, r2 = 3, u = r1 * r2;
+  return { tid: '5-1', together: true, req: nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', rules: R3(r1, r2), chipOrder: [1, 0], same: 'ねだん',
+    view: ['chain'], order: true, box: { 0: 1 }, chain: [0, 1, 2], P: { r1, r2 }, Q: { t: 'conv', from: 0, n: 1, to: 2 },
+    steps: [
+      ORD('ねだん', ['r0', 'r1']),
+      { t: 'num', q: nm(K, 0) + '1こは、' + nm(K, 1) + '何こ分？', pre: nm(K, 1), unit: 'こ', ans: r1,
+        see: '図の、上の矢印を見よう。', look: ['a0'], mean: nm(K, 0) + '1こと同じねだんの' + nm(K, 1) + 'の数だよ。', after: { box: [1, r1] } },
+      { t: 'build', q: nm(K, 1) + r1 + 'こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: u,
+        S: FK([r1, r2], [], { use: [S_(r1), S_(r2)], ans: r1 + '×' + r2, see: nm(K, 1) + 'の数と、下の矢印を見よう。', look: ['b1', 'a1'],
+          mean: nm(K, 1) + '1こが、' + nm(K, 2) + '何こ分か。それが' + nm(K, 1) + 'の数だけあるよ。' }),
+        after: { box: [2, u] } },
+      { t: 'num', q: 'では、' + nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', pre: nm(K, 2), unit: 'こ', ans: u,
+        see: '図のいちばん上と、いちばん下の箱を見よう。', look: ['b0', 'b2'], mean: '図でつながっているから、上の' + nm(K, 0) + 'と、下の' + nm(K, 2) + 'は同じねだんだよ。',
+        scale: { L: [[0, 1]], R: [[2, '?']] }, after: { line: [0, 1, u, '', 2] } }
+    ] };
+};
+T['5-2'] = (rnd, K) => {
+  const [r1, r2] = pickOf(rnd, [[2, 3], [3, 2], [2, 4], [3, 3], [4, 2]]), a = pickOf(rnd, [2, 3]), x = a * r1, y = x * r2;
+  return { tid: '5-2', req: nm(K, 0) + a + 'こは、' + nm(K, 2) + '何こ分？', rules: R3(r1, r2), chipOrder: [1, 0], same: 'ねだん',
+    view: ['chain'], order: true, box: { 0: a }, chain: [0, 1, 2], P: { r1, r2, a }, Q: { t: 'conv', from: 0, n: a, to: 2 },
+    steps: [
+      ORD('ねだん', ['r0', 'r1']),
+      { t: 'build', q: nm(K, 0) + a + 'こは、' + nm(K, 1) + '何こ？', unit: 'こ', pre: nm(K, 1), val: x,
+        S: FK([a, r1], [[r2, r2 + 'は、下の矢印の数だよ。いまは上の矢印を使おう。']],
+          { use: [S_(a), S_(r1)], ans: a + '×' + r1, see: nm(K, 0) + 'の数と、上の矢印を見よう。', look: ['b0', 'a0'],
+          mean: nm(K, 0) + '1こが、' + nm(K, 1) + '何こ分か。それが' + nm(K, 0) + 'の数だけあるよ。' }),
+        after: { box: [1, x], line: [0, a, x, ''] } },
+      { t: 'build', q: nm(K, 1) + x + 'こは、' + nm(K, 2) + '何こ？', unit: 'こ', pre: nm(K, 2), val: y,
+        S: FK([x, r2], [[r1, r1 + 'は、上の矢印の数だよ。いまは下の矢印を使おう。'], [a, a + 'は、' + nm(K, 0) + 'の数だよ。いまは' + nm(K, 1) + 'の数を使おう。']],
+          { use: [S_(x), S_(r2)], ans: x + '×' + r2, see: nm(K, 1) + 'の数と、下の矢印を見よう。', look: ['b1', 'a1'],
+          mean: nm(K, 1) + '1こが、' + nm(K, 2) + '何こ分か。それが' + nm(K, 1) + 'の数だけあるよ。' }),
+        scale: { L: [[0, a]], R: [[2, '?']] }, after: { box: [2, y], line: [0, a, y, '', 2] } }
+    ] };
+};
+T['5-3'] = (rnd, K) => {
+  const [r1, r2] = pickOf(rnd, [[2, 3], [3, 2], [2, 4], [3, 3]]), a = pickOf(rnd, [2, 3]), u = r1 * r2, x = a * r1, y = x * r2;
+  return { tid: '5-3', together: true, req: nm(K, 0) + a + 'こは、' + nm(K, 2) + '何こ分？', say0: '表にすると、同じねだんの組が横にならぶよ。', rules: R3(r1, r2), same: 'ねだん',
+    view: ['table'], table: { rows: [[1, r1, null], [a, null, null]] }, chain: [0, 1, 2], P: { r1, r2, a }, Q: { t: 'conv', from: 0, n: a, to: 2 },
+    steps: [
+      { t: 'build', q: '表の上の行：' + nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: u,
+        S: FK([r1, r2], [[a, a + 'は、下の行の' + nm(K, 0) + 'の数だよ。いまは上の行をうめよう。']],
+          { use: [S_(r1), S_(r2)], ans: r1 + '×' + r2, see: '上の行の' + nm(K, 1) + 'の数と、2まい目の札を見よう。', look: ['c01', 'r1'],
+          mean: nm(K, 1) + '1こが、' + nm(K, 2) + '何こ分か。それが' + nm(K, 1) + 'の数だけあるよ。' }),
+        after: { cell: [0, 2, u] } },
+      { t: 'build', q: '下の行：' + nm(K, 0) + a + 'こは、' + nm(K, 1) + '何こ？', unit: 'こ', pre: nm(K, 1), val: x,
+        S: FK([a, r1], [[u, u + 'は、' + nm(K, 2) + 'の数だよ。いまは' + nm(K, 1) + 'の列をうめよう。'], [r2, r2 + 'は、2まい目の札の数だよ。いまは' + nm(K, 1) + 'の列をうめよう。']],
+          { use: [S_(a), S_(r1)], ans: a + '×' + r1, see: '下の行の' + nm(K, 0) + 'の数と、上の行の' + nm(K, 1) + 'を見よう。', look: ['c10', 'c01'],
+          mean: nm(K, 0) + '1こが、' + nm(K, 1) + '何こ分か。それが' + nm(K, 0) + 'の数だけあるよ。' }),
+        after: { cell: [1, 1, x] } },
+      { t: 'build', q: '下の行：' + nm(K, 0) + a + 'こは、' + nm(K, 2) + '何こ？', unit: 'こ', pre: nm(K, 2), val: y,
+        S: FK([x, r2], [[u, u + 'は、上の行の' + nm(K, 2) + 'の数だよ。いまは下の行の' + nm(K, 1) + 'を使おう。'], [r1, r1 + 'は、1まい目の札の数だよ。いまは2まい目を使おう。']],
+          { use: [S_(x), S_(r2)], ans: x + '×' + r2, see: '下の行の' + nm(K, 1) + 'の数と、2まい目の札を見よう。', look: ['c11', 'r1'],
+          mean: '下の行の' + nm(K, 1) + 'を、' + nm(K, 2) + 'にかえよう。' + nm(K, 1) + '1こが、' + nm(K, 2) + '何こ分かな。' }),
+        scale: { L: [[0, a]], R: [[2, '?']] }, after: { cell: [1, 2, y], line: [0, a, y, '', 2] } }
+    ] };
+};
+T['5-4'] = (rnd, K) => {
+  const [r1, r2] = pickOf(rnd, [[2, 3], [3, 2], [2, 2], [2, 4]]), k = pickOf(rnd, [2, 3]), u = r1 * r2, c = k * u;
+  return { tid: '5-4', req: nm(K, 2) + c + 'こは、' + nm(K, 0) + '何こ分？', rules: R3(r1, r2), chipOrder: [1, 0], same: 'ねだん',
+    view: ['table'], order: true, table: { rows: [[1, null, null], [null, null, c]] }, chain: [0, 1, 2], P: { r1, r2, k }, Q: { t: 'conv', from: 2, n: c, to: 0 },
+    steps: [
+      ORD('ねだん', ['r0', 'r1'], '表'),
+      { t: 'num', q: '上の行：' + nm(K, 0) + '1こは、' + nm(K, 1) + '何こ？', pre: nm(K, 1), unit: 'こ', ans: r1,
+        see: nm(K, 0) + 'と' + nm(K, 1) + 'の札を見よう。', look: ['r0', 'c01'], mean: nm(K, 0) + '1こと同じねだんの' + nm(K, 1) + 'の数だよ。', after: { cell: [0, 1, r1] } },
+      { t: 'build', q: '上の行：' + nm(K, 0) + '1こは、' + nm(K, 2) + '何こ？', unit: 'こ', pre: nm(K, 2), val: u,
+        S: FK([r1, r2], [[c, c + 'は、下の行の' + nm(K, 2) + 'の数だよ。いまは上の行をうめよう。']],
+          { use: [S_(r1), S_(r2)], ans: r1 + '×' + r2, see: '上の行の' + nm(K, 1) + 'の数と、' + nm(K, 1) + 'と' + nm(K, 2) + 'の札を見よう。', look: ['c01', 'r1'],
+          mean: nm(K, 1) + '1こが、' + nm(K, 2) + '何こ分か。それが' + nm(K, 1) + 'の数だけあるよ。' }),
+        after: { cell: [0, 2, u] } },
+      { t: 'build', q: '下の行：' + nm(K, 2) + c + 'こは、' + nm(K, 0) + '何こ分？', unit: 'こ', pre: nm(K, 0), val: k,
+        S: FK([c, u], [[r2, r2 + 'は、札の数だよ。いまは表の上の行の' + nm(K, 2) + 'を使おう。'], [r1, r1 + 'は、札の数だよ。いまは表の上の行の' + nm(K, 2) + 'を使おう。']],
+          { use: [S_(c), S_(u)], ans: c + '÷' + u, see: '下の行の' + nm(K, 2) + 'と、上の行の' + nm(K, 2) + 'を見よう。', look: ['c12', 'c02'],
+          mean: nm(K, 0) + '1こ分が、' + nm(K, 2) + u + 'こ。' + nm(K, 2) + c + 'この中に、' + u + 'こが何組あるかな。', miss: { [c + '×' + u]: MISSUP } }),
+        scale: { L: [[2, c]], R: [[0, '?']] }, after: { cell: [1, 0, k] } }
+    ], afterAll: { cell: [1, 1, k * r1], lineRev: [2, c, k, 0] } };
+};
+
+// 段階6：向きが逆の札・1こでない札
+T['6-1'] = (rnd, K) => {
+  const r1 = 2, r2 = 3;
+  return { tid: '6-1', together: true, req: nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', rules: [RU(0, 1, 1, r1, true), RU(1, 2, 1, r2)], same: 'ねだん',
+    view: 'vine', vine: { from: 0, n: 1, path: [0, 1, 2] }, chain: [0, 1, 2], P: { r1, r2 }, Q: { t: 'conv', from: 0, n: 1, to: 2 },
+    steps: [
+      { t: 'flip', i: 0, q: '「で」の札をさわって、くるっと回そう', goal: '大きいものを先にする', word: 'さわる', look: ['r0'],
+        see: '「で」の札は、言い方が逆なだけだよ。', mean: '「' + nm(K, 1) + r1 + 'こで、' + nm(K, 0) + '1こ」は、' + nm(K, 0) + '1こと' + nm(K, 1) + r1 + 'こが同じということだよ。' },
+      { t: 'pull', rows: 2, q: 'つるの先を、下へ引っぱろう', goal: nm(K, 2) + 'まで出す', word: '下へ引っぱる' },
+      { t: 'num', q: nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', pre: nm(K, 2), unit: 'こ', ans: r1 * r2, cnt: true,
+        see: 'いちばん下の' + nm(K, 2) + 'を数えよう。', look: ['k2'], mean: 'つるでつながっているから、上の' + nm(K, 0) + '1こと、下の' + nm(K, 2) + 'ぜんぶは同じねだんだよ。',
+        scale: { L: [[0, 1]], R: [[2, '?']] }, after: { line: [0, 1, r1 * r2, '', 2] } }
+    ] };
+};
+T['6-2'] = (rnd, K) => {
+  const [r1, r2] = pickOf(rnd, [[2, 3], [3, 2], [2, 4], [3, 3]]), a = pickOf(rnd, [2, 3]), x = a * r1, y = x * r2;
+  return { tid: '6-2', req: nm(K, 0) + a + 'こは、' + nm(K, 2) + '何こ分？', say0: '「で」の札のまま、図にならべよう。', rules: [RU(0, 1, 1, r1, true), RU(1, 2, 1, r2, true)], chipOrder: [1, 0], same: 'ねだん',
+    view: ['chain'], order: true, box: { 0: a }, chain: [0, 1, 2], P: { r1, r2, a }, Q: { t: 'conv', from: 0, n: a, to: 2 },
+    steps: [
+      Object.assign(ORD('ねだん', ['r0', 'r1']), { see: '「で」の札は、言い方が逆。うしろの1この方が高いよ。' }),
+      { t: 'build', q: nm(K, 0) + a + 'こは、' + nm(K, 1) + '何こ？', unit: 'こ', pre: nm(K, 1), val: x,
+        S: FK([a, r1], [[r2, r2 + 'は、下の矢印の数だよ。いまは上の矢印を使おう。']],
+          { use: [S_(a), S_(r1)], ans: a + '×' + r1, see: nm(K, 0) + 'の数と、上の矢印を見よう。', look: ['b0', 'a0'],
+          mean: nm(K, 0) + '1こが、' + nm(K, 1) + '何こ分か。それが' + nm(K, 0) + 'の数だけあるよ。' }),
+        after: { box: [1, x], line: [0, a, x, ''] } },
+      { t: 'build', q: nm(K, 1) + x + 'こは、' + nm(K, 2) + '何こ？', unit: 'こ', pre: nm(K, 2), val: y,
+        S: FK([x, r2], [[r1, r1 + 'は、上の矢印の数だよ。いまは下の矢印を使おう。'], [a, a + 'は、' + nm(K, 0) + 'の数だよ。いまは' + nm(K, 1) + 'の数を使おう。']],
+          { use: [S_(x), S_(r2)], ans: x + '×' + r2, see: nm(K, 1) + 'の数と、下の矢印を見よう。', look: ['b1', 'a1'],
+          mean: nm(K, 1) + '1こが、' + nm(K, 2) + '何こ分か。それが' + nm(K, 1) + 'の数だけあるよ。' }),
+        scale: { L: [[0, a]], R: [[2, '?']] }, after: { box: [2, y], line: [0, a, y, '', 2] } }
+    ] };
+};
+T['6-3'] = (rnd, K) => {
+  const r1 = pickOf(rnd, [2, 3]), r2 = pickOf(rnd, [2, 3, 4]), u = pickOf(rnd, [2, 3]), w = u * r2, z = r1 * r2;
+  return { tid: '6-3', together: true, req: nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', say0: '下の札は、' + nm(K, 1) + 'が1こではないね。', rules: [RU(0, 1, 1, r1), RU(1, 2, u, w)], same: 'ねだん',
+    view: ['chain'], box: { 0: 1 }, chain: [0, 1, 2], P: { r1, r2, u }, Q: { t: 'conv', from: 0, n: 1, to: 2 },
+    steps: [
+      { t: 'build', q: 'まず、' + nm(K, 1) + '1こは、' + nm(K, 2) + '何こ？', unit: 'こ', pre: nm(K, 2), val: r2,
+        S: FK([w, u], [[r1, r1 + 'は、上の矢印の数だよ。いまは下の札を使おう。']],
+          { use: [S_(w), S_(u)], ans: w + '÷' + u, see: '下の矢印の札を見よう。', look: ['a1', 'r1'],
+          mean: nm(K, 1) + u + 'こで、' + nm(K, 2) + w + 'こ。' + nm(K, 1) + '1こ分にするには、' + nm(K, 2) + 'を' + u + 'つに分けよう。', miss: { [w + '×' + u]: MISS1 } }),
+        after: { unit: 1 } },
+      { t: 'build', q: nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: z,
+        S: FK([r1, r2], [[w, w + 'は、' + nm(K, 1) + u + 'こ分の数だよ。いまは1こ分にした札を使おう。'], [u, u + 'は、さっき1こ分にする前の数だよ。']],
+          { use: [S_(r1), S_(r2)], ans: r1 + '×' + r2, see: '上の矢印と、1こ分にした下の矢印を見よう。', look: ['a0', 'a1'],
+          mean: nm(K, 0) + '1こを' + nm(K, 1) + 'にして、その' + nm(K, 1) + 'を' + nm(K, 2) + 'にしよう。' }),
+        scale: { L: [[0, 1]], R: [[2, '?']] }, after: { box: [2, z], line: [0, 1, z, '', 2] } }
+    ] };
+};
+T['6-4'] = (rnd, K) => {
+  const r1 = pickOf(rnd, [2, 3]), r2 = pickOf(rnd, [2, 3, 4]), k = pickOf(rnd, [2, 3]), c = k * r1 * r2, b = c / r2;
+  return { tid: '6-4', req: nm(K, 2) + c + 'こは、' + nm(K, 0) + '何こ分？', rules: [RU(0, 1, 2, 2 * r1, true), RU(1, 2, 1, r2, true)], same: 'ねだん',
+    view: ['chain'], box: { 2: c }, chain: [0, 1, 2], P: { r1, r2, k }, Q: { t: 'conv', from: 2, n: c, to: 0 },
+    steps: [
+      { t: 'build', q: 'まず、' + nm(K, 0) + '1こは、' + nm(K, 1) + '何こ？', unit: 'こ', pre: nm(K, 1), val: r1,
+        S: FK([2 * r1, 2], [[r2, r2 + 'は、下の札の数だよ。いまは上の札を使おう。']],
+          { use: [S_(2 * r1), S_(2)], ans: (2 * r1) + '÷2', see: '上の矢印の札を見よう。', look: ['a0', 'r0'],
+          mean: nm(K, 1) + (2 * r1) + 'こで、' + nm(K, 0) + '2こ。' + nm(K, 0) + '1こ分は、その半分だよ。', miss: { [(2 * r1) + '×2']: MISS1 } }),
+        after: { unit: 0 } },
+      { t: 'build', q: nm(K, 2) + c + 'こは、' + nm(K, 1) + '何こ？', unit: 'こ', pre: nm(K, 1), val: b,
+        S: FK([c, r2], [[r1, r1 + 'は、上の矢印の数だよ。いまは下の矢印を使おう。']],
+          { use: [S_(c), S_(r2)], ans: c + '÷' + r2, see: nm(K, 2) + 'の数と、下の矢印を見よう。', look: ['b2', 'a1'],
+          mean: nm(K, 2) + r2 + 'こで、' + nm(K, 1) + '1こ。' + nm(K, 2) + c + 'この中に、' + r2 + 'こが何組あるかな。', miss: { [c + '×' + r2]: MISSUP } }),
+        after: { box: [1, b], lineRev: [2, c, b] } },
+      { t: 'build', q: nm(K, 1) + b + 'こは、' + nm(K, 0) + '何こ？', unit: 'こ', pre: nm(K, 0), val: k,
+        S: FK([b, r1], [[r2, r2 + 'は、下の矢印の数だよ。いまは上の矢印を使おう。'], [c, c + 'は、' + nm(K, 2) + 'の数だよ。いまは' + nm(K, 1) + 'の数を使おう。']],
+          { use: [S_(b), S_(r1)], ans: b + '÷' + r1, see: nm(K, 1) + 'の数と、上の矢印を見よう。', look: ['b1', 'a0'],
+          mean: nm(K, 1) + r1 + 'こで、' + nm(K, 0) + '1こ。' + nm(K, 1) + b + 'この中に、' + r1 + 'こが何組あるかな。', miss: { [b + '×' + r1]: MISSUP } }),
+        scale: { L: [[2, c]], R: [[0, '?']] }, after: { box: [0, k], lineRev: [1, b, k] } }
+    ], afterAll: { lineRev: [2, c, k, 0] } };
+};
+
+// 段階7：文章から図にする（札は文章の中だけ。図は子どもがならべる）
+const textOf = (rnd, K, rules, sm, extra, forms, keep) => {
+  // rules の文（forms[i] の言い方）と、extra（ねだん・重さの文）を、keep でなければまぜる。文の番号 sIdx[i]（札 i の文）・eIdx[j]（extra の文）
+  const items = rules.map((r, i) => ({ s: sent(K, r, forms[i], sm), r: i })).concat(extra.map((s, j) => ({ s, e: j })));
+  const order = keep ? items : shuf(rnd, items);
+  const sIdx = [], eIdx = [];
+  order.forEach((o, i) => { if (o.r != null) sIdx[o.r] = i; else eIdx[o.e] = i; });
+  return { text: order.map(o => o.s), sIdx, eIdx };
+};
+const sk = i => 's' + i;
+T['7-1'] = (rnd, K) => {
+  const r1 = pickOf(rnd, [2, 3]), r2 = pickOf(rnd, [2, 3, 4]), p = pickOf(rnd, [10, 20, 30, 40, 50]), u = r1 * r2, A = u * p;
+  const rules = R3(r1, r2), tx = textOf(rnd, K, rules, 'ねだん', [nm(K, 2) + '1こは' + p + '円です。'], [0, 0], true);
+  const s0 = sk(tx.sIdx[0]), s1 = sk(tx.sIdx[1]), sp = sk(tx.eIdx[0]);
+  return { tid: '7-1', together: true, req: 'この文章の問題、いっしょにといてにゃ。', rules, same: 'ねだん', unit: '円', price: { k: 2, p },
+    text: tx.text.concat([nm(K, 0) + '1こは何円ですか。']), view: ['text', 'chain'], order: true, arrows: 'fill', noChips: true, box: { 0: 1 },
+    chain: [0, 1, 2], P: { r1, r2, p }, Q: { t: 'mix', items: { 0: 1 }, to: 2, price: p },
+    steps: [
+      ORD('ねだん', [s0, s1], '図', true),
+      { t: 'num', q: '上の矢印：' + nm(K, 0) + '1こは、' + nm(K, 1) + '何こ分？', pre: nm(K, 1), unit: 'こ', ans: r1,
+        see: '文章の1つ目の文を見よう。', look: [s0, 'a0'], mean: '文に書いてある数を、図の矢印に入れよう。', after: { arrow: 0 } },
+      { t: 'num', q: '下の矢印：' + nm(K, 1) + '1こは、' + nm(K, 2) + '何こ分？', pre: nm(K, 2), unit: 'こ', ans: r2,
+        see: '文章の2つ目の文を見よう。', look: [s1, 'a1'], mean: '文に書いてある数を、図の矢印に入れよう。', after: { arrow: 1 } },
+      { t: 'build', q: nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: u,
+        S: FK([r1, r2], [[p, p + '円は、' + nm(K, 2) + '1このねだんだよ。いまは数をそろえよう。']],
+          { use: [S_(r1), S_(r2)], ans: r1 + '×' + r2, see: '図の矢印を2つとも見よう。', look: ['a0', 'a1'],
+          mean: nm(K, 0) + '1こを' + nm(K, 1) + 'にして、その' + nm(K, 1) + 'を' + nm(K, 2) + 'にしよう。' }),
+        after: { box: [2, u], line: [0, 1, u, '', 2] } },
+      { t: 'build', q: nm(K, 0) + '1こは何円？', unit: '円', pre: '', val: A,
+        S: FK([u, p], [[r1, r1 + 'は、矢印の数だよ。いまは' + nm(K, 2) + 'の数を使おう。'], [r2, r2 + 'は、矢印の数だよ。いまは' + nm(K, 2) + 'の数を使おう。']],
+          { use: [S_(u), S_(p)], ans: u + '×' + p, see: nm(K, 2) + 'の数と、1このねだんの文を見よう。', look: ['b2', sp],
+          mean: nm(K, 2) + '1このねだんが、何こ分あるかな。' }),
+        scale: { L: [[0, 1]], R: [['u', '?']] } }
+    ] };
+};
+T['7-2'] = (rnd, K) => {
+  const [r1, r2] = pickOf(rnd, [[2, 3], [3, 2], [2, 4], [3, 3]]), a = pickOf(rnd, [2, 3]), w = pickOf(rnd, [10, 20, 30, 50]), y = a * r1 * r2, A = y * w;
+  const rules = R3(r1, r2), tx = textOf(rnd, K, rules, '重さ', [nm(K, 2) + '1この重さは' + w + 'gです。'], [pickOf(rnd, [0, 2]), 2], false);
+  const s0 = sk(tx.sIdx[0]), s1 = sk(tx.sIdx[1]), sp = sk(tx.eIdx[0]);
+  return { tid: '7-2', req: '文章を読んで、図にしてといてにゃ。', rules, same: '重さ', unit: 'g', price: { k: 2, p: w },
+    text: tx.text.concat([nm(K, 0) + a + 'この重さは何gですか。']), view: ['text', 'chain'], order: true, arrows: 'fill', noChips: true, box: { 0: a },
+    chain: [0, 1, 2], P: { r1, r2, a, w }, Q: { t: 'mix', items: { 0: a }, to: 2, price: w },
+    steps: [
+      ORD('重さ', [s0, s1], '図', true),
+      { t: 'num', q: '上の矢印：' + nm(K, 0) + '1こは、' + nm(K, 1) + '何こ分？', pre: nm(K, 1), unit: 'こ', ans: r1,
+        see: nm(K, 0) + 'と' + nm(K, 1) + 'が出てくる文を見よう。', look: [s0, 'a0'], mean: '文に書いてある数を、図の矢印に入れよう。', after: { arrow: 0 } },
+      { t: 'num', q: '下の矢印：' + nm(K, 1) + '1こは、' + nm(K, 2) + '何こ分？', pre: nm(K, 2), unit: 'こ', ans: r2,
+        see: nm(K, 1) + 'と' + nm(K, 2) + 'が出てくる文を見よう。', look: [s1, 'a1'], mean: '文に書いてある数を、図の矢印に入れよう。', after: { arrow: 1 } },
+      { t: 'build', q: nm(K, 0) + a + 'こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: y,
+        S: FK([a, r1, r2], [[w, w + 'gは、' + nm(K, 2) + '1この重さだよ。いまは数をそろえよう。']],
+          { use: [S_(a), S_(r1), S_(r2)], ans: a + '×' + r1 + '×' + r2, see: nm(K, 0) + 'の数と、矢印を2つとも見よう。', look: ['b0', 'a0', 'a1'],
+          mean: nm(K, 0) + 'を' + nm(K, 1) + 'にして、その' + nm(K, 1) + 'を' + nm(K, 2) + 'にしよう。' }),
+        after: { box: [2, y], line: [0, a, y, '', 2] } },
+      { t: 'build', q: nm(K, 0) + a + 'この重さは何g？', unit: 'g', pre: '', val: A,
+        S: FK([y, w], [[a, a + 'は、' + nm(K, 0) + 'の数だよ。いまは' + nm(K, 2) + 'の数を使おう。'], [r2, r2 + 'は、矢印の数だよ。いまは' + nm(K, 2) + 'の数を使おう。']],
+          { use: [S_(y), S_(w)], ans: y + '×' + w, see: nm(K, 2) + 'の数と、1この重さの文を見よう。', look: ['b2', sp],
+          mean: nm(K, 2) + '1この重さが、何こ分あるかな。' }),
+        scale: { L: [[0, a]], R: [['u', '?']] } }
+    ] };
+};
+T['7-3'] = (rnd, K) => {
+  const [r1, r2] = pickOf(rnd, [[2, 3], [3, 2], [2, 2], [2, 4]]), a = pickOf(rnd, [1, 2]), b = pickOf(rnd, [2, 3]), c = pickOf(rnd, [1, 2, 3]), p = pickOf(rnd, [10, 20, 30]);
+  const x = a * r1 * r2, yb = b * r2, n = x + yb + c, A = n * p;
+  const rules = R3(r1, r2), tx = textOf(rnd, K, rules, 'ねだん', [nm(K, 2) + '1こは' + p + '円です。'], [pickOf(rnd, [0, 1]), pickOf(rnd, [0, 2])], false);
+  const sp = sk(tx.eIdx[0]), sb = sk(tx.text.length);
+  const useA = a === 1 ? [S_(r1), S_(r2)] : [S_(a), S_(r1), S_(r2)], ansA = a === 1 ? r1 + '×' + r2 : a + '×' + r1 + '×' + r2;
+  return { tid: '7-3', req: 'まとめて買ったら、代金はいくらにゃ？', rules, same: 'ねだん', unit: '円', price: { k: 2, p },
+    text: tx.text.concat([nm(K, 0) + a + 'こと、' + nm(K, 1) + b + 'こと、' + nm(K, 2) + c + 'こを買いました。', '代金は何円ですか。']), view: ['text', 'chain'], order: true, noChips: true,
+    chain: [0, 1, 2], P: { r1, r2, a, b, c, p }, Q: { t: 'mix', items: { 0: a, 1: b, 2: c }, to: 2, price: p },
+    steps: [
+      ORD('ねだん', [sk(tx.sIdx[0]), sk(tx.sIdx[1])], '図', true),
+      { t: 'build', q: nm(K, 0) + a + 'こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: x,
+        S: FK(useA, [[c, c + 'は、買った' + nm(K, 2) + 'の数だよ。いまは' + nm(K, 0) + 'をかえよう。'], [b, b + 'は、' + nm(K, 1) + 'の数だよ。いまは' + nm(K, 0) + 'をかえよう。']],
+          { use: useA, ans: ansA, see: '買った' + nm(K, 0) + 'の数と、図の矢印を見よう。', look: [sb, 'a0', 'a1'],
+          mean: nm(K, 0) + 'を' + nm(K, 1) + 'にして、その' + nm(K, 1) + 'を' + nm(K, 2) + 'にしよう。' }),
+        after: { line: [0, a, x, '', 2] } },
+      { t: 'build', q: nm(K, 1) + b + 'こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: yb,
+        S: FK([b, r2], [[r1, r1 + 'は、上の矢印の数だよ。いまは下の矢印を使おう。'], [c, c + 'は、買った' + nm(K, 2) + 'の数だよ。いまは' + nm(K, 1) + 'をかえよう。']],
+          { use: [S_(b), S_(r2)], ans: b + '×' + r2, see: '買った' + nm(K, 1) + 'の数と、下の矢印を見よう。', look: [sb, 'a1'],
+          mean: nm(K, 1) + '1こが、' + nm(K, 2) + '何こ分か。それが' + nm(K, 1) + 'の数だけあるよ。' }),
+        after: { line: [1, b, yb, '', 2] } },
+      { t: 'build', q: 'ぜんぶで、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: n,
+        S: FK([x, yb, c], [[r2, r2 + 'は、矢印の数だよ。いまは、かえてできた数をあわせよう。'], [b, b + 'は、' + nm(K, 1) + 'の数だよ。' + nm(K, 1) + 'は、もう' + nm(K, 2) + 'にかえたね。'], [p, p + 'は、ねだんだよ。いまは数をあわせよう。']],
+          { use: [S_(x), S_(yb), S_(c)], ans: x + '＋' + yb + '＋' + c, see: 'かえてできた数と、買った' + nm(K, 2) + 'の数を見よう。', look: ['l0', 'l1', sb],
+          mean: nm(K, 0) + 'から出た分・' + nm(K, 1) + 'から出た分・買った' + nm(K, 2) + 'を、ぜんぶあわせよう。' }),
+        after: { line: [-1, 0, n, 'ぜんぶで', 2] } },
+      { t: 'build', q: '代金は何円？', unit: '円', pre: '', val: A,
+        S: FK([n, p], [[x, x + 'こは、' + nm(K, 0) + 'から出た分だけだよ。ぜんぶの数を使おう。'], [c, c + 'こは、買った' + nm(K, 2) + 'だけだよ。ぜんぶの数を使おう。']],
+          { use: [S_(n), S_(p)], ans: n + '×' + p, see: 'ぜんぶの数と、1このねだんの文を見よう。', look: ['l2', sp],
+          mean: nm(K, 2) + '1このねだんが、何こ分あるかな。' }),
+        scale: { L: [[0, a], [1, b], [2, c]], R: [['u', '?']] } }
+    ] };
+};
+// 「x こ＝y こ」の札（1こでない）を「何組」でたどる数：n は x1 でわり切れ、n÷x1×y1 は x2 でわり切れる
+const groupNums = rnd => {
+  const [x1, y1] = pickOf(rnd, [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5]]), [x2, y2] = pickOf(rnd, [[2, 3], [3, 4], [4, 5], [2, 5], [3, 5]]);
+  const gs = []; for (let g = 2; g <= 8; g++) if ((g * y1) % x2 === 0 && g * y1 / x2 >= 2 && g * y1 / x2 * y2 <= 60) gs.push(g);
+  const g1 = gs.length ? pickOf(rnd, gs.slice(0, 2)) : x2, n = g1 * x1, m = g1 * y1, g2 = m / x2, A = g2 * y2;
+  return { x1, y1, x2, y2, g1, n, m, g2, A };
+};
+const groupSteps = (K, G, look0, look1) => [
+  { t: 'build', q: nm(K, 0) + G.n + 'こは、' + nm(K, 0) + G.x1 + 'こが何組？', unit: '組', pre: '', val: G.g1,
+    S: FK([G.n, G.x1], [[G.y1, G.y1 + 'は、' + nm(K, 1) + 'の数だよ。いまは' + nm(K, 0) + 'を組にしよう。']],
+      { use: [S_(G.n), S_(G.x1)], ans: G.n + '÷' + G.x1, see: nm(K, 0) + 'の数と、' + nm(K, 0) + 'と' + nm(K, 1) + 'の文を見よう。', look: ['b0', look0],
+      mean: nm(K, 0) + G.x1 + 'こを1組にすると、' + G.n + 'こは何組になるかな。', miss: { [G.n + '×' + G.x1]: MISSG } }) },
+  { t: 'build', q: nm(K, 0) + G.n + 'こは、' + nm(K, 1) + '何こ分？', unit: 'こ', pre: nm(K, 1), val: G.m,
+    S: FK([G.g1, G.y1], [[G.x1, G.x1 + 'は、1組の' + nm(K, 0) + 'の数だよ。いまは1組の' + nm(K, 1) + 'を使おう。']],
+      { use: [S_(G.g1), S_(G.y1)], ans: G.g1 + '×' + G.y1, see: '組の数と、1組の' + nm(K, 1) + 'の数を見よう。', look: [look0, 'a0'],
+      mean: '1組（' + nm(K, 0) + G.x1 + 'こ）が、' + nm(K, 1) + G.y1 + 'こ分。それが' + G.g1 + '組あるよ。' }),
+    after: { box: [1, G.m], line: [0, G.n, G.m, ''] } },
+  { t: 'build', q: nm(K, 1) + G.m + 'こは、' + nm(K, 1) + G.x2 + 'こが何組？', unit: '組', pre: '', val: G.g2,
+    S: FK([G.m, G.x2], [[G.y2, G.y2 + 'は、' + nm(K, 2) + 'の数だよ。いまは' + nm(K, 1) + 'を組にしよう。']],
+      { use: [S_(G.m), S_(G.x2)], ans: G.m + '÷' + G.x2, see: nm(K, 1) + 'の数と、' + nm(K, 1) + 'と' + nm(K, 2) + 'の文を見よう。', look: ['b1', look1],
+      mean: nm(K, 1) + G.x2 + 'こを1組にすると、' + G.m + 'こは何組になるかな。', miss: { [G.m + '×' + G.x2]: MISSG } }) },
+  { t: 'build', q: nm(K, 1) + G.m + 'こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: G.A,
+    S: FK([G.g2, G.y2], [[G.x2, G.x2 + 'は、1組の' + nm(K, 1) + 'の数だよ。いまは1組の' + nm(K, 2) + 'を使おう。']],
+      { use: [S_(G.g2), S_(G.y2)], ans: G.g2 + '×' + G.y2, see: '組の数と、1組の' + nm(K, 2) + 'の数を見よう。', look: [look1, 'a1'],
+      mean: '1組（' + nm(K, 1) + G.x2 + 'こ）が、' + nm(K, 2) + G.y2 + 'こ分。それが' + G.g2 + '組あるよ。' }),
+    scale: { L: [[0, G.n]], R: [[2, '?']] }, after: { box: [2, G.A], line: [0, G.n, G.A, '', 2] } }
+];
+T['7-4'] = (rnd, K) => {
+  const G = groupNums(rnd), rules = [RU(0, 1, G.x1, G.y1), RU(1, 2, G.x2, G.y2)], tx = textOf(rnd, K, rules, 'ねだん', [], [0, 0], true);
+  return { tid: '7-4', together: true, req: '1こではない札が2まい。いっしょにたどってにゃ。', say0: '「何組分」で考えよう。', rules, same: 'ねだん',
+    text: tx.text.concat([nm(K, 0) + G.n + 'こは、' + nm(K, 2) + '何こ分のねだんですか。']), view: ['text', 'chain'], order: true, noChips: true, box: { 0: G.n },
+    chain: [0, 1, 2], P: G, Q: { t: 'conv', from: 0, n: G.n, to: 2 },
+    steps: [ORD('ねだん', [sk(tx.sIdx[0]), sk(tx.sIdx[1])], '図', true)].concat(groupSteps(K, G, sk(tx.sIdx[0]), sk(tx.sIdx[1]))) };
+};
+
+// 段階8：力だめし（入試の形：文章と数字だけ。数のキーとメモで解く。💡は ①見る所 ②考え方 ③いっしょに（段階7の形に切りかわる。助けに数える））
+const EXAM = (sm, ans, pre, unit, look, scale) => ({ t: 'num', exam: true, q: '答えを入れよう', pre, unit, ans, look, scale,
+  see: '同じ' + sm + 'になる文を、ぜんぶ見よう。', mean: 'しなものを' + (sm === '重さ' ? '重い' : 'ねだんが高い') + '順にならべて、図にしよう。メモ（✏️）に書いてもいいよ。' });
+T['8-1'] = (rnd) => {
+  const si = Math.floor(rnd() * SETS4.length) % SETS4.length, K = SETS4[si];
+  const r1 = pickOf(rnd, [2, 3]), r2 = pickOf(rnd, [2, 3]), r3 = pickOf(rnd, [2, 3]), a = 2, x = a * r1, y = x * r2, A = y * r3;
+  const rules = [RU(0, 1, 1, r1), RU(1, 2, 1, r2), RU(2, 3, 1, r3)];
+  const tx = textOf(rnd, K, rules, 'ねだん', [], [pickOf(rnd, [0, 1, 2]), pickOf(rnd, [0, 1, 2]), pickOf(rnd, [0, 1, 2])], false);
+  const L = tx.sIdx.map(sk);
+  return { tid: '8-1', K, set: 'f' + si, req: '4しゅるいのこうかん。といてにゃ。', say0: 'メモ（✏️）に図をかいて解こう。こまったら💡。', handOn: 'memo', rules, same: 'ねだん', exam: true,
+    text: tx.text.concat([nm(K, 0) + a + 'こは、' + nm(K, 3) + '何こ分のねだんですか。']), view: ['text'], noChips: true, box: { 0: a },
+    chain: [0, 1, 2, 3], P: { r1, r2, r3, a }, Q: { t: 'conv', from: 0, n: a, to: 3 },
+    steps: [EXAM('ねだん', A, nm(K, 3), 'こ', L, { L: [[0, a]], R: [[3, '?']] })],
+    guide: [ORD('ねだん', L, '図', true),
+      { t: 'build', q: nm(K, 0) + a + 'こは、' + nm(K, 1) + '何こ？', unit: 'こ', pre: nm(K, 1), val: x,
+        S: FK([a, r1], [[r2, r2 + 'は、' + nm(K, 1) + 'と' + nm(K, 2) + 'の数だよ。いまは' + nm(K, 0) + 'と' + nm(K, 1) + 'の文を使おう。']],
+          { use: [S_(a), S_(r1)], ans: a + '×' + r1, see: nm(K, 0) + 'の数と、いちばん上の矢印を見よう。', look: ['b0', 'a0'], mean: nm(K, 0) + '1こが、' + nm(K, 1) + '何こ分か。それが' + nm(K, 0) + 'の数だけあるよ。' }),
+        after: { box: [1, x] } },
+      { t: 'build', q: nm(K, 1) + x + 'こは、' + nm(K, 2) + '何こ？', unit: 'こ', pre: nm(K, 2), val: y,
+        S: FK([x, r2], [[r3, r3 + 'は、' + nm(K, 2) + 'と' + nm(K, 3) + 'の数だよ。いまは2つ目の矢印を使おう。'], [r1, r1 + 'は、上の矢印の数だよ。いまは2つ目の矢印を使おう。']],
+          { use: [S_(x), S_(r2)], ans: x + '×' + r2, see: nm(K, 1) + 'の数と、2つ目の矢印を見よう。', look: ['b1', 'a1'], mean: nm(K, 1) + '1こが、' + nm(K, 2) + '何こ分か。それが' + nm(K, 1) + 'の数だけあるよ。' }),
+        after: { box: [2, y] } },
+      { t: 'build', q: nm(K, 2) + y + 'こは、' + nm(K, 3) + '何こ？', unit: 'こ', pre: nm(K, 3), val: A,
+        S: FK([y, r3], [[r2, r2 + 'は、2つ目の矢印の数だよ。いまはいちばん下の矢印を使おう。'], [a, a + 'は、' + nm(K, 0) + 'の数だよ。いまは' + nm(K, 2) + 'の数を使おう。']],
+          { use: [S_(y), S_(r3)], ans: y + '×' + r3, see: nm(K, 2) + 'の数と、いちばん下の矢印を見よう。', look: ['b2', 'a2'], mean: nm(K, 2) + '1こが、' + nm(K, 3) + '何こ分か。それが' + nm(K, 2) + 'の数だけあるよ。' }),
+        scale: { L: [[0, a]], R: [[3, '?']] }, after: { box: [3, A], line: [0, a, A, '', 3] } }] };
+};
+T['8-2'] = (rnd, K) => {
+  const [r1, r2] = pickOf(rnd, [[2, 3], [3, 2], [2, 4], [3, 3], [2, 2]]), a = pickOf(rnd, [1, 2]), b = pickOf(rnd, [2, 3, 4, 5]);
+  const x = a * r1 * r2, N = x + b * r2, rest = N - x;
+  const rules = R3(r1, r2), tx = textOf(rnd, K, rules, 'ねだん', [], [pickOf(rnd, [0, 1, 2]), pickOf(rnd, [0, 1, 2])], false);
+  const L = tx.sIdx.map(sk), sb = sk(tx.text.length);
+  const useA = a === 1 ? [S_(r1), S_(r2)] : [S_(a), S_(r1), S_(r2)], ansA = a === 1 ? r1 + '×' + r2 : a + '×' + r1 + '×' + r2;
+  return { tid: '8-2', req: 'りょうほう買ったら、いくつ分？といてにゃ。', rules, same: 'ねだん', exam: true,
+    text: tx.text.concat([nm(K, 0) + a + 'こと、' + nm(K, 1) + 'を何こか買うと、' + nm(K, 2) + N + 'こ分のねだんになりました。', nm(K, 1) + 'を何こ買いましたか。']),
+    view: ['text'], noChips: true, chain: [0, 1, 2], P: { r1, r2, a, b, N }, Q: { t: 'cond', known: { 0: a }, unk: 1, total: { 2: N } },
+    steps: [EXAM('ねだん', b, nm(K, 1), 'こ', L.concat([sb]), { L: [[2, N]], R: [[0, a], [1, '?']] })],
+    guide: [ORD('ねだん', L, '図', true),
+      { t: 'build', q: nm(K, 0) + a + 'こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: x,
+        S: FK(useA, [[N, N + 'は、ぜんぶの数だよ。いまは' + nm(K, 0) + 'をかえよう。']],
+          { use: useA, ans: ansA, see: nm(K, 0) + 'の数と、図の矢印を見よう。', look: [sb, 'a0', 'a1'], mean: nm(K, 0) + 'を' + nm(K, 1) + 'にして、その' + nm(K, 1) + 'を' + nm(K, 2) + 'にしよう。' }),
+        after: { line: [0, a, x, '', 2] } },
+      { t: 'build', q: 'のこりは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: rest,
+        S: FK([N, x], [[r2, r2 + 'は、矢印の数だよ。いまは、ぜんぶの数と' + nm(K, 0) + 'の分を使おう。']],
+          { use: [S_(N), S_(x)], ans: N + '－' + x, see: 'ぜんぶの数と、' + nm(K, 0) + 'の分を見よう。', look: [sb, 'l0'], mean: 'ぜんぶから、' + nm(K, 0) + 'の分をのぞくと、' + nm(K, 1) + 'の分がのこるよ。' }),
+        after: { line: [-1, 0, rest, 'のこり', 2] } },
+      { t: 'build', q: nm(K, 1) + 'は何こ？', unit: 'こ', pre: nm(K, 1), val: b,
+        S: FK([rest, r2], [[r1, r1 + 'は、上の矢印の数だよ。いまは下の矢印を使おう。'], [a, a + 'は、' + nm(K, 0) + 'の数だよ。いまは、のこりの数を使おう。']],
+          { use: [S_(rest), S_(r2)], ans: rest + '÷' + r2, see: 'のこりの数と、下の矢印を見よう。', look: ['l1', 'a1'],
+          mean: nm(K, 2) + r2 + 'こで、' + nm(K, 1) + '1こ。のこりの中に、' + r2 + 'こが何組あるかな。', miss: { [rest + '×' + r2]: MISSUP } }),
+        scale: { L: [[2, N]], R: [[0, a], [1, '?']] } }] };
+};
+T['8-3'] = (rnd, K) => {
+  const [r1, r2] = pickOf(rnd, [[2, 3], [3, 2], [2, 2], [3, 3], [2, 4]]), p = pickOf(rnd, [10, 20, 30]), k = pickOf(rnd, [2, 3, 4]), u = r1 * r2, q0 = u * p, Tt = k * q0;
+  const rules = R3(r1, r2), tx = textOf(rnd, K, rules, 'ねだん', [nm(K, 2) + '1こは' + p + '円です。'], [pickOf(rnd, [0, 1, 2]), pickOf(rnd, [0, 1, 2])], false);
+  const L = tx.sIdx.map(sk), sp = sk(tx.eIdx[0]), sq = sk(tx.text.length);
+  return { tid: '8-3', req: 'このお金で、いくつ買えるにゃ？', rules, same: 'ねだん', exam: true, unit: '円', price: { k: 2, p },
+    text: tx.text.concat([Tt + '円で、' + nm(K, 0) + 'は何こ買えますか。']), view: ['text'], noChips: true, box: { 0: 1 }, chain: [0, 1, 2], P: { r1, r2, p, k }, Q: { t: 'money', T: Tt, to: 0, price: { k: 2, p } },
+    steps: [EXAM('ねだん', k, nm(K, 0), 'こ', L.concat([sp]), { L: [['u', Tt]], R: [[0, '?']] })],
+    guide: [ORD('ねだん', L, '図', true),
+      { t: 'build', q: nm(K, 0) + '1こは、' + nm(K, 2) + '何こ分？', unit: 'こ', pre: nm(K, 2), val: u,
+        S: FK([r1, r2], [[p, p + '円は、' + nm(K, 2) + '1このねだんだよ。いまは数をそろえよう。']],
+          { use: [S_(r1), S_(r2)], ans: r1 + '×' + r2, see: '図の矢印を2つとも見よう。', look: ['a0', 'a1'], mean: nm(K, 0) + '1こを' + nm(K, 1) + 'にして、その' + nm(K, 1) + 'を' + nm(K, 2) + 'にしよう。' }),
+        after: { box: [2, u], line: [0, 1, u, '', 2] } },
+      { t: 'build', q: nm(K, 0) + '1こは何円？', unit: '円', pre: '', val: q0,
+        S: FK([u, p], [[k, k + 'は、ここでは使わない数だよ。'], [r1, r1 + 'は、矢印の数だよ。いまは' + nm(K, 2) + 'の数を使おう。']],
+          { use: [S_(u), S_(p)], ans: u + '×' + p, see: nm(K, 2) + 'の数と、1このねだんの文を見よう。', look: ['b2', sp], mean: nm(K, 2) + '1このねだんが、何こ分あるかな。' }),
+        after: { price0: [0, q0] } },
+      { t: 'build', q: Tt + '円で、' + nm(K, 0) + 'は何こ？', unit: 'こ', pre: nm(K, 0), val: k,
+        S: FK([Tt, q0], [[p, p + '円は、' + nm(K, 2) + '1このねだんだよ。いまは' + nm(K, 0) + '1このねだんを使おう。']],
+          { use: [S_(Tt), S_(q0)], ans: Tt + '÷' + q0, see: 'お金と、' + nm(K, 0) + '1このねだんを見よう。', look: [sq, 'l1'],
+          mean: nm(K, 0) + '1こが' + q0 + '円。' + Tt + '円の中に、' + q0 + '円が何回分あるかな。', miss: { [Tt + '×' + q0]: '買えるこの数は、お金より小さくなるはずだね。' } }),
+        scale: { L: [['u', Tt]], R: [[0, '?']] } }] };
+};
+T['8-4'] = (rnd, K) => {
+  const G = groupNums(rnd), rules = [RU(0, 1, G.x1, G.y1), RU(1, 2, G.x2, G.y2)];
+  const tx = textOf(rnd, K, rules, '重さ', [], [pickOf(rnd, [0, 1]), pickOf(rnd, [0, 1])], false);
+  const L = tx.sIdx.map(sk);
+  return { tid: '8-4', req: '1こではない札。重さで、といてにゃ。', rules, same: '重さ', exam: true,
+    text: tx.text.concat([nm(K, 0) + G.n + 'この重さは、' + nm(K, 2) + '何こ分ですか。']), view: ['text'], noChips: true, box: { 0: G.n },
+    chain: [0, 1, 2], P: G, Q: { t: 'conv', from: 0, n: G.n, to: 2 },
+    steps: [EXAM('重さ', G.A, nm(K, 2), 'こ', L, { L: [[0, G.n]], R: [[2, '?']] })],
+    guide: [ORD('重さ', L, '図', true)].concat(groupSteps(K, G, L[0], L[1])) };
+};
+
+const PLAN = { '1': ['1-1', '1-2', '1-3', '1-4'], '2': ['2-1', '2-2', '2-3', '2-4'], '3': ['3-1', '3-2', '3-3', '3-4', '3-5'], '4': ['4-1', '4-2', '4-3', '4-4'],
+  '5': ['5-1', '5-2', '5-3', '5-4'], '6': ['6-1', '6-2', '6-3', '6-4'], '7': ['7-1', '7-2', '7-3', '7-4'], '8': ['8-1', '8-2', '8-3', '8-4'] };
 // 段階の問題を作る。しなものの組は問題ごとにかえる（同じ段階の中で、となりあう問題は別の組）
 const makeStage = (id, rnd) => {
   rnd = rnd || Math.random;
@@ -52638,7 +53179,7 @@ const makeStage = (id, rnd) => {
     let si; do { si = Math.floor(rnd() * SETS.length) % SETS.length; } while (si === last && SETS.length > 1);
     last = si;
     const K = SETS[si], p = T[tid](rnd, K);
-    p.K = K; p.set = si;
+    if (!p.K) { p.K = K; p.set = si; }   // 4品の問題は、自分で SETS4 の組をえらぶ（set は 'f' つき）
     return p;
   });
 };
@@ -52651,20 +53192,21 @@ const rateOf = (rules, from, to) => {
   while (k !== to) {
     const r = step > 0 ? rules.find(x => x.a === k && x.b === k + 1) : rules.find(x => x.a === k - 1 && x.b === k);
     if (!r) return null;
-    if (step > 0) num *= r.m; else den *= r.m;
+    if (step > 0) { num *= rY(r); den *= rX(r); } else { num *= rX(r); den *= rY(r); }
     k += step;
   }
   return [num, den];
 };
 const convN = (rules, from, to, n) => { const q = rateOf(rules, from, to); if (!q) return null; const v = n * q[0] / q[1]; return Number.isInteger(v) ? v : null; };
 
-return { tok, wf, show, evalT, canon, same, judge, slotsOf, cardsOf, opHint, ansHint, SETS, ODD, STAGES, PLAN, T, makeStage, rateOf, convN, PLUS, MINUS, TIMES, DIV, EQ };
+return { tok, wf, show, evalT, canon, same, judge, slotsOf, cardsOf, opHint, litOf, rX, rY, SETS, SETS4, ODD, STAGES, PLAN, T, makeStage, rateOf, convN, PLUS, MINUS, TIMES, DIV, EQ };
 })();
 /*IZ-END*/
 
 /* ---------- いもづる交換所：画面（自分の全画面の層。ids・classes・keyframes は "imozuru" で始まる。記録は tangocho-imozuru-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
    ねこのお店の交換台。お客さん（写真の猫）のたのみで、しなものを「つるの札」どおりにかえる。さわるとポンとかわり、つるを引っぱると、つぎのしなものがずるずる出てくる。
-   式は見せない。式の段では、子どもが数の札と＋－×÷の札で式を組み、組めたら答えを入れる（共通部品の第5版の決まり）。
+   式は見せない（ヒントでも、まちがえたあとでも）。式の段では、子どもが数の札と＋－×÷の札で式を組み、組めたら答えを入れる。4つめのヒントは、使う札が光るだけ。
+   段階5〜8（第2便）：つながりの図・表・もんだい文。しなものを高い順にならべる・「で」の札を回す。最後の答えは、てんびん（交換台）にのせて、つりあえば交換成立。
    数を入れる段には本体の計算スペース（window.NekoMemo）を付ける（その問題のあいだだけ。保存しない。ヒントには数えない）。
    音はページの中で作り、アプリの消音に従う。外への通信はしない。ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。 */
 const SKEY = 'tangocho-imozuru-v1';
@@ -52799,13 +53341,23 @@ if (window.NekoMemo && typeof window.NekoMemo.attach === 'function') {
 
 /* ---------- 上の札（つるの札・ねだん・式の行） ---------- */
 const lkOn = key => !!R && (R.lk || []).includes(key);
+// 札の字：「a の x こ＝b の y こ」。rev（言い方が逆）は「b の y こで a の x こ」。1こ分にした札は x を1にする
+const ruleTxt = i => {
+  const r = R.p.rules[i]; let x = IZ.rX(r), y = IZ.rY(r);
+  if (R.unit[i]) { y = y / x; x = 1; }
+  return R.rev[i] ? em(r.b) + y + 'こで' + em(r.a) + x + 'こ' : em(r.a) + x + 'こ＝' + em(r.b) + '<b>' + y + '</b>こ';
+};
 const renderChips = () => {
   const el = $z('imozuruChips');
   if (!R) { el.innerHTML = ''; return; }
   const p = R.p, ch = [];
-  ch.push('<span class="imozuruChip imozuruSame">同じ' + esc(p.same) + '</span>');
-  p.rules.forEach((r, i) => ch.push('<span class="imozuruChip imozuruRule' + (lkOn('r' + i) ? ' imozuruLkOn' : '') + '" data-lk="r' + i + '">' + em(r.a) + '1こ＝' + em(r.b) + '<b>' + r.m + '</b>こ</span>'));
-  if (R.showP && p.price) ch.push('<span class="imozuruChip imozuruPr' + (lkOn('p') ? ' imozuruLkOn' : '') + '" data-lk="p">' + em(p.price.k) + '1こ<b>' + p.price.p + '</b>' + esc(p.unit) + '</span>');
+  if (!p.noChips) ch.push('<span class="imozuruChip imozuruSame">同じ' + esc(p.same) + '</span>');
+  if (!p.noChips) (p.chipOrder || p.rules.map((r, i) => i)).forEach(i => {
+    const fl = R.ph === 'flip' && R.S && R.S.i === i, cls = 'imozuruChip imozuruRule' + (R.rev[i] ? ' imozuruRev' : '') + (fl ? ' imozuruFlipOn' : '') + (lkOn('r' + i) ? ' imozuruLkOn' : '') + (R.flipNew === i ? ' imozuruNew' : '');
+    ch.push('<span class="' + cls + '" data-lk="r' + i + '">' + ruleTxt(i) + (fl ? '<i class="imozuruRv">🔄</i>' : '') + '</span>');
+  });
+  R.flipNew = -1;
+  if (!p.noChips && R.showP && p.price) ch.push('<span class="imozuruChip imozuruPr' + (lkOn('p') ? ' imozuruLkOn' : '') + '" data-lk="p">' + em(p.price.k) + '1こ<b>' + p.price.p + '</b>' + esc(p.unit) + '</span>');
   R.lines.forEach((t, i) => ch.push('<span class="imozuruChip imozuruLine' + (lkOn('l' + i) ? ' imozuruLkOn' : '') + (i === R.lines.length - 1 && R.lineNew ? ' imozuruNew' : '') + '" data-lk="l' + i + '">' + t + '</span>'));
   el.innerHTML = ch.join('');
   R.lineNew = false;
@@ -52900,7 +53452,7 @@ const drawVines = () => {
   svg.innerHTML = d ? '<path d="' + d + '" fill="none" stroke="#3f9a3a" stroke-width="3" stroke-linecap="round" opacity=".75"/>' : '';
 };
 function goalHtml() {
-  const on = !!(R && R.S && (R.ph === 'tap' || R.ph === 'pull') && R.S.goal);
+  const on = !!(R && R.S && (R.ph === 'tap' || R.ph === 'pull' || R.ph === 'order' || R.ph === 'flip') && R.S.goal);
   return on ? '<div class="imozuruGoal" id="imozuruGoal">🎯めあて：' + esc(R.S.goal) + '</div>' : '';
 }
 // 図の中で、要素が見えるところまで動かす（外の層は動かさない）
@@ -52911,7 +53463,54 @@ function showIn(el) {
   else if (b.top < fb.top + 4) fig.scrollTop -= fb.top - b.top + 8;
 }
 const renderGoal = () => {};
-const renderFig = () => { if (!R) { fig.innerHTML = ''; fig.className = 'imozuruFig'; return; } renderCu(); if (R.p.view === 'vine') renderVine(); else renderTray(); renderGoal(); };
+// もんだい文（文ごとに data-lk="s番号"）
+const textHtml = () => '<div class="imozuruTx" role="group" aria-label="もんだい文">' + (R.p.text || []).map((t, i) => '<p class="imozuruTs' + (lkOn('s' + i) ? ' imozuruLkOn' : '') + '" data-lk="s' + i + '">' + esc(t) + '</p>').join('') + '</div>';
+// つながりの図：上から、ねだんが高い順の箱。箱のあいだの矢印に札（1こ＝3こ の形。かけるかわるかは書かない）
+const chainHtml = () => {
+  const n = R.ord.length;
+  let h = '<div class="imozuruCh" role="group" aria-label="つながりの図">';
+  for (let j = 0; j < n; j++) {
+    const k = R.ord[j], next = R.ph === 'order' && R.ord.indexOf(null) === j;
+    h += '<div class="imozuruBx' + (k == null ? ' e' : '') + (next ? ' nx' : '') + (k != null && R.tgt === 'b' + k ? ' imozuruTg' : '') + (k != null && lkOn('b' + k) ? ' imozuruLkOn' : '') + (k != null && R.ordNew === j ? ' imozuruPop' : '') + '"' + (k != null ? ' data-lk="b' + k + '"' : ' data-slot="' + j + '"') + '>' +
+      (k == null ? '<span class="imozuruBq">' + (j + 1) + '</span>' : '<span class="imozuruBe">' + em(k) + '</span><span class="imozuruBn">' + esc(nm(k)) + '</span><span class="imozuruBv">' + (R.box[k] != null ? '<b>' + R.box[k] + '</b>こ' : '') + '</span>') + '</div>';
+    if (j < n - 1) {
+      const both = R.ord[j] != null && R.ord[j + 1] != null, show = both && (R.p.arrows !== 'fill' || R.arr[j]);
+      h += '<div class="imozuruAr' + (lkOn('a' + j) ? ' imozuruLkOn' : '') + (both && R.tgt === 'a' + j ? ' imozuruTg' : '') + '" data-lk="a' + j + '"><span class="imozuruArL">' + (show ? ruleTxt(j) : both ? '？' : '') + '</span></div>';
+    }
+  }
+  R.ordNew = -1;
+  return h + '</div>';
+};
+// 表：見出しは、ねだんが高い順のしなもの。ますは data-lk="c行しなもの"
+const tableHtml = () => {
+  const n = R.ord.length;
+  let h = '<table class="imozuruTb" aria-label="表"><tr>';
+  for (let j = 0; j < n; j++) { const k = R.ord[j]; h += '<th class="' + (k == null ? 'e' : '') + (k != null && R.ordNew === j ? ' imozuruPop' : '') + '"' + (k == null ? ' data-slot="' + j + '"' : '') + '>' + (k == null ? (j + 1) : em(k) + '<small>' + esc(nm(k)) + '</small>') + '</th>'; }
+  h += '</tr>';
+  R.cell.forEach((row, ri) => {
+    h += '<tr>';
+    for (let j = 0; j < n; j++) {
+      const k = R.ord[j], v = k == null ? null : row[k], key = 'c' + ri + k;
+      h += '<td class="' + (k != null && v == null ? 'q' : '') + (k != null && R.tgt === key ? ' imozuruTg' : '') + (k != null && lkOn(key) ? ' imozuruLkOn' : '') + (R.cellNew === ri + '-' + k ? ' imozuruPop' : '') + '"' + (k != null ? ' data-lk="' + key + '"' : '') + '>' + (k == null ? '' : v == null ? '？' : '<b>' + v + '</b>こ') + '</td>';
+    }
+    h += '</tr>';
+  });
+  R.cellNew = '';
+  return h + '</table>';
+};
+const renderMulti = () => {
+  fig.className = 'imozuruFig imozuruMulti';
+  stage.classList.toggle('imozuruHasTx', R.views.includes('text'));
+  fig.innerHTML = goalHtml() + '<div class="imozuruBody">' + R.views.map(v => v === 'text' ? textHtml() : v === 'chain' ? chainHtml() : v === 'table' ? tableHtml() : '').join('') + '</div>';
+  focusFig();
+};
+// 光っている所・つぎにならべる所・答えを入れる所が見えるように、図の中だけを動かす（手もとの高さがかわったあとにも呼ぶ）
+const focusFig = () => {
+  if (!R || !Array.isArray(R.views)) return;
+  const t = fig.querySelector('.imozuruLkOn') || fig.querySelector('.nx') || fig.querySelector('th.e') || fig.querySelector('.imozuruTg');
+  if (t) showIn(t);
+};
+const renderFig = () => { if (!R || !Array.isArray(R.views)) stage.classList.remove('imozuruHasTx'); if (!R) { fig.innerHTML = ''; fig.className = 'imozuruFig'; return; } renderCu(); if (Array.isArray(R.views)) renderMulti(); else if (R.p.view === 'vine') renderVine(); else renderTray(); renderGoal(); };
 
 /* ---------- お祝い・おもしろい失敗（交換台の図の上に出す。動きを減らす設定では、動かさずに字だけ） ---------- */
 const fxAdd = (cls, html, ms) => {
@@ -52939,6 +53538,25 @@ const oddPop = () => {
   fxAdd('imozuruOdd', '<span>' + o[0] + '</span>' + esc(o[1]) + 'が出てきた！', 1300);
 };
 
+/* ---------- てんびん（交換台）：最後の答えの数だけ、しなもの・お金・重さをのせる ---------- */
+let lastScale = null;
+const valOf = k => {
+  const p = R.p; if (k === 'u') return 1;
+  const to = p.price ? p.price.k : p.rules.length, q = IZ.rateOf(p.rules, k, to);
+  return q[0] / q[1] * (p.price ? p.price.p : 1);
+};
+const scTok = t => t[0] === 'u' ? '<span class="imozuruScW">' + t[1] + esc(R.p.unit || '') + '</span>' : '<span class="imozuruScI">' + em(t[0]) + '<b>' + t[1] + '</b>こ</span>';
+const showScale = (sc, v) => {
+  const side = a => a.map(t => [t[0], t[1] === '?' ? v : t[1]]);
+  const L = side(sc.L), Rr = side(sc.R), sum = a => a.reduce((s, t) => s + valOf(t[0]) * t[1], 0);
+  const lv = sum(L), rv = sum(Rr), c = Math.abs(lv - rv) < 1e-9 ? 0 : rv > lv ? 1 : -1, ex = !!R.p.exam;
+  lastScale = { c, lv, rv, v };
+  const cls = c === 0 ? 'eq' : ex ? 'wob' : c > 0 ? 'tR' : 'tL';
+  const msg = c === 0 ? 'つりあった！交換成立！' : ex ? 'つりあわない…' : c > 0 ? '右がおもい！' : '左がおもい！';
+  fxAdd('imozuruSc ' + cls, '<div class="imozuruScB"><div class="imozuruScP">' + L.map(scTok).join('') + '</div><div class="imozuruScP">' + Rr.map(scTok).join('') + '</div></div><div class="imozuruScF"></div><p>' + esc(msg) + '</p>', 1700);
+  return c;
+};
+
 /* ---------- 手もと（下のボタン） ---------- */
 const btn = (label, act, cls, extra) => '<button type="button" class="imozuruK' + (cls ? ' ' + cls : '') + '" data-a="' + act + '"' + (extra || '') + '>' + label + '</button>';
 const renderDock = () => {
@@ -52946,8 +53564,13 @@ const renderDock = () => {
   const ph = R.ph;
   let h = '';
   if (ph === 'build') {
-    h = '<div class="imozuruDr">' + R.cards.map((c, i) => btn(c, 'c' + i, 'num' + (R.used.includes(i) ? ' used' : ''), ' aria-label="数の札' + c + '"')).join('') + btn('⌫', 'del', 'sm', ' aria-label="1つけす"') + '</div>' +
-      '<div class="imozuruDr">' + ['+', '-', '*', '/'].map(o => btn(OPS[o], 'o' + o, 'op')).join('') + btn('式ができた', 'built', 'go') + '</div>';
+    const L = R.lit;   // 4つめのヒント：使う札だけ光らせる（ならべ方は見せない）
+    h = '<div class="imozuruDr">' + R.cards.map((c, i) => btn(c, 'c' + i, 'num' + (R.used.includes(i) ? ' used' : '') + (L && L.cards.includes(i) ? ' imozuruLkOn' : ''), ' aria-label="数の札' + c + '"')).join('') + btn('⌫', 'del', 'sm', ' aria-label="1つけす"') + '</div>' +
+      '<div class="imozuruDr">' + ['+', '-', '*', '/'].map(o => btn(OPS[o], 'o' + o, 'op' + (L && L.ops.includes(o) ? ' imozuruLkOn' : ''))).join('') + btn('式ができた', 'built', 'go') + '</div>';
+  } else if (ph === 'order') {
+    h = '<div class="imozuruDr imozuruDrW imozuruPool">' + R.pool.map(k => { const u = R.ord.includes(k); return btn(em(k) + '<span>' + esc(nm(k)) + '</span>', 'g' + k, 'sm' + (u ? ' used' : ''), (u ? ' disabled' : '') + ' aria-label="' + esc(nm(k)) + 'をならべる"'); }).join('') + '</div>';
+  } else if (ph === 'flip') {
+    h = '<div class="imozuruDr">' + btn('<span class="imozuruFlR">' + ruleTxt(R.S.i) + '</span><span class="imozuruFlA">🔄くるっと回す</span>', 'flip', 'go imozuruFlipK', ' aria-label="札をくるっと回す"') + '</div>';
   } else if (ph === 'num' || ph === 'calc') {
     h = '<div class="imozuruDr">' + [1, 2, 3, 4, 5].map(d => btn(d, 'n' + d)).join('') + btn('⌫', 'nd', 'sm', ' aria-label="1つけす"') + '</div>' +
       '<div class="imozuruDr">' + [6, 7, 8, 9, 0].map(d => btn(d, 'n' + d)).join('') + btn(R.S && R.S.predict ? '予想した' : 'こたえる', 'ans', 'go') + '</div>';
@@ -52979,17 +53602,17 @@ const renderAsk = () => {
   }
   exEl.innerHTML = ex;
   $z('imozuruAsk').classList.toggle('imozuruAskS', !ex);
-  const ht = $z('imozuruHt'); ht.hidden = !(ph === 'build' || ph === 'num' || ph === 'calc' || ph === 'pick' || ph === 'tap' || ph === 'pull');
+  const ht = $z('imozuruHt'); ht.hidden = !(ph === 'build' || ph === 'num' || ph === 'calc' || ph === 'pick' || ph === 'tap' || ph === 'pull' || ph === 'order' || ph === 'flip');
   syncMemo();
 };
-const renderAll = () => { renderStat(); renderChips(); renderFig(); renderAsk(); renderDock(); placeHand(); };
+const renderAll = () => { renderStat(); renderChips(); renderFig(); renderAsk(); renderDock(); focusFig(); placeHand(); };
 
 /* ---------- 指のお手本（いっしょに解く問題の、さいしょの操作だけ。保存しない） ---------- */
 let handAt = null;   // data-a の値。'pull' は、つるの先
 const placeHand = () => {
   const hd = $z('imozuruHand');
   if (!handAt || !R) { hd.hidden = true; return; }
-  const t = root.querySelector('[data-a="' + handAt + '"]');
+  const t = handAt === 'memo' ? (memoB.hidden ? null : memoB) : root.querySelector('[data-a="' + handAt + '"]');
   if (!t) { hd.hidden = true; return; }
   showIn(t);
   const a = t.getBoundingClientRect(), b = $z('imozuruIn').getBoundingClientRect();
@@ -53000,7 +53623,9 @@ const firstTarget = () => {
   if (!R || !R.S) return null;
   if (R.ph === 'tap') { const x = R.items.find(canTap); return x ? 't' + x.id : null; }
   if (R.ph === 'pull') return 'pull';
-  if (R.ph === 'build') { const t = IZ.tok(R.S.S.ans)[0]; const i = R.cards.indexOf(t); return i >= 0 ? 'c' + i : null; }
+  if (R.ph === 'order') { const j = R.ord.indexOf(null); return j >= 0 ? 'g' + j : null; }
+  if (R.ph === 'flip') return 'flip';
+  // 式の札は指さない（どの数から使うかも、式の一部になるので見せない）
   return null;
 };
 
@@ -53017,8 +53642,12 @@ const startProb = () => {
   const p = PL.probs[PL.pi];
   R = { p, si: -1, S: null, ph: '', q: '', lines: [], lineNew: false, wrong: 0, help: 0, tried: {}, lk: [], typed: '', showP: false, done: false,
     cat: CATK[(PL.pi + SIDS.indexOf(PL.id)) % CATK.length], pred: null, predOk: false, items: [], vine: null };
+  const N = p.rules.length + 1;
+  R.ord = p.order ? Array(N).fill(null) : Array.from({ length: N }, (x, i) => i);
+  R.box = Object.assign({}, p.box || {}); R.cell = p.table ? p.table.rows.map(r => r.slice()) : null; R.arr = {}; R.unit = {}; R.rev = p.rules.map(r => !!r.rev);
+  R.views = Array.isArray(p.view) ? p.view.slice() : null; R.lit = null; R.pool = []; R.ordNew = -1; R.cellNew = ''; R.flipNew = -1; lastScale = null;
   if (p.view === 'tray') Object.keys(p.tray).map(Number).sort().forEach(k => { for (let i = 0; i < p.tray[k]; i++) R.items.push({ id: ++iid, k }); });
-  else {
+  else if (p.view === 'vine') {
     const v = p.vine;
     R.vine = { rows: v.path.map(k => ({ k, n: IZ.convN(p.rules, v.from, k, v.n) })), shown: 1, hide: !!v.hide, fwd: v.path[1] > v.path[0], newRow: -1 };
   }
@@ -53030,14 +53659,20 @@ const nextStep = () => {
   R.si++;
   const S = R.p.steps[R.si] || null;
   if (S && S.ifMissed != null && R.predOk) { nextStep(); return; }   // 予想が当たっていたら、数えなおす問いはとばす
-  R.S = S; R.lk = []; R.hint = 0; R.stepWrong = 0; R.tried = {}; R.typed = '';
+  R.S = S; R.lk = []; R.hint = 0; R.stepWrong = 0; R.tried = {}; R.typed = ''; R.lit = null;
+  { const a = (S && S.after) || {}; R.tgt = a.arrow != null ? 'a' + a.arrow : a.box ? 'b' + a.box[0] : a.cell ? 'c' + a.cell[0] + a.cell[1] : ''; }
   if (!S) { finishProb(); return; }
   R.q = S.q;
   if ((S.look || (S.S && S.S.look) || []).includes('p')) R.showP = true;
   const say0 = R.si === 0 && R.p.say0 ? R.p.say0 : '';
   if (S.t === 'tap') { setPh('tap'); say(S.group ? 'まとめると、ポンと大きいものになるよ。' : 'さわると、ポンとかわるよ。'); }
   else if (S.t === 'pull') { R.pulled = 0; setPh('pull'); say(S.check != null ? '式の答えと、出てくる数をくらべよう。' : '引っぱると、つぎのしなものが出てくるよ。'); }
-  else if (S.t === 'num') { setPh('num'); say(S.predict ? '予想は、まちがえてもだいじょうぶ。' : S.cnt ? '図を見て数えよう。' : ''); }
+  else if (S.t === 'num') { setPh('num'); say(say0 ? esc(say0) : S.predict ? '予想は、まちがえてもだいじょうぶ。' : S.cnt ? '図を見て数えよう。' : S.exam ? 'メモ（✏️）に書いて解こう。' : ''); }
+  else if (S.t === 'order') {
+    const n = R.ord.length; let o;
+    do { o = Array.from({ length: n }, (x, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)) % (i + 1); const t = o[i]; o[i] = o[j]; o[j] = t; } } while (n > 1 && o.every((k, i) => k === i));   // 正しい順のままでは出さない
+    R.pool = o; setPh('order'); say(esc(say0) || 'しなものをさわって、' + (S.where === '表' ? '表の見出しに' : '上から図に') + 'ならべよう。');
+  } else if (S.t === 'flip') { setPh('flip'); say('「で」の札は、言い方が逆なだけ。下のボタンで回そう。'); }
   else if (S.t === 'build') {
     R.cards = IZ.cardsOf(S.S); R.built = Array(IZ.slotsOf(S.S)).fill(null); R.used = []; R.order = [];
     setPh('build'); say(esc(say0) || '札をならべて、式を作ろう。');
@@ -53052,12 +53687,13 @@ const nextStep = () => {
     if (see && R.si === 0) { R.lk = look || []; say('💡' + esc(see)); }
   }
   renderAll();
-  if (R.p.together || !st.seen) { handAt = firstTarget(); placeHand(); }
+  if (R.p.together || !st.seen || R.guided === R.si) { handAt = firstTarget(); placeHand(); }
+  if (R.p.handOn === 'memo' && R.si === 0 && R.guided == null && memo) { handAt = 'memo'; placeHand(); }
 };
 const goodStep = () => {
   if (R.stepWrong === 0 && R.hint < 4) { combo++; if (combo >= 2) floatAt(combo + 'コンボ！', null); } else combo = 0;
 };
-const badStep = count => { if (!count) return; R.wrong++; R.stepWrong++; if (!R.p.together) PL.wrong++; combo = 0; oddPop(); };
+const badStep = (count, quiet) => { if (!count) return; R.wrong++; R.stepWrong++; if (!R.p.together) PL.wrong++; combo = 0; if (!quiet) oddPop(); };
 const useHelp = () => { R.help++; if (!R.p.together) PL.help++; combo = 0; };
 // 手順が合ったあと：式の行を足す・台のしなものをかえる・つるを出す
 const lineTxt = (k, n, v, label, to) => label ? esc(label) + em(to) + '<b>' + v + '</b>こ' : em(k) + n + 'こ＝' + em(to) + '<b>' + v + '</b>こ';
@@ -53072,6 +53708,11 @@ const applyAfter = a => {
     R.items.sort((x, y) => x.k - y.k);
     sfx('pon'); stamp('ポン！' + em(f) + '→' + em(t));
   }
+  if (a.box) R.box[a.box[0]] = a.box[1];
+  if (a.cell) { const [ri, k, v] = a.cell; R.cell[ri][k] = v; R.cellNew = ri + '-' + k; }
+  if (a.arrow != null) R.arr[a.arrow] = true;
+  if (a.unit != null) { R.unit[a.unit] = true; R.flipNew = a.unit; sfx('pon'); stamp('1こ分にした！'); }
+  if (a.price0) { const [k, v] = a.price0; R.lines.push(em(k) + '1こ＝<b>' + v + '</b>' + esc(R.p.unit || '')); R.lineNew = true; }
   if (a.reveal) { R.vine.hide = false; R.vine.shown = 1 + a.reveal; R.vine.newRow = R.vine.shown - 1; sfx('zuru'); stamp('ズルズルッ！'); }
 };
 const stepDone = (ms, after) => { setPh('wait'); renderAsk(); renderDock(); handAt = null; placeHand(); later(() => { applyAfter(after === undefined ? R.S.after : after); nextStep(); }, ms == null ? 800 : ms); };
@@ -53117,6 +53758,32 @@ const pullOnce = () => {
     else { sfx('ok'); say('出てきた！', 'ok'); stepDone(700); }
   }
 };
+// ならべる：しなものを、ねだん（重さ）が高い順に、図の上から（表の左から）
+const placeItem = k => {
+  const j = R.ord.indexOf(null); if (j < 0 || R.ord.includes(k)) return;
+  const rules = R.p.rules, sm = R.p.same, hi = sm === '重さ' ? '重い' : '高い';
+  if (k === j) {
+    R.ord[j] = k; R.ordNew = j; sfx('pon');
+    if (handAt && handAt[0] === 'g') { handAt = null; st.seen = 1; save(); }
+    if (R.ord.indexOf(null) < 0) { goodStep(); sfx('ok'); stamp(R.S.where === '表' ? '表ができた！' : '図ができた！'); say((R.S.where === '表' ? '表' : '図') + 'ができた！' + hi + '順につながったね。', 'ok'); renderFig(); stepDone(900); return; }
+    if (R.p.together || R.hint >= 3 || R.guided != null) handAt = firstTarget();   // いっしょに解く問題では、指がつぎのしなものへ動く
+    say('そう！つぎは？', 'ok'); renderFig(); renderDock(); placeHand(); return;
+  }
+  badStep(true); sfx('ng');
+  // 理由（式は言わない）：いちばん上に、もっと高いものがある・すぐ下につながる札がない
+  const up = rules.find(r => r.b === k), word = r => nm(r.a) + IZ.rX(r) + 'こと' + nm(r.b) + IZ.rY(r) + 'こが同じ';
+  if (j === 0 && up) say(nm(k) + 'より' + hi + 'ものがあるよ。' + word(up) + 'だね。', 'ng');
+  else say(nm(R.ord[j - 1]) + 'のすぐ下に、' + nm(k) + 'はつながらないよ。' + nm(R.ord[j - 1]) + 'が出てくる札をさがそう。', 'ng');
+  renderStat();
+};
+// 回す：「で」の札（言い方が逆）を、大きいものが先の形に
+const doFlip = () => {
+  const i = R.S.i; R.rev[i] = false; R.flipNew = i;
+  if (handAt === 'flip') { handAt = null; st.seen = 1; save(); }
+  goodStep(); sfx('pon'); stamp('くるっ！同じことだね'); renderChips();
+  say('「' + nm(R.p.rules[i].a) + IZ.rX(R.p.rules[i]) + 'こ＝' + nm(R.p.rules[i].b) + IZ.rY(R.p.rules[i]) + 'こ」になった。言い方がちがうだけで、同じつながりだよ。', 'ok');
+  stepDone(1100);
+};
 // 札をおく
 const placeCard = i => {
   if (R.used.includes(i)) return;
@@ -53155,12 +53822,18 @@ const answer = () => {
     setPh('numDone'); say('予想は' + v + 'こ。さわって、たしかめよう！', 'ok'); renderAsk(); renderDock();
     stepDone(700); return;
   }
-  const want = R.ph === 'calc' ? S.val : S.ans;
+  const want = R.ph === 'calc' ? S.val : S.ans, sc = S.scale && (R.ph === 'calc' || R.ph === 'num') ? S.scale : null;
   if (v === want) {
     goodStep(); sfx('ok'); R.typedOk = v;
     setPh(R.ph === 'calc' ? 'calcDone' : 'numDone');
     say(esc(S.pre ? S.pre + v + S.unit + '！' : v + S.unit + '！'), 'ok');
-    stepDone(800); return;
+    if (sc) { showScale(sc, v); later(() => { sfx('just'); confetti(50); }, 300); }
+    stepDone(sc ? 1500 : 800); return;
+  }
+  if (sc) {
+    const c = showScale(sc, v); badStep(true, true); sfx('boing'); R.typed = '';
+    say(R.p.exam ? 'つりあわない…もう一度考えよう。メモ（✏️）に図をかくと、わかりやすいよ。' : 'おしい！' + (c > 0 ? '入れた数が多すぎるみたい。' : '入れた数がたりないみたい。') + 'もう一度計算してみよう。', 'ng');
+    renderAsk(); renderStat(); return;
   }
   badStep(true); sfx('ng'); R.typed = '';
   say(R.ph === 'num' && S.cnt ? 'おしい！図の' + esc(S.pre) + 'を、5こずつ数えてみよう。' : 'おしい！もう一度計算してみよう。' + (memo ? 'メモ（✏️）に書くと計算しやすいよ。' : ''), 'ng');
@@ -53184,10 +53857,27 @@ const hint = () => {
     if (h === 1) { R.lk = B.look || []; say('💡' + esc(B.see)); }
     else if (h === 2) { R.lk = B.look || []; say('💡' + esc(B.mean)); }
     else if (h === 3) say('💡' + esc(IZ.opHint(B)));
-    else { if (R.hint === 4) useHelp(); say('💡' + esc(IZ.ansHint(B))); }
+    else {
+      if (R.hint === 4) useHelp();
+      const L = IZ.litOf(B), cards = [];
+      L.nums.forEach(n => { const i = R.cards.findIndex((c, j) => c === n && !cards.includes(j)); if (i >= 0) cards.push(i); });
+      R.lit = { cards, ops: L.ops };
+      say('💡光っている札を使うよ。どうならべるかは、自分で考えよう。'); renderDock();
+    }
   } else if (R.ph === 'calc') {
     if (R.hint === 1) say('💡' + (memo ? 'メモ（✏️）に、式を書いて計算してみよう。' : '紙に書いて計算してみよう。'));
     else { if (R.hint === 2) useHelp(); say('💡こたえは' + S.val + esc(S.unit) + 'だよ。入れてみよう。'); }
+  } else if (R.ph === 'num' && R.p.guide && S.exam) {
+    // 力だめし：①見る所 ②考え方 ③いっしょに一歩ずつ（段階7の形に切りかえる。助けに数える）
+    if (R.hint === 1) { R.lk = S.look || []; say('💡' + esc(S.see)); }
+    else if (R.hint === 2) { R.lk = S.look || []; say('💡' + esc(S.mean) + 'つぎの💡で、いっしょに一歩ずつ解くよ。'); }
+    else { useHelp(); startGuide(); return; }
+  } else if (R.ph === 'order') {
+    if (R.hint === 1) { R.lk = S.look || []; say('💡' + esc(S.see)); }
+    else if (R.hint === 2) { R.lk = S.look || []; say('💡' + esc(S.mean)); }
+    else { if (R.hint === 3) useHelp(); handAt = firstTarget(); say('💡つぎは、指のところだよ。'); renderDock(); }
+  } else if (R.ph === 'flip') {
+    handAt = firstTarget(); R.lk = S.look || []; say('💡' + esc(S.see) + '下の🔄のボタンを、さわってね。');
   } else if (R.ph === 'num') {
     if (R.hint === 1) { R.lk = S.look || []; say('💡' + esc(S.see)); }
     else if (R.hint === 2) { R.lk = S.look || []; say('💡' + esc(S.mean)); }
@@ -53203,9 +53893,25 @@ const hint = () => {
   renderStat(); renderChips(); renderFig(); placeHand();
 };
 
+// 力だめしの「いっしょに」：のこりの手順を、段階7の形（図にならべる→札で式）に切りかえる
+const startGuide = () => {
+  const p = R.p;
+  R.p = Object.assign({}, p, { steps: p.steps.slice(0, R.si).concat(p.guide), order: true });
+  R.views = ['text', 'chain']; R.ord = R.ord.map(() => null); R.guided = R.si;
+  R.si--; say('いっしょに一歩ずつ解こう。'); stopTimers(); nextStep();
+};
+
 /* ---------- 問題のおわり・段階のおわり ---------- */
-const chainKey = p => p.set + ':' + p.rules.map(r => r.m).join('-');
-const chainTxt = p => { let n = 1, t = p.K[0].e + '1'; p.rules.forEach(r => { n *= r.m; t += '＝' + p.K[r.b].e + n; }); return t; };
+const chainKey = p => p.set + ':' + p.rules.map(r => r.m != null ? r.m : r.x + '/' + r.y).join('-');
+const chainTxt = p => {
+  // いちばん上の数を、どれも整数になる、いちばん小さい数にする（1この札だけなら1）
+  for (let a = 1; a <= 60; a++) {
+    let n = a, ok = true, t = p.K[0].e + a;
+    for (const r of p.rules) { const v = n * IZ.rY(r) / IZ.rX(r); if (!Number.isInteger(v)) { ok = false; break; } n = v; t += '＝' + p.K[r.b].e + n; }
+    if (ok) return t;
+  }
+  return p.K.map(k => k.e).join('＝');
+};
 const finishProb = () => {
   const p = R.p;
   applyAfter(p.afterAll);
@@ -53254,7 +53960,10 @@ const stageDone = () => {
 const showIntro = () => {
   R = null; PL = null; setPh('intro'); renderStat(); renderChips(); renderCu(); fig.innerHTML = ''; renderGoal();
   qEl.textContent = ''; exEl.innerHTML = ''; say(''); dock.innerHTML = ''; $z('imozuruHt').hidden = true; handAt = null; placeHand();
-  const id = unlocked(st.sel) ? st.sel : '1', S = stageOf(id), nz = Object.keys(st.zk).length;
+  let id = unlocked(st.sel) ? st.sel : '1';
+  { const i = SIDS.indexOf(id), nx = SIDS[i + 1]; if (s123(st.best[id]) && nx && !s123(st.best[nx]) && SIDS.slice(0, i + 1).every(k => s123(st.best[k]))) id = nx; }
+  if (id !== st.sel) { st.sel = id; renderStat(); }   // 上の「段階○」も、すすめる段階に合わせる（記録には、あそびはじめたときに書く）
+  const S = stageOf(id), nz = Object.keys(st.zk).length;
   const panel = $z('imozuruPanel');
   panel.innerHTML = '<div class="imozuruCard"><h3>いもづる交換所</h3>' +
     '<p>お客さんのたのみで、しなものをかえるお店。つるの札をたどって、1しゅるいにそろえよう！</p>' +
@@ -53284,6 +53993,7 @@ $z('imozuruMu').addEventListener('click', () => { const m = document.getElementB
 $z('imozuruLv').addEventListener('click', () => openSheet());
 $z('imozuruZb').addEventListener('click', () => openZk());
 $z('imozuruHt').addEventListener('click', () => { ac(); if (R) hint(); });
+memoB.addEventListener('click', () => { if (handAt === 'memo') { handAt = null; placeHand(); } });
 const onAct = (a, el) => {
   ac();
   if (a === 'play') { startPlay(el.getAttribute('data-id')); return; }
@@ -53294,6 +54004,8 @@ const onAct = (a, el) => {
   if (a === 'next' && R.ph === 'after') { nextAfter(); return; }
   if (R.ph === 'tap' && a[0] === 't') { tapItem(+a.slice(1)); return; }
   if (R.ph === 'pull' && a === 'pull') { if (!pullDrag) pullOnce(); return; }
+  if (R.ph === 'order' && a[0] === 'g') { placeItem(+a.slice(1)); return; }
+  if (R.ph === 'flip' && a === 'flip') { doFlip(); return; }
   if (R.ph === 'build') {
     if (a[0] === 'c') placeCard(+a.slice(1));
     else if (a[0] === 'o') placeOp(a.slice(1));
@@ -53358,16 +54070,21 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     if (R) {
       const S = R.S;
       o.tid = R.p.tid; o.together = !!R.p.together; o.lk = (R.lk || []).slice(); o.wrong = R.wrong; o.help = R.help; o.typed = R.typed;
-      o.step = S ? { t: S.t, ans: S.ans, val: S.val, expr: S.S ? S.S.ans : null, use: S.S ? S.S.use : null, to: S.to, group: !!S.group, rows: S.rows, check: S.check, ok: S.ch ? S.ch.findIndex(c => c.ok) : null, look: S.look || (S.S && S.S.look) || [] } : null;
+      o.step = S ? { i: S.i, exam: !!S.exam, where: S.where, t: S.t, ans: S.ans, val: S.val, expr: S.S ? S.S.ans : null, use: S.S ? S.S.use : null, to: S.to, group: !!S.group, rows: S.rows, check: S.check, ok: S.ch ? S.ch.findIndex(c => c.ok) : null, look: S.look || (S.S && S.S.look) || [] } : null;
       o.items = R.items.map(x => x.k); o.vine = R.vine ? { shown: R.vine.shown, hide: R.vine.hide, rows: R.vine.rows.map(r => r.n) } : null;
       o.cards = R.cards || null; o.built = R.built ? R.built.map(x => x ? x.v : '') : null; o.chOrder = R.chOrder || null;
       o.lines = R.lines.length; o.play = PL ? { wrong: PL.wrong, help: PL.help } : null;
+      o.ord = R.ord.slice(); o.views = R.views; o.box = Object.assign({}, R.box); o.cell = R.cell; o.arr = Object.assign({}, R.arr); o.unit = Object.assign({}, R.unit); o.rev = R.rev.slice();
+      o.exam = !!R.p.exam; o.guide = !!R.p.guide; o.guided = R.guided != null; o.lit = R.lit; o.scale = S && S.scale ? S.scale : null; o.hintN = R.hint || 0;
       // 見る所のキーが、いま画面にあるか
       o.lookMissing = (o.step ? o.step.look : []).filter(k => !root.querySelector('[data-lk="' + k + '"]'));
     }
     o.dock = [...dock.querySelectorAll('[data-a]')].map(b => ({ a: b.getAttribute('data-a'), t: b.textContent, r: rc(b), d: b.disabled }));
     o.figBtns = [...fig.querySelectorAll('[data-a]')].map(b => ({ a: b.getAttribute('data-a'), r: rc(b), d: b.disabled }));
-    o.memoBtn = !memoB.hidden; o.hand = !$z('imozuruHand').hidden;
+    o.memoBtn = !memoB.hidden; o.hand = !$z('imozuruHand').hidden; o.handAt = handAt; o.lastScale = lastScale;
+    // 見えている字（子どもが置いた札の欄 #imozuruEx はのぞく）。式の形（数・記号・数）が出ていないかを試験で見る
+    const seen = el => el && !el.hidden ? el.innerText : '';
+    o.visible = [seen($z('imozuruChips')), seen($z('imozuruCu')), seen(fig), seen(qEl), seen(msgEl), seen(fxEl)].join('\n');
     return o;
   };
 }
