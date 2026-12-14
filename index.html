@@ -631,7 +631,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 </style>
 <style id="bagCss">
 /* ---------- 推しねこバッグ（bagCss）。名前はどれも bag で始める ----------
-   ホームの帯 #bagGo・バッグの画面 #bagV・缶バッジ屋さん #bagMk・金色 #bagGold・小さな反応（.bagFx）。
+   ホームの帯 #bagGo・#bagGoZ（図鑑バッグ）・バッグの画面 #bagV・缶バッジ屋さん #bagMk・金色 #bagGold・小さな反応（.bagFx）。
    重なりは 47（ゲームとひとつずつ図で解くの 46 より上、タイマー tmV の 48 より下＝タイマーのおわりが前に出る）。
    缶バッジとバッグの見た目は、Codexの見本の色と形（布地・縫い目・ファスナー・銀と金のふち・丸い光沢）。外の読みこみはしない。 */
 .bagGo{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 0;padding:7px 10px 7px 8px;min-height:52px;border-radius:16px;background:rgba(0,0,0,.16);color:#fff;text-align:left;font:inherit}
@@ -819,6 +819,62 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
   .bagGoldPin .bagStar{transition:none}
 }
 .bagCalm .bagSpk,.bagCalm .bagHop,.bagCalm .bagPress,.bagCalm .bagPop,.bagCalm .bagHand{animation:none}
+/* 図鑑バッグ（12/14）：切りかえ・布のかばん（ふた・とめ金・肩ひも）・3×2の6か所・図鑑の一覧・絵なしのバッジ・図鑑の缶バッジ屋さん */
+.bagSeg{display:flex;gap:4px;margin:0 0 4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.2)}
+.bagSeg button{flex:1;min-height:44px;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:900}
+.bagSeg button[aria-selected=true]{background:#fffdf7;color:#18213a;box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.bagFlap{display:none}
+.bagBag.bagBagZ{margin-top:34px;padding-top:44px;border-radius:16px 16px 26px 26px;background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 3px),linear-gradient(157deg,var(--bagHi),var(--bagC) 62%,var(--bagLo))}
+.bagBag.bagBagZ:before{border-radius:11px 11px 21px 21px}
+.bagBag.bagBagZ:after{left:5%;right:5%;top:-32px;height:46px;border-width:6px;border-radius:70px 70px 0 0}
+.bagBagZ .bagZip{display:none}
+.bagBagZ .bagFlap{display:block;position:absolute;left:0;right:0;top:0;height:32px;border-radius:16px 16px 26px 26px;background:linear-gradient(var(--bagLo),var(--bagC));box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.bagBagZ .bagFlap:after{content:'';position:absolute;left:50%;bottom:-9px;width:24px;height:18px;margin-left:-12px;border-radius:5px;background:linear-gradient(#f4f1e1,#b9a978);box-shadow:0 1px 0 rgba(0,0,0,.3),inset 0 0 0 3px rgba(0,0,0,.12)}
+.bagSlots.bagSlotsZ{grid-template-columns:repeat(3,1fr);row-gap:8px}
+.bagSlotsZ .bagSlot .bagPin,.bagSlotsZ .bagSlot .bagHole{--bp:min(78px,21vw)}
+.bagGoBagZ{display:grid;grid-template-columns:repeat(3,18px);gap:2px;padding:9px 5px 4px}
+.bagGoBagZ:before{left:0;right:0;top:0;height:5px;border-radius:9px 9px 3px 3px;background:var(--bagLo,#574b2a)}
+.bagGoBagZ .bagPin,.bagGoBagZ .bagHole{--bp:18px}
+.bagGoBagZ .bagHole{border-width:1px;font-size:7px}
+.bagPin.bagZ img{object-fit:cover;background:#fffdf3}
+.bagNoPic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;width:100%;height:100%;border-radius:50%;padding:13%;box-sizing:border-box;background:radial-gradient(circle at 40% 35%,#fffef8,#efe7d1);color:#3a3020;text-align:center;overflow:hidden}
+.bagNoPic small{font-size:max(7px,calc(var(--bp) * .085));font-weight:800;line-height:1.2;color:#7a6a48;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bagNoPic b{font-size:max(9px,calc(var(--bp) * .13));font-weight:900;line-height:1.25;word-break:break-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 小さな丸（コレクション・バッグの枠・入れ替え・一覧）では、ゲームの名前を出さず、名前を大きく */
+.bagCell .bagNoPic small,.bagSlot .bagNoPic small,.bagSwap .bagNoPic small,.bagZf .bagNoPic small{display:none}
+.bagCell .bagNoPic,.bagSlot .bagNoPic,.bagSwap .bagNoPic,.bagZf .bagNoPic{padding:9%}
+.bagCell .bagNoPic b,.bagSlot .bagNoPic b,.bagSwap .bagNoPic b,.bagZf .bagNoPic b{font-size:12px;line-height:1.2}
+.bagNoPic.bagTiny{padding:0}
+.bagNoPic.bagTiny b{font-size:calc(var(--bp) * .5);line-height:1}
+/* 図鑑バッジの裏：名前は2行・一言は3行まで。ゲームの名前と日付は1行のまま（丸の下の方は幅がせまいので折り返さない） */
+.bagBackZ{gap:3px;padding:14% 12%}
+.bagBackZ b{flex-shrink:0;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bagBackZ span{flex-shrink:0;font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bagBackZ small{flex-shrink:0;max-width:100%;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bagBackZ em{flex-shrink:0;font-style:normal;display:block;font-size:11px;font-weight:900;color:#2d6a49;white-space:nowrap}
+/* 図鑑バッジの大きな丸は、幅のせまい画面でも裏の字が入る大きさに */
+.bagMkBig.bagMkBigZ .bagFlip{--fz:min(230px,72vw)}
+.bagZg{display:flex;align-items:baseline;gap:8px;margin-top:14px!important;font-size:15px!important;font-weight:900!important}
+.bagZg small{font-size:12px;font-weight:700;opacity:.85}
+.bagZs{margin:8px 0 4px;font-size:12px;font-weight:800;opacity:.85}
+.bagZl{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px 6px;margin-top:6px}
+.bagZc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:inherit;min-height:44px}
+.bagZc.bagOn{box-shadow:0 0 0 2px #ffe27a inset}
+.bagZf{--bp:58px;position:relative;display:block;width:58px;height:58px;border-radius:10px;background:#fffdf3}
+.bagZf img{display:block;width:100%;height:100%;border-radius:10px;object-fit:cover}
+.bagZf .bagNoPic{border-radius:10px;padding:8%}
+.bagZc small{font-size:11px;font-weight:800;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bagZm{position:absolute;right:-7px;top:-7px;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:#ffe27a;color:#4a3200;font-style:normal;font-size:13px;font-weight:900;line-height:22px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.25);box-sizing:border-box}
+.bagZm.bagZn{font-size:10px;background:#fffdf7;color:#18213a}
+.bagZStage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px 14px;border-radius:20px;background:#0a1440}
+.bagZDisc{--bp:min(200px,54vw);display:block;width:var(--bp);height:var(--bp);border-radius:50%;overflow:hidden;background:#fffdf3;box-shadow:0 0 0 6px rgba(255,255,255,.16)}
+.bagZDisc img{display:block;width:100%;height:100%;object-fit:cover}
+.bagZName{margin:0;text-align:center}
+.bagZName b{display:block;font-size:20px;font-weight:900;line-height:1.35}
+.bagZName small{display:block;font-size:13px;font-weight:700;opacity:.85}
+.bagMkMsg span{display:inline-block}
+.bagSwap.bagSwapZ{grid-template-columns:repeat(3,1fr)}
+@media (max-height:640px){.bagZDisc{--bp:min(150px,42vw)}}
 @media (prefers-color-scheme: dark){
   .bagLt{background:#2b3350;color:#f3f0e6}
   .bagLt small{color:#c3c8d8}
@@ -11907,6 +11963,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 84, d: '12/14', t: 'ねこの総理大臣ができたよ', s: '国会・内閣・裁判所にお願いをとどけたり、選挙をしたり、内閣をつくったりする社会のゲーム。「決める人」と「かたちとして行う人」がつながるよ。' },
     { id: 85, d: '12/14', t: '算数の「ひとつずつ」：式の前に「何を求める？」', s: '算数の「いっしょに解こう」と「くるっと体積工房」で、式を作るすぐ前の所が、式をえらぶのではなく「何を求める？」をえらぶ形になったよ。式は、そのあと数の札で自分で作ろう。' },
     { id: 86, d: '12/14', t: 'ねこの川くだりに段階8・9がふえたよ', s: '段階8「川の水と季節」と段階9「川と災害・くらし」。グラフを見て川の水を予想したり、堤防や用水で町を守ったりしよう。川くだりの図鑑は、推しねこバッグにもならぶよ。' },
+    { id: 87, d: '12/14', t: 'あそびの図鑑が、缶バッジになるよ', s: 'あそびで集めた図鑑を、缶バッジにできるようになったよ。図鑑バッグにつけて、かざってね。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -11944,7 +12001,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
    - ﾊﾑｺｲﾝ・台帳・目標には、読むことも書くこともしない。バッジ・バッグ・色・名前にお金は付けない。
    - 金色（後日、自力でもう一度に卒業）は、補助輪の共通部品 window.NekoHojo（第3版以上）があるときだけ。ないときは静かに休む（銀のまま）。
    - 猫の写真と動画は cats/ の実写だけ（cats/faces.json＝ビルドで切り出した顔、cats/photos.json、cats/list.json）。
-   - 名前はこの端末の中だけ。おうちの人に送る文には入れない。 */
+   - 名前はこの端末の中だけ。おうちの人に送る文には入れない。
+   - 図鑑バッジ（第2版・12/14）：ゲームが addGame の got() で返す項目のうち kind のあるもの。絵（pic）は、ゲームがくれたSVGを
+     決まりの外のもの（script・on〜・外への参照など）を取りのぞいてから <img> で出す（バッグの中で絵を描き直さない）。
+     記録は同じストア b（キーは zk:ゲーム:項目）。図鑑バッグの6か所と色は conf、項目を初めて見た日は c の zseen。 */
 {
 const IN = () => window.__nekoBagIn || null;
 const $b = id => document.getElementById(id);
@@ -11959,18 +12019,32 @@ const DYE = [['ブルー', '#3168ac', '#6996ce', '#183d7a'], ['ラベンダー',
 const STAR = '<span class="bagStar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .8-5.2 4.8 1.4 6.9L12 17.2l-6.2 3.5 1.4-6.9L2 9l7-.8z" fill="#ffd23f" stroke="#a8650b" stroke-width="1.2" stroke-linejoin="round"/></svg></span>';
 const HAND = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6.5c1.9 0 3.4 1.5 3.4 3.4v12.2l1.1-.3c1.7-.4 3.4.5 3.9 2.2l.2.6.9-.2c1.7-.4 3.4.6 3.9 2.2l.2.6.8-.2c1.8-.4 3.6.7 4 2.5l1.3 6.6c.8 4.4-1.9 8.6-6.2 9.7l-5.3 1.3c-3.4.9-7.1-.4-9.2-3.3l-7.7-10.6c-1-1.4-.7-3.4.7-4.4 1.3-.9 3.1-.7 4.1.5l2.5 2.9V9.9c0-1.9 1.5-3.4 3.4-3.4z" fill="#fff" stroke="#18213a" stroke-width="2" stroke-linejoin="round"/></svg>';
 const PAWSVG = '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="16" rx="4" ry="5"/><ellipse cx="15.5" cy="9" rx="4" ry="5"/><ellipse cx="24.5" cy="9" rx="4" ry="5"/><ellipse cx="31.5" cy="16" rx="4" ry="5"/></svg>';
-const KIND = { redo: '解き直し', deck: 'カード', calc: '計算と逆算', exam: '過去問', game: 'ゲーム' };
+const KIND = { redo: '解き直し', deck: 'カード', calc: '計算と逆算', exam: '過去問', game: 'ゲーム', zk: '図鑑' };
+// 図鑑バッグ：6か所（3×2）。色は布のかばんの4色
+const ZN = 6;
+const ZDYE = [['カーキ', '#857446', '#b7a774', '#574b2a'], ['もり', '#3d6b47', '#79a97c', '#264530'], ['うみ', '#2c6b8f', '#6ea6c6', '#1b4762'], ['くり', '#86553a', '#bd8c68', '#583624']];
+const isZ = r => !!(r && r.kind === 'zk');
+// ゲームがくれた文：半角の空白は全角にそろえ、長さを切る
+const tc = (s, n) => Array.from(String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, '').replace(/[ \t]+/g, '　').trim()).slice(0, n).join('').trim();
 
 /* ---------- 設定・音・動き ---------- */
 let conf = { v: 1, color: 0, slots: [null, null, null, null], demo: {}, calm: false };
+// 図鑑バッグの6か所と色は、conf とは別のキー zconf（古い版のタブが conf を書きもどしても、図鑑バッグは消えない）
+let zcf = { v: 1, zs: [null, null, null, null, null, null], zc: 0 };
+// n か所の並び。同じバッジを2か所に置かない。ok でその並びに置けるものだけ（推しねこ＝zk 以外、図鑑＝zk だけ）
+const slotsN = (a, n, ok) => {
+  const s = Array.isArray(a) ? a.slice(0, n) : [];
+  while (s.length < n) s.push(null);
+  const seen = new Set();
+  for (let i = 0; i < n; i++) { if (typeof s[i] !== 'string' || seen.has(s[i]) || !ok(s[i])) s[i] = null; else seen.add(s[i]); }
+  return s;
+};
 const normConf = c => {
   c = c && typeof c === 'object' ? c : {};
-  const s = Array.isArray(c.slots) ? c.slots.slice(0, 4) : [];
-  while (s.length < 4) s.push(null);
-  const seen = new Set();
-  for (let i = 0; i < 4; i++) { if (typeof s[i] !== 'string' || seen.has(s[i])) s[i] = null; else seen.add(s[i]); }
-  return { v: 1, color: Number.isInteger(c.color) && c.color >= 0 && c.color < DYE.length ? c.color : 0, slots: s, demo: c.demo && typeof c.demo === 'object' ? c.demo : {}, calm: !!c.calm, since: typeof c.since === 'string' ? c.since : '' };
+  const col = (x, D) => Number.isInteger(x) && x >= 0 && x < D.length ? x : 0;
+  return { v: 1, color: col(c.color, DYE), slots: slotsN(c.slots, 4, id => !id.startsWith('zk:')), demo: c.demo && typeof c.demo === 'object' ? c.demo : {}, calm: !!c.calm, since: typeof c.since === 'string' ? c.since : '' };
 };
+const normZ = c => { c = c && typeof c === 'object' ? c : {}; return { v: 1, zs: slotsN(c.zs, ZN, id => id.startsWith('zk:')), zc: Number.isInteger(c.zc) && c.zc >= 0 && c.zc < ZDYE.length ? c.zc : 0 }; };
 const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !!conf.calm;
 const muted = () => { try { return IN().muted(); } catch (e) { return true; } };
 const CH = { yes: [610, 920], snap: [340, 540], press: [178, 122, 810, 1090, 1360], win: [527, 659, 790, 1055], tap: [595] };
@@ -11987,7 +12061,7 @@ const chime = k => {
     });
   } catch (e) {}
 };
-const setDye = el => { const d = DYE[conf.color] || DYE[0]; el.style.setProperty('--bagC', d[1]); el.style.setProperty('--bagHi', d[2]); el.style.setProperty('--bagLo', d[3]); };
+const setDye = (el, z) => { const d = z ? ZDYE[zcf.zc] || ZDYE[0] : DYE[conf.color] || DYE[0]; el.style.setProperty('--bagC', d[1]); el.style.setProperty('--bagHi', d[2]); el.style.setProperty('--bagLo', d[3]); };
 
 /* ---------- 保存（IndexedDB の neko-bag。読めなくても学習は止めない） ---------- */
 const DBN = 'neko-bag', BS = 'b', CS = 'c';
@@ -12013,14 +12087,26 @@ const tx = (mode, fn) => db().then(d => new Promise((res, rej) => {
 }));
 const all = new Map();   // 読んだバッジ（表示用。書くときは毎回、取引の中で読み直す）
 let loaded = false, loadNg = false;
+// 図鑑の項目を初めて見た日（c の zseen）。base：そのゲームを見はじめた日。m：'ゲーム\n項目' → 日（'<' つきは、見はじめた日にもう持っていた＝その日までに）
+let zseen = { base: {}, m: {} };
+const DAYRE = /^<?\d{4}-\d\d-\d\d$/;
+const normSeen = o => {
+  o = o && typeof o === 'object' ? o : {};
+  const b = {}, m = {};
+  if (o.base && typeof o.base === 'object') for (const k of Object.keys(o.base)) if (typeof o.base[k] === 'string' && DAYRE.test(o.base[k]) && o.base[k][0] !== '<') b[k] = o.base[k];
+  if (o.m && typeof o.m === 'object') for (const k of Object.keys(o.m)) if (typeof o.m[k] === 'string' && DAYRE.test(o.m[k])) m[k] = o.m[k];
+  return { base: b, m };
+};
 const load = () => tx('readonly', (bs, cs, box) => {
-  const a = bs.getAll(), c = cs.get('conf');
+  const a = bs.getAll(), c = cs.get('conf'), z = cs.get('zseen'), zc = cs.get('zconf');
   a.onsuccess = () => { box.v = box.v || {}; box.v.a = a.result || []; };
   c.onsuccess = () => { box.v = box.v || {}; box.v.c = c.result; };
+  z.onsuccess = () => { box.v = box.v || {}; box.v.z = z.result; };
+  zc.onsuccess = () => { box.v = box.v || {}; box.v.zc = zc.result; };
 }).then(v => {
   all.clear();
   for (const r of (v && v.a) || []) if (r && typeof r.id === 'string') all.set(r.id, r);
-  conf = normConf(v && v.c); loaded = true; loadNg = false; paint();
+  conf = normConf(v && v.c); zcf = normZ(v && v.zc); zseen = normSeen(v && v.z); loaded = true; loadNg = false; paint();
   if (!conf.since) confUpd(x => { if (!x.since) x.since = dayOf(Date.now()); }).then(() => { conf.since = conf.since || dayOf(Date.now()); hojoScan(); }, () => {});   // 使いはじめた日（それより前の練習には配らない）
   else hojoScan();
 }, () => { loadNg = true; paint(); });
@@ -12033,10 +12119,19 @@ const del = (id, ok) => tx('readwrite', (bs, cs, box) => {
   const g = bs.get(id);
   g.onsuccess = () => { const cur = g.result || null; if (cur && ok(cur)) { bs.delete(id); box.v = true; const c = cs.get('conf'); c.onsuccess = () => { const n = normConf(c.result); if (n.slots.includes(id)) { n.slots = n.slots.map(x => x === id ? null : x); cs.put(n, 'conf'); } }; } };
 }).then(v => { if (v) { all.delete(id); conf.slots = conf.slots.map(x => x === id ? null : x); } return v; });
+// どちらのバッグの並びか（図鑑バッジは zs、ほかは slots）
+const SK = id => String(id).startsWith('zk:') ? 'zs' : 'slots';
 const confUpd = fn => tx('readwrite', (bs, cs, box) => {
   const g = cs.get('conf');
   g.onsuccess = () => { const c = normConf(g.result); fn(c); const n = normConf(c); cs.put(n, 'conf'); box.v = n; };
 }).then(c => { conf = c; return c; });
+const zcUpd = fn => tx('readwrite', (bs, cs, box) => {
+  const g = cs.get('zconf');
+  g.onsuccess = () => { const c = normZ(g.result); fn(c); const n = normZ(c); cs.put(n, 'zconf'); box.v = n; };
+}).then(c => { zcf = c; return c; });
+// どちらのバッグの並びか（図鑑バッジは zconf の zs、ほかは conf の slots）と、その並びを書く
+const slotArr = k => k === 'zs' ? zcf.zs : conf.slots;
+const slotUpd = (k, fn) => k === 'zs' ? zcUpd(c => { c.zs = fn(c.zs); }) : confUpd(c => { c.slots = fn(c.slots); });
 
 /* ---------- 顔（cats/faces.json・cats/photos.json） ---------- */
 let FACES = null;   // { 'cats/xxx.mp4': [{ id, src, w }] }
@@ -12060,6 +12155,124 @@ const faceSrc = f => {
   return null;
 };
 
+/* ---------- 図鑑の絵（ゲームがくれた正方形のSVG）。決まりの外のものを取りのぞいてから、画像として出す ---------- */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const ZEL = new Set(['svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'text', 'tspan', 'defs', 'lineargradient', 'radialgradient', 'stop', 'clippath', 'mask', 'use', 'title', 'desc', 'pattern', 'symbol']);
+const PICS = new Map(), PURL = new Map();
+const badAttr = (n, v) => {
+  const lv = v.toLowerCase().replace(/[\s\u0000-\u001f]+/g, '');
+  return n.startsWith('on') || lv.includes('javascript:') || lv.includes('data:') || lv.includes('@import') || lv.includes('expression(') || /url\((?!['"]?#)/.test(lv) ||
+    ((n === 'href' || n.endsWith(':href')) && !v.trim().startsWith('#'));
+};
+const cleanPic = raw => {
+  if (typeof raw !== 'string' || !raw) return '';
+  if (PICS.has(raw)) return PICS.get(raw);
+  let out = '';
+  try {
+    if (raw.length <= 8192 && new TextEncoder().encode(raw).length <= 8192 && window.DOMParser && window.XMLSerializer) {
+      let s = raw.trim();
+      if (/^<svg\b/i.test(s) && !/^<svg\b[^>]*\sxmlns\s*=/i.test(s)) s = s.replace(/^<svg\b/i, '<svg xmlns="' + SVGNS + '"');
+      const doc = new DOMParser().parseFromString(s, 'image/svg+xml'), root = doc.documentElement;
+      if (root && root.localName === 'svg' && root.namespaceURI === SVGNS && !doc.getElementsByTagName('parsererror').length) {
+        const scrub = el => { for (const a of Array.from(el.attributes)) if (badAttr(a.name.toLowerCase(), a.value)) el.removeAttribute(a.name); };
+        const walk = el => { for (const c of Array.from(el.children)) { if (c.namespaceURI !== SVGNS || !ZEL.has(c.localName.toLowerCase())) { c.remove(); continue; } scrub(c); walk(c); } };
+        scrub(root); walk(root);
+        out = new XMLSerializer().serializeToString(root);
+        if (out.length > 12000) out = '';
+      }
+    }
+  } catch (e) { out = ''; }
+  if (PICS.size > 800) PICS.clear();
+  PICS.set(raw, out);
+  return out;
+};
+const picUrl = svg => {
+  if (!svg) return '';
+  let u = PURL.get(svg);
+  if (!u) { u = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); if (PURL.size > 800) PURL.clear(); PURL.set(svg, u); }
+  return u;
+};
+
+/* ---------- ゲームの図鑑（ゲームが登録する。立体を切ろうなどは、記録を読むだけの仮の登録） ---------- */
+const games = [];   // { id, title, got, ro（仮の登録＝同じ id でゲームが登録すると置きかわる） }
+const GT = new Map();   // ゲーム → { t, a }。got() を呼ぶのは1分に1回まで（バッグを開くときは読み直す）
+const gameItems = (g, fresh) => {
+  const c = GT.get(g.id), now = Date.now();
+  if (c && !fresh && now - c.t < 60000) return c.a;
+  let a = [];
+  try { const x = g.got(); if (Array.isArray(x)) a = x; } catch (e) { a = []; }
+  const out = [], seen = new Set();
+  for (const x of a) {
+    if (out.length >= 400) break;
+    if (!x || typeof x.id !== 'string' || typeof x.name !== 'string' || !x.id || x.id.length > 60 || seen.has(x.id)) continue;
+    const it = { id: x.id, name: tc(x.name, 24) };
+    if (!it.name) continue;
+    const kd = typeof x.kind === 'string' ? tc(x.kind, 8) : '';
+    if (kd || (typeof x.pic === 'string' && x.pic) || (typeof x.back === 'string' && x.back)) { it.kind = kd || tc(g.title, 8) || '図鑑'; it.back = typeof x.back === 'string' ? tc(x.back, 60) : ''; it.pic = typeof x.pic === 'string' ? x.pic : ''; }
+    seen.add(x.id); out.push(it);
+  }
+  GT.set(g.id, { t: now, a: out });
+  return out;
+};
+const gameOf = id => games.find(x => x.id === id) || null;
+const itemOf = (gid, item) => { const g = gameOf(gid); return g ? gameItems(g).find(x => x.id === item) || null : null; };
+const addGame = (g, ro) => {
+  if (!g || typeof g.id !== 'string' || !g.id || g.id.length > 40 || typeof g.got !== 'function') return false;
+  const i = games.findIndex(x => x.id === g.id);
+  if (i >= 0 && !games[i].ro) return false;   // ゲームどうしの2回目の登録は断る
+  const e = { id: g.id, title: tc(g.title || g.id, 20) || g.id, got: g.got, ro: !!ro };
+  if (i >= 0) games[i] = e; else games.push(e);
+  GT.delete(g.id);
+  return true;
+};
+// 記録を読むだけの仮の登録。名前と一言は、各ゲームの表の文をそのまま写したもの（tools/zk_tables.py で公開版から作る）
+const ZKT = {"chiso":{"本物の化石":{"sanyo":["三葉虫","古生代の示準化石。時代が分かる。"],"fuzu":["フズリナ","古生代の示準化石。時代が分かる。"],"ammo":["アンモナイト","中生代の示準化石。時代が分かる。"],"bika":["ビカリア","新生代の示準化石。時代が分かる。"],"sango":["サンゴ","示相化石。あたたかくて浅い海だったと分かる。"],"hotate":["ホタテガイ","示相化石。冷たい海だったと分かる。"],"shijimi":["シジミ","示相化石。河口や湖だったと分かる。"],"buna":["ブナ","示相化石。やや寒い地方の陸地だったと分かる。"]},"へんなもの":{"niku":["ほねつき肉","マンガでよく見る、あの肉。だれのおべんとう？"],"kesu":["消しゴムのかすの山","たくさん勉強した人の山。上のかすほど新しい。"],"kutsu":["かたっぽの長ぐつ","もうかたっぽは、どこへ行った？"],"tamago":["温泉たまご","火山の近くでほった。ちょうどいい半熟。"],"purin":["プリンのカップ","いちばん下のカラメルが、いちばん先に入れたもの。"],"tako":["タコさんウインナー","足は何本？数えるたびに、ちがう気がする。"],"slip":["うちゅう人のスリッパ","指が3本の人用。はいてみる？"],"mille":["しましまケーキ","どこから見ても、しましま。食べられない。"],"fue":["ふるいたて笛","ソの音しか出ない。"],"egg":["ドラゴンのたまご","たぶん、ただの丸い石。丸いのは、川でころがって角がとれたから。"],"cookie":["つぶつぶクッキー","つぶがゴロゴロ入っているけど、クッキー。"],"map":["宝の地図の切れはし","×じるしの所が、ちょうどやぶれている。"],"kinoko":["光るきのこ","夜になると、ちょっと光る（気がする）。"],"neji":["ロボットのネジ","どこかのロボットが、いまごろこまっている。"],"scoop":["金のスコップ","これでほれば、なんでも出てくる（気がする）。"],"niji":["にじ色の石","七色に光る。名前はまだない。"]}},"baibai":{"商品":{"carrot":["🥕歌うにんじん","朝になると、少し音をはずして歌う"],"onigiri":["🍙光るおにぎり","夜道でも、すぐに見つかる"],"socks":["🧦宇宙くつした","宇宙から来た。片方だけ、ふわっとうく"],"egg":["🥚かたいたまご","どんなにたたいても、われない"],"banana":["🍌まっすぐバナナ","曲がっていないので、落ちつかない"],"kasa":["🌂晴れの日のかさ","雨の日は、使えません"],"balloon":["🎈しずむ風船","重くて、ぜんぜんうかない"],"clock":["⏰ねぼう時計","目覚まし時計なのに、先にねてしまう"],"sponge":["🧽宿題スポンジ","なんでも吸いこむ。宿題も吸いこむ"],"bag":["🎒歩くランドセル","持ち主より先に、学校へ行く"],"cactus":["🌵話すサボテン","水をあげると「どうも」と言う"],"pudding":["🍮ゆれないプリン","ぷるぷるしない。とてもまじめ"],"gloves":["🧤指あまり手袋","指を入れるところが、ひとつ多い"],"ruler":["📏のびる定規","あたたかい日は、少しのびる"],"ice":["🧊とけない氷","かき氷にできない。ずっと四角い"],"boots":["👢ガアガア長ぐつ","歩くたびに、アヒルの声がする"],"bell":["🔔空耳ベル","鳴らすと、だれかに呼ばれた気がする"],"bread":["🍞ふくらむ食パン","見ているうちに、どんどんふくらむ"],"spoon":["🥄まがるスプーン","見ているだけで、まがってしまう"],"dango":["🍡気まぐれだんご","食べるまで、何味かわからない"],"crown":["👑王さまかんむり","かぶると、その日だけ王さま"],"saturn":["🪐土星のわっか","中古品。少しへこんでいる"],"hat":["🎩手品のぼうし","ハトのかわりに、のりが出てくる"],"rainbow":["🌈にじのかけら","雨上がりに拾った。少ししめっている"],"dragon":["🐉りゅうのひげ","ピンとのびている。ときどき火花が出る"],"wand":["🪄ふしぎなつえ","ふると、まわりの人がくしゃみをする"],"star":["🌠流れ星のかけら","ねがいごとを、ちゃんと聞きながす"],"doro":["💎光るどろだんご","ほんとうに光る。ほとんど宝石"]}},"newton":{"お客さん":{"fu":["🎈ふうせんの子",""],"da":["🍡だんご好き",""],"ca":["📸カメラの人",""],"gi":["🎸ギターの人",""],"ai":["🍦アイスの子",""],"bo":["🎩ぼうしの紳士",""],"ta":["🪁たこあげ名人",""],"cu":["🧁おかし屋さん",""],"ra":["🎺ラッパの人",""],"ks":["🌂かさの人",""],"tk":["🥁たいこの人",""],"on":["🍙おにぎりの子",""],"ek":["🎨絵かきさん",""],"ho":["📚本の虫",""],"ou":["👑王さま",""],"ro":["🤖ロボット",""],"ma":["🧙まほう使い",""],"ni":["🥷にんじゃ",""],"uc":["🛸うちゅう人",""],"ry":["🐉りゅう",""]}},"shitsudo":{"肉球":{"momo":["モモ",""],"nozoki":["チラ",""],"chai":["チャイ",""],"mike":["ミケ",""],"kuro":["クロ",""],"tora":["トラ",""],"yuki":["ユキ",""],"gure":["グレ",""]}},"ouchi":{"おうち":{"1":["三角屋根の家","相似な三角形で、辺の比を読む"],"2":["まどの家","相似比から面積比"],"3":["2かいだての家","高さが等しい三角形"],"4":["塔の家","比をそろえる（連比）"],"5":["ねこアパート","正方形9個の図で、ぜんぶ使う"]}},"shoka":{"養分":{"g":["ブドウ糖",""],"a":["アミノ酸",""],"f":["脂肪酸",""],"m":["モノグリセリド",""],"mal":["麦芽糖",""],"pep":["ペプトン",""],"drop":["細かい脂肪のつぶ",""]}}};
+const okN = v => Number.isInteger(v) && v > 0 && v < 1e7;
+const fromTable = (gid, have) => { const T = ZKT[gid] || {}, out = []; for (const sec of Object.keys(T)) for (const k of Object.keys(T[sec])) if (have(k)) out.push({ id: k, name: T[sec][k][0], back: T[sec][k][1], kind: sec }); return out; };
+const CUT = ['正三角形', '二等辺三角形', '直角二等辺三角形', '直角三角形', '三角形', '正方形', '長方形', 'ひし形', '平行四辺形', '等脚台形', '台形', '四角形', '五角形', '六角形', '正六角形'];
+addGame({ id: 'cut', title: '立体を切ろう', got: () => {
+  const st = lsGet('tangocho-cut-v1'), have = new Set();
+  for (const o of [st.got, st.all]) if (o && typeof o === 'object') for (const k of Object.keys(o)) have.add(k);
+  if (st.park && typeof st.park === 'object') for (const p of Object.values(st.park)) if (p && typeof p === 'object') for (const k of Object.keys(p)) have.add(k);
+  return CUT.filter(n => have.has(n)).map(n => ({ id: n, name: n, kind: '切り口' }));
+} }, true);
+addGame({ id: 'chiso', title: '地層ストン', got: () => { const z = lsGet('tangocho-chiso-v1').z || {}; return fromTable('chiso', k => okN(z[k])); } }, true);
+addGame({ id: 'baibai', title: 'ねこのお店', got: () => { const z = lsGet('tangocho-baibai-v1').zk || {}; return fromTable('baibai', k => okN(z[k])); } }, true);
+addGame({ id: 'newton', title: 'しゅるしゅる行列', got: () => {
+  const z = lsGet('tangocho-newton-v1').zk || {};
+  return fromTable('newton', k => !!(z[k] && typeof z[k] === 'object')).map(x => Object.assign(x, { back: typeof z[x.id].r === 'string' ? z[x.id].r : '' }));
+} }, true);
+addGame({ id: 'shitsudo', title: 'ねこの肉球まど', got: () => { const z = lsGet('tangocho-shitsudo-v1').paw || {}; return fromTable('shitsudo', k => okN(z[k])); } }, true);
+addGame({ id: 'imozuru', title: 'いもづる交換所', got: () => {
+  const z = lsGet('tangocho-imozuru-v1').zk || {};
+  return Object.keys(z).filter(k => z[k] && typeof z[k] === 'object' && typeof z[k].t === 'string' && z[k].t).map(k => ({ id: k, name: z[k].t, kind: 'つる' }));
+} }, true);
+addGame({ id: 'ouchi', title: 'ねこのおうち工房', got: () => { const z = lsGet('tangocho-ouchi-v1').col || {}; return fromTable('ouchi', k => !!(z[k] && typeof z[k] === 'object' && okN(z[k].c))); } }, true);
+addGame({ id: 'shoka', title: '消化モグモグ', got: () => { const z = lsGet('tangocho-shoka-v1').col || {}; return fromTable('shoka', k => !!z[k]); } }, true);
+// いま持っている図鑑の項目（kind のあるもの）。ゲームごと
+const zkGames = () => games.map(g => ({ g, it: gameItems(g).filter(x => x.kind) })).filter(x => x.it.length);
+const nekoGames = () => games.map(g => ({ g, it: gameItems(g).filter(x => !x.kind) })).filter(x => x.it.length);
+const skey = (gid, item) => gid + '\n' + item;
+// 初めて見た日を書く（見はじめた日に持っていたものは「その日までに」）。書くのは、ふえたときだけ
+let zsBusy = false;
+const seenScan = () => {
+  if (!loaded || loadNg || zsBusy) return;
+  const day = dayOf(Date.now()), add = [], nb = [];
+  for (const g of games) {
+    const it = gameItems(g).filter(x => x.kind), first = !zseen.base[g.id];
+    if (first && it.length < gameItems(g).length) continue;   // 図鑑ではない登録（算数のごほうびなど）
+    if (first) nb.push(g.id);
+    for (const x of it) { const k = skey(g.id, x.id); if (!zseen.m[k]) add.push([k, (first ? '<' : '') + day]); }
+  }
+  if (!add.length && !nb.length) return;
+  zsBusy = true;
+  tx('readwrite', (bs, cs, box) => {
+    const q = cs.get('zseen');
+    q.onsuccess = () => { const z = normSeen(q.result); for (const gid of nb) if (!z.base[gid]) z.base[gid] = day; for (const [k, v] of add) if (!z.m[k]) z.m[k] = v; cs.put(z, 'zseen'); box.v = z; };
+  }).then(z => { if (z) zseen = z; zsBusy = false; }, () => { zsBusy = false; });
+};
+const seenTxt = v => typeof v === 'string' && DAYRE.test(v) ? (v[0] === '<' ? md(Date.parse(v.slice(1) + 'T12:00:00')) + 'までに手に入れた' : md(Date.parse(v + 'T12:00:00')) + 'に手に入れた') : '';
+
 /* ---------- 文（裏の一言・名前）。学習の内容は、その都度ひらけている教材からだけ引く ---------- */
 const nm = r => {
   const i = IN();
@@ -12067,10 +12280,11 @@ const nm = r => {
   if (r.kind === 'deck') { const t = i && !i.locked() && r.dk ? i.deckTitle(r.dk) : ''; return t || 'カード'; }
   if (r.kind === 'calc') return '計算と逆算';
   if (r.kind === 'exam') return r.gone ? '思い出のねこ' : (r.sj ? r.sj + 'の過去問' : '過去問');
-  if (r.kind === 'game') { const g = games.find(x => x.id === r.gid); const it = g && gameItems(g).find(x => x.id === r.item); return it ? it.name : (g ? g.title : 'ゲーム'); }
+  if (r.kind === 'game') { const g = gameOf(r.gid); const it = g && gameItems(g).find(x => x.id === r.item); return it ? it.name : (g ? g.title : 'ゲーム'); }
+  if (r.kind === 'zk') { const it = itemOf(r.gid, r.item); return (it && it.name) || r.nm || '図鑑'; }
   return 'バッジ';
 };
-const defName = r => r.alias || (r.kind === 'redo' && r.g ? (r.conf === 'self' ? '自分で確認' : '自力でできた') : KIND[r.kind] || 'バッジ');
+const defName = r => r.alias || (r.kind === 'redo' && r.g ? (r.conf === 'self' ? '自分で確認' : '自力でできた') : r.kind === 'zk' ? nm(r) : KIND[r.kind] || 'バッジ');
 const backLines = r => {
   const L = [];
   if (r.kind === 'redo') {
@@ -12086,32 +12300,38 @@ const backLines = r => {
     if (r.gone) L.push(['思い出のねこ', '']);
     else L.push([(r.sj || '過去問') + 'を1回分解いた', md(r.p)]);
   } else if (r.kind === 'game') {
-    const g = games.find(x => x.id === r.gid);
+    const g = gameOf(r.gid);
     L.push([(g ? g.title : 'ゲーム') + 'で見つけた', md(r.p)]);
   }
   return L;
 };
-const backHTML = r => '<div class="bagBack"><b>' + esc(nm(r)) + '</b>' + backLines(r).map(([a, b, gold]) => (gold ? '<em>★' + esc(a) + '</em>' : '<span>' + esc(a) + '</span>') + (b ? '<small>' + esc(b) + '</small>' : '')).join('') + '</div>';
+// 図鑑バッジの裏：名前・一言・ゲームの名前・手に入れた日（作った時に写した文。日は初めて見た日。分からないときは作った日「までに」）
+const zBack = r => {
+  const g = gameOf(r.gid), it = itemOf(r.gid, r.item);
+  const bk = (it && it.back) || r.bk || '', gt = (g && g.title) || r.gt || '';
+  const when = seenTxt(r.seen) || seenTxt(zseen.m[skey(r.gid, r.item)]) || (r.made ? md(r.made) + 'までに手に入れた' : '');
+  return '<div class="bagBack bagBackZ"><b>' + esc(nm(r)) + '</b>' + (bk ? '<span>' + esc(bk) + '</span>' : '') + '<small>' + esc(gt + (r.sec ? '　' + r.sec : '')) + '</small>' + (when ? '<em>' + esc(when) + '</em>' : '') + '</div>';
+};
+const backHTML = r => r.kind === 'zk' ? zBack(r) : '<div class="bagBack"><b>' + esc(nm(r)) + '</b>' + backLines(r).map(([a, b, gold]) => (gold ? '<em>★' + esc(a) + '</em>' : '<span>' + esc(a) + '</span>') + (b ? '<small>' + esc(b) + '</small>' : '')).join('') + '</div>';
+// 図鑑の絵：ゲームがいまくれる絵（あれば）、なければ作った時に写した絵
+const zPic = r => { const it = itemOf(r.gid, r.item); return (it && it.pic && cleanPic(it.pic)) || r.pic || ''; };
+// 絵のない図鑑バッジのおもて：ゲームの名前と項目の名前（小さいときは名前の1字目だけ）
+const noPic = (gt, name, tiny) => tiny ? '<span class="bagNoPic bagTiny"><b>' + esc(Array.from(name || '？')[0]) + '</b></span>' : '<span class="bagNoPic"><small>' + esc(gt) + '</small><b>' + esc(name) + '</b></span>';
 const pinHTML = (r, bp, extra) => {
+  const tiny = bp === '26px' || bp === '18px';
+  if (r && r.kind === 'zk') {
+    const u = picUrl(zPic(r)), g = gameOf(r.gid);
+    return '<span class="bagPin bagZ' + (extra ? ' ' + extra : '') + '"' + (bp ? ' style="--bp:' + bp + '"' : '') + '>' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" decoding="async" draggable="false">' : noPic((g && g.title) || r.gt || '', nm(r), tiny)) + '</span>';
+  }
   const s = r && faceSrc(r.face);
   return '<span class="bagPin' + (r && r.g ? ' bagAu' : '') + (r && r.gone ? ' bagOld' : '') + (extra ? ' ' + extra : '') + '"' + (bp ? ' style="--bp:' + bp + '"' : '') + '>' +
     (s ? '<img src="' + esc(s) + '" alt="" loading="lazy" decoding="async" draggable="false">' : '<span class="bagNo">写真を<br>選び直す</span>') + (r && r.g ? STAR : '') + '</span>';
 };
-const made = r => !!(r && r.face);
-const wait = r => !!(r && !r.face && !r.gone);
+const made = r => !!(r && (r.kind === 'zk' ? r.made : r.face));
+const wait = r => !!(r && r.kind !== 'zk' && !r.face && !r.gone);
 const list = () => Array.from(all.values()).sort((a, b) => (b.made || b.at || 0) - (a.made || a.at || 0));
-
-/* ---------- ゲームの図鑑（ゲームが登録する。立体を切ろうは記録を読むだけ） ---------- */
-const games = [];
-const gameItems = g => { try { const a = g.got(); return Array.isArray(a) ? a.filter(x => x && typeof x.id === 'string' && typeof x.name === 'string').slice(0, 400) : []; } catch (e) { return []; } };
-const addGame = g => { if (!g || typeof g.id !== 'string' || typeof g.got !== 'function' || games.some(x => x.id === g.id)) return false; games.push({ id: g.id, title: String(g.title || g.id), got: g.got }); return true; };
-const CUT = ['正三角形', '二等辺三角形', '直角二等辺三角形', '直角三角形', '三角形', '正方形', '長方形', 'ひし形', '平行四辺形', '等脚台形', '台形', '四角形', '五角形', '六角形', '正六角形'];
-addGame({ id: 'cut', title: '立体を切ろう', got: () => {
-  const st = lsGet('tangocho-cut-v1'), have = new Set();
-  for (const o of [st.got, st.all]) if (o && typeof o === 'object') for (const k of Object.keys(o)) have.add(k);
-  if (st.park && typeof st.park === 'object') for (const p of Object.values(st.park)) if (p && typeof p === 'object') for (const k of Object.keys(p)) have.add(k);
-  return CUT.filter(n => have.has(n)).map(n => ({ id: n, name: n }));
-} });
+const nekoL = () => list().filter(r => !isZ(r));
+const zkL = () => list().filter(r => isZ(r) && r.made);
 
 /* ---------- 本体からの知らせ ---------- */
 const B = {};
@@ -12210,15 +12430,30 @@ B.unmarkSoon = (k, t) => {
     del(id, cur => cur.mt === t && !cur.face).then(x => { if (!x) go(); else paint(); }, () => {});
   }, 0);
 };
-B.home = () => { try { paint(); hojoScan(); } catch (e) {} };
+B.home = () => { try { paint(); hojoScan(); hojoSay(); } catch (e) {} };
 // 補助輪の「いっしょに解こう」を最後まで進めた解き直しの問題（その日・使いはじめた日から）にも、銀のバッジを1つ。
 // 部品の記録（tangocho-hojo-v1 の f）を読むだけ。解き直しの初回と同じID（redo:問題ID）なので、どちらから来ても1つ
-let hojoSeen = null;
+// 「いっしょに解けたね！　バッジを作れるよ」は、補助輪・答える画面・バッグの画面が出ていない、落ち着いたときだけ出す（12/14）。
+// 補助輪は閉じてすぐ次の問題で開き直すことがあるので、閉じてから少し待って、まだ閉じていたら出す。補助輪が開いたら下げる
+let hojoSeen = null, hojoQ = [], hojoT = 0;
+const calmNow = () => !visV('hitoView') && !answering() && !(mkV && !mkV.hidden) && !(gV && !gV.hidden) && !(bagV && !bagV.hidden);
+const hojoSay = () => {
+  clearTimeout(hojoT);
+  if (!hojoQ.length) return;
+  hojoT = setTimeout(() => {
+    if (!calmNow()) return;   // 落ち着かないうちは待つ（ホームにもどったときにもう一度見る）。バッジは「あとで作る」に入っている
+    const now = Date.now(), id = (hojoQ.filter(x => now - x.t < 300000 && wait(all.get(x.id))).pop() || {}).id; hojoQ = [];   // 5分より前の分は出さない
+    if (id) toast(k1('いっしょに解けたね！') + k1('バッジを作れるよ'), '作る', () => maker(id), id);
+  }, 450);
+};
 const hojoWatch = () => {   // 補助輪の画面が閉じたら、すぐに見る（ホームにもどるのを待たない）
   const v = document.getElementById('hitoView');
   if (!v || v === hojoSeen || !window.MutationObserver) return;
   hojoSeen = v;
-  new MutationObserver(() => { if (v.hidden) setTimeout(hojoScan, 0); }).observe(v, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => {
+    if (v.hidden) { setTimeout(hojoScan, 0); hojoSay(); }
+    else { clearTimeout(hojoT); if (toastId.startsWith('redo:')) toastOff(); }   // 開いたら、出ている知らせを下げる
+  }).observe(v, { attributes: true, attributeFilter: ['hidden'] });
 };
 const hojoScan = () => {
   if (!loaded || !conf.since) return;
@@ -12233,12 +12468,12 @@ const hojoScan = () => {
     let f = null; try { f = H.record(qid).f; } catch (e) {}
     if (typeof f !== 'string' || f < conf.since || !i.redoName(qid)) continue;   // 使いはじめた日より前の練習には配らない
     upd(id, cur => cur ? null : newRec(id, { kind: 'redo', sj: String(i.redoName(qid).subj || '').slice(0, 4), p: f === t ? Date.now() : Date.parse(f + 'T12:00:00') || Date.now(), via: 'hojo' })).then(r => {
-      paint(); if (r.wrote && wait(r.rec) && f === t) toast(k1('いっしょに解けたね！') + k1('バッジを作れるよ'), '作る', () => maker(id), id);   // 前の日の分は「あとで作る」に静かに入る
+      paint(); if (r.wrote && wait(r.rec) && f === t) { hojoQ.push({ id, t: Date.now() }); hojoSay(); }   // 前の日の分は「あとで作る」に静かに入る
     }, () => {});
   }
 };
-B.addGame = g => { const ok = addGame(g); if (ok) paint(); return ok; };
-B.open = () => openBag();
+B.addGame = g => { const ok = addGame(g, false); if (ok) paint(); return ok; };
+B.open = z => openBag(z === 'zk' ? 'zk' : 'neko');
 // 2回目（猫のおふざけ）などがつなぐ口。つなぐものがなくても、ここまでの動きは変わらない
 const ev = {};
 const emit = (n, x) => { for (const f of ev[n] || []) { try { f(x); } catch (e) {} } };
@@ -12253,7 +12488,7 @@ B.chime = k => { if (CH[k]) chime(k); };
 B.calm = () => reduced();
 B.quiet = () => muted();
 B.answering = () => answering();
-B.version = 1;
+B.version = 2;   // 第2版：got() の項目に pic・back・kind（図鑑バッジ）
 window.NekoBag = B;
 
 /* ---------- 小さな反応 ---------- */
@@ -12316,14 +12551,30 @@ for (const ev of ['pointerup', 'pointercancel', 'scroll', 'blur']) addEventListe
 /* ---------- ホームの帯（どこまでやった？のとなり） ---------- */
 const go = document.createElement('button');
 go.type = 'button'; go.className = 'bagGo'; go.id = 'bagGo';
-go.addEventListener('click', () => openBag());
+go.addEventListener('click', () => openBag('neko'));
+// 図鑑バッグの帯（推しねこバッグの帯のすぐ下。図鑑の項目か図鑑バッジがあるときだけ出す）
+const goZ = document.createElement('button');
+goZ.type = 'button'; goZ.className = 'bagGo bagGoZ'; goZ.id = 'bagGoZ'; goZ.hidden = true;
+goZ.addEventListener('click', () => openBag('zk'));
 const goPlace = () => {
   const head = document.querySelector('#main .head'); if (!head) return;
   const pg = $b('pgGo'), after = pg && pg.parentNode === head.parentNode ? pg : head;
   if (go.previousElementSibling !== after || go.parentNode !== head.parentNode) after.after(go);
+  if (goZ.previousElementSibling !== go) go.after(goZ);
+};
+const goZPaint = () => {
+  const zl = zkL(), n = zkGames().reduce((a, x) => a + x.it.length, 0);
+  goZ.hidden = !zl.length && !n;
+  if (goZ.hidden) return;
+  setDye(goZ, true);
+  const slots = zcf.zs.map(id => all.get(id)).map(r => made(r) ? pinHTML(r, '18px') : '<span class="bagHole">✧</span>').join('');
+  const h = '<span class="bagGoBag bagGoBagZ" aria-hidden="true">' + slots + '</span><span class="bagGoT"><b>図鑑バッグ</b><small>' +
+    (loadNg ? k1('いまは開けないよ') : zl.length ? k1('図鑑のバッジ　' + zl.length + 'こ') : k1('図鑑の絵を') + k1('缶バッジにできるよ')) + '</small></span><i class="bagGoA" aria-hidden="true">›</i>';
+  if (goZ.dataset.h !== h) { goZ.dataset.h = h; goZ.innerHTML = h; }
+  goZ.setAttribute('aria-label', '図鑑バッグ。' + (zl.length ? '図鑑のバッジ' + zl.length + 'こ' : '図鑑の絵を缶バッジにできるよ'));
 };
 const goPaint = () => {
-  const L = list(), mk = L.filter(made), wt = L.filter(wait);
+  const L = nekoL(), mk = L.filter(made), wt = L.filter(wait);
   setDye(go);
   const slots = conf.slots.map(id => all.get(id)).map(r => made(r) ? pinHTML(r, '26px') : '<span class="bagHole">✧</span>').join('');
   const h = '<span class="bagGoBag" aria-hidden="true">' + slots + '</span><span class="bagGoT"><b>推しねこバッグ</b><small>' +
@@ -12331,6 +12582,7 @@ const goPaint = () => {
     (wt.length ? '<span class="bagGoL">あとで作る　' + wt.length + 'こ</span>' : '') + '</span><i class="bagGoA" aria-hidden="true">›</i>';
   if (go.dataset.h !== h) { go.dataset.h = h; go.innerHTML = h; emit('home', go); }
   go.setAttribute('aria-label', '推しねこバッグ。' + (mk.length ? 'バッジ' + mk.length + 'こ' : 'まだバッジはないよ') + (wt.length ? '。あとで作る' + wt.length + 'こ' : ''));
+  goZPaint();
 };
 
 /* ---------- 画面（バッグ・くわしい画面・缶バッジ屋さん・金色）。はじめて使うときに作る ---------- */
@@ -12340,7 +12592,8 @@ let pickSlot = -1, lastFocus = null;
 const ensure = () => {
   if (bagV) return;
   bagV = mk('bagV', 'bagV', '<div class="bagIn"><div class="bagTop"><button class="bagX bagXr" type="button" data-bag="x" aria-label="もどる">×</button><h2 id="bagVH" tabindex="-1">推しねこバッグ</h2></div>' +
-    '<div class="bagBag" id="bagBag"><span class="bagZip"></span><div class="bagSlots" id="bagSlots"></div></div>' +
+    '<div class="bagSeg" id="bagSeg" role="tablist" aria-label="バッグをえらぶ"><button type="button" role="tab" data-mode="neko">推しねこ</button><button type="button" role="tab" data-mode="zk">図鑑</button></div>' +
+    '<div class="bagBag" id="bagBag"><span class="bagZip"></span><span class="bagFlap" aria-hidden="true"></span><div class="bagSlots" id="bagSlots"></div></div>' +
     '<div class="bagDye" id="bagDye" role="radiogroup" aria-label="バッグの色"></div><p class="bagHint" id="bagHint" aria-live="polite"></p>' +
     '<div id="bagLaterBox"></div><div id="bagColBox"></div><div id="bagGameBox"></div></div>');
   bagV.setAttribute('role', 'dialog'); bagV.setAttribute('aria-modal', 'true'); bagV.setAttribute('aria-labelledby', 'bagVH');
@@ -12358,38 +12611,81 @@ const ensure = () => {
     if (!gV.hidden) closeGold(); else if (!mkV.hidden) closeMaker(); else if (!sh.hidden) closeSh(); else if (!bagV.hidden) closeBag();
   });
 };
-const openBag = () => {
+let bagMode = 'neko';   // 'neko'＝推しねこバッグ、'zk'＝図鑑バッグ
+let zView = [];         // 図鑑の一覧に出した項目（押したボタンの番号 → { g, it }）
+const openBag = mode => {
   ensure(); lastFocus = document.activeElement; pickSlot = -1;
+  if (mode === 'zk' || mode === 'neko') bagMode = mode;
+  GT.clear();   // 開くときは、ゲームの図鑑を読み直す
   bagV.hidden = false; bagPaint();
   try { $b('bagVH').focus({ preventScroll: true }); } catch (e) {}
-  if (!conf.demo.bag && list().some(made)) setTimeout(() => demo('bag'), 300);
+  demoBag();
   if (!loaded) load();
 };
+// 指のお手本：推しねこはバッジがあるとき、図鑑は図鑑の項目があるとき。それぞれ初めての1回だけ
+const demoBag = () => {
+  if (bagMode === 'zk') { if (!conf.demo.zbag && zView.length) setTimeout(() => demo('zbag'), 300); }
+  else if (!conf.demo.bag && nekoL().some(made)) setTimeout(() => demo('bag'), 300);
+};
 const closeBag = () => { if (!bagV) return; bagV.hidden = true; closeSh(); try { if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true }); } catch (e) {} paint(); };
+const slotsNow = () => bagMode === 'zk' ? zcf.zs : conf.slots;
 const bagPaint = () => {
   if (!bagV || bagV.hidden) return;
-  setDye($b('bagBag'));
-  const L = list(), mkL = L.filter(made), wt = L.filter(wait);
-  $b('bagSlots').innerHTML = conf.slots.map((id, i) => {
+  const z = bagMode === 'zk', bag = $b('bagBag');
+  setDye(bag, z); bag.classList.toggle('bagBagZ', z);
+  $b('bagVH').textContent = z ? '図鑑バッグ' : '推しねこバッグ';
+  for (const b of $b('bagSeg').querySelectorAll('[data-mode]')) b.setAttribute('aria-selected', String(b.dataset.mode === bagMode));
+  const sl = $b('bagSlots'); sl.classList.toggle('bagSlotsZ', z);
+  const D = z ? ZDYE : DYE, col = z ? zcf.zc : conf.color;
+  $b('bagDye').innerHTML = D.map((d, i) => '<button type="button" role="radio" aria-checked="' + (col === i) + '" data-dye="' + i + '" style="--d:linear-gradient(157deg,' + d[2] + ',' + d[1] + ' 62%,' + d[3] + ')"><span>' + d[0] + '</span></button>').join('');
+  sl.innerHTML = slotsNow().map((id, i) => {
     const r = all.get(id);
-    return '<button type="button" class="bagSlot' + (pickSlot === i ? ' bagSel' : '') + '" data-slot="' + i + '" aria-label="' + (i + 1) + 'ばんめ。' + (made(r) ? esc(defName(r)) + '。押すとくわしく見る' : 'あいている。押してから、コレクションのバッジをえらぶ') + '">' + (made(r) ? pinHTML(r) : '<span class="bagHole">✧</span>') + '</button>';
+    return '<button type="button" class="bagSlot' + (pickSlot === i ? ' bagSel' : '') + '" data-slot="' + i + '" aria-label="' + (i + 1) + 'ばんめ。' + (made(r) ? esc(defName(r)) + '。押すとくわしく見る' : 'あいている。押してから、下のバッジをえらぶ') + '">' + (made(r) ? pinHTML(r) : '<span class="bagHole">✧</span>') + '</button>';
   }).join('');
-  $b('bagDye').innerHTML = DYE.map((d, i) => '<button type="button" role="radio" aria-checked="' + (conf.color === i) + '" data-dye="' + i + '" style="--d:linear-gradient(157deg,' + d[2] + ',' + d[1] + ' 62%,' + d[3] + ')"><span>' + d[0] + '</span></button>').join('');
+  if (z) { zPaint(); return; }
+  zView = [];
+  const L = nekoL(), mkL = L.filter(made), wt = L.filter(wait);
   $b('bagHint').textContent = loadNg ? 'バッグを読みこめなかったよ。勉強はそのままできるよ' : pickSlot >= 0 ? (mkL.length ? 'つけたいバッジを、下のコレクションから押してね' : 'まだバッジがないよ') : mkL.length ? 'バッジを押すと、裏が見えるよ' : '';
   $b('bagLaterBox').innerHTML = wt.length ? '<h3>あとで作る<small>' + wt.length + 'こ</small></h3><div class="bagLater">' + wt.map(r => '<button type="button" class="bagLt" data-make="' + esc(r.id) + '"><span class="bagHole' + (r.g ? ' bagG' : '') + '">✧</span><span><b>' + esc(r.g ? '金色で作れるよ' : KIND[r.kind] || 'バッジ') + '</b><small>' + esc(nm(r) === KIND[r.kind] ? ((backLines(r)[0] || [''])[0]) : nm(r)) + '　' + md(r.p) + '</small></span><i>作る ›</i></button>').join('') + '</div>' : '';
   $b('bagColBox').innerHTML = '<h3>コレクション<small>' + mkL.length + 'こ</small></h3>' + (mkL.length ? '<div class="bagGrid' + (pickSlot >= 0 ? ' bagPick' : '') + '">' + mkL.map(r => '<button type="button" class="bagCell' + (conf.slots.includes(r.id) ? ' bagOn' : '') + '" data-pin="' + esc(r.id) + '">' + pinHTML(r) + '<small>' + esc(defName(r)) + '</small></button>').join('') + '</div>'
     : '<p class="bagEmpty">ここに好きな顔を飾れるよ。解き直し・カード・計算をひと区切りすると、ねこの缶バッジを作れるよ。</p>');
-  const gs = games.map(g => ({ g, it: gameItems(g) })).filter(x => x.it.length);
-  $b('bagGameBox').innerHTML = gs.length ? '<h3>ゲームの図鑑から</h3>' + gs.map(({ g, it }) => '<p class="bagNote">' + esc(g.title) + '</p><div class="bagGm">' + it.map(x => { const id = 'game:' + g.id + ':' + x.id, r = all.get(id); return '<button type="button" data-game="' + esc(id) + '"' + (r ? ' class="bagOn"' : '') + '>' + esc(x.name) + (r ? (made(r) ? '　✓' : '　あとで作る') : '') + '</button>'; }).join('') + '</div>').join('') : '';
+  // 図鑑ではない登録（算数のごほうびなど）は、今までどおり猫の顔のバッジ
+  const gs = nekoGames();
+  $b('bagGameBox').innerHTML = gs.length ? '<h3>ごほうびから</h3>' + gs.map(({ g, it }) => '<p class="bagNote">' + esc(g.title) + '</p><div class="bagGm">' + it.map(x => { const id = 'game:' + g.id + ':' + x.id, r = all.get(id); return '<button type="button" data-game="' + esc(id) + '"' + (r ? ' class="bagOn"' : '') + '>' + esc(x.name) + (r ? (made(r) ? '　✓' : '　あとで作る') : '') + '</button>'; }).join('') + '</div>').join('') : '';
+};
+// 図鑑バッグ：つけたバッジ・図鑑バッジのコレクション・ゲームの図鑑から（手に入れた項目だけ）
+const zPaint = () => {
+  const zl = zkL(), gs = zkGames();
+  zView = [];
+  $b('bagHint').textContent = loadNg ? 'バッグを読みこめなかったよ。ゲームはそのままできるよ' : pickSlot >= 0 ? (zl.length ? 'つけたいバッジを、下の図鑑バッジから押してね' : 'まだ図鑑バッジがないよ') : zl.length ? 'バッジを押すと、裏が見えるよ' : gs.length ? '下の図鑑から、缶バッジにしたいものを押してね' : '';
+  $b('bagLaterBox').innerHTML = '';
+  $b('bagColBox').innerHTML = zl.length ? '<h3>図鑑バッジ<small>' + zl.length + 'こ</small></h3><div class="bagGrid' + (pickSlot >= 0 ? ' bagPick' : '') + '">' + zl.map(r => '<button type="button" class="bagCell' + (zcf.zs.includes(r.id) ? ' bagOn' : '') + '" data-pin="' + esc(r.id) + '">' + pinHTML(r) + '<small>' + esc(defName(r)) + '</small></button>').join('') + '</div>' : '';
+  if (!gs.length) { $b('bagGameBox').innerHTML = '<p class="bagEmpty">あそぶのゲームで図鑑に入ったものを、缶バッジにできるよ。ゲームで図鑑に何か入ったら、ここに出てくるよ。</p>'; return; }
+  $b('bagGameBox').innerHTML = '<h3>ゲームの図鑑から</h3>' + gs.map(({ g, it }) => {
+    const secs = [];
+    for (const x of it) { let s = secs.find(y => y.k === x.kind); if (!s) secs.push(s = { k: x.kind, a: [] }); s.a.push(x); }
+    return '<p class="bagNote bagZg">' + esc(g.title) + '<small>' + it.length + 'こ</small></p>' + secs.map(s => (secs.length > 1 || s.k !== g.title ? '<p class="bagZs">' + esc(s.k) + '</p>' : '') + '<div class="bagZl">' + s.a.map(x => {
+      const n = zView.push({ g, it: x }) - 1, zr = all.get('zk:' + g.id + ':' + x.id), cr = all.get('game:' + g.id + ':' + x.id);
+      const u = picUrl(cleanPic(x.pic)), mark = made(zr) ? '<i class="bagZm" aria-hidden="true">✓</i>' : cr ? '<i class="bagZm bagZn" aria-hidden="true">ねこ</i>' : '';
+      return '<button type="button" class="bagZc' + (made(zr) ? ' bagOn' : '') + '" data-zk="' + n + '" aria-label="' + esc(x.name + (made(zr) ? '。缶バッジにしたよ' : cr ? '。ねこのバッジにしたよ' : '。押すと缶バッジにできる')) + '"><span class="bagZf">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" decoding="async" draggable="false">' : noPic(g.title, x.name, false)) + mark + '</span><small>' + esc(x.name) + '</small></button>';
+    }).join('') + '</div>').join('');
+  }).join('');
 };
 const bagClick = e => {
   const t = e.target;
   if (t.closest('[data-bag="x"]')) { closeBag(); return; }
+  const mo = t.closest('[data-mode]');
+  if (mo) { if (mo.dataset.mode !== bagMode) { bagMode = mo.dataset.mode; pickSlot = -1; chime('tap'); bagPaint(); demoBag(); } return; }
   const dy = t.closest('[data-dye]');
-  if (dy) { const c = +dy.dataset.dye; conf.color = c; setDye($b('bagBag')); setDye(go); chime('tap'); confUpd(x => { x.color = c; }).then(() => { bagPaint(); goPaint(); }, () => {}); bagPaint(); return; }
+  if (dy) {
+    const c = +dy.dataset.dye, z = bagMode === 'zk';
+    if (z) zcf.zc = c; else conf.color = c;
+    setDye($b('bagBag'), z); chime('tap');
+    (z ? zcUpd(x => { x.zc = c; }) : confUpd(x => { x.color = c; })).then(() => { bagPaint(); goPaint(); }, () => {}); bagPaint(); return;
+  }
   const sl = t.closest('[data-slot]');
   if (sl) {
-    const i = +sl.dataset.slot, r = all.get(conf.slots[i]);
+    const i = +sl.dataset.slot, r = all.get(slotsNow()[i]);
     if (made(r) && pickSlot < 0) { detail(r.id); return; }
     pickSlot = pickSlot === i ? -1 : i; bagPaint(); return;
   }
@@ -12401,6 +12697,15 @@ const bagClick = e => {
   }
   const mkb = t.closest('[data-make]');
   if (mkb) { maker(mkb.dataset.make); return; }
+  const zc = t.closest('[data-zk]');
+  if (zc) {
+    const v = zView[+zc.dataset.zk]; if (!v) return;
+    const zid = 'zk:' + v.g.id + ':' + v.it.id, cid = 'game:' + v.g.id + ':' + v.it.id;
+    if (made(all.get(zid))) { detail(zid); return; }
+    const cr = all.get(cid);   // 前に猫の顔のバッジにした項目は、そのバッジを開く（同じ項目から2つは作らない）
+    if (cr) { if (made(cr)) detail(cid); else maker(cid); return; }
+    zMaker(v.g, v.it); return;
+  }
   const gm = t.closest('[data-game]');
   if (gm) {
     const id = gm.dataset.game, [, gid, ...rest] = id.split(':'), item = rest.join(':');
@@ -12409,32 +12714,32 @@ const bagClick = e => {
     upd(id, cur => cur ? null : newRec(id, { kind: 'game', gid, item })).then(() => maker(id), () => toast('バッグに保存できなかったよ'));
   }
 };
-// i 番目に id をつける（ほかの場所にあれば外す。同じバッジを2か所に飾らない）
-const place = (id, i, done) => confUpd(c => { c.slots = c.slots.map(x => x === id ? null : x); c.slots[i] = id; }).then(() => {
+// i 番目に id をつける（ほかの場所にあれば外す。同じバッジを2か所に飾らない）。図鑑バッジは図鑑バッグ、ほかは推しねこバッグ
+const place = (id, i, done) => { const k = SK(id); return slotUpd(k, a => { a = a.map(x => x === id ? null : x); a[i] = id; return a; }).then(() => {
   chime('snap'); bagPaint(); goPaint();
-  const el = bagV && bagV.querySelector('[data-slot="' + i + '"] .bagPin');
+  const el = bagV && (bagMode === 'zk') === (k === 'zs') && bagV.querySelector('[data-slot="' + i + '"] .bagPin');
   if (el && !reduced()) el.classList.add('bagPop');
   if (done) done();
-}, () => toast('バッグに保存できなかったよ。もう一度ためしてね'));
-const unplace = id => confUpd(c => { c.slots = c.slots.map(x => x === id ? null : x); }).then(() => { bagPaint(); goPaint(); }, () => toast('バッグに保存できなかったよ'));
+}, () => toast('バッグに保存できなかったよ。もう一度ためしてね')); };
+const unplace = id => { const k = SK(id); return slotUpd(k, a => a.map(x => x === id ? null : x)).then(() => { bagPaint(); goPaint(); }, () => toast('バッグに保存できなかったよ')); };
 
 // バッジのくわしい画面
 let shId = null;
 const detail = id => {
   ensure(); const r = all.get(id); if (!r) return;
   shId = id;
-  const on = conf.slots.includes(id), vid = r.face && r.face.m === 'v' && FIDX[r.face.id] ? FIDX[r.face.id].v : '';
+  const z = isZ(r), on = slotArr(SK(id)).includes(id), vid = r.face && r.face.m === 'v' && FIDX[r.face.id] ? FIDX[r.face.id].v : '';
   sh.innerHTML = '<div class="bagShIn" role="dialog" aria-modal="true" aria-labelledby="bagShH"><h4 id="bagShH">' + esc(defName(r)) + '</h4>' +
-    '<div class="bagFlip' + (r.g ? ' bagAu' : '') + '" id="bagShFlip" style="--fz:min(210px,58vw)" role="button" tabindex="0" aria-label="押すと裏と表が入れかわる"><div class="bagFlipIn"><div class="bagFlipF">' + pinHTML(r) + '</div><div class="bagFlipB">' + backHTML(r) + '</div></div></div>' +
-    (made(r) && !faceSrc(r.face) ? '<p class="bagSay">写真が見つからないよ。「顔を変える」で選び直してね</p>' : '') +
-    '<div class="bagShRow"><button type="button" class="btn ghost" data-sh="flip">裏を見る</button>' + (made(r) ? '<button type="button" class="btn main" data-sh="' + (on ? 'off' : 'on') + '">' + (on ? 'バッグから外す' : 'バッグにつける') + '</button>' : '') + '</div>' +
-    '<div class="bagShRow"><button type="button" class="btn ghost" data-sh="face">顔を変える</button>' + (vid ? '<button type="button" class="btn ghost" data-sh="vid">動画をもう一度</button>' : '') + '</div>' +
+    '<div class="bagFlip' + (r.g ? ' bagAu' : '') + '" id="bagShFlip" style="--fz:' + (z ? 'min(230px,72vw)' : 'min(210px,58vw)') + '" role="button" tabindex="0" aria-label="押すと裏と表が入れかわる"><div class="bagFlipIn"><div class="bagFlipF">' + pinHTML(r) + '</div><div class="bagFlipB">' + backHTML(r) + '</div></div></div>' +
+    (!z && made(r) && !faceSrc(r.face) ? '<p class="bagSay">写真が見つからないよ。「顔を変える」で選び直してね</p>' : '') +
+    '<div class="bagShRow"><button type="button" class="btn ghost" data-sh="flip">裏を見る</button>' + (made(r) ? '<button type="button" class="btn main" data-sh="' + (on ? 'off' : 'on') + '">' + (on ? 'バッグから外す' : z ? '図鑑バッグにつける' : 'バッグにつける') + '</button>' : '') + '</div>' +
+    (z ? '' : '<div class="bagShRow"><button type="button" class="btn ghost" data-sh="face">顔を変える</button>' + (vid ? '<button type="button" class="btn ghost" data-sh="vid">動画をもう一度</button>' : '') + '</div>') +
     '<div class="bagShRow"><button type="button" class="btn ghost" data-sh="x">とじる</button></div></div>';
   sh.hidden = false;
   try { sh.querySelector('[data-sh="x"]').focus({ preventScroll: true }); } catch (e) {}
   emit('sheet', { el: sh.querySelector('.bagShIn'), id });
 };
-const closeSh = () => { if (sh) { sh.hidden = true; sh.innerHTML = ''; } shId = null; };
+const closeSh = () => { if (sh) { sh.hidden = true; sh.innerHTML = ''; sh.onclick = null; } shId = null; };
 // くるっと返す：横にしぼむ→裏と表を入れかえる→ひろがる（動きを減らす設定では、すぐ入れかえる）
 const flipIt = (el, btn, words) => {
   if (!el || el.classList.contains('bagTurn')) return;
@@ -12459,16 +12764,18 @@ const shClick = e => {
 };
 // バッグにつける：あいているところへ。いっぱいなら、どれと入れ替えるか聞く
 const attach = (id, from) => {
-  const i = conf.slots.indexOf(id);
-  if (i >= 0) { if (from === 'maker') { closeMaker(); openBag(); } toast('もうバッグについているよ'); return; }
-  const free = conf.slots.indexOf(null);
-  if (free >= 0) { if (from === 'maker') { closeMaker(); openBag(); } place(id, free); return; }
+  const k = SK(id), S = slotArr(k), mode = k === 'zs' ? 'zk' : 'neko';
+  const i = S.indexOf(id);
+  if (i >= 0) { if (from === 'maker') { closeMaker(); openBag(mode); } toast('もうバッグについているよ'); return; }
+  const free = S.indexOf(null);
+  if (free >= 0) { if (from === 'maker') { closeMaker(); openBag(mode); } else if (bagV && !bagV.hidden && bagMode !== mode) { bagMode = mode; bagPaint(); } place(id, free); return; }
   if (from === 'maker') { mkSwap(id); return; }
-  openBag(); pickSwap(id);
+  openBag(mode); pickSwap(id);
 };
+const swapHTML = (id, attr) => '<div class="bagSwap' + (SK(id) === 'zs' ? ' bagSwapZ' : '') + '">' + slotArr(SK(id)).map((sid, i) => '<button type="button" ' + attr + '="' + i + '" aria-label="' + (i + 1) + 'ばんめと入れ替える">' + pinHTML(all.get(sid)) + '</button>').join('') + '</div>';
 const pickSwap = id => {
   ensure();
-  sh.innerHTML = '<div class="bagShIn" role="dialog" aria-modal="true" aria-labelledby="bagShH"><h4 id="bagShH">どれと入れ替える？</h4><div class="bagSwap" style="background:rgba(36,70,200,.12)">' + conf.slots.map((sid, i) => '<button type="button" data-sw="' + i + '" aria-label="' + (i + 1) + 'ばんめと入れ替える">' + pinHTML(all.get(sid)) + '</button>').join('') + '</div><p class="bagSay">外したバッジは、コレクションにのこるよ</p><div class="bagShRow"><button type="button" class="btn ghost" data-sh="x">やめる</button></div></div>';
+  sh.innerHTML = '<div class="bagShIn" role="dialog" aria-modal="true" aria-labelledby="bagShH"><h4 id="bagShH">どれと入れ替える？</h4>' + swapHTML(id, 'data-sw').replace('class="bagSwap', 'style="background:rgba(36,70,200,.12)" class="bagSwap') + '<p class="bagSay">外したバッジは、コレクションにのこるよ</p><div class="bagShRow"><button type="button" class="btn ghost" data-sh="x">やめる</button></div></div>';
   sh.hidden = false; shId = null;
   sh.onclick = e => { const b = e.target.closest('[data-sw]'); if (!b) return; sh.onclick = null; const i = +b.dataset.sw; closeSh(); place(id, i); };
 };
@@ -12491,10 +12798,22 @@ const maker = (id, opt) => {
   const k = keep[id] && !opt.again && !opt.edit ? keep[id] : null;
   M = { id, edit: !!opt.edit, again: opt.again || null, src: null, faces: [], sel: -1, mode: 'v', state: 'pick', busy: false, marked: false, failed: false };
   if (k) { M.src = k.src; M.mode = k.mode; M.faces = k.faces; M.sel = k.sel; }
+  $b('bagMkH').textContent = 'ねこの缶バッジ屋さん';
   mkV.hidden = false;
   try { $b('bagMkH').focus({ preventScroll: true }); } catch (e) {}
   const start = () => { if (!M || M.id !== id) return; if (!M.faces.length) chooseSet(opt.again); else mkPaint(); };
   if (FACES === null) loadFaces().then(start); else start();
+};
+// 図鑑の缶バッジ屋さん：項目の絵（ないときは名前）を、そのまま缶バッジにする。作る前はバッグに何も書かない
+const zMaker = (g, it) => {
+  ensure(); closeSh();
+  const id = 'zk:' + g.id + ':' + it.id;
+  if (made(all.get(id))) { detail(id); return; }
+  M = { z: true, id, gid: g.id, item: it.id, it: Object.assign({}, it), gt: g.title, state: 'pick', busy: false };
+  $b('bagMkH').textContent = '図鑑の缶バッジ屋さん';
+  mkV.hidden = false;
+  try { $b('bagMkH').focus({ preventScroll: true }); } catch (e) {}
+  mkPaint();
 };
 const chooseSet = (want, avoid, photo) => {
   const F = FACES || {};
@@ -12514,6 +12833,15 @@ const mkPaint = () => {
   const body = $b('bagMkBody'); if (!body || !M) return;
   stopVideo();
   const r = all.get(M.id);
+  if (M.z && M.state === 'pick') {
+    const u = picUrl(cleanPic(M.it.pic));
+    body.innerHTML = '<div class="bagZStage"><span class="bagZDisc' + (u ? '' : ' bagZDiscN') + '">' + (u ? '<img src="' + esc(u) + '" alt="" draggable="false">' : noPic(M.gt, M.it.name, false)) + '</span>' +
+      '<p class="bagZName"><b>' + esc(M.it.name) + '</b><small>' + esc(M.gt + '　' + M.it.kind) + '</small></p></div>' +
+      '<p class="bagMkMsg" id="bagMkMsg" aria-live="polite">' + k1('「缶バッジにする！」を押すと、') + k1(u ? 'この絵が缶バッジになるよ' : '名前の缶バッジになるよ') + '</p>' +
+      '<div class="bagMkDock"><button type="button" class="btn main" data-mk="zmake">缶バッジにする！</button><button type="button" class="btn ghost" data-mk="x">やめる</button></div>';
+    if (!conf.demo.zmk) setTimeout(() => demo('zmk'), 500);
+    return;
+  }
   if (M.state === 'pick') {
     const has = M.faces.length > 0;
     body.innerHTML = '<div class="bagMkStage" id="bagMkStage">' + (M.mode === 'v' ? '' : '<p class="bagMkWait">' + (has ? 'きょうは写真で作ろう' : '写真が見つからないよ') + '</p>') + '</div><p class="bagMkMsg" id="bagMkMsg" aria-live="polite"></p>' +
@@ -12527,14 +12855,14 @@ const mkPaint = () => {
     else say('「この顔で作る！」を押してね');
     if (has && !conf.demo.mk) setTimeout(() => demo('mk'), 500);
   } else if (M.state === 'made' || M.state === 'swap') {
-    body.innerHTML = '<div class="bagMkBig"><p class="bagMkH" id="bagMkDone">' + (M.edit ? 'ガチャン！　かわったよ' : 'ガチャン！　できた！') + '</p><div class="bagFlip' + (r && r.g ? ' bagAu' : '') + '" id="bagMkFlip" role="button" tabindex="0" aria-label="押すと裏と表が入れかわる"><div class="bagFlipIn"><div class="bagFlipF">' + pinHTML(r, null, M.fresh && !reduced() ? 'bagPress bagShine' : '') + '</div><div class="bagFlipB">' + (r ? backHTML(r) : '') + '</div></div></div></div>' +
+    body.innerHTML = '<div class="bagMkBig' + (r && isZ(r) ? ' bagMkBigZ' : '') + '"><p class="bagMkH" id="bagMkDone">' + (M.edit ? 'ガチャン！　かわったよ' : 'ガチャン！　できた！') + '</p><div class="bagFlip' + (r && r.g ? ' bagAu' : '') + '" id="bagMkFlip" role="button" tabindex="0" aria-label="押すと裏と表が入れかわる"><div class="bagFlipIn"><div class="bagFlipF">' + pinHTML(r, null, M.fresh && !reduced() ? 'bagPress bagShine' : '') + '</div><div class="bagFlipB">' + (r ? backHTML(r) : '') + '</div></div></div></div>' +
       '<p class="bagMkMsg" id="bagMkMsg" aria-live="polite"></p>' +
-      (M.state === 'swap' ? '<p class="bagMkMsg">どれと入れ替える？</p><div class="bagSwap">' + conf.slots.map((sid, i) => '<button type="button" data-msw="' + i + '" aria-label="' + (i + 1) + 'ばんめと入れ替える">' + pinHTML(all.get(sid)) + '</button>').join('') + '</div><div class="bagMkDock"><button type="button" class="btn ghost" data-mk="noswap">やめる（コレクションにのこるよ）</button></div>'
-        : '<div class="bagMkDock"><div class="row"><button type="button" class="btn ghost" data-mk="flip">裏を見てみる</button></div><button type="button" class="btn main" data-mk="attach">バッグにつける</button><button type="button" class="btn ghost" data-mk="x">とじる</button></div>');
+      (M.state === 'swap' ? '<p class="bagMkMsg">どれと入れ替える？</p>' + swapHTML(M.id, 'data-msw') + '<div class="bagMkDock"><button type="button" class="btn ghost" data-mk="noswap">やめる（コレクションにのこるよ）</button></div>'
+        : '<div class="bagMkDock"><div class="row"><button type="button" class="btn ghost" data-mk="flip">裏を見てみる</button></div><button type="button" class="btn main" data-mk="attach">' + (M.z ? '図鑑バッグにつける' : 'バッグにつける') + '</button><button type="button" class="btn ghost" data-mk="x">とじる</button></div>');
     M.fresh = false;
     emit('made', { el: body, id: M.id, swap: M.state === 'swap' });
   } else if (M.state === 'fail') {
-    body.innerHTML = '<div class="bagMkStage"><p class="bagMkWait">バッグに保存できなかったよ。</p></div><p class="bagMkMsg" id="bagMkMsg" aria-live="polite">勉強の記録とおこづかいは、そのまま入っているよ</p><div class="bagMkDock"><button type="button" class="btn main" data-mk="retry">もう一度保存</button><button type="button" class="btn ghost" data-mk="x">とじる</button></div>';
+    body.innerHTML = '<div class="bagMkStage"><p class="bagMkWait">バッグに保存できなかったよ。</p></div><p class="bagMkMsg" id="bagMkMsg" aria-live="polite">' + (M.z ? 'ゲームの図鑑は、そのまま入っているよ' : '勉強の記録とおこづかいは、そのまま入っているよ') + '</p><div class="bagMkDock"><button type="button" class="btn main" data-mk="retry">もう一度保存</button><button type="button" class="btn ghost" data-mk="x">とじる</button></div>';
   }
 };
 const mountVideo = () => {
@@ -12562,19 +12890,20 @@ const mkClick = e => {
     return;
   }
   const fl = t.closest('#bagMkFlip');
-  if (fl) { flipIt(fl, mkV.querySelector('[data-mk="flip"]'), ['裏を見てみる', '写真にもどす']); return; }
+  if (fl) { flipIt(fl, mkV.querySelector('[data-mk="flip"]'), ['裏を見てみる', M.z ? '絵にもどす' : '写真にもどす']); return; }
   const sw = t.closest('[data-msw]');
-  if (sw && M.state === 'swap') { const i = +sw.dataset.msw, id = M.id; closeMaker(); openBag(); place(id, i); return; }
+  if (sw && M.state === 'swap') { const i = +sw.dataset.msw, id = M.id; closeMaker(); openBag(SK(id) === 'zs' ? 'zk' : 'neko'); place(id, i); return; }
   const b = t.closest('[data-mk]'); if (!b) return;
   const k = b.dataset.mk;
   if (k === 'x' || k === 'later') { closeMaker(); if (k === 'later') toast(k1('「あとで作る」に') + k1('取っておいたよ')); return; }
   if (k === 'other') { chooseSet(null, M.src); return; }
   if (k === 'photo') { chooseSet(null, null, true); return; }
   if (k === 'make') { if (M.sel < 0) { say('さきに顔をえらんでね'); return; } makeIt(); return; }
-  if (k === 'retry') { makeIt(); return; }
-  if (k === 'flip') { flipIt($b('bagMkFlip'), b, ['裏を見てみる', '写真にもどす']); return; }
+  if (k === 'zmake') { zMake(); return; }
+  if (k === 'retry') { if (M.z) zMake(); else makeIt(); return; }
+  if (k === 'flip') { flipIt($b('bagMkFlip'), b, ['裏を見てみる', M.z ? '絵にもどす' : '写真にもどす']); return; }
   if (k === 'attach') { attach(M.id, 'maker'); return; }
-  if (k === 'noswap') { closeMaker(); openBag(); return; }
+  if (k === 'noswap') { const z = M.z; closeMaker(); openBag(z ? 'zk' : 'neko'); return; }
 };
 const mkSwap = id => { if (!M || M.id !== id) return; M.state = 'swap'; mkPaint(); };
 // 「この顔で作る！」：連打しても1回だけ。保存できたら「ガチャン！」
@@ -12591,6 +12920,22 @@ const makeIt = () => {
     if (!r.wrote) { M.state = 'fail'; mkPaint(); return; }
     delete keep[id]; M.state = 'made'; M.fresh = true; mkPaint();
     setTimeout(() => chime('snap'), 380);
+    paint();
+  }, () => { if (!M || M.id !== id) return; M.busy = false; M.state = 'fail'; mkPaint(); });
+};
+// 「缶バッジにする！」：連打しても1回だけ。1つの項目から1つ（同じ取引の中で、なければ書く）。絵と文はバッジの中にも写す
+const zMake = () => {
+  if (!M || !M.z || M.busy) return;
+  M.busy = true;
+  for (const x of $b('bagMkBody').querySelectorAll('[data-mk]')) x.setAttribute('aria-disabled', 'true');
+  const id = M.id, it = M.it, sk = skey(M.gid, M.item);
+  chime('press');
+  upd(id, cur => cur ? null : newRec(id, { kind: 'zk', gid: M.gid, item: M.item, nm: it.name, bk: it.back || '', sec: it.kind || '', gt: M.gt, pic: cleanPic(it.pic), seen: zseen.m[sk] || '', made: Date.now(), fx: Date.now() })).then(r => {
+    if (!M || M.id !== id) return;
+    M.busy = false;
+    if (!made(r.rec)) { M.state = 'fail'; mkPaint(); return; }
+    M.state = 'made'; M.fresh = !!r.wrote; mkPaint();
+    if (r.wrote) setTimeout(() => chime('snap'), 380);
     paint();
   }, () => { if (!M || M.id !== id) return; M.busy = false; M.state = 'fail'; mkPaint(); });
 };
@@ -12676,7 +13021,9 @@ let demoEls = [];
 const clearDemo = () => { for (const e of demoEls) e.remove(); demoEls = []; };
 const demo = k => {
   if (conf.demo[k]) return;
-  const tgt = k === 'bag' ? (bagV && !bagV.hidden && (bagV.querySelector('.bagCell') || bagV.querySelector('.bagSlot'))) : (mkV && !mkV.hidden && mkV.querySelector('[data-face]'));
+  const bv = bagV && !bagV.hidden, mv = mkV && !mkV.hidden;
+  const tgt = k === 'bag' ? (bv && (bagV.querySelector('.bagCell') || bagV.querySelector('.bagSlot'))) : k === 'zbag' ? (bv && bagMode === 'zk' && bagV.querySelector('.bagZc')) :
+    k === 'zmk' ? (mv && M && M.z && mkV.querySelector('[data-mk="zmake"]')) : (mv && mkV.querySelector('[data-face]'));
   if (!tgt) return;
   clearDemo();
   const r = tgt.getBoundingClientRect();
@@ -12693,11 +13040,12 @@ const demo = k => {
 /* ---------- まとめて描きなおす ---------- */
 const paint = () => {
   try { goPlace(); goPaint(); } catch (e) {}
+  try { seenScan(); } catch (e) {}
   try { bagPaint(); } catch (e) {}
   try { document.documentElement.classList.toggle('bagCalm', !!conf.calm); } catch (e) {}
 };
 // ほかのタブ・アプリにもどったとき、新しい名前・金色を読み直す（古い画面で上書きしない）
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (M && M.video) try { M.video.pause(); } catch (e) {} return; } load(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (M && M.video) try { M.video.pause(); } catch (e) {} return; } GT.clear(); load(); });
 loadFaces();
 load();
 paint();
