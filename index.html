@@ -5109,6 +5109,234 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 @media (max-height:500px){.imozuruHasTx .imozuruCu{display:none}}
 @media (prefers-reduced-motion:reduce){.imozuruBx.nx,.imozuruFlipOn,.imozuruRule.imozuruNew,.imozuruSc .imozuruScB{animation:none!important}}
 </style>
+<style id="yakusuCss">
+/* ---------- いもづる交換所（いもずる算・置きかえ）：自分の全画面の層（ids・classes・keyframes は "yakusu" で始まる） ---------- */
+.yakusuV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:keep-all;overflow-wrap:break-word;line-break:strict;overflow:hidden}
+.yakusuV[hidden]{display:none!important}
+.yakusuIn{position:relative;max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.yakusuBar{display:flex;align-items:center;gap:6px;min-height:48px;flex:none}
+.yakusuIc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);font-size:22px;line-height:1;flex:none;display:grid;place-items:center;color:#fff;border:0;padding:0}
+.yakusuIc svg{width:24px;height:24px}
+.yakusuTitle{flex:1;min-width:0;font-weight:900;font-size:19px;white-space:nowrap;overflow:hidden}
+.yakusuLv{min-height:44px;border-radius:22px;background:#fff;color:var(--btn);font-weight:900;font-size:16px;padding:0 12px;display:flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--deep);flex:none;white-space:nowrap;border:0}
+.yakusuLv svg{width:14px;height:14px}
+.yakusuLv:active,.yakusuB:active,.yakusuK:active{transform:translateY(2px)}
+.yakusuStat{display:flex;align-items:center;gap:8px;min-height:26px;margin:0 0 4px;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;flex:none}
+.yakusuCn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.yakusuCb{flex:none;background:#ffcf3f;color:#3a2600;border-radius:12px;padding:0 8px;line-height:24px}
+.yakusuCb[hidden]{display:none}
+.yakusuDots{margin-left:auto;flex:none;letter-spacing:2px}
+/* つるの札・ねだん・式の行（答えたあとに足す） */
+.yakusuChips{display:flex;flex-wrap:wrap;gap:4px 5px;margin:0 0 6px;flex:none;max-height:max(60px,calc(100vh - 520px));max-height:max(60px,calc(100dvh - 520px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.yakusuChips:empty{display:none}
+.yakusuChip{display:inline-flex;align-items:baseline;gap:1px;background:rgba(255,255,255,.94);color:#18213a;border-radius:10px;padding:1px 7px;font-weight:700;font-size:16px;line-height:1.45;white-space:nowrap}
+.yakusuChip b{font-size:17px;color:#1d3cb4}
+.yakusuNew{animation:yakusuIn .45s ease-out}
+@keyframes yakusuIn{0%{transform:translateY(-6px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.yakusuLkOn{outline:3px solid #ffcf3f;outline-offset:1px;animation:yakusuLk 1s ease-in-out 3}
+@keyframes yakusuLk{50%{outline-color:#ff8a3d}}
+/* 交換台の図 */
+.yakusuStage{position:relative;flex:1;min-height:110px;border-radius:20px;overflow:hidden;background:#fff8ea;color:#18213a;display:flex;flex-direction:column}
+.yakusuCu{flex:none;display:flex;align-items:flex-start;gap:8px;padding:8px 10px 4px}
+.yakusuCu[hidden]{display:none}
+.yakusuCat{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 2px 4px rgba(0,0,0,.2)}
+.yakusuReq{position:relative;margin:0;flex:1;min-width:0;background:#fff;border-radius:14px;padding:5px 10px;font-weight:900;font-size:16px;line-height:1.4;color:#18213a;box-shadow:0 2px 0 rgba(10,18,54,.12)}
+.yakusuReq:before{content:"";position:absolute;left:-7px;top:14px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.yakusuFig{position:relative;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 8px 10px;touch-action:pan-y;display:flex;flex-direction:column}
+.yakusuBody{flex:none;margin:auto 0}
+.yakusuGoal{flex:none}
+.yakusuGoal{position:relative;z-index:2;width:fit-content;max-width:100%;margin:0 0 2px auto;background:#ffe7a3;color:#4a3200;border-radius:12px;padding:1px 9px;font-weight:900;font-size:16px;line-height:1.4;box-shadow:0 2px 0 rgba(10,18,54,.15);pointer-events:none}
+/* お祝い・おもしろい失敗 */
+.yakusuFx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.yakusuStamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-5deg);background:#fff;color:#12804d;border:4px solid #12804d;border-radius:14px;padding:4px 14px;font-weight:900;font-size:28px;white-space:nowrap;animation:yakusuSt 1.5s ease-out forwards}
+.yakusuStamp.yakusuBig{font-size:32px;color:#e8562a;border-color:#e8562a}
+@keyframes yakusuSt{0%{transform:translate(-50%,-50%) rotate(-5deg) scale(1.6);opacity:0}12%{transform:translate(-50%,-50%) rotate(-5deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+.yakusuFloat{position:absolute;transform:translate(-50%,0);font-weight:900;font-size:18px;color:#e07b00;white-space:nowrap;animation:yakusuFl .9s ease-out forwards;text-shadow:0 1px 0 #fff}
+@keyframes yakusuFl{100%{transform:translate(-50%,-30px);opacity:0}}
+.yakusuConf i{position:absolute;top:40%;width:8px;height:5px;border-radius:1px;animation:yakusuCf 1.6s ease-out forwards}
+@keyframes yakusuCf{0%{transform:translate(0,0) rotate(0)}60%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 220px)) rotate(var(--r));opacity:0}}
+.yakusuStill{animation:none!important;transform:translate(-50%,-50%)}
+.yakusuPanel{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(10,18,54,.34)}
+.yakusuPanel[hidden]{display:none!important}
+.yakusuCard{width:100%;max-width:420px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 rgba(10,18,54,.3);text-align:center}
+.yakusuCard h3{margin:2px 0 6px;font-size:20px;font-weight:900}
+.yakusuCard p{margin:4px 0;font-size:16px;line-height:1.5;font-weight:700}
+.yakusuCard .big{font-size:22px;font-weight:900}
+.yakusuRow2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+/* 問いの欄 */
+.yakusuAsk{position:relative;flex:none;margin:6px 0 6px;padding:6px 10px 5px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 rgba(10,18,54,.25);word-break:normal;text-wrap:pretty}
+.yakusuQ{margin:0;font-weight:900;font-size:18px;line-height:1.38}
+.yakusuAnsRow{display:flex;align-items:center;gap:6px;min-height:46px;margin-top:3px}
+.yakusuEx{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-weight:900;font-size:21px;line-height:1.2}
+.yakusuEx:empty{display:none}
+.yakusuSl{min-width:40px;height:42px;padding:0 6px;border-radius:10px;border:2px dashed #8a95b8;background:transparent;color:var(--ink);font-weight:900;font-size:21px;display:inline-grid;place-items:center}
+.yakusuSl.op{min-width:34px}
+.yakusuSl.f{border-style:solid;border-color:#1d3cb4;background:#eef3ff;color:#18213a}
+.yakusuBox{display:inline-block;min-width:2.4em;text-align:center;border-bottom:3px solid #1d3cb4;color:var(--ink);font-size:22px}
+.yakusuBox.ok{color:#12804d;border-color:#12804d}
+.yakusuHint{width:44px;height:44px;border-radius:50%;border:0;background:#fff3c4;color:#5a3d00;font-size:21px;flex:none;display:grid;place-items:center;box-shadow:0 2px 0 rgba(10,18,54,.2)}
+.yakusuHint[hidden]{display:none}
+.yakusuMemoB{flex:none}
+#yakusuView .yakusuMemoB{background:#fff;color:#1d3cb4;box-shadow:inset 0 0 0 2px #b9c8f2;border-radius:12px}#yakusuView .yakusuMemoB[aria-pressed=true]{background:#1d3cb4;color:#fff;box-shadow:none}#yakusuView .yakusuMemoB small{display:none}#yakusuView .yakusuMemoB[hidden]{display:none}
+.yakusuMsg{margin:3px 0 0;font-weight:700;font-size:16px;line-height:1.45;min-height:1.45em;color:var(--sub)}
+.yakusuMsg .ok{color:#12804d;font-weight:900}
+.yakusuMsg .ng{color:#c0392b;font-weight:900}
+/* 下の手もと（札・数のキー・選ぶ答え・ボタン） */
+.yakusuDockW{position:relative;flex:none;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.yakusuDock{display:flex;flex-direction:column;gap:6px;min-height:94px;justify-content:center}
+.yakusuDock[hidden]{display:none}
+.yakusuDr{display:flex;gap:6px}
+.yakusuDrW{flex-wrap:wrap}
+.yakusuDrW .yakusuK{flex:1 1 30%;white-space:normal;line-height:1.3;min-height:48px}
+.yakusuDn{margin:0;text-align:center;font-weight:900;font-size:17px;opacity:.92}
+.yakusuK{flex:1;min-width:0;min-height:44px;border-radius:14px;border:0;background:#fff;color:#18213a;font-weight:900;font-size:20px;box-shadow:0 3px 0 var(--deep);padding:0 4px;white-space:nowrap}
+.yakusuK.num{background:#fff8dc}
+.yakusuK.op{background:#e8eeff;color:#1d3cb4;font-size:22px}
+.yakusuK.used{opacity:.35}
+.yakusuK.go{flex:1.7;background:#ff9f43;color:#fff;font-size:16px}
+.yakusuK.sm{font-size:17px}
+.yakusuK.tried{opacity:.55}
+.yakusuK:disabled{opacity:.4}
+.yakusuB{min-height:46px;border-radius:23px;border:0;background:#ff9f43;color:#fff;font-weight:900;font-size:17px;padding:0 18px;box-shadow:0 3px 0 rgba(10,18,54,.35);white-space:nowrap}
+.yakusuB.sub{background:#fff;color:var(--btn)}
+.yakusuMemoDock{display:flex;align-items:center;justify-content:center;gap:6px;min-height:94px}
+.yakusuMemoDock[hidden]{display:none!important}
+/* 段階えらび・図鑑（下から出る紙） */
+.yakusuSh{position:fixed;inset:0;z-index:6;background:rgba(10,18,54,.55);display:flex;align-items:flex-end;justify-content:center}
+.yakusuSh[hidden]{display:none!important}
+.yakusuShIn{width:100%;max-width:560px;max-height:86%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;padding:12px 14px max(14px,env(safe-area-inset-bottom))}
+.yakusuShIn h3{margin:2px 0 8px;font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:space-between}
+.yakusuSt{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;margin:0 0 6px;border-radius:14px;border:0;background:#eef3ff;color:#18213a;text-align:left;padding:6px 10px;font-weight:900;font-size:17px}
+.yakusuSt small{display:block;font-size:16px;font-weight:700;color:#4f5a78}
+.yakusuSt .n{flex:none;width:30px;height:30px;border-radius:50%;background:#1d3cb4;color:#fff;display:grid;place-items:center;font-size:16px}
+.yakusuSt .s{margin-left:auto;flex:none;color:#e0a100;font-size:16px;letter-spacing:1px}
+.yakusuSt:disabled{opacity:.5}
+.yakusuZk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.yakusuZc{border-radius:12px;background:#eef3ff;color:#18213a;padding:6px 6px;font-size:18px;font-weight:900;line-height:1.3;text-align:center}
+.yakusuZc small{display:block;font-size:16px;font-weight:700;color:#4f5a78}
+.yakusuZc.k{background:linear-gradient(135deg,#fff4c2,#ffe0f0 60%,#d9f0ff)}
+.yakusuZr{margin:8px 0;font-size:16px;font-weight:700;line-height:1.5}
+.yakusuX2{width:44px;height:44px;border-radius:50%;border:0;background:#eef3ff;color:#18213a;font-size:20px;font-weight:900}
+.yakusuNw{white-space:nowrap;display:inline-block}
+/* 指のお手本（さわる・式の札は、とんとん。つるの先は、下へ引く） */
+.yakusuHand{position:absolute;z-index:7;font-size:38px;line-height:1;pointer-events:none;opacity:.78;transform:translate(-30%,-10%);animation:yakusuTap 1s ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.yakusuHand[hidden]{display:none}
+@keyframes yakusuTap{50%{transform:translate(-30%,10%) scale(.92)}}
+.yakusuAnsRow[hidden],.yakusuAsk[hidden]{display:none}
+.yakusuAskS .yakusuAnsRow{position:absolute;right:8px;top:5px;min-height:0;margin:0}
+.yakusuAskS .yakusuQ{padding-right:50px;min-height:44px}
+@media (max-width:430px){.yakusuTitle{display:none}}
+@media (max-width:360px){.yakusuQ{font-size:17px}.yakusuK{font-size:19px}.yakusuK.go{font-size:16px;flex:1.9}.yakusuSl{min-width:36px}}
+@media (max-height:640px){.yakusuStat{min-height:22px;margin-bottom:2px}.yakusuChips{max-height:58px}.yakusuAsk{margin:4px 0}.yakusuDock,.yakusuMemoDock{min-height:93px;gap:5px}.yakusuCu{padding:5px 8px 2px}.yakusuCat{width:36px;height:36px}}
+@media (max-height:540px){.yakusuV{padding-top:max(4px,env(safe-area-inset-top))}.yakusuStat{display:none}.yakusuBar{min-height:44px}.yakusuChips{margin-bottom:3px;gap:2px 4px;max-height:42px}.yakusuChip{line-height:1.25;padding:0 6px}.yakusuAsk{margin:3px 0;padding:3px 9px}.yakusuQ{font-size:17px;line-height:1.32}.yakusuAnsRow{min-height:44px;margin-top:2px}.yakusuSl{height:40px}.yakusuMsg{line-height:1.35;min-height:0;max-height:2.75em;overflow-y:auto}.yakusuDock,.yakusuMemoDock{min-height:90px;gap:4px}.yakusuK{min-height:42px}.yakusuReq{font-size:16px;line-height:1.3;padding:3px 8px}.yakusuCat{width:30px;height:30px}}
+@media (prefers-color-scheme:dark){.yakusuBox.ok{color:#7be3a8;border-color:#7be3a8}.yakusuMsg .ok{color:#7be3a8}.yakusuMsg .ng{color:#ff9a8a}.yakusuSl{border-color:#7c86a8}.yakusuSl.f{background:#2a3c86;color:#f3f0e6;border-color:#9fb3ff}.yakusuSt{background:#2a3c86;color:#f3f0e6}.yakusuSt small{color:#b3bbd2}.yakusuZc{background:#2a3c86;color:#f3f0e6}.yakusuZc small{color:#b3bbd2}.yakusuZc.k{color:#18213a}.yakusuZc.k small{color:#4f5a78}.yakusuX2{background:#2a3c86;color:#f3f0e6}}
+@media (prefers-reduced-motion:reduce){.yakusuHand,.yakusuLkOn,.yakusuPop,.yakusuNew,.yakusuSn.ab,.yakusuK.lit{animation:none!important}}
+/* ---------- ぴったりねこ町：場面の図（箱づめ・とび石・タイル・くばる）と、えらぶ札 ---------- */
+.yakusuFig{align-items:center;gap:3px;padding:3px 8px 6px}
+.yakusuPop{animation:yakusuPop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes yakusuPop{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
+.yakusuGoal{align-self:flex-end;margin:0;font-size:14px;line-height:1.35;display:inline-flex;align-items:center;gap:4px}
+.yakusuGoal i{font-style:normal}
+.yakusuGpB,.yakusuGpT{display:inline-grid;grid-template-columns:repeat(3,6px);gap:1px;padding:2px;border-radius:4px;background:#e6f7ea;box-shadow:0 0 0 2px #2e9e5b}
+.yakusuGpB b{width:6px;height:6px;border-radius:50%;background:#e2a85c}
+.yakusuGpT b{width:6px;height:6px;background:rgba(90,200,140,.8);box-shadow:0 0 0 1px #1f6f45}
+.yakusuGpF{display:inline-flex;gap:1px;font-size:11px}
+.yakusuGpS{font-size:12px}
+.yakusuCap{margin:2px 0 0;font-weight:900;font-size:15px;line-height:1.3;color:#4a3200;text-align:center}
+/* 段階1：箱づめ */
+.yakusuTray{flex:none;margin:auto 0 0;display:flex;flex-direction:column;align-items:center}
+.yakusuTray:last-child{margin:auto 0}
+.yakusuPile{display:flex;flex-wrap:wrap;justify-content:center;max-width:280px;gap:2px}
+.yakusuCk,.yakusuGap{display:block;width:var(--c);height:var(--c);border-radius:50%;box-sizing:border-box}
+.yakusuCk{background:radial-gradient(circle at 30% 35%,#5a3418 0 9%,transparent 11%),radial-gradient(circle at 66% 58%,#5a3418 0 8%,transparent 10%),radial-gradient(circle at 58% 26%,#5a3418 0 6%,transparent 8%),#e2a85c;box-shadow:inset 0 -2px 0 rgba(0,0,0,.16)}
+.yakusuCk.last{box-shadow:0 0 0 2px #e8562a}
+.yakusuGap{border:2px dashed #e8562a;background:rgba(232,86,42,.08)}
+.yakusuBx{position:relative;display:grid;gap:2px;padding:5px;border-radius:10px;border:3px dashed #e8562a;background:#fff3dc}
+.yakusuBx.fit{border:3px solid #2e9e5b;background:#e6f7ea}
+.yakusuRb{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:19px;line-height:1}
+.yakusuShelf{flex:none;display:flex;gap:5px;overflow-x:auto;max-width:100%;padding:3px 5px;margin:3px 0 auto;border-radius:10px;background:#f4e2c4;-webkit-overflow-scrolling:touch}
+.yakusuPr{flex:none;display:inline-flex;align-items:center;gap:3px;background:#fff;border-radius:8px;padding:2px 6px;font-size:14px;font-weight:900;color:#18213a;white-space:nowrap}
+.yakusuMini{display:inline-block;background:#e2a85c;box-shadow:0 0 0 2px #2e9e5b;border-radius:2px}
+/* 段階2：とび石（10こずつのならび） */
+.yakusuRiver{position:relative;flex:none;display:grid;grid-template-columns:repeat(10,var(--cw));gap:3px;padding:7px 6px 5px;border-radius:14px;background:linear-gradient(#bfe6ff,#8fd0f5);margin:auto 0 0}
+.yakusuSn{position:relative;height:var(--ch);border-radius:42%;background:#d8d2c4;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);display:grid;place-items:center;font-weight:900;font-size:calc(var(--ch) * .44);color:#3a3a3a}
+.yakusuSn em{font-style:normal;line-height:1}
+.yakusuSn.none{visibility:hidden}
+.yakusuSn.fog{background:#eef2f6;box-shadow:none;opacity:.5}
+.yakusuSn.a{background:#ffd29a;box-shadow:inset 0 -4px 0 #ff8a3d}
+.yakusuSn.b{background:#bcd7ff;box-shadow:inset 0 -4px 0 #4a7dff}
+.yakusuSn.a.b{background:#fff3a6;box-shadow:0 0 0 3px #ffcf3f,0 0 10px 3px rgba(255,207,63,.9);z-index:1}
+.yakusuSn.ab{animation:yakusuAb 1.2s ease-in-out 2}
+@keyframes yakusuAb{50%{box-shadow:0 0 0 4px #ff8a3d,0 0 16px 6px rgba(255,207,63,1)}}
+.yakusuSn.gs{outline:3px dashed #e8562a;outline-offset:1px}
+.yakusuSc,.yakusuBus{position:absolute;z-index:2;top:-7px;right:-5px}
+.yakusuSc{width:calc(var(--ch) * .78);height:calc(var(--ch) * .78);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #ff8a3d}
+.yakusuSc.b,.yakusuBus.b{right:auto;left:-5px}
+.yakusuSc.b{box-shadow:0 0 0 2px #4a7dff}
+.yakusuBus{font-size:calc(var(--ch) * .62);line-height:1}
+.yakusuPk{position:absolute;left:50%;top:-9px;transform:translateX(-50%);font-size:12px;line-height:1}
+.yakusuLan{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font-size:calc(var(--ch) * .48);line-height:1;z-index:2}
+.yakusuFogL{flex:none;align-self:stretch;margin:3px 0 0;min-height:24px;border-radius:12px;background:linear-gradient(90deg,#e7edf3,#f6f8fb,#e7edf3);display:grid;place-items:center;font-weight:900;color:#5a6a80;font-size:14px;line-height:1.3;padding:1px 6px;text-align:center}
+.yakusuLeg{flex:none;display:flex;gap:4px 10px;flex-wrap:wrap;justify-content:center;margin:3px 0 auto;font-size:14px;font-weight:900;color:#18213a}
+.yakusuLeg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:3px}
+.yakusuLeg .la:before{background:#ffd29a;box-shadow:inset 0 -3px 0 #ff8a3d}
+.yakusuLeg .lb:before{background:#bcd7ff;box-shadow:inset 0 -3px 0 #4a7dff}
+.yakusuLeg .lab:before{background:#fff3a6;box-shadow:0 0 0 2px #ffcf3f}
+.yakusuLeg span:last-child:not([class]):before{display:none}
+/* 段階3：タイル（タイルの線は背景の線。はみ出す所は赤） */
+.yakusuRoom{flex:none;margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.yakusuDim{font-weight:900;font-size:15px;color:#4a3200}
+.yakusuFlW{position:relative;margin:2px 0}
+.yakusuFl{position:absolute;left:0;top:0;border-radius:2px;background:repeating-linear-gradient(90deg,#d9b382 0 12px,#cda46e 12px 13px);box-shadow:0 0 0 2px #8a5a2b}
+.yakusuFl.board{background:#e8cfa5}
+.yakusuTl{position:absolute;left:0;top:0;background-image:linear-gradient(to right,rgba(16,36,110,.6) 1.5px,transparent 1.5px),linear-gradient(to bottom,rgba(16,36,110,.6) 1.5px,transparent 1.5px);box-shadow:inset -1.5px -1.5px 0 rgba(16,36,110,.6)}
+.yakusuTl.over{background-color:rgba(232,86,42,.5)}
+.yakusuTl.in{background-color:rgba(120,170,255,.6)}
+.yakusuTl.in.fit{background-color:rgba(90,200,140,.65)}
+.yakusuSleep{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff;z-index:2}
+/* 段階4：くばる */
+.yakusuCats{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 5px;margin:auto 0 0}
+.yakusuPl{display:flex;flex-direction:column;align-items:center;width:var(--pw,44px)}
+.yakusuPc{width:calc(var(--pw,44px) - 10px);height:calc(var(--pw,44px) - 10px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(0,0,0,.25)}
+.yakusuDish{display:block;min-width:calc(var(--pw,44px) - 2px);min-height:16px;margin-top:2px;border-radius:0 0 16px 16px;background:#eef3ff;border-top:3px solid #9fb3d8;font-style:normal;font-size:10px;line-height:1.35;text-align:center;letter-spacing:-2px;white-space:nowrap}
+.yakusuDish b{letter-spacing:0;font-size:12px;color:#1d3cb4}
+.yakusuNum{font-size:13px;line-height:1.2;color:#1d3cb4}
+.yakusuBasket{position:relative;flex:none;margin:6px 0 auto;max-width:290px;min-width:150px;padding:4px 10px;border-radius:14px;background:#f4e2c4;text-align:center}
+.yakusuBasket.rest{box-shadow:0 0 0 3px #ffcf3f,0 0 12px 3px rgba(255,207,63,.7)}
+.yakusuFs{line-height:1.12;word-break:break-all;letter-spacing:-1px;min-height:1em}
+.yakusuStray{position:absolute;right:-8px;top:-22px;display:flex;flex-direction:column;align-items:center}
+.yakusuStray img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff}
+.yakusuStray b{font-size:12px;background:#fff;border-radius:8px;padding:0 4px;color:#18213a;white-space:nowrap}
+.yakusuBags{flex:none;display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;margin:auto 0 0}
+.yakusuBag{display:inline-flex;flex-direction:column;align-items:center;font-size:26px;line-height:1.05}
+.yakusuBag b{font-size:12px;color:#4a3200}
+/* えらぶ札・ボタン */
+.yakusuChs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.yakusuK.ch{position:relative;min-height:40px;font-size:18px;padding:0;background:#fff}
+.yakusuK.ch small{font-size:11px;font-weight:700}
+.yakusuK.ch.on{background:#ffcf3f;color:#3a2600;box-shadow:0 3px 0 #b48500}
+.yakusuK.ch.hit{background:#2e9e5b;color:#fff;box-shadow:0 3px 0 #1d6b3d}
+.yakusuK.ch.miss{background:#e8562a;color:#fff}
+.yakusuK.ch.lost{box-shadow:inset 0 0 0 3px #2e9e5b,0 3px 0 var(--deep)}
+.yakusuK.ch.no{opacity:.45}
+.yakusuK.ch:disabled{opacity:1}
+.yakusuK.ch.no:disabled{opacity:.45}
+.yakusuK.ch i{position:absolute;right:3px;top:1px;font-style:normal;font-size:12px;line-height:1}
+.yakusuK.tr{grid-column:span 2;font-size:17px}
+.yakusuK.big{min-height:56px;font-size:22px}
+.yakusuK.amr{flex:1.2;background:#e8eeff;color:#1d3cb4;font-size:15px}
+.yakusuK.amr.used{opacity:.5}
+.yakusuK.skip{flex:none;margin:0 auto;padding:0 18px;background:rgba(255,255,255,.88)}
+.yakusuK.lit{box-shadow:0 0 0 3px #ffcf3f,0 0 12px 3px rgba(255,176,59,.8),0 3px 0 var(--deep);animation:yakusuLit 1s ease-in-out infinite}
+@keyframes yakusuLit{50%{box-shadow:0 0 0 4px #ff8a3d,0 0 16px 5px rgba(255,176,59,.95),0 3px 0 var(--deep)}}
+.yakusuYs{font-size:14px;font-weight:700;color:var(--sub)}
+.yakusuSum{margin:6px 0;padding:6px 10px;border-radius:12px;background:#fff6d8;color:#3a2600;text-align:left}
+.yakusuSum b{font-size:16px}
+.yakusuSum p{margin:2px 0;font-size:16px}
+@media (max-height:540px){.yakusuChs{gap:4px}.yakusuK.ch{min-height:38px}.yakusuCap{font-size:14px}.yakusuGoal{font-size:13px}}
+@media (prefers-color-scheme:dark){.yakusuSum{background:#3a3320;color:#f3f0e6}}
+.yakusuOpt[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -11397,6 +11625,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 80, d: '12/14', t: 'ねこの肉球まど：段階1と5が新しく', s: 'ねこの肉球まどの段階1と5を作り直したよ。つぶを数えたり、ボタンを何回もおしたりしなくていいよ。先に予想して答えると、アプリが一気にためしてくれる。当たると部屋やまどで役に立って、外れるとちょっと困ったことが起きるよ。わかったことは「くらしの記録」にのこって、あとの問いで使えるよ。' },
     { id: 81, d: '12/14', t: '心臓ドクドク：札が光って式づくり', s: 'ヒントを見たときや、式を2回まちがえたときは、式は出さずに、次に置く札が光るよ。光った札を自分で置いて式をつくろう。段階8の計算も、札で式をつくってから答えるよ。' },
     { id: 82, d: '12/14', t: 'いもづる交換所：段階5〜8', s: 'いもづる交換所に段階5〜8がふえたよ。図と表、向きが逆の札、文章題、さいごは力だめし。答えを入れると交換台にのって、つりあえば交換成立だよ。ヒントでは式は見せずに、使う札が光るよ。' },
+    { id: 83, d: '12/14', t: 'ぴったりねこ町ができたよ', s: '約数・倍数・あまりを、箱にならべる・石をとぶ・タイルをしきつめる・さかなをくばる、の4つの場面で。先に答えを予想すると、アプリが一気にためして、ぴったりかどうかが分かるよ。式は札を自分でならべてつくろう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -54085,6 +54314,1208 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     // 見えている字（子どもが置いた札の欄 #imozuruEx はのぞく）。式の形（数・記号・数）が出ていないかを試験で見る
     const seen = el => el && !el.hidden ? el.innerText : '';
     o.visible = [seen($z('imozuruChips')), seen($z('imozuruCu')), seen(fig), seen(qEl), seen(msgEl), seen(fxEl)].join('\n');
+    return o;
+  };
+}
+renderMute();
+})();
+</script>
+<script id="yakusuJs">
+(() => {
+'use strict';
+/* ---------- ぴったりねこ町（約数・倍数・あまり・第1便・2026-12-14）：ならべる・とぶ・しきつめる・くばるで「ぴったり」を見つけるゲーム ----------
+   印：yakusu-1（二度当てを見分ける）。段階1〜4（約数・公倍数・公約数・あまり）。数を入れる段には本体の計算スペース（window.NekoMemo）を付ける。
+   自分の全画面の層（ids・classes・keyframes は "yakusu" で始まる）。記録は tangocho-yakusu-v1 だけ。入口は「あそぶ」（window.NekoPlay）。
+   ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。外への通信はしない。猫の写真はここに埋めこんだもの。 */
+/*YK-START*/
+const YK = (() => {
+/* ---------- ぴったりねこ町：中身（画面にはさわらない。試験は node でこのまま読む） ----------
+   約数・倍数・あまり。どの問題も「先に予想・答え→アプリが一気にためす→答えの数で、場面の何かが決まる」の形。
+   式は子どもが札で組み立てる（札は小さい順・まぎらわしい札を1まい・たし算どうし・かけ算どうしの入れかえは同じ式）。
+   ヒントでも、まちがえたあとでも、式は見せない（4つめのヒントは、使う札が光るだけ）。問いの文にも「数・記号・数」の形を書かない。
+   問題はすべてこのゲームのために作ったもの（入試の形だけまねた類題）。 */
+const PLUS = '＋', MINUS = '－', TIMES = '×', DIV = '÷', EQ = '＝';
+const SHOW = { '+': PLUS, '-': MINUS, '*': TIMES, '/': DIV };
+const OPNAME = { '+': 'たし算（＋）', '-': 'ひき算（－）', '*': 'かけ算（×）', '/': 'わり算（÷）' };
+const ASC = { '＋': '+', '－': '-', '−': '-', '×': '*', '÷': '/' };
+const tok = s => {
+  const out = []; let n = '';
+  for (const c0 of String(s)) {
+    const c = ASC[c0] || c0;
+    if (/[0-9]/.test(c)) n += c;
+    else if ('+-*/'.includes(c)) { if (n) out.push(n); n = ''; out.push(c); }
+  }
+  if (n) out.push(n);
+  return out;
+};
+const wf = t => Array.isArray(t) && t.length >= 3 && t.length % 2 === 1 &&
+  t.every((x, i) => typeof x === 'string' && (i % 2 ? x.length === 1 && '+-*/'.includes(x) : /^\d+$/.test(x)));
+const show = t => t.map(x => SHOW[x] || x).join('');
+// 式の値（×÷が先）
+const evalT = t => {
+  if (!wf(t)) return NaN;
+  const terms = [], sg = []; let cur = +t[0];
+  for (let i = 1; i < t.length; i += 2) {
+    const o = t[i], n = +t[i + 1];
+    if (o === '*') cur *= n; else if (o === '/') cur /= n; else { terms.push(cur); sg.push(o); cur = n; }
+  }
+  terms.push(cur);
+  let v = terms[0];
+  sg.forEach((o, i) => { v = o === '+' ? v + terms[i + 1] : v - terms[i + 1]; });
+  return v;
+};
+// 同じとみる式の形：たし算だけの式は項を、かけ算だけの項は数を、小さい順にならべる
+const canon = t => {
+  if (!wf(t)) return '';
+  const terms = []; let cur = [t[0]], sg = '+';
+  for (let i = 1; i < t.length; i += 2) {
+    const o = t[i];
+    if (o === '+' || o === '-') { terms.push([sg, cur]); sg = o; cur = [t[i + 1]]; } else cur.push(o, t[i + 1]);
+  }
+  terms.push([sg, cur]);
+  const ts = f => f.some((x, i) => i % 2 && x !== '*') ? f.join('') : f.filter((x, i) => !(i % 2)).sort((a, b) => a - b).join('*');
+  if (terms.every(x => x[0] === '+')) return terms.map(x => ts(x[1])).sort().join('+');
+  return terms.map(x => x[0] + ts(x[1])).join('');
+};
+const same = (t, ans, more) => { const c = canon(t); return !!c && [ans].concat(more || []).some(a => canon(tok(a)) === c); };
+const slotsOf = S => tok(S.ans).length;
+const cardsOf = S => S.use.concat(S.fake || []).map(String).sort((a, b) => a - b);
+// 組み立てた式を見る。{ ok:true } か { ok:false, count, msg }（count:false はまちがいに数えない）。msg に式は入れない
+const judge = (S, t) => {
+  const A = tok(S.ans);
+  if (!wf(t) || t.length !== A.length) return { ok: false, count: false, msg: 'まだ、あいている所があるよ。数と記号をならべよう。' };
+  if (same(t, S.ans, S.more)) return { ok: true };
+  const miss = S.miss || {};
+  const nums = t.filter((x, i) => !(i % 2)), rest = S.use.map(String), extra = [];
+  for (const n of nums) { const j = rest.indexOf(n); if (j < 0) extra.push(n); else rest.splice(j, 1); }
+  if (extra.length) { const n = extra[0]; return { ok: false, count: true, msg: miss[n] || ('「' + n + '」は、ここで使う数かな？図と問いで、何の数か見てみよう。') }; }
+  if (rest.length) return { ok: false, count: true, msg: S.mean };
+  const oT = t.filter((x, i) => i % 2).join(''), oA = A.filter((x, i) => i % 2).join('');
+  if (oT === oA) return { ok: false, count: true, msg: miss.flip || (oA.includes('/') ? 'わる数とわられる数が、反対になっているよ。' : oA.includes('-') ? 'ひく数とひかれる数が、反対になっているよ。' : S.mean) };
+  return { ok: false, count: true, msg: miss.op || ('記号をもう一度考えよう。' + S.mean) };
+};
+const opHint = S => { const os = [...new Set(tok(S.ans).filter((x, i) => i % 2))]; return os.map(o => OPNAME[o]).join('と') + 'を使うよ。'; };
+// 4つめのヒント：使う数の札と記号の札（式の形は見せない。光らせるだけ）
+const litOf = S => ({ nums: tok(S.ans).filter((x, i) => !(i % 2)), ops: tok(S.ans).filter((x, i) => i % 2) });
+
+/* ---------- 数の道具 ---------- */
+const divs = n => { const a = []; for (let i = 1; i <= n; i++) if (n % i === 0) a.push(i); return a; };
+const gcd = (a, b) => { while (b) { const t = a % b; a = b; b = t; } return a; };
+const lcm = (a, b) => a / gcd(a, b) * b;
+const cdivs = (a, b) => divs(gcd(a, b));
+const range = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
+const pickOf = (rnd, a) => a[Math.floor(rnd() * a.length) % a.length];
+const S_ = String;
+const dots = a => a.join('・');
+// まぎらわしい札：候補 [[数, その札を使ったときの一言], …] から、使う札とかぶらない最初の1まい（なければ、使わない小さい数）
+const FK = (use, list, base) => {
+  const o = Object.assign({}, base), u = use.map(String);
+  for (const [v, m] of list) { const k = String(v); if (!u.includes(k) && v > 0) { o.fake = [k]; o.miss = Object.assign({}, o.miss || {}, m ? { [k]: m } : {}); return o; } }
+  for (let v = 2; v < 20; v++) if (!u.includes(String(v))) { o.fake = [String(v)]; return o; }
+  return o;
+};
+
+/* ---------- 段階（id はあとで変えない。記録とおさいふで使う） ---------- */
+const STAGES = [
+  { id: '1', name: 'ぴったり箱づめ', sub: 'おかしを長方形にならべよう', kind: 'box',
+    sum: ['ぴったりならぶ「1れつの数」が、約数。', 'ペアの2つをかけると、もとの数になる。'] },
+  { id: '2', name: 'ぴょんぴょんとび石', sub: '2ひきが同じ石にのるのはどこ？', kind: 'stone',
+    sum: ['2ひきがのる石は、どちらでもわり切れる数（公倍数）。', 'はじめての石が最小公倍数。そのあとは同じ間かくでくり返す。'] },
+  { id: '3', name: 'タイルしきつめ', sub: 'すき間なく、はみ出しもなく', kind: 'tile',
+    sum: ['たてもよこもわり切るタイルの1辺が、公約数。', 'いちばん大きいタイルが最大公約数。'] },
+  { id: '4', name: 'さかなをくばる', sub: '同じ数ずつ。のこるのは何こ？', kind: 'fish',
+    sum: ['くばりきれずに、のこった数が「あまり」。', 'あまりは、くばる相手の数（わる数）より小さい。'] }
+];
+
+/* 問題：{ tid, kind, together, exam, req（お客さんの一言）, 場面の数, steps, note（ぴったり帳：{ k, t }） }
+   手順 t：
+     choose（ぴったりになりそうな数を、ぜんぶえらぶ→ためす。opts・fit。まちがいに数えない）
+     go（ボタンを1回おすと、アプリが一気に動かす。label）
+     num（数を入れる。ans・unit・pre・predict（予想：まちがいに数えない）・exam（2回まちがえると、アプリがためして見せる））
+     build（札で式→計算。S（use・ans・fake・see・mean・look）・val か qr（{ q, r }：わり算のあまり））
+     pick（えらぶ。ch：[{ t, ok, why }]）
+   どの手順も run（答えのあとにアプリが場面を動かす名前）・line（上の欄にのこす数）・named（答えたあとに言う、名前の一言）を持てる。
+   see（見る所）・mean（意味）・how（考え方。数を入れる問い）・look（光らせる所） */
+const T = {};
+
+/* 段階1：ぴったり箱づめ（約数）。N このおかしを、1れつ w こずつならべる。w が N をわり切れば、すき間のない長方形 */
+const boxP = (tid, N, extra) => Object.assign({ tid, kind: 'box', N, w: 0 }, extra);
+T['1-1'] = () => {
+  const N = 12, D = divs(N);
+  return boxP('1-1', N, { together: true, req: 'クッキー' + N + 'こを、すき間のない長方形の箱に入れたいにゃ。',
+    goal: 'すき間のない長方形',
+    steps: [
+      { t: 'choose', opts: range(1, N), fit: D, unit: 'こ',
+        q: '1れつに何こだと、ぴったり長方形？ぜんぶえらんで「ためす」', run: 'sweep',
+        see: 'クッキーの数と、1れつの数を見よう。', look: ['q'], mean: N + 'こを、その数ずつ分けて、ちょうど分けきれたら、ぴったりの長方形だよ。',
+        line: N + 'のぴったり：' + dots(D) },
+      { t: 'pick', q: 'ペアの2つ（たてとよこ）を見て、気づいたことは？', look: ['shelf'],
+        see: '下のたなの、ペアの箱を見よう。', mean: 'たてと、よこの数で考えよう。',
+        ch: [{ t: 'かけると' + N + 'になる', ok: true }, { t: 'たすと' + N + 'になる', why: '2と6をたすと8だね。' }, { t: 'どれも2でわり切れる', why: '3は、2でわり切れないね。' }],
+        named: N + 'をわり切る数（' + dots(D) + '）を、' + N + 'の「約数」というよ。' }
+    ], note: { k: 'd' + N, t: N + 'の約数：' + dots(D) + '（' + D.length + 'こ）' } });
+};
+T['1-2'] = rnd => {
+  const N = pickOf(rnd, [18, 16, 15]), D = divs(N);
+  return boxP('1-2', N, { req: 'こんどは' + N + 'こ。ぴったりの箱は、何しゅるいできる？', goal: 'すき間のない長方形',
+    steps: [
+      { t: 'choose', opts: range(1, N), fit: D, unit: 'こ', q: N + 'の約数を、ぜんぶえらんで「ためす」', run: 'sweep',
+        see: N + 'こを、何こずつに分けられるかな。', look: ['q'], mean: '1れつの数で' + N + 'をわって、わり切れたら約数だよ。',
+        line: N + 'の約数：' + dots(D),
+        named: N + 'の約数は' + D.length + 'こ。' + (Number.isInteger(Math.sqrt(N)) ? Math.sqrt(N) + 'は、自分とペアになったね。' : 'ペアで見つかるね。') }
+    ], note: { k: 'd' + N, t: N + 'の約数：' + dots(D) + '（' + D.length + 'こ）' } });
+};
+T['1-3'] = rnd => {
+  const N = pickOf(rnd, [24, 28, 32]), D = divs(N);
+  const w = pickOf(rnd, D.filter(v => v > 2 && v < N && v * v !== N && N / v > 2)), h = N / w;
+  return boxP('1-3', N, { req: 'クッキー' + N + 'こ。1れつに' + w + 'こずつならべたいにゃ。', goal: '1れつ' + w + 'こ',
+    steps: [
+      { t: 'build', q: '1れつに' + w + 'こずつだと、何れつになる？', unit: 'れつ', pre: '', val: h, run: 'arrange', arg: w,
+        S: FK([N, w], [[w + 1, ''], [2, '']], { use: [S_(N), S_(w)], ans: N + '÷' + w, see: 'クッキーの数と、1れつの数を見よう。', look: ['q'],
+          mean: N + 'こを、' + w + 'こずつに分けると、いくつに分けられるかな。' }),
+        line: '1れつ' + w + 'こ・' + h + 'れつ（ペア：' + w + 'と' + h + '）' },
+      { t: 'num', predict: true, q: 'ペアをつかって予想しよう。' + N + 'の約数は、ぜんぶで何こ？', pre: '', unit: 'こ', ans: D.length, run: 'sweep',
+        see: 'ペアになる2つの数を、思いうかべよう。', look: ['l0'], mean: '1と' + N + 'もペアだよ。かけると' + N + 'になるペアを、小さい数から考えよう。',
+        line: N + 'の約数：' + dots(D) + '（' + D.length + 'こ）' }
+    ], note: { k: 'd' + N, t: N + 'の約数：' + dots(D) + '（' + D.length + 'こ）' } });
+};
+T['1-4'] = rnd => {
+  const N = pickOf(rnd, [36, 40, 48]), D = divs(N);
+  return boxP('1-4', N, { exam: true, req: 'おかし' + N + 'こ。ぴったりの長方形は、何通り？', goal: 'すき間のない長方形',
+    steps: [
+      { t: 'num', exam: true, q: N + 'の約数は、何こありますか。', pre: '', unit: 'こ', ans: D.length, run: 'sweep',
+        see: 'かけると' + N + 'になるペアをさがそう。', look: ['q'], mean: '1と' + N + '、2と…のように、小さい数から順にペアを作ろう。',
+        how: 'メモ（✏️）に、1から順に「わり切れるか」を書いて、ペアを見つけよう。', line: N + 'の約数：' + dots(D) + '（' + D.length + 'こ）',
+        named: Number.isInteger(Math.sqrt(N)) ? Math.sqrt(N) + 'は自分とペア。だから約数の数が、ペアの数の2つ分より1こ少ないね。' : '' }
+    ], note: { k: 'd' + N, t: N + 'の約数：' + dots(D) + '（' + D.length + 'こ）' } });
+};
+
+/* 段階2：ぴょんぴょんとび石（倍数・公倍数）。a とびのねこ（A）と b とびのねこ（B）。L は見えている石の数 */
+const stoneP = (tid, a, b, L, extra) => Object.assign({ tid, kind: 'stone', a, b, L }, extra);
+T['2-1'] = () => {
+  const a = 2, b = 3, L = 30, l = lcm(a, b), C = range(1, L).filter(v => v % l === 0);
+  return stoneP('2-1', a, b, L, { together: true, req: a + 'とびねこと' + b + 'とびねこが、石をとぶにゃ。', goal: '2ひきが同じ石にのる',
+    steps: [
+      { t: 'go', label: 'ぴょん！', q: 'ボタンをおして、' + a + 'とびねこを、とばそう', run: 'jumpA',
+        line: a + 'とび：' + dots(range(1, 5).map(i => i * a)) + '…' },
+      { t: 'num', predict: true, q: b + 'とびねこもとぶよ。2ひきが、はじめて同じ石にのるのは何番？', pre: '', unit: '番', ans: l, run: 'jumpB',
+        see: a + 'とびねこがのった石を見よう。', look: ['stones'], mean: b + 'とびねこは、' + dots(range(1, 4).map(i => i * b)) + '…とのるよ。',
+        line: 'ピカッ：' + dots(C) },
+      { t: 'pick', q: 'ピカッとした石（' + dots(C.slice(0, 3)) + '…）を見て、気づいたことは？', look: ['stones'],
+        see: 'ピカッとした石の番号を、小さい順に見よう。', mean: 'となりのピカッとの間は、いくつかな。',
+        ch: [{ t: l + 'とびになっている', ok: true }, { t: b + 'とびになっている', why: '9や15は、ピカッとしていないね。' }, { t: 'どれも10より大きい', why: l + 'もピカッとしたね。' }],
+        named: a + 'でも' + b + 'でもわり切れる数を「公倍数」、いちばん小さい' + l + 'を「最小公倍数」というよ。' }
+    ], note: { k: 'm' + a + '-' + b, t: a + 'と' + b + 'の公倍数：' + dots(C.slice(0, 4)) + '…（最小公倍数' + l + '）' } });
+};
+T['2-2'] = rnd => {
+  const [a, b] = pickOf(rnd, [[4, 6], [3, 4], [2, 5]]), L = 30, l = lcm(a, b), C = range(1, L).filter(v => v % l === 0);
+  return stoneP('2-2', a, b, L, { req: a + 'とびねこと' + b + 'とびねこ。こんどは2ひきいっしょにとぶにゃ。', goal: '2ひきが同じ石にのる',
+    steps: [
+      { t: 'num', predict: true, q: '2ひきが、はじめて同じ石にのるのは何番？', pre: '', unit: '番', ans: l, run: 'jumpAB1',
+        see: a + 'とびと' + b + 'とびの数を見よう。', look: ['q'], mean: a + 'でも' + b + 'でもわり切れる、いちばん小さい数だよ。',
+        line: a + 'と' + b + 'の最小公倍数：' + l, named: l + 'が、' + a + 'と' + b + 'の最小公倍数だね。' },
+      { t: 'num', predict: true, q: '30番の石までに、ピカッは何回？', pre: '', unit: '回', ans: C.length, run: 'jumpRest',
+        see: 'はじめてのピカッの石を見よう。', look: ['l0'], mean: 'ピカッは、' + l + 'とびでくり返すよ。',
+        line: '30までのピカッ：' + dots(C) + '（' + C.length + '回）' }
+    ], note: { k: 'm' + a + '-' + b, t: a + 'と' + b + 'の公倍数：' + dots(C) + '…（最小公倍数' + l + '）' } });
+};
+T['2-3'] = rnd => {
+  const [a, b] = pickOf(rnd, [[3, 4], [4, 6], [2, 5]]), L = 30, M = 60, l = lcm(a, b), n = M / l;
+  return stoneP('2-3', a, b, L, { M, req: 'とび石は60番まであるにゃ。でも、とちゅうからきりで見えないよ。', goal: '60番まで',
+    steps: [
+      { t: 'num', predict: true, q: a + 'とびと' + b + 'とび。はじめて同じ石にのるのは何番？', pre: '', unit: '番', ans: l, run: 'jumpAB1',
+        see: a + 'とびと' + b + 'とびの数を見よう。', look: ['q'], mean: a + 'でも' + b + 'でもわり切れる、いちばん小さい数だよ。',
+        line: '最小公倍数：' + l },
+      { t: 'build', q: '60番までに、ピカッは何回？きりの先は、計算で！', unit: '回', pre: '', val: n, run: 'extend',
+        S: FK([M, l], [[a, a + 'は、1ぴきのとぶ数だよ。ピカッの間かくを使おう。'], [b, b + 'は、1ぴきのとぶ数だよ。ピカッの間かくを使おう。']],
+          { use: [S_(M), S_(l)], ans: M + '÷' + l, see: '石の数と、ピカッの間かくを見よう。', look: ['l0', 'q'],
+            mean: '60番までに、' + l + 'とびのピカッが、いくつ入るかな。' }),
+        line: '60までのピカッ：' + n + '回' }
+    ], note: { k: 'm' + a + '-' + b + '-60', t: a + 'と' + b + '：60までに公倍数' + n + 'こ（' + l + 'ごと）' } });
+};
+T['2-4'] = rnd => {
+  const [a, b] = pickOf(rnd, [[6, 8], [4, 10], [6, 9], [8, 12], [10, 15]]), l = lcm(a, b), L = 40;
+  return stoneP('2-4', a, b, L, { exam: true, bus: true, req: 'バスAは' + a + '分ごと、バスBは' + b + '分ごとに出るにゃ。いま2台が同時に出たよ。',
+    goal: '同時に出る時こく',
+    steps: [
+      { t: 'num', exam: true, q: 'つぎに2台が同時に出るのは、何分後ですか。', pre: '', unit: '分後', ans: l, run: 'jumpAB1',
+        see: 'バスAとバスBの、出る間かくを見よう。', look: ['q'], mean: a + 'でも' + b + 'でもわり切れる、いちばん小さい数だよ。',
+        how: b + 'の倍数を小さい順に書いて、' + a + 'でわり切れるものをさがそう。メモ（✏️）を使ってね。', line: a + 'と' + b + 'の最小公倍数：' + l }
+    ], note: { k: 'b' + a + '-' + b, t: a + '分ごとと' + b + '分ごと→' + l + '分後に同時' } });
+};
+
+/* 段階3：タイルしきつめ（公約数）。たて H・よこ W（cm）の床に、1辺 s の正方形タイル */
+const tileP = (tid, H, W, extra) => Object.assign({ tid, kind: 'tile', H, W }, extra);
+T['3-1'] = () => {
+  const H = 8, W = 12, C = cdivs(H, W), g = gcd(H, W);
+  return tileP('3-1', H, W, { together: true, req: 'たて' + H + 'cm・よこ' + W + 'cmの床に、同じ正方形のタイルを、すき間なくしきつめたいにゃ。',
+    goal: 'すき間もはみ出しもない',
+    steps: [
+      { t: 'choose', opts: range(1, H), fit: C, unit: 'cm', q: 'ぴったりしきつめられるタイルの1辺を、ぜんぶえらんで「ためす」', run: 'tsweep',
+        see: '床のたてと、よこの長さを見よう。', look: ['q'], mean: 'たてにも、よこにも、ちょうどならぶ長さだよ。', line: 'ぴったりのタイル：' + dots(C) + 'cm' },
+      { t: 'pick', q: 'ぴったりのタイル（' + dots(C) + 'cm）は、どんな数？', look: ['l0'],
+        see: 'たての' + H + 'と、よこの' + W + 'で考えよう。', mean: 'ちょうどならぶのは、わり切れるときだね。',
+        ch: [{ t: H + 'も' + W + 'もわり切れる数', ok: true }, { t: H + 'の約数ぜんぶ', why: H + 'の約数の' + H + 'cmは、よこではみ出したね。' }, { t: g + 'の倍数', why: '1cmと2cmも、ぴったりだったね。' }],
+        named: H + 'と' + W + 'のどちらもわり切る数を「公約数」、いちばん大きい' + g + 'を「最大公約数」というよ。' }
+    ], note: { k: 't' + H + '-' + W, t: H + 'と' + W + 'の公約数：' + dots(C) + '（最大公約数' + g + '）' } });
+};
+T['3-2'] = rnd => {
+  const [H, W] = pickOf(rnd, [[24, 36], [18, 24], [12, 30]]), g = gcd(H, W), C = cdivs(H, W);
+  return tileP('3-2', H, W, { req: 'たて' + H + 'cm・よこ' + W + 'cmの床。タイルはできるだけ大きくしたいにゃ。', goal: 'いちばん大きいタイル',
+    steps: [
+      { t: 'num', predict: true, q: 'いちばん大きいタイルは、1辺何cm？', pre: '', unit: 'cm', ans: g, run: 'shrink', arg: 'lay',
+        see: 'たてと、よこの長さを見よう。', look: ['q'], mean: H + 'も' + W + 'もわり切る数のうち、いちばん大きい数だよ。',
+        line: H + 'と' + W + 'の最大公約数：' + g, named: g + 'が、' + H + 'と' + W + 'の最大公約数。公約数は' + dots(C) + 'だよ。' }
+    ], note: { k: 't' + H + '-' + W, t: H + 'と' + W + 'の公約数：' + dots(C) + '（最大公約数' + g + '）' } });
+};
+T['3-3'] = rnd => {
+  const [H, W] = pickOf(rnd, [[18, 30], [16, 40], [20, 28]]), g = gcd(H, W), n = H / g, m = W / g;
+  return tileP('3-3', H, W, { req: 'たて' + H + 'cm・よこ' + W + 'cmの床。いちばん大きいタイルを、何まい注文すればいい？', goal: 'タイルの注文',
+    steps: [
+      { t: 'num', predict: true, q: 'いちばん大きいタイルは、1辺何cm？', pre: '', unit: 'cm', ans: g, run: 'shrink', arg: 'one',
+        see: 'たてと、よこの長さを見よう。', look: ['q'], mean: H + 'も' + W + 'もわり切る数のうち、いちばん大きい数だよ。', line: 'タイルの1辺：' + g + 'cm' },
+      { t: 'build', q: 'たてには、タイルが何まいならぶ？', unit: 'まい', pre: '', val: n, run: 'col',
+        S: FK([H, g], [[W, W + 'cmは、よこの長さだよ。いまは、たてを考えよう。']], { use: [S_(H), S_(g)], ans: H + '÷' + g,
+          see: 'たての長さと、タイルの1辺を見よう。', look: ['q', 'l0'], mean: 'たて' + H + 'cmに、' + g + 'cmのタイルが、いくつ入るかな。' }),
+        line: 'たて' + n + 'まい' },
+      { t: 'build', q: 'よこには、何まいならぶ？', unit: 'まい', pre: '', val: m, run: 'row',
+        S: FK([W, g], [[H, H + 'cmは、たての長さだよ。いまは、よこを考えよう。']], { use: [S_(W), S_(g)], ans: W + '÷' + g,
+          see: 'よこの長さと、タイルの1辺を見よう。', look: ['q', 'l0'], mean: 'よこ' + W + 'cmに、' + g + 'cmのタイルが、いくつ入るかな。' }),
+        line: 'よこ' + m + 'まい' },
+      { t: 'build', q: 'タイルは、ぜんぶで何まい注文する？', unit: 'まい', pre: '', val: n * m, run: 'lay',
+        S: FK([n, m], [[g, g + 'cmは、タイルの1辺だよ。たてと、よこのまい数を使おう。']], { use: [S_(n), S_(m)], ans: n + '×' + m,
+          see: 'たてのまい数と、よこのまい数を見よう。', look: ['l1', 'l2'], mean: 'よこ' + m + 'まいのならびが、たてに' + n + 'だんあるよ。' }),
+        line: 'ぜんぶで' + n * m + 'まい' }
+    ], note: { k: 'tn' + H + '-' + W, t: 'たて' + H + '・よこ' + W + '→' + g + 'cmのタイル' + n * m + 'まい' } });
+};
+T['3-4'] = rnd => {
+  const [H, W] = pickOf(rnd, [[42, 56], [36, 60], [48, 72], [45, 75]]), g = gcd(H, W), n = H / g, m = W / g;
+  return tileP('3-4', H, W, { exam: true, board: true, req: 'たて' + H + 'cm・よこ' + W + 'cmの板を、同じ大きさの正方形に、あまりなく切り分けるにゃ。できるだけ大きくするよ。',
+    goal: 'できるだけ大きい正方形',
+    steps: [
+      { t: 'num', exam: true, q: '正方形の1辺は、何cmですか。', pre: '', unit: 'cm', ans: g, run: 'shrink', arg: 'one',
+        see: 'たてと、よこの長さを見よう。', look: ['q'], mean: H + 'も' + W + 'もわり切る数のうち、いちばん大きい数だよ。',
+        how: 'どちらもわれる数で、くり返しわってみよう。メモ（✏️）を使ってね。', line: '1辺：' + g + 'cm' },
+      { t: 'num', exam: true, q: '正方形は、何まいできますか。', pre: '', unit: 'まい', ans: n * m, run: 'lay',
+        see: '1辺の長さと、たて・よこの長さを見よう。', look: ['l0', 'q'], mean: 'たてに何まい、よこに何まいならぶかを考えよう。',
+        how: 'たての長さとよこの長さを、それぞれ1辺でわってみよう。', line: n * m + 'まい（たて' + n + '・よこ' + m + '）' }
+    ], note: { k: 'tn' + H + '-' + W, t: 'たて' + H + '・よこ' + W + '→1辺' + g + 'cmが' + n * m + 'まい' } });
+};
+
+/* 段階4：さかなをくばる（あまり）。N こを k ひきに、同じ数ずつ */
+const fishP = (tid, N, k, extra) => Object.assign({ tid, kind: 'fish', N, k, item: '🐟', iname: 'さかな' }, extra);
+T['4-1'] = () => {
+  const N = 14, k = 4, q = Math.floor(N / k), r = N % k;
+  return fishP('4-1', N, k, { together: true, req: 'さかな' + N + 'こを、ねこ' + k + 'ひきに同じ数ずつくばってにゃ。', goal: '同じ数ずつ',
+    steps: [
+      { t: 'go', label: 'くばる！', q: 'ボタンをおして、さかなをくばろう', run: 'deal', line: '1ぴき' + q + 'こ・のこり' + r + 'こ' },
+      { t: 'pick', q: 'のこった' + r + 'こを、もう1回ずつくばれる？', look: ['basket'],
+        see: 'のこったさかなと、ねこの数を見よう。', mean: k + 'ひきに1こずつくばるには、何こいるかな。',
+        ch: [{ t: 'くばれない（ねこの数より少ない）', ok: true }, { t: 'くばれる', why: k + 'ひきに1こずつくばるには、' + k + 'こいるね。' }, { t: 'あと1こあればくばれる', why: 'あと1こで' + (r + 1) + 'こ。' + k + 'ひきには、まだたりないね。' }],
+        named: N + 'を' + k + 'でわると、' + q + 'あまり' + r + '。のこった' + r + 'こが「あまり」。あまりは、わる数の' + k + 'より小さいよ。' }
+    ], note: { k: 'r' + N + '-' + k, t: N + 'こを' + k + 'ひき→' + q + 'こずつ・あまり' + r } });
+};
+T['4-2'] = rnd => {
+  const [N, k] = pickOf(rnd, [[23, 5], [17, 3], [29, 4], [20, 6]]), q = Math.floor(N / k), r = N % k;
+  return fishP('4-2', N, k, { req: 'さかな' + N + 'こを、ねこ' + k + 'ひきに同じ数ずつ。のこりは、のらねこにあげるにゃ。', goal: 'のらねこの分',
+    steps: [
+      { t: 'num', predict: true, q: 'のこる（あまる）さかなは、何こ？', pre: '', unit: 'こ', ans: r, run: 'deal',
+        see: 'さかなの数と、ねこの数を見よう。', look: ['q'], mean: k + 'こずつくばっていくと、さいごに何こ、のこるかな。',
+        line: '1ぴき' + q + 'こ・あまり' + r + 'こ', named: '1ぴき' + q + 'こずつくばって、' + r + 'こがのらねこの分だね。' },
+      { t: 'pick', q: 'ねこ' + k + 'ひきにくばるとき、あまりになれない数は？', look: ['basket'],
+        see: 'ねこの数を見よう。', mean: 'のこりがねこの数と同じだと、もう1回くばれるね。',
+        ch: [{ t: k + 'こ', ok: true }, { t: (k - 1) + 'こ', why: (k - 1) + 'こは、' + k + 'ひきに1こずつには1こたりない。だから、あまりになれるよ。' }, { t: '1こ', why: '1こだけ、のこることもあるね。' }],
+        named: 'あまりは、わる数の' + k + 'より小さい数だけ。' }
+    ], note: { k: 'r' + N + '-' + k, t: N + 'こを' + k + 'ひき→' + q + 'こずつ・あまり' + r } });
+};
+T['4-3'] = rnd => {
+  const [N, k] = pickOf(rnd, [[29, 6], [38, 7], [45, 8], [31, 9]]), q = Math.floor(N / k), r = N % k;
+  return fishP('4-3', N, k, { req: 'さかな' + N + 'こを、ねこ' + k + 'ひきに同じ数ずつくばるにゃ。', goal: '1ぴき何こ？あまりは？',
+    steps: [
+      { t: 'build', q: '1ぴき何こずつで、何こあまる？', unit: 'こ', pre: '', qr: { q, r }, run: 'deal',
+        S: FK([N, k], [[r, r + 'は、問いに出てこない数だよ。さかなの数と、ねこの数を使おう。'], [q, '']], { use: [S_(N), S_(k)], ans: N + '÷' + k,
+          see: 'さかなの数と、ねこの数を見よう。', look: ['q'], mean: N + 'こを、' + k + 'ひきに同じ数ずつ分けるよ。' }),
+        line: N + 'こを' + k + 'ひき：' + q + 'こずつ・あまり' + r },
+      { t: 'build', q: 'たしかめよう。' + k + 'ひきに' + q + 'こずつと、あまり' + r + 'こ。ぜんぶで何こ？', unit: 'こ', pre: '', val: N, run: 'gather', chk: true,
+        S: FK([k, q, r], [[N, N + 'は、たしかめたい数だよ。くばった数と、あまりを使おう。']], { use: [S_(k), S_(q), S_(r)], ans: k + '×' + q + '＋' + r,
+          see: 'ねこの数・1ぴきの数・あまりを見よう。', look: ['l0'], mean: k + 'ひきが' + q + 'こずつもらった分に、あまりをたそう。' }),
+        line: 'たしかめ：' + N + 'こ', named: 'わる数に答えをかけて、あまりをたすと、もとの数にもどるね。' }
+    ], note: { k: 'r' + N + '-' + k, t: N + 'こを' + k + 'ひき→' + q + 'こずつ・あまり' + r } });
+};
+T['4-4'] = rnd => {
+  const [m, bags, r] = pickOf(rnd, [[7, 5, 3], [6, 8, 4], [8, 6, 5], [9, 4, 7]]), N = m * bags + r;
+  return fishP('4-4', N, m, { exam: true, bag: true, bags, item: '🍬', iname: 'あめ', req: 'あめを' + m + 'こずつふくろに入れたら、' + bags + 'ふくろできて、' + r + 'こあまったにゃ。',
+    goal: 'もとのあめの数',
+    steps: [
+      { t: 'num', exam: true, q: 'あめは、ぜんぶで何こありましたか。', pre: '', unit: 'こ', ans: N, run: 'gather',
+        see: '1ふくろの数・ふくろの数・あまりを見よう。', look: ['q'], mean: 'ふくろに入った分と、あまった分をあわせよう。',
+        how: 'ふくろに入った分を出してから、あまりをたそう。メモ（✏️）を使ってね。', line: 'あめ' + N + 'こ' },
+      { t: 'pick', exam: true, q: m + 'こずつふくろに入れるとき、あまりでいちばん大きいのは？', look: ['q'],
+        see: '1ふくろの数を見よう。', mean: 'あまりが1ふくろ分あると、もう1ふくろできるね。',
+        ch: [{ t: (m - 1) + 'こ', ok: true }, { t: m + 'こ', why: m + 'こあれば、もう1ふくろできるね。' }, { t: (m - 2) + 'こ', why: 'もっと大きいあまりもあるよ。' }] }
+    ], note: { k: 'rb' + m + '-' + bags + '-' + r, t: m + 'こずつ' + bags + 'ふくろ・あまり' + r + '→' + N + 'こ' } });
+};
+
+const PLAN = { '1': ['1-1', '1-2', '1-3', '1-4'], '2': ['2-1', '2-2', '2-3', '2-4'], '3': ['3-1', '3-2', '3-3', '3-4'], '4': ['4-1', '4-2', '4-3', '4-4'] };
+const makeStage = (id, rnd) => { rnd = rnd || Math.random; return PLAN[id].map(tid => T[tid](rnd)); };
+
+return { tok, wf, show, evalT, canon, same, judge, slotsOf, cardsOf, opHint, litOf, divs, gcd, lcm, cdivs, range, STAGES, PLAN, T, makeStage, PLUS, MINUS, TIMES, DIV, EQ };
+})();
+/*YK-END*/
+
+/* ---------- ぴったりねこ町：画面（自分の全画面の層。ids・classes・keyframes は "yakusu" で始まる。記録は tangocho-yakusu-v1 だけ。入口は「あそぶ」の window.NekoPlay） ----------
+   どの問題も「先に予想・答え→アプリが一気にためす→答えの数で、場面の何かが決まる」。1つずつ数えさせない・ボタンを何回もおさせない。
+   式は見せない。式の段では、子どもが数の札と＋－×÷の札で式を組み、組めたら答えを入れる。ヒントの4つめも、使う札が光るだけ。
+   数を入れる段には本体の計算スペース（window.NekoMemo）を付ける（その問題のあいだだけ。保存しない。ヒントには数えない）。
+   音はページの中で作り、アプリの消音に従う。外への通信はしない。ﾊﾑｺｲﾝはゲームの中では出さない（段階のはじめてのクリアは、あそぶの払いが cleared() を読んで数える）。 */
+const SKEY = 'tangocho-yakusu-v1';
+const STAGES = YK.STAGES;
+const SIDS = STAGES.map(S => S.id);              // 段階の id（記録とおさいふで使う。あとで変えない）
+const posOf = id => SIDS.indexOf(id) + 1;
+const stageOf = id => STAGES.find(S => S.id === id);
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const s123 = v => v === 1 || v === 2 || v === 3;
+// 記録を読む。読めない（こわれている・使えない）ときは null
+const readRec = () => {
+  let raw; try { raw = localStorage.getItem(SKEY); } catch (e) { return null; }
+  if (raw == null) return {};
+  try { const o = JSON.parse(raw); return isObj(o) ? o : null; } catch (e) { return null; }
+};
+// 記録の欄：v・best（段階ごとの★1〜3）・sel（つぎにあそぶ段階）・nb（ぴったり帳：{ key: { t, n, k } }）・seen（はじめての回を見た）。
+// 知らない欄は消さずに残す（まるごと読み、自分の欄だけ書きかえる）
+let st = {}, canSave = true;
+const loadSt = () => {
+  const o = readRec(); canSave = o !== null; st = o || {};
+  if (!isObj(st.best)) st.best = {};
+  if (!isObj(st.nb)) st.nb = {};
+  if (!SIDS.includes(st.sel)) st.sel = '1';
+  st.v = 1;
+};
+const save = () => { if (!canSave) return; try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+// クリアした段階（おさいふが読む）：★が1〜3の段階の id。記録が読めないときは null
+const cleared = () => { const o = readRec(); if (o === null) return null; const b = isObj(o.best) ? o.best : {}; return SIDS.filter(k => s123(b[k])); };
+const unlocked = id => { const i = SIDS.indexOf(id); return i <= 0 || s123(st.best[SIDS[i - 1]]); };
+const reducedMo = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const starOf = (w, h) => w === 0 && h === 0 ? 3 : w + h <= 2 ? 2 : 1;
+let rnd = Math.random;
+
+/* ---------- 猫の写真（アプリの cats/photos の実写を 120×120 にしたもの。ほかのゲームと同じ4枚） ---------- */
+const PHOTO = {"mochi":"data:image/jpeg;base64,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","nori":"data:image/jpeg;base64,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","mike":"data:image/jpeg;base64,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","goma":"data:image/jpeg;base64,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"};
+const CATK = ['mochi', 'nori', 'mike', 'goma'];
+
+/* ---------- 層 ---------- */
+const SPK_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const SPK_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stars = n => '<span aria-label="星' + n + 'つ">' + [1, 2, 3].map(i => i <= n ? '★' : '☆').join('') + '</span>';
+const root = document.createElement('section');
+root.className = 'yakusuV'; root.id = 'yakusuView'; root.hidden = true;
+root.setAttribute('data-neko-play', 'yakusu');
+root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'ぴったりねこ町');
+root.innerHTML =
+  '<div class="yakusuIn" id="yakusuIn">' +
+    '<div class="yakusuBar"><button class="yakusuIc" id="yakusuX" aria-label="もどる">×</button><b class="yakusuTitle">ぴったりねこ町</b>' +
+      '<button class="yakusuLv" id="yakusuLv" aria-label="段階をえらぶ"></button><button class="yakusuIc" id="yakusuNb" aria-label="ぴったり帳">📒</button><button class="yakusuIc" id="yakusuMu"></button></div>' +
+    '<div class="yakusuStat"><span class="yakusuCn" id="yakusuCn"></span><span class="yakusuCb" id="yakusuCb" hidden></span><span class="yakusuDots" id="yakusuDots"></span></div>' +
+    '<div class="yakusuChips" id="yakusuChips"></div>' +
+    '<div class="yakusuStage" id="yakusuStage">' +
+      '<div class="yakusuCu" id="yakusuCu"></div>' +
+      '<div class="yakusuFig" id="yakusuFig"></div>' +
+      '<div class="yakusuFx" id="yakusuFx" aria-hidden="true"></div>' +
+      '<div class="yakusuPanel" id="yakusuPanel" hidden></div>' +
+    '</div>' +
+    '<div class="yakusuAsk" id="yakusuAsk"><p class="yakusuQ" id="yakusuQ"></p>' +
+      '<div class="yakusuAnsRow" id="yakusuAnsRow"><div class="yakusuEx" id="yakusuEx"></div><button type="button" class="yakusuHint" id="yakusuHt" aria-label="ヒント" hidden>💡</button><button type="button" class="nmemo-btn yakusuMemoB" id="yakusuMemo" hidden></button></div>' +
+      '<p class="yakusuMsg" id="yakusuMsg" role="status" aria-live="polite"></p></div>' +
+    '<div class="yakusuDockW"><div class="yakusuDock" id="yakusuDock"></div><div class="yakusuMemoDock" id="yakusuMemoDock" hidden></div></div>' +
+    '<i id="yakusuPh" hidden></i><i id="yakusuRk" hidden></i>' +
+    '<div class="yakusuHand" id="yakusuHand" hidden aria-hidden="true">👆</div>' +
+    '<div class="yakusuSh" id="yakusuSh" hidden><div class="yakusuShIn" id="yakusuShIn"></div></div>' +
+  '</div>';
+document.body.appendChild(root);
+const $y = id => document.getElementById(id);
+const stage = $y('yakusuStage'), fig = $y('yakusuFig'), fxEl = $y('yakusuFx'), dock = $y('yakusuDock'), exEl = $y('yakusuEx'), qEl = $y('yakusuQ'), msgEl = $y('yakusuMsg');
+
+/* ---------- 音：ページの中で作る。アプリの消音に従う ---------- */
+let lmute = false;   // only used when the page has no mute switch (a test page)
+const muted = () => { const m = document.getElementById('mute'); return m ? m.getAttribute('aria-pressed') === 'false' : lmute; };
+let actx = null;
+const ac = () => {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } }
+  if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+  return actx;
+};
+const tone = (a, t, f, d, type, vol, f2) => {
+  const o = a.createOscillator(), gn = a.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol || .12, t + .015); gn.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + d + .03);
+};
+const sfx = name => {
+  if (muted() || fast) return; const a = ac(); if (!a) return; const t = a.currentTime + .01;
+  try {
+    if (name === 'hop') tone(a, t, 520, .06, 'triangle', .05, 780);
+    else if (name === 'hop2') tone(a, t, 390, .06, 'triangle', .05, 600);
+    else if (name === 'pika') { tone(a, t, 1175, .12, 'sine', .08); tone(a, t + .06, 1568, .16, 'sine', .07); }
+    else if (name === 'tick') tone(a, t, 660, .03, 'square', .025);
+    else if (name === 'plop') tone(a, t, 300, .08, 'sine', .07, 520);
+    else if (name === 'tap') tone(a, t, 440, .05, 'triangle', .06);
+    else if (name === 'ok') { tone(a, t, 660, .1, 'triangle', .1); tone(a, t + .09, 990, .16, 'triangle', .1); }
+    else if (name === 'ng') { tone(a, t, 240, .18, 'sawtooth', .05, 170); }
+    else if (name === 'boing') { tone(a, t, 300, .35, 'triangle', .1, 90); }
+    else if (name === 'just') { [523, 659, 784, 1047].forEach((f, i) => tone(a, t + i * .09, f, .22, 'triangle', .11)); tone(a, t + .4, 1319, .5, 'sine', .08); }
+    else if (name === 'kira') { [1319, 1568, 2093].forEach((f, i) => tone(a, t + i * .07, f, .18, 'sine', .07)); }
+  } catch (e) {}
+};
+const renderMute = () => { const m = muted(); $y('yakusuMu').innerHTML = m ? SPK_OFF : SPK_ON; $y('yakusuMu').setAttribute('aria-label', m ? '音を出す' : '音を消す'); };
+
+/* ---------- 状態 ---------- */
+let open = false, memo = null;
+let PL = null;      // その段階のあそび：{ id, probs, pi, wrong, help, newN }
+let R = null;       // いまの問題
+let combo = 0, fast = false;
+const timers = [];
+const later = (f, ms) => { const r = R; const id = setTimeout(() => { const i = timers.indexOf(id); if (i >= 0) timers.splice(i, 1); if (R === r && open) f(); }, fast || (R && R.skip) ? 0 : ms); timers.push(id); };
+const stopTimers = () => { while (timers.length) clearTimeout(timers.pop()); };
+const OPS = { '+': YK.PLUS, '-': YK.MINUS, '*': YK.TIMES, '/': YK.DIV };
+
+/* ---------- 計算スペース（本体の NekoMemo を、場面の図に付ける。ご家庭「暗算がきつい　計算スペースがないと」） ----------
+   紙は場面の図（#yakusuStage）。ボタンは答えの行の右はし。数を入れる問い（予想・答え・計算）のあいだだけ出す。書いた線はその問題のあいだ残る。
+   ヒントには数えない（★・記録は今のまま）。NekoMemo がない本体では、ボタンを出さない。 */
+const memoB = $y('yakusuMemo');
+const memoWanted = () => !!(memo && R && R.S && (R.ph === 'num' || R.ph === 'calc'));
+const syncRow = () => { const row = $y('yakusuAnsRow'), on = !!exEl.innerHTML || !$y('yakusuHt').hidden || !memoB.hidden; if (row.hidden === on) row.hidden = !on; };
+const syncMemo = () => { const w = memoWanted(); if (memoB.hidden === w) memoB.hidden = !w; syncRow(); };
+if (window.NekoMemo && typeof window.NekoMemo.attach === 'function') {
+  try {
+    memo = window.NekoMemo.attach({
+      card: stage, button: memoB, tuck: dock, toolsIn: $y('yakusuMemoDock'), ownDock: true, view: root, clearOn: $y('yakusuRk'),
+      wideAria: 'メモに書く。数のキーをしまって、書く道具を出す',
+      restOn: () => !memoWanted(), restSee: [$y('yakusuPh')]
+    });
+  } catch (e) { memo = null; }
+}
+
+/* ---------- 上の欄（前の問いで出た数をのこす） ---------- */
+const lkOn = key => !!R && (R.lk || []).includes(key);
+const renderChips = () => {
+  const el = $y('yakusuChips');
+  if (!R) { el.innerHTML = ''; return; }
+  el.innerHTML = R.lines.map((t, i) => '<span class="yakusuChip' + (lkOn('l' + i) ? ' yakusuLkOn' : '') + (i === R.lines.length - 1 && R.lineNew ? ' yakusuNew' : '') + '" data-lk="l' + i + '">' + esc(t) + '</span>').join('');
+  R.lineNew = false;
+  if (el.scrollHeight > el.clientHeight + 1) { const t = el.querySelector('.yakusuLkOn') || el.lastElementChild; el.scrollTop = t ? Math.max(0, t.offsetTop - el.offsetTop - 2) : 0; }
+};
+const renderStat = () => {
+  $y('yakusuCn').textContent = '📒ぴったり帳' + Object.keys(st.nb).length;
+  const cb = $y('yakusuCb'); cb.hidden = combo < 2; cb.textContent = combo + 'コンボ';
+  $y('yakusuDots').textContent = PL ? PL.probs.map((r, i) => i < PL.pi ? '●' : i === PL.pi ? '◉' : '○').join('') : '';
+  $y('yakusuLv').innerHTML = '段階' + posOf(PL ? PL.id : st.sel) + DOWN;
+};
+const setPh = ph => { if (R) R.ph = ph; $y('yakusuPh').className = 'p-' + ph; $y('yakusuAsk').hidden = ph === 'result' || ph === 'intro'; syncMemo(); };
+const say = (html, cls) => { msgEl.innerHTML = cls ? '<span class="' + cls + '">' + html + '</span>' : html; };
+
+/* ---------- 場面の図 ---------- */
+// お客さん（写真の猫）とたのみ
+const renderCu = () => {
+  const el = $y('yakusuCu');
+  if (!R) { el.innerHTML = ''; el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = '<img class="yakusuCat" alt="お客さんの猫" src="' + PHOTO[R.cat] + '"><p class="yakusuReq' + (lkOn('q') ? ' yakusuLkOn' : '') + '" data-lk="q">' + esc(R.done ? R.thanks : R.p.req) + '</p>';
+};
+// めあての小さな図（図の右上）
+const GOALPIC = {
+  box: '<i class="yakusuGpB">' + '<b></b>'.repeat(6) + '</i>',
+  stone: '<i class="yakusuGpS">🐾✨🐾</i>',
+  tile: '<i class="yakusuGpT">' + '<b></b>'.repeat(6) + '</i>',
+  fish: '<i class="yakusuGpF"><b>🐟</b><b>🐟</b><b>🐟</b></i>'
+};
+const goalHtml = () => R && R.p.goal ? '<div class="yakusuGoal" id="yakusuGoal">' + GOALPIC[R.p.kind] + '🎯' + esc(R.p.goal) + '</div>' : '';
+// fitCut：1回目にかいてはみ出した分。2回目は、その分だけ小さくかく（renderFig）
+let fitCut = 0;
+const figBox = () => { const b = fig.getBoundingClientRect(); return { w: Math.max(200, b.width - 16), h: Math.max(60, b.height - 8 - fitCut) }; };
+
+// 段階1：おかしの箱づめ。w こずつのれつにならべる（w が0なら、まだならべていない山）
+const renderBox = () => {
+  const p = R.p, sc = R.sc, N = p.N, w = sc.w || 0, fb = figBox();
+  const shelfH = sc.shelf.length ? 34 : 0;
+  let h = goalHtml();
+  if (!w) {
+    // まだならべていない：おかしの山
+    const cell = Math.max(14, Math.min(30, Math.floor(Math.sqrt((fb.w * (fb.h - 30 - shelfH) * .55) / N))));
+    h += '<div class="yakusuTray" data-lk="tray"><div class="yakusuPile" style="--c:' + cell + 'px">' + '<i class="yakusuCk"></i>'.repeat(N) + '</div><p class="yakusuCap">おかし' + N + 'こ</p></div>';
+  } else {
+    const rows = Math.ceil(N / w), rem = N % w, fit = rem === 0;
+    const cell = Math.max(R.ph === 'run' ? 3 : 8, Math.min(30, Math.floor((fb.w - 20) / w), Math.floor((fb.h - 30 - shelfH) / rows)));   // 一気にためす間だけ、細長い箱も小さくして入れる
+    let g = '';
+    for (let i = 0; i < rows * w; i++) g += i < N ? '<i class="yakusuCk' + (!fit && i >= N - rem ? ' last' : '') + '"></i>' : '<i class="yakusuGap"></i>';
+    h += '<div class="yakusuTray" data-lk="tray"><div class="yakusuBx' + (fit ? ' fit' : ' bad') + '" style="--c:' + cell + 'px;grid-template-columns:repeat(' + w + ',var(--c))">' + g +
+      (fit ? '<span class="yakusuRb" aria-hidden="true">🎀</span>' : '') + '</div>' +
+      '<p class="yakusuCap">1れつ' + w + 'こ' + (fit ? '・' + rows + 'れつ　ぴったり！' : '・' + (w - rem) + 'こ分のすき間') + '</p></div>';
+  }
+  // たな：見つけたぴったりの箱（ペアで1つのたな）
+  if (sc.shelf.length) {
+    const seen = [], pairs = [];
+    sc.shelf.slice().sort((a, b) => a - b).forEach(v => { if (seen.includes(v)) return; const u = N / v; seen.push(v, u); pairs.push(v === u ? [v] : [v, u]); });
+    pairs.sort((a, b) => a[0] - b[0]);
+    h += '<div class="yakusuShelf' + (lkOn('shelf') ? ' yakusuLkOn' : '') + '" data-lk="shelf" aria-label="見つけた箱">' + pairs.map(pr => {
+      const mini = (a, b) => '<i class="yakusuMini" style="width:' + Math.max(4, Math.round(22 * a / Math.max(a, b))) + 'px;height:' + Math.max(4, Math.round(22 * b / Math.max(a, b))) + 'px"></i>';
+      return '<span class="yakusuPr' + (pr.some(v => sc.newS === v) ? ' yakusuPop' : '') + '">' + (pr.length === 2 ? mini(pr[0], pr[1]) + '<b>' + pr[0] + 'と' + pr[1] + '</b>' + mini(pr[1], pr[0]) : mini(1, 1) + '<b>' + pr[0] + 'と' + pr[0] + '</b>') + '</span>';
+    }).join('') + '</div>';
+  }
+  fig.className = 'yakusuFig yakusuK-box';
+  fig.innerHTML = h;
+};
+
+// 段階2：とび石。1〜L の石を10こずつのならびに。A・B のねこ（バスのときは🚌🚎）
+const renderStone = () => {
+  // きりの先（L+1〜M）は、石をならべずに1本のきりの帯で見せる（とぶ前は数が見えない所。図を低くたもつ）
+  const p = R.p, sc = R.sc, L = sc.L, fogged = !!(p.M && L < p.M), top = fogged ? L : (p.M || L), rowsAll = Math.ceil(top / 10), fb = figBox();
+  const ch = Math.max(18, Math.min(38, Math.floor((fb.h - 24 - (fogged ? 28 : 0)) / rowsAll) - 3)), cw = Math.max(24, Math.min(40, Math.floor((fb.w - 6) / 10) - 3));
+  const icA = p.bus ? '<span class="yakusuBus">🚌</span>' : '<img class="yakusuSc" alt="" src="' + PHOTO.mike + '">';
+  const icB = p.bus ? '<span class="yakusuBus b">🚎</span>' : '<img class="yakusuSc b" alt="" src="' + PHOTO.nori + '">';
+  let g = '';
+  for (let n = 1; n <= rowsAll * 10; n++) {
+    if (n > top) { g += '<i class="yakusuSn none"></i>'; continue; }
+    const fog = n > L, a = sc.A.has(n), b = sc.B.has(n), ab = a && b;
+    let cls = 'yakusuSn' + (fog ? ' fog' : '') + (a ? ' a' : '') + (b ? ' b' : '') + (ab ? ' ab' : '') + (sc.lan === n ? ' lan' : '') + (sc.guess === n && sc.guess !== sc.lan ? ' gs' : '') + (sc.newF === n ? ' yakusuPop' : '');
+    g += '<span class="' + cls + '" data-n="' + n + '"><em>' + (fog ? '' : n) + '</em>' + (sc.posA === n ? icA : '') + (sc.posB === n ? icB : '') + (ab && !fog ? '<b class="yakusuPk">✨</b>' : '') + (sc.lan === n ? '<b class="yakusuLan">🏮</b>' : '') + '</span>';
+  }
+  const leg = '<p class="yakusuLeg yakusuOpt"><span class="la">' + (p.bus ? 'バスA' : p.a + 'とび') + '</span><span class="lb">' + (p.bus ? 'バスB' : p.b + 'とび') + '</span><span class="lab">✨同じ' + (p.bus ? '時こく' : '石') + '</span>' + (p.bus ? '<span>（数は分）</span>' : '') + '</p>';
+  fig.className = 'yakusuFig yakusuK-stone';
+  fig.innerHTML = goalHtml() + '<div class="yakusuRiver' + (lkOn('stones') ? ' yakusuLkOn' : '') + '" data-lk="stones" style="--ch:' + ch + 'px;--cw:' + cw + 'px">' + g + '' + '</div>' + (fogged ? '<div class="yakusuFogL">☁️' + (L + 1) + '番から' + p.M + '番までは、きりで見えない☁️</div>' : '') + leg;
+};
+
+// 段階3：タイルしきつめ。たて H・よこ W の床に、1辺 s のタイル（はみ出す所は赤）
+const renderTile = () => {
+  const p = R.p, sc = R.sc, H = p.H, W = p.W, s = sc.s, fb = figBox();
+  const cW = s ? Math.max(W, Math.ceil(W / s) * s) : W, cH = s ? Math.max(H, Math.ceil(H / s) * s) : H;
+  const k = Math.min((fb.w - 12) / cW, (fb.h - 52) / cH), px = v => (v * k).toFixed(1) + 'px';
+  const fit = s && W % s === 0 && H % s === 0;
+  let tl = '';
+  if (s) {
+    const grid = 'background-size:' + px(s) + ' ' + px(s);
+    if (sc.mode === 'grid' || sc.mode === 'lay') {
+      tl += '<i class="yakusuTl over" style="width:' + px(Math.ceil(W / s) * s) + ';height:' + px(Math.ceil(H / s) * s) + ';' + grid + '"></i>';
+      tl += '<i class="yakusuTl in' + (fit ? ' fit' : '') + '" style="width:' + px(W) + ';height:' + px(H) + ';' + grid + '"></i>';
+    } else {
+      // one（見本の1まい）・col（たての1れつ）・row（たての1れつ＋よこの1だん）
+      tl += '<i class="yakusuTl in fit" style="width:' + px(s) + ';height:' + px(sc.mode === 'one' ? s : H) + ';' + grid + '"></i>';
+      if (sc.mode === 'row') tl += '<i class="yakusuTl in fit" style="width:' + px(W) + ';height:' + px(s) + ';' + grid + '"></i>';
+    }
+  }
+  const cat = sc.sleep ? '<img class="yakusuSleep" alt="ねている猫" src="' + PHOTO[R.cat] + '">' : '';
+  fig.className = 'yakusuFig yakusuK-tile';
+  fig.innerHTML = goalHtml() + '<div class="yakusuRoom' + (lkOn('floor') ? ' yakusuLkOn' : '') + '" data-lk="floor">' +
+    '<span class="yakusuDim">' + (p.board ? '板' : '床') + '：たて' + H + 'cm・よこ' + W + 'cm</span>' +
+    '<div class="yakusuFlW" style="width:' + px(cW) + ';height:' + px(cH) + '"><i class="yakusuFl' + (p.board ? ' board' : '') + '" style="width:' + px(W) + ';height:' + px(H) + '"></i>' + tl + cat + '</div>' +
+    '<p class="yakusuCap">' + (s ? '1辺' + s + 'cmのタイル' + (sc.mode === 'grid' || sc.mode === 'lay' ? (fit ? '　ぴったり！' : '　はみ出した！') : '') : '同じ正方形のタイルをしきつめる') + '</p></div>';
+};
+
+// 段階4：さかなをくばる。ねこ k ひき・さらの数・のこり（ふくろのときは、ふくろとあまり）
+const renderFish = () => {
+  const p = R.p, sc = R.sc, it = p.item;
+  let h = goalHtml();
+  if (p.bag) {
+    h += '<div class="yakusuBags">' + Array.from({ length: sc.gathered ? 0 : p.bags }, () => '<span class="yakusuBag">🛍️<b>' + p.k + 'こ</b></span>').join('') + '</div>';
+  } else {
+    const pw = Math.max(30, Math.min(44, Math.floor((figBox().w - 4) / p.k) - 5));   // ねこが1だんにならぶ大きさ
+    h += '<div class="yakusuCats" style="--pw:' + pw + 'px">' + Array.from({ length: p.k }, (x, i) => {
+      const n = sc.given;
+      return '<span class="yakusuPl"><img class="yakusuPc" alt="" src="' + PHOTO[CATK[i % 4]] + '"><i class="yakusuDish">' + (n ? (n <= 5 ? it.repeat(n) : it + '<b>' + n + '</b>') : '') + '</i>' + (n ? '<b class="yakusuNum">' + n + 'こ</b>' : '') + '</span>';
+    }).join('') + '</div>';
+  }
+  const left = sc.left, fz = left > 40 ? 15 : left > 24 ? 18 : 22;
+  h += '<div class="yakusuBasket' + (sc.dealt && !p.bag ? ' rest' : '') + '" data-lk="basket"><div class="yakusuFs" style="font-size:' + fz + 'px">' + it.repeat(left) + '</div>' +
+    '<p class="yakusuCap">' + (sc.gathered ? 'ぜんぶで' + left + 'こ' : p.bag ? 'あまり' + left + 'こ' : sc.dealt ? 'のこり' + left + 'こ' : p.iname + left + 'こ') + '</p>' +
+    (sc.stray ? '<span class="yakusuStray"><img alt="のらねこ" src="' + PHOTO.goma + '"><b>' + (sc.guess != null ? 'まってる：' + sc.guess + 'こ' : 'のらねこ') + '</b></span>' : '') + '</div>';
+  fig.className = 'yakusuFig yakusuK-fish';
+  fig.innerHTML = h;
+};
+const drawFig = () => { const k = R.p.kind; if (k === 'box') renderBox(); else if (k === 'stone') renderStone(); else if (k === 'tile') renderTile(); else renderFish(); };
+// 場面は図の中におさめる：はみ出したら、その分だけ小さくかき直す。それでもはみ出すときは、場面を縮める（めあての札はそのまま）
+const renderFig = () => {
+  if (!R) { fig.innerHTML = ''; fig.className = 'yakusuFig'; return; }
+  renderCu(); paintFig();
+};
+const paintFig = () => {
+  if (!R) return;
+  fitCut = 0; drawFig();
+  let over = fig.scrollHeight - fig.clientHeight;
+  if (over > 2 && R.p.kind !== 'fish') { fitCut = over + 2; drawFig(); over = fig.scrollHeight - fig.clientHeight; }
+  fitCut = 0;
+  // まだはみ出すとき：①なくても分かる物（色の見方。上の札にも同じことが出ている）をかくす→②場面を少し縮める（0.8まで）→③大事な所が見えるようにずらす
+  if (over > 2) { fig.querySelectorAll('.yakusuOpt').forEach(e => { e.hidden = true; }); over = fig.scrollHeight - fig.clientHeight; }
+  if (over > 2) {
+    const kids = [...fig.children].filter(c => c.id !== 'yakusuGoal' && !c.hidden);
+    const hc = kids.reduce((t, c) => t + c.offsetHeight, 0);
+    if (hc > 0) {
+      let z = Math.max(.8, 1 - (over + 4) / hc);
+      if (R.ph === 'run') { z = Math.min(z, R.runZ || 1); R.runZ = z; }   // 動いている間は、縮めは小さくなるだけ（こま毎に大きさがばたつかない）
+      kids.forEach(c => { c.style.zoom = z.toFixed(3); });
+    }
+    over = fig.scrollHeight - fig.clientHeight;
+  } else if (R.ph === 'run' && R.runZ && R.runZ < 1) {
+    [...fig.children].filter(c => c.id !== 'yakusuGoal').forEach(c => { c.style.zoom = R.runZ.toFixed(3); });
+  }
+  if (R.ph !== 'run') R.runZ = 1;
+  const k = R.p.kind;
+  fig.scrollTop = over > 2 && R.ph !== 'run' ? (k === 'stone' ? 0 : k === 'tile' ? over / 2 : over) : 0;   // とび石は小さい番号、箱・さかなは下（たな・かご）。動いている間は上のまま
+};
+
+/* ---------- お祝い・失敗（場面の図の上に出す。動きを減らす設定では、動かさずに字だけ） ---------- */
+const fxAdd = (cls, html, ms) => {
+  const d = document.createElement('div'); d.className = cls + (reducedMo() ? ' yakusuStill' : ''); d.innerHTML = html; fxEl.appendChild(d);
+  setTimeout(() => { d.remove(); }, fast ? 0 : (ms || 1400));
+  return d;
+};
+const stamp = (s, col) => fxAdd('yakusuStamp' + (col ? ' ' + col : ''), esc(s), 1500);
+const floatAt = s => { if (reducedMo()) return; const d = fxAdd('yakusuFloat', esc(s), 900); d.style.left = '50%'; d.style.top = '40%'; };
+const confetti = n => {
+  if (reducedMo() || fast) return;
+  const cols = ['#ff6b5b', '#ffb03b', '#7cc36a', '#4aa3ff', '#ba68c8', '#ffd54f'];
+  let h = '';
+  for (let i = 0; i < (n || 40); i++) h += '<i style="left:' + (40 + (rnd() - .5) * 30).toFixed(1) + '%;background:' + cols[i % 6] + ';--dx:' + ((rnd() - .5) * 340).toFixed(0) + 'px;--dy:' + (-120 - rnd() * 160).toFixed(0) + 'px;--r:' + (rnd() * 720).toFixed(0) + 'deg;animation-delay:' + (rnd() * .12).toFixed(2) + 's"></i>';
+  fxAdd('yakusuConf', h, 1700);
+};
+const bigWin = s => { stamp(s, 'yakusuBig'); sfx('just'); confetti(60); };
+
+/* ---------- アプリが一気にためす（場面を動かす）。どれも、さいごに done() を呼ぶ。図をさわると、のこりをとばす ---------- */
+const frames = (list, ms, done) => {
+  // list：関数の列。ms ごとに1つずつ。動きを減らす設定では、間をみじかく
+  const gap = reducedMo() ? Math.max(30, ms * .4) : ms;
+  let i = 0;
+  const step = () => { if (i >= list.length) { done(); return; } list[i++](); later(step, gap); };
+  step();
+};
+const RUN = {
+  // 段階1：1れつ1こから N こまで、ぜんぶためす。ぴったりの数は、たなにのる
+  sweep: (arg, done) => {
+    const p = R.p, sc = R.sc, N = p.N, fs = [];
+    for (let w = 1; w <= N; w++) fs.push(() => {
+      sc.w = w; const ok = N % w === 0; sc.marks[w] = ok ? 'ok' : 'ng';
+      if (ok && !sc.shelf.includes(w)) { sc.shelf.push(w); sc.newS = w; sfx('pika'); } else { sc.newS = 0; sfx('tick'); }
+      paintFig(); renderDock();
+    });
+    frames(fs, Math.max(70, Math.min(160, 1500 / N)), () => {
+      const D = YK.divs(N), mid = D.find(v => v * v >= N);
+      sc.w = mid === N && D.length > 2 ? D[D.length - 2] : mid; sc.newS = 0; paintFig(); done();
+    });
+  },
+  arrange: (w, done) => { const sc = R.sc; sc.w = w; [w, R.p.N / w].forEach(v => { if (!sc.shelf.includes(v)) sc.shelf.push(v); }); sc.newS = w; sfx('plop'); paintFig(); later(done, 700); },
+  // 段階2：ねこ（バス）がとぶ。時間の順に、どちらも動く
+  jumpA: (arg, done) => hop(1, R.p.L, 'A', done),
+  jumpB: (arg, done) => hop(1, R.p.L, 'B', done),
+  jumpAB1: (arg, done) => hop(1, YK.lcm(R.p.a, R.p.b), 'AB', done),
+  jumpRest: (arg, done) => hop(YK.lcm(R.p.a, R.p.b) + 1, R.sc.L, 'AB', done),
+  extend: (arg, done) => { const sc = R.sc; sc.L = R.p.M; paintFig(); later(() => hop(Math.max(sc.posA || 0, sc.posB || 0) + 1, R.p.M, 'AB', done), 400); },
+  // 段階3：タイル。ぜんぶの大きさをためす（tsweep）・大きいほうから小さくしていく（shrink）
+  tsweep: (arg, done) => {
+    const p = R.p, sc = R.sc, fs = [], S = R.S;
+    S.opts.forEach(s => fs.push(() => { sc.s = s; sc.mode = 'grid'; const ok = p.W % s === 0 && p.H % s === 0; sc.marks[s] = ok ? 'ok' : 'ng'; sfx(ok ? 'pika' : 'tick'); paintFig(); renderDock(); }));
+    frames(fs, 230, () => { sc.s = YK.gcd(p.H, p.W); sc.mode = 'lay'; sc.sleep = true; paintFig(); done(); });
+  },
+  shrink: (arg, done) => {
+    const p = R.p, sc = R.sc, g = YK.gcd(p.H, p.W), fs = [];
+    for (let s = Math.min(p.H, p.W); s >= g; s--) fs.push(() => { sc.s = s; sc.mode = 'grid'; sfx(s === g ? 'pika' : 'tick'); paintFig(); });
+    frames(fs, Math.max(90, Math.min(200, 1600 / (Math.min(p.H, p.W) - g + 1))), () => { sc.s = g; sc.mode = arg === 'one' ? 'one' : 'lay'; if (arg !== 'one') sc.sleep = true; paintFig(); done(); });
+  },
+  col: (arg, done) => { R.sc.mode = 'col'; sfx('plop'); paintFig(); later(done, 600); },
+  row: (arg, done) => { R.sc.mode = 'row'; sfx('plop'); paintFig(); later(done, 600); },
+  lay: (arg, done) => { const sc = R.sc; sc.s = YK.gcd(R.p.H, R.p.W); sc.mode = 'lay'; sc.sleep = true; sfx('plop'); paintFig(); later(done, 700); },
+  // 段階4：ぜんぶの皿に1こずつ、まわしてくばる（1回で1まわり）
+  deal: (arg, done) => {
+    const p = R.p, sc = R.sc, q = Math.floor(p.N / p.k), fs = [];
+    sc.given = 0; sc.left = p.N; sc.dealt = false;
+    for (let i = 0; i < q; i++) fs.push(() => { sc.given++; sc.left -= p.k; sfx('plop'); paintFig(); });
+    frames(fs, Math.max(110, Math.min(260, 1500 / Math.max(1, q))), () => { sc.dealt = true; paintFig(); done(); });
+  },
+  gather: (arg, done) => { const sc = R.sc; sc.given = 0; sc.left = R.p.N; sc.gathered = true; sc.dealt = false; sfx('plop'); paintFig(); later(done, 800); }
+};
+// とぶ：from から to まで、1ずつ時間を進める。A は a ごと、B は b ごとにのる。2ひきが同じ石なら ✨
+function hop(from, to, who, done) {
+  const p = R.p, sc = R.sc, fs = [];
+  for (let n = from; n <= to; n++) {
+    const a = (who === 'A' || who === 'AB') && n % p.a === 0, b = (who === 'B' || who === 'AB') && n % p.b === 0;
+    if (!a && !b) continue;
+    fs.push(() => {
+      if (a) { sc.A.add(n); sc.posA = n; }
+      if (b) { sc.B.add(n); sc.posB = n; }
+      sc.newF = 0;
+      if (sc.A.has(n) && sc.B.has(n)) { sc.newF = n; if (sc.lan == null) sc.lan = n; sfx('pika'); } else sfx(a ? 'hop' : 'hop2');
+      paintFig();
+    });
+  }
+  frames(fs, who === 'A' || who === 'B' ? 110 : 150, () => { sc.newF = 0; paintFig(); done(); });
+}
+const runScene = (name, arg, done) => {
+  setPh('run'); renderAsk(); renderDock(); handAt = null; placeHand();
+  if (!name || !RUN[name]) { done(); return; }
+  R.skip = false;
+  RUN[name](arg, () => { R.skip = false; done(); });
+};
+
+/* ---------- 手もと（下のボタン） ---------- */
+const btn = (label, act, cls, extra) => '<button type="button" class="yakusuK' + (cls ? ' ' + cls : '') + '" data-a="' + act + '"' + (extra || '') + '>' + label + '</button>';
+const renderDock = () => {
+  if (!R) { dock.innerHTML = ''; return; }
+  const ph = R.ph, S = R.S;
+  let h = '';
+  if (ph === 'build') {
+    const lit = R.lit || { cards: [], ops: [] };
+    h = '<div class="yakusuDr">' + R.cards.map((c, i) => btn(c, 'c' + i, 'num' + (R.used.includes(i) ? ' used' : '') + (lit.cards.includes(i) ? ' lit' : ''), ' aria-label="数の札' + c + '"')).join('') + btn('⌫', 'del', 'sm', ' aria-label="1つけす"') + '</div>' +
+      '<div class="yakusuDr">' + ['+', '-', '*', '/'].map(o => btn(OPS[o], 'p' + o, 'op' + (lit.ops.includes(o) ? ' lit' : ''))).join('') + btn('式ができた', 'built', 'go') + '</div>';
+  } else if (ph === 'num' || ph === 'calc') {
+    const qr = ph === 'calc' && S.qr;
+    h = '<div class="yakusuDr">' + [1, 2, 3, 4, 5].map(d => btn(d, 'n' + d)).join('') + btn('⌫', 'nd', 'sm', ' aria-label="1つけす"') + '</div>' +
+      '<div class="yakusuDr">' + [6, 7, 8, 9, 0].map(d => btn(d, 'n' + d)).join('') + (qr ? btn('あまり', 'nr', 'sm amr' + (R.typedR != null ? ' used' : '')) : '') + btn(S.predict ? '予想した' : 'こたえる', 'ans', 'go') + '</div>';
+  } else if (ph === 'choose' || (ph === 'run' && S && S.t === 'choose') || (ph === 'wait' && S && S.t === 'choose')) {
+    const live = ph === 'choose', mk = R.sc.marks || {};
+    h = '<div class="yakusuChs" role="group" aria-label="えらぶ数">' + S.opts.map(v => {
+      const on = R.sel.includes(v), m = mk[v];
+      const cls = 'ch' + (on ? ' on' : '') + (m === 'ok' ? (on ? ' hit' : ' lost') : m === 'ng' ? (on ? ' miss' : ' no') : '');
+      return btn(v + '<small>' + esc(S.unit) + '</small>' + (m === 'ok' ? '<i>✓</i>' : m === 'ng' && on ? '<i>✕</i>' : ''), 'h' + v, cls, ' aria-pressed="' + on + '"' + (live ? '' : ' disabled'));
+    }).join('') + btn('ためす', 'try', 'go tr', live ? '' : ' disabled') + '</div>';
+  } else if (ph === 'go') {
+    h = '<div class="yakusuDr">' + btn(esc(S.label), 'go', 'go big') + '</div>';
+  } else if (ph === 'pick') {
+    h = '<div class="yakusuDr yakusuDrW">' + R.chOrder.map(i => { const c = S.ch[i]; return btn(esc(c.t), 'k' + i, 'sm' + (R.tried[i] ? ' tried' : ''), R.tried[i] ? ' disabled' : ''); }).join('') + '</div>';
+  } else if (ph === 'run') {
+    h = '<div class="yakusuDr">' + btn('⏩とばす', 'skip', 'sm skip') + '</div>';
+  } else if (ph === 'after') {
+    h = '<div class="yakusuDr">' + btn(PL && PL.pi + 1 >= PL.probs.length ? 'しめくくり▶' : 'つぎのお客さん▶', 'next', 'go') + '</div>';
+  }
+  dock.innerHTML = h;
+  syncMemo();
+};
+// 問いの欄
+const renderAsk = () => {
+  if (!R) return;
+  const S = R.S, ph = R.ph;
+  qEl.textContent = R.q || '';
+  let ex = '';
+  const box = (v, ok, id) => '<span class="yakusuBox' + (ok ? ' ok' : '') + '"' + (id ? ' id="' + id + '"' : '') + '>' + esc(v == null ? '' : v) + '</span>';
+  if (ph === 'build') {
+    ex = R.built.map((x, i) => '<button type="button" class="yakusuSl' + (i % 2 ? ' op' : '') + (x ? ' f' : '') + '" data-a="s' + i + '" aria-label="' + (x ? esc(x.v) : 'あいている所') + '">' + (x ? esc(i % 2 ? OPS[x.v] : x.v) : (i % 2 ? '○' : '□')) + '</button>').join('') +
+      '<span>' + YK.EQ + '？' + esc(S.qr ? '' : S.unit) + '</span>';
+  } else if (S && S.t === 'build' && (ph === 'calc' || R.calcDone)) {
+    const done = !!R.calcDone;
+    ex = '<span>' + esc(YK.show(R.expr)) + YK.EQ + '</span>';
+    if (S.qr) ex += box(done ? S.qr.q : R.typed, done, 'yakusuTyped') + '<span>あまり</span>' + box(done ? S.qr.r : R.typedR, done, 'yakusuTypedR');
+    else ex += box(done ? S.val : R.typed, done, 'yakusuTyped') + '<span>' + esc(S.unit) + '</span>';
+  } else if (S && S.t === 'num' && (ph === 'num' || R.numDone != null)) {
+    const done = R.numDone != null;
+    ex = (S.pre ? '<span>' + esc(S.pre) + '</span>' : '') + box(done ? R.numDone : R.typed, done && !S.predict, 'yakusuTyped') + '<span>' + esc(S.unit) + '</span>' + (S.predict ? '<span class="yakusuYs">（予想）</span>' : '');
+  }
+  exEl.innerHTML = ex;
+  $y('yakusuAsk').classList.toggle('yakusuAskS', !ex);
+  const ht = $y('yakusuHt'); ht.hidden = !(ph === 'build' || ph === 'num' || ph === 'calc' || ph === 'pick' || ph === 'choose' || ph === 'go');
+  syncMemo();
+};
+// 図は、問いと手もとをかいたあとにかく（図の高さは、問いの欄の高さで決まるため）
+const renderAll = () => { renderStat(); renderChips(); renderAsk(); renderDock(); renderFig(); placeHand(); };
+
+/* ---------- 指のお手本（いっしょに解く問題と、はじめての回だけ。保存しない） ---------- */
+let handAt = null;
+const placeHand = () => {
+  const hd = $y('yakusuHand');
+  if (!handAt || !R) { hd.hidden = true; return; }
+  const t = root.querySelector('[data-a="' + handAt + '"]');
+  if (!t) { hd.hidden = true; return; }
+  const a = t.getBoundingClientRect(), b = $y('yakusuIn').getBoundingClientRect();
+  hd.style.left = (a.left - b.left + a.width / 2) + 'px'; hd.style.top = (a.top - b.top + a.height * .35) + 'px'; hd.hidden = false;
+};
+const firstTarget = () => {
+  if (!R || !R.S) return null;
+  const S = R.S;
+  if (R.ph === 'choose') { if (R.sel.length) return 'try'; const f = S.fit.filter(v => v > 1 && v < S.opts[S.opts.length - 1]); return 'h' + (f[Math.floor(f.length / 2)] || S.fit[0]); }
+  if (R.ph === 'go') return 'go';
+  if (R.ph === 'build') { const t = YK.tok(S.S.ans)[0]; const i = R.cards.indexOf(t); return i >= 0 ? 'c' + i : null; }
+  return null;
+};
+const handOff = () => { if (handAt) { handAt = null; st.seen = 1; save(); placeHand(); } };
+
+/* ---------- あそびの流れ ---------- */
+const newScene = p => {
+  if (p.kind === 'box') return { w: 0, marks: {}, shelf: [], newS: 0 };
+  if (p.kind === 'stone') return { L: p.L, A: new Set(), B: new Set(), posA: 0, posB: 0, lan: null, guess: null, newF: 0 };
+  if (p.kind === 'tile') return { s: 0, mode: 'grid', marks: {}, sleep: false };
+  return { given: 0, left: p.bag ? p.N - p.k * p.bags : p.N, dealt: false, gathered: false, stray: p.tid === '4-2', guess: null };
+};
+const startPlay = id => {
+  if (!unlocked(id)) id = '1';
+  stopTimers(); fxEl.innerHTML = '';
+  PL = { id, probs: YK.makeStage(id, rnd), pi: 0, wrong: 0, help: 0, newN: [] };
+  st.sel = id; save();
+  $y('yakusuPanel').hidden = true; closeSheet();
+  startProb();
+};
+const startProb = () => {
+  const p = PL.probs[PL.pi];
+  R = { p, si: -1, S: null, ph: '', q: '', lines: [], lineNew: false, wrong: 0, help: 0, tried: {}, lk: [], typed: '', done: false, thanks: 'ありがとにゃ！',
+    cat: CATK[(PL.pi + SIDS.indexOf(PL.id)) % CATK.length], sc: newScene(p), sel: [] };
+  $y('yakusuRk').textContent = PL.id + '-' + PL.pi + '-' + Date.now();
+  fxEl.innerHTML = ''; say(''); handAt = null;
+  nextStep();
+};
+const nextStep = () => {
+  R.si++;
+  const S = R.p.steps[R.si] || null;
+  R.S = S; R.lk = []; R.hint = 0; R.stepWrong = 0; R.tried = {}; R.typed = ''; R.typedR = null; R.numDone = null; R.calcDone = false; R.lit = null; R.sel = [];
+  if (!S) { finishProb(); return; }
+  R.q = S.q;
+  if (S.t === 'choose') { R.sc.marks = {}; setPh('choose'); say('予想は、まちがえてもだいじょうぶ。'); }
+  else if (S.t === 'go') { setPh('go'); say(''); }
+  else if (S.t === 'num') {
+    setPh('num');
+    say(S.predict ? '予想は、まちがえてもだいじょうぶ。入れたら、アプリがためすよ。' : memo ? '計算スペース（✏️）を使ってもいいよ。' : '');
+    if (S.predict && R.p.kind === 'fish' && R.sc.stray) R.sc.guess = null;
+  } else if (S.t === 'build') {
+    R.cards = YK.cardsOf(S.S); R.built = Array(YK.slotsOf(S.S)).fill(null); R.used = []; R.order = [];
+    setPh('build'); say('札をならべて、式を作ろう。');
+  } else if (S.t === 'pick') {
+    const o = S.ch.map((c, i) => i);
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)) % (i + 1); const t = o[i]; o[i] = o[j]; o[j] = t; }   // 場所で当たらないよう、ならびをまぜる
+    R.chOrder = o; setPh('pick'); say('');
+  }
+  // いっしょに解く問題：さいしょの段で、見る所を光らせて言う（ヒントには数えない）
+  if (R.p.together && R.si === 0 && S.see) { R.lk = S.look || []; say('💡' + esc(S.see)); }
+  renderAll();
+  if (R.p.together || !st.seen) { handAt = firstTarget(); placeHand(); }
+};
+const goodStep = () => { if (R.stepWrong === 0 && R.hint < 4) { combo++; if (combo >= 2) floatAt(combo + 'コンボ！'); } else combo = 0; };
+const badStep = () => { R.wrong++; R.stepWrong++; if (!R.p.together) PL.wrong++; combo = 0; };
+const useHelp = () => { R.help++; if (!R.p.together) PL.help++; combo = 0; };
+const addLine = S => { if (S && S.line) { R.lines.push(S.line); R.lineNew = true; renderChips(); } };
+const stepDone = (ms, extra) => {
+  setPh('wait'); handAt = null; placeHand();
+  const S = R.S;
+  addLine(S);
+  if (S && S.named) say((extra ? extra + '<br>' : '') + esc(S.named), 'ok'); else if (extra) say(extra, 'ok');
+  renderAsk(); renderDock();
+  later(() => nextStep(), ms == null ? 900 : ms + (S && S.named ? 1200 : 0));
+};
+
+// えらぶ（ぜんぶえらんで、ためす）
+const toggleSel = v => { const i = R.sel.indexOf(v); if (i >= 0) R.sel.splice(i, 1); else R.sel.push(v); sfx('tap'); if (handAt && handAt[0] === 'h') { handAt = 'try'; } renderDock(); placeHand(); };
+const tryChoose = () => {
+  const S = R.S;
+  if (!R.sel.length) { say('ぴったりになりそうな数を、えらんでね。'); return; }
+  handOff();
+  say('アプリが、ぜんぶためすよ…');
+  runScene(S.run, S.arg, () => {
+    const fit = S.fit, hit = R.sel.filter(v => fit.includes(v)), miss = R.sel.filter(v => !fit.includes(v)), lost = fit.filter(v => !R.sel.includes(v));
+    const box = R.p.kind === 'box';
+    if (!miss.length && !lost.length) { bigWin('予想ぴったり！'); renderDock(); stepDone(1700, '大当たり！ぴったりの' + (box ? '1れつの数' : 'タイル') + 'を、ぜんぶ当てたね。'); return; }
+    sfx(hit.length ? 'ok' : 'boing');
+    const t = [];
+    if (hit.length) t.push('当たり：' + hit.sort((a, b) => a - b).join('・'));
+    if (lost.length) t.push('見のがし：' + lost.join('・'));
+    if (miss.length) t.push((box ? 'すき間が出た：' : 'はみ出した：') + miss.sort((a, b) => a - b).join('・'));
+    renderDock(); stepDone(2300, esc(t.join('　')));
+  });
+};
+// ボタン1回で、アプリが動かす
+const pressGo = () => { const S = R.S; handOff(); runScene(S.run, S.arg, () => { sfx('ok'); stepDone(900); }); };
+
+// 札をおく
+const placeCard = i => {
+  if (R.used.includes(i)) return;
+  const j = R.built.findIndex((x, k) => !x && !(k % 2)); if (j < 0) { say('数の□はうまっているよ。記号の○をえらぼう。'); return; }
+  R.built[j] = { v: R.cards[i], ci: i }; R.used.push(i); R.order.push(j); sfx('tap');
+  if (handAt && handAt[0] === 'c') handOff();
+  renderAsk(); renderDock(); placeHand();
+};
+const placeOp = o => {
+  const j = R.built.findIndex((x, k) => !x && k % 2); if (j < 0) { say('記号の○はうまっているよ。'); return; }
+  R.built[j] = { v: o }; R.order.push(j); sfx('tap'); renderAsk(); renderDock();
+};
+const clearSlot = j => {
+  const x = R.built[j]; if (!x) return;
+  if (x.ci != null) R.used = R.used.filter(c => c !== x.ci);
+  R.built[j] = null; R.order = R.order.filter(k => k !== j); renderAsk(); renderDock();
+};
+const delLast = () => { const j = R.order[R.order.length - 1]; if (j != null) clearSlot(j); };
+const checkBuilt = () => {
+  const S = R.S, t = R.built.map(x => x ? x.v : '');
+  const res = YK.judge(S.S, t.some(x => !x) ? [] : t);
+  if (res.ok) {
+    R.expr = t; R.typed = ''; R.typedR = null; R.lk = []; R.hint = 0; R.lit = null; setPh('calc');
+    say((memo ? '式ができたね。こんどは計算しよう。メモ（✏️）に書いてもいいよ。' : '式ができたね。こんどは計算しよう。') + (S.qr ? '「あまり」のキーで、あまりの数に進むよ。' : ''), 'ok'); sfx('ok');
+    renderAll(); return;
+  }
+  if (res.count !== false) { badStep(); sfx('ng'); }
+  say(esc(res.msg), res.count === false ? '' : 'ng'); renderStat();
+};
+const typeDigit = d => {
+  if (R.ph !== 'num' && R.ph !== 'calc') return;
+  if (R.typedR != null) { if (R.typedR.length >= 3) return; R.typedR = (R.typedR === '0' ? '' : R.typedR) + d; }
+  else { if ((R.typed || '').length >= 4) return; R.typed = (R.typed === '0' ? '' : R.typed || '') + d; }
+  sfx('tap'); renderAsk();
+};
+const delDigit = () => { if (R.typedR != null) { if (R.typedR) R.typedR = R.typedR.slice(0, -1); else R.typedR = null; } else R.typed = (R.typed || '').slice(0, -1); renderAsk(); renderDock(); };
+const toRem = () => { if (R.ph !== 'calc' || !R.S.qr) return; if (!R.typed) { say('さきに、1ぴき何こかを入れよう。'); return; } if (R.typedR == null) R.typedR = ''; sfx('tap'); renderAsk(); renderDock(); };
+// 数を入れて答える
+const answer = () => {
+  const S = R.S;
+  if (!R.typed) { say('数のキーで、答えを入れよう。'); return; }
+  const v = +R.typed;
+  if (R.ph === 'num' && S.predict) {
+    R.numDone = v; handOff(); sfx('tap');
+    const sc = R.sc;
+    if (R.p.kind === 'stone' && (S.run === 'jumpB' || S.run === 'jumpAB1')) sc.guess = v;
+    if (R.p.kind === 'fish' && sc.stray) sc.guess = v;
+    renderFig();
+    say('予想は' + v + esc(S.unit) + '。アプリがためすよ…');
+    runScene(S.run, S.arg, () => {
+      if (v === S.ans) { bigWin('予想ぴったり！'); stepDone(1700, '大当たり！' + esc(predictWin(S, v))); }
+      else { sfx('boing'); stepDone(1900, esc('ためしたら、' + S.ans + S.unit + 'だったね。' + predictMiss(S, v))); }
+    });
+    return;
+  }
+  if (R.ph === 'calc') {
+    const ok = S.qr ? v === S.qr.q && R.typedR != null && R.typedR !== '' && +R.typedR === S.qr.r : v === S.val;
+    if (S.qr && (R.typedR == null || R.typedR === '')) { say('「あまり」のキーをおして、あまりの数も入れよう。'); return; }
+    if (ok) { goodStep(); sfx('ok'); R.calcDone = true; renderAsk(); runScene(S.run, S.arg, () => { stepDone(1000, 'ぴったり！'); }); return; }
+    badStep(); sfx('ng');
+    if (S.qr && v === S.qr.q && +R.typedR >= R.p.k) { R.typedR = ''; say('あまりが' + R.p.k + 'より大きいか同じだと、もう1こずつくばれるね。', 'ng'); renderAsk(); renderDock(); renderStat(); return; }
+    if (R.stepWrong >= 2) { reveal(); return; }
+    R.typed = ''; R.typedR = null;
+    say('おしい！もう一度計算してみよう。' + esc(calcHow(S)), 'ng'); renderAsk(); renderDock(); renderStat(); return;
+  }
+  // 数を入れる問い（入試の形など）
+  if (v === S.ans) { goodStep(); sfx('ok'); R.numDone = v; renderAsk(); runScene(S.run, S.arg, () => { bigWin(S.ans + S.unit + '！'); stepDone(1500, '大当たり！'); }); return; }
+  badStep(); sfx('ng'); R.typed = '';
+  if (R.stepWrong >= 2) { reveal(); return; }
+  say('おしい！' + esc(S.how || S.mean), 'ng'); renderAsk(); renderStat();
+};
+// 2回まちがえたとき：アプリがためして、答えを場面で見せる（助けに数える）。式は見せない
+const reveal = () => {
+  const S = R.S; useHelp();
+  if (S.t === 'build') R.calcDone = true; else R.numDone = S.ans;
+  renderAsk(); renderStat();
+  say('アプリがためしてみるね。');
+  runScene(S.run, S.arg, () => {
+    sfx('boing');
+    const a = S.t === 'build' ? (S.qr ? S.qr.q + 'こずつ・あまり' + S.qr.r + 'こ' : S.val + S.unit) : S.ans + S.unit;
+    stepDone(2000, esc('ためしたら、' + a + 'だったね。'));
+  });
+};
+const predictWin = (S, v) => {
+  const k = R.p.kind;
+  if (k === 'stone') return v + '番に、ちょうちんがついたよ。';
+  if (k === 'tile') return v + 'cmのタイルで、すき間なし！';
+  if (k === 'fish') return 'のらねこに、ちょうど' + v + 'こ。';
+  return v + 'こ、ぜんぶ見つかったね。';
+};
+const predictMiss = (S, v) => {
+  const k = R.p.kind, p = R.p;
+  if (k === 'stone' && S.run === 'jumpAB1' || k === 'stone' && S.run === 'jumpB') return v > S.ans ? 'もっと前の石で、2ひきが会ったね。' : v + '番には、2ひきはいっしょにのらないね。';
+  if (k === 'tile') return v > S.ans ? v + 'cmだと、はみ出すね。' : v + 'cmもぴったりだけど、もっと大きいのがあるね。';
+  if (k === 'fish') return v >= p.k ? 'のこりが' + p.k + 'こあれば、もう1こずつくばれるね。' : '';
+  return '';
+};
+const calcHow = S => {
+  const ops = YK.tok(S.S.ans).filter((x, i) => i % 2);
+  if (S.qr) return 'わる数の九九で、わられる数をこえない、いちばん大きい答えをさがそう。';
+  if (ops.includes('/')) return 'わる数の九九で、さがしてみよう。';
+  if (ops.includes('*') && ops.includes('+')) return 'かけ算を先にして、そのあとたそう。';
+  return memo ? 'メモ（✏️）に書くと、計算しやすいよ。' : '';
+};
+const pickAns = i => {
+  const S = R.S, c = S.ch[i];
+  if (c.ok) { goodStep(); sfx('ok'); stamp('そのとおり！'); stepDone(1100, 'そのとおり！'); return; }
+  badStep(); sfx('ng'); R.tried[i] = 1; say(esc(c.why), 'ng'); renderDock(); renderStat();
+};
+// ヒント（段ずつ。式や答えは見せない。使う札を光らせる段・えらぶ答えを1つへらす段だけ「助け」に数える）
+const hint = () => {
+  const S = R.S; if (!S) return;
+  R.hint = (R.hint || 0) + 1;
+  if (R.ph === 'build') {
+    const B = S.S, h = Math.min(4, R.hint);
+    if (h === 1) { R.lk = B.look || []; say('💡' + esc(B.see)); }
+    else if (h === 2) { R.lk = B.look || []; say('💡' + esc(B.mean)); }
+    else if (h === 3) say('💡' + esc(YK.opHint(B)));
+    else {
+      if (R.hint === 4) useHelp();
+      const L = YK.litOf(B), cards = [];
+      L.nums.forEach(n => { const i = R.cards.findIndex((c, j) => c === n && !cards.includes(j)); if (i >= 0) cards.push(i); });
+      R.lit = { cards, ops: L.ops };
+      say('💡光っている札を使うよ。どうならべるかは、自分で考えよう。'); renderDock();
+    }
+  } else if (R.ph === 'calc') {
+    if (R.hint === 1) say('💡' + (memo ? 'メモ（✏️）に、式を書いて計算してみよう。' : '紙に書いて計算してみよう。'));
+    else say('💡' + esc(calcHow(S) || 'ひとつずつ、ゆっくり計算しよう。'));
+  } else if (R.ph === 'num') {
+    if (R.hint === 1) { R.lk = S.look || []; say('💡' + esc(S.see)); }
+    else if (R.hint === 2) { R.lk = S.look || []; say('💡' + esc(S.mean)); }
+    else if (S.predict) say('💡予想は、まちがえてもだいじょうぶ。思った数を入れよう。');
+    else say('💡' + esc(S.how || S.mean));
+  } else if (R.ph === 'choose') {
+    if (R.hint === 1) { R.lk = S.look || []; say('💡' + esc(S.see)); }
+    else if (R.hint === 2) say('💡' + esc(S.mean));
+    else { handAt = firstTarget(); say('💡1は、いつでもぴったりだよ。ほかの数も考えてみよう。'); }
+  } else if (R.ph === 'pick') {
+    if (R.hint === 1) { R.lk = S.look || []; say('💡' + esc(S.see)); }
+    else if (R.hint === 2) say('💡' + esc(S.mean));
+    else {
+      const w = R.chOrder.find(j => !S.ch[j].ok && !R.tried[j]);
+      if (w != null) { if (!R.helpPick) { useHelp(); R.helpPick = 1; } R.tried[w] = 1; say('💡ちがう答えを1つ、けしたよ。'); renderDock(); }
+    }
+  } else if (R.ph === 'go') {
+    handAt = 'go'; say('💡指のところを、さわってね。');
+  }
+  renderStat(); renderChips(); renderFig(); placeHand();
+};
+
+/* ---------- 問題のおわり・段階のおわり ---------- */
+const finishProb = () => {
+  const p = R.p, kira = R.wrong === 0 && R.help === 0;
+  const z = st.nb[p.note.k], isNew = !z;
+  st.nb[p.note.k] = { n: (z && z.n || 0) + 1, k: (z && z.k) || (kira ? 1 : 0), t: p.note.t };
+  if (isNew) PL.newN.push(p.note.k);
+  save();
+  R.done = true; R.S = null; R.lk = [];
+  R.q = isNew ? '📒ぴったり帳に「' + p.note.t + '」が入った！' : '📒ぴったり帳の「' + p.note.t + '」が、また見つかった！';
+  setPh('after');
+  say(kira ? '✨ヒントなし・まちがいなし！' : 'ありがとにゃ！', 'ok');
+  if (kira) { sfx('kira'); floatAt('✨キラ✨'); }
+  stamp('ありがとにゃ！');
+  renderAll();
+};
+const nextAfter = () => { PL.pi++; if (PL.pi >= PL.probs.length) { stageDone(); return; } startProb(); };
+const stageDone = () => {
+  const id = PL.id, n = starOf(PL.wrong, PL.help), prev = st.best[id], S = stageOf(id);
+  st.best[id] = s123(prev) ? Math.max(prev, n) : n;
+  const i = SIDS.indexOf(id), nx = SIDS[i + 1];
+  if (nx) st.sel = nx;
+  st.seen = 1;
+  save();
+  stamp('段階' + posOf(id) + 'クリア！', 'yakusuBig'); sfx('just'); confetti(80);
+  const panel = $y('yakusuPanel');
+  panel.innerHTML = '<div class="yakusuCard"><h3>段階' + posOf(id) + '「' + esc(S.name) + '」クリア！</h3>' +
+    '<p class="big">' + stars(n) + '</p>' +
+    '<div class="yakusuSum"><b>わかったこと</b>' + S.sum.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>' +
+    (PL.newN.length ? '<p>📒ぴったり帳に' + PL.newN.length + 'つ入った</p>' : '') +
+    '<div class="yakusuRow2">' + (nx ? '<button class="yakusuB" data-a="play" data-id="' + nx + '">つぎの段階へ</button>' : '') +
+    '<button class="yakusuB sub" data-a="play" data-id="' + id + '">もう一度</button><button class="yakusuB sub" data-a="sheet">段階をえらぶ</button></div></div>';
+  panel.hidden = false;
+  R = null; PL = null; combo = 0; setPh('result');
+  qEl.textContent = ''; exEl.innerHTML = ''; say(''); dock.innerHTML = ''; $y('yakusuHt').hidden = true; handAt = null; placeHand();
+  renderStat(); renderChips(); renderCu(); fig.innerHTML = '';
+};
+
+/* ---------- はじめの画面・段階えらび・ぴったり帳 ---------- */
+// すすめる段階：えらんでいた段階をクリアしていて、つぎがまだなら、つぎ
+const recommend = () => { let id = unlocked(st.sel) ? st.sel : '1'; const i = SIDS.indexOf(id); if (s123(st.best[id]) && SIDS[i + 1] && !s123(st.best[SIDS[i + 1]])) id = SIDS[i + 1]; return id; };
+const showIntro = () => {
+  R = null; PL = null; setPh('intro'); renderStat(); renderChips(); renderCu(); fig.innerHTML = '';
+  qEl.textContent = ''; exEl.innerHTML = ''; say(''); dock.innerHTML = ''; $y('yakusuHt').hidden = true; handAt = null; placeHand();
+  const id = recommend(), S = stageOf(id);
+  $y('yakusuLv').innerHTML = '段階' + posOf(id) + DOWN;
+  const panel = $y('yakusuPanel');
+  panel.innerHTML = '<div class="yakusuCard"><h3>ぴったりねこ町</h3>' +
+    '<p>ならべる・とぶ・しきつめる・くばる。先に予想すると、アプリが一気にためすよ。ぴったりを見つけよう！</p>' +
+    '<p><span class="yakusuNw">📒ぴったり帳' + Object.keys(st.nb).length + '</span></p>' +
+    '<div class="yakusuRow2"><button class="yakusuB" data-a="play" data-id="' + id + '">▶段階' + posOf(id) + '「' + esc(S.name) + '」</button></div>' +
+    '<div class="yakusuRow2"><button class="yakusuB sub" data-a="sheet">段階をえらぶ</button><button class="yakusuB sub" data-a="nb">📒ぴったり帳</button></div></div>';
+  panel.hidden = false;
+};
+const sheet = $y('yakusuSh'), sheetIn = $y('yakusuShIn');
+const closeSheet = () => { sheet.hidden = true; };
+const openSheet = () => {
+  sheetIn.innerHTML = '<h3>段階をえらぶ<button class="yakusuX2" data-a="shx" aria-label="とじる">×</button></h3>' +
+    STAGES.map((S, i) => { const ok = unlocked(S.id), b = st.best[S.id]; return '<button class="yakusuSt" data-a="play" data-id="' + S.id + '"' + (ok ? '' : ' disabled') + '><span class="n">' + (i + 1) + '</span><span>' + esc(S.name) + '<small>' + esc(ok ? S.sub : '前の段階をクリアするとひらく') + '</small></span><span class="s">' + (s123(b) ? stars(b) : ok ? '' : '🔒') + '</span></button>'; }).join('');
+  sheet.hidden = false;
+};
+const openNb = () => {
+  const list = Object.keys(st.nb).map(k => st.nb[k]).filter(z => isObj(z) && typeof z.t === 'string');
+  sheetIn.innerHTML = '<h3>📒ぴったり帳　' + list.length + 'こ<button class="yakusuX2" data-a="shx" aria-label="とじる">×</button></h3>' +
+    '<p class="yakusuZr">見つけた「ぴったり」が、ここにたまるよ。つぎの問いの手がかりにしてね。ヒントなし・まちがいなしだとキラキラ。</p>' +
+    (list.length ? '<div class="yakusuZk">' + list.map(z => '<div class="yakusuZc' + (z.k ? ' k' : '') + '">' + esc(z.t) + '<small>' + (z.n || 1) + '回</small></div>').join('') + '</div>' : '<p class="yakusuZr">まだ、からっぽ。</p>');
+  sheet.hidden = false;
+};
+
+/* ---------- ボタンと指 ---------- */
+$y('yakusuX').addEventListener('click', () => closeGame());
+$y('yakusuMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('tap'); });
+$y('yakusuLv').addEventListener('click', () => openSheet());
+$y('yakusuNb').addEventListener('click', () => openNb());
+$y('yakusuHt').addEventListener('click', () => { ac(); if (R && R.S) hint(); });
+const onAct = (a, el) => {
+  ac();
+  if (a === 'play') { startPlay(el.getAttribute('data-id')); return; }
+  if (a === 'sheet') { openSheet(); return; }
+  if (a === 'nb') { openNb(); return; }
+  if (a === 'shx') { closeSheet(); return; }
+  if (!R) return;
+  if (a === 'skip' && R.ph === 'run') { R.skip = true; return; }
+  if (a === 'next' && R.ph === 'after') { nextAfter(); return; }
+  if (R.ph === 'choose') { if (a[0] === 'h') toggleSel(+a.slice(1)); else if (a === 'try') tryChoose(); return; }
+  if (R.ph === 'go' && a === 'go') { pressGo(); return; }
+  if (R.ph === 'build') {
+    if (a[0] === 'c') placeCard(+a.slice(1));
+    else if (a[0] === 'p') placeOp(a.slice(1));
+    else if (a === 'del') delLast();
+    else if (a[0] === 's') clearSlot(+a.slice(1));
+    else if (a === 'built') checkBuilt();
+    return;
+  }
+  if (R.ph === 'num' || R.ph === 'calc') {
+    if (a === 'nd') delDigit();
+    else if (a === 'nr') toRem();
+    else if (a === 'ans') answer();
+    else if (a[0] === 'n') typeDigit(a.slice(1));
+    return;
+  }
+  if (R.ph === 'pick' && a[0] === 'k') { const i = +a.slice(1); if (!R.tried[i]) pickAns(i); }
+};
+root.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el || !root.contains(el) || el.disabled) return; onAct(el.getAttribute('data-a'), el); });
+// 動いているあいだに図をさわると、のこりをとばす
+stage.addEventListener('click', () => { if (R && R.ph === 'run') R.skip = true; });
+document.addEventListener('keydown', e => {
+  if (!open || !R || !sheet.hidden) return;
+  if (R.ph === 'num' || R.ph === 'calc') { if (/^[0-9]$/.test(e.key)) { typeDigit(e.key); e.preventDefault(); } else if (e.key === 'Backspace') { delDigit(); e.preventDefault(); } else if (e.key === 'Enter') { answer(); e.preventDefault(); } }
+  else if (R.ph === 'build') { if (e.key === 'Backspace') { delLast(); e.preventDefault(); } else if (e.key === 'Enter') { checkBuilt(); e.preventDefault(); } }
+});
+let rlT = 0;
+const relayout = () => { if (!open || !R) return; clearTimeout(rlT); rlT = setTimeout(() => { if (open && R) { renderFig(); placeHand(); } }, 60); };
+if (window.ResizeObserver) { const ro = new ResizeObserver(relayout); ro.observe(stage); ro.observe(fig); }   // 問いの欄がのびて図が低くなったときも、かき直す
+window.addEventListener('resize', relayout);
+
+/* ---------- 開く・閉じる ---------- */
+const openGame = () => {
+  loadSt(); open = true; root.hidden = false; renderMute(); closeSheet();
+  combo = 0; fxEl.innerHTML = ''; handAt = null;
+  const first = !st.seen && !Object.keys(st.best).length;
+  if (first) startPlay('1');   // はじめて開いたとき：段階1の「いっしょに」の問題から、指のお手本つき
+  else showIntro();
+};
+const closeGame = () => {
+  stopTimers();
+  R = null; PL = null; open = false; root.hidden = true; closeSheet(); setPh('closed'); fxEl.innerHTML = ''; handAt = null;
+};
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'yakusu', title: 'ぴったりねこ町', sub: '約数・倍数・あまり。ならべて・とんで・くばろう', icon: '🧩', open: () => openGame(), cleared });
+// for checking on this computer only (it shows the answers): not made on the published page
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.__yakusuSeed = n => { let sd = (n >>> 0) % 2147483646 + 1; rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }; };
+  window.__yakusuFast = b => { fast = !!b; };
+  window.__yakusuState = () => {
+    const rc = el => { const b = el.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; };
+    const o = { open, ph: R ? R.ph : $y('yakusuPh').className.slice(2), stage: PL ? PL.id : null, pi: PL ? PL.pi : null, si: R ? R.si : null, rec: JSON.parse(JSON.stringify(st)), combo,
+      q: qEl.textContent, msg: msgEl.textContent, ex: exEl.textContent, chips: $y('yakusuChips').textContent, req: $y('yakusuCu').textContent };
+    if (R) {
+      const S = R.S;
+      o.tid = R.p.tid; o.kind = R.p.kind; o.together = !!R.p.together; o.lk = (R.lk || []).slice(); o.wrong = R.wrong; o.help = R.help; o.typed = R.typed;
+      o.step = S ? { t: S.t, ans: S.ans, val: S.val, qr: S.qr || null, fit: S.fit || null, expr: S.S ? S.S.ans : null, ok: S.ch ? S.ch.findIndex(c => c.ok) : null, look: S.look || (S.S && S.S.look) || [] } : null;
+      o.cards = R.cards || null; o.built = R.built ? R.built.map(x => x ? x.v : '') : null; o.chOrder = R.chOrder || null; o.sel = R.sel.slice();
+      o.lines = R.lines.slice(); o.play = PL ? { wrong: PL.wrong, help: PL.help } : null;
+      o.lookMissing = (o.step ? o.step.look : []).filter(k => !root.querySelector('[data-lk="' + k + '"]'));
+    }
+    o.dock = [...dock.querySelectorAll('[data-a]')].map(b => ({ a: b.getAttribute('data-a'), t: b.textContent, r: rc(b), d: b.disabled }));
+    o.figR = rc(fig); o.figScroll = [fig.scrollWidth, fig.scrollHeight, fig.clientWidth, fig.clientHeight];
+    o.memoBtn = !memoB.hidden; o.hand = !$y('yakusuHand').hidden;
+    o.visible = root.innerText;
     return o;
   };
 }
