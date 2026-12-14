@@ -3020,6 +3020,19 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (max-height:520px){.kawaMsg{line-height:1.25}.kawaInfo{padding-top:2px}}
 /* 高さ440px以下：いちばん長い説明（4行）で下の行が画面の外までのびても、「ヒント」「この流れへ！」は行の上に置いて、画面の中に入れる */
 @media (max-height:440px){.kawaInfo{justify-content:flex-start}}
+.kawaMemoRow{display:flex;flex:none}
+.kawaMemoRow .nmemo-btn{background:#fff;color:var(--btn);box-shadow:0 3px 0 var(--deep)}
+.kawaMemoRow .nmemo-btn[aria-pressed=true]{background:#ffe9a0;color:#1d3cb4}
+/* メモのボタンの下の小さい字（10.5px）は、川くだりでは出さない（字は16px以上の決まり。説明は aria-label にある） */
+.kawaMemoRow .nmemo-btn small{display:none}
+@media (max-width:360px){.kawaAct.kawaHasMemo{gap:6px}.kawaAct.kawaHasMemo .kawaHintB{width:68px}.kawaAct.kawaHasMemo .kawaGo{padding:0 4px}.kawaAct.kawaHasMemo .kawaGo.kawaReady{font-size:18px}}
+.kawaMemoW{position:absolute;left:6px;right:6px;bottom:6px;top:50%;z-index:7;display:none}
+.kawaMemoW.nmemo-host{display:flex;flex-direction:column}
+.kawaMemo{position:relative;flex:1;display:none;border-radius:14px;background-color:#fffdf7;background-image:linear-gradient(rgba(31,79,216,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(31,79,216,.10) 1px,transparent 1px);background-size:20px 20px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.kawaMemo.nmemo-on{display:block}
+.kawaZc .kawaZq{display:flex;align-items:center;justify-content:center;width:64px;height:64px;flex:none;border-radius:12px;background:rgba(128,128,128,.18);font-style:normal;font-weight:900;font-size:22px;color:rgba(80,90,110,.7)}
+.kawaZc>img{width:64px;height:64px;flex:none;border-radius:12px}
+@media (prefers-color-scheme:dark){.kawaMemo{background-color:#252c44;background-image:linear-gradient(rgba(143,211,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(143,211,255,.14) 1px,transparent 1px)}.kawaZc .kawaZq{color:rgba(200,215,240,.7)}}
 </style>
 <style id="sentoCss" data-v="4">
 /* ---------- ねこ銭湯: its own full-screen layer, ids and classes start with "snt" ---------- */
@@ -11893,6 +11906,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 83, d: '12/14', t: 'ぴったりねこ町ができたよ', s: '約数・倍数・あまりを、箱にならべる・石をとぶ・タイルをしきつめる・さかなをくばる、の4つの場面で。先に答えを予想すると、アプリが一気にためして、ぴったりかどうかが分かるよ。式は札を自分でならべてつくろう。' },
     { id: 84, d: '12/14', t: 'ねこの総理大臣ができたよ', s: '国会・内閣・裁判所にお願いをとどけたり、選挙をしたり、内閣をつくったりする社会のゲーム。「決める人」と「かたちとして行う人」がつながるよ。' },
     { id: 85, d: '12/14', t: '算数の「ひとつずつ」：式の前に「何を求める？」', s: '算数の「いっしょに解こう」と「くるっと体積工房」で、式を作るすぐ前の所が、式をえらぶのではなく「何を求める？」をえらぶ形になったよ。式は、そのあと数の札で自分で作ろう。' },
+    { id: 86, d: '12/14', t: 'ねこの川くだりに段階8・9がふえたよ', s: '段階8「川の水と季節」と段階9「川と災害・くらし」。グラフを見て川の水を予想したり、堤防や用水で町を守ったりしよう。川くだりの図鑑は、推しねこバッグにもならぶよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -31783,6 +31797,39 @@ const LF = {
   oxbow: { n: '三日月湖', y: 'みかづきこ', z: '曲がりくねった川ぞい', s: '曲がりくねって流れていた川の一部が、切りはなされてできた湖。', ex: '石狩川のまわりに多い。', w: '曲がりくねった川の一部が、切りはなされてできた湖。石狩川のまわりに多い。' },
   delta: { n: '三角州', y: 'さんかくす', z: '河口', s: '川が運んだ細かい土砂が、河口の近くにつもってできた平らな土地。水田や市街地になる。', ex: '広島市は、太田川の三角州の上に広がる。', w: '河口に細かい土砂がつもってできた平らな土地。広島市は太田川の三角州の上。' }
 };
+
+/* ---------- 段階8：川の水と季節（月ごとの水の量） ----------
+   t：型（snow＝雪どけで春に多い／rain＝梅雨や台風で夏に多い）
+   m：月ごとの平均の水の量（m³/秒、1月〜12月）。国土交通省の水文水質データベースの日流量年表（2015〜2024年）から、月ごとに平均した数。
+      at：観測所、yr：期間。グラフは、数を確かめた川だけにする（形だけの川は入れない）。
+   「一年じゅうあまり変わらない」型（湖から流れ出る川）は、月ごとの数で確かめられなかったので入れていない。
+   確かめた資料は 資料/facts_tsuduki2_check.md */
+const SEASON = {
+  shinano: { t: 'snow', m: [341, 362, 601, 910, 615, 404, 577, 410, 460, 475, 374, 408], at: '小千谷', yr: '2015〜2024年',
+    why: '新潟県の小千谷（中流）での10年の平均。冬は少なく、4月がいちばん多い。' },
+  ishikari: { t: 'snow', m: [344, 302, 500, 1029, 659, 423, 496, 638, 434, 440, 502, 441], at: '石狩大橋', yr: '2015〜2024年',
+    why: '北海道の石狩大橋（江別市）での10年の平均。冬は少なく、4月がいちばん多い。' },
+  mogami: { t: 'snow', m: [291, 327, 611, 763, 410, 228, 410, 310, 282, 215, 268, 391], at: '高屋', yr: '2015〜2024年',
+    why: '山形県の高屋（戸沢村）での10年の平均。3月から4月に多く、4月がいちばん多い。' },
+  chikugo: { t: 'rain', m: [55, 62, 76, 95, 117, 157, 375, 177, 133, 88, 66, 56], at: '瀬ノ下', yr: '2015〜2024年',
+    why: '福岡県の瀬ノ下（久留米市）での10年の平均。冬は少なく、7月がいちばん多い。' },
+  kuma: { t: 'rain', m: [42, 54, 76, 93, 157, 255, 410, 163, 138, 80, 50, 42], at: '横石', yr: '2015〜2024年',
+    why: '熊本県の横石（八代市）での10年の平均。冬は少なく、7月がいちばん多い。' }
+};
+const SZ_T = {
+  snow: { n: '雪どけ', why: '雪どけの水', when: '春', zt: '春に多い（雪どけ）', s: '冬に山につもった雪が、春にとけて川に流れこむので、春に水が多い。' },
+  rain: { n: '梅雨・台風', why: '梅雨や台風の雨', when: '夏', zt: '夏に多い（梅雨・台風）', s: '梅雨や台風の大雨で、夏に水が多い。' }
+};
+
+/* ---------- 段階9：川と災害・くらし ---------- */
+const KR = {
+  teibo: { n: '堤防', y: 'ていぼう', s: '川の両がわに土を高くもり、大雨のときに川の水があふれるのをふせぐ。', w: '川の水があふれないように、川の両がわに高くもった土手。' },
+  yusui: { n: '遊水地', y: 'ゆうすいち', s: '洪水のとき、川の水を一時ためて、下流の町を守る広い土地。渡良瀬遊水地が有名。', w: '洪水のとき、川の水を一時ためておく広い土地。' },
+  wajuu: { n: '輪中', y: 'わじゅう', s: '木曽川・長良川・揖斐川（木曽三川）が集まる下流の低い土地で、村や田畑のまわりを堤防でかこんだ所。', w: '村や田畑のまわりを、堤防でかこんだ所。' },
+  midori: { n: '緑のダム', y: 'みどりのダム', s: '森林の土は雨水をたくわえ、少しずつ川へ流す。そのはたらきから、森林は「緑のダム」とよばれる。', w: '雨水をたくわえて、少しずつ流す森林のこと。' },
+  dam: { n: '水力発電', y: 'すいりょくはつでん', s: 'ダムにためた水が落ちる力で、電気をつくる。ダムは、洪水をおさえることや、くらしに使う水をためることにも役立つ。', w: 'ダムにためた水が落ちる力で、電気をつくること。' },
+  yosui: { n: '用水', y: 'ようすい', s: '川の水を、水の少ない土地へ引く水路。', w: '川の水を、水の少ない土地へ引く水路。' }
+};
 /* ---------- 問題を組み立てる（画面にはさわらない。node の試験でも動く） ----------
    コース＝1本の川（または1つの湖）。分かれ道（fork）ごとに、正しい流れ1つと、ちがう流れ（ちがう川へ行く）がある。
    fork: { k: 種類, q: 問い, opts: [ことば], ans: 正解の番号, why: 正解のあとの一言, wrong: { ことば: { t: 流された先, s: 一言, r/l: 地図に出す川・湖 } },
@@ -31794,7 +31841,9 @@ const STAGES = [
   { no: 4, name: '湖', sub: '湖のある県・でき方・とれるもの' },
   { no: 5, name: 'おさらい', sub: 'まちがえやすい形の問題をまぜて' },
   { no: 6, name: '新しい川', sub: '入試によく出る川を、上流から河口まで', nw: 1 },
-  { no: 7, name: '川がつくる地形', sub: 'V字谷・扇状地・河岸段丘・三日月湖・三角州', nw: 1 }
+  { no: 7, name: '川がつくる地形', sub: 'V字谷・扇状地・河岸段丘・三日月湖・三角州', nw: 1 },
+  { no: 8, name: '川の水と季節', sub: '月ごとの水の量のグラフから、川を当てる', nw: 1 },
+  { no: 9, name: '川と災害・くらし', sub: '堤防・遊水地・輪中・ダム・用水', nw: 1 }
 ];
 
 const shuffle = (a, rnd) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -31840,8 +31889,8 @@ const mouthOf = id => RIV[id].w[RIV[id].w.length - 1];
 const dist = (a, b) => Math.hypot((a[0] - b[0]) * 0.81, a[1] - b[1]);
 const whoFork = (id, rnd) => {
   const R = RIV[id];
-  // 河口がほとんど同じ所の川（木曽川と長良川）は、ならべない（地図の河口では見分けられないので）
-  const cands = RKEYS.filter(k => k !== id && dist(mouthOf(k), mouthOf(id)) >= 0.05).map(k => ({ v: k, rank: Math.round(dist(mouthOf(k), mouthOf(id)) / 2.5) }));
+  // 河口がとても近い川（木曽川と長良川・荒川と多摩川・信濃川と阿賀野川）は、ならべない（小さな地図の河口では見分けにくいので）
+  const cands = RKEYS.filter(k => k !== id && dist(mouthOf(k), mouthOf(id)) >= 0.2).map(k => ({ v: k, rank: Math.round(dist(mouthOf(k), mouthOf(id)) / 2.5) }));
   const d = pickD(cands, 2, rnd);
   const wrong = {};
   for (const k of d) wrong[RIV[k].n] = { t: RIV[k].n, s: 'そっちは' + RIV[k].n + '（' + RIV[k].y + '）。' + RIV[k].fact, r: k };
@@ -31926,6 +31975,91 @@ const lfZoneFork = (id, rnd) => {
 };
 const deltaUseFork = rnd => mkFork({ k: 'lfu', q: '三角州の平らな土地に多いのは？', a: '水田や市街地', d: ['果樹園'], why: '三角州は平らで水を得やすいので、水田や市街地になる。',
   wrong: { '果樹園': { t: '果樹園', s: '果樹園が多いのは、水はけがよい扇状地だよ。三角州は、水を得やすい平らな土地。' } }, th: 'city', plate: '三角州', lf: 'delta', zk: ['g', 'delta', 'u'], h: '平らで、水を引きやすい土地だよ。' }, rnd);
+
+/* ---------- 段階8：川の水と季節 ----------
+   分かれ道1：グラフのような水の量になるわけ（予想）→ 当てると、その季節の川の水になって流れる（lf：snow・rain・lake）
+   分かれ道2：グラフの川はどれ（同じ型の川は、まちがいの選択肢にしない）
+   分かれ道3：数を確かめた川だけ、グラフの数から「およそ何倍」（計算スペースつき） */
+const SZ_KEYS = () => Object.keys(SEASON).filter(k => RIV[k]);
+const szShape = id => { const S = SEASON[id]; if (S.m) { const mx = Math.max.apply(null, S.m); return S.m.map(v => v / mx); } return S.g; };
+const szPeak = id => { const g = szShape(id), mx = Math.max.apply(null, g), mn = Math.min.apply(null, g); return mx - mn < 0.3 ? [] : g.map((v, i) => v >= mx - 0.12 * (mx - mn) ? i : -1).filter(i => i >= 0); };
+const SZ_WRONG_T = { snow: '雪どけで春に水が多い川', rain: '梅雨や台風で夏に水が多い川' };
+const SZ_HC = {
+  snow: '高い棒は、春の月だね。冬のあいだ、山には何がつもっていたかな？',
+  rain: '高い棒は、夏の月だね。そのころ、大雨をふらせるものは何かな？'
+};
+const SZ_WHO_HC = {
+  snow: '冬に雪が多い地方を流れる川だよ。',
+  rain: '梅雨や台風の雨が多い地方を流れる川だよ。'
+};
+const szWhyFork = (id, rnd) => {
+  const S = SEASON[id], T = SZ_T[S.t], wrong = {}, others = Object.keys(SZ_T).filter(t => t !== S.t);
+  for (const t of others) wrong[SZ_T[t].why] = { t: SZ_WRONG_T[t], s: 'そっちは' + SZ_T[t].why + '。' + SZ_T[t].s };
+  return mkFork({ k: 'szw', q: 'グラフのような水の量になるのは、なぜ？', a: T.why, d: others.map(t => SZ_T[t].why), why: T.s, wrong,
+    th: S.t === 'snow' ? 'mount' : 'plain', plate: T.n, lf: S.t, gr: { r: id }, zk: ['r', id, 'w'],
+    h: 'いちばん高い棒は何月？その季節に水がふえるわけは？', hc: SZ_HC[S.t] }, rnd);
+};
+const szWhoFork = (id, rnd) => {
+  const S = SEASON[id], R = RIV[id], d = [];
+  for (const t of shuffle(Object.keys(SZ_T).filter(t => t !== S.t), rnd)) {
+    const ks = SZ_KEYS().filter(k => SEASON[k].t === t);
+    if (ks.length && d.length < 2) d.push(ks[Math.floor(rnd() * ks.length)]);
+  }
+  for (const k of shuffle(SZ_KEYS().filter(k => k !== id && SEASON[k].t !== S.t && !d.includes(k)), rnd)) if (d.length < 2) d.push(k);
+  const wrong = {};
+  for (const k of d) wrong[RIV[k].n] = { t: RIV[k].n, s: 'そっちは' + RIV[k].n + '。' + SZ_T[SEASON[k].t].when + 'に水が多い川だよ。', r: k };
+  return mkFork({ k: 'szr', q: 'このグラフは、どの川の水の量？', a: R.n, d: d.map(k => RIV[k].n), why: R.n + '（' + R.y + '）。' + (S.why || SZ_T[S.t].s), wrong,
+    th: 'plain', plate: R.n, gr: { r: id }, zk: ['r', id, 'w'], h: 'さっき見つけた「わけ」に合う川をさがそう。', hc: S.hc || SZ_WHO_HC[S.t] }, rnd);
+};
+// 数を確かめた川だけ：いちばん多い月は、いちばん少ない月のおよそ何倍（グラフにその2つの月の数を出す）
+const szCalc = id => { const m = SEASON[id].m; if (!m) return null; const mx = Math.max.apply(null, m), mn = Math.min.apply(null, m); return { iMx: m.indexOf(mx), iMn: m.indexOf(mn), mx, mn, r: mx / mn }; };
+// 計算の問いにしてよい川：1.5倍以上で、「およそ何倍」が割れない（3.5倍のような、まん中の数にならない）
+const szCalcOk = id => { const c = szCalc(id); return !!c && c.r >= 1.5 && Math.abs(c.r - Math.round(c.r)) <= 0.35; };
+const szCalcFork = (id, rnd) => {
+  if (!szCalcOk(id)) return null;
+  const c = szCalc(id);
+  const a = Math.round(c.r), cand = [Math.max(1, Math.round(c.r / 2)), Math.round(c.r * 2), a + 2, Math.max(1, a - 1)].filter((v, i, arr) => v !== a && v >= 1 && arr.indexOf(v) === i);
+  const d = cand.slice(0, 2).map(v => 'およそ' + v + '倍'), A = 'およそ' + a + '倍', wrong = {};
+  for (const v of d) wrong[v] = { t: v, s: Math.round(c.mx) + '÷' + Math.round(c.mn) + 'は、およそ' + (c.r).toFixed(1) + '。' + A + 'だよ。' };
+  return mkFork({ k: 'szc', q: (c.iMx + 1) + '月の水の量は、' + (c.iMn + 1) + '月のおよそ何倍？', a: A, d, why: Math.round(c.mx) + '÷' + Math.round(c.mn) + '＝' + (c.r).toFixed(1) + '…なので、' + A + '。', wrong,
+    th: 'city', plate: A, gr: { r: id, calc: 1 }, memo: 1, zk: ['r', id, 'w'], h: 'グラフに書いてある2つの数を、メモに書いてみよう。', hc: '大きいほうの数を、小さいほうの数でわってみよう。' }, rnd);
+};
+
+/* ---------- 段階9：川と災害・くらし ----------
+   分かれ道の問い＝この先に何をつくるかの予想。当てると、その場面が目の前で変わる（lf：teibo・yusui・wajuu・midori・dam・yosui） */
+const KR_W = {
+  '用水路': '用水路は、田畑などへ水を引く水路。あふれる水をふせぐものではないよ。',
+  'ため池': 'ため池は、田畑に使う水をためておく池だよ。',
+  '扇状地': '扇状地は、川が山から平地に出る所に、土砂がつもってできた地形だよ。',
+  '遊水地': '遊水地は、洪水のとき川の水を一時ためておく広い土地だよ。',
+  '輪中': '輪中は、村や田畑のまわりを堤防でかこんだ所だよ。',
+  '火力発電': '火力発電は、石油や石炭、天然ガスをもやして電気をつくるよ。',
+  '風力発電': '風力発電は、風で風車を回して電気をつくるよ。',
+  '愛知用水': '愛知用水は、木曽川の水を愛知県の知多半島などへ引く用水だよ。',
+  '香川用水': '香川用水は、吉野川の水を香川県の讃岐平野へ引く用水だよ。',
+  '明治用水': '明治用水は、矢作川の水を愛知県の安城市のあたりへ引く用水だよ。'
+};
+const KR_Q = {
+  teibo: { q: '川の両がわに土を高くもり、あふれるのをふせぐものは？', d: ['用水路', 'ため池'], th: 'city', h: '川の岸を、どうすれば水が外に出にくくなるかな？', hc: '川の両がわに、長く高くつくるものだよ。' },
+  yusui: { q: '洪水のとき、川の水を一時ためて町を守る広い土地は？', d: ['ため池', '扇状地'], th: 'plain', h: '水を、町ではない所に、いったん入れておくと考えよう。', hc: '川の横にある広い土地。洪水のときだけ、川の水が入るよ。' },
+  wajuu: { q: '木曽川などの下流で、村や田畑を堤防でかこんだ所は？', d: ['遊水地', '扇状地'], th: 'plain', h: '低い土地に住む人たちは、自分たちの村をどう守ったかな？', hc: '堤防が、村をぐるりと輪のようにかこんでいるよ。' },
+  midori: { q: '雨水をたくわえて、少しずつ流す森林のよび名は？', d: ['遊水地', 'ため池'], th: 'mount', h: '水をためて、少しずつ流す。何と同じはたらきかな？', hc: '川をせきとめて水をためる、大きなコンクリートの建物と同じはたらきだね。' },
+  dam: { q: 'ダムの水が落ちる力で電気をつくることを、何という？', d: ['火力発電', '風力発電'], th: 'gorge', h: '何の力で電気をつくっているかな？', hc: '水が高い所から落ちる力で、発電機を回すよ。' }
+};
+const YOSUI = {
+  kagawa: { q: '雨が少ない讃岐平野へ、吉野川の水を引く用水は？', a: '香川用水', d: ['愛知用水', '明治用水'], why: '香川用水は、吉野川の水を讃岐平野へ引く。讃岐平野は雨が少なく、ため池も多い。' },
+  aichi: { q: '知多半島へ、木曽川の水を引く用水は？', a: '愛知用水', d: ['香川用水', '明治用水'], why: '愛知用水は、木曽川の水を知多半島などへ引く。' }
+};
+const krFork = (id, rnd) => {
+  const Q = KR_Q[id], K = KR[id], wrong = {};
+  for (const v of Q.d) wrong[v] = { t: v, s: 'そっちは' + v + '。' + KR_W[v] };
+  return mkFork({ k: 'kr', q: Q.q, a: K.n, d: Q.d, why: K.s, wrong, th: Q.th, plate: K.n, lf: id, zk: ['k', id, 'a'], h: Q.h, hc: Q.hc }, rnd);
+};
+const yosuiFork = (v, rnd) => {
+  const Y = YOSUI[v], wrong = {};
+  for (const x of Y.d) wrong[x] = { t: x, s: 'そっちは' + x + '。' + KR_W[x] };
+  return mkFork({ k: 'kr', q: Y.q, a: Y.a, d: Y.d, why: Y.why, wrong, th: 'plain', plate: Y.a, lf: 'yosui', yv: v, zk: ['k', 'yosui', v === 'kagawa' ? 'k' : 'a'], h: 'どこへ水を引くのか、問いの地名をよく読もう。', hc: '水を引く先の県の名前がついた用水だよ。' }, rnd);
+};
 
 /* ---------- 段階3：河口と海 ---------- */
 const cityFork = (id, rnd) => {
@@ -32213,6 +32347,33 @@ const buildStage0 = (no, rnd, mem) => {
       { kind: 'land', id: 'land2', title: '地形の川', yomi: '中流から河口へ', forks: c2, map: null, delta: true, fact: '川ぞいには河岸段丘、下流の平野には三日月湖、河口には三角州ができる。' }
     ];
   }
+  if (no === 8) {
+    // 川の水と季節：型（雪どけ・梅雨や台風）ごとに1本ずつと、もう1本。数を確かめた川は、最後に「およそ何倍」
+    const ks = SZ_KEYS(), ids = [];
+    for (const t of shuffle(Object.keys(SZ_T), rnd)) { const c = ks.filter(k => SEASON[k].t === t && !recent.includes(k)); const c2 = c.length ? c : ks.filter(k => SEASON[k].t === t); if (c2.length) ids.push(c2[Math.floor(rnd() * c2.length)]); }
+    { const r3 = ks.filter(k => !ids.includes(k)), r3n = r3.filter(k => !recent.includes(k)), p = r3n.length ? r3n : r3; if (p.length && ids.length < 3) ids.push(p[Math.floor(rnd() * p.length)]); }   // 3本目は、どちらの型からでも
+    // 数を確かめた川があれば、1本はそれにする（計算の問いとメモを毎回1つ出す）
+    const calcOk = szCalcOk;
+    if (!ids.some(calcOk)) {
+      const c = ks.filter(k => calcOk(k) && !recent.includes(k)), c2 = c.length ? c : ks.filter(calcOk);
+      if (c2.length) { const k = c2[Math.floor(rnd() * c2.length)], i = ids.findIndex(x => SEASON[x].t === SEASON[k].t); if (i >= 0) ids[i] = k; }
+    }
+    let calcLeft = 1;   // 計算の問いは1回の段階で1つまで（はじめは軽く）
+    return ids.slice(0, 3).map(id => {
+      const fs = [szWhyFork(id, rnd), szWhoFork(id, rnd)];
+      if (calcLeft && SEASON[id].m) { const f = szCalcFork(id, rnd); if (f) { fs.push(f); calcLeft--; } }
+      return { kind: 'season', id, title: '季節の川', yomi: 'グラフの川を下ろう', forks: fs, map: null, fact: RIV[id].n + 'は、' + SZ_T[SEASON[id].t].s };
+    });
+  }
+  if (no === 9) {
+    // 川と災害・くらし：大雨から町を守る／川の水を使う。分かれ道の問いは、この先に何をつくるかの予想
+    const f1 = [krFork('teibo', rnd), krFork('yusui', rnd), krFork('wajuu', rnd)], f2 = [krFork('midori', rnd), krFork('dam', rnd)];
+    const yv = rnd() < 0.5 ? 'kagawa' : 'aichi';
+    return [
+      { kind: 'kurashi', id: 'kr1', title: '守る川', yomi: '大雨から町を守ろう', forks: f1, map: null, fact: '堤防・遊水地・輪中は、大雨のときに川の水から町や田畑を守るくふう。' },
+      { kind: 'kurashi', id: 'kr2', title: 'くらしの川', yomi: '川の水を使おう', forks: f2.concat([yosuiFork(yv, rnd)]), map: null, fact: '森林・ダム・用水は、川の水をためたり引いたりして、くらしに役立てるくふう。' }
+    ];
+  }
   // 5：おさらい。まだ出ていない形（seen が少ない）から選ぶ
   const seen = mem.seen || {};
   const order = shuffle(BANK, rnd).sort((a, b) => (seen[a.c] || 0) - (seen[b.c] || 0));
@@ -32251,7 +32412,7 @@ const loadK = () => {
   if (!o || typeof o !== 'object') return d;
   if (Number.isInteger(o.open) && o.open >= 1 && o.open <= STAGES.length) d.open = o.open;
   if (o.best && typeof o.best === 'object') for (const k of STAGES.map(st => String(st.no))) { const b = o.best[k]; if (b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3) d.best[k] = { s: b.s, sec: typeof b.sec === 'number' && b.sec > 0 ? b.sec : null, n: Number.isInteger(b.n) ? b.n : 1 }; }
-  if (o.zk && typeof o.zk === 'object') for (const k of Object.keys(o.zk)) if (/^[rlg]:[a-z]+$/.test(k) && Array.isArray(o.zk[k])) d.zk[k] = o.zk[k].filter(x => typeof x === 'string' && x.length < 6).slice(0, 12);
+  if (o.zk && typeof o.zk === 'object') for (const k of Object.keys(o.zk)) if (/^[rlgk]:[a-z]+$/.test(k) && Array.isArray(o.zk[k])) d.zk[k] = o.zk[k].filter(x => typeof x === 'string' && x.length < 6).slice(0, 12);
   // 段階をあとから足したとき：クリアした段階のつぎは、ひらいておく（段階5まで遊んだ子が、そのまま段階6へ進めるように）
   for (const k of Object.keys(d.best)) d.open = Math.max(d.open, Math.min(STAGES.length, Number(k) + 1));
   if (Number.isInteger(o.fish) && o.fish >= 0) d.fish = Math.min(o.fish, 999999);
@@ -32357,7 +32518,7 @@ const drawMap = (g, x, y, w, h, o) => {
 let view = null, cv = null, ctx = null, W = 300, H = 400, U = 400, DPR = 1;
 let S = null;   // 1回（段）の状態
 let C = null;   // いまのコース
-let raf = 0, lastT = 0, menuOpenK = false;
+let raf = 0, lastT = 0, menuOpenK = false, memoK = null;
 const ensureView = () => {
   if (view) return;
   view = document.createElement('section');
@@ -32368,12 +32529,15 @@ const ensureView = () => {
     '<div class="kawaBar"><button class="kawaIc" id="kawaX" aria-label="もどる">×</button><button class="kawaDan" id="kawaDan" aria-label="段階をえらぶ">段階1</button><div class="kawaDots" id="kawaDots" aria-hidden="true"></div>' +
     '<div class="kawaFish" id="kawaFishC" role="img" aria-label="とったさかなの種類：0">' + FISH_SVG + '<b id="kawaFishN">0種</b></div><button class="kawaIc" id="kawaMu"></button></div>' +
     '<div class="kawaCard"><span class="kawaNo" id="kawaNo">川くだり</span><p class="kawaQ" id="kawaQ" aria-live="polite"></p></div>' +
-    '<div class="kawaStage" id="kawaStage"><canvas id="kawaCv" aria-hidden="true"></canvas><div id="kawaSigns"></div><div class="kawaTip" id="kawaTip" aria-live="polite" hidden></div><button type="button" class="kawaSkip" id="kawaSkip" hidden>スキップ</button><div class="kawaCombo" id="kawaCombo" hidden></div><div class="kawaBan" id="kawaBan" hidden></div></div>' +
-    '<div class="kawaInfo"><p class="kawaMsg" id="kawaMsg" aria-live="polite"></p><div class="kawaAct" id="kawaAct" hidden><button type="button" class="kawaHintB" id="kawaHintB">ヒント</button><button type="button" class="kawaGo" id="kawaGo" disabled>答えの札をタップ</button></div></div>' +
+    '<div class="kawaStage" id="kawaStage"><canvas id="kawaCv" aria-hidden="true"></canvas><div id="kawaSigns"></div><div class="kawaTip" id="kawaTip" aria-live="polite" hidden></div><button type="button" class="kawaSkip" id="kawaSkip" hidden>スキップ</button><div class="kawaCombo" id="kawaCombo" hidden></div><div class="kawaBan" id="kawaBan" hidden></div><div class="kawaMemoW" id="kawaMemoW"><div class="kawaMemo" id="kawaMemo"></div></div></div>' +
+    '<div class="kawaInfo"><p class="kawaMsg" id="kawaMsg" aria-live="polite"></p><div class="kawaAct" id="kawaAct" hidden><button type="button" class="kawaHintB" id="kawaHintB">ヒント</button><span class="kawaMemoRow" id="kawaMemoRow" hidden><button type="button" class="nmemo-btn" id="kawaMemoB"></button></span><button type="button" class="kawaGo" id="kawaGo" disabled>答えの札をタップ</button></div></div>' +
     '<div class="kawaFg" id="kawaFg" aria-hidden="true" hidden>' + FINGER_SVG + '</div>' +
     '<div class="kawaSh" id="kawaSh" hidden></div></div>';
   document.body.appendChild(view);
   cv = $k('kawaCv'); ctx = cv.getContext('2d');
+  // 計算スペース（共通のメモ NekoMemo）。数を使う問いのときだけボタンを出す。開いたら、グラフの下から書ける
+  try { if (window.NekoMemo) memoK = window.NekoMemo.attach({ card: $k('kawaMemo'), button: $k('kawaMemoB') }); } catch (e) { memoK = null; }
+  $k('kawaMemoB').addEventListener('click', () => { if (memoK && memoK.isOpen()) $k('kawaMemoW').style.top = Math.max(6, Math.round((C && C.mapBot) || 0) + 6) + 'px'; });
   $k('kawaX').addEventListener('click', () => closeK());
   $k('kawaDan').addEventListener('click', () => { sfx('tap'); showMenu(); });
   $k('kawaMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmuteK = !lmuteK; renderMute(); if (!mutedK()) sfx('tap'); });
@@ -32432,13 +32596,17 @@ const fitInfo = () => {
 const setAct = () => {
   const g = C && curG(), on = !!(g && C.signs.length && (C.state === 'choose' || C.state === 'tut'));
   $k('kawaAct').hidden = !on; $k('kawaMsg').hidden = on;
+  const wantMemo = !!(memoK && on && curF() && curF().memo && C.state === 'choose');
+  $k('kawaMemoRow').hidden = !wantMemo;
+  $k('kawaAct').classList.toggle('kawaHasMemo', !!wantMemo);   // メモのボタンがあるときは、せまい画面で下の行をつめる
+  if (!wantMemo && memoK && memoK.isOpen()) memoK.close();
   $k('kawaCombo').hidden = on || !S || S.combo < 2;   // えらぶあいだは、問いに使わない「れんぞく」を出さない
   if (!on) return;
   const go = $k('kawaGo'), hb = $k('kawaHintB'), ready = C.sel >= 0;
   go.disabled = !ready && C.state !== 'tut';
   go.textContent = ready || C.state === 'tut' ? 'この流れへ！' : g.rev ? '光っている札をタップ' : '答えの札をタップ';
   go.classList.toggle('kawaReady', ready);
-  hb.hidden = C.state === 'tut' || !!g.rev;
+  hb.hidden = C.state === 'tut' || !!g.rev || (g.hl || 0) >= 3;
   hb.textContent = g.hl ? 'ヒント' + (g.hl + 1) : 'ヒント';
   hb.setAttribute('aria-label', g.hl ? 'つぎのヒント' : 'ヒント');
 };
@@ -32483,6 +32651,15 @@ const showCombo = () => {
 /* ---------- コースの形（世界の y は下流へ増える。x は幅の割合） ---------- */
 const laneX = k => k === 3 ? [0.19, 0.5, 0.81] : [0.27, 0.73];
 const LF_TH = { vgorge: 'gorge', fan: 'fan', terrace: 'terr', oxbow: 'plain' };
+// 段階8・9の場面（当てると、そのすぐ先で場面が変わる）。景色の色
+const SCN = { snow: 1, rain: 1, teibo: 1, yusui: 1, wajuu: 1, midori: 1, dam: 1, yosui: 1 };
+Object.assign(LF_TH, { snow: 'mount', rain: 'plain', teibo: 'city', yusui: 'plain', wajuu: 'plain', midori: 'mount', dam: 'gorge', yosui: 'plain' });
+// 場面のでき方（0〜1）。舟が場面に近づいてから約2.2秒（前半：大雨や水がやってくる・つくる、後半：ためす→守られる）
+// 舟が速いときも、舟が場面のまん中に来るまでにはできあがる（できた場面とお祝いが、画面の中で見えるように）
+const scGr = s => { const g = s.g; if (!g || g.okT == null) return 0; if (reducedK()) return 1; const a = s.y0 - 0.9 * U, e = s.y0 + 0.5 * U; if (s.t0 == null) { if (C.boat.y < a) return 0; s.t0 = C.t; s.b0 = Math.min(C.boat.y, e - 0.6 * U); } return clamp(Math.max((C.t - s.t0) / 2.2, (C.boat.y - s.b0) / (e - s.b0)), 0, 1); };
+const segGr = s => SCN[s.lf] ? scGr(s) : lfGr(s.g);
+const KR_OK = { teibo: '川の水が、町にあふれない。', yusui: '水を遊水地にためて、下流の町を守った。', wajuu: '輪中の中の家と田畑が守られた。', midori: '森が雨水をたくわえて、少しずつ流す。', dam: '町に電気がともった。', yosui: '水がとどいて、田畑に水が行きわたった。' };
+const scMsg = f => SZ_T[f.lf] ? '<b>' + escK(SZ_T[f.lf].why) + 'で、川の水がふえた！</b>図鑑の川に、水の季節がのったよ。' : '<b>' + escK(f.plate) + '！</b>' + KR_OK[f.lf] + '<br>図鑑にのったよ。';
 // 地形のでき方（0〜1）。正しい流れへ進んでから約1.2秒でできあがる。答える前は0
 const lfGr = g => { if (!g || g.okT == null) return 0; return reducedK() ? 1 : clamp((C.t - g.okT) / 1.2, 0, 1); };
 const layout = course => {
@@ -32510,7 +32687,7 @@ const layout = course => {
     const g = { i, k, yP: y, yF: y + 0.15 * u, yS: y + 0.3 * u, yD: y + 0.4 * u, yM: y + 0.5 * u, yE: y + 0.78 * u, lanes: laneX(k), bw: k === 3 ? 0.19 : 0.24, res: -1, wl: -1, dis: [], inLake: course.kind === 'lake' && i === 0 };
     fg.push(g); segs.push({ t: 'fork', g, y0: y, y1: g.yE }); y = g.yE;
     if (f.lf === 'delta') dg = g;
-    if (f.lf && f.lf !== 'delta') { const Ls = (f.lf === 'oxbow' ? 0.9 : 0.75) * u; segs.push({ t: 'flow', th: LF_TH[f.lf], lf: f.lf, g, y0: y, y1: y + Ls }); y += Ls; }   // 当てると、このすぐ先に地形ができていく（三角州は河口に）
+    if (f.lf && f.lf !== 'delta') { const Ls = (SCN[f.lf] ? 1.0 : f.lf === 'oxbow' ? 0.9 : 0.75) * u; segs.push({ t: 'flow', th: LF_TH[f.lf], lf: f.lf, g, y0: y, y1: y + Ls }); y += Ls; }   // 当てると、このすぐ先に地形ができていく（三角州は河口に）
   });
   segs.push({ t: 'flow', th: 'city', y0: y, y1: y + 0.45 * u }); y += 0.45 * u;
   segs.push({ t: 'mouth', y0: y, y1: y + 0.55 * u, delta: !!course.delta || !!dg, dg }); y += 0.55 * u;
@@ -32569,7 +32746,7 @@ const decorate = () => {
   seedK = 1 + Math.floor(Math.random() * 1e6);
   for (const s of C.L.segs) {
     const th = s.t === 'flow' ? s.th : s.t === 'src' || s.t === 'rapid' || s.t === 'dam' ? 'mount' : s.t === 'mouth' ? 'city' : s.t === 'lake' || s.t === 'lake0' ? 'shore' : s.t === 'fork' ? 'edge' : null;
-    if (!th) continue;
+    if (!th || SCN[s.lf]) continue;
     const step = 0.11 * U;
     for (let y = s.y0 + step * 0.4; y < s.y1; y += step * (0.7 + srnd() * 0.6)) {
       for (const side of [0, 1]) {
@@ -32665,7 +32842,7 @@ const startCourse = i => {
   C.camY = Math.max(0, C.boat.y - 0.4 * H);
   setDots(); clearSigns();
   const mystery = course.forks[0] && course.forks[0].k === 'who';
-  setQ(course.kind === 'mix' ? 'おさらい' : mystery ? 'なぞの川' : escK(course.title) + '<small>' + escK(course.yomi) + '</small>', mystery ? '地図の赤い川を下ろう' : course.kind === 'lake' ? 'この湖をめぐろう' : course.kind === 'land' ? 'この先にできる地形を予想しよう' : course.kind === 'mix' ? 'まちがえやすい問題を、川を下りながら' : 'この川を、山から海まで下ろう');
+  setQ(course.kind === 'mix' ? 'おさらい' : mystery ? 'なぞの川' : escK(course.title) + '<small>' + escK(course.yomi) + '</small>', mystery ? '地図の赤い川を下ろう' : course.kind === 'lake' ? 'この湖をめぐろう' : course.kind === 'land' ? 'この先にできる地形を予想しよう' : course.kind === 'season' ? 'グラフを見て、川の水を予想しよう' : course.kind === 'kurashi' ? 'この先に何をつくるか、予想しよう' : course.kind === 'mix' ? 'まちがえやすい問題を、川を下りながら' : 'この川を、山から海まで下ろう');
   setMsg('', false);   // はじめの札のあいだは、することは「スタート」だけ
   hideTip(); setAct();
   showIntro();
@@ -32673,7 +32850,7 @@ const startCourse = i => {
 const showIntro = () => {
   const c = C.course, b = $k('kawaBan');
   const mystery = c.forks[0] && c.forks[0].k === 'who';
-  const kind = c.kind === 'lake' ? 'つぎの湖' : c.kind === 'mix' ? 'おさらい' : c.kind === 'land' ? '地形の川' : 'つぎの川';
+  const kind = c.kind === 'lake' ? 'つぎの湖' : c.kind === 'mix' ? 'おさらい' : c.kind === 'land' ? '地形の川' : c.kind === 'season' ? '季節の川' : c.kind === 'kurashi' ? 'くらしの川' : 'つぎの川';
   const title = c.kind === 'mix' ? escK(c.title) : mystery ? 'なぞの川' : escK(c.title) + '<small>' + escK(c.yomi) + '</small>';
   b.className = 'kawaBan kawaBanLow'; b.hidden = false;   // 下によせて、上で待っている舟が見えるように
   $k('kawaSigns').style.display = 'none';   // 札のうしろから立て札がのぞかないように
@@ -32767,17 +32944,18 @@ const clearSigns = () => { const b = $k('kawaSigns'); if (b) { b.innerHTML = '';
 const signTop = g => g.yF + Math.max(30, 0.09 * U);
 // えらぶあいだ、ねこの舟が上の札（ヒントなど）と「なぞの川」の地図にかくれないための、図の上からの高さ（いらないときは0）
 // 「なぞの川」で、図が低くて「上の札・地図・舟・立て札」をたてに並べられないとき（320×460 など）：地図を右に、舟を左に置く
-const sideMap = g => {
+const sideMap = g => sideRaw(g) && !(memoK && memoK.isOpen() && curF().gr);   // 低い画面でメモを開いたときは、グラフを上に横長で置き、その下にメモを出す
+const sideRaw = g => {
   const f = curF();
-  if (!(C && f && f.k === 'who' && g && g.res < 0 && (C.state === 'choose' || C.state === 'tut' || (C.state === 'flow' && C.boat.y > g.yP - 0.7 * U)))) return false;   // 分かれ道に近づくところから（着いたときにカメラが動かないように）
+  if (!(C && f && (f.k === 'who' || f.gr) && g && g.res < 0 && (C.state === 'choose' || C.state === 'tut' || (C.state === 'flow' && C.boat.y > g.yP - 0.7 * U)))) return false;   // 分かれ道に近づくところから（着いたときにカメラが動かないように）
   const tp = $k('kawaTip'), top0 = tp.hidden ? 6 : tp.offsetTop + tp.offsetHeight + 6;
-  return top0 + 70 + 46 > H - 60 - 30;   // 地図の下に舟の頭が入る高さ ＞ 舟をいちばん下げた高さ
+  return top0 + (f.gr ? 60 : 70) + 46 > H - 60 - 30;   // 地図（グラフ）の下に舟の頭が入る高さ ＞ 舟をいちばん下げた高さ
 };
 const boatRoom = g => {
-  const tp = $k('kawaTip'), f = curF(), map = !!(f && f.k === 'who' && g && g.res < 0) && !sideMap(g);
+  const tp = $k('kawaTip'), f = curF(), map = !!(f && (f.k === 'who' || f.gr) && g && g.res < 0) && !sideMap(g);   // 段階8のグラフも、地図と同じく舟の上に場所をとる
   if (tp.hidden && !map) return 0;
   const top0 = tp.hidden ? 6 : tp.offsetTop + tp.offsetHeight + 6;
-  return map ? top0 + 70 + 46 : top0 + 40;   // 地図は高さ70px以上（draw の mh と同じ）。舟の頭は舟の位置の40〜46px上
+  return map ? top0 + (f.gr ? 60 : 70) + 46 : top0 + 40;   // 地図は高さ70px以上（draw の mh と同じ）。舟の頭は舟の位置の40〜46px上
 };
 // 分かれ道で舟が待つ所。ふだんは池（yP）。図が低くて上の札・地図にかくれるときは、舟を立て札のすぐ上まで下げる
 // （下げた分だけ、指でおして決まる線も下げる＝おす長さは変わらない。onUp・step の drag を見よ）
@@ -32857,6 +33035,7 @@ const commit = j => {
 const lfOk = (g, f, mine) => {
   g.okT = C.t; g.lf = f.lf;
   if (!mine) return;
+  if (SCN[f.lf]) { g.scMsg = scMsg(f); return; }
   if (!reducedK()) for (let i = 1; i <= 2; i++) setTimeout(() => { if (C && C.boat) burst(C.boat.x + (i === 1 ? -0.25 : 0.25) * W, C.boat.y + 0.2 * U, ['#ffe27a', '#ffb347', '#ffffff', '#8cc8ff'], 18); }, i * 180);
   toastK('<b>' + escK(LF[f.lf].n) + 'ができた！</b>図鑑にのったよ。<br>できる所：' + escK(LF[f.lf].z), true);
 };
@@ -32909,7 +33088,8 @@ const useHint = () => {
     const ws = left().filter(j => j !== f.ans), j = ws[Math.floor(Math.random() * ws.length)];
     g.dis.push(j); C.signs[j].disabled = true; if (C.sel === j) C.sel = -1;
     showTip(h1 + '2つにしぼったよ。');   // 行を分けずに続ける（低い画面で札が高くならないように）
-  } else { g.rev = true; showTip('ヒント：光っている流れが答えだよ。'); }
+  } else if (f.hc) { g.cl = true; showTip('ヒント：' + escK(f.hc)); }   // 段階8・9：答えではなく、手がかりを出す（グラフは山の月が光る）
+  else { g.rev = true; showTip('ヒント：光っている流れが答えだよ。'); }
   setAct();
 };
 
@@ -32968,7 +33148,12 @@ const enterChoose = () => {
 const step = dt => {
   const b = C.boat;
   C.t += dt;
-  if (C.state !== 'intro' && C.state !== 'goal' && C.state !== 'tut' && !menuOpenK) S.el += dt;   // 見本のあいだは時間に数えない
+  if (C.state !== 'intro' && C.state !== 'goal' && C.state !== 'tut' && !menuOpenK) S.el += dt;
+  // 段階8・9：場面ができあがったら、大きいお祝いと知らせ
+  for (const s of C.L.segs) if (s.lf && SCN[s.lf] && s.g.scMsg && scGr(s) >= 1) {
+    const m = s.g.scMsg; s.g.scMsg = null; toastK(m, true); sfx('ok', 3);
+    if (!reducedK()) { for (let i = 0; i < 3; i++) burst(W * (0.2 + 0.3 * i), b.y + 0.15 * U, ['#ffe27a', '#ffb347', '#ffffff', '#8cc8ff', '#7fe3a8'], 16); }
+  }   // 見本のあいだは時間に数えない
   // 次の分かれ道の立て札
   const g = curG();
   if (g && !C.signs.length && b.y > g.yP - 1.25 * U && C.state !== 'intro' && C.state !== 'drop') makeSigns();
@@ -33028,6 +33213,7 @@ const step = dt => {
       const sb = C.signs[g.wl]; if (sb) { sb.disabled = true; sb.classList.remove('kawaNg'); }
       g.wl = -1; C.state = 'choose'; splash(b.x, b.y, 8);
       if (g.wn >= 2) assistGo();
+      else if (curF().hc) { g.cl = true; showTip('ヒント：' + escK(curF().hc)); setAct(); }   // 段階8・9：答えは光らせず、手がかりを出す
       else {   // 正しい流れが光る。のこりが1つなら、もうえらんでおく
         g.rev = true;
         const left = curF().opts.map((o, k) => k).filter(k => !g.dis.includes(k));
@@ -33078,8 +33264,9 @@ const step = dt => {
 };
 const resolveFork = () => {
   const g = curG(), f = curF();
-  C.plates.push({ y: g.yE - 0.04 * U, text: f.plate || f.opts[f.ans], side: C.fi % 2 });
+  if (!(f.lf && (SCN[f.lf] || f.lf === 'fan' || f.lf === 'oxbow' || f.lf === 'delta'))) C.plates.push({ y: g.yE - 0.04 * U, text: f.plate || f.opts[f.ans], side: C.fi % 2 });
   if (f.show) C.lastShow = f.show;
+  if (f.memo && memoK) { memoK.close(); memoK.clear(); }   // 問いがかわったら、メモは白にもどす
   C.fi++;
   clearSigns();
   C.state = 'flow';
@@ -33178,6 +33365,168 @@ const drawLf = (P, s, cam) => {
       }
     }
   }
+  ctx.restore();
+};
+/* ---------- 段階8・9の場面 ----------
+   ly＝0：川より下に描く（山・田畑・家・堤防など）、ly＝1：川の上に描く（ふえた水・雨・あふれた水・名前の札）。gr は scGr（0〜1） */
+const houseK = (P, x, y, k, lit) => {
+  ctx.fillStyle = P.house; ctx.fillRect(x - 7 * k, y - 4 * k, 14 * k, 9 * k);
+  ctx.fillStyle = P.roof; ctx.beginPath(); ctx.moveTo(x - 9 * k, y - 4 * k); ctx.lineTo(x, y - 11 * k); ctx.lineTo(x + 9 * k, y - 4 * k); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = lit ? '#ffd23f' : (darkK() ? '#3a3f4a' : '#8a7a66'); ctx.fillRect(x - 3 * k, y - 1 * k, 6 * k, 4 * k);
+  if (lit && !reducedK()) { ctx.globalAlpha = 0.35; ctx.fillStyle = '#ffe680'; ctx.beginPath(); ctx.arc(x, y + k, 9 * k, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+};
+const rainK = (y0, y1, a) => {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = darkK() ? 'rgba(170,200,255,.7)' : 'rgba(60,110,190,.55)'; ctx.lineWidth = 2;
+  const sp = reducedK() ? 0 : C.t * 420;
+  for (let i = 0; i < 26; i++) {
+    const x = ((i * 0.618034) % 1) * W, yy = y0 + ((i * 91.3 + sp) % (y1 - y0));
+    ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x - 5, yy + 14); ctx.stroke();
+  }
+  ctx.restore();
+};
+const cloudK = (x, y, k) => {
+  ctx.fillStyle = darkK() ? 'rgba(120,130,150,.92)' : 'rgba(150,160,175,.92)';
+  for (const [dx, dy, r] of [[-16, 2, 11], [0, -5, 14], [17, 1, 11], [6, 6, 10], [-6, 6, 10]]) { ctx.beginPath(); ctx.arc(x + dx * k, y + dy * k, r * k, 0, Math.PI * 2); ctx.fill(); }
+};
+const floodK = a => 'rgba(' + (darkK() ? '60,120,200,' : '80,150,230,') + a + ')';
+const drawScene = (P, s, cam, ly) => {
+  const gr = scGr(s), y0 = s.y0 - cam, y1 = s.y1 - cam, L = y1 - y0, my = (s.y0 + s.y1) / 2, c = cxAt(my) * W, hw = wAt(my) * W / 2;
+  const side = c < W / 2 ? 1 : -1, ox = c + side * (hw + 0.2 * W), f = C.course.forks[s.g.i] || {};
+  const A = clamp((gr - 0.15) / 0.45, 0, 1), B = clamp((gr - 0.55) / 0.4, 0, 1);   // A：つくる、B：ためす→守られる
+  const bank = (fn) => { for (let y = s.y0; y < s.y1; y += 6) fn(cxAt(y) * W, wAt(y) * W / 2, y - cam); };
+  const lab = (t, x, y) => { if (gr >= 1) drawPlate(P, t, x, y); };
+  ctx.save();
+  if (s.lf === 'snow' || s.lf === 'rain') {
+    if (ly === 0) {
+      if (s.lf === 'snow') for (const [fx, fy, k] of [[0.1, 0.25, 1.2], [0.9, 0.35, 1.1], [0.14, 0.72, 1], [0.88, 0.78, 1.15]]) {
+        const x = fx * W, y = y0 + fy * L, w = 0.2 * W * k, h = 0.2 * L * k, cap = 1 - 0.75 * gr;
+        ctx.fillStyle = P.mt; ctx.beginPath(); ctx.moveTo(x - w / 2, y + h / 2); ctx.lineTo(x, y - h / 2); ctx.lineTo(x + w / 2, y + h / 2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(x - w / 2 * 0.55 * cap, y - h / 2 + h * 0.55 * cap); ctx.lineTo(x, y - h / 2); ctx.lineTo(x + w / 2 * 0.55 * cap, y - h / 2 + h * 0.55 * cap); ctx.closePath(); ctx.fill();
+        if (gr > 0.1) { ctx.strokeStyle = P.water2; ctx.lineWidth = 3; ctx.globalAlpha = Math.min(1, gr * 1.5); const tx = cxAt(s.y0 + fy * L) * W + (fx < 0.5 ? -1 : 1) * wAt(s.y0 + fy * L) * W / 2; ctx.beginPath(); ctx.moveTo(x, y + h * 0.1); ctx.quadraticCurveTo((x + tx) / 2, y + h * 0.5, tx, y + h * 0.35); ctx.stroke(); ctx.globalAlpha = 1; }
+      }
+    } else {
+      // ふえた水（雪どけ・大雨）
+      const more = gr;
+      if (more > 0) bank((cx, w, y) => { ctx.fillStyle = 'rgba(160,215,255,' + (0.5 * more) + ')'; ctx.fillRect(cx - w - 5 * more, y, 2 * w + 10 * more, 7); });
+      if (more > 0 && !reducedK()) { ctx.strokeStyle = P.foam; ctx.lineWidth = 2; for (let y = s.y0; y < s.y1; y += 18) { const cx = cxAt(y) * W, w = wAt(y) * W, ph = ((y + C.t * 520) % 36) / 36; ctx.globalAlpha = more; ctx.beginPath(); ctx.moveTo(cx - w * 0.3, y - cam + ph * 18); ctx.lineTo(cx - w * 0.1, y - cam + ph * 18 + 6); ctx.moveTo(cx + w * 0.15, y - cam + ph * 18); ctx.lineTo(cx + w * 0.32, y - cam + ph * 18 + 6); ctx.stroke(); } ctx.globalAlpha = 1; }
+      if (s.lf === 'rain') { for (const [fx, fy] of [[0.15, 0.1], [0.5, 0.05], [0.85, 0.12]]) cloudK(fx * W, y0 + fy * L, 1.1); rainK(y0, y1, 0.4 + 0.6 * (1 - Math.abs(gr - 0.5))); }
+      lab(s.lf === 'snow' ? '春の雪どけ水' : '梅雨・台風の雨', c - side * 0.28 * W, y0 + 0.55 * L);
+    }
+    ctx.restore(); return;
+  }
+  if (s.lf === 'teibo') {
+    // 家は岸の近く。大雨で水があふれかける→堤防がのびる→水が川の中にもどる
+    const F = gr < 0.25 ? gr / 0.25 : 1 - clamp((gr - 0.25) / 0.45, 0, 1);
+    if (ly === 0) {
+      for (const k of [0.2, 0.5, 0.8]) for (const sd of [-1, 1]) { const y = s.y0 + k * (s.y1 - s.y0); houseK(P, cxAt(y) * W + sd * (wAt(y) * W / 2 + 0.11 * W), y - cam, 1, false); }
+      bank((cx, w, y) => { const lw = 13 * A; if (lw <= 0) return; ctx.fillStyle = darkK() ? '#5c7a40' : '#86c25f'; ctx.fillRect(cx - w - lw, y, lw, 7); ctx.fillRect(cx + w, y, lw, 7); ctx.fillStyle = darkK() ? '#3e5a2a' : '#5d9a3c'; ctx.fillRect(cx - w - lw, y, 3, 7); ctx.fillRect(cx + w + lw - 3, y, 3, 7); });
+    } else {
+      if (F > 0) bank((cx, w, y) => { const fw = 0.2 * W * F; ctx.fillStyle = floodK(0.55); ctx.fillRect(cx - w - fw, y, fw, 7); ctx.fillRect(cx + w, y, fw, 7); });
+      rainK(y0, y1, 0.8 * (1 - B));
+      lab('堤防', c + side * (hw + 0.2 * W), y0 + 0.4 * L);
+      if (gr >= 1) lab('あふれない！', c - side * (hw + 0.18 * W), y0 + 0.75 * L);
+    }
+    ctx.restore(); return;
+  }
+  if (s.lf === 'yusui') {
+    // 片がわに広い草地（遊水地）、反対がわの下流に町。あふれそうな水を遊水地に入れる
+    const fx0 = side > 0 ? c + hw + 8 : 6, fx1 = side > 0 ? W - 6 : c - hw - 8, fy0 = y0 + 0.12 * L, fy1 = y0 + 0.72 * L;
+    const F = gr < 0.25 ? gr / 0.25 : 1 - clamp((gr - 0.3) / 0.45, 0, 1);
+    if (ly === 0) {
+      ctx.fillStyle = darkK() ? '#557a3a' : '#b9e08f'; ctx.fillRect(fx0, fy0, fx1 - fx0, fy1 - fy0);
+      ctx.strokeStyle = darkK() ? '#8a7a55' : '#a8915c'; ctx.lineWidth = 4; ctx.strokeRect(fx0, fy0, fx1 - fx0, fy1 - fy0);
+      ctx.fillStyle = floodK(0.85); const fw = (fx1 - fx0) * A; if (side > 0) ctx.fillRect(fx0, fy0, fw, fy1 - fy0); else ctx.fillRect(fx1 - fw, fy0, fw, fy1 - fy0);
+      for (const k of [0.78, 0.92]) for (const sd of [-1, 1]) { const y = s.y0 + k * (s.y1 - s.y0); houseK(P, cxAt(y) * W + sd * (wAt(y) * W / 2 + 0.12 * W), y - cam, 1, false); }
+      for (const k of [0.25, 0.5]) { const y = s.y0 + k * (s.y1 - s.y0); houseK(P, cxAt(y) * W - side * (wAt(y) * W / 2 + 0.13 * W), y - cam, 1, false); }
+    } else {
+      if (F > 0) for (let y = s.y0 + 0.75 * (s.y1 - s.y0); y < s.y1; y += 6) { const cx = cxAt(y) * W, w = wAt(y) * W / 2, fw = 0.22 * W * F; ctx.fillStyle = floodK(0.55); ctx.fillRect(cx - w - fw, y - cam, fw, 7); ctx.fillRect(cx + w, y - cam, fw, 7); }
+      rainK(y0, y1, 0.8 * (1 - B));
+      lab('遊水地', (fx0 + fx1) / 2, fy0 + 0.45 * (fy1 - fy0));
+      if (gr >= 1) lab('町が守られた！', c - side * (hw + 0.18 * W), y0 + 0.9 * L);
+    }
+    ctx.restore(); return;
+  }
+  if (s.lf === 'wajuu') {
+    // 片がわの低い土地。堤防の輪で村と田畑をかこむ。輪の外は水につかるが、輪の中は守られる
+    const ex = ox, ey = y0 + 0.5 * L, rx = Math.min(0.19 * W, Math.abs(W / 2 - c) + 0.2 * W), ry = 0.32 * L;
+    if (ly === 0) {
+      ctx.fillStyle = darkK() ? '#5f8a3f' : '#a6d97a'; ctx.beginPath(); ctx.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+      houseK(P, ex - rx * 0.35, ey - ry * 0.2, 1, false); houseK(P, ex + rx * 0.3, ey + ry * 0.25, 1, false);
+    } else {
+      const F = clamp(gr * 1.6, 0, 1) * (1 - 0.5 * B);
+      if (F > 0) {
+        ctx.save(); ctx.beginPath(); ctx.rect(side > 0 ? c + hw : 0, y0, side > 0 ? W - c - hw : c - hw, L); ctx.ellipse(ex, ey, rx + 6 * A, ry + 6 * A, 0, 0, Math.PI * 2, true); ctx.clip('evenodd');
+        ctx.fillStyle = floodK(0.5 * F); ctx.fillRect(0, y0, W, L); ctx.restore();
+      }
+      if (A > 0) { ctx.strokeStyle = darkK() ? '#8a7a55' : '#8a6a3a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(ex, ey, rx + 3, ry + 3, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * A); ctx.stroke(); }
+      rainK(y0, y1, 0.6 * (1 - B));
+      lab('輪中', ex, ey - ry - 6);
+    }
+    ctx.restore(); return;
+  }
+  if (s.lf === 'midori') {
+    // 両がわの山に木がふえていく→雨がふっても、山から少しずつ水がしみ出す
+    const mts = [[0.12, 0.3, -1], [0.1, 0.75, -1], [0.88, 0.35, 1], [0.9, 0.78, 1]];
+    if (ly === 0) {
+      for (const [fx, fy] of mts) { const x = fx * W, y = y0 + fy * L, w = 0.26 * W, h = 0.28 * L; ctx.fillStyle = darkK() ? '#5a4a36' : '#b89a6a'; ctx.beginPath(); ctx.moveTo(x - w / 2, y + h / 2); ctx.lineTo(x, y - h / 2); ctx.lineTo(x + w / 2, y + h / 2); ctx.closePath(); ctx.fill();
+        for (let i = 0; i < 7; i++) { if (i / 7 >= A) break; const tx = x + (((i * 0.37) % 1) - 0.5) * w * 0.6, ty = y + (((i * 0.61) % 1) - 0.25) * h * 0.6; ctx.fillStyle = P.tree; ctx.beginPath(); ctx.arc(tx, ty, 6, 0, Math.PI * 2); ctx.fill(); } }
+    } else {
+      rainK(y0, y1, 0.7);
+      if (B > 0) { ctx.fillStyle = P.water2; for (const [fx, fy, sd] of mts) { const x = fx * W, y = y0 + fy * L, tx = cxAt(s.y0 + fy * L) * W + sd * wAt(s.y0 + fy * L) * W / 2; for (let k = 0; k < 4; k++) { const t = ((k / 4 + (reducedK() ? 0 : C.t * 0.25)) % 1) * B; ctx.beginPath(); ctx.arc(x + (tx - x) * t, y + 0.1 * L * t, 2.6, 0, Math.PI * 2); ctx.fill(); } } }
+      lab('緑のダム', c + side * 0.3 * W, y0 + 0.55 * L);
+    }
+    ctx.restore(); return;
+  }
+  if (s.lf === 'dam') {
+    // 川をせきとめるダム→水がたまる→落ちる水で発電→町に明かり
+    const wy = y0 + 0.42 * L, cw = cxAt(s.y0 + 0.42 * L) * W, ww = wAt(s.y0 + 0.42 * L) * W / 2 + 0.1 * W;
+    if (ly === 0) {
+      const px = cw + side * (ww + 0.12 * W), py = wy + 0.22 * L;
+      ctx.fillStyle = darkK() ? '#5a6270' : '#b8c0cc'; ctx.fillRect(px - 16, py - 11, 32, 22); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(px + 2, py - 8); ctx.lineTo(px - 5, py + 1); ctx.lineTo(px, py + 1); ctx.lineTo(px - 3, py + 9); ctx.lineTo(px + 5, py - 1); ctx.lineTo(px, py - 1); ctx.closePath(); ctx.fill();
+      for (const k of [0.75, 0.9]) for (const sd of [-1, 1]) { const y = s.y0 + k * (s.y1 - s.y0); houseK(P, cxAt(y) * W + sd * (wAt(y) * W / 2 + 0.12 * W), y - cam, 1, B >= 0.5); }
+      if (B > 0) { ctx.strokeStyle = darkK() ? '#d0c060' : '#8a7a20'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(px, py + 11); ctx.lineTo(px, y0 + 0.82 * L); ctx.stroke(); ctx.setLineDash([]); }
+    } else {
+      if (A > 0) { ctx.fillStyle = P.water; ctx.beginPath(); ctx.ellipse(cw, wy - 0.2 * L * A, (ww + 0.06 * W) * (0.6 + 0.4 * A), 0.2 * L * A, 0, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = darkK() ? '#7c8492' : '#d5dbe3'; ctx.fillRect(cw - ww, wy - 7, 2 * ww, 14); ctx.fillStyle = darkK() ? '#5a6270' : '#a9b2bf'; ctx.fillRect(cw - ww, wy + 5, 2 * ww, 3);
+      ctx.fillStyle = 'rgba(200,235,255,.9)'; ctx.fillRect(cw - 9, wy - 7, 18, 14);   // 水が落ちる所
+      lab('水力発電', cw + side * (ww + 0.12 * W), wy + 0.22 * L - 14);
+    }
+    ctx.restore(); return;
+  }
+  if (s.lf === 'yosui') {
+    // 川から用水路をのばして、水の少ない田畑へ。水がとどくと、田畑が緑に
+    const fx = side > 0 ? W - 0.24 * W : 0.24 * W, cy0 = y0 + 0.2 * L, cells = [[-1, 0.42], [1, 0.42], [-1, 0.68], [1, 0.68]];
+    const sx = cxAt(s.y0 + 0.2 * L) * W + side * wAt(s.y0 + 0.2 * L) * W / 2, pts = [[sx, cy0], [fx, cy0], [fx, y0 + 0.82 * L]];
+    if (ly === 0) {
+      for (const [dx, fy] of cells) { const x = fx + dx * 0.1 * W, y = y0 + fy * L; ctx.fillStyle = B > (fy - 0.4) * 2 ? P.field : (darkK() ? '#7a6a48' : '#d8c08a'); ctx.fillRect(x - 0.08 * W, y - 0.1 * L, 0.16 * W, 0.2 * L); if (!(B > (fy - 0.4) * 2)) { ctx.strokeStyle = darkK() ? '#5a4a30' : '#b09060'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - 0.05 * W, y - 0.05 * L); ctx.lineTo(x, y); ctx.lineTo(x + 0.04 * W, y - 0.06 * L); ctx.stroke(); } }
+      if (f.yv === 'kagawa') for (const fy of [0.3, 0.9]) { ctx.fillStyle = P.water; ctx.beginPath(); ctx.ellipse(fx + 0.15 * W * side * -1, y0 + fy * L, 10, 6, 0, 0, Math.PI * 2); ctx.fill(); }
+      ctx.strokeStyle = darkK() ? '#5a5040' : '#c8b080'; ctx.lineWidth = 7; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+      if (A > 0) { const tot = Math.abs(fx - sx) + 0.62 * L; let left = tot * A; ctx.strokeStyle = P.water; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sx, cy0); const d1 = Math.min(left, Math.abs(fx - sx)); ctx.lineTo(sx + Math.sign(fx - sx) * d1, cy0); left -= d1; if (left > 0) ctx.lineTo(fx, cy0 + left); ctx.stroke(); }
+    } else lab(f.plate || '用水', fx, cy0 - 6);
+    ctx.restore(); return;
+  }
+  ctx.restore();
+};
+// 段階8：月ごとの水の量のグラフ（棒）。cl：手がかり（山の月が光る）、calc：いちばん多い月と少ない月の数を出す
+const drawGraph = (x, y, w, h, id, o) => {
+  const S = SEASON[id]; if (!S) return;
+  const sh = szShape(id), dk = darkK(), pk = o.cl ? szPeak(id) : [], cal = o.calc && S.m ? szCalc(id) : null;
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; rrect(x + 2, y + 3, w, h, 12); ctx.fill();
+  ctx.fillStyle = dk ? 'rgba(24,34,58,.97)' : 'rgba(255,253,247,.97)'; rrect(x, y, w, h, 12); ctx.fill();
+  const tH = h >= 118 ? 20 : 0;
+  ctx.textBaseline = 'top'; ctx.font = '700 14px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';
+  if (tH) { ctx.fillStyle = dk ? '#cfe0f5' : '#3a4660'; ctx.textAlign = 'left'; ctx.fillText(cal ? (w >= 300 ? '1秒に流れる水の量（m³）・10年の平均' : '1秒に流れる水（m³）') : (w >= 240 ? '月ごとの水の量（10年の平均）' : '月ごとの水の量'), x + 10, y + 6, w - 20); }   // せまいときは短く   // 観測所の名前は、川を当てるまで出さない（答えの手がかりになるので）
+  const top = y + 8 + tH + (cal ? 18 : 0), bot = y + h - 22, bw = (w - 20) / 12;
+  ctx.strokeStyle = dk ? 'rgba(200,220,255,.35)' : 'rgba(40,60,100,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 10, bot + 0.5); ctx.lineTo(x + w - 10, bot + 0.5); ctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const bh = Math.max(2, (bot - top) * sh[i]), bx = x + 10 + i * bw, hot = pk.includes(i);
+    if (hot && !reducedK()) { ctx.fillStyle = 'rgba(255,170,40,' + (0.25 + 0.2 * Math.sin(C.t * 6)) + ')'; ctx.fillRect(bx, bot - bh - 4, bw, bh + 4); }
+    ctx.fillStyle = hot ? '#ff9a1f' : (dk ? '#5fa8ee' : '#3d8fe0'); ctx.fillRect(bx + bw * 0.17, bot - bh, bw * 0.66, bh);
+    ctx.fillStyle = hot ? (dk ? '#ffd08a' : '#b85c00') : (dk ? '#cfe0f5' : '#3a4660'); ctx.textAlign = 'center'; if (bw >= 17 || i % 3 === 0 || hot || (cal && (i === cal.iMx || i === cal.iMn))) ctx.fillText(String(i + 1), bx + bw / 2, bot + 4);   // せまいときは1・4・7・10月と、光る月・計算の月だけ
+  }
+  if (cal) for (const i of [cal.iMx, cal.iMn]) { const bh = Math.max(2, (bot - top) * sh[i]), bx = x + 10 + i * bw + bw / 2; ctx.fillStyle = dk ? '#ffe9a0' : '#7a3b00'; ctx.textAlign = 'center'; ctx.fillText(String(Math.round(S.m[i])), clamp(bx, x + 24, x + w - 24), bot - bh - 17); }
   ctx.restore();
 };
 // 図鑑の地形の絵（64×64）
@@ -33297,7 +33646,7 @@ const draw = () => {
     ctx.restore();
     if (gr >= 1) drawPlate(P, '扇状地', cx + (cx > W / 2 ? -0.3 : 0.3) * W, y0 + r0 * 0.55);
   }
-  for (const s of C.L.segs) if (s.lf && s.lf !== 'fan' && s.y1 > top - 40 && s.y0 < bot + 40) drawLf(P, s, cam);
+  for (const s of C.L.segs) if (s.lf && s.lf !== 'fan' && s.y1 > top - 40 && s.y0 < bot + 40) { if (SCN[s.lf]) drawScene(P, s, cam, 0); else drawLf(P, s, cam); }
   for (const d of C.deco) { if (d.y < top - 40 || d.y > bot + 40) continue; if (d.ls && lfGr(d.ls.g) < 0.15 + 0.8 * d.v) continue; drawDeco(P, d, d.y - cam); }
   // 海
   const seaS = C.L.seaY - cam;
@@ -33395,6 +33744,7 @@ const draw = () => {
     ctx.restore();
     if (s.dg && gr >= 1) drawPlate(P, '三角州', 0.5 * W + (cxAt(s.y0) > 0.5 ? -0.3 : 0.3) * W, s.y0 - cam + 4);
   }
+  for (const s of C.L.segs) if (SCN[s.lf] && s.y1 > top - 40 && s.y0 < bot + 40) drawScene(P, s, cam, 1);
   for (const s of C.L.segs) if ((s.lf === 'vgorge' || s.lf === 'terrace') && s.y1 > top && s.y0 < bot) drawLfCut(P, s, cam);
   // 札
   for (const p of C.plates) { if (p.y < top || p.y > bot + 30) continue; drawPlate(P, p.text, p.side ? 0.82 * W : 0.18 * W, p.y - cam); }
@@ -33423,11 +33773,20 @@ const draw = () => {
   C.mapBot = 0; C.mapL = 0;
   if (sideNow) {
     const mx = Math.round(0.38 * W), mw = W - 6 - mx, mh = Math.max(56, signTop(g) - cam - 6 - top0);
+    if (f.gr) drawGraph(mx, top0, mw, mh, f.gr.r, { cl: !!g.cl, calc: !!f.gr.calc });   // 段階8のグラフも、低い画面では右に
+    else {
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(mx, top0 + 3, mw, mh); ctx.restore();
     drawMap(ctx, mx, top0, mw, mh, { r: f.map.r, wide: true });
     ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'right'; ctx.fillText('位置は概略', W - 10, top0 + mh - 6); ctx.restore();
+    }
     C.mapBot = top0 + mh; C.mapL = mx;
     drawBoat(C.boat.x, C.boat.y - cam);
+  } else if (f && f.gr && g && g.res < 0 && C.boat.y > g.yP - 1.1 * U) {
+    const memo = !!(memoK && memoK.isOpen()), mh = memo && sideRaw(g) ? Math.max(76, Math.min(Math.min(0.42 * H, 0.62 * W) - (top0 - 6), 0.45 * H))   // 低い画面でメモを開いたとき（舟はメモの下）
+      : Math.max(60, Math.min(Math.min(0.42 * H, 0.62 * W) - (top0 - 6), C.boat.y - cam - 46 - top0));   // 舟（ねこの頭）にかからない高さまで
+    C.mapBot = top0 + mh;
+    drawGraph(6, top0, W - 12, mh, f.gr.r, { cl: !!g.cl, calc: !!f.gr.calc });
+    if (memo) { const mw = $k('kawaMemoW'), t = Math.max(6, Math.round(C.mapBot) + 6) + 'px'; if (mw.style.top !== t) mw.style.top = t; }   // メモはグラフのすぐ下から
   } else if (f && f.k === 'who' && g && g.res < 0 && C.boat.y > g.yP - 1.1 * U) {
     const mh = Math.max(70, Math.min(Math.min(0.42 * H, 0.75 * W) - (top0 - 6), C.boat.y - cam - 46 - top0));   // 舟（ねこの頭）にかからない高さまで
     C.mapBot = top0 + mh;
@@ -33476,6 +33835,7 @@ const memLine = c => {
     for (const f of fs) if (f.k !== 'pref' && f.k !== 'who') parts.push(f.opts[f.ans]);
     return '<b>' + escK(R.n) + '</b>（' + escK(R.y) + '）：' + escK(parts.join('・') || R.fact);
   }
+  if (c.kind === 'season') { const R = RIV[c.id], T = SZ_T[SEASON[c.id].t]; return '<b>' + escK(R.n) + '</b>（' + escK(R.y) + '）：' + escK(T.zt); }
   if (c.kind === 'lake') { const L = LAK[c.id]; return '<b>' + escK(L.n) + '</b>（' + escK(L.y) + '）：' + escK(fs.map(f => f.opts[f.ans]).join('・')); }
   return fs.map(f => escK(f.q) + '→<b>' + escK(f.opts[f.ans]) + '</b>').join('<br>');
 };
@@ -33527,11 +33887,13 @@ const showMenu = () => {
       return '<button type="button" class="kawaSt' + (lock ? ' kawaLock' : '') + (s.no === go && !running ? ' kawaStGo' : '') + '" data-stage="' + s.no + '"' + (lock ? ' disabled' : '') + '><i>' + s.no + '</i><span><b>' + escK(s.name) + (s.nw && !lock && !b ? '<span class="kawaNw">新しい</span>' : '') + '</b>' + (lock ? (s.no === SV.open + 1 ? '<small>前の段階をクリアするとひらくよ</small>' : '') : '<small>' + escK(s.sub) + '</small>') + '</span>' + (b ? '<em>' + '★'.repeat(b.s) + '</em>' : '') + '</button>';
     }).join('') +
     '<div class="kawaRow"><button class="kawaB kawaG" data-act="zukan">図鑑</button><button class="kawaB kawaG" data-act="how">あそびかた</button></div>';
+  const gb = sh.querySelector('.kawaStGo');   // 段階がふえて下にかくれても、つぎの段階が見えるように
+  if (gb) requestAnimationFrame(() => { const r = gb.getBoundingClientRect(), R = sh.getBoundingClientRect(); if (r.bottom > R.bottom - 8) sh.scrollTop += r.bottom - R.bottom + 16; });
 };
 const showHow = () => {
   const sh = $k('kawaSh'); sh.hidden = false; menuOpenK = true;
   sh.scrollTop = 0;
-  sh.innerHTML = '<h3>あそびかた</h3><ol class="kawaHow"><li>ねこの舟で、山から海まで川を下るよ。指で舟を左右に動かして、さかなをとろう。</li><li>上流・中流・下流・河口で、すむさかながちがうよ。とったさかなで、川のどこにいるかが分かるよ。新しい種類は、さかな図鑑にのるよ。</li><li>★のついた名物が流れてきたら、とろう。その川や湖の名物は、分かれ道の手がかりになるよ。</li><li>分かれ道では、上の問いの答えの立て札をタップ。その流れが光って、舟が入口で待つよ。</li><li>もう一度タップするか「この流れへ！」で進むよ。ほかの札をタップすれば、えらび直せるよ。</li><li>ちがう流れに入ると、流された先を地図で見て、すぐもどるよ。光っている流れが答え。</li><li>こまったら「ヒント」。押すたびに、少しずつ助けるよ。</li><li>海まで下れば、つぎの段階がひらくよ。まちがい0回・ヒントなしで★3。</li><li>正しく答えたことは、図鑑にのるよ。</li><li>段階6は、入試によく出る新しい川。一度下った新しい川は、段階1〜3にもまざるよ。</li><li>段階7は、この先にできる地形を予想して流れをえらぶよ。当たると、目の前に地形ができて図鑑にのるよ。</li></ol>' +
+  sh.innerHTML = '<h3>あそびかた</h3><ol class="kawaHow"><li>ねこの舟で、山から海まで川を下るよ。指で舟を左右に動かして、さかなをとろう。</li><li>上流・中流・下流・河口で、すむさかながちがうよ。とったさかなで、川のどこにいるかが分かるよ。新しい種類は、さかな図鑑にのるよ。</li><li>★のついた名物が流れてきたら、とろう。その川や湖の名物は、分かれ道の手がかりになるよ。</li><li>分かれ道では、上の問いの答えの立て札をタップ。その流れが光って、舟が入口で待つよ。</li><li>もう一度タップするか「この流れへ！」で進むよ。ほかの札をタップすれば、えらび直せるよ。</li><li>ちがう流れに入ると、流された先を地図で見て、すぐもどるよ。光っている流れが答え。</li><li>こまったら「ヒント」。押すたびに、少しずつ助けるよ。</li><li>海まで下れば、つぎの段階がひらくよ。まちがい0回・ヒントなしで★3。</li><li>正しく答えたことは、図鑑にのるよ。</li><li>段階6は、入試によく出る新しい川。一度下った新しい川は、段階1〜3にもまざるよ。</li><li>段階7は、この先にできる地形を予想して流れをえらぶよ。当たると、目の前に地形ができて図鑑にのるよ。</li><li>段階8は、月ごとの水の量のグラフを見て、水がふえるわけと川を当てるよ。数を使う問いでは「メモ」に書いて計算できるよ。</li><li>段階9は、大雨から町を守るくふうや、川の水を使うくふうを予想するよ。当たると、目の前で場面が変わるよ。</li><li>段階8・9では、まちがえたときやヒントの3回目は、答えではなく手がかりが出るよ。</li></ol>' +
     '<p class="kawaNote">地図の海岸線は、Natural Earth（パブリックドメイン）をもとにした概略図。川の道すじと湖の位置も概略です。</p>' +
     '<div class="kawaRow"><button class="kawaB" data-act="menu">もどる</button></div>';
 };
@@ -33548,6 +33910,7 @@ const showZukan = () => {
     if (R.farm) rows.push('くらし：' + (has('f') ? q(R.farm.pl + '＝' + R.farm.a) : no));
     if (R.city) rows.push('河口：' + (has('c') ? q(R.city) : no));
     if (R.sea) rows.push('海：' + (has('s') ? q(R.sea) : no));
+    if (SEASON[id]) rows.push('水：' + (has('w') ? q(SZ_T[SEASON[id].t].zt + '。' + SEASON[id].at + 'で見た形') : no));
     const any = (SV.zk['r:' + id] || []).length > 0; if (any) nr++;
     return '<div class="kawaZc' + (any ? '' : ' kawaNo2') + '"><canvas data-zr="' + id + '"></canvas><div><b>' + escK(R.n) + '<small>' + escK(R.y) + '</small>' + (R.nw ? '<span class="kawaNw">新しい川</span>' : '') + '</b><p>' + rows.join('<br>') + '</p></div></div>';
   }).join('');
@@ -33571,17 +33934,24 @@ const showZukan = () => {
     if (id === 'fan' || id === 'delta') rows.push('使われ方：' + (has('u') ? q(id === 'fan' ? '果樹園' : '水田や市街地') : no));
     return '<div class="kawaZc kawaZg' + (any ? '' : ' kawaNo2') + '"><canvas data-zg="' + id + '"></canvas><div><b>' + (any ? escK(G.n) + '<small>' + escK(G.y) + '</small>' : '？') + '</b><p>' + rows.join('<br>') + (any ? '<br>' + escK(G.s) : '') + '</p></div></div>';
   }).join('');
+  const kk = Object.keys(KR); let nk = 0;
+  const kc = kk.map(id => {
+    const K = KR[id], any = (SV.zk['k:' + id] || []).length > 0; if (any) nk++;
+    const yv = id === 'yosui' ? [zkHas('k', id, 'k') ? '香川用水' : '', zkHas('k', id, 'a') ? '愛知用水' : ''].filter(Boolean) : [];
+    return '<div class="kawaZc kawaZg' + (any ? '' : ' kawaNo2') + '">' + (any ? '<img alt="" src="' + svgUrl(svgKr(id)) + '">' : '<i class="kawaZq" aria-hidden="true">？</i>') + '<div><b>' + (any ? escK(K.n) + '<small>' + escK(K.y) + '</small>' : '？') + '</b><p>' + (any ? escK(K.s) + (yv.length ? '<br>' + escK(yv.join('・')) : '') : 'まだ見ていないよ。') + '</p></div></div>';
+  }).join('');
   const mk = Object.keys(MEIBUTSU), nm = mk.filter(k => SV.mb[k]).length;
   const mc = mk.map(k => {
     const M = MEIBUTSU[k], got = !!SV.mb[k];
     return '<div class="kawaZc kawaZm' + (got ? '' : ' kawaNo2') + '"><i aria-hidden="true">★</i><div><b>' + (got ? escK(M.n) : '？') + '<small>' + escK(M.at) + '</small></b><p>' + (got ? escK(M.s) : 'まだとっていないよ。') + '</p></div></div>';
   }).join('');
   sh.scrollTop = 0;
-  sh.innerHTML = '<h3>図鑑</h3><p class="kawaSub">分かれ道で正しく答えると、ここにのるよ。川' + nr + '／' + RKEYS.length + '・湖' + nl + '／' + LKEYS.length + '・さかな' + nf + '／' + fk.length + '・名物' + nm + '／' + mk.length + '・地形' + ng + '／' + gk.length + '</p>' +
+  sh.innerHTML = '<h3>図鑑</h3><p class="kawaSub">分かれ道で正しく答えると、ここにのるよ。川' + nr + '／' + RKEYS.length + '・湖' + nl + '／' + LKEYS.length + '・さかな' + nf + '／' + fk.length + '・名物' + nm + '／' + mk.length + '・地形' + ng + '／' + gk.length + '・くらし' + nk + '／' + kk.length + '</p>' +
     '<p class="kawaZh">川</p><div class="kawaZk">' + rc + '</div><p class="kawaZh">湖</p><div class="kawaZk">' + lc + '</div>' +
     '<p class="kawaZh">さかな</p><p class="kawaZn">川の場所ごとに、よく見られるさかなの例だよ。</p><div class="kawaZk">' + fc + '</div>' +
     '<p class="kawaZh">名物</p><div class="kawaZk">' + mc + '</div>' +
-    '<p class="kawaZh">地形</p><p class="kawaZn">段階7で、地形ができる所を当てると、ここにのるよ。</p><div class="kawaZk">' + gc + '</div>' +
+    '<p class="kawaZh">地形</p><p class="kawaZn">段階7で、この先にできる地形を当てると、ここにのるよ。</p><div class="kawaZk">' + gc + '</div>' +
+    '<p class="kawaZh">川とくらし</p><p class="kawaZn">段階9で、この先に何をつくるかを当てると、ここにのるよ。</p><div class="kawaZk">' + kc + '</div>' +
     '<p class="kawaNote">地図は概略です（海岸線：Natural Earth）。</p><div class="kawaRow"><button class="kawaB" data-act="menu">もどる</button></div>';
   requestAnimationFrame(() => {
     for (const c of sh.querySelectorAll('canvas[data-zf]')) {
@@ -33650,8 +34020,74 @@ const clearedK = () => {
   return STAGES.map(st => String(st.no)).filter(k => { const b = best[k]; return !!b && Number.isInteger(b.s) && b.s >= 1 && b.s <= 3; });
 };
 (window.NekoPlay = window.NekoPlay || []).push({ id: 'kawa', title: 'ねこの川くだり', sub: '日本の川と湖', icon: '🛶', open: () => openK(), cleared: clearedK });
+/* ---------- 図鑑バッジ（NekoBag.addGame）：自分で手に入れた図鑑の項目を、絵（正方形のSVG）と裏の一言つきで渡す ----------
+   id は図鑑の記録のキーのまま（f:さかな・g:地形・r:川・k:川とくらし）。あとで変えない。記録（tangocho-kawa-v1）を毎回読む（ゲームを開いていなくても呼ばれる）
+   バッグは丸く切り抜くので、大事な所はまん中の円に入れる（共有メモの図鑑バッジ_約束.md） */
+const svgUrl = t => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t);
+const SV0 = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">', SV1 = '</svg>';
+const svgFish = k => {
+  const F = SAKANA[k], c0 = F.c[0], c1 = F.c[1];
+  let p = '<ellipse cx="0" cy="0" rx="10" ry="5.5" fill="' + c0 + '"/><path d="M8 0L15 -5.5L15 5.5Z" fill="' + c0 + '"/>';
+  if (F.p === 'dot') for (const [x, y] of [[-2, -2], [2, -1.5], [5, -2.5], [0, 1.5], [4, 1]]) p += '<circle cx="' + x + '" cy="' + y + '" r="1.1" fill="' + c1 + '"/>';
+  else if (F.p === 'bar') for (const x of [-1, 2.5, 6]) p += '<ellipse cx="' + x + '" cy="0" rx="1.2" ry="3.4" fill="' + c1 + '"/>';
+  else p += '<ellipse cx="0" cy="2" rx="7" ry="2" fill="' + c1 + '"/>';
+  if (F.p === 'whisker') p += '<path d="M-9 1L-14 4M-9 0L-14 -2" stroke="' + c1 + '" stroke-width="1" fill="none"/>';
+  p += '<circle cx="-5" cy="-1" r="1.4" fill="#1d1208"/>';
+  return SV0 + '<rect width="64" height="64" rx="12" fill="#dff1ff"/><path d="M0 46Q16 42 32 46T64 46V64H0Z" fill="#bfe3ff"/><g transform="translate(37 32) scale(-2 2)">' + p + '</g>' + SV1;
+};
+const svgLf = id => {
+  const sky = '#e6f2ff', grn = '#b8e39b', brn = '#c9a774', wat = '#4aa3ea', snd = '#f0e0a8';
+  const bg = id === 'vgorge' || id === 'terrace' ? sky : grn;
+  let p = '<rect width="64" height="64" rx="12" fill="' + bg + '"/>';
+  if (id === 'vgorge') p += '<path d="M0 14L30 54L34 54L64 14V64H0Z" fill="' + brn + '"/><rect x="28" y="50" width="8" height="5" fill="' + wat + '"/>';
+  else if (id === 'terrace') p += '<path d="M0 14L10 14L10 26L20 26L20 38L28 38L28 52L36 52L36 38L44 38L44 26L54 26L54 14L64 14V64H0Z" fill="' + brn + '"/><rect x="29" y="48" width="6" height="4" fill="' + wat + '"/>';
+  else if (id === 'fan') p += '<path d="M0 20L16 4L32 18L48 2L64 20V0H0Z" fill="#5c9a4c"/><path d="M32 18L64 50A42 42 0 0 1 0 50Z" fill="' + snd + '"/><path d="M32 18L18 52M32 18L28 56M32 18L38 56M32 18L46 52" stroke="' + wat + '" stroke-width="2.5" fill="none"/>';
+  else if (id === 'oxbow') p += '<path d="M20 0V64" stroke="' + wat + '" stroke-width="6"/><path d="M34 21A14 14 0 1 1 34 43" stroke="' + wat + '" stroke-width="6" fill="none"/>';
+  else if (id === 'delta') p += '<rect y="44" width="64" height="20" fill="' + wat + '"/><path d="M32 18L12 50H52Z" fill="' + snd + '"/><path d="M32 6V20L20 50M32 20V50M32 20L44 50" stroke="' + wat + '" stroke-width="3" fill="none"/>';
+  return SV0 + p + SV1;
+};
+const svgHouse = (x, y) => '<rect x="' + (x - 6) + '" y="' + (y - 3) + '" width="12" height="8" fill="#f2e3c6"/><path d="M' + (x - 8) + ' ' + (y - 3) + 'L' + x + ' ' + (y - 9) + 'L' + (x + 8) + ' ' + (y - 3) + 'Z" fill="#d0584a"/>';
+const svgKr = id => {
+  const wat = '#4aa3ea', fl = 'rgba(80,150,230,.55)';
+  let p = '<rect width="64" height="64" rx="12" fill="#cfe9b4"/>';
+  if (id === 'teibo') p += '<rect x="24" width="16" height="64" fill="' + wat + '"/><rect x="17" width="7" height="64" fill="#86c25f"/><rect x="40" width="7" height="64" fill="#86c25f"/>' + svgHouse(10, 28) + svgHouse(54, 38);
+  else if (id === 'yusui') p += '<rect x="4" width="14" height="64" fill="' + wat + '"/><rect x="24" y="10" width="34" height="30" fill="#b9e08f" stroke="#a8915c" stroke-width="3"/><rect x="24" y="10" width="22" height="30" fill="' + fl + '"/><path d="M18 25H24" stroke="' + wat + '" stroke-width="4"/>' + svgHouse(32, 51) + svgHouse(47, 51);
+  else if (id === 'wajuu') p += '<rect width="64" height="64" rx="12" fill="' + fl + '"/><ellipse cx="32" cy="32" rx="22" ry="18" fill="#a6d97a" stroke="#8a6a3a" stroke-width="5"/>' + svgHouse(26, 30) + svgHouse(40, 38);
+  else if (id === 'midori') p += '<path d="M2 52L24 14L46 52Z" fill="#b89a6a"/><path d="M22 54L44 20L64 54Z" fill="#a88a5a"/><circle cx="20" cy="34" r="5" fill="#3f8a3a"/><circle cx="28" cy="42" r="5" fill="#3f8a3a"/><circle cx="40" cy="36" r="5" fill="#3f8a3a"/><circle cx="48" cy="44" r="5" fill="#3f8a3a"/><circle cx="32" cy="58" r="2.5" fill="' + wat + '"/><circle cx="40" cy="58" r="2.5" fill="' + wat + '"/>';
+  else if (id === 'dam') p += '<ellipse cx="32" cy="16" rx="26" ry="13" fill="' + wat + '"/><rect x="6" y="28" width="52" height="9" fill="#d5dbe3"/><rect x="27" y="28" width="10" height="9" fill="#cdeeff"/><rect x="28" y="37" width="8" height="27" fill="' + wat + '"/><path d="M49 38L43 48H48L45 56L53 45H48Z" fill="#ffd23f"/>';
+  else if (id === 'yosui') p += '<rect x="6" width="10" height="64" fill="' + wat + '"/><path d="M16 18H40V52" stroke="' + wat + '" stroke-width="5" fill="none"/><rect x="21" y="24" width="15" height="11" fill="#9fd36f"/><rect x="44" y="24" width="12" height="11" fill="#9fd36f"/><rect x="21" y="39" width="15" height="11" fill="#9fd36f"/><rect x="44" y="39" width="12" height="11" fill="#9fd36f"/>';
+  return SV0 + p + SV1;
+};
+const svgRiver = id => {
+  const w = RIV[id].w, xs = w.map(q => q[0] * 0.81), ys = w.map(q => -q[1]);
+  const x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+  const k = 36 / Math.max(x1 - x0, y1 - y0, 0.01), ox = 32 - (x0 + x1) / 2 * k, oy = 32 - (y0 + y1) / 2 * k;
+  const pt = i => (xs[i] * k + ox).toFixed(1) + ' ' + (ys[i] * k + oy).toFixed(1);
+  let d = 'M' + pt(0); for (let i = 1; i < w.length; i++) d += 'L' + pt(i);
+  const e = pt(w.length - 1).split(' '), s = pt(0).split(' ');
+  return SV0 + '<rect width="64" height="64" rx="12" fill="#cfe9b4"/><path d="' + d + '" stroke="#3d8fe0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+    '<path d="M' + s[0] + ' ' + (s[1] - 8) + 'L' + (s[0] - 6) + ' ' + (+s[1] + 2) + 'H' + (+s[0] + 6) + 'Z" fill="#5c9a4c"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="4.5" fill="#1d5fa8"/>' + SV1;
+};
+const BAG_PIC = new Map();
+const bagPic = (k, f) => { if (!BAG_PIC.has(k)) BAG_PIC.set(k, f()); return BAG_PIC.get(k); };
+const backOf = (...a) => { for (const t of a) if (t && t.length <= 60) return t; return a[a.length - 1].slice(0, 60); };
+const bagGot = () => {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
+  if (!o || typeof o !== 'object') return [];
+  const zk = o.zk && typeof o.zk === 'object' ? o.zk : {}, sk = o.sk && typeof o.sk === 'object' ? o.sk : {};
+  const has = k => Array.isArray(zk[k]) && zk[k].length > 0, out = [];
+  for (const k of Object.keys(SAKANA)) if (Number.isInteger(sk[k]) && sk[k] > 0) { const F = SAKANA[k]; out.push({ id: 'f:' + k, name: F.n, kind: 'さかな', back: backOf(F.z + 'にすむさかな。' + F.t, F.t), pic: bagPic('f:' + k, () => svgFish(k)) }); }
+  for (const id of Object.keys(LF)) if (has('g:' + id)) { const G = LF[id]; out.push({ id: 'g:' + id, name: G.n, kind: '地形', back: backOf('できる所：' + G.z + '。' + G.s, G.s), pic: bagPic('g:' + id, () => svgLf(id)) }); }
+  for (const id of RKEYS) if (has('r:' + id)) { const R = RIV[id]; out.push({ id: 'r:' + id, name: R.n, kind: '川', back: backOf(R.n + '（' + R.y + '）。' + (R.city ? '河口は' + R.city + '。' : '') + (R.sea ? R.sea + 'にそそぐ。' : ''), R.n + '（' + R.y + '）。'), pic: bagPic('r:' + id, () => svgRiver(id)) }); }
+  for (const id of Object.keys(KR)) if (has('k:' + id)) { const K = KR[id]; out.push({ id: 'k:' + id, name: K.n, kind: '川とくらし', back: backOf(K.w), pic: bagPic('k:' + id, () => svgKr(id)) }); }
+  return out;
+};
+try { if (window.NekoBag && typeof window.NekoBag.addGame === 'function') window.NekoBag.addGame({ id: 'kawa', title: 'ねこの川くだり', got: bagGot }); } catch (e) {}
+
 if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
   window.__kawaOpen = openK;
+  window.__kawaBag = bagGot;
   window.__kawaState = () => {
     const g = C && curG(), f = C && curF();
     return { st: C ? C.state : (S ? 'sheet' : 'none'), sheet: !$k('kawaSh').hidden, no: S && S.no, ci: S && S.ci, nc: S && S.courses.length, fi: C && C.fi, nf: C && C.course.forks.length,
@@ -33660,7 +34096,9 @@ if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
       tut: SV && SV.tut, tutT: C && C.tutT, act: !$k('kawaAct').hidden, goTxt: $k('kawaGo').textContent, goDis: $k('kawaGo').disabled, hintHidden: $k('kawaHintB').hidden, tip: $k('kawaTip').hidden ? '' : $k('kawaTip').textContent,
       drag: C && C.drag && { x: C.drag.x, y: C.drag.y, moved: C.drag.moved }, forkY: g && g.yF - C.camY, poolY: g && g.yP - C.camY, waitY: g && waitY(g) - C.camY, commitY: g && g.yF + 0.06 * U + (waitY(g) - g.yP) - C.camY, mapBot: C && C.mapBot, mapL: C && C.mapL, side: !!(C && sideMap(g)), signY: g && signTop(g) - C.camY, W, H, U,
       sp: S && Object.assign({}, S.sp), newSp: S && S.newSp, mbGot: S && S.mbGot.slice(), mbAt: C && C.course.mb ? C.course.mb.at : null, mb: C && C.mb && { y: C.mb.y - C.camY, got: C.mb.got, live: mbLive(), full: C.mb.full }, toastOn: !!(C && C.toastOn), toastQ: C ? C.toastQ.length : 0,
-      fishes: C && C.fish.map(f => ({ sp: f.sp, zone: f.zone, y: f.y, got: f.got })), segZ: C && C.L.segs.map(s => s.t + (s.th ? ':' + s.th : '')), fiIdx: C && C.fi };
+      fishes: C && C.fish.map(f => ({ sp: f.sp, zone: f.zone, y: f.y, got: f.got })), segZ: C && C.L.segs.map(s => s.t + (s.th ? ':' + s.th : '')), fiIdx: C && C.fi,
+      cl: g ? !!g.cl : null, hc: f ? f.hc || null : null, mapBot: C ? C.mapBot : null, memoRow: !$k('kawaMemoRow').hidden, memoOpen: !!(memoK && memoK.isOpen()), memoOk: !!memoK,
+      scn: C ? C.L.segs.filter(s => SCN[s.lf]).map(s => ({ lf: s.lf, i: s.g.i, gr: s.g.okT == null ? 0 : scGr(s), y0: s.y0 - C.camY })) : [] };
   };
 }
 })();
