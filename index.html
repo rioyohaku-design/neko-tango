@@ -2543,6 +2543,171 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 @media (prefers-reduced-motion:reduce){.tanteiPaw,.tanteiStampGo,.tanteiCombo,.tanteiShake,.tanteiRing,.tanteiRev,.tanteiP,.tanteiRes,.tanteiTapK .tanteiRip,.tanteiTapK svg,.tanteiCkNo,.tanteiCkGo,.tanteiEcRev,.tanteiCards,.tanteiKumi,.tanteiKpRev{animation:none!important}
 .tanteiPaw{opacity:.85;transform:rotate(var(--r))}.tanteiHand{transition:transform .25s}}
 </style>
+<style id="tanteiReadCss">
+/* ---------- ねこ探偵の国語読解（事件18〜22）：ねこ探偵の層（#tanteiView）の中に出す。classes は "tanteiRd" で始まる ----------
+   子どもが読む字は16px以上。本文は20px（縦書き、右の行から）。入力の字は18px（iPhone が拡大しない大きさ）。 */
+.tanteiRd{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.tanteiRd[hidden],.tanteiRdSheet[hidden],.tanteiRdPlay[hidden],.tanteiRdPop[hidden],.tanteiRdWork[hidden],.tanteiRdDock[hidden],.tanteiRdEx[hidden],.tanteiRdWarnM[hidden]{display:none!important}
+.tanteiRdSheet{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0 max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.tanteiRdPlay{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:var(--tanteiRdKb,0px)}
+.tanteiRd button{touch-action:manipulation}
+/* 問いのカード */
+.tanteiRdCard{position:relative;flex:none;max-height:40%;overflow-y:auto;background:var(--paper);color:var(--ink);border-radius:16px;padding:7px 12px 8px;margin:4px 0 7px;box-shadow:0 3px 0 var(--deep)}
+.tanteiRdAsk{margin:0;font-size:16px;font-weight:700;line-height:1.55;text-wrap:pretty}
+.tanteiRdAskB+.tanteiRdDots+.tanteiRdStep,.tanteiRdStep+.tanteiRdAsk,.tanteiRdSmall+.tanteiRdAsk{margin-top:6px}
+.tanteiRdStep{margin:0;font-size:17px;font-weight:900;line-height:1.45;color:#1d3cb4;text-wrap:pretty}
+.tanteiRdAsk+.tanteiRdStep{margin-top:6px}
+.tanteiRdSmall{margin:3px 0 0;font-size:16px;font-weight:700;line-height:1.5;color:var(--sub)}
+.tanteiRdNote{margin:4px 0 0;font-size:16px;font-weight:700;line-height:1.45;color:#8a5a00}
+.tanteiRdCat{margin:4px 0 0;padding:4px 8px;border-radius:10px;background:#fff4c2;color:#5a3a00;font-size:16px;font-weight:700;line-height:1.5}
+.tanteiRdWarnM{margin:6px 0 0;padding:4px 8px;border-radius:10px;background:#ffd2da;color:#8a1020;font-size:16px;font-weight:900;line-height:1.45}
+.tanteiRdAskB,.tanteiRdHintB{float:right;margin:0 0 2px 8px;height:40px;min-width:60px;padding:0 10px;border-radius:20px;font-size:16px;font-weight:900;background:var(--rule);color:var(--ink)}
+.tanteiRdHintB{float:none;display:block;margin:6px 0 0 auto;background:#fff4c2;color:#5a3a00}
+.tanteiRdHintB:disabled{opacity:.45}
+.tanteiRdAskB[aria-expanded="true"]{background:#ffe27a;color:#18213a}
+.tanteiRdDots{display:flex;gap:4px;margin:2px 0 4px}
+.tanteiRdDots i{font-style:normal;font-size:16px;font-weight:900;line-height:1;padding:3px 5px;border-radius:8px;background:var(--rule);color:var(--sub)}
+.tanteiRdDots i.tanteiRdDotOn{background:#bff0cf;color:#0b3d1e}
+.tanteiRdDots i.tanteiRdDotNow{background:#ffe27a;color:#18213a}
+/* 本文（縦書き。横にだけスクロール） */
+.tanteiRdDocB{position:relative;flex:1;min-height:120px;display:flex}
+.tanteiRdDoc{position:relative;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 10px 8px;touch-action:pan-x;overscroll-behavior:contain;scrollbar-width:none}
+.tanteiRdDoc::-webkit-scrollbar{display:none}
+.tanteiRdTxt{-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;min-width:100%;height:100%;font-size:20px;line-height:2.05;font-weight:500;line-break:strict;word-break:normal;letter-spacing:.08em}
+.tanteiRdPara{margin:0}
+.tanteiRdInd{text-indent:1em}
+.tanteiRdC{border-radius:3px;cursor:pointer}
+.tanteiRdGot{background:#bff0cf;color:#0b3d1e}
+.tanteiRdHl{background:rgba(124,192,255,.3)}
+.tanteiRdRev{outline:2px dashed #e0406a;outline-offset:-1px}
+.tanteiRdSel{background:#ffe27a;color:#18213a;border-radius:0}
+.tanteiRdS{box-shadow:inset 0 3px 0 #e0406a}
+.tanteiRdE{box-shadow:inset 0 -3px 0 #e0406a}
+.tanteiRdS.tanteiRdE{box-shadow:inset 0 3px 0 #e0406a,inset 0 -3px 0 #e0406a}
+.tanteiRdP{outline:3px solid #e0406a;outline-offset:1px}
+.tanteiRdDocB::before,.tanteiRdDocB::after{content:"";position:absolute;top:0;bottom:0;width:20px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.tanteiRdDocB::before{left:0;border-radius:16px 0 0 16px;background:linear-gradient(90deg,var(--paper),rgba(255,255,255,0))}
+.tanteiRdDocB::after{right:0;border-radius:0 16px 16px 0;background:linear-gradient(270deg,var(--paper),rgba(255,255,255,0))}
+.tanteiRdMoreL::before,.tanteiRdMoreR::after{opacity:1}
+/* 答える所・ボタン */
+.tanteiRdWork{flex:none;max-height:48%;overflow-y:auto;margin-top:7px;padding:0 1px}
+.tanteiRdDock{flex:none;display:flex;gap:6px;align-items:flex-end;padding:6px 0 max(10px,env(safe-area-inset-bottom))}
+.tanteiRdLead{margin:0 0 6px;font-size:16px;font-weight:900;line-height:1.5;color:#fff4c2}
+.tanteiRdRow{display:flex;gap:8px}
+.tanteiRdRow>button{flex:1;min-width:0}
+.tanteiRdCol{display:flex;flex-direction:column;gap:8px}
+.tanteiRdBig{min-height:52px;border-radius:16px;background:#ffe27a;color:#1d3cb4;font-size:17px;font-weight:900;line-height:1.3;padding:6px 8px;box-shadow:0 3px 0 var(--deep)}
+.tanteiRdRow3 .tanteiRdBig{font-size:16px;padding:6px 4px}
+.tanteiRdGo{flex:1;min-width:0;min-height:52px;border-radius:18px;background:#ffcf3f;color:#5a3a00;font-size:17px;font-weight:900;line-height:1.25;box-shadow:0 3px 0 var(--deep);padding:4px 8px}
+.tanteiRdGo:disabled{background:rgba(255,255,255,.18);color:#e8edff;box-shadow:none}
+.tanteiRdSub{flex:none;min-height:52px;border-radius:18px;background:rgba(255,255,255,.92);color:#18213a;font-size:16px;font-weight:900;padding:4px 12px;box-shadow:0 3px 0 var(--deep);white-space:nowrap}
+.tanteiRdDock .tanteiRdSub:only-child{flex:1}
+.tanteiRdLink{display:block;margin:8px auto 0;min-height:44px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-size:16px;font-weight:900}
+.tanteiRdBig:active,.tanteiRdGo:active,.tanteiRdSub:active,.tanteiRdCase:active,.tanteiRdLink:active,.tanteiRdPb:active{transform:translateY(2px)}
+.tanteiRdIn{display:block;width:100%;box-sizing:border-box;min-height:96px;margin:0;padding:8px 10px;border-radius:14px;border:2px solid var(--soft);background:var(--paper);color:var(--ink);font:inherit;font-size:18px;font-weight:700;line-height:1.6;resize:none;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.tanteiRdIn:focus{outline:3px solid #ffcf3f;outline-offset:1px}
+.tanteiRdInBar{display:flex;gap:8px;align-items:center;margin-top:6px}
+.tanteiRdInBar>div{flex:1;min-width:0}
+.tanteiRdInBar .tanteiRdGo{flex:none;min-width:130px}
+.tanteiRdCnt{margin:0;font-size:16px;font-weight:900;line-height:1.4;color:#fff4c2}
+.tanteiRdCnt.tanteiRdOver{color:#ff9db0}
+.tanteiRdChk{list-style:none;margin:3px 0 0;padding:0;font-size:16px;font-weight:700;line-height:1.45;color:#e8edff}
+.tanteiRdChk li::before{display:inline-block;width:1.3em;font-weight:900}
+.tanteiRdChk li.tanteiRdY::before{content:"✓";color:#8be0a8}
+.tanteiRdChk li.tanteiRdN::before{content:"・";color:#ff9db0}
+.tanteiRdChk li.tanteiRdQ::before{content:"？";color:#ffe27a}
+.tanteiRdInW{display:flex;flex-direction:column}
+.tanteiRdSeeDoc{display:none}
+.tanteiRdTyping .tanteiRdDocB,.tanteiRdTyping .tanteiRdDock,.tanteiRdTyping .tanteiRdLink,.tanteiRdTyping .tanteiRdRef,.tanteiRdTyping .tanteiRdChk{display:none!important}
+.tanteiRdTyping .tanteiRdWork{max-height:none;flex:1}
+.tanteiRdTyping .tanteiRdInBar{order:-1;margin:0 0 6px}
+.tanteiRdTyping .tanteiRdSeeDoc{display:block;flex:none;min-height:44px;min-width:60px;padding:0 10px;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:16px;font-weight:900}
+.tanteiWide.tanteiRdParB{margin-top:-2px;font-size:16px}
+/* 自分の答え（横書き。線を引く・さす） */
+.tanteiRdMine{margin:0;padding:8px 10px;border-radius:14px;background:var(--paper);color:var(--ink);font-size:19px;font-weight:700;line-height:1.95;letter-spacing:.03em;word-break:break-all}
+.tanteiRdMineE{color:var(--sub);font-size:16px}
+.tanteiRdMineT .tanteiRdA{cursor:pointer;padding:3px 0}
+.tanteiRdA.tanteiRdK{background:rgba(255,207,63,.45);box-shadow:inset 0 -3px 0 #e08a00}
+.tanteiRdA.tanteiRdKp{outline:3px solid #e0406a;outline-offset:0}
+.tanteiRdA.tanteiRdPt{background:#bff0cf;color:#0b3d1e;box-shadow:inset 0 -3px 0 #3f9a63}
+.tanteiRdRef{margin:0 0 8px}
+.tanteiRdRef>small,.tanteiRdBox>small{display:block;margin:0 0 3px;font-size:16px;font-weight:900;color:#cdd9ff}
+.tanteiRdRef .tanteiRdMine{font-size:17px;line-height:1.8;padding:6px 10px}
+/* 下から出るカード */
+.tanteiRdPop{position:absolute;left:-2px;right:-2px;bottom:0;z-index:7;max-height:70%;overflow-y:auto;background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;padding:12px 16px max(12px,env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.3);border-top:6px solid #ffcf3f}
+.tanteiRdPopng{border-top-color:#e0406a}
+.tanteiRdPopT{margin:0 0 4px;font-size:19px;font-weight:900;line-height:1.35;color:#8a5a00}
+.tanteiRdPopng .tanteiRdPopT{color:#c0284f}
+.tanteiRdPopM{margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.6;text-wrap:pretty}
+.tanteiRdPopB{display:flex;flex-wrap:wrap;gap:8px}
+.tanteiRdPb:first-child:nth-last-child(4),.tanteiRdPb:first-child:nth-last-child(4)~.tanteiRdPb{flex:1 1 calc(50% - 4px)}
+.tanteiRdPb{flex:1;min-height:52px;white-space:nowrap;border-radius:16px;background:var(--rule);color:var(--ink);font-size:17px;font-weight:900}
+.tanteiRdPbM{background:#ffcf3f;color:#5a3a00;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+/* 事件ファイル（ねこ探偵のメニューの末尾）と事件のページ */
+.tanteiRdSecH{margin:18px 2px 6px;font-size:18px;font-weight:900;line-height:1.35;color:#ffe27a}
+.tanteiRdSecH small{display:block;font-size:16px;font-weight:700;color:#cdd9ff}
+.tanteiRdCase{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border-radius:16px;background:#bfe3ff;color:#123a7a;min-height:64px;box-shadow:0 3px 0 var(--deep)}
+.tanteiRdCase.tanteiRdSoon{background:rgba(255,255,255,.14);color:#e8edff;box-shadow:none}
+.tanteiRdNo{flex:none;font-size:16px;font-weight:900;background:#fff;color:#123a7a;border-radius:10px;padding:3px 7px;white-space:nowrap}
+.tanteiRdT{flex:1;min-width:0}
+.tanteiRdT b{display:block;font-size:18px;font-weight:900;line-height:1.3}
+.tanteiRdT small{display:block;font-size:16px;font-weight:700;line-height:1.35;opacity:.9}
+.tanteiRdSum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.tanteiRdSum span{flex:1 1 30%;min-width:0;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.12);font-size:16px;font-weight:700;line-height:1.35;color:#e8edff}
+.tanteiRdSum b{display:block;font-size:18px;color:#fff}
+.tanteiWide.tanteiRdJump{background:#bfe3ff;color:#123a7a;box-shadow:0 3px 0 var(--deep)}
+.tanteiRdPick{margin:12px 2px 6px;font-size:17px;font-weight:900;color:#ffe27a}
+.tanteiRdBox{margin:8px 0 0}
+.tanteiRdBox>small{color:var(--sub)}
+.tanteiRdCmpP .tanteiRdMine{background:var(--rule);font-size:18px;line-height:1.8}
+.tanteiRdCr{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--rule)}
+.tanteiRdCr:first-of-type{border-top:0;padding-top:0}
+.tanteiRdCr>b{display:block;font-size:17px;font-weight:900;line-height:1.35}
+.tanteiRdCrL{margin:3px 0 0;font-size:16px;font-weight:700;line-height:1.5}
+.tanteiRdCrL>span:first-child{display:inline-block;min-width:4.6em;margin-right:4px;padding:0 6px;border-radius:8px;background:var(--rule);font-size:16px;font-weight:900}
+.tanteiRdCrL em{font-style:normal;margin-left:4px;font-size:16px;font-weight:900;color:#1f7a45}
+.tanteiRdCrB{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.tanteiRdSeg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.tanteiRdSeg button{min-height:44px;min-width:64px;padding:0 10px;border-radius:12px;background:var(--rule);color:var(--ink);font-size:16px;font-weight:900}
+.tanteiRdSeg button[aria-pressed="true"]{background:#ffcf3f;color:#5a3a00;box-shadow:inset 0 0 0 2px #e08a00}
+.tanteiRdPar{display:flex}
+.tanteiRdPar button{flex:1}
+.tanteiWide.tanteiRdExB{background:#ffe27a;color:#1d3cb4;margin:0}
+.tanteiRdEx{margin-top:8px}
+.tanteiRdExT{margin:6px 0 0;padding:6px 10px;border-radius:12px;background:#fff4c2;color:#18213a;font-size:17px;font-weight:700;line-height:1.7}
+.tanteiRdExT small{font-size:16px;color:#5d6884}
+@media (max-width:359px){.tanteiRdBig{font-size:16px}.tanteiRdInBar .tanteiRdGo{min-width:112px;font-size:16px}.tanteiRdRow{gap:6px}.tanteiRdSub{padding:4px 10px}}
+@media (max-height:600px){.tanteiRdCard{padding:5px 10px 6px;margin:2px 0 5px}.tanteiRdStep{line-height:1.35}.tanteiRdIn{min-height:84px}.tanteiRdWork{margin-top:5px}.tanteiRdDock{padding-top:4px;padding-bottom:max(6px,env(safe-area-inset-bottom))}.tanteiRdGo,.tanteiRdSub,.tanteiRdBig{min-height:48px}.tanteiRdTxt{line-height:1.95}}
+@media (prefers-color-scheme:dark){
+.tanteiRdStep{color:#9db8ff}
+.tanteiRdNote{color:#ffe27a}
+.tanteiRdCat{background:#4a3e12;color:#fff4c2}
+.tanteiRdWarnM{background:#5a2430;color:#ffd2da}
+.tanteiRdHintB{background:#4a3e12;color:#fff4c2}
+.tanteiRdDots i.tanteiRdDotOn{background:#2f6e48;color:#e6fff0}
+.tanteiRdDots i.tanteiRdDotNow{background:#ffcf3f;color:#18213a}
+.tanteiRdGot{background:#2f6e48;color:#f3f0e6}
+.tanteiRdHl{background:rgba(124,192,255,.26)}
+.tanteiRdRev{outline-color:#ff9db0}
+.tanteiRdSel{background:#ffcf3f;color:#18213a}
+.tanteiRdDocB::before{background:linear-gradient(90deg,var(--paper),rgba(0,0,0,0))}
+.tanteiRdDocB::after{background:linear-gradient(270deg,var(--paper),rgba(0,0,0,0))}
+.tanteiRdA.tanteiRdK{background:rgba(255,207,63,.3);box-shadow:inset 0 -3px 0 #ffcf3f}
+.tanteiRdA.tanteiRdPt{background:#2f6e48;color:#f3f0e6;box-shadow:inset 0 -3px 0 #8be0a8}
+.tanteiRdA.tanteiRdKp{outline-color:#ff9db0}
+.tanteiRdPopT{color:#ffe27a}
+.tanteiRdPopng .tanteiRdPopT{color:#ff9db0}
+.tanteiRdPopng{border-top-color:#ff9db0}
+.tanteiRdCase{background:#2b3f86;color:#e6ecff}
+.tanteiRdNo{background:#e6ecff;color:#2b3f86}
+.tanteiWide.tanteiRdJump{background:#2b3f86;color:#e6ecff}
+.tanteiRdCrL em{color:#8be0a8}
+.tanteiRdExT{background:#4a3e12;color:#fff4c2}
+.tanteiRdExT small{color:#e8d9a0}
+.tanteiRdSeg button[aria-pressed="true"]{background:#ffcf3f;color:#18213a;box-shadow:inset 0 0 0 2px #fff4c2}
+}
+@media (prefers-reduced-motion:reduce){.tanteiRdDocB::before,.tanteiRdDocB::after{transition:none}}
+</style>
 <style id="jidaiCss">
 /* ---------- time-travel history game (ねこのタイムトラベル): its own full-screen layer, ids, classes and keyframes start with "jtr" ---------- */
 .jtrV{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -4166,6 +4331,173 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 #card .hrik-go small{font-size:12.5px;color:#2d6a57;font-weight:600}
 #card .hrik-go:disabled{opacity:.7;cursor:default}
 #card .hrik-go[hidden]{display:none}
+</style>
+<style id="sciLabCss">
+/* 実験で考える（sci-lab）：図は補助輪の画面（#hitoView）・自力でもう一度（#r2v）・あそぶの層（.slLayer）の中だけ */
+:is(#hitoView,#r2v,.slLayer) .slFig{width:100%;max-width:420px;margin:0 auto}
+:is(#hitoView,#r2v,.slLayer) .slStack{display:flex;flex-direction:column;gap:6px}
+:is(#hitoView,#r2v,.slLayer) .slSvg{display:block;width:100%;height:auto;margin:0 auto;overflow:visible;font-family:'Yu Gothic UI','Hiragino Sans','Meiryo',sans-serif;font-weight:700;color-scheme:light}
+:is(#hitoView,#r2v,.slLayer) .slLedF{max-width:360px}
+:is(#hitoView,#r2v,.slLayer) .slDigits{max-width:360px}
+:is(#hitoView,#r2v,.slLayer) .slRule{max-width:240px}
+:is(#hitoView,#r2v,.slLayer) .slBr{max-width:420px}
+:is(#hitoView,#r2v,.slLayer) .slBr.isOne{max-width:230px}
+:is(#hitoView,#r2v,.slLayer) .slBulbF{max-width:420px}
+:is(#hitoView,#r2v,.slLayer) .slBulbF.isTwo{max-width:260px}
+:is(#hitoView,#r2v,.slLayer) .slSyr{max-width:300px}
+:is(#hitoView,#r2v,.slLayer) .slMap{max-width:330px}
+:is(#hitoView,#r2v,.slLayer) .slWire{stroke:#2b3a55;stroke-width:2;fill:none}
+:is(#hitoView,#r2v,.slLayer) .slGlow{stroke:#ffcf3d;stroke-width:11;stroke-linecap:round;opacity:.7}
+:is(#hitoView,#r2v,.slLayer) .slLed{fill:#3c475c}
+:is(#hitoView,#r2v,.slLayer) .slLedB{stroke:#3c475c;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slLed.isOn{fill:#ff9800;stroke:#8a4b00;stroke-width:1}
+:is(#hitoView,#r2v,.slLayer) .slLed.isOnB{stroke:#8a4b00;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slEdge.isHot .slWire{stroke:#c2410c;stroke-width:4;stroke-dasharray:6 4}
+:is(#hitoView,#r2v,.slLayer) .slEdge.isHot .slLed{fill:#c2410c}
+:is(#hitoView,#r2v,.slLayer) .slEdge.isAnim{animation:slOn .3s ease-out both}
+@keyframes slOn{from{opacity:.12}to{opacity:1}}
+:is(#hitoView,#r2v,.slLayer) .slDot{fill:#2b3a55}
+:is(#hitoView,#r2v,.slLayer) .slName{fill:#17305a;font-size:15px}
+:is(#hitoView,#r2v,.slLayer) .slLead{stroke:#2b3a55;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slPlus{fill:#fff0ec;stroke:#c2410c;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slMinus{fill:#eaf2ff;stroke:#1d4ed8;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slSym{fill:#17305a;font-size:16px;font-weight:900}
+:is(#hitoView,#r2v,.slLayer) .slSym.isSm{font-size:11px}
+:is(#hitoView,#r2v,.slLayer) .slOn{fill:#ff9800}
+:is(#hitoView,#r2v,.slLayer) .slOff{fill:#e4e9f1}
+:is(#hitoView,#r2v,.slLayer) .slOff.isGoal{fill:#eef1f6}
+:is(#hitoView,#r2v,.slLayer) .slOn.isGoal{fill:#6b7fa6}
+:is(#hitoView,#r2v,.slLayer) .slOn.isRow{fill:#3c475c}
+:is(#hitoView,#r2v,.slLayer) .slOff.isRow{fill:none}
+:is(#hitoView,#r2v,.slLayer) .slCap{fill:#4d5f86;font-size:12px}
+:is(#hitoView,#r2v,.slLayer) .slRes{fill:#17305a;font-size:13px}
+:is(#hitoView,#r2v,.slLayer) .slDn{fill:#4d5f86;font-size:10px}
+:is(#hitoView,#r2v,.slLayer) .slCell{stroke:#2b3a55;stroke-width:2.4}
+:is(#hitoView,#r2v,.slLayer) .slStop circle{fill:#fff;stroke:#c2410c;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slStop text{fill:#c2410c;font-size:13px;font-weight:900}
+:is(#hitoView,#r2v,.slLayer) .slWay{fill:none;stroke-width:4;opacity:.45;stroke-linejoin:round}
+:is(#hitoView,#r2v,.slLayer) .slWay.w1{stroke:#1d4ed8;stroke-dasharray:7 4}
+:is(#hitoView,#r2v,.slLayer) .slWay.w2{stroke:#0f766e;stroke-dasharray:2 4}
+:is(#hitoView,#r2v,.slLayer) .slWay.w3{stroke:#7c3aed;stroke-dasharray:10 3 2 3}
+:is(#hitoView,#r2v,.slLayer) .slWay.isFocus{opacity:.9;stroke-width:5}
+:is(#hitoView,#r2v,.slLayer) .slWayN circle{fill:#fff;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slWayN.w1 circle{stroke:#1d4ed8}
+:is(#hitoView,#r2v,.slLayer) .slWayN.w2 circle{stroke:#0f766e}
+:is(#hitoView,#r2v,.slLayer) .slWayN text{fill:#17305a;font-size:11px;font-weight:900}
+:is(#hitoView,#r2v,.slLayer) .slBulb{fill:#fff;stroke:#2b3a55;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slBulbX{stroke:#2b3a55;stroke-width:1.6}
+:is(#hitoView,#r2v,.slLayer) .slBulbG{fill:#ffd54a}
+:is(#hitoView,#r2v,.slLayer) .slBulbG.isup{opacity:.95}
+:is(#hitoView,#r2v,.slLayer) .slBulbG.issame{opacity:.7}
+:is(#hitoView,#r2v,.slLayer) .slBulbG.isdown{opacity:.4}
+:is(#hitoView,#r2v,.slLayer) .slRef{fill:#f3f6fb;stroke:#9fb0cf;stroke-width:1.5;stroke-dasharray:4 3}
+:is(#hitoView,#r2v,.slLayer) .slRub{fill:#5b6170}
+:is(#hitoView,#r2v,.slLayer) .slNoz{fill:#fff;stroke:#2b3a55;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slWater{fill:#a9d6ff}
+:is(#hitoView,#r2v,.slLayer) .slAir{fill:#f6f9ff}
+:is(#hitoView,#r2v,.slLayer) .slUnk{fill:#eef0f4}
+:is(#hitoView,#r2v,.slLayer) .slUnkT{fill:#8090ad;font-size:22px;font-weight:900}
+:is(#hitoView,#r2v,.slLayer) .slCap2{margin:0 0 4px;font-size:13px;line-height:1.5;color:#3d5782;text-align:left}
+:is(#hitoView,#r2v,.slLayer) .slTick{stroke:#2b3a55;stroke-width:1.4}
+:is(#hitoView,#r2v,.slLayer) .slNum{fill:#17305a;font-size:13px}
+:is(#hitoView,#r2v,.slLayer) .slBarrel{stroke:#2b3a55;stroke-width:2.4}
+:is(#hitoView,#r2v,.slLayer) .slPis{fill:#8794ab;stroke:#2b3a55;stroke-width:1.6}
+:is(#hitoView,#r2v,.slLayer) .slRod{fill:#c8d0dd;stroke:#2b3a55;stroke-width:1.4}
+:is(#hitoView,#r2v,.slLayer) .slGrid{stroke:#9fb0cf;stroke-width:1;stroke-dasharray:3 3}
+:is(#hitoView,#r2v,.slLayer) .slPtr{stroke:#4d5f86;stroke-width:1.4}
+:is(#hitoView,#r2v,.slLayer) .slLab{fill:#17305a;font-size:13px}
+:is(#hitoView,#r2v,.slLayer) .slLab.isGap{fill:#0f5c99}
+:is(#hitoView,#r2v,.slLayer) .slLab.isPred{fill:#6d28d9}
+:is(#hitoView,#r2v,.slLayer) .slBr2{fill:none;stroke:#0f5c99;stroke-width:1.6}
+:is(#hitoView,#r2v,.slLayer) .slPred{stroke:#6d28d9;stroke-width:3;stroke-dasharray:7 4}
+:is(#hitoView,#r2v,.slLayer) .slHit{fill:transparent;cursor:pointer}
+:is(#hitoView,#r2v,.slLayer) .slSyr.isAnim .slHead{animation:slPush .9s ease-in-out both}
+:is(#hitoView,#r2v,.slLayer) .slSyr.isAnim .slRodA{animation:slRod .9s ease-in-out both}
+:is(#hitoView,#r2v,.slLayer) .slSyr.isAnim .slAirA{animation:slAirK .9s ease-in-out both}
+@keyframes slPush{from{transform:translateY(var(--dy))}to{transform:none}}
+@keyframes slRod{from{transform:scaleY(var(--rs))}to{transform:none}}
+@keyframes slAirK{from{transform:scaleY(var(--sy))}to{transform:none}}
+:is(#hitoView,#r2v,.slLayer) .slLand{fill:#e8eef7;stroke:#2b3a55;stroke-width:1.2;stroke-linejoin:round}
+:is(#hitoView,#r2v,.slLayer) .slIsle{fill:#2b3a55}
+:is(#hitoView,#r2v,.slLayer) .slMapL{fill:#17305a;font-size:15px}
+:is(#hitoView,#r2v,.slLayer) .slMapL.isBig{font-size:18px;font-weight:900}
+:is(#hitoView,#r2v,.slLayer) .slNote{background:#fff;border:1px solid #d9e3fa;border-radius:10px;padding:8px 10px;color:#17305a;font-size:14px;line-height:1.55;text-align:left}
+:is(#hitoView,#r2v,.slLayer) .slNote p{margin:2px 0}
+@media (prefers-reduced-motion:reduce){:is(#hitoView,#r2v,.slLayer) .slEdge.isAnim,:is(#hitoView,#r2v,.slLayer) .slSyr.isAnim .slHead,:is(#hitoView,#r2v,.slLayer) .slSyr.isAnim .slRodA,:is(#hitoView,#r2v,.slLayer) .slSyr.isAnim .slAirA{animation:none}}
+/* 答える所（共通部品の #hitoTask の中） */
+#hitoView .slWork{display:flex;flex-direction:column;gap:7px;min-width:0}
+:is(#hitoView,.slLayer) .slRow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+:is(#hitoView,.slLayer) .slRow.w1 .slRowL{border-left:5px dashed #1d4ed8;padding-left:6px}
+:is(#hitoView,.slLayer) .slRow.w2 .slRowL{border-left:5px dotted #0f766e;padding-left:6px}
+:is(#hitoView,.slLayer) .slRowL{font-size:14px;font-weight:700;color:#3d5782;min-width:3.2em}
+:is(#hitoView,.slLayer) .slBtns{display:flex;flex-wrap:wrap;gap:6px}
+:is(#hitoView,.slLayer) .slB{min-height:44px;min-width:44px;padding:6px 12px;border-radius:12px;border:2px solid #c6d4ef;background:#fff;color:#17305a;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation}
+:is(#hitoView,.slLayer) .slB[aria-pressed="true"]{border-color:#1d4ed8;background:#e8f0ff;box-shadow:inset 0 0 0 2px #1d4ed8}
+:is(#hitoView,.slLayer) .slB[aria-pressed="true"]::before{content:'✓';margin-right:3px;font-weight:900}
+:is(#hitoView,.slLayer) .slB:disabled{opacity:.45;cursor:default}
+:is(#hitoView,.slLayer) .slGo{display:flex;justify-content:flex-end}
+:is(#hitoView,.slLayer) .slGoB{background:#ff8c1a;border-color:#ff8c1a;color:#fff;min-width:8em}
+:is(#hitoView,.slLayer) .slGoB[aria-pressed]::before{content:none}
+:is(#hitoView,.slLayer) .slMsg{margin:0;padding:7px 10px;border-radius:10px;background:#fff6dc;color:#5a3d06;font-size:14px;line-height:1.5}
+:is(#hitoView,.slLayer) .slQ{margin:2px 0;font-size:15px;font-weight:700;color:#17305a;line-height:1.5}
+:is(#hitoView,.slLayer) .slGrid10{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:6px}
+:is(#hitoView,.slLayer) .slDx{grid-column:span 5}
+:is(#hitoView,.slLayer) .slPrev{margin:0;font-size:13px;color:#4d5f86}
+:is(#hitoView,.slLayer) .slWays{margin:0;padding-left:1.2em;font-size:14px;color:#17305a;line-height:1.6}
+:is(#hitoView,.slLayer) .slStep{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:is(#hitoView,.slLayer) .slVal{min-width:6.5em;text-align:center;font-size:17px;font-weight:800;color:#6d28d9}
+:is(#hitoView,.slLayer) .slTiny{margin:0;font-size:12px;color:#4d5f86}
+#hitoView .slFirst{margin:6px 0;padding:6px 10px;border-radius:10px;background:#eef7f1;color:#0b5a3c;font-size:14px}
+/* あそぶの層 */
+.slLayer{position:fixed;inset:0;z-index:46;background:var(--bg);color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.slLayer .slGame{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.slLayer .slGHead{display:flex;align-items:center;gap:10px}
+.slLayer .slGHead h2{margin:0;font-size:19px}
+.slLayer .slGHead p{margin:2px 0 0;font-size:13px;opacity:.9;line-height:1.45}
+.slLayer .slGHead>div{flex:1;min-width:0}
+.slLayer .slCat{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.slLayer .slX{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer;flex:none}
+.slLayer .slTabs{display:flex;gap:6px;flex-wrap:wrap}
+.slLayer .slTab{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.slLayer .slTab[aria-current="true"]{background:#fff;color:#17305a}
+.slLayer .slTab:disabled{opacity:.4;cursor:default}
+.slLayer .slProg{margin:0;font-size:13px;opacity:.92}
+.slLayer .slGFig{background:#fffdf8;border-radius:14px;padding:8px}
+.slLayer .slGWork{background:#fffdf8;color:#17305a;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.slLayer .slEnd{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+:is(#hitoView,#r2v,.slLayer) .slImg{max-width:460px}
+:is(#hitoView,#r2v,.slLayer) .slMark circle{fill:#fff;fill-opacity:.82;stroke:#1d4ed8;stroke-width:4}
+:is(#hitoView,#r2v,.slLayer) .slMark text{fill:#1d4ed8;font-size:26px;font-weight:900}
+:is(#hitoView,#r2v,.slLayer) .slMark.isOn circle{fill:#c2410c;stroke:#7c2d12}
+:is(#hitoView,#r2v,.slLayer) .slMark.isOn text{fill:#fff}
+:is(#hitoView,#r2v,.slLayer) .slMarkL{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin:4px 0 0;font-size:14px;color:#17305a}
+:is(#hitoView,#r2v,.slLayer) .slMarkL span{background:#fff;border:2px solid #c2410c;border-radius:999px;padding:2px 10px}
+:is(#hitoView,#r2v,.slLayer) .slMarkL b{color:#c2410c;margin-right:2px}
+:is(#hitoView,#r2v,.slLayer) .slZoom{overflow:auto;max-height:62vh;max-height:62dvh;-webkit-overflow-scrolling:touch;border:1px solid #d9e3fa;border-radius:10px;background:#fff}
+:is(#hitoView,#r2v,.slLayer) .slZoom img{display:block;width:200%;max-width:none;height:auto}
+:is(#hitoView,#r2v,.slLayer) .slNote2{margin:4px 0;font-size:13px;line-height:1.5;color:#3d5782}
+:is(#hitoView,#r2v,.slLayer) .slQ{margin:0 0 8px;font-size:15px;line-height:1.7;color:#17305a;text-align:left}
+:is(#hitoView,#r2v,.slLayer) .slEx p{margin:2px 0}
+:is(#hitoView,#r2v,.slLayer) .slPet{max-width:400px}
+:is(#hitoView,#r2v,.slLayer) .slPetJ{fill:#fbcfe8;stroke:#9d174d;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slPetL{stroke:#be185d;stroke-width:1.2;stroke-dasharray:3 3}
+:is(#hitoView,#r2v,.slLayer) .slPetS{fill:#fbcfe8;stroke:#9d174d;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slPetC{fill:#fde68a;stroke:#92400e;stroke-width:1.5}
+:is(#hitoView,#r2v,.slLayer) .slPetT{fill:#3d5782;font-size:12px}
+:is(#hitoView,#r2v,.slLayer) .slBulbF.isC2{max-width:300px}
+:is(#hitoView,#r2v,.slLayer) .slMount{max-width:380px}
+:is(#hitoView,#r2v,.slLayer) .slArrow{fill:none;stroke:#1d4ed8;stroke-width:4;stroke-linecap:round}
+:is(#hitoView,#r2v,.slLayer) .slArrowH{fill:#1d4ed8}
+:is(#hitoView,#r2v,.slLayer) .slArrow.isUp{stroke:#c2410c}
+:is(#hitoView,#r2v,.slLayer) .slArrowH.isUp{fill:#c2410c}
+:is(#hitoView,#r2v,.slLayer) .slName.isCold{fill:#1d4ed8}
+:is(#hitoView,#r2v,.slLayer) .slCloud{fill:#eef2f7;stroke:#475569;stroke-width:2}
+:is(#hitoView,#r2v,.slLayer) .slRain{stroke:#1d4ed8;stroke-width:2.5;stroke-linecap:round}
+:is(#hitoView,#r2v,.slLayer) .slSeason{max-width:420px}
+:is(#hitoView,#r2v,.slLayer) .slMon{fill:#3d5782;font-size:11px}
+:is(#hitoView,#r2v,.slLayer) .slSeaBg{fill:#f1f5f9;stroke:#cbd5e1}
+:is(#hitoView,#r2v,.slLayer) .slSea{fill:#16a34a}
+:is(#hitoView,#r2v,.slLayer) .slSea.isOther{fill:#94a3b8}
 </style>
 <style id="hktCss">
 /* ---------- 回転体の体積（hkt）：補助輪の画面（#hitoView の中）と、カードの下の入口（.hktRow）だけ ---------- */
@@ -8509,6 +8841,869 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__rikaTest = { piece, ok, tx, pack };
 })();
 </script>
+<script id="sciLabJs">
+/* 実験で考える（理科の補助輪のさしこむ部分 sci-lab）と、あそぶの「ねこ駅の電光けい示板」（ledstation）・「ねこの空気実験室」（airlab）。2026-12-14
+   - 問題文・答え・学校名・回ごとの配線や数は、ここに書かない。解き直しの問題についた練習データ（先入れの封の中の sp）を描いて動かすだけ。
+     ここにあるのは、LED・豆電球・注射器のきまりの計算と、図の描き方だけ。
+   - 子どもが予想を決めるまで、光らせない・動かさない・正しい所に吸いつけない・色で答えを見せない。予想→ためす→くらべる。
+   - 段の進め方・記録（共通部品の f と h）・少し助けて・自力でもう一度は、共通部品（NekoHojo）と本体のまま。ここは本体の記録・ﾊﾑｺｲﾝに書かない。
+   - ここが localStorage に書くのは、あそぶの2つの記録（tangocho-ledst-v1・tangocho-airlab-v1）だけ。段階のはじめてのクリアは cleared() で渡す（払うのは本体）。 */
+(() => {
+  const PLUG = 'sci-lab';
+  const H = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const KANA = 'アイウエオカキク';
+  const isInt = Number.isInteger;
+
+  /* ================= きまりの計算 ================= */
+  // LED の数字：7本の線の番号は 0上・1右上・2右下・3下・4左下・5左上・6中央。四角の辺は左上の角から時計回り。
+  // 上の四角の4辺は [0,1,6,5]、下の四角は [6,2,3,4]。電流は＋の角から時計回りに進み、－の角で止まる。上と下は別の回路で、中央は和集合
+  const SIDE = { top: [0, 1, 6, 5], bot: [6, 2, 3, 4] };
+  const DIG = ['012345', '12', '01346', '01236', '1256', '02356', '023456', '012', '0123456', '012356'];
+  const ledPath = (p, m) => { if (!isInt(p) || !isInt(m) || p === m || p < 0 || p > 3 || m < 0 || m > 3) return null; const out = []; for (let i = p; i !== m; i = (i + 1) % 4) out.push(i); return out; };
+  // 配線 w = { top: { p, m }, bot: { p, m } }（角の番号 0〜3。ないところは null）→ 光る辺（四角ごと）と、光る線の集まり
+  const ledLit = w => {
+    const e = { top: [], bot: [] }, seg = new Set();
+    for (const s of ['top', 'bot']) { const x = w && w[s]; const pa = x ? ledPath(x.p, x.m) : null; if (pa) { e[s] = pa; pa.forEach(i => seg.add(SIDE[s][i])); } }
+    return { e, seg };
+  };
+  const digitOf = seg => DIG.indexOf([...seg].sort().join(''));
+  // 数字をつくる配線を1つ（あれば）。上下とも、つながない（null）ことも入れる
+  const wireFor = d => {
+    const opt = [null]; for (let p = 0; p < 4; p++) for (let m = 0; m < 4; m++) if (p !== m) opt.push({ p, m });
+    for (const a of opt) for (const b of opt) { const r = ledLit({ top: a, bot: b }); if (r.seg.size && digitOf(r.seg) === d) return { top: a, bot: b }; }
+    return null;
+  };
+  // 名前の配線（{ top: { p: 'ウ', m: 'イ' } }）を番号にする。names は8文字（上の四角の4つ、下の四角の4つ）
+  const wNum = (w, names) => {
+    const n = String(names || KANA), out = { top: null, bot: null };
+    for (const [s, off] of [['top', 0], ['bot', 4]]) {
+      const x = w && w[s]; if (!x) continue;
+      const f = v => { if (isInt(v)) return v; const i = n.indexOf(String(v)); return i >= off && i < off + 4 ? i - off : null; };
+      out[s] = { p: x.p == null ? null : f(x.p), m: x.m == null ? null : f(x.m) };
+    }
+    return out;
+  };
+  // 回路（ダイオードの橋）：辺 [a, b] は a→b の向きのダイオード、[a, b, 0] は導線。＋から－までの道をぜんぶ調べる
+  const brPaths = ck => {
+    const E = ck.edges || [], plus = ck.bat && ck.bat.plus, minus = ck.bat && ck.bat.minus, out = [];
+    const walk = (at, used, seen, path) => {
+      if (at === minus) { out.push(path.slice()); return; }
+      E.forEach((e, i) => {
+        if (used.has(i)) return;
+        const fw = e[0] === at, bw = e[1] === at; if (!fw && !bw) return;
+        const nx = fw ? e[1] : e[0]; if (seen.has(nx)) return;
+        used.add(i); seen.add(nx); path.push({ i, ok: e[2] === 0 || fw });
+        walk(nx, used, seen, path);
+        path.pop(); seen.delete(nx); used.delete(i);
+      });
+    };
+    if (plus && minus) walk(plus, new Set(), new Set([plus]), []);
+    return out.map(p => ({ steps: p, ok: p.every(x => x.ok), stop: (p.find(x => !x.ok) || {}).i }));
+  };
+  const brLit = ck => { const s = new Set(); for (const p of brPaths(ck)) if (p.ok) p.steps.forEach(x => { if ((ck.edges[x.i] || [])[2] !== 0) s.add(x.i); }); return s; };
+  // 豆電球：電池 bs 個を直列にした列を bp 本並列、豆電球 k 個を直列にした列を n 本並列。豆電球1個の明るさは bs÷k（1が基準）
+  const bulbLv = c => { const v = (Number(c.bs) || 1) / (Number(c.k) || 1); return v > 1 ? 'up' : v < 1 ? 'down' : 'same'; };
+  const LV = { up: '明るい', same: '同じ', down: '暗い' };
+  // 注射器：水の体積は変わらない。空気の幅＝先−水面。手をはなすと、空気はもとの幅にもどる（先はほぼもとの目盛）
+  const syrOk = (w, t0, tp) => [w, t0, tp].every(Number.isFinite) && w > 0 && w < tp && tp < t0 && t0 <= 25;
+
+  /* ================= 図 ================= */
+  const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  // LED の図：上と下の四角（原問の図と同じ並び）。光った辺だけ黄色。右に「光った数字」と「めあて」の7本の線
+  const L = { x0: 62, x1: 152, t0: 30, t1: 118, b0: 134, b1: 222 };
+  const cornerXY = (s, i) => { const y0 = s === 'top' ? L.t0 : L.b0, y1 = s === 'top' ? L.t1 : L.b1; return [[L.x0, y0], [L.x1, y0], [L.x1, y1], [L.x0, y1]][i]; };
+  const tri = (x, y, ux, uy, cls) => {
+    const nx = -uy, ny = ux, a = [x + ux * 5.5, y + uy * 5.5], b = [x - ux * 4.5 + nx * 5.5, y - uy * 4.5 + ny * 5.5], c = [x - ux * 4.5 - nx * 5.5, y - uy * 4.5 - ny * 5.5];
+    return '<path class="' + cls + '" d="M' + a.join(' ') + 'L' + b.join(' ') + 'L' + c.join(' ') + 'Z"/><path class="' + cls + 'B" d="M' + (a[0] + nx * 6) + ' ' + (a[1] + ny * 6) + 'L' + (a[0] - nx * 6) + ' ' + (a[1] - ny * 6) + '"/>';
+  };
+  const seven = (x, y, w, h, on, cls) => {
+    const t = Math.max(3, Math.round(w / 7)), hh = h / 2;
+    const R = [[x + t, y, w - 2 * t, t], [x + w - t, y + t, t, hh - 1.5 * t], [x + w - t, y + hh + t / 2, t, hh - 1.5 * t], [x + t, y + h - t, w - 2 * t, t], [x, y + hh + t / 2, t, hh - 1.5 * t], [x, y + t, t, hh - 1.5 * t], [x + t, y + hh - t / 2, w - 2 * t, t]];
+    return R.map((r, i) => '<rect class="' + (on.has(i) ? 'slOn' : 'slOff') + (cls ? ' ' + cls : '') + '" x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="' + t / 2 + '"/>').join('');
+  };
+  // o = { names, per, w（番号の配線：＋－の印だけ）, lit: { top:[辺], bot:[辺] }, show: 'top'|'both', hot: { s, i }（向きを見る辺）, digit: true（光った数字を出す）, goal（めあての数字）, path: [{ s, i }]（たどった順） , anim }
+  const ledSvg = o => {
+    const names = String(o.names || KANA), per = o.per === 3 ? 3 : 1, show = o.show === 'top' ? ['top'] : ['top', 'bot'];
+    const lit = o.lit || { top: [], bot: [] }, w = o.w || {}, anim = o.anim && !reduce();
+    let h = '', order = 0;
+    for (const s of show) {
+      for (let i = 0; i < 4; i++) {
+        const [x1, y1] = cornerXY(s, i), [x2, y2] = cornerXY(s, (i + 1) % 4), on = (lit[s] || []).includes(i), hot = o.hot && o.hot.s === s && o.hot.i === i;
+        const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        // 動かすのは、いまためした辺だけ（order にある辺。order がなければ光った辺ぜんぶ）。前の段で光った辺は、光ったまま
+        const k = on && Array.isArray(o.order) ? o.order.findIndex(q => q.s === s && q.i === i) : -1, mv = anim && on && (!Array.isArray(o.order) || k >= 0);
+        const dl = mv ? ' style="animation-delay:' + ((k >= 0 ? k : order++) * 0.32).toFixed(2) + 's"' : '';
+        h += '<g class="slEdge' + (on ? ' isOn' : '') + (hot ? ' isHot' : '') + (mv ? ' isAnim' : '') + '"' + dl + '>';
+        if (on) h += '<line class="slGlow" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+        h += '<line class="slWire" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+        for (let j = 0; j < per; j++) { const t = (j + 1) / (per + 1); h += tri(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, ux, uy, on ? 'slLed isOn' : 'slLed'); }
+        h += '</g>';
+      }
+      for (let i = 0; i < 4; i++) {
+        const [x, y] = cornerXY(s, i), left = i === 0 || i === 3, up = i < 2, nm = names[(s === 'top' ? 0 : 4) + i];
+        const ly = s === 'top' ? (up ? y - 6 : y - 2) : (up ? y + 12 : y + 8);
+        h += '<circle class="slDot" cx="' + x + '" cy="' + y + '" r="2.6"/><text class="slName" x="' + (left ? x - 11 : x + 11) + '" y="' + ly + '" text-anchor="middle">' + H(nm) + '</text>';
+        const t = w[s];
+        for (const [pm, sym, cls] of [['p', '＋', 'slPlus'], ['m', '－', 'slMinus']]) if (t && t[pm] === i) {
+          const bx = left ? x - 32 : x + 32;
+          h += '<line class="slLead" x1="' + (left ? x - 22 : x + 22) + '" y1="' + y + '" x2="' + x + '" y2="' + y + '"/><circle class="' + cls + '" cx="' + bx + '" cy="' + y + '" r="10"/><text class="slSym" x="' + bx + '" y="' + (y + 5) + '" text-anchor="middle">' + sym + '</text>';
+        }
+      }
+    }
+    let side = '';
+    if (o.goal != null && isInt(o.goal)) side += '<text class="slCap" x="248" y="24" text-anchor="middle">めあて</text>' + seven(225, 32, 46, 78, new Set(DIG[o.goal].split('').map(Number)), 'isGoal');
+    if (o.digit) {
+      const seg = new Set(); for (const s of show) (lit[s] || []).forEach(i => seg.add(SIDE[s][i]));
+      const d = seg.size ? digitOf(seg) : -1, y = o.goal != null ? 134 : 60;
+      side += '<text class="slCap" x="248" y="' + (y - 8) + '" text-anchor="middle">光った形</text>' + seven(225, y, 46, 78, seg, anim ? 'isAnimS' : '') +
+        '<text class="slRes" x="248" y="' + (y + 100) + '" text-anchor="middle">' + (!seg.size ? '' : d >= 0 ? '数字の' + d : '数字にならない') + '</text>';
+    }
+    const hgt = show.length === 1 ? 150 : 246;
+    return '<svg class="slSvg slLedF" viewBox="0 0 300 ' + hgt + '" role="img" aria-label="発光ダイオードの電光けい示板の図">' + h + side + '</svg>';
+  };
+  const digitsSvg = () => '<svg class="slSvg slDigits" viewBox="0 0 300 56" role="img" aria-label="0から9の数字の形">' + DIG.map((d, k) => seven(6 + k * 29.5, 6, 22, 40, new Set(d.split('').map(Number)), 'isRow') + '<text class="slDn" x="' + (17 + k * 29.5) + '" y="55" text-anchor="middle">' + k + '</text>').join('') + '</svg>';
+  // 図3（ダイオードのきまり）：A→B の向き
+  const ruleSvg = o => '<svg class="slSvg slRule" viewBox="0 0 220 54" role="img" aria-label="発光ダイオードの記号。AからBへ電流が流れると光る"><line class="slWire" x1="34" y1="26" x2="186" y2="26"/>' + tri(110, 26, 1, 0, o && o.lit ? 'slLed isOn' : 'slLed') +
+    '<text class="slName" x="20" y="31" text-anchor="middle">A</text><text class="slName" x="200" y="31" text-anchor="middle">B</text></svg>';
+  // ダイオードの橋：ck = { name, nodes: { 名: [x, y] }（0〜100）, dots: [名], edges: [[a, b]] or [[a, b, 0]], bat: { minus, plus, pts: [[x, y]…]（－から＋へ）, seg } }
+  const battery = (pts, seg, cls) => {
+    let h = '';
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+      if (i !== seg) { h += '<line class="slWire ' + (cls || '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; continue; }
+      const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, nx = -uy, ny = ux, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const a = [mx - ux * 3, my - uy * 3], b = [mx + ux * 3, my + uy * 3];   // －の板（短い）と＋の板（長い）。pts は－から＋へ
+      h += '<line class="slWire ' + (cls || '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + a[0] + '" y2="' + a[1] + '"/><line class="slWire ' + (cls || '') + '" x1="' + b[0] + '" y1="' + b[1] + '" x2="' + x2 + '" y2="' + y2 + '"/>' +
+        '<line class="slCell" x1="' + (a[0] + nx * 5) + '" y1="' + (a[1] + ny * 5) + '" x2="' + (a[0] - nx * 5) + '" y2="' + (a[1] - ny * 5) + '"/>' +
+        '<line class="slCell" x1="' + (b[0] + nx * 10) + '" y1="' + (b[1] + ny * 10) + '" x2="' + (b[0] - nx * 10) + '" y2="' + (b[1] - ny * 10) + '"/>';
+    }
+    return h;
+  };
+  // o = { cks, at（いま見る回路の番号。null ならぜんぶ）, lit: { 回路: Set(辺) }, stop: { 回路: Set(辺) }, ways: { 回路: [道] }（道の番号を重ねる）, pm（＋－の印） , labels }
+  const bridgeSvg = o => {
+    const cks = o.cks || [], one = isInt(o.at), list = one ? [o.at] : cks.map((_, i) => i), W = one ? 1 : list.length, cw = 100, gap = 12;
+    let h = '';
+    list.forEach((ci, k) => {
+      const ck = cks[ci]; if (!ck) return;
+      const ox = k * (cw + gap), N = ck.nodes || {}, P = n => N[n] || [0, 0], lit = (o.lit && o.lit[ci]) || new Set(), stop = (o.stop && o.stop[ci]) || new Set();
+      h += '<g transform="translate(' + ox + ' 0)">';
+      if (ck.bat) h += battery(ck.bat.pts || [], ck.bat.seg, '');
+      (ck.edges || []).forEach((e, i) => {
+        const [x1, y1] = P(e[0]), [x2, y2] = P(e[1]), on = lit.has(i);
+        if (on) h += '<line class="slGlow" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+        h += '<line class="slWire" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+        if (e[2] !== 0) { const len = Math.hypot(x2 - x1, y2 - y1); h += tri((x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / len, (y2 - y1) / len, on ? 'slLed isOn' : 'slLed'); }
+        if (stop.has(i)) {
+          // ×は三角の横（回路の外側）に置く。三角の向きが見えるように
+          const vs = Object.values(N), cx0 = vs.reduce((t, p) => t + p[0], 0) / (vs.length || 1), cy0 = vs.reduce((t, p) => t + p[1], 0) / (vs.length || 1);
+          const len = Math.hypot(x2 - x1, y2 - y1) || 1, mx = (x1 + x2) / 2, my = (y1 + y2) / 2; let nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+          if ((mx - cx0) * nx + (my - cy0) * ny < 0) { nx = -nx; ny = -ny; }
+          const sx = mx + nx * 15, sy = my + ny * 15;
+          h += '<g class="slStop"><circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="8"/><text x="' + sx.toFixed(1) + '" y="' + (sy + 4.5).toFixed(1) + '" text-anchor="middle">×</text></g>';
+        }
+      });
+      (o.ways && o.ways[ci] || []).forEach((wy, wi) => {
+        if (!wy) return;
+        const pts = [P(ck.bat.plus)]; let at = ck.bat.plus;
+        for (const st of wy.steps) { const e = ck.edges[st.i]; at = e[0] === at ? e[1] : e[0]; pts.push(P(at)); }
+        const m = pts[Math.floor(pts.length / 2)];
+        h += '<polyline class="slWay w' + (wi + 1) + (wy.focus ? ' isFocus' : '') + '" points="' + pts.map(p => p.join(',')).join(' ') + '"/><g class="slWayN w' + (wi + 1) + '"><circle cx="' + m[0] + '" cy="' + m[1] + '" r="8"/><text x="' + m[0] + '" y="' + (m[1] + 4) + '" text-anchor="middle">' + (wi + 1) + '</text></g>';
+      });
+      for (const d of ck.dots || []) { const [x, y] = P(d); h += '<circle class="slDot" cx="' + x + '" cy="' + y + '" r="2.8"/>'; }
+      if (o.pm && ck.bat) for (const [n, sym, cls] of [[ck.bat.plus, '＋', 'slPlus'], [ck.bat.minus, '－', 'slMinus']]) { const [x, y] = P(n); h += '<circle class="' + cls + ' isSm" cx="' + x + '" cy="' + y + '" r="7"/><text class="slSym isSm" x="' + x + '" y="' + (y + 3.5) + '" text-anchor="middle">' + sym + '</text>'; }
+      if (ck.name) h += '<text class="slName" x="50" y="114" text-anchor="middle">' + H(ck.name) + (o.count && o.count[ci] != null ? '　' + H(o.count[ci]) + '個' : '') + '</text>';
+      h += '</g>';
+    });
+    const vw = W * cw + (W - 1) * gap;
+    return '<svg class="slSvg slBr' + (one ? ' isOne' : '') + '" viewBox="-4 -2 ' + (vw + 8) + ' 122" role="img" aria-label="発光ダイオードの回路の図">' + h + '</svg>';
+  };
+  // 豆電球の回路：c = { name, bs, bp, k, n }。lv：明るさを見せる（'same'|'up'|'down'）
+  const bulbOne = (c, ox, lv) => {
+    const n = Math.max(1, Math.min(3, Number(c.n) || 1)), k = Math.max(1, Math.min(3, Number(c.k) || 1)), bs = Math.max(1, Math.min(3, Number(c.bs) || 1)), bp = Math.max(1, Math.min(3, Number(c.bp) || 1));
+    const xl = ox + 10, xr = ox + 90, top = 12, rows = [];
+    for (let i = 0; i < n; i++) rows.push(top + i * 20);
+    const by0 = top + n * 20 + 6, brs = []; for (let j = 0; j < bp; j++) brs.push(by0 + j * 20);
+    let h = '<line class="slWire" x1="' + xl + '" y1="' + rows[0] + '" x2="' + xl + '" y2="' + brs[brs.length - 1] + '"/><line class="slWire" x1="' + xr + '" y1="' + rows[0] + '" x2="' + xr + '" y2="' + brs[brs.length - 1] + '"/>';
+    const glow = lv ? (lv === 'up' ? 13 : lv === 'same' ? 10 : 7) : 0;
+    rows.forEach(y => {
+      const xs = []; for (let i = 0; i < k; i++) xs.push(xl + (xr - xl) * (i + 1) / (k + 1));
+      let px = xl; for (const x of xs) { h += '<line class="slWire" x1="' + px + '" y1="' + y + '" x2="' + (x - 6) + '" y2="' + y + '"/>'; px = x + 6; }
+      h += '<line class="slWire" x1="' + px + '" y1="' + y + '" x2="' + xr + '" y2="' + y + '"/>';
+      for (const x of xs) h += (glow ? '<circle class="slBulbG is' + lv + '" cx="' + x + '" cy="' + y + '" r="' + glow + '"/>' : '') + '<circle class="slBulb" cx="' + x + '" cy="' + y + '" r="6"/><path class="slBulbX" d="M' + (x - 4.2) + ' ' + (y - 4.2) + 'L' + (x + 4.2) + ' ' + (y + 4.2) + 'M' + (x + 4.2) + ' ' + (y - 4.2) + 'L' + (x - 4.2) + ' ' + (y + 4.2) + '"/>';
+    });
+    brs.forEach(y => {
+      const xs = []; for (let i = 0; i < bs; i++) xs.push(xl + (xr - xl) * (i + 1) / (bs + 1));
+      let px = xl; for (const x of xs) { h += '<line class="slWire" x1="' + px + '" y1="' + y + '" x2="' + (x - 3) + '" y2="' + y + '"/><line class="slCell" x1="' + (x - 3) + '" y1="' + (y - 10) + '" x2="' + (x - 3) + '" y2="' + (y + 10) + '"/><line class="slCell" x1="' + (x + 3) + '" y1="' + (y - 5) + '" x2="' + (x + 3) + '" y2="' + (y + 5) + '"/>'; px = x + 3; }
+      h += '<line class="slWire" x1="' + px + '" y1="' + y + '" x2="' + xr + '" y2="' + y + '"/>';
+    });
+    if (n + bp > 2) for (const y of rows.concat(brs).slice(1, -1)) h += '<circle class="slDot" cx="' + xl + '" cy="' + y + '" r="2.4"/><circle class="slDot" cx="' + xr + '" cy="' + y + '" r="2.4"/>';
+    return { h, bottom: brs[brs.length - 1] + 12 };
+  };
+  // o = { cks, at, lv: { 回路: 'same'… }, ref（基準の回路）, sel: Set（選んだ回路の印）}
+  const bulbSvg = o => {
+    const cks = o.cks || [], list = isInt(o.at) ? [o.at] : cks.map((_, i) => i), all = (o.ref ? [{ c: o.ref, ref: true }] : []).concat(list.map(i => ({ c: cks[i], i }))).filter(x => !!x.c);
+    // cols があれば、その数ごとに折り返す（せまい画面で回路が小さくなりすぎないように）
+    const cols = isInt(o.cols) && o.cols > 0 ? o.cols : Math.max(1, all.length), rows = [];
+    all.forEach((x, k) => { const r = Math.floor(k / cols); (rows[r] = rows[r] || []).push([x, k % cols]); });
+    let h = '', y0 = 0;
+    rows.forEach(row => {
+      let g = '', maxB = 0;
+      row.forEach(([x, c]) => {
+        const ox = c * 112, r = bulbOne(x.c, ox, x.ref ? (o.lvRef ? 'same' : '') : o.lv && o.lv[x.i]);
+        g += (x.ref ? '<rect class="slRef" x="' + (ox - 3) + '" y="0" width="106" height="' + (r.bottom + 2) + '" rx="8"/>' : '') + r.h;
+        maxB = Math.max(maxB, r.bottom);
+      });
+      row.forEach(([x, c]) => { const ox = c * 112; g += '<text class="slName" x="' + (ox + 50) + '" y="' + (maxB + 16) + '" text-anchor="middle">' + H(x.ref ? '基準' : x.c.name || '') + (!x.ref && o.lv && o.lv[x.i] ? '：' + LV[o.lv[x.i]] : '') + '</text>'; });
+      h += '<g transform="translate(0 ' + y0 + ')">' + g + '</g>';
+      y0 += maxB + 26;
+    });
+    const vw = Math.min(cols, all.length) * 112 - 12;
+    return '<svg class="slSvg slBulbF' + (all.length <= 2 ? ' isTwo' : cols === 2 ? ' isC2' : '') + '" viewBox="-4 -2 ' + (vw + 8) + ' ' + (y0 + 2) + '" role="img" aria-label="豆電球の回路の図">' + h + '</svg>';
+  };
+  // 注射器（たて）：o = { water, tip, pred（予想の線）, lab: { water, tip, gap }, from（動く前の先。あれば、その位置から動かす）, anim,
+  //   hide（中を「？」にする：おしたあとの水面を予想するとき）, pick（目盛りを押せる）, grid（解答らんの点線） }
+  // ピストンの棒は図の上のふちから先まで。動くときは、先が from から tip へ動き、棒がのびちぢみする
+  const SY = v => 262 - v * 8;
+  const syrSvg = o => {
+    const w = Number(o.water), t = Number(o.tip), mv = !!o.anim && !reduce() && Number.isFinite(o.from) && o.from !== t;
+    let h = '<rect class="slRub" x="96" y="276" width="108" height="9" rx="2"/><rect class="slNoz" x="144" y="262" width="12" height="14"/>';
+    if (o.hide) h += '<rect class="slUnk" x="121" y="' + SY(t) + '" width="58" height="' + (262 - SY(t)) + '"/><text class="slUnkT" x="150" y="' + ((SY(t) + 262) / 2 + 7) + '" text-anchor="middle">？</text>';
+    else {
+      h += '<rect class="slWater" x="121" y="' + SY(w) + '" width="58" height="' + (262 - SY(w)) + '"/>';
+      const air = '<rect class="slAir" x="121" y="' + SY(t) + '" width="58" height="' + Math.max(0, SY(w) - SY(t)) + '"/>';
+      h += mv ? '<g class="slAirA" style="transform-origin:150px ' + SY(w) + 'px;--sy:' + ((SY(w) - SY(o.from)) / Math.max(1, SY(w) - SY(t))).toFixed(3) + '">' + air + '</g>' : air;
+    }
+    for (let v = 1; v <= 27; v++) { const y = SY(v), big = v % 5 === 0; h += '<line class="slTick" x1="' + (big ? 106 : 112) + '" y1="' + y + '" x2="120" y2="' + y + '"/>' + (big ? '<text class="slNum" x="102" y="' + (y + 4.5) + '" text-anchor="end">' + v + '</text>' : ''); }
+    h += '<line class="slBarrel" x1="120" y1="34" x2="120" y2="262"/><line class="slBarrel" x1="180" y1="34" x2="180" y2="262"/><line class="slBarrel" x1="120" y1="262" x2="180" y2="262"/>';
+    if (o.grid) for (const v of [5, 10, 15, 20, 25]) h += '<line class="slGrid" x1="121" y1="' + SY(v) + '" x2="179" y2="' + SY(v) + '"/>';
+    const rodH = SY(t) - 7;
+    h += '<rect class="slRod' + (mv ? ' slRodA' : '') + '" x="145" y="0" width="10" height="' + rodH + '"' + (mv ? ' style="transform-origin:150px 0;--rs:' + ((SY(o.from) - 7) / rodH).toFixed(3) + '"' : '') + '/>';
+    h += '<g class="slHead"' + (mv ? ' style="--dy:' + (SY(o.from) - SY(t)) + 'px"' : '') + '><rect class="slPis" x="121" y="' + (SY(t) - 7) + '" width="58" height="7"/></g>';
+    const lab = o.lab || {}, R = (y, txt) => '<line class="slPtr" x1="182" y1="' + y + '" x2="196" y2="' + y + '"/><text class="slLab" x="200" y="' + (y + 4.5) + '">' + H(txt) + '</text>';
+    if (lab.water && !o.hide) h += R(SY(w), '水面' + (lab.num === false ? '' : '　' + w));
+    const gapOn = lab.gap && !o.hide && t > w;
+    // 空気のかっこを出すときは、名前を「先」に縮める（かっこと字が重ならないように）
+    if (lab.tip) h += R(SY(t), (gapOn ? '先' : 'ピストンの先') + (lab.num === false ? '' : '　' + t));
+    if (gapOn) { const ym = (SY(t) + SY(w)) / 2, fr = Number.isFinite(o.from) && o.from !== t ? (o.from - w) + '→' : '';
+      h += '<path class="slBr2" d="M252 ' + SY(t) + 'h6V' + SY(w) + 'h-6"/><text class="slLab isGap" x="264" y="' + (ym - 3) + '">空気</text><text class="slLab isGap" x="264" y="' + (ym + 13) + '">' + fr + (t - w) + '</text>'; }
+    if (Number.isFinite(o.pred)) { const y = SY(o.pred); h += '<line class="slPred" x1="112" y1="' + y + '" x2="188" y2="' + y + '"/><text class="slLab isPred" x="10" y="' + (y + 4.5) + '">予想</text>'; }
+    if (o.pick) for (let v = 1; v <= 27; v++) h += '<rect class="slHit" data-hp="sy:' + v + '" x="96" y="' + (SY(v) - 4) + '" width="100" height="8"/>';
+    const svg = '<svg class="slSvg slSyr' + (mv ? ' isAnim' : '') + '" viewBox="0 0 320 290" role="img" aria-label="注射器の図。目盛りは下から5、10、15、20、25">' + h + '</svg>';
+    return (o.cap ? '<p class="slCap2">' + H(o.cap) + '</p>' : '') + svg;
+  };
+  // 地図などの線の図：{ w, h, paths: ['M…'], dots: [[x, y]], labels: [{ t, x, y }] }
+  const PATH_OK = /^[MLHVZmlhvz0-9 .,\-]{1,4000}$/;
+  const shapeSvg = f => {
+    const W = Number(f.w) || 300, Ht = Number(f.h) || 300;
+    let h = '';
+    for (const p of f.paths || []) if (typeof p === 'string' && PATH_OK.test(p)) h += '<path class="slLand" d="' + p + '"/>';
+    for (const d of f.dots || []) if (Array.isArray(d)) h += '<circle class="slIsle" cx="' + Number(d[0]) + '" cy="' + Number(d[1]) + '" r="' + (Number(d[2]) || 1.8) + '"/>';
+    for (const l of f.labels || []) h += '<text class="slMapL' + (l.big ? ' isBig' : '') + '" x="' + Number(l.x) + '" y="' + Number(l.y) + '" text-anchor="middle">' + H(l.t) + '</text>';
+    return '<svg class="slSvg slMap" viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="' + H(f.alt || '図') + '">' + h + '</svg>';
+  };
+  // 絵（地図など。封の中のデータの画像だけ）：f = { kind:'img', src:'data:image/jpeg;base64,…', w, h, alt, marks:[{ x, y, n, name, t }] }
+  //   o = { sel（えらんでいる丸）, shown（日付を出した丸）, pick（丸を押せる） }。日付は図の下の行に出す（元の図の字を隠さない）
+  const IMG_OK = /^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/]+=*$/;
+  const imgOk = f => !!f && typeof f.src === 'string' && f.src.length <= 120000 && IMG_OK.test(f.src);
+  const imgSvg = (f, o) => {
+    if (!imgOk(f)) return '';
+    o = o || {};
+    const W = Number(f.w) || 600, Ht = Number(f.h) || 480, sel = new Set(o.sel || []), shown = new Set(o.shown || []), ms = Array.isArray(f.marks) ? f.marks : [];
+    let h = '<image href="' + f.src + '" x="0" y="0" width="' + W + '" height="' + Ht + '"/>';
+    if (!o.bare || f.lab) ms.forEach((m, i) => {
+      const x = Number(m.x), y = Number(m.y); if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      const on = !f.lab && (sel.has(i) || shown.has(i));
+      h += '<g class="slMark' + (on ? ' isOn' : '') + '"><circle cx="' + x + '" cy="' + y + '" r="21"/><text x="' + x + '" y="' + (y + 9) + '" text-anchor="middle">' + H(m.n || String(i + 1)) + '</text></g>';
+      if (o.pick) {
+        let r = 46;
+        ms.forEach((n, j) => { if (j !== i) { const d = Math.hypot(Number(n.x) - x, Number(n.y) - y); if (Number.isFinite(d)) r = Math.min(r, Math.floor(d / 2) - 1); } });
+        h += '<circle class="slHit" data-hp="mp:' + i + '" cx="' + x + '" cy="' + y + '" r="' + Math.max(21, r) + '"/>';
+      }
+    });
+    const list = ms.map((m, i) => shown.has(i) && m.t ? '<span><b>' + H(m.n || String(i + 1)) + '</b>' + H(m.name ? '　' + m.name : '') + '：' + H(m.t) + '</span>' : '').filter(Boolean);
+    return '<svg class="slSvg slImg" viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="' + H(f.alt || '図') + '">' + h + '</svg>' +
+      (list.length ? '<p class="slMarkL">' + list.join('') + '</p>' : '');
+  };
+  // 花びらのつき方（くらべる図）：f = { kind:'petals', items:[{ name, joined, t }] }（言葉は封の中のデータ）
+  const petalsSvg = f => {
+    const it = Array.isArray(f.items) ? f.items.slice(0, 4) : [], cw = 120;
+    let h = '';
+    it.forEach((p, k) => {
+      const cx = k * cw + 60, cy = 52;
+      if (p.joined) {
+        h += '<circle class="slPetJ" cx="' + cx + '" cy="' + cy + '" r="38"/>';
+        for (let i = 0; i < 5; i++) { const a = (i * 72 - 90) * Math.PI / 180; h += '<line class="slPetL" x1="' + (cx + Math.cos(a) * 11).toFixed(1) + '" y1="' + (cy + Math.sin(a) * 11).toFixed(1) + '" x2="' + (cx + Math.cos(a) * 38).toFixed(1) + '" y2="' + (cy + Math.sin(a) * 38).toFixed(1) + '"/>'; }
+      } else {
+        for (let i = 0; i < 5; i++) h += '<ellipse class="slPetS" cx="' + cx + '" cy="' + (cy - 23) + '" rx="10" ry="16" transform="rotate(' + (i * 72) + ' ' + cx + ' ' + cy + ')"/>';
+      }
+      h += '<circle class="slPetC" cx="' + cx + '" cy="' + cy + '" r="8"/><text class="slName" x="' + cx + '" y="112" text-anchor="middle">' + H(p.name || '') + '</text>' +
+        '<text class="slPetT" x="' + cx + '" y="130" text-anchor="middle">' + H(String(p.t || '').slice(0, 12)) + '</text>';
+    });
+    return '<svg class="slSvg slPet" viewBox="0 0 ' + Math.max(cw, it.length * cw) + ' 138" role="img" aria-label="花びらのつき方をくらべる図">' + h + '</svg>';
+  };
+  // 山の天気：f = { kind:'mount', show:['wind','up','cold','cloud'], lab:{ wind, up, cold, cloud } }（わかった順に足す。言葉は封の中のデータ）
+  const mountSvg = f => {
+    const sh = new Set(Array.isArray(f.show) ? f.show : []);
+    // 山は (60,150)-(180,38)-(300,150)。風は山の手前で止め、上がる矢印は左の斜面の少し外側を通す
+    let h = '<path class="slLand" d="M60 150L180 38L300 150Z"/><line class="slWire" x1="0" y1="150" x2="320" y2="150"/>';
+    const lb = k => H(String((f.lab && f.lab[k]) || '').slice(0, 12));
+    if (sh.has('wind')) h += '<path class="slArrow" d="M4 138H50"/><path class="slArrowH" d="M50 132L61 138L50 144Z"/><text class="slName" x="8" y="126">' + lb('wind') + '</text>';
+    if (sh.has('up')) h += '<path class="slArrow isUp" d="M75 119L129 69"/><path class="slArrowH isUp" d="M137 62L133 74L125 65Z"/><text class="slName" x="2" y="56">' + lb('up') + '</text>';
+    if (sh.has('cold')) h += '<text class="slName isCold" x="180" y="104" text-anchor="middle">' + lb('cold') + '</text>';
+    if (sh.has('cloud')) h += '<path class="slCloud" d="M138 34a14 14 0 0 1 24-12a17 17 0 0 1 30 4a12 12 0 0 1 4 24H142a12 12 0 0 1-4-16Z"/>' +
+      [126, 140, 154].map(x => '<line class="slRain" x1="' + x + '" y1="56" x2="' + (x - 6) + '" y2="72"/>').join('') + '<text class="slName" x="226" y="34">' + lb('cloud') + '</text>';
+    return '<svg class="slSvg slMount" viewBox="0 0 320 160" role="img" aria-label="山に風がふく図">' + h + '</svg>';
+  };
+  // 季節の帯：f = { kind:'season', rows:[{ name, from, to }] }（月。10→4 のように年をまたいでもよい）
+  const seasonSvg = f => {
+    const rows = Array.isArray(f.rows) ? f.rows.slice(0, 3) : [], x0 = 92, w = 18, mx = m => x0 + (m - 1) * w;
+    let h = '';
+    for (let m = 1; m <= 12; m++) h += '<text class="slMon" x="' + (mx(m) + w / 2) + '" y="14" text-anchor="middle">' + m + '</text>';
+    rows.forEach((r, k) => {
+      const y = 24 + k * 30, a = Number(r.from), b = Number(r.to);
+      h += '<text class="slName" x="' + (x0 - 6) + '" y="' + (y + 17) + '" text-anchor="end">' + H(r.name || '') + '</text><rect class="slSeaBg" x="' + x0 + '" y="' + y + '" width="' + (12 * w) + '" height="22" rx="4"/>';
+      if (a >= 1 && a <= 12 && b >= 1 && b <= 12) {
+        const segs = a <= b ? [[a, b]] : [[a, 12], [1, b]];
+        for (const [p, q] of segs) h += '<rect class="slSea' + (k ? ' isOther' : '') + '" x="' + mx(p) + '" y="' + y + '" width="' + ((q - p + 1) * w) + '" height="22" rx="4"/>';
+      }
+    });
+    return '<svg class="slSvg slSeason" viewBox="0 0 ' + (x0 + 12 * w + 4) + ' ' + (30 + rows.length * 30) + '" role="img" aria-label="葉をつけている月の図">' + h + '</svg>';
+  };
+  // 文の板（記述の資料など）：{ kind:'note', rows: ['…'] }
+  const noteBox = f => '<div class="slNote">' + (f.rows || []).map(r => '<p>' + H(r) + '</p>').join('') + '</div>';
+
+  /* ================= さしこむ部分（補助輪） ================= */
+  const has = (ctx, k) => !!ctx.vals && Object.prototype.hasOwnProperty.call(ctx.vals, k);
+  const ST = ctx => { const k = ctx.step ? 's:' + ctx.step.id : '_'; const st = ctx.state || {}; return st[k] || (st[k] = {}); };
+  const shared = ctx => { const st = ctx.state || {}; return st._ || (st._ = { first: [] }); };
+  const spOf = ctx => (ctx.item && ctx.item.sp) || null;
+  const figOf = (ctx, name) => { const sp = spOf(ctx); return sp && sp.fig && name ? sp.fig[name] || null : null; };
+  // ある問題の「光っている辺」：段の state のためした結果（なければ、前の段で確かめた配線 lit: 'w'）
+  const ledFig = (f, ctx, dyn) => {
+    const names = f.names || KANA, o = { names, per: f.per, show: f.show, goal: f.goal, digit: !!f.digit };
+    let w = wNum(f.w || {}, names);
+    if (dyn && dyn.w) w = dyn.w;
+    o.w = w;
+    if (dyn && dyn.lit) { o.lit = dyn.lit; o.anim = dyn.anim; o.order = dyn.order; }
+    else if (f.lit === 'w') o.lit = ledLit(w).e;   // 前の段で確かめた配線を、光ったまま見せる
+    if (dyn && dyn.hot) o.hot = dyn.hot;
+    if (dyn && dyn.anim) dyn.anim = false;   // 動くのは、ためした1回だけ
+    return ledSvg(o);
+  };
+  const figH = (f, ctx, dyn) => {
+    if (!f || typeof f !== 'object') return '';
+    if (Array.isArray(f.stack)) return '<div class="slStack">' + f.stack.map(n => figH(figOf(ctx, n), ctx, dyn)).join('') + '</div>';
+    switch (f.kind) {
+      case 'led': return ledFig(f, ctx, dyn);
+      case 'digits': return digitsSvg();
+      case 'rule': return ruleSvg({ lit: f.lit });
+      case 'bridge': {
+        if (f.lit === 'all') { const lit = {}; (f.cks || []).forEach((ck, i) => { lit[i] = brLit(ck); }); return bridgeSvg({ cks: f.cks, lit, count: (f.cks || []).map(ck => brLit(ck).size) }); }
+        // 道ごとに予想する段では、その回路だけを、＋－の印と道の番号つきで（道の線は、通れるかどうかを見せない）
+        const bs = dyn && ctx.step && ctx.step.do === 'brpath' ? ctx.step.ck : null, ck = isInt(bs) ? (f.cks || [])[bs] : null;
+        const ways = dyn && dyn.ways ? dyn.ways : ck ? { [bs]: brPaths(ck) } : null;
+        return bridgeSvg({ cks: f.cks, at: isInt(bs) ? bs : f.at, lit: dyn && dyn.lit, stop: dyn && dyn.stop, ways, pm: f.pm || isInt(bs), count: dyn && dyn.count });
+      }
+      case 'bulb': {
+        const bs = dyn && ctx.step && ctx.step.do === 'bulbcmp' ? ctx.step.ck : null;
+        const all = f.lv === 'all' ? Object.fromEntries((f.cks || []).map((c, i) => [i, bulbLv(c)])) : null;
+        return bulbSvg({ cks: f.cks, at: isInt(bs) ? bs : f.at, lv: (dyn && dyn.lv) || all, ref: f.ref, lvRef: !!((dyn && dyn.lv) || all), cols: f.cols });
+      }
+      case 'syr': {
+        if (dyn && ctx.step && ctx.step.do === 'syr') { const r = syrSvg(STEPS.syr.view(ctx.step, dyn)); if (dyn.syr) dyn.syr.anim = false; return r; }
+        const lab = {};
+        for (const k of ['water', 'tip', 'gap']) { const c = f.lab && f.lab[k]; lab[k] = c === true || (typeof c === 'string' && has(ctx, c)); }
+        return syrSvg({ water: f.water, tip: f.tip, grid: f.grid, lab });
+      }
+      case 'shape': return shapeSvg(f);
+      case 'note': return noteBox(f);
+      case 'img': {
+        const mp = dyn && ctx.step && ctx.step.do === 'mappick';
+        // 元の問い（bare）では、練習の丸も日付も出さない
+        return imgSvg(f, ctx.view === 'bare' ? { bare: true } : mp ? { sel: dyn.sel, shown: dyn.shown, pick: !dyn.ok } : { shown: shared(ctx).map });
+      }
+      case 'petals': return petalsSvg(f);
+      case 'mount': return mountSvg(f);
+      case 'season': return seasonSvg(f);
+      default: return '';
+    }
+  };
+  const board = ctx => {
+    const sp = spOf(ctx); if (!sp || !sp.fig) return '';
+    if (ctx.view === 'bare') return '<div class="slFig isBare">' + figH(figOf(ctx, (sp.blank && sp.blank.fig) || 'orig'), ctx, null) + '</div>';
+    const s = ctx.step, name = ctx.fin ? (ctx.fin.fig || 'main') : (s && s.fig) || 'main';
+    const dyn = s && s.kind === 'custom' ? ST(ctx) : null;
+    if (!ctx.fin && s && s.kind === 'custom' && s.do === 'syr' && !s.fig) { const r = syrSvg(STEPS.syr.view(s, dyn)); if (dyn.syr) dyn.syr.anim = false; return '<div class="slFig">' + r + '</div>'; }
+    return '<div class="slFig">' + figH(figOf(ctx, name), ctx, dyn) + '</div>';
+  };
+
+  // ---------- custom の段 ----------
+  const btn = (hp, txt, o) => '<button type="button" class="slB' + (o && o.cls ? ' ' + o.cls : '') + '" data-hp="' + H(hp) + '"' + (o && o.on != null ? ' aria-pressed="' + !!o.on + '"' : '') + (o && o.dis ? ' disabled' : '') + (o && o.lab ? ' aria-label="' + H(o.lab) + '"' : '') + '>' + H(txt) + '</button>';
+  const row = (lab, inner, cls) => '<div class="slRow' + (cls ? ' ' + cls : '') + '">' + (lab ? '<span class="slRowL">' + H(lab) + '</span>' : '') + '<div class="slBtns">' + inner + '</div></div>';
+  const go = (hp, txt, dis) => '<div class="hitoAction slGo">' + btn(hp, txt, { cls: 'slGoB', dis }) + '</div>';
+  const msg = t => t ? '<p class="slMsg" role="status">' + H(t) + '</p>' : '';
+  const digitGrid = (sel, pre, nonum) => '<div class="slGrid10 hitoChoices">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => btn(pre + d, String(d), { on: sel === d, cls: 'slD' })).join('') + (nonum ? btn(pre + 'x', '数字にならない', { on: sel === 'x', cls: 'slDx' }) : '') + '</div>';
+  const nm = (f, s, i) => String((f && f.names) || KANA)[(s === 'top' ? 0 : 4) + i];
+  const sideIdx = (f, v) => { const n = String((f && f.names) || KANA), i = n.indexOf(String(v)); return i < 0 ? null : { s: i < 4 ? 'top' : 'bot', i: i % 4 }; };
+  // まちがい：一言は共通部品が下に出す（同じ文を2か所に出さない）
+  const ng = (ctx, st) => {
+    const t = st.say; st.say = '';
+    ctx.answer({ say: t });
+    // 共通部品はまちがいのとき図だけ描きなおすので、答える所（.slWork）はここで描きなおす（一言の欄はそのまま）
+    try { const S = stepOf(ctx), el = document.querySelector('#hitoView .slWork'); if (S && el) el.innerHTML = S.work(ctx); } catch (e) {}
+    return false;
+  };
+  const okFirst = (ctx, ok) => { const st = ST(ctx), sh = shared(ctx); if (ctx.step && ctx.step.vary && !st.firstDone) { st.firstDone = true; sh.first.push(!!ok); } };
+
+  const STEPS = {
+    // LED：＋（と－）が決まった四角で、次に進む角／－の角／＋の角を選んで、ためす
+    ledwire: {
+      work(ctx) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'main') || {};
+        if (st.ok) return msg(st.say) + (st.cmp ? row('くらべる', st.cmp.map((c, k) => btn('lw:c' + k, c.t, { on: st.view === k })).join('')) : '') + go('lw:next', '次へ');
+        return row(x.lab || '', (x.cands || []).map(c => btn('lw:p' + c, c, { on: st.pick === c, cls: 'slK' })).join('')) + msg(st.say) + go('lw:test', x.go || 'ためす', st.pick == null);
+      },
+      click(ctx, hp) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'main') || {}, names = f.names || KANA;
+        if (hp.startsWith('lw:p')) { if (st.ok) return; st.pick = hp.slice(4); st.say = ''; st.hot = null; st.lit = null; st.w = null; return true; }
+        if (hp.startsWith('lw:c') && st.cmp) { const k = Number(hp.slice(4)), c = st.cmp[k]; if (!c) return; st.view = k; st.w = c.w; st.lit = ledLit(c.w).e; st.anim = false; st.say = c.say; return true; }
+        if (hp === 'lw:next' && st.ok) { ctx.answer('ok'); return false; }
+        if (hp !== 'lw:test' || st.pick == null) return;
+        const base = wNum(f.w || {}, names), w = JSON.parse(JSON.stringify(base)), side = x.side || 'top', pk = sideIdx(f, st.pick);
+        if (!pk || pk.s !== side) return;
+        w[side] = Object.assign({ p: null, m: null }, w[side]);
+        if (x.ask === 'next') {
+          // ＋の角から、時計回りのとなり（三角の向き）なら進める。進めたら－まで光る
+          const p = w[side].p, cw = (p + 1) % 4;
+          if (pk.i !== cw) { st.hot = { s: side, i: pk.i === (p + 3) % 4 ? pk.i : p }; st.lit = null; st.w = w; st.say = (x.say && x.say[st.pick]) || x.h || ''; okFirst(ctx, false); return ng(ctx, st); }
+          st.w = w; st.lit = ledLit(w).e; st.order = []; (ledPath(w[side].p, w[side].m) || []).forEach(i => st.order.push({ s: side, i })); st.anim = true; st.ok = true; st.hot = null;
+          st.say = (x.yes || '') ; okFirst(ctx, true); return true;
+        }
+        w[side][x.ask === 'p' ? 'p' : 'm'] = pk.i;
+        const r = ledLit(w), d = r.seg.size ? digitOf(r.seg) : -1;
+        st.w = w; st.lit = r.e; st.anim = true; st.order = (r.e[side] || []).map(i => ({ s: side, i }));
+        if (d === x.goal) {
+          st.ok = true; st.say = x.yes || ''; okFirst(ctx, true);
+          // くらべる：データの cmp（角の名前）ごとに、その角でつないだときの光り方を押し分けられる
+          if (Array.isArray(x.cmp) && x.cmp.length) {
+            st.cmp = x.cmp.map(n => { const q = sideIdx(f, n); if (!q || q.s !== side) return null; const v = JSON.parse(JSON.stringify(w)); v[side][x.ask === 'p' ? 'p' : 'm'] = q.i; return { t: n + 'でつなぐ', w: v, say: (x.cmpSay && x.cmpSay[n]) || '' }; }).filter(Boolean);
+            st.view = st.cmp.findIndex(c => c.t === st.pick + 'でつなぐ');
+          } else if (st.miss) st.cmp = [{ t: st.miss.t, w: st.miss.w, say: st.miss.say }, { t: st.pick + 'でつなぐ', w, say: x.yes || '' }], st.view = 1;
+          return true;
+        }
+        st.say = (x.say && x.say[st.pick]) || (d >= 0 ? '光ったのは数字の' + d + 'だね。めあての形とくらべよう。' : '数字にならなかったね。めあての形とくらべよう。');
+        st.miss = { t: st.pick + 'でつなぐ', w: JSON.parse(JSON.stringify(w)), say: st.say };
+        okFirst(ctx, false); return ng(ctx, st);
+      },
+    },
+    // LED：配線から数字を予想 → ためす。ちがったら、四角ごとに＋から－までたどってから、もう一度
+    leddigit: {
+      work(ctx) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'main') || {};
+        if (st.ok) return msg(st.say) + go('ld:next', '次へ');
+        if (st.ph === 'trace') {
+          const cur = st.cur, s = st.side, nb = [(cur + 1) % 4, (cur + 3) % 4].sort();
+          return '<p class="slQ">' + H((s === 'top' ? '上' : '下') + 'の四角。いまは' + nm(f, s, cur) + '。次に進めるのは？') + '</p>' + row('', nb.map(i => btn('ld:t' + i, nm(f, s, i), { cls: 'slK' })).join('')) + msg(st.say);
+        }
+        const again = st.ph === 'again';
+        return (again ? '<p class="slQ">光った線で、どの数字になる？</p>' : '') + digitGrid(st.pick, 'ld:d', !!x.nonum) + msg(st.say) + go('ld:test', again ? '決める' : (x.go || 'ためす'), st.pick == null);
+      },
+      click(ctx, hp) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'main') || {}, w = wNum(f.w || {}, f.names || KANA);
+        if (hp === 'ld:next' && st.ok) { ctx.answer('ok'); return false; }
+        if (hp.startsWith('ld:d')) { if (st.ok) return; const v = hp.slice(4); st.pick = v === 'x' ? 'x' : Number(v); st.say = ''; return true; }
+        const r = ledLit(w), d = r.seg.size ? digitOf(r.seg) : -1, want = d >= 0 ? d : 'x';
+        if (hp === 'ld:test' && st.pick != null) {
+          if (st.pick === want) {
+            st.ok = true; st.lit = r.e; st.w = w; st.anim = st.ph !== 'again'; st.order = []; for (const s of ['top', 'bot']) (r.e[s] || []).forEach(i => st.order.push({ s, i }));
+            st.say = st.ph === 'again' ? (x.yes2 || x.yes || '') : (x.yes || ''); okFirst(ctx, st.ph !== 'again'); return true;
+          }
+          if (st.ph === 'again') { st.say = x.h2 || '光った線をもう一度見よう。どの数字の形かな。'; return ng(ctx, st); }
+          okFirst(ctx, false);
+          // 予想がちがった：光らせずに、上の四角からたどる
+          st.ph = 'trace'; st.side = w.top ? 'top' : 'bot'; st.cur = w[st.side].p; st.lit = { top: [], bot: [] }; st.order = []; st.w = w; st.pick = null;
+          st.say = x.miss || 'ちがうみたい。四角ごとに、＋から－までたどってみよう。';
+          return ng(ctx, st);
+        }
+        if (hp.startsWith('ld:t') && st.ph === 'trace') {
+          const i = Number(hp.slice(4)), s = st.side, cw = (st.cur + 1) % 4;
+          if (i !== cw) { st.hot = { s, i: i === (st.cur + 3) % 4 ? i : st.cur }; st.say = x.back || '三角の向きを見よう。三角の先の方へだけ進めるよ。'; return ng(ctx, st); }
+          st.hot = null; st.lit[s].push(st.cur); st.order.push({ s, i: st.cur }); st.cur = cw; st.anim = false;
+          if (st.cur === w[s].m) {
+            if (s === 'top' && w.bot) { st.side = 'bot'; st.cur = w.bot.p; st.say = '－極に着いたので、上はここで止まるよ。次は下の四角。'; }
+            else { st.ph = 'again'; st.say = '－極に着いたので、ここで止まるよ。'; }
+          } else st.say = '';
+          return true;
+        }
+      },
+    },
+    // 予想だけ（あとの段でたしかめる）。数字の予想
+    ledguess: {
+      work(ctx) { const st = ST(ctx); return digitGrid(st.pick, 'lg:d', false) + go('lg:go', '予想を決める', st.pick == null); },
+      click(ctx, hp) {
+        const st = ST(ctx);
+        if (hp.startsWith('lg:d')) { st.pick = Number(hp.slice(4)); return true; }
+        if (hp === 'lg:go' && st.pick != null) { shared(ctx).pred = st.pick; ctx.answer('ok'); return false; }
+      },
+    },
+    // LED：1つの四角で＋と－を自由につなぎかえて、ためす。通った辺の数の最大を答える
+    ledfree: {
+      work(ctx) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'main') || {}, s = x.side || 'top', p = st.p, m = st.m;
+        const cs = [0, 1, 2, 3];
+        let h = row('＋をつなぐ角', cs.map(i => btn('lf:p' + i, nm(f, s, i), { on: p === i, cls: 'slK' })).join('')) + row('－をつなぐ角', cs.map(i => btn('lf:m' + i, nm(f, s, i), { on: m === i, cls: 'slK', dis: p === i })).join(''));
+        h += msg(st.say) + '<div class="hitoAction slGo">' + btn('lf:test', 'ためす', { cls: 'slGoB', dis: p == null || m == null || p === m }) + '</div>';
+        if (st.n) h += '<p class="slQ">' + H(x.ask || '－に着くまでに、いちばん多くて何辺通れる？') + '</p><div class="slBtns hitoChoices">' + [1, 2, 3, 4].map(k => btn('lf:a' + k, k + '辺', { cls: 'slK' })).join('') + '</div>';
+        return h;
+      },
+      click(ctx, hp) {
+        const x = ctx.step, st = ST(ctx), s = x.side || 'top';
+        if (hp.startsWith('lf:p')) { st.p = Number(hp.slice(4)); if (st.m === st.p) st.m = null; st.lit = null; st.say = ''; return true; }
+        if (hp.startsWith('lf:m')) { st.m = Number(hp.slice(4)); st.lit = null; st.say = ''; return true; }
+        if (hp === 'lf:test' && st.p != null && st.m != null && st.p !== st.m) {
+          const w = { top: null, bot: null }; w[s] = { p: st.p, m: st.m };
+          const r = ledLit(w); st.w = w; st.lit = r.e; st.anim = true; st.order = (r.e[s] || []).map(i => ({ s, i })); st.n = (st.n || 0) + 1;
+          st.best = Math.max(st.best || 0, r.e[s].length); st.say = '通った辺は' + r.e[s].length + '本。' + (st.n > 1 ? 'これまでで、いちばん多いのは' + st.best + '本。' : 'ほかのつなぎ方も、ためしてみよう。');
+          return true;
+        }
+        if (hp.startsWith('lf:a') && st.n) {
+          const k = Number(hp.slice(4));
+          if (k === x.ok) { ctx.answer('ok'); return false; }
+          st.say = k > x.ok ? (x.hi || '－の角で止まるので、4辺ぜんぶは通れないね。') : (x.lo || 'もっと多く通れるつなぎ方はないかな。＋の角と－の角を、となりにしてみよう。');
+          return ng(ctx, st);
+        }
+      },
+    },
+    // LED：つくれない数字を選ぶ。つくれる数字なら、つくれる配線を見せる
+    ledpick: {
+      work(ctx) { const st = ST(ctx), sh = shared(ctx); return (sh.pred != null ? '<p class="slPrev">最初の予想：' + H(sh.pred) + '</p>' : '') + digitGrid(st.pick, 'lp:d', false) + msg(st.say) + go('lp:go', '決める', st.pick == null); },
+      click(ctx, hp) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'main') || {};
+        if (hp.startsWith('lp:d')) { st.pick = Number(hp.slice(4)); st.say = ''; return true; }
+        if (hp !== 'lp:go' || st.pick == null) return;
+        if (st.pick === x.ok) { st.w = null; st.lit = null; ctx.answer('ok'); return false; }
+        const w = wireFor(st.pick);
+        if (w) {
+          const r = ledLit(w); st.w = w; st.lit = r.e; st.anim = true; st.order = []; for (const s of ['top', 'bot']) (r.e[s] || []).forEach(i => st.order.push({ s, i }));
+          const t = s => w[s] ? (s === 'top' ? '上' : '下') + 'は＋を' + nm(f, s, w[s].p) + '、－を' + nm(f, s, w[s].m) : '';
+          st.say = st.pick + 'は、' + [t('top'), t('bot')].filter(Boolean).join('、') + 'につなぐと、つくれるよ。';
+        } else st.say = x.h || '';
+        return ng(ctx, st);
+      },
+    },
+    // ダイオードの橋：＋から－までの道ごとに、通れるか予想 → ためす → 光ったLEDの数
+    brpath: {
+      ways(ctx) { const f = figOf(ctx, ctx.step.fig || 'main') || {}, ck = (f.cks || [])[ctx.step.ck]; return ck ? brPaths(ck) : []; },
+      work(ctx) {
+        const x = ctx.step, st = ST(ctx), W = STEPS.brpath.ways(ctx), pr = st.pr || (st.pr = {});
+        let h = '';
+        if (!st.tested) {
+          h += W.map((wy, k) => row('道' + (k + 1), btn('bp:' + k + ':1', '通れる', { on: pr[k] === 1, cls: 'slK' }) + btn('bp:' + k + ':0', '通れない', { on: pr[k] === 0, cls: 'slK' }), 'w' + (k + 1))).join('');
+          return h + msg(st.say) + go('bp:test', 'ためす', W.some((_, k) => pr[k] == null));
+        }
+        h += '<ul class="slWays">' + W.map((wy, k) => '<li>道' + (k + 1) + '：予想「' + (pr[k] ? '通れる' : '通れない') + '」→' + (wy.ok ? '通れた' : '通れない') + (pr[k] === (wy.ok ? 1 : 0) ? '　○' : '　ちがった') + '</li>').join('') + '</ul>';
+        if (st.ok) return h + msg(st.say) + go('bp:next', '次へ');
+        return h + '<p class="slQ">光ったLEDは何個？</p><div class="slBtns hitoChoices">' + [0, 1, 2, 3, 4].map(k => btn('bp:n' + k, k + '個', { cls: 'slK' })).join('') + '</div>' + msg(st.say);
+      },
+      click(ctx, hp) {
+        const x = ctx.step, st = ST(ctx), W = STEPS.brpath.ways(ctx), f = figOf(ctx, x.fig || 'main') || {}, ck = (f.cks || [])[x.ck];
+        if (!ck) return;
+        st.at = x.ck; st.pm = true;
+        if (hp === 'bp:next' && st.ok) { ctx.answer('ok'); return false; }
+        const m = /^bp:(\d+):([01])$/.exec(hp);
+        if (m && !st.tested) { (st.pr || (st.pr = {}))[Number(m[1])] = Number(m[2]); st.ways = { [x.ck]: W.map((wy, k) => Object.assign({}, wy, { focus: k === Number(m[1]) })) }; return true; }
+        if (hp === 'bp:test' && !st.tested && W.every((_, k) => st.pr[k] != null)) {
+          st.tested = true; st.lit = { [x.ck]: brLit(ck) }; st.stop = { [x.ck]: new Set(W.filter(w => !w.ok).map(w => w.stop)) }; st.ways = { [x.ck]: W };
+          const right = W.every((wy, k) => st.pr[k] === (wy.ok ? 1 : 0)); okFirst(ctx, right);
+          st.say = right ? '予想どおり。' : '予想とちがう道があったね。×の所で、三角が反対を向いているよ。';
+          return true;
+        }
+        const n = /^bp:n(\d)$/.exec(hp);
+        if (n && st.tested && !st.ok) {
+          const c = brLit(ck).size;
+          if (Number(n[1]) === c) { st.ok = true; st.count = { [x.ck]: c }; st.say = x.yes || ''; return true; }
+          st.say = '光っているLEDを、もう一度数えよう。'; return ng(ctx, st);
+        }
+      },
+    },
+    // 豆電球：基準とくらべて、同じ・明るい・暗いを予想 → ためす
+    bulbcmp: {
+      work(ctx) {
+        const x = ctx.step, st = ST(ctx);
+        if (st.ok) return msg(st.say) + go('bc:next', '次へ');
+        return row('基準とくらべると', ['up', 'same', 'down'].map(k => btn('bc:' + k, LV[k], { on: st.pick === k, cls: 'slK' })).join('')) + msg(st.say) + go('bc:test', 'ためす', st.pick == null);
+      },
+      click(ctx, hp) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'main') || {}, c = (f.cks || [])[x.ck];
+        if (!c) return;
+        st.at = x.ck;
+        if (hp === 'bc:next' && st.ok) { ctx.answer('ok'); return false; }
+        if (/^bc:(up|same|down)$/.test(hp) && !st.ok) { st.pick = hp.slice(3); st.say = ''; st.lv = null; return true; }
+        if (hp === 'bc:test' && st.pick) {
+          const lv = bulbLv(c); st.lv = { [x.ck]: lv };
+          if (st.pick === lv) { st.ok = true; st.say = (x.yes || '') ; okFirst(ctx, true); return true; }
+          okFirst(ctx, false); st.say = (x.say && x.say[st.pick]) || '豆電球の光り方を、基準とくらべよう。'; return ng(ctx, st);
+        }
+      },
+    },
+    // 地図で場所をえらぶ：丸（図の上でも、下のボタンでも）を need か所えらぶ → 日付を見る（図の下に日付が残る。あとの段でも出る）
+    mappick: {
+      work(ctx) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'map') || {}, ms = f.marks || [], sel = st.sel || [], need = x.need || 2;
+        if (st.ok) return msg(st.say) + go('mp:next', '次へ');
+        return '<p class="slNote2">地図の丸を押して、' + need + 'か所えらぼう（いま' + sel.length + 'か所）。</p>' +
+          row('', ms.map((m, i) => btn('mp:' + i, (m.n || String(i + 1)) + (m.name ? '　' + m.name : ''), { on: sel.includes(i) })).join('')) + msg(st.say) + go('mp:see', '日付を見る', sel.length < need);
+      },
+      click(ctx, hp) {
+        const x = ctx.step, st = ST(ctx), f = figOf(ctx, x.fig || 'map') || {}, ms = f.marks || [], need = x.need || 2;
+        st.sel = st.sel || [];
+        if (hp === 'mp:next' && st.ok) { ctx.answer('ok'); return false; }
+        const m = /^mp:(\d+)$/.exec(hp);
+        if (m && !st.ok) { const i = Number(m[1]); if (!ms[i]) return; const k = st.sel.indexOf(i); if (k >= 0) st.sel.splice(k, 1); else st.sel.push(i); st.say = ''; return true; }
+        if (hp === 'mp:see' && !st.ok && st.sel.length >= need) {
+          st.shown = st.sel.slice(); shared(ctx).map = st.shown.slice();
+          if (new Set(st.shown.map(i => ms[i] && ms[i].t)).size >= 2) { st.ok = true; st.say = x.yes || '日付が出たね。くらべてみよう。'; return true; }
+          st.say = '同じくらいの日付だね。ちがいが見える場所を、もう1か所えらぼう。'; return true;
+        }
+      },
+    },
+    // 注射器：予想の線を引いて（目盛りを押す・▲▼）または候補を選んで → これで試す（手をはなす）→ 動く → くらべる。
+    // pk: 'water'（おしたときの水面。予想の図は、おしたあとの先と「？」の中）| 'tip'（おしたあと手をはなしたときの先）
+    syr: {
+      cond(x) { return { w: Number(x.water), t0: Number(x.tip0), tp: Number(x.tipP) }; },
+      view(x, st) {
+        const c = STEPS.syr.cond(x);
+        if (st.syr) return Object.assign({ lab: { water: true, tip: true, gap: true } }, st.syr);
+        if (x.pk === 'water') return { water: c.w, tip: c.tp, hide: true, pred: st.pred, pick: !st.ok, lab: { tip: true }, cap: x.vary ? 'はじめは水面' + c.w + '・先' + c.t0 + '。先を' + c.tp + 'までおした図に、水面の予想の線を引こう。' : '' };
+        return { water: c.w, tip: c.tp, pred: st.pred, pick: !x.cands && !st.ok, lab: { water: true, tip: true, gap: true } };
+      },
+      work(ctx) {
+        const x = ctx.step, st = ST(ctx), c = STEPS.syr.cond(x);
+        if (!syrOk(c.w, c.t0, c.tp)) return '';
+        if (st.ok) return msg(st.say) + go('sy:next', '次へ');
+        if (x.cands) return row('', x.cands.map((cd, k) => btn('sy:c' + k, cd.t, { on: st.ci === k, cls: 'slK' })).join('')) + msg(st.say) + go('sy:test', x.go || '手をはなす', st.ci == null);
+        const v = st.pred;
+        return '<div class="slStep"><span class="slRowL">予想の線</span>' + btn('sy:-', '▼', { lab: '1目盛り下げる', dis: v == null || v <= 1 }) + '<output class="slVal">' + (v == null ? 'まだ' : v + 'の目盛') + '</output>' + btn('sy:+', '▲', { lab: '1目盛り上げる', dis: v != null && v >= 27 }) + '</div><p class="slTiny">図の目盛りを押しても、線を引けるよ。</p>' + msg(st.say) + go('sy:test', x.go || 'これで試す', v == null);
+      },
+      click(ctx, hp) {
+        const x = ctx.step, st = ST(ctx), c = STEPS.syr.cond(x);
+        if (!syrOk(c.w, c.t0, c.tp)) return;
+        if (hp === 'sy:next' && st.ok) { ctx.answer('ok'); return false; }
+        if (st.ok) return;
+        if (/^sy:\d+$/.test(hp) && !x.cands) { st.pred = Number(hp.slice(3)); st.say = ''; st.syr = null; return true; }
+        if (hp === 'sy:+' || hp === 'sy:-') { if (x.cands) return; const d = hp === 'sy:+' ? 1 : -1; st.pred = Math.max(1, Math.min(27, (st.pred == null ? (x.pk === 'tip' ? c.tp : c.tp - 1) : st.pred) + d)); st.say = ''; st.syr = null; return true; }
+        if (/^sy:c\d+$/.test(hp) && x.cands) { const k = Number(hp.slice(4)); if (!x.cands[k]) return; st.ci = k; st.pred = Number(x.cands[k].v); st.say = ''; st.syr = null; return true; }
+        if (hp !== 'sy:test' || st.pred == null) return;
+        // ためす：おす（先 t0→tp。水面は動かない）／手をはなす（先 tp→t0。空気がもとの幅にもどる）
+        const push = x.pk !== 'tip';
+        st.syr = { water: c.w, tip: push ? c.tp : c.t0, from: push ? c.t0 : c.tp, anim: true, pred: st.pred };
+        const right = x.cands ? st.ci === x.ok : push ? st.pred === c.w : Math.abs(st.pred - c.t0) < 0.6;
+        okFirst(ctx, right);
+        if (right) { st.ok = true; st.say = x.yes || ''; return true; }
+        st.say = (x.say && x.say[String(x.cands ? st.ci : st.pred)]) || x.h || ''; return ng(ctx, st);
+      },
+    },
+  };
+  const stepOf = ctx => ctx.step && ctx.step.kind === 'custom' ? STEPS[ctx.step.do] || null : null;
+  // いま見ている図のうち、絵（img）。段の図 → 問題の図（main）→ 元の図（orig）の順に見る
+  const imgOf = ctx => {
+    const sp = spOf(ctx); if (!sp || !sp.fig) return null;
+    for (const n of [ctx.step && ctx.step.fig, ctx.fin && ctx.fin.fig, 'main', 'map', (sp.blank && sp.blank.fig) || 'orig']) {
+      const f = n ? figOf(ctx, n) : null; if (!f) continue;
+      if (f.kind === 'img' && imgOk(f)) return f;
+      if (Array.isArray(f.stack)) for (const k of f.stack) { const g = figOf(ctx, k); if (g && g.kind === 'img' && imgOk(g)) return g; }
+    }
+    return null;
+  };
+
+  // ---------- 練習データ（sp）から、共通部品の問題をつくる ----------
+  const okSp = sp => !!sp && sp.v === 1 && typeof sp.group === 'string' && Array.isArray(sp.steps) && sp.steps.length > 0 && !!sp.fig && typeof sp.fig === 'object' &&
+    sp.steps.every(s => !!s && typeof s.id === 'string' && (s.kind !== 'custom' || !!STEPS[s.do]));
+  const made = new WeakMap();
+  const make = (it, sp) => {
+    if (made.has(sp)) return made.get(sp);
+    const o = { id: it.id, group: sp.group, steps: sp.steps, link: [], sp };
+    if (sp.title) o.title = sp.title;
+    // 上の見出し：ref（問題の名前）・goal（めあて）・given（条件）・q（問題を読むの文）・start（はじめの一言）
+    o.ref = String(sp.ref || it.label || '');
+    for (const k of ['goal', 'given', 'start']) if (typeof sp[k] === 'string') o[k] = sp[k];
+    o.q = sp.blank && Array.isArray(sp.blank.q) ? sp.blank.q.join('\n') : String(sp.goal || '');
+    if (sp.ask) { o.ask = sp.ask; if (sp.checks) o.checks = sp.checks; } else o.fin = sp.fin;
+    // 元の問いに図がない問題（blank.board: false）は、自力でもう一度に図を出さない
+    if (sp.blank) o.blank = Object.assign({}, sp.blank, { board: sp.blank.board !== false });
+    made.set(sp, o);
+    return o;
+  };
+  const GROUPS = [{ id: 'led', name: 'LED' }, { id: 'air', name: '空気と水' }, { id: 'why', name: '理由を言葉に' }, { id: 'bulb', name: '豆電球' }, { id: 'quick', name: '短い確認' }];
+  const plug = {
+    name: PLUG, subject: '理科', lockWrong: true, groups: GROUPS,
+    entry: { title: 'ひとつずつ実験で解く', note: '予想してから、ためして確かめる' },
+    trailLabel: 'わかったこと',
+    // 問題を読む：元の問題の図（印なし）。自分のことばで答える問題（ask）は、共通部品が文を出さないので、元の問いの文もここで返す
+    question(ctx) {
+      const sp = spOf(ctx); if (!sp || !sp.fig) return '';
+      const f = figOf(ctx, (sp.blank && sp.blank.fig) || 'orig'), fh = f ? '<div class="slFig isBare">' + figH(f, Object.assign({}, ctx, { view: 'bare' }), null) + '</div>' : '';
+      const qs = sp.ask && sp.blank && Array.isArray(sp.blank.q) ? '<p class="slQ">' + sp.blank.q.map(H).join('<br>') + '</p>' : '';
+      return qs + fh;
+    },
+    // 自分のことばで答えたあとの例（封の中の ex だけ。学校の解答例にそった文）
+    answer(ctx) { const sp = spOf(ctx); return sp && Array.isArray(sp.ex) ? '<div class="slEx">' + sp.ex.map(l => '<p>' + H(l) + '</p>').join('') + '</div>' : ''; },
+    // 地図などの絵は、拡大して指で動かして見られる
+    // 丸をえらんでいる間は拡大しない（共通部品は、拡大できるとき図のタップを拡大に使うため）
+    zoomOf(ctx) { if (ctx.step && ctx.step.do === 'mappick' && !ST(ctx).ok) return null; return imgOf(ctx) ? 'img' : null; },
+    zoom(ctx) { const f = imgOf(ctx); if (!f) return null; return { title: '図を大きく見る', html: '<div class="slZoom"><img src="' + f.src + '" alt="' + H(f.alt || '図') + '"></div><p class="slNote2">指で動かして見てね。とじると、もとの画面にもどるよ。</p>' }; },
+    items(g) { const out = []; for (const it of (g && g.items) || []) { const sp = it && it.sp; if (okSp(sp)) out.push(make(it, sp)); } return out; },
+    board,
+    work(ctx) { const S = stepOf(ctx); return S ? '<div class="slWork">' + S.work(ctx) + '</div>' : ''; },
+    judge(ctx, v) { return v === 'ok' ? { ok: true } : { ok: false, say: String((v && v.say) || (ctx.step && ctx.step.h) || '') }; },
+    click(ctx, el) {
+      const S = stepOf(ctx), hp = el && el.dataset ? el.dataset.hp || '' : '';
+      if (!S || !hp) return;
+      let r; try { r = S.click(ctx, hp); } catch (e) { r = false; }
+      if (r === true) ctx.redraw();
+    },
+    hint(ctx, n) { const x = ctx.step; if (!x) return null; const hs = Array.isArray(x.hints) ? x.hints : []; return { hint: hs[Math.min(n, hs.length) - 1] || x.h || '', model: x.model || '' }; },
+    // 終わりの画面：ちがう条件の問題で、最初の予想が合った数（その場の練習の中だけ。保存しない）
+    fin(ctx) {
+      const sh = shared(ctx), f = sh.first || [];
+      if (!f.length) return '';
+      return '<p class="slFirst">今回の練習で、はじめての条件の問題のうち、最初の予想が合ったのは' + f.length + '問中' + f.filter(Boolean).length + '問。</p>';
+    },
+  };
+  (window.NekoHojoQ = window.NekoHojoQ || []).push(plug);
+
+  /* ================= あそぶ：ねこ駅の電光けい示板・ねこの空気実験室 =================
+     原問の配線・数は使わない。きまりの計算で、その場で問題をつくる。予想を決めてから、ためすと光る・動く。
+     段階：最初の予想で3問合えばクリア（つぎの段階がひらく）。記録は自分のキーだけ。cleared() はクリアした段階の id */
+  const read = k => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const rnd = n => Math.floor(Math.random() * n);
+  const NEED = 3;
+  const mkGame = G => {
+    let root = null, st = null;
+    const rec = () => { const r = read(G.key) || {}; return { v: 1, ok: r.ok && typeof r.ok === 'object' ? r.ok : {}, clr: Array.isArray(r.clr) ? r.clr.filter(x => G.stages.some(s => s.id === x)) : [] }; };
+    const cleared = () => { try { return rec().clr.slice(); } catch (e) { return null; } };
+    const open1 = sid => { st = { sid, q: G.make(sid), pick: null, tested: false, first: true }; draw(); };
+    const cat = () => { const im = document.querySelector('#headCat img.photo'), s = im && im.getAttribute('src'); return s ? '<img class="slCat" src="' + H(s) + '" alt="">' : ''; };
+    const draw = () => {
+      if (!root) return;
+      const r = rec(), sg = G.stages.find(s => s.id === st.sid) || G.stages[0], n = Math.min(NEED, Number(r.ok[st.sid]) || 0), done = r.clr.includes(st.sid);
+      const tabs = G.stages.map((s, i) => { const lock = i > 0 && !r.clr.includes(G.stages[i - 1].id); return '<button type="button" class="slTab" data-g="st:' + s.id + '" aria-current="' + (s.id === st.sid) + '"' + (lock ? ' disabled aria-label="' + H(s.name) + '（まだひらいていない）"' : '') + '>' + H((i + 1) + '　' + s.name) + (r.clr.includes(s.id) ? '　✓' : '') + '</button>'; }).join('');
+      root.innerHTML = '<div class="slGame"><div class="slGHead">' + cat() + '<div><h2>' + H(G.title) + '</h2><p>' + H(sg.lead) + '</p></div><button type="button" class="slX" data-g="x" aria-label="とじる">×</button></div>' +
+        '<div class="slTabs">' + tabs + '</div><p class="slProg">' + (done ? 'この段階はクリア！　つづけて練習もできるよ。' : '最初の予想で合ったら1つ。' + n + '／' + NEED) + '</p>' +
+        '<div class="slGFig">' + G.fig(st) + '</div><div class="slGWork">' + G.work(st) + '</div></div>';
+      st.anim = false;   // 動くのは、ためした1回だけ
+    };
+    const finish = ok => {
+      const r = rec();
+      if (ok && st.first) { r.ok[st.sid] = Math.min(999, (Number(r.ok[st.sid]) || 0) + 1); if (r.ok[st.sid] >= NEED && !r.clr.includes(st.sid)) r.clr.push(st.sid); write(G.key, r); }
+    };
+    const onClick = e => {
+      const b = e.target.closest('[data-g],[data-hp]'); if (!b || b.disabled) return;
+      const g = b.dataset.g || b.dataset.hp || '';
+      if (g === 'x') { root.hidden = true; return; }
+      if (g.startsWith('st:')) { open1(g.slice(3)); return; }
+      if (g === 'more') { open1(st.sid); return; }
+      const r = G.click(st, g);
+      if (r && r.done != null) { finish(r.done); if (!r.done) st.first = false; }
+      draw();
+    };
+    const open = () => {
+      if (!root) {
+        root = document.createElement('div'); root.className = 'slLayer'; root.hidden = true;
+        root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', G.title); root.setAttribute('data-neko-play', G.id);
+        root.addEventListener('click', onClick);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && root && !root.hidden) root.hidden = true; });
+        document.body.appendChild(root);
+      }
+      const r = rec(); let sid = G.stages[0].id;
+      for (let i = 0; i < G.stages.length; i++) { if (i > 0 && !r.clr.includes(G.stages[i - 1].id)) break; sid = G.stages[i].id; if (!r.clr.includes(sid)) break; }
+      root.hidden = false; open1(sid); root.scrollTop = 0;
+    };
+    (window.NekoPlay = window.NekoPlay || []).push({ id: G.id, title: G.title, sub: G.sub, icon: G.icon, open, cleared });
+    return { open, cleared };
+  };
+  const endRow = (ok, say) => '<p class="slMsg" role="status">' + H(say) + '</p><div class="slEnd">' + btn('x', 'ここまで').replace('data-hp', 'data-g') + btn('more', 'もう1問', { cls: 'slGoB' }).replace('data-hp', 'data-g') + '</div>';
+  const gbtn = (g, t, o) => btn(g, t, o).replace('data-hp', 'data-g');
+  // ねこ駅の電光けい示板
+  const DIGW = (() => { const out = []; const opt = [null]; for (let p = 0; p < 4; p++) for (let m = 0; m < 4; m++) if (p !== m) opt.push({ p, m }); for (const a of opt) for (const b of opt) { if (!a || !b) continue; const r = ledLit({ top: a, bot: b }); const d = digitOf(r.seg); if (d >= 0) out.push({ w: { top: a, bot: b }, d }); } return out; })();
+  mkGame({
+    id: 'ledstation', key: 'tangocho-ledst-v1', title: 'ねこ駅の電光けい示板', sub: 'LEDの向きで、数字を光らせよう', icon: '🚉',
+    stages: [{ id: 'read', name: '数字を読む', lead: '電池のつなぎ方を見て、光る数字を予想しよう。' }, { id: 'make', name: '数字をつくる', lead: 'めあての数字になるように、－極をつなぐ角を選ぼう。' }],
+    make(sid) {
+      const x = DIGW[rnd(DIGW.length)];
+      if (sid === 'read') return { w: x.w, d: x.d };
+      const side = rnd(2) ? 'top' : 'bot', w = JSON.parse(JSON.stringify(x.w)), ans = w[side].m; w[side].m = null;
+      return { w, d: x.d, side, ans };
+    },
+    fig(st) {
+      const q = st.q, lit = st.tested ? ledLit(st.tw || q.w).e : { top: [], bot: [] };
+      return ledSvg({ w: st.tw || q.w, lit, digit: st.tested, goal: st.sid === 'make' ? q.d : null, anim: st.anim, order: st.order });
+    },
+    work(st) {
+      const q = st.q;
+      if (st.sid === 'read') {
+        if (st.end) return endRow(st.end.ok, st.end.say);
+        return '<p class="slQ">光る数字は？</p>' + digitGrid(st.pick, 'd', false).replace(/data-hp/g, 'data-g') + '<div class="slGo">' + gbtn('test', 'ためす', { cls: 'slGoB', dis: st.pick == null }) + '</div>';
+      }
+      const s = q.side, f = { names: KANA };
+      if (st.end) return endRow(st.end.ok, st.end.say);
+      return '<p class="slQ">' + H((s === 'top' ? '上' : '下') + 'の四角の－極は、どの角につなぐ？') + '</p><div class="slBtns">' + [0, 1, 2, 3].filter(i => i !== q.w[s].p).map(i => gbtn('m' + i, nm(f, s, i), { on: st.pick === i, cls: 'slK' })).join('') + '</div>' + (st.say ? '<p class="slMsg">' + H(st.say) + '</p>' : '') + '<div class="slGo">' + gbtn('test', 'ためす', { cls: 'slGoB', dis: st.pick == null }) + '</div>';
+    },
+    click(st, g) {
+      const q = st.q;
+      if (st.end) return null;
+      if (/^d\d$/.test(g)) { st.pick = Number(g.slice(1)); return null; }
+      if (/^m\d$/.test(g)) { st.pick = Number(g.slice(1)); st.tested = false; st.say = ''; return null; }
+      if (g !== 'test' || st.pick == null) return null;
+      st.anim = true;
+      if (st.sid === 'read') {
+        st.tested = true; st.tw = q.w; st.order = []; const r = ledLit(q.w); for (const s of ['top', 'bot']) (r.e[s] || []).forEach(i => st.order.push({ s, i }));
+        const ok = st.pick === q.d;
+        st.end = { ok, say: ok ? (st.first ? '予想どおり！数字の' + q.d + 'だね。' : '数字の' + q.d + 'だね。') : '光ったのは数字の' + q.d + '。四角ごとに、＋から三角の向きにたどると分かるよ。' };
+        return { done: ok };
+      }
+      const w = JSON.parse(JSON.stringify(q.w)); w[q.side].m = st.pick; st.tw = w; st.tested = true; st.order = [];
+      const r = ledLit(w); for (const s of ['top', 'bot']) (r.e[s] || []).forEach(i => st.order.push({ s, i }));
+      const d = digitOf(r.seg);
+      if (d === q.d) { const ok = st.first; st.end = { ok: true, say: ok ? '予想どおり！' + q.d + 'になったね。' : q.d + 'になったね。' }; return { done: true }; }
+      st.say = (d >= 0 ? '数字の' + d + 'になったね。' : '数字にならなかったね。') + 'めあてとくらべて、ほかの角をためそう。'; return { done: false };
+    },
+  });
+  // ねこの空気実験室
+  mkGame({
+    id: 'airlab', key: 'tangocho-airlab-v1', title: 'ねこの空気実験室', sub: '注射器の空気と水を、おして・はなして', icon: '💨',
+    stages: [{ id: 'push', name: 'おすと水面は？', lead: 'ピストンをおしたときの水面を予想して、線を引こう。' }, { id: 'free', name: 'はなすと先は？', lead: 'おしたあと手をはなすと、ピストンの先はどこで止まる？' }],
+    make() { for (let k = 0; k < 200; k++) { const w = 2 + rnd(13), t0 = w + 4 + rnd(25 - w - 3), tp = w + 1 + rnd(Math.max(1, t0 - w - 1)); if (syrOk(w, t0, tp) && t0 - tp >= 2 && tp - w >= 1) return { w, t0, tp }; } return { w: 8, t0: 18, tp: 13 }; },
+    fig(st) {
+      const q = st.q, push = st.sid === 'push';
+      if (st.tested) return syrSvg({ water: q.w, tip: push ? q.tp : q.t0, from: push ? q.t0 : q.tp, anim: st.anim, pred: st.pred, lab: { water: true, tip: true, gap: true } });
+      return push ? syrSvg({ water: q.w, tip: q.tp, hide: true, pred: st.pred, pick: true, lab: { tip: true } }) : syrSvg({ water: q.w, tip: q.tp, pred: st.pred, pick: true, lab: { water: true, tip: true, gap: true } });
+    },
+    work(st) {
+      const q = st.q;
+      if (st.end) return endRow(st.end.ok, st.end.say);
+      const t = st.sid === 'push' ? 'はじめ水面は' + q.w + '、先は' + q.t0 + '。先を' + q.tp + 'までおすと、水面はどこ？' : 'はじめ先は' + q.t0 + '。おして' + q.tp + 'にしたあと手をはなすと、先はどこで止まる？';
+      const v = st.pred;
+      return '<p class="slQ">' + H(t) + '</p><div class="slStep"><span class="slRowL">予想の線</span>' + gbtn('-', '▼', { lab: '1目盛り下げる', dis: v == null || v <= 1 }) + '<output class="slVal">' + (v == null ? 'まだ' : v + 'の目盛') + '</output>' + gbtn('+', '▲', { lab: '1目盛り上げる', dis: v != null && v >= 27 }) + '</div><p class="slTiny">図の目盛りを押しても、線を引けるよ。</p><div class="slGo">' + gbtn('test', st.sid === 'push' ? 'これで試す' : '手をはなす', { cls: 'slGoB', dis: v == null }) + '</div>';
+    },
+    click(st, g) {
+      const q = st.q;
+      if (st.end) return null;
+      const m = /^sy:(\d+)$/.exec(g);
+      if (m) { st.pred = Number(m[1]); return null; }
+      if (g === '+' || g === '-') { st.pred = Math.max(1, Math.min(27, (st.pred == null ? (st.sid === 'push' ? q.tp - 1 : q.tp) : st.pred) + (g === '+' ? 1 : -1))); return null; }
+      if (g !== 'test' || st.pred == null) return null;
+      st.tested = true; st.anim = true;
+      const ans = st.sid === 'push' ? q.w : q.t0, ok = st.pred === ans;
+      st.end = { ok, say: st.sid === 'push' ? (ok ? '予想どおり！水は体積が変わらないので、水面は' + q.w + 'のまま。' : '水面は' + q.w + 'のまま。おしてちぢんだのは、空気だけだよ。') : (ok ? '予想どおり！空気がもとの体積にもどって、先は' + q.t0 + 'あたりで止まったね。' : '先は' + q.t0 + 'あたりで止まったね。ちぢんだ空気が、もとの体積にもどろうとするよ。') };
+      return { done: ok };
+    },
+  });
+  // 試験のページだけ（localhost）：計算の確かめに使う
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__sciLabTest = { ledLit, digitOf, wireFor, wNum, brPaths, brLit, bulbLv, syrOk, DIGW, STEPS, plug, figs: { imgSvg, petalsSvg, mountSvg, seasonSvg, bulbSvg } };
+})();
+</script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -11964,6 +13159,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 85, d: '12/14', t: '算数の「ひとつずつ」：式の前に「何を求める？」', s: '算数の「いっしょに解こう」と「くるっと体積工房」で、式を作るすぐ前の所が、式をえらぶのではなく「何を求める？」をえらぶ形になったよ。式は、そのあと数の札で自分で作ろう。' },
     { id: 86, d: '12/14', t: 'ねこの川くだりに段階8・9がふえたよ', s: '段階8「川の水と季節」と段階9「川と災害・くらし」。グラフを見て川の水を予想したり、堤防や用水で町を守ったりしよう。川くだりの図鑑は、推しねこバッグにもならぶよ。' },
     { id: 87, d: '12/14', t: 'あそびの図鑑が、缶バッジになるよ', s: 'あそびで集めた図鑑を、缶バッジにできるようになったよ。図鑑バッグにつけて、かざってね。' },
+    { id: 88, d: '12/15', t: '算数のカードが、ひとつずつ解く形になったよ', s: '速さ・図形・場合の数・きまりの問題も、紙なしで1つずつ進めるよ。きょうの算数にも出てくるよ。' },
+    { id: 89, d: '12/15', t: '理科の解き直しが、実験でためせるよ', s: 'LED・注射器・豆電球は、予想してから実験でためして確かめるよ。理由を書く問題は、図を見ながら一つずつ考えて、自分のことばで答えよう。あそぶにも「ねこ駅の電光けい示板」と「ねこの空気実験室」がふえたよ。' },
+    { id: 90, d: '12/15', t: 'ねこ探偵：自分の答えをみがく', s: '事件ファイルの下に『自分の答えをみがく』がふえたよ。事件18では、まず自分で答えを書いて（紙でもいいよ）、本文の手がかりを一つずつ見つけてから、自分で書き直すよ。答えの例は、書き直したあとに見られるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -26937,7 +28135,8 @@ window.__playPay = { collect, check, gameOn };   // 確かめるときだけ使�
 {
 /* ---------- ねこ探偵（2026-12-13、v4c：本文を縦書きに・はじめとおわりをタップしてえらぶ。事件17・証拠85。事件13〜17は入試の答え方（探偵メモ・答えのおわり・どこまでふくめる・札でくみ立てる・力だめし）。
    自分の全画面の層（ids・classes は "tantei" で始まる）。記録は tangocho-tantei-v1 だけ（v1 と同じ形。今までの記録はそのまま使う）。入口は「あそぶ」（window.NekoPlay）。
-   文章はすべてこのゲームのために書いたもの。ﾊﾑｺｲﾝはゲームの中では出さない（おさいふへは cleared() で事件の key を返す）。外への通信・外からの読みこみはしない。 */
+   文章はすべてこのゲームのために書いたもの。ﾊﾑｺｲﾝはゲームの中では出さない（おさいふへは cleared() で事件の key を返す）。外への通信・外からの読みこみはしない。
+   2026-12-14：事件ファイルの末尾に国語読解（事件18〜22）の入口を足した。画面と記録は tanteiReadJs（この層の中に出す。ﾊﾑｺｲﾝ・クリアの知らせはない）。 */
 /* ---------- ねこ探偵：問題を読みとる・判定する（画面にはさわらない） ---------- */
 const TK = {};
 TK.find = (arr, str) => {
@@ -28109,6 +29308,8 @@ const STAGES = [
   }
 ];
 /* ---------- ねこ探偵の画面（第4版c。ids・classes は "tantei" で始まる。記録は tangocho-tantei-v1 だけ） ----------
+   国語読解（2026-12-14）：事件ファイルの末尾に「自分の答えをみがく（事件18〜21）」「初めての文章でためす（事件22）」。画面と記録（tangocho-tantei-reading-v1）は tanteiReadJs。
+   ここで足したのは、入口のボタン・view 'read'・× と Esc で書きかけを知らせること・変換中の Esc で閉じないことだけ（事件1〜17・85問・星・おさいふはそのまま）。
    第4版c：事件17「力だめし」（入試の形。一つの本文に問いが五つ。記号でえらぶ問題・ぬき出し・はじめの五字・短い記述がまざる）を足した。
    力だめしは、指のお手本を出さない（ヒントは使える）。本文の――線は①②③と番号をつけて、全部を見せる。
    第4版b：事件15「どこまでふくめる」（「〜から。」に続く、など答えの形に合わせて、ぬき出す所の前後を決める）と、
@@ -28254,7 +29455,7 @@ const build = () => {
 };
 
 /* ---------- 状態 ---------- */
-let view = 'menu';           // menu / rule / play / done / book
+let view = 'menu';           // menu / rule / play / done / book / read（国語読解の事件18〜。画面は tanteiReadJs が出す）
 let si = 0, k = 0, cur = null, sel = null, pending = false, locked = false, res = null;
 let stMiss = 0, stHint = 0, combo = 0, maxCombo = 0, gotNow = [], tAcc = 0, tStart = 0, spans = [];
 let gest = null;             // 本文の上の指の動き（タップ・ねらって決める・横のスクロールを見分ける）
@@ -28270,11 +29471,12 @@ const renderBookN = () => { $t('tanteiBookN').textContent = st.got.length + '/' 
 const show = which => {
   view = which;
   $t('tanteiPlay').hidden = which !== 'play';
-  $t('tanteiSheet').hidden = which === 'play';
+  $t('tanteiSheet').hidden = which === 'play' || which === 'read';
   $t('tanteiHintB').hidden = which !== 'play';
-  $t('tanteiBookB').hidden = which === 'play';
+  $t('tanteiBookB').hidden = which === 'play' || which === 'read';
+  const rd = $t('tanteiRd'); if (rd) rd.hidden = which !== 'read';
   if (which === 'play') runT(); else pauseT();
-  if (which !== 'play') $t('tanteiTitle').innerHTML = which === 'rule' ? '<small>事件' + (si + 1) + '</small>' + esc(STAGES[si].name) : 'ねこ探偵';
+  if (which !== 'play' && which !== 'read') $t('tanteiTitle').innerHTML = which === 'rule' ? '<small>事件' + (si + 1) + '</small>' + esc(STAGES[si].name) : 'ねこ探偵';
 };
 
 /* ---------- メニュー（事件ファイル） ---------- */
@@ -28287,12 +29489,15 @@ const openMenu = () => {
   sh.innerHTML = '<div class="tanteiPaper tanteiHero">' + catHTML('tanteiHeroCat') + '<div><b>事件ファイル</b><small>文章の中から、問題に合う「証拠」を見つけて、ぬき出そう。</small></div></div>' +
     '<ol class="tanteiHow"><li>文章は縦書き。右の行から読むよ</li><li>はじめの字をタップ、おわりの字をタップ</li><li>▲▼で、はじめとおわりを1字ずつ直せる</li><li>「これが証拠！」をおす</li><li>句読点（、。）やかぎかっこも一字に数えるよ</li></ol>' +
     (SEC > 0 ? '<button type="button" class="tanteiWide tanteiToNew" id="tanteiToNew">新しい事件' + (SEC + 1) + '〜：問いを読む・答えを書く</button>' : '') +
+    (window.TanteiRead ? window.TanteiRead.topHTML() : '') +
     STAGES.map((S, i) => {
       const b = st.best[S.key], open = isOpen(i);
       return (i === SEC ? '<p class="tanteiSec" id="tanteiSec">入試の答え方（事件' + (i + 1) + '〜）<small>問いを読んで、答えの形を決める</small></p>' : '') + '<button type="button" class="tanteiCase' + (open ? '' : ' tanteiLock') + '" data-st="' + i + '"' + (open ? '' : ' aria-disabled="true"') + '>' +
         '<span class="tanteiCaseNo">事件' + (i + 1) + '</span><span class="tanteiCaseT"><b>' + esc(S.name) + '</b><small>' + esc(open ? S.sub : '前の事件を解決するとひらくよ') + '</small></span>' +
         '<span class="tanteiCaseR">' + (b ? stars(b.s) + '<small>' + fmtSec(b.sec) + '</small>' : open ? '<small>まだ</small>' : '<small>🔒</small>') + '</span></button>';
     }).join('') +
+    // 国語読解（事件18〜22）：自分の答えをみがく・初めての文章でためす（tanteiReadJs。ﾊﾑｺｲﾝ・星・クリアの知らせはない）
+    (window.TanteiRead ? window.TanteiRead.menuHTML() : '') +
     '<button type="button" class="tanteiWide" id="tanteiToBook">' + PAW + '探偵手帳を見る（証拠' + st.got.length + '/' + ALL.length + '）</button>';
   show('menu');
   sh.scrollTop = 0;
@@ -29250,9 +30455,9 @@ const confetti = () => {
 
 /* ---------- ボタンをつなぐ ---------- */
 const wire = () => {
-  $t('tanteiX').addEventListener('click', () => close());
+  $t('tanteiX').addEventListener('click', () => { if (view === 'read' && window.TanteiRead && !window.TanteiRead.canLeave(close)) return; close(); });
   $t('tanteiMu').addEventListener('click', () => { const m = document.getElementById('mute'); if (m) m.click(); else lmute = !lmute; renderMute(); if (!muted()) sfx('tick'); });
-  $t('tanteiBookB').addEventListener('click', () => { if (view === 'play') return; ac(); sfx('tick'); openBook(); });
+  $t('tanteiBookB').addEventListener('click', () => { if (view === 'play' || view === 'read') return; ac(); sfx('tick'); openBook(); });
   $t('tanteiHintB').addEventListener('click', useHint);
   $t('tanteiGo').addEventListener('click', submit);
   $t('tanteiResB').addEventListener('click', closeRes);
@@ -29296,6 +30501,7 @@ const wire = () => {
     const b = e.target.closest('button'); if (!b) return;
     ac();
     if (b.dataset.st != null) { const i = +b.dataset.st; if (isOpen(i)) { sfx('tick'); openRule(i); } return; }
+    if ((b.dataset.rd != null || b.dataset.rdj != null) && window.TanteiRead) { sfx('tick'); window.TanteiRead.click(b, rdHost()); return; }
     const id = b.id;
     if (id === 'tanteiToBook') { sfx('tick'); openBook(); }
     else if (id === 'tanteiToNew') { sfx('tick'); const h = $t('tanteiSec'); if (h) $t('tanteiSheet').scrollTop += h.getBoundingClientRect().top - $t('tanteiSheet').getBoundingClientRect().top - 4; }
@@ -29305,7 +30511,8 @@ const wire = () => {
     else if (id === 'tanteiNextSt') { sfx('tick'); openRule(Math.min(si + 1, NS - 1)); }
   });
   addEventListener('resize', () => { if (view === 'play' && cur) { if (demo) stopDemo(false); handOff(); renderSlot(true); renderAns(); layoutDoc(true); if (cur.ph === 'memo') after(200, memoHand); if (cur.ph[0] === 'k') after(200, kHand); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && V && !V.hidden) { e.stopPropagation(); close(); } });
+  // 変換中（IME）の Esc では閉じない（書きかけの答えが消えないように）
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && V && !V.hidden && !e.isComposing && e.keyCode !== 229) { e.stopPropagation(); if (view === 'read' && window.TanteiRead && !window.TanteiRead.canLeave(close)) return; close(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseT(); else if (V && !V.hidden) runT(); });
   const mu = document.getElementById('mute');
   if (mu && window.MutationObserver) new MutationObserver(renderMute).observe(mu, { attributes: true, attributeFilter: ['aria-pressed'] });
@@ -29325,9 +30532,12 @@ const close = () => {
   pauseT(); gest = null; stopScroll(); loupe(false); stopDemo(false); handOff();
   V.classList.remove('tanteiAiming');
   $t('tanteiConf').innerHTML = '';
+  if (window.TanteiRead) window.TanteiRead.reset();
   V.hidden = true;
   view = 'menu';
 };
+// 国語読解（tanteiReadJs）にわたす道具：この層の中に画面を出す・題・音・事件ファイルにもどる
+const rdHost = () => ({ root: V.querySelector('.tanteiIn'), show: () => show('read'), menu: openMenu, title: h => { $t('tanteiTitle').innerHTML = h; }, sfx, ac, reduced: reducedMo });
 
 (window.NekoPlay = window.NekoPlay || []).push({ id: 'tantei', title: 'ねこ探偵', sub: '文章から証拠をぬき出そう', icon: '🔍', open: () => openGame(), cleared: clearedKeys });
 // 手元の試験のときだけ：事件 i の証拠 j をすぐひらく（画面の並びを全部の証拠で見るため）
@@ -29345,6 +30555,802 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiState =
   kseq: cur ? cur.kseq.slice() : [], peek: cur ? cur.peek : false, kchk: cur ? cur.kchk.slice() : [], krev: cur ? cur.krev : false,
   parts: cur && cur.Q.parts ? cur.Q.parts.map(x => [x.t, x.el]) : null, seqs: cur ? cur.Q.seqs || null : null, inc: cur ? !!cur.Q.inc : false
 });
+}
+</script>
+<script id="tanteiReadJs">
+{
+/* ---------- ねこ探偵の国語読解（2026-12-14）：事件18〜21「自分の答えをみがく」・事件22「初めての文章でためす」。
+   ねこ探偵の層（#tanteiView）の中に出す（ids・classes は "tanteiRd" で始まる）。記録は tangocho-tantei-reading-v1 だけ（ねこ探偵の tangocho-tantei-v1・おさいふにはさわらない）。
+   教材は書き下ろしの11問だけ。ﾊﾑｺｲﾝの払い出し・クリアの知らせ・星はない。意味を機械で○×にしない。書いた文・名前・成績は記録に入れない。外への通信はしない。 */
+/* ---------- 国語読解の教材（書き下ろしの11問だけ。make_rdata.py が書き下ろし教材.json から作る。手で直さない） ---------- */
+const RDATA = {"v":1,"groups":[["M1","M2"],["S1","S2"],["C1","C2"],["X1","X2"],["F1","F2","F3"]],"items":[{"id":"M1","kind":"write","text":"　放送当番の朝、渚は、読むのが苦手な弟の原稿を半分にした。これで弟も安心するだろう。\n　ところが弟は紙をじっと見て、「ここ、ぼくが一番読みたくて、きのう何度も練習したところだよ」と言った。\n　渚は、赤鉛筆をつかんだまま動けなかった。どうしたいか、一度も弟に聞いていない。気のきく姉のつもりでいた自分が急に恥ずかしくなった。","ask":"渚が赤鉛筆をつかんだまま動けなかったときの気持ちを、そこに至るまでが分かるように六十五字以内で説明しなさい。","max":65,"catDraft":"弟を安心させたかったのに、弟が喜ばずに悲しい。","criteria":[{"label":"初めの思い","prompt":"初め、渚は弟にどうなってほしかった？","evidence":["これで弟も安心するだろう"]},{"label":"きっかけ","prompt":"弟は、消されたところをどう思っていた？","evidence":["ぼくが一番読みたくて","きのう何度も練習したところだよ"]},{"label":"気づき","prompt":"渚は、自分が何をしていなかったと気づいた？","evidence":["どうしたいか、一度も弟に聞いていない"]},{"label":"気持ち","prompt":"そのあと、どんな自分をどう感じた？","evidence":["自分が急に恥ずかしくなった","急に恥ずかしくなった"]}],"example":"弟を安心させるつもりが、一番読みたい所だったと聞き、弟の希望を確かめずに消した自分を恥ずかしく思った。","exampleLength":51,"hint":"「喜ばなかった」は弟のことだね。渚は自分のしたことをどう見ているかな。"},{"id":"M2","kind":"write","text":"　「音楽会の係、だれかやらない？」と先生が聞いた。結は元気に手を挙げた。ところが、机に置かれた銀色のベルを見たとたん、その手がすっと下がった。\n　去年の音楽会で、合図より早くベルを鳴らしてしまい、みんなの演奏が一度止まった。あのときのしんとした体育館の様子が、目の前に浮かんだのだ。","ask":"結が手を下ろしたのはなぜですか。六十字以内で具体的に説明しなさい。","max":60,"catDraft":"去年の音楽会で早くベルを鳴らし、みんなの演奏が止まったから。","criteria":[{"label":"今のきっかけ","prompt":"手を下ろすすぐ前、何を見た？","evidence":["机に置かれた銀色のベルを見たとたん","銀色のベルを見た"]},{"label":"以前の出来事","prompt":"去年どんなことがあった？","evidence":["合図より早くベルを鳴らしてしまい、みんなの演奏が一度止まった"]},{"label":"今とのつながり","prompt":"去年のことが、今どうなった？","evidence":["目の前に浮かんだのだ","あのときのしんとした体育館の様子が、目の前に浮かんだ"]}],"example":"銀色のベルを見て、去年、合図より早く鳴らしてみんなの演奏を止めてしまったことを思い出したから。","exampleLength":47,"hint":"前に起きたことは書けているね。手を下ろしたのはいつだろう。"},{"id":"S1","kind":"compare","text":"　小屋の絵を見た冬子が「窓、小さすぎない？」と言った。悟は唇を結んだ。定規を取り出し、「ここにかいた人の背と比べてみて。窓は腰から上にあるだろう」と、絵の二か所を指した。","ask":"唇を結んだあとの悟の様子として、最もふさわしいものを選びなさい。","options":[["a","窓の大きさを間違えたと認め、すぐに絵を直そうとした。","間違えたと認め",["窓は腰から上にあるだろう"],"大きさに理由があることを伝えている。描き直しはしていない。"],["b","冬子の言い方に腹を立て、説明をあきらめた。","説明をあきらめた",["絵の二か所を指した","ここにかいた人の背と比べてみて"],"言葉と指の動きで説明を続けている。"],["c","窓の大きさに理由があることを、絵を使って伝えようとした。","絵を使って伝えようとした",["ここにかいた人の背と比べてみて","絵の二か所を指した"],"人の背と窓の位置を比べて説明した。"],["d","冬子に窓の大きさを決めてもらおうとした。","決めてもらおうとした",["窓は腰から上にあるだろう"],"自分で決めた位置を説明している。"]],"key":"c","foil":"b","check":"foil","hint":"唇を結んだあと、手と口は何をしている？"},{"id":"S2","kind":"compare","text":"　町の地図作りで大切にしたいのは、二人がそれぞれの得意なことを持ち寄り、作っている時間も一緒に楽しむことだ。","ask":"この考え方に最もよく合う活動を選びなさい。","options":[["a","絵の上手な姉に任せ、弟は出来上がった地図を楽しんだ。","姉に任せ",["二人がそれぞれの得意なことを持ち寄り"],"弟の得意なことが生かされていない。"],["b","道に詳しい姉と絵の得意な弟が、笑い合いながら一緒に地図を描いた。","笑い合いながら一緒に",["二人がそれぞれの得意なことを持ち寄り","作っている時間も一緒に楽しむ"],"それぞれの得意なことが生き、二人とも作業を楽しんでいる。"],["c","道に詳しい姉と絵の得意な弟が分担したが、二人とも作業が苦痛だった。","二人とも作業が苦痛だった",["作っている時間も一緒に楽しむ"],"分担はできている。楽しかったかを比べよう。"],["d","姉の地図を手本に、弟が一人で地図を仕上げて満足した。","一人で",["二人がそれぞれの得意なことを持ち寄り","作っている時間も一緒に楽しむ"],"弟一人の達成と、二人で作る過程を楽しむことには違いがある。"]],"key":"b","foil":"d","check":"foil","hint":"誰の得意なことが生きた？次に、楽しんだのはいつ、だれ？","supportSpans":["道に詳しい姉と絵の得意な弟","笑い合いながら一緒に"]},{"id":"C1","kind":"write","text":"　机の上に置いたままの筆は、ただの毛の束に見える。同じ筆でも、使う人の指しだいで、いろいろな線が生まれる。指に力を入れて穂を紙に押しつけると、毛が広がって太い線が引ける。筆を少し持ち上げ、穂の先だけを当てれば、糸のような細い線になる。","ask":"「使う人の指しだいで、いろいろな線が生まれる」とはどういうことですか。本文の例を一つ使って具体的に説明しなさい。","max":null,"catDraft":"人が使うと筆が本来の役割を果たすということ。","criteria":[{"label":"動作","prompt":"筆をどう動かした？","evidence":["穂を紙に押しつける","穂の先だけを当てれば"]},{"label":"結果","prompt":"そのとき、どんな線になった？","evidence":["太い線が引ける","糸のような細い線になる"]}],"example":"筆の穂を紙に押しつけると、毛が広がり、太い線が引けるということ。","exampleLength":32,"hint":"書いた説明を読んで、ねこが同じ線を引けそうかな。","allowedPairs":[[0,0],[1,1]],"otherExample":"筆を持ち上げ、穂先だけを紙に当てると、細い線が引けるということ。"},{"id":"C2","kind":"write","text":"　図書室では、背の低い子にも本の名前が読めるよう、上の棚の本の一覧を低い場所にはった。放送室では、耳の遠い人にもお知らせが届くよう、話した内容を文字でも掲示した。","ask":"二つの取り組みに共通する考え方を、具体例を使わず四十字以内で説明しなさい。","max":40,"catDraft":"一覧を低い場所にはり、お知らせを文字で掲示する。","criteria":[{"label":"相手の事情","prompt":"受け取る人には、それぞれどんな事情がある？","evidence":["背の低い子にも","耳の遠い人にも"]},{"label":"共通の工夫","prompt":"どちらも、何をどう工夫した？","evidence":["一覧を低い場所にはった","話した内容を文字でも掲示した"]}],"example":"受け取る人に合わせて、必要な情報の伝え方を工夫するという考え方。","exampleLength":32,"hint":"二つの例を読み比べよう。場所が変わっても言えることは何かな。","needAllEvidence":true},{"id":"X1","kind":"copy","text":"　雨の日には玄関が混み合う。そこで当番は、ぬれたかさの置き場所を玄関の外に移すことにした。晴れた日は元の場所に戻す。","ask":"雨の日の当番の工夫を、「ことにした」につながるように、二十五字以内で抜き出しなさい。","max":25,"target":"ぬれたかさの置き場所を玄関の外に移す","variants":[["same","ぬれたかさの置き場所を玄関の外に移す"],["replace","ぬれたかさの置き場所を玄関の中に移す"],["delete","ぬれたかさの置き場所を玄関外に移す"],["insert","ぬれたかさの置き場所を玄関の外側に移す"]],"hint":"始めと終わりを決めたら、まん中の字も一つずつ指で追おう。"},{"id":"X2","kind":"copy","text":"　池の周りの草を全部かると、虫のかくれ場所がなくなる。そこで、池のふちに細長く草を残すようにした。","ask":"虫のためにした工夫を、「ようにした」に続くように十五字以内で抜き出しなさい。","max":15,"target":"池のふちに細長く草を残す","variants":[["same","池のふちに細長く草を残す"],["replace","池のふちに細長い草を残す"],["delete","池のふちに細く草を残す"],["insert","池のふちには細長く草を残す"]],"hint":"どこに、どんなふうに残したかな。"},{"id":"F1","kind":"write","text":"　夜の観察会で雲が広がり、星は一つも見えなかった。ぼくは望遠鏡のふたを閉め、持ち帰るつもりで記録用紙を二つに折った。\n　「星が出ないと、観察はできないの？」妹が、暗くなる前は東にあった雲を指した。見ると、今は頭の真上まで来ている。\n　ぼくは用紙を開いて、折り目を指でのばした。そして、五分ごとに雲の位置を地図に記すことにした。空の変化そのものが、今夜の観察の題材になる。次の五分が待ち遠しかった。","ask":"ぼくが用紙を開いて折り目をのばしたのはなぜですか。気持ちの変化が分かるように六十字以内で説明しなさい。","max":60,"catDraft":null,"criteria":[{"label":"初め","prompt":"初めは用紙をどうするつもりだった？","evidence":["持ち帰るつもりで記録用紙を二つに折った"]},{"label":"きっかけ","prompt":"妹は何を指した？","evidence":["妹が、暗くなる前は東にあった雲を指した"]},{"label":"発見と変化","prompt":"今はどんなことが楽しみ？","evidence":["空の変化そのものが、今夜の観察の題材になる","次の五分が待ち遠しかった"]}],"example":"星が見えず帰ろうとしたが、妹の言葉で雲の動きも観察できると気づき、楽しみになったから。","exampleLength":43,"hint":"妹が話す前と後を比べよう。"},{"id":"F2","kind":"compare","text":"　夜の観察会で雲が広がり、星は一つも見えなかった。ぼくは望遠鏡のふたを閉め、持ち帰るつもりで記録用紙を二つに折った。\n　「星が出ないと、観察はできないの？」妹が、暗くなる前は東にあった雲を指した。見ると、今は頭の真上まで来ている。\n　ぼくは用紙を開いて、折り目を指でのばした。そして、五分ごとに雲の位置を地図に記すことにした。空の変化そのものが、今夜の観察の題材になる。次の五分が待ち遠しかった。","ask":"妹の言葉と行動がぼくに与えた影響に最も近いものを選びなさい。","options":[["a","観察するものの見方を広げた。","見方を広げた",["空の変化そのものが、今夜の観察の題材になる"],"星から空の変化へと観察対象が広がった。"],["b","星を見つける場所を変えるように促した。","星を見つける場所",["五分ごとに雲の位置を地図に記す"],"変えたのは観察するもの。"],["c","星が出る時刻を予想する気にさせた。","星が出る時刻",["五分ごとに雲の位置を地図に記す"],"時刻の予想はしていない。"],["d","今夜の観察を中止する決心をさせた。","中止する決心",["今夜の観察の題材になる"],"今夜の観察を続けた。"]],"key":"a","foil":"b","check":"chosen","hint":"紙を広げたあと、何を記録した？"},{"id":"F3","kind":"copy","text":"　夜の観察会で雲が広がり、星は一つも見えなかった。ぼくは望遠鏡のふたを閉め、持ち帰るつもりで記録用紙を二つに折った。\n　「星が出ないと、観察はできないの？」妹が、暗くなる前は東にあった雲を指した。見ると、今は頭の真上まで来ている。\n　ぼくは用紙を開いて、折り目を指でのばした。そして、五分ごとに雲の位置を地図に記すことにした。空の変化そのものが、今夜の観察の題材になる。次の五分が待ち遠しかった。","ask":"ぼくが決めた作業を、時間の間隔も含めて「ことにした」に続くように二十字以内で抜き出しなさい。","max":20,"target":"五分ごとに雲の位置を地図に記す","variants":[],"hint":"どれくらいの間隔でするのかな。"}]};
+const RCASES = [{"no":18,"g":0,"sec":1,"name":"消えた部分点を取り戻せ","sub":"書けていたところを残して、本文から直す","ready":true},{"no":19,"g":1,"sec":1,"name":"犯人はこの一言だ！","sub":"えらんだ答えを、本文でたしかめる","ready":false},{"no":20,"g":2,"sec":1,"name":"もっと具体的に！","sub":"説明を読んで、動きが目にうかぶか","ready":false},{"no":21,"g":3,"sec":1,"name":"ことば泥棒","sub":"えらんだ所と、写した字を分けてたしかめる","ready":false},{"no":22,"g":4,"sec":2,"name":"ひとりで捜査","sub":"初めての文章で、ひとりで答える","ready":false}];
+/* ---------- 国語読解（事件18〜22）の、画面を使わない部分（node でも試せる）。記録は tangocho-tantei-reading-v1 だけ ----------
+   本文は、字の並び（改行と、段落のはじめの全角空白をのぞく）と、元の位置の対応表に分けて持つ。根拠と答えの比べは、この字の並びの上でする。
+   記録に残すのは、ID・教材の版・試行ID・日付・初見か・答え方・出したか・助けを使った段階・機械で数えた字数の結果・手がかりごとの自分のたしかめ・おうちの人の確認・終わったか。
+   書いた文・答案の写真・名前・学校名・成績は残さない（書いた文は、その問題を開いているあいだの画面のメモリだけ）。 */
+const RKEY = 'tangocho-tantei-reading-v1';
+const RIDS = RDATA.items.map(q => q.id);
+const RQ = {};
+for (const q of RDATA.items) RQ[q.id] = q;
+const rIsObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const RPUNC = '、。，．「」『』（）！？…―・';
+
+/* 本文を分ける。ch：字、map：元の本文での位置、paras：段落（[はじめ, おわり, 字下げ]）、sents：文（[はじめ, おわり]。「」の中の。では切らない） */
+const rPrep = q => {
+  const t = q.text, ch = [], map = [], paras = [], sents = [];
+  let o = 0;
+  for (const line of t.split('\n')) {
+    let k = 0, ind = false;
+    while (line[k] === '　') { k++; ind = true; }
+    const a = ch.length;
+    for (; k < line.length; k++) { ch.push(line[k]); map.push(o + k); }
+    if (ch.length > a) paras.push([a, ch.length - 1, ind]);
+    o += line.length + 1;
+  }
+  for (const [a, b] of paras) {
+    let depth = 0, s = a;
+    for (let i = a; i <= b; i++) {
+      if (ch[i] === '「' || ch[i] === '『') depth++;
+      else if (ch[i] === '」' || ch[i] === '』') depth = Math.max(0, depth - 1);
+      else if (ch[i] === '。' && depth === 0) { sents.push([s, i]); s = i + 1; }
+    }
+    if (s <= b) sents.push([s, b]);
+  }
+  // 元の本文の文字列 s を、字の並びの [はじめ, おわり] に（教材の根拠は本文に一度だけ出る。改行をまたがない）
+  const span = s => {
+    const p = t.indexOf(s);
+    if (p < 0 || !s) return null;
+    const a = map.indexOf(p), b = map.indexOf(p + s.length - 1);
+    return a < 0 || b < 0 ? null : [a, b];
+  };
+  const P = { id: q.id, ch, map, paras, sents, span };
+  if (q.kind === 'write') P.ev = q.criteria.map(c => c.evidence.map(span));
+  return P;
+};
+const rSentOf = (P, i) => P.sents.findIndex(x => x[0] <= i && i <= x[1]);
+// 句読点・かぎかっこを両はしからのぞいた芯（はしの句読点のずれはゆるす）
+const rCore = (P, s, e) => { while (s < e && RPUNC.includes(P.ch[s])) s++; while (e > s && RPUNC.includes(P.ch[e])) e--; return [s, e]; };
+
+/* 根拠えらびの判定。spans は根拠の候補（どれか一つでよい）。
+   正解：候補の芯をふくみ、候補の前後それぞれ6字以内で、候補と同じ文の中。候補が一文全部なら、その一文でよい。全文や、文をまたぐ広いえらび方は通さない。
+   まちがいの code：long（根拠をふくむが広すぎる）、near（根拠と少し重なる）、wide（文をまたぐ）、before（根拠より前）、after（根拠よりあと）、mid（候補と候補のあいだ） */
+const rJudge = (P, spans, a, b) => {
+  if (a > b) { const x = a; a = b; b = x; }
+  spans = spans.filter(Boolean);
+  for (let k = 0; k < spans.length; k++) {
+    const [s, e] = spans[k], [cs, ce] = rCore(P, s, e), S = P.sents[rSentOf(P, cs)];
+    if (S && a <= cs && b >= ce && a >= Math.max(S[0], s - 6) && b <= Math.min(S[1], e + 6)) return { ok: true, k };
+  }
+  const cover = spans.some(([s, e]) => { const [cs, ce] = rCore(P, s, e); return a <= cs && b >= ce; });
+  if (cover) return { ok: false, code: 'long' };
+  if (spans.some(([s, e]) => a <= e && b >= s)) return { ok: false, code: 'near' };
+  if (rSentOf(P, a) !== rSentOf(P, b)) return { ok: false, code: 'wide' };
+  if (spans.every(([s]) => s > b)) return { ok: false, code: 'before' };
+  if (spans.every(([, e]) => e < a)) return { ok: false, code: 'after' };
+  return { ok: false, code: 'mid' };
+};
+
+/* 字数：表に出る一文字を一つに数える（句読点・かぎかっこも一字）。改行は数えない。空白は数えるが知らせる */
+const rSeg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'grapheme' }) : null;
+const rChars = s => { s = String(s == null ? '' : s).replace(/[\r\n]/g, ''); return rSeg ? Array.from(rSeg.segment(s), x => x.segment) : Array.from(s); };
+const rLen = s => rChars(s).length;
+const rSpace = s => /[ 　\t]/.test(String(s == null ? '' : s).replace(/[\r\n]/g, ''));
+const rDot = s => /。$/.test(String(s == null ? '' : s).replace(/[\s　]+$/, ''));
+// 問いに合うおわり（たしかめをうながすだけ。正誤には使わない）
+const rEnd = ask => /なぜ|どうして|理由/.test(ask) ? 'から' : /どういうこと/.test(ask) ? 'こと' : /考え方/.test(ask) ? '考え方' : /気持ち/.test(ask) ? '気持ち' : '';
+const rEndOk = (end, s) => {
+  s = String(s == null ? '' : s).replace(/[\s　。]+$/, '');
+  return end === 'から' ? /から$/.test(s) : end === 'こと' ? /こと$/.test(s) : end === '考え方' ? /考え方$/.test(s) : null;
+};
+
+/* ---------- 記録 ---------- */
+const rToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const rEmpty = () => ({ v: 1, seen: {}, tries: [] });
+const ENUM = {
+  how1: ['input', 'paper', 'cat', 'draft'], how2: ['input', 'paper', 'oral'],
+  ev: ['found', 'hint', 'rev'], self: ['yes', 'not', 'unsure'], par: ['ok', 'more', 'hold']
+};
+const pick = (v, list) => list.includes(v) ? v : null;
+const bool = v => v === true;
+const intOr = v => Number.isInteger(v) && v >= -1 && v <= 9999 ? v : null;
+const boolOr = v => v === true || v === false ? v : null;
+const arr = (v, f, n) => Array.isArray(v) ? v.slice(0, n || 12).map(f) : [];
+// 決まった欄だけを、決まった形で写す（知らない欄・文は落とす）
+const rClean = t => ({
+  id: String(t.id).slice(0, 24), q: t.q, mv: Number.isInteger(t.mv) ? t.mv : 1, d: /^\d{4}-\d\d-\d\d$/.test(t.d) ? t.d : '',
+  first: bool(t.first), with: bool(t.with), how1: pick(t.how1, ENUM.how1), sub1: bool(t.sub1), len1: intOr(t.len1), in1: boolOr(t.in1), dot1: boolOr(t.dot1), solo: bool(t.solo),
+  keep: intOr(t.keep), help: arr(t.help, h => typeof h === 'string' && /^[a-z]{1,8}(:\d{1,2})?$/.test(h) ? h : 'x', 40),
+  ev: arr(t.ev, v => pick(v, ENUM.ev)), s1: arr(t.s1, v => pick(v, ENUM.self)), pt: arr(t.pt, v => v === true),
+  how2: pick(t.how2, ENUM.how2), sub2: bool(t.sub2), len2: intOr(t.len2), in2: boolOr(t.in2), dot2: boolOr(t.dot2),
+  s2: arr(t.s2, v => pick(v, ENUM.self)), ex: bool(t.ex), par: pick(t.par, ENUM.par), done: bool(t.done)
+});
+// 読む：ない → 空。こわれている・形がちがう → broken（上書きしない。この回は記録を残さない）
+const rLoad = raw => {
+  if (raw == null) return { o: rEmpty(), broken: false };
+  let x;
+  try { x = JSON.parse(raw); } catch (e) { return { o: rEmpty(), broken: true }; }
+  if (!rIsObj(x) || x.v !== 1) return { o: rEmpty(), broken: true };
+  const o = rEmpty();
+  if (rIsObj(x.seen)) for (const id of RIDS) if (typeof x.seen[id] === 'string' && /^\d{4}-\d\d-\d\d$/.test(x.seen[id])) o.seen[id] = x.seen[id];
+  if (Array.isArray(x.tries)) for (const t of x.tries) if (rIsObj(t) && typeof t.id === 'string' && t.id && RIDS.includes(t.q)) o.tries.push(rClean(t));
+  return { o, broken: false };
+};
+// 開いたら既読に（同じ本文の問題もいっしょに）
+const rSeen = (o, id, d) => {
+  const t = RQ[id].text;
+  for (const q of RDATA.items) if (q.text === t && !o.seen[q.id]) o.seen[q.id] = d;
+};
+// 試行を足す・直す（同じ試行IDなら1つのまま。初答の欄は、一度出したら変えない）
+const FIRST = ['first', 'with', 'how1', 'sub1', 'len1', 'in1', 'dot1', 'solo'];
+const rUpsert = (o, t) => {
+  t = rClean(t);
+  const i = o.tries.findIndex(x => x.id === t.id);
+  if (i < 0) { o.tries.push(t); }
+  else {
+    const old = o.tries[i];
+    // 初答の欄は、出したら（または一緒に考えるをえらんだら）変えない。答え方（how1）だけは、一緒に考えるのあとで「ねこの答え・書きかけ」をえらんだときに一度だけ入る
+    if (old.sub1 || old.with) for (const k of FIRST) { if (k !== 'how1') t[k] = old[k]; }
+    else t.first = old.first;
+    if (old.how1) t.how1 = old.how1;
+    if (old.done && !t.done) t.done = true;
+    o.tries[i] = t;
+  }
+  // 多くなりすぎたら、問題ごとの最初の試行を残して古いものから落とす
+  if (o.tries.length > 500) {
+    const keep = new Set(), firstOf = {};
+    for (const x of o.tries) if (!firstOf[x.q]) { firstOf[x.q] = x.id; keep.add(x.id); }
+    let drop = o.tries.length - 500;
+    o.tries = o.tries.filter(x => { if (drop > 0 && !keep.has(x.id)) { drop--; return false; } return true; });
+  }
+  return o;
+};
+// メニューの数（得点のあつかいにはしない）：練習した問題・初めて自分で答えた問題・おうちの人の確認待ち。
+// 確認待ちは、紙に書き直した答えで、おうちの人がまだえらんでいないもの（アプリに書いた文はとじると消えるので、あとから確かめられない）
+const rWait = t => !!t && t.done && !t.par && t.how2 === 'paper';
+const rSum = o => {
+  const prac = new Set(), solo = new Set(), last = {};
+  for (const t of o.tries) {
+    if (t.sub1 || t.sub2 || t.done || t.with) prac.add(t.q);
+    if (t.solo && t.first) solo.add(t.q);
+    if (t.done) last[t.q] = t;
+  }
+  const wait = Object.keys(last).filter(q => rWait(last[q]));
+  return { prac: prac.size, solo: solo.size, wait: wait.length };
+};
+// 問題ごとの今のようす（メニューの小さな字）
+const rQState = (o, id) => {
+  const ts = o.tries.filter(t => t.q === id);
+  if (!ts.length) return o.seen[id] ? 'seen' : 'new';
+  const last = ts.filter(t => t.done).pop();
+  if (rWait(last)) return 'wait';
+  if (ts.some(t => t.solo && t.first)) return 'solo';
+  return 'prac';
+};
+/* ---------- 国語読解の画面（事件18〜22：自分の答えをみがく・初めての文章でためす）。ねこ探偵の層（#tanteiView）の中に出す。ids・classes は "tanteiRd" で始まる ----------
+   入口：ねこ探偵の事件ファイルの末尾。ねこ探偵からもらう道具（host）で、題・音・事件ファイルへのもどりを使う。
+   ﾊﾑｺｲﾝは出さない。クリアの知らせ・星・紙ふぶきも出さない（練習と自力を分けるため）。ねこ探偵の記録（tangocho-tantei-v1）にはさわらない。
+   書く問題の流れ：
+     ans   自分で答える（アプリに書く／紙に書く）。「これで出す」で初答が決まる。「一緒に考える」なら練習（初答なし）
+     with  一緒に：本文の手がかりから／ねこの答えを直す／書きかけの文から
+     keep  答えで、そのまま使いたいところに線（まだ分からない、でもよい）。自動で○はつけない
+     find  手がかりを一つずつ：問いを一つ出し、本文からえらぶ。ちがえば向きだけ知らせる（ヒントは2段：文をうすく光らせる→点線）
+     link  見つけたことは、最初の答えに書いてある？（書いてある／まだ／迷う）。書いてあるなら、答えのその所をさす（point）
+     rew   自分で書き直す（字数・句点・おわりの形を見る。こえても消さない）。「書き直しを出す」まで答えの例は出さない
+     cmp   見くらべる：最初の答えと書き直し、手がかりごとの「本文で見つけた」と「自分の文にも書いた」。例は「一つの書き方を見る」で。
+           おうちの人の確認（意味が伝わる／もう一歩／保留）。「ここでおしまい」と「別の一問」を同じ画面に。
+   意味を機械で○×にしない。書いた文は記録に入れない（この問題を開いているあいだの画面のメモリだけ）。 */
+const resc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KAN = ['一', '二', '三', '四', '五'];
+const NUMS = ['①', '②', '③', '④', '⑤', '⑥'];
+const kanNum = n => { if (n == null) return ''; const t = Math.floor(n / 10), o = n % 10; return (t ? (t > 1 ? KAN9[t] : '') + '十' : '') + (o ? KAN9[o] : ''); };
+const KAN9 = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+let H = null, E = null, rec = rEmpty(), broken = false, nosave = false, R = null, caseNo = 0, pop = null, blurT = 0, comp = false;
+const rd$ = id => document.getElementById(id);
+const rsfx = k => { try { if (H && H.sfx) H.sfx(k); } catch (e) {} };
+const rReduced = () => { try { return !!(H && H.reduced && H.reduced()); } catch (e) { return false; } };
+
+/* ---------- 記録 ---------- */
+const readRec = () => {
+  let raw = null;
+  try { raw = localStorage.getItem(RKEY); } catch (e) { rec = rEmpty(); broken = true; return; }
+  const L = rLoad(raw); rec = L.o; broken = L.broken;
+};
+const saveRec = () => {
+  if (broken || nosave) return false;
+  try { localStorage.setItem(RKEY, JSON.stringify(rec)); return true; } catch (e) { nosave = true; return false; }
+};
+const tryObj = () => ({
+  id: R.tid, q: R.q.id, mv: RDATA.v, d: R.d, first: R.first, with: R.with, how1: R.how1, sub1: R.sub1, len1: R.len1, in1: R.in1, dot1: R.dot1, solo: R.solo,
+  keep: R.keepN, help: R.help.slice(), ev: R.ev.slice(), s1: R.s1.slice(), pt: R.pt.slice(), how2: R.how2, sub2: R.sub2, len2: R.len2, in2: R.in2, dot2: R.dot2,
+  s2: R.s2.slice(), ex: R.ex, par: R.par, done: R.done
+});
+const commit = () => { if (!R || !R.started) return; rUpsert(rec, tryObj()); if (!saveRec()) paintWarn(); };
+const warnText = () => broken ? '記録を読めないので、この練習の記録は残せません。練習はできます。' : nosave ? 'この回は記録を残せません。練習はできます。' : '';
+const paintWarn = () => { const w = rd$('tanteiRdWarn'); if (w) { w.textContent = warnText(); w.hidden = !w.textContent; } };
+
+/* ---------- 事件ファイル（ねこ探偵のメニュー）に足す所 ---------- */
+const caseBtn = C => {
+  const ready = C.ready;
+  return '<button type="button" class="tanteiRdCase' + (ready ? '' : ' tanteiRdSoon') + '" data-rd="' + C.no + '"' + (ready ? '' : ' aria-disabled="true"') + '>' +
+    '<span class="tanteiRdNo">事件' + C.no + '</span><span class="tanteiRdT"><b>' + resc(C.name) + '</b><small>' + resc(ready ? C.sub : 'じゅんびちゅう') + '</small></span></button>';
+};
+const menuHTML = () => {
+  readRec();
+  const sm = rSum(rec);
+  return '<p class="tanteiRdSecH" id="tanteiRdSec">自分の答えをみがく（事件18〜21）<small>自分で答えてから、本文を手がかりに直す</small></p>' +
+    RCASES.filter(C => C.sec === 1).map(caseBtn).join('') +
+    '<p class="tanteiRdSecH">初めての文章でためす（事件22）<small>手がかりなしで、ひとりで答える</small></p>' +
+    RCASES.filter(C => C.sec === 2).map(caseBtn).join('') +
+    '<div class="tanteiRdSum" id="tanteiRdSum"><span>練習した問題<b>' + sm.prac + '</b></span><span>初めて自分で答えた問題<b>' + sm.solo + '</b></span><span>おうちの人の確認待ち<b>' + sm.wait + '</b></span></div>' +
+    (broken ? '<p class="tanteiRdWarnM">' + resc(warnText()) + '</p>' : '');
+};
+const topHTML = () => '<button type="button" class="tanteiWide tanteiRdJump" data-rdj="1">自分の答えをみがく（事件18〜）</button>';
+
+/* ---------- 画面の骨組み（はじめてひらくときに、ねこ探偵の .tanteiIn に足す） ---------- */
+const build = () => {
+  const root = document.createElement('div');
+  root.className = 'tanteiRd'; root.id = 'tanteiRd'; root.hidden = true;
+  root.innerHTML =
+    '<div class="tanteiRdSheet" id="tanteiRdSheet" hidden></div>' +
+    '<div class="tanteiRdPlay" id="tanteiRdPlay" hidden>' +
+      '<div class="tanteiRdCard" id="tanteiRdCard"></div>' +
+      '<div class="tanteiRdDocB" id="tanteiRdDocB"><div class="tanteiRdDoc" id="tanteiRdDoc" aria-label="本文（縦書き）"><div class="tanteiRdTxt" id="tanteiRdTxt"></div></div></div>' +
+      '<div class="tanteiRdWork" id="tanteiRdWork"></div>' +
+      '<div class="tanteiRdDock" id="tanteiRdDock"></div>' +
+    '</div>' +
+    '<div class="tanteiRdPop" id="tanteiRdPop" hidden role="dialog" aria-live="polite"><p class="tanteiRdPopT" id="tanteiRdPopT"></p><p class="tanteiRdPopM" id="tanteiRdPopM"></p><div class="tanteiRdPopB" id="tanteiRdPopB"></div></div>';
+  H.root.appendChild(root);
+  E = { root, sheet: rd$('tanteiRdSheet'), play: rd$('tanteiRdPlay'), card: rd$('tanteiRdCard'), docB: rd$('tanteiRdDocB'), doc: rd$('tanteiRdDoc'), txt: rd$('tanteiRdTxt'),
+    work: rd$('tanteiRdWork'), dock: rd$('tanteiRdDock'), pop: rd$('tanteiRdPop'), popT: rd$('tanteiRdPopT'), popM: rd$('tanteiRdPopM'), popB: rd$('tanteiRdPopB'), spans: [] };
+  root.addEventListener('click', onClick);
+  root.addEventListener('input', onInput);
+  root.addEventListener('keydown', onKey);
+  root.addEventListener('focusin', onFocus);
+  root.addEventListener('focusout', onBlur);
+  root.addEventListener('compositionstart', () => { comp = true; });
+  root.addEventListener('compositionend', () => { comp = false; });
+  E.doc.addEventListener('scroll', cueDoc, { passive: true });
+};
+// キーボードが出ているとき（スマホ）：下の余白をキーボードの高さにして、出すボタンが見えるように
+const vvFit = () => {
+  if (!E) return;
+  const vv = window.visualViewport;
+  const kb = vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0;
+  E.root.style.setProperty('--tanteiRdKb', (kb > 60 ? kb : 0) + 'px');
+};
+let vvOn = false;
+const vvWatch = on => {
+  const vv = window.visualViewport;
+  if (!vv || on === vvOn) return;
+  vvOn = on;
+  if (on) { vv.addEventListener('resize', vvFit); vv.addEventListener('scroll', vvFit); vvFit(); }
+  else { vv.removeEventListener('resize', vvFit); vv.removeEventListener('scroll', vvFit); if (E) E.root.style.removeProperty('--tanteiRdKb'); }
+};
+const onResize = () => { if (E && !E.root.hidden && R && !E.play.hidden) layoutDoc(true); };
+
+/* ---------- ひらく・とじる ---------- */
+const enter = () => {
+  if (!E) build();
+  H.show();
+  E.root.hidden = false;
+  vvWatch(true);
+  addEventListener('resize', onResize);
+};
+const openCase = no => {
+  const C = RCASES.find(c => c.no === no);
+  if (!C || !C.ready) return;
+  caseNo = no; R = null; closePop(-1);
+  enter();
+  readRec();
+  E.play.hidden = true; E.sheet.hidden = false;
+  H.title('<small>事件' + no + '</small>' + resc(C.name));
+  const ids = RDATA.groups[C.g];
+  const stTxt = { new: 'まだ', seen: 'ひらいた', prac: '練習した', solo: '自分で答えた', wait: 'おうちの人の確認待ち' };
+  E.sheet.innerHTML =
+    '<div class="tanteiPaper tanteiRdCaseP"><p class="tanteiRuleNo">事件' + no + '</p><h3 class="tanteiH3">' + resc(C.name) + '</h3><p class="tanteiSub">' + resc(C.sub) + '</p>' +
+      '<p class="tanteiRuleK">すすめ方</p><ol class="tanteiRuleL tanteiRdHowL"><li>まず、自分で答える（アプリか紙に）</li><li>自分の答えで、使いたい所に線を引く</li><li>本文の手がかりを、一つずつ見つける</li><li>自分で書き直す</li><li>前の答えと見くらべる</li></ol>' +
+      '<p class="tanteiNote">「一緒に考える」もえらべるよ。答えの例は、自分で書いたあとに見られる。</p>' +
+      '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p></div>' +
+    '<p class="tanteiRdPick">好きな問題からえらぼう</p>' +
+    ids.map((id, j) => {
+      const q = RQ[id], head = q.text.replace(/^[　\s]+/, '').slice(0, 9) + '…', s = rQState(rec, id);
+      return '<button type="button" class="tanteiRdCase tanteiRdQB" data-rq="' + id + '"><span class="tanteiRdNo">問' + KAN[j] + '</span><span class="tanteiRdT"><b>' + resc(head) + '</b><small>' + stTxt[s] + '</small></span></button>' +
+        (s === 'wait' ? '<button type="button" class="tanteiWide tanteiRdParB" data-rpw="' + id + '">問' + KAN[j] + '：おうちの人の確認（紙の答え）</button>' : '');
+    }).join('') +
+    '<button type="button" class="tanteiWide" data-rgo="menu">事件ファイルにもどる</button>';
+  E.sheet.scrollTop = 0;
+};
+const toMenu = () => {
+  leaveQ();
+  if (E) { E.root.hidden = true; E.sheet.innerHTML = ''; }
+  vvWatch(false); removeEventListener('resize', onResize);
+  H.menu();
+  const h = rd$('tanteiRdSec'), sh = rd$('tanteiSheet');
+  if (h && sh) sh.scrollTop += h.getBoundingClientRect().top - sh.getBoundingClientRect().top - 4;
+};
+// 問題を閉じる：書いた文を消す（記録にはもとから入れていない）
+const leaveQ = () => {
+  clearTimeout(blurT);
+  if (E) { const ta = rd$('tanteiRdIn'); if (ta) { ta.value = ''; ta.blur(); } E.play.classList.remove('tanteiRdTyping'); E.work.innerHTML = ''; E.txt.innerHTML = ''; E.spans = []; }
+  R = null; closePop(-1);
+};
+// ねこ探偵の × や Esc：書きかけ・とちゅうなら、文が消えることを知らせてから
+const dirty = () => !!R && R.ph !== 'cmp' && (R.started || !!(R.text || '').trim() || !!(R.text2 || '').trim());
+const canLeave = then => {
+  if (!dirty()) return true;
+  showPop('hint', 'とじる？', '書いた文は、とじると消えます（記録にはのこしません）。', [['つづける', null], ['とじる', () => { leaveQ(); then(); }, true]]);
+  return false;
+};
+const reset = () => {
+  leaveQ();
+  if (E) { E.root.hidden = true; E.sheet.innerHTML = ''; }
+  vvWatch(false); removeEventListener('resize', onResize);
+};
+
+/* ---------- 一つの問題 ---------- */
+const openQ = id => {
+  readRec();
+  const q = RQ[id], d = rToday();
+  R = {
+    q, P: rPrep(q), n: q.criteria ? q.criteria.length : 0, tid: 'r' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), d, first: !rec.seen[id], started: false,
+    ph: 'ans', mode: null, text: '', with: false, base: null, how1: null, sub1: false, len1: null, in1: null, dot1: null, solo: false, text1: '',
+    keep: [], keepP: null, keepN: null, ci: 0, ev: [], evK: [], miss: [], hl: [], s1: [], pt: [], ptSel: null, note: '',
+    mode2: null, text2: '', text2set: false, how2: null, sub2: false, len2: null, in2: null, dot2: null, s2: [], ex: false, par: null, done: false, help: [], sel: null, askOpen: false
+  };
+  if (!broken) { rSeen(rec, id, d); saveRec(); }
+  E.sheet.hidden = true; E.sheet.innerHTML = ''; E.play.hidden = false;
+  renderDoc();
+  paint();
+  after(30, () => layoutDoc(false));
+};
+const qNo = () => { const g = RDATA.groups.find(g => g.includes(R.q.id)); return KAN[g.indexOf(R.q.id)]; };
+const setTitle = t => H.title('<small>事件' + caseNo + '・問' + qNo() + '</small>' + resc(t));
+const after = (ms, f) => setTimeout(f, rReduced() ? Math.min(ms, 60) : ms);
+const maxTxt = () => R.q.max ? kanNum(R.q.max) + '字以内' : '';
+const baseName = () => !R.base ? '' : R.base.kind === 'cat' ? 'ねこの答え' : R.base.kind === 'draft' ? '書きかけの答え' : '最初の答え';
+
+/* 本文（縦書き） */
+const renderDoc = () => {
+  const P = R.P;
+  E.txt.innerHTML = P.paras.map(([a, b, ind]) => '<p class="tanteiRdPara' + (ind ? ' tanteiRdInd' : '') + '">' +
+    P.ch.slice(a, b + 1).map((c, j) => '<span class="tanteiRdC" data-i="' + (a + j) + '">' + resc(c) + '</span>').join('') + '</p>').join('');
+  E.spans = Array.from(E.txt.querySelectorAll('.tanteiRdC'));
+};
+const layoutDoc = keep => {
+  if (!R || E.docB.offsetParent === null || !E.doc.clientHeight) return;
+  const cs = getComputedStyle(E.doc), h = E.doc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  E.txt.style.height = Math.max(60, Math.floor(h)) + 'px';
+  if (!keep) E.doc.scrollLeft = E.doc.scrollWidth;
+  cueDoc();
+};
+const cueDoc = () => {
+  if (!E) return;
+  const max = E.doc.scrollWidth - E.doc.clientWidth;
+  // 縦書きの箱は右がはじめ（scrollLeft は 0 か、左へ行くほど負になる）。左に続きがあるか・右がかくれているか
+  const x = E.doc.scrollLeft, left = x <= 0 ? max + x : x;
+  E.docB.classList.toggle('tanteiRdMoreL', left > 2);
+  E.docB.classList.toggle('tanteiRdMoreR', left < max - 2);
+};
+const paintDoc = () => {
+  const P = R.P, cls = new Array(P.ch.length).fill('');
+  R.evK.forEach(sp => { if (sp) for (let i = sp[0]; i <= sp[1]; i++) cls[i] += ' tanteiRdGot'; });
+  if (R.ph === 'find') {
+    const ci = R.ci, hl = R.hl[ci] || 0, cand = P.ev[ci].filter(Boolean);
+    if (hl >= 1) for (const sp of cand) { const S = P.sents[rSentOf(P, sp[0])]; for (let i = S[0]; i <= S[1]; i++) if (!cls[i].includes('tanteiRdHl')) cls[i] += ' tanteiRdHl'; }
+    if (hl >= 2) for (const sp of cand) for (let i = sp[0]; i <= sp[1]; i++) cls[i] += ' tanteiRdRev';
+    if (R.sel) for (let i = R.sel.s; i <= R.sel.e; i++) cls[i] += ' tanteiRdSel' + (i === R.sel.s ? ' tanteiRdS' : '') + (i === R.sel.e && !R.sel.pend ? ' tanteiRdE' : '') + (R.sel.pend && i === R.sel.s ? ' tanteiRdP' : '');
+  }
+  E.spans.forEach((sp, i) => { sp.className = 'tanteiRdC' + cls[i]; });
+};
+const seeChar = i => {
+  const sp = E.spans[i]; if (!sp) return;
+  const D = E.doc.getBoundingClientRect(), r = sp.getBoundingClientRect();
+  if (r.left < D.left + 12 || r.right > D.right - 12) E.doc.scrollLeft += (r.left + r.width / 2) - (D.left + D.width / 2);
+  cueDoc();
+};
+
+/* 自分の答え（横書きの字。線を引く・さす） */
+const mineHTML = (text, tap) => {
+  const cs = rChars(text);
+  if (!cs.length) return '<p class="tanteiRdMine tanteiRdMineE">（何も書いていない）</p>';
+  const on = new Array(cs.length).fill('');
+  for (const [a, b] of R.keep) for (let i = a; i <= b && i < cs.length; i++) on[i] += ' tanteiRdK';
+  if (tap === 'keep' && R.keepP != null) on[R.keepP] += ' tanteiRdKp';
+  if (tap === 'point' && R.ptSel) for (let i = R.ptSel.s; i <= R.ptSel.e; i++) on[i] += ' tanteiRdPt' + (R.ptSel.pend && i === R.ptSel.s ? ' tanteiRdKp' : '');
+  return '<p class="tanteiRdMine' + (tap ? ' tanteiRdMineT' : '') + '" id="tanteiRdMine">' + cs.map((c, i) => '<span class="tanteiRdA' + on[i] + '"' + (tap ? ' data-a="' + i + '"' : '') + '>' + resc(c) + '</span>').join('') + '</p>';
+};
+
+/* 字数・句点・おわりの形（入力のとき） */
+const cntHTML = (t, chk) => {
+  const n = rLen(t), mx = R.q.max, over = mx && n > mx, sp = rSpace(t);
+  let h = '<p class="tanteiRdCnt' + (over ? ' tanteiRdOver' : '') + '" id="tanteiRdCnt">' + n + '字' + (mx ? '／' + maxTxt() + (over ? '（' + (n - mx) + '字こえています）' : '') : '') + (sp ? '（空白が入っています）' : '') + '</p>';
+  if (chk) {
+    const end = rEnd(R.q.ask), eok = rEndOk(end, t), dot = rDot(t);
+    const endT = end === 'から' ? '「〜から。」でおわる' : end === 'こと' ? '「〜こと。」でおわる' : end === '考え方' ? '「〜考え方。」でおわる' : end === '気持ち' ? '気持ちが分かる言葉でおわる（自分でたしかめよう）' : '';
+    h += '<ul class="tanteiRdChk" id="tanteiRdChk">' +
+      '<li class="' + (mx ? (n && !over ? 'tanteiRdY' : 'tanteiRdN') : (n ? 'tanteiRdY' : 'tanteiRdN')) + '">' + (mx ? maxTxt() : '字数のきまりはない') + '</li>' +
+      (endT ? '<li class="' + (eok === true ? 'tanteiRdY' : eok === false ? 'tanteiRdN' : 'tanteiRdQ') + '">' + endT + '</li>' : '') +
+      '<li class="' + (dot ? 'tanteiRdY' : 'tanteiRdN') + '">おわりに「。」</li></ul>';
+  }
+  return h;
+};
+// キーボードが出ている間（せまい画面）は、字数と出すボタンを入力らんの上に出す（キーボードにかくれないように）。本文はボタンで見られる
+const inputHTML = (val, chk, btn, act) =>
+  '<div class="tanteiRdInW"><textarea class="tanteiRdIn" id="tanteiRdIn" rows="3" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="答えを書くところ"></textarea>' +
+  '<div class="tanteiRdInBar"><div id="tanteiRdCntW">' + cntHTML(val, chk) + '</div><button type="button" class="tanteiRdSeeDoc" data-rg="seedoc" aria-label="本文を見る">本文</button><button type="button" class="tanteiRdGo" data-ra="' + act + '">' + btn + '</button></div></div>';
+const putInput = val => { const ta = rd$('tanteiRdIn'); if (ta) ta.value = val; };
+
+/* ---------- 画面の中身（いまの段階で） ---------- */
+const paint = () => {
+  if (!R) return;
+  const ph = R.ph, q = R.q;
+  E.play.className = 'tanteiRdPlay tanteiRdPh-' + ph + (E.play.classList.contains('tanteiRdTyping') ? ' tanteiRdTyping' : '');
+  E.play.hidden = ph === 'cmp'; E.sheet.hidden = ph !== 'cmp';
+  if (ph === 'cmp') { paintCmp(); return; }
+  const dots = R.n ? '<span class="tanteiRdDots" aria-label="手がかり' + (Math.min(R.ci, R.n - 1) + 1) + '／' + R.n + '">' + Array.from({ length: R.n }, (_, i) => '<i class="' + (R.ev[i] ? 'tanteiRdDotOn' : i === R.ci && (ph === 'find' || ph === 'link' || ph === 'point') ? 'tanteiRdDotNow' : '') + '">' + NUMS[i] + '</i>').join('') + '</span>' : '';
+  const askBtn = '<button type="button" class="tanteiRdAskB" data-rg="ask" aria-expanded="' + (R.askOpen ? 'true' : 'false') + '">問い</button>';
+  const askP = '<p class="tanteiRdAsk">' + resc(q.ask) + '</p>';
+  const note = R.note ? '<p class="tanteiRdNote">' + resc(R.note) + '</p>' : '';
+  const warn = '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>';
+  let card = '', work = '', dock = '';
+  if (ph === 'ans') {
+    setTitle('自分で答える');
+    card = askP + warn;
+    if (!R.mode) {
+      work = '<p class="tanteiRdLead">答え方をえらぼう</p><div class="tanteiRdRow"><button type="button" class="tanteiRdBig" data-ra="input">アプリに書く</button><button type="button" class="tanteiRdBig" data-ra="paper">紙に書く</button></div>';
+    } else if (R.mode === 'input') {
+      work = inputHTML(R.text, false, 'これで出す', 'sub1') + '<button type="button" class="tanteiRdLink" data-ra="paper">紙に書く方にする</button>';
+    } else {
+      work = '<p class="tanteiRdLead">手元の紙に答えを書こう' + (R.q.max ? '（' + maxTxt() + '）' : '') + '。書けたら、下のボタンをおそう。</p><div class="tanteiRdRow"><button type="button" class="tanteiRdGo tanteiRdGoW" data-ra="sub1p">紙に書けた</button></div><button type="button" class="tanteiRdLink" data-ra="input">アプリに書く方にする</button>';
+    }
+    dock = '<button type="button" class="tanteiRdSub" data-ra="with">一緒に考える</button>';
+  } else if (ph === 'with') {
+    setTitle('一緒に考える');
+    card = '<p class="tanteiRdStep">一緒に考えよう。どこから始める？</p>' + (R.askOpen ? askP : '') + warn;
+    work = '<div class="tanteiRdCol">' +
+      '<button type="button" class="tanteiRdBig" data-ra="wfind">本文の手がかりから</button>' +
+      (R.q.catDraft ? '<button type="button" class="tanteiRdBig" data-ra="wcat">ねこの答えを直す</button>' : '') +
+      ((R.text || '').trim() ? '<button type="button" class="tanteiRdBig" data-ra="wdraft">書きかけの文から</button>' : '') + '</div>';
+    card = askBtn + card;
+  } else if (ph === 'keep') {
+    setTitle('使いたい所');
+    const paper = R.base.kind === 'paper';
+    card = askBtn + '<p class="tanteiRdStep">' + baseName() + 'で、そのまま使いたいところは？</p>' +
+      (R.base.kind === 'cat' && R.q.hint ? '<p class="tanteiRdCat">ねこ先生：' + resc(R.q.hint) + '</p>' : '') +
+      '<p class="tanteiRdSmall">' + (paper ? '手元の紙の答えに、線を引こう。' : 'はじめの字とおわりの字をタップして、線を引こう。いくつ引いてもいいよ。') + '</p>' + (R.askOpen ? askP : '') + warn;
+    work = paper ? '' : mineHTML(R.base.text, 'keep');
+    dock = '<button type="button" class="tanteiRdSub" data-ra="keepno">まだ分からない</button>' +
+      '<button type="button" class="tanteiRdGo" data-ra="keepok"' + (paper || R.keep.length ? '' : ' disabled') + '>' + (paper ? '線を引いた' : 'つぎへ') + '</button>';
+  } else if (ph === 'find') {
+    const c = q.criteria[R.ci];
+    setTitle('手がかり' + (R.ci + 1) + '／' + R.n);
+    card = askBtn + dots + '<p class="tanteiRdStep">' + resc(c.prompt) + '</p><p class="tanteiRdSmall" id="tanteiRdSay">' + resc(findSay()) + '</p>' + note + (R.askOpen ? askP : '') + warn +
+      '<button type="button" class="tanteiRdHintB" data-rg="hint"' + ((R.hl[R.ci] || 0) >= 2 ? ' disabled' : '') + '>ヒント</button>';
+    dock = '<div class="tanteiNg"><small>はじめ</small><span><button type="button" data-rn="s-1" aria-label="はじめを1字前へ">▲</button><button type="button" data-rn="s1" aria-label="はじめを1字後ろへ">▼</button></span></div>' +
+      '<button type="button" class="tanteiRdGo" data-ra="ev"' + (R.sel && !R.sel.pend ? '' : ' disabled') + '>これが根拠</button>' +
+      '<div class="tanteiNg"><small>おわり</small><span><button type="button" data-rn="e-1" aria-label="おわりを1字前へ">▲</button><button type="button" data-rn="e1" aria-label="おわりを1字後ろへ">▼</button></span></div>';
+  } else if (ph === 'link') {
+    const c = q.criteria[R.ci], sp = R.evK[R.ci];
+    setTitle('手がかり' + (R.ci + 1) + '／' + R.n);
+    card = askBtn + dots + '<p class="tanteiRdStep">見つけた！「' + resc(R.P.ch.slice(sp[0], sp[1] + 1).join('')) + '」</p>' +
+      (R.base ? '<p class="tanteiRdSmall">「' + resc(c.prompt) + '」のこと。' + baseName() + 'に、書いてある？</p>' : '<p class="tanteiRdSmall">このことを、自分の言葉で、口で言ってみよう。</p>') + (R.askOpen ? askP : '') + warn;
+    work = R.base ? '<div class="tanteiRdRow tanteiRdRow3"><button type="button" class="tanteiRdBig" data-rs="yes">書いてある</button><button type="button" class="tanteiRdBig" data-rs="not">まだ</button><button type="button" class="tanteiRdBig" data-rs="unsure">迷う</button></div>'
+      : '<div class="tanteiRdRow"><button type="button" class="tanteiRdGo tanteiRdGoW" data-rs="said">言えた・つぎへ</button></div>';
+  } else if (ph === 'point') {
+    setTitle('手がかり' + (R.ci + 1) + '／' + R.n);
+    card = askBtn + dots + '<p class="tanteiRdStep">' + baseName() + 'の、どこに書いた？</p><p class="tanteiRdSmall">はじめの字とおわりの字をタップしよう。</p>' + (R.askOpen ? askP : '') + warn;
+    work = mineHTML(R.base.text, 'point');
+    dock = '<button type="button" class="tanteiRdSub" data-ra="ptback">もどる</button><button type="button" class="tanteiRdGo" data-ra="ptok"' + (R.ptSel && !R.ptSel.pend ? '' : ' disabled') + '>ここに書いた</button>';
+  } else if (ph === 'rew') {
+    setTitle('書き直す');
+    card = askP + '<p class="tanteiRdStep">自分の一文に直そう。</p>' + note + warn + (R.q.hint ? '<button type="button" class="tanteiRdHintB" data-rg="rhint">ヒント</button>' : '');
+    const ref = R.base ? '<div class="tanteiRdRef"><small>' + baseName() + (R.base.kind === 'paper' ? '' : '（線は使いたい所）') + '</small>' + (R.base.kind === 'paper' ? '<p class="tanteiRdMine">紙に書いた答え</p>' : mineHTML(R.base.text, '')) + '</div>' : '';
+    if (!R.mode2) {
+      work = ref + '<p class="tanteiRdLead">書き直し方をえらぼう</p><div class="tanteiRdRow' + (R.with ? ' tanteiRdRow3' : '') + '"><button type="button" class="tanteiRdBig" data-ra="input2">アプリに書く</button><button type="button" class="tanteiRdBig" data-ra="paper2">紙に書く</button>' + (R.with ? '<button type="button" class="tanteiRdBig" data-ra="oral2">口で言う</button>' : '') + '</div>';
+    } else if (R.mode2 === 'input') {
+      work = ref + inputHTML(R.text2, true, '書き直しを出す', 'sub2') + '<button type="button" class="tanteiRdLink" data-ra="paper2">紙に書く方にする</button>';
+    } else if (R.mode2 === 'paper') {
+      work = ref + '<p class="tanteiRdLead">紙に書き直そう' + (R.q.max ? '（' + maxTxt() + '）' : '') + '。書けたら、下のボタンをおそう。</p><div class="tanteiRdRow"><button type="button" class="tanteiRdGo tanteiRdGoW" data-ra="sub2p">紙に書けた</button></div><button type="button" class="tanteiRdLink" data-ra="input2">アプリに書く方にする</button>';
+    } else {
+      work = ref + '<p class="tanteiRdLead">答えを、口で言ってみよう。言えたら、下のボタンをおそう。</p><div class="tanteiRdRow"><button type="button" class="tanteiRdGo tanteiRdGoW" data-ra="sub2o">言えた</button></div><button type="button" class="tanteiRdLink" data-ra="input2">アプリに書く方にする</button>';
+    }
+  }
+  E.card.innerHTML = card;
+  E.work.innerHTML = work;
+  E.dock.innerHTML = dock;
+  E.work.hidden = !work; E.dock.hidden = !dock;
+  if (ph === 'ans' && R.mode === 'input') putInput(R.text);
+  if (ph === 'rew' && R.mode2 === 'input') putInput(R.text2);
+  paintDoc();
+  after(20, () => layoutDoc(true));
+};
+const findSay = () => !R.sel ? '本文から、そう言える所をえらぼう。はじめの字をタップ。' : R.sel.pend ? 'つぎに、おわりの字をタップ。' : 'よければ「これが根拠」。▲▼で一字ずつ直せる。';
+
+/* ---------- 見くらべる ---------- */
+const S_TXT = { yes: '書いた', not: 'まだ', unsure: '迷う' };
+const EV_TXT = { found: '見つけた', hint: 'ヒントで見つけた', rev: '点線を見て見つけた' };
+const paintCmp = () => {
+  setTitle('見くらべる');
+  const q = R.q, b1 = !R.base ? 'なし（一緒に考えた）' : R.base.kind === 'paper' ? '紙に書いた' : '';
+  const t2 = R.how2 === 'input' ? '' : R.how2 === 'paper' ? '紙に書いた' : '口で言った';
+  E.sheet.innerHTML =
+    '<div class="tanteiPaper tanteiRdCmpP"><h3 class="tanteiH3">見くらべよう</h3>' +
+      '<div class="tanteiRdBox"><small>' + (R.base && R.base.kind === 'cat' ? 'ねこの答え（直す前）' : R.base && R.base.kind === 'draft' ? '書きかけの答え' : '最初の答え') + '</small>' + (b1 ? '<p class="tanteiRdMine">' + b1 + '</p>' : mineHTML(R.base.text, '')) + '</div>' +
+      '<div class="tanteiRdBox tanteiRdBox2"><small>書き直した答え</small>' + (t2 ? '<p class="tanteiRdMine">' + t2 + '</p>' : '<p class="tanteiRdMine">' + resc(R.text2.replace(/[\r\n]/g, '')) + '</p><p class="tanteiRdSmall">' + rLen(R.text2) + '字' + (q.max ? '（' + maxTxt() + '）' : '') + '</p>') + '</div>' +
+      '<p class="tanteiRdSmall">' + (R.with ? '一緒に考えた練習だよ。' : '自分で答えてから、直したよ。') + '答えの○×は、ここではつけないよ。</p></div>' +
+    '<div class="tanteiPaper"><p class="tanteiRuleK">手がかりごとに見くらべる</p>' +
+      q.criteria.map((c, i) => {
+        const sp = R.evK[i];
+        return '<div class="tanteiRdCr"><b>' + NUMS[i] + resc(c.label) + '</b>' +
+          '<p class="tanteiRdCrL"><span>本文</span>' + (sp ? '「' + resc(R.P.ch.slice(sp[0], sp[1] + 1).join('')) + '」<em>' + EV_TXT[R.ev[i]] + '</em>' : '—') + '</p>' +
+          (R.base ? '<p class="tanteiRdCrL"><span>' + baseName() + '</span>' + (R.s1[i] ? S_TXT[R.s1[i]] + (R.pt[i] ? '（さした）' : '') : '—') + '</p>' : '') +
+          '<div class="tanteiRdCrL tanteiRdCrB"><span>書き直し</span><span class="tanteiRdSeg" role="group" aria-label="' + resc(c.label) + 'を書き直しに書いたか">' +
+            ['yes', 'not', 'unsure'].map(v => '<button type="button" data-r2="' + i + ':' + v + '" aria-pressed="' + (R.s2[i] === v ? 'true' : 'false') + '">' + S_TXT[v] + '</button>').join('') + '</span></div></div>';
+      }).join('') + '</div>' +
+    '<div class="tanteiPaper"><button type="button" class="tanteiWide tanteiRdExB" data-rc="ex" aria-expanded="' + (R.ex ? 'true' : 'false') + '">一つの書き方を見る</button>' +
+      '<div class="tanteiRdEx" id="tanteiRdEx"' + (R.ex ? '' : ' hidden') + '><p class="tanteiRdSmall">言い方はちがっていい。同じことが書けているか、見くらべよう。</p>' +
+        '<p class="tanteiRdExT">「' + resc(q.example) + '」<small>（' + rLen(q.example) + '字）</small></p>' +
+        (q.otherExample ? '<p class="tanteiRdExT">「' + resc(q.otherExample) + '」<small>（' + rLen(q.otherExample) + '字）</small></p>' : '') + '</div></div>' +
+    '<div class="tanteiPaper"><p class="tanteiRuleK">おうちの人と見る</p><p class="tanteiRdSmall">' + (R.how2 === 'paper' ? 'ここは、おうちの人が紙を見てえらびます。あとでもいいよ（事件のページからえらべる）。' : R.how2 === 'oral' ? 'ここは、おうちの人がえらびます。言った答えを、いま聞いてもらおう。' : 'ここは、おうちの人がえらびます。書いた文はとじると消えるので、見てもらうなら、いまだよ。') + '</p>' +
+      '<div class="tanteiRdSeg tanteiRdPar" role="group" aria-label="おうちの人の確認">' + [['ok', '意味が伝わる'], ['more', 'もう一歩'], ['hold', '保留']].map(([v, t]) => '<button type="button" data-rpar="' + v + '" aria-pressed="' + (R.par === v ? 'true' : 'false') + '">' + t + '</button>').join('') + '</div></div>' +
+    '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>' +
+    '<button type="button" class="tanteiWide tanteiMain" data-rc="end">ここでおしまい</button>' +
+    '<button type="button" class="tanteiWide" data-rc="other">別の一問</button>';
+};
+
+/* ---------- あとから、おうちの人が紙の答えを確認する（事件のページから） ---------- */
+const parLater = id => {
+  const t = rec.tries.filter(x => x.q === id && x.done).pop();
+  if (!t || !rWait(t)) return;
+  const set = v => { t.par = v; if (!saveRec()) paintWarn(); openCase(caseNo); };
+  showPop('hint', 'おうちの人の確認', '紙に書き直した答えを見て、えらんでください。', [['意味が伝わる', () => set('ok')], ['もう一歩', () => set('more')], ['保留', () => set('hold')], ['あとで', null, true]]);
+};
+
+/* ---------- 操作 ---------- */
+const showPop = (kind, title, msg, btns) => {
+  pop = { btns };
+  E.pop.className = 'tanteiRdPop tanteiRdPop' + kind;
+  E.popT.textContent = title; E.popM.textContent = msg;
+  E.popB.innerHTML = btns.map((b, i) => '<button type="button" class="tanteiRdPb' + (b[2] ? ' tanteiRdPbM' : '') + '" data-rp="' + i + '">' + resc(b[0]) + '</button>').join('');
+  E.pop.hidden = false;
+};
+const closePop = i => {
+  if (!E || !pop) { if (E) E.pop.hidden = true; pop = null; return; }
+  const b = i >= 0 ? pop.btns[i] : null;
+  pop = null; E.pop.hidden = true;
+  if (b && b[1]) b[1]();
+};
+const issues = (t, mx) => {
+  const out = [], n = rLen(t);
+  if (mx && n > mx) out.push(kanNum(mx) + '字を' + (n - mx) + '字こえています。');
+  if (rSpace(t)) out.push('空白が入っています。');
+  if (!rDot(t)) out.push('おわりに「。」がありません。');
+  return out;
+};
+const start = () => { R.started = true; };
+// 初答を決める（入力）
+const sub1 = force => {
+  const t = (R.text || '').replace(/[\r\n]/g, '');
+  if (!t.trim()) { showPop('hint', 'まだ書いていないよ', '答えを書いてから出そう。むずかしいときは「一緒に考える」もえらべるよ。', [['もどる', null, true]]); return; }
+  const is = issues(t, R.q.max);
+  if (is.length && !force) { showPop('hint', 'このまま出す？', is.join('') + '（たしかめだけ。直さなくても出せるよ）', [['直す', () => { const ta = rd$('tanteiRdIn'); if (ta) ta.focus(); }], ['このまま出す', () => sub1(true), true]]); return; }
+  const ta = rd$('tanteiRdIn'); if (ta) ta.blur();
+  R.text1 = t; R.how1 = 'input'; R.sub1 = true; R.len1 = rLen(t); R.in1 = R.q.max ? R.len1 <= R.q.max : null; R.dot1 = rDot(t);
+  R.solo = R.first && !R.help.length;
+  R.base = { kind: 'own', text: t };
+  start(); commit(); rsfx('ok');
+  R.ph = 'keep'; paint();
+};
+const sub1p = () => {
+  R.how1 = 'paper'; R.sub1 = true; R.solo = R.first && !R.help.length;
+  R.base = { kind: 'paper', text: '' };
+  start(); commit(); rsfx('ok');
+  R.ph = 'keep'; paint();
+};
+const withStart = () => {
+  const ta = rd$('tanteiRdIn'); if (ta) { R.text = ta.value; ta.blur(); }
+  R.with = true; R.help.push('with'); R.mode = null;
+  start(); commit(); rsfx('tick');
+  R.ph = 'with'; paint();
+};
+const nextCrit = () => {
+  R.sel = null; R.ptSel = null;
+  R.ci++;
+  if (R.ci >= R.n) { R.ci = R.n; R.ph = 'rew'; if (!R.text2set) { R.text2 = !R.base ? (R.text || '').replace(/[\r\n]/g, '') : R.base.kind === 'paper' ? '' : R.base.text; R.text2set = true; } }
+  else R.ph = 'find';
+  commit(); paint();
+};
+const judgeEv = () => {
+  if (!R.sel || R.sel.pend) return;
+  const ci = R.ci, j = rJudge(R.P, R.P.ev[ci], R.sel.s, R.sel.e);
+  if (j.ok) {
+    R.ev[ci] = (R.hl[ci] || 0) >= 2 ? 'rev' : (R.hl[ci] || 0) === 1 ? 'hint' : 'found';
+    R.evK[ci] = [R.sel.s, R.sel.e]; R.sel = null; R.note = '';
+    rsfx('ok'); commit();
+    R.ph = 'link'; paint();
+    return;
+  }
+  R.miss[ci] = (R.miss[ci] || 0) + 1;
+  rsfx('ng');
+  const M = {
+    long: ['おしい', '根拠は、えらんだ中にあるよ。もう少し短く、一つの文の中でしぼろう。'],
+    near: ['おしい', '近い！はじめか、おわりを見直そう。'],
+    wide: ['もう一度', '一つの文の中で、えらぼう。'],
+    before: ['もう一度', 'そこより、あと（左の行）を読もう。'],
+    after: ['もう一度', 'そこより、前（右の行）を読もう。'],
+    mid: ['もう一度', '近いよ。そのまわりを読もう。']
+  }[j.code];
+  let msg = M[1];
+  if (R.miss[ci] >= 3 && (R.hl[ci] || 0) < 2) { R.hl[ci] = 2; R.help.push('auto:' + ci); msg += '点線の所を見てみよう。そこから、えらび直そう。'; commit(); }
+  if (j.code !== 'near' && j.code !== 'long') R.sel = null;
+  showPop('ng', M[0], msg, [['もう一度', () => paint(), true]]);
+  paintDoc();
+};
+const useHint = () => {
+  const ci = R.ci, lv = (R.hl[ci] || 0) + 1;
+  if (lv > 2) return;
+  R.hl[ci] = lv; R.help.push((lv === 1 ? 'sent:' : 'show:') + ci);
+  commit(); rsfx('hint');
+  showPop('hint', 'ヒント', lv === 1 ? 'うすく光った文の中にあるよ。' : '点線の所を見てみよう。そこを、はじめとおわりでえらぼう。', [['さがす', () => paint(), true]]);
+  paintDoc();
+  const P = R.P, sp = P.ev[ci].filter(Boolean)[0];
+  if (sp) seeChar(sp[0]);
+};
+const tapCh = i => {
+  if (!R || R.ph !== 'find' || pop) return;
+  rsfx('tick');
+  if (!R.sel || !R.sel.pend) R.sel = { s: i, e: i, pend: true };
+  else R.sel = { s: Math.min(R.sel.s, i), e: Math.max(R.sel.s, i), pend: false };
+  paintDoc(); paintFindBits();
+};
+const paintFindBits = () => {
+  const say = rd$('tanteiRdSay'); if (say) say.textContent = findSay();
+  const go = E.dock.querySelector('[data-ra="ev"]'); if (go) go.disabled = !(R.sel && !R.sel.pend);
+};
+const nudge = code => {
+  if (!R || R.ph !== 'find' || !R.sel || pop) return;
+  const n = R.P.ch.length - 1, d = code.endsWith('-1') ? -1 : 1;
+  let { s, e } = R.sel;
+  if (code[0] === 's') s = Math.max(0, Math.min(n, s + d)); else e = Math.max(0, Math.min(n, e + d));
+  if (R.sel.pend) e = s;
+  if (s > e) { const x = s; s = e; e = x; }
+  R.sel = { s, e, pend: R.sel.pend && code[0] === 's' };
+  rsfx('nudge'); paintDoc(); paintFindBits(); seeChar(code[0] === 's' ? s : e);
+};
+const tapMine = i => {
+  if (!R || pop) return;
+  if (R.ph === 'keep') {
+    const k = R.keep.findIndex(([a, b]) => a <= i && i <= b);
+    if (k >= 0) { R.keep.splice(k, 1); R.keepP = null; }
+    else if (R.keepP == null) R.keepP = i;
+    else {
+      let a = Math.min(R.keepP, i), b = Math.max(R.keepP, i);
+      // 重なる線は一つにまとめる
+      R.keep = R.keep.filter(([x, y]) => { if (y < a - 1 || x > b + 1) return true; a = Math.min(a, x); b = Math.max(b, y); return false; });
+      R.keep.push([a, b]); R.keep.sort((x, y) => x[0] - y[0]); R.keepP = null;
+    }
+  } else if (R.ph === 'point') {
+    if (!R.ptSel || !R.ptSel.pend) R.ptSel = { s: i, e: i, pend: true };
+    else R.ptSel = { s: Math.min(R.ptSel.s, i), e: Math.max(R.ptSel.s, i), pend: false };
+  } else return;
+  rsfx('tick'); paint();
+};
+const setSelf = v => {
+  const ci = R.ci;
+  if (v === 'said') { R.help.push('oral:' + ci); rsfx('tick'); nextCrit(); return; }
+  R.s1[ci] = v; rsfx('tick');
+  if (v === 'yes') {
+    if (R.base.kind === 'paper') { commit(); showPop('hint', '紙の答えをさそう', '手元の紙の答えの、その所を指でさしてみよう。', [['さした', () => { R.pt[ci] = true; nextCrit(); }, true]]); return; }
+    R.ptSel = null; R.ph = 'point'; commit(); paint(); return;
+  }
+  R.note = v === 'not' ? '（前の「まだ」は、書き直すときに入れよう）' : '（前の「迷う」は、あとで見くらべよう）';
+  nextCrit();
+};
+// 書き直しを出す
+const sub2 = (how, force) => {
+  if (how === 'input') {
+    const t = (R.text2 || '').replace(/[\r\n]/g, '');
+    if (!t.trim()) { showPop('hint', 'まだ書いていないよ', '書き直しを書いてから出そう。', [['もどる', null, true]]); return; }
+    const is = issues(t, R.q.max);
+    if (is.length && !force) { showPop('hint', 'このまま出す？', is.join('') + '（たしかめだけ。直さなくても出せるよ）', [['直す', () => { const ta = rd$('tanteiRdIn'); if (ta) ta.focus(); }], ['このまま出す', () => sub2('input', true), true]]); return; }
+    const ta = rd$('tanteiRdIn'); if (ta) ta.blur();
+    R.text2 = t; R.len2 = rLen(t); R.in2 = R.q.max ? R.len2 <= R.q.max : null; R.dot2 = rDot(t);
+  } else { R.len2 = null; R.in2 = null; R.dot2 = null; }
+  if (how === 'oral') R.help.push('oral');
+  R.how2 = how; R.sub2 = true; R.done = true;
+  commit(); rsfx('ok');
+  R.ph = 'cmp'; paint();
+  E.sheet.scrollTop = 0;
+};
+const onClick = e => {
+  const t = e.target;
+  if (pop) { const pb = t.closest('[data-rp]'); if (pb) { rsfx('tick'); closePop(+pb.dataset.rp); } return; }
+  const ch = t.closest('[data-i]');
+  if (ch && E.txt.contains(ch)) { tapCh(+ch.dataset.i); return; }
+  const b = t.closest('button');
+  if (!b || b.disabled) { const a = t.closest('[data-a]'); if (a) tapMine(+a.dataset.a); return; }
+  if (H.ac) try { H.ac(); } catch (x) {}
+  const d = b.dataset;
+  if (d.a != null) { tapMine(+d.a); return; }
+  if (d.rq != null) { rsfx('tick'); openQ(d.rq); return; }
+  if (d.rpw != null) { rsfx('tick'); parLater(d.rpw); return; }
+  if (d.rgo === 'menu') { rsfx('tick'); toMenu(); return; }
+  if (d.rn != null) { nudge(d.rn); return; }
+  if (d.rs != null) { setSelf(d.rs); return; }
+  if (d.r2 != null) { const [i, v] = d.r2.split(':'); R.s2[+i] = v; rsfx('tick'); commit(); const y = E.sheet.scrollTop; paintCmp(); E.sheet.scrollTop = y; return; }
+  if (d.rpar != null) { R.par = d.rpar; rsfx('tick'); commit(); const y = E.sheet.scrollTop; paintCmp(); E.sheet.scrollTop = y; return; }
+  if (d.rc === 'ex') { R.ex = !R.ex; rsfx('tick'); commit(); const y = E.sheet.scrollTop; paintCmp(); E.sheet.scrollTop = y; return; }
+  if (d.rc === 'end') { rsfx('tick'); toMenu(); return; }
+  if (d.rc === 'other') { rsfx('tick'); const no = caseNo; leaveQ(); openCase(no); return; }
+  if (d.rg === 'ask') { R.askOpen = !R.askOpen; rsfx('tick'); paint(); return; }
+  if (d.rg === 'hint') { useHint(); return; }
+  if (d.rg === 'rhint') { if (!R.help.includes('rhint')) { R.help.push('rhint'); commit(); } rsfx('hint'); showPop('hint', 'ヒント', R.q.hint, [['書く', null, true]]); return; }
+  if (d.rg === 'seedoc') { const ta = rd$('tanteiRdIn'); if (ta) ta.blur(); E.play.classList.remove('tanteiRdTyping'); after(20, () => layoutDoc(true)); return; }
+  const a = d.ra;
+  if (!a) return;
+  rsfx('tick');
+  if (a === 'input' || a === 'paper') { const ta = rd$('tanteiRdIn'); if (ta) R.text = ta.value; R.mode = a; paint(); if (a === 'input') after(30, () => { const x = rd$('tanteiRdIn'); if (x) x.focus(); }); }
+  else if (a === 'sub1') sub1(false);
+  else if (a === 'sub1p') sub1p();
+  else if (a === 'with') withStart();
+  else if (a === 'wfind') { R.base = null; R.ci = 0; R.ph = 'find'; commit(); paint(); }
+  else if (a === 'wcat') { R.help.push('cat'); R.how1 = 'cat'; R.base = { kind: 'cat', text: R.q.catDraft }; R.ph = 'keep'; commit(); paint(); }
+  else if (a === 'wdraft') { R.help.push('draft'); R.how1 = 'draft'; R.base = { kind: 'draft', text: (R.text || '').replace(/[\r\n]/g, '') }; R.ph = 'keep'; commit(); paint(); }
+  else if (a === 'keepno') { R.keep = []; R.keepP = null; R.keepN = -1; R.ci = 0; R.ph = 'find'; commit(); paint(); }
+  else if (a === 'keepok') { R.keepN = R.base.kind === 'paper' ? 1 : R.keep.length; R.keepP = null; R.ci = 0; R.ph = 'find'; commit(); paint(); }
+  else if (a === 'ev') judgeEv();
+  else if (a === 'ptback') { R.s1[R.ci] = undefined; R.ph = 'link'; paint(); }
+  else if (a === 'ptok') { R.pt[R.ci] = true; nextCrit(); }
+  else if (a === 'input2' || a === 'paper2' || a === 'oral2') { const ta = rd$('tanteiRdIn'); if (ta) R.text2 = ta.value; R.mode2 = a.slice(0, -1); paint(); if (a === 'input2') after(30, () => { const x = rd$('tanteiRdIn'); if (x) x.focus(); }); }
+  else if (a === 'sub2') sub2('input', false);
+  else if (a === 'sub2p') sub2('paper', false);
+  else if (a === 'sub2o') sub2('oral', false);
+};
+const onInput = e => {
+  if (!R || e.target.id !== 'tanteiRdIn') return;
+  const v = e.target.value;
+  if (R.ph === 'ans') R.text = v; else if (R.ph === 'rew') R.text2 = v;
+  const w = rd$('tanteiRdCntW'); if (w) w.innerHTML = cntHTML(v, R.ph === 'rew');
+};
+// 入力の Enter：変換中（IME）は何もしない。変換が終わったあとの Enter は改行せず、キーボードをとじるだけ（出さない）
+const onKey = e => {
+  if (e.target.id !== 'tanteiRdIn' || e.key !== 'Enter') return;
+  if (e.isComposing || comp || e.keyCode === 229) return;
+  e.preventDefault();
+  e.target.blur();
+};
+const narrow = () => innerWidth < 700 || innerHeight < 700;
+const onFocus = e => {
+  if (e.target.id !== 'tanteiRdIn') return;
+  clearTimeout(blurT);
+  if (narrow()) E.play.classList.add('tanteiRdTyping');
+  vvFit();
+};
+const onBlur = e => {
+  if (e.target.id !== 'tanteiRdIn') return;
+  clearTimeout(blurT);
+  // すぐに本文を出すと、下のボタンの位置が動いて押しまちがえる。少し待ってから
+  blurT = setTimeout(() => { if (document.activeElement && document.activeElement.id === 'tanteiRdIn') return; if (E) { E.play.classList.remove('tanteiRdTyping'); vvFit(); layoutDoc(true); } }, 350);
+};
+
+/* ---------- ねこ探偵のメニューのボタン（data-rd・data-rdj）から ---------- */
+const click = (b, host) => {
+  H = host;
+  if (b.dataset.rdj != null) { const h = rd$('tanteiRdSec'), sh = rd$('tanteiSheet'); if (h && sh) sh.scrollTop += h.getBoundingClientRect().top - sh.getBoundingClientRect().top - 4; return; }
+  const no = +b.dataset.rd, C = RCASES.find(c => c.no === no);
+  if (!C || !C.ready) return;
+  openCase(no);
+};
+
+window.TanteiRead = { menuHTML, topHTML, click, canLeave, reset };
+// 手元の試験のときだけ：いまのようす（書いた文は返さない。長さだけ）
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiReadState = () => R ? {
+  q: R.q.id, ph: R.ph, ci: R.ci, n: R.n, first: R.first, with: R.with, mode: R.mode, mode2: R.mode2, sub1: R.sub1, sub2: R.sub2, solo: R.solo, how1: R.how1, how2: R.how2,
+  base: R.base ? R.base.kind : null, keep: R.keep.slice(), keepN: R.keepN, ev: R.ev.slice(), evK: R.evK.slice(), s1: R.s1.slice(), pt: R.pt.slice(), s2: R.s2.slice(), hl: R.hl.slice(), miss: R.miss.slice(),
+  help: R.help.slice(), sel: R.sel, ptSel: R.ptSel, ex: R.ex, par: R.par, done: R.done, pop: pop ? E.popT.textContent : null, len1: R.len1, len2: R.len2,
+  evSpans: R.P.ev, sents: R.P.sents, nch: R.P.ch.length, broken, nosave, tid: R.tid
+} : { q: null, caseNo, broken, nosave, open: !!E && !E.root.hidden };
 }
 </script>
 <script id="jidaiJs">
