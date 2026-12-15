@@ -552,6 +552,15 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .nst-row button{font:inherit;font-size:14px;font-weight:900;color:#8a5a00;background:#fff8e1;border:2px solid #c98a00;border-radius:999px;padding:5px 15px;cursor:pointer}
 .choices .nst-go{justify-content:center;font-size:17px;font-weight:900}
 /* SQ-CSS-START きょうの算数（sq-v1）：メニューのいちばん上・上の帯のﾊﾑｺｲﾝ・図鑑・演出（2秒まで、タップは下へ通す） */
+/* TK-CSS きょう取り返す3問・過去問の行（2026-12-15） */
+.menu.tkm b span,.menu.kkm b span,.menu.tkm small span,.menu.kkm small span{display:inline-block}
+.menu.tkm b span,.menu.kkm b span{white-space:nowrap}
+.menu.tkm small i{font-style:normal;color:#c4321b;font-weight:900}
+.menu.tkm{border-left:6px solid #e8562a;padding-left:10px}
+.menu.kkm small .g{margin-right:.6em}
+.tkdir{margin:0 0 8px;font-weight:700;font-size:15px;line-height:1.6;color:var(--ink)}
+.tkdir .k,.r2note .k{display:inline-block}
+.tkvid{color:var(--sub);opacity:1}
 .menu.sqm{background:linear-gradient(135deg,#fff6cf,#ffe08a);color:#18213a;box-shadow:0 3px 0 #a86a12;border:2px solid #f0b53a;padding:13px 14px}
 .menu.sqm b{font-size:19px}
 .menu.sqm b span{display:inline-block;white-space:nowrap}
@@ -10134,42 +10143,104 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
 
   /* ---------- 自力でもう一度（解き直しの2段階目）。記録のキー（d2・a2・n2・r2・y2、帳簿の redo2）と、関数の名前（blank…）は前のまま ---------- */
   // 1段階目（動画→カード）がおわった日の次の日から、解き直しのタブの上に出す。動画もヒントもなしで、紙に解いてから答えを入れる。
-  // 正しければ卒業（redoP[id].d2・y2）。まちがえたら、その日はおわり（a2・n2）で、次の日にまた出す。1日に出すのは R2_DAY 問まで、古いものから。
+  // 正しければ卒業（redoP[id].d2・y2）。まちがえたら、その日はおわり（a2・n2）で、次の日にまた出す。1日に出すのは R2_DAY 問まで。選び方は tkCand・tkToday（TK-START）。
   // ごほうびは1問の合計を変えない：2段階目の分（redo2Yen）を1段階目のおわりに r2 として取っておき、卒業で入れる。
   // r2 のない問題（この直しより前に1段階目がおわった問題）は、ごほうびがもう全部入っているので入れない。p.d の意味は変えない。
-  const R2_DAY = 3;
+  const R2_DAY = 3;   // 「きょう取り返す3問」の TK_DAY と同じ数
   const dayStart = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };   // dayKey は「2026-12-9」の形なので、前後は日の始まりの時刻でくらべる
   const redo2Now = () => Math.max(0, Math.min(redo2Yen, redoYen));
   const r2Keep = p => (p && p.d2 ? Number(p.y2) || 0 : redo2Now());   // 1段階目のときに、自力の分として取っておく額（卒業ずみなら、もう入った額）
   const r1Yen = p => Math.max(0, redoYen - r2Keep(p));   // 1段階目に入る分（動画の分はべつ）
   const r2Wait = p => !!(p && p.d && typeof p.r2 === 'number' && !p.d2);
+  /* TK-START きょう取り返す3問（2026-12-15）。過去問で落とした問題から、1日 TK_DAY 問を選ぶ（ここ1か所。メニューと「自力でもう一度」の両方が使う）。
+     kind：self＝自力で（動画もカードも見ない）・vid＝動画から（カードまでおわると、つぎの日から自力）。
+     いきなり自力（dir）：途中まで合っていた問題（near）だけ。動画をまだ見ていなくて、自力もまだためしていないとき。答えを開いた日には出さない。
+     出す順：0＝きのうまでにできなかった問題、1＝自力でできる問題、2＝動画からの問題、3＝3回できなかった問題（うしろへ）。
+       同じ中では、途中まで合っていた問題→算数→落とした点の大きい問題→古い順。算数は2問までにして、3問目はほかの教科（なければ算数）。
+     手がかり：データの near・pt（torikaeshi.json と社会の points）。先入れの回は、自分の丸つけの△と点から決める。
+     その日の3問は、はじめに決めた顔ぶれのまま変えない（ui.daily.tk に問題の id を残す）。解き直しのタブからほかの問題をやっても、入れかわらない。
+       足りないとき（問題が少なかった日・助けを使って出せなくなったとき）だけ、うしろに足す。 */
+  const TK_DAY = 3, TK_MATH = 2;
+  const tkP = (...a) => a.map(s => '<span class="k">' + s + '</span>').join('');   // 折れるのは、ことばの区切りだけ
+  const tkKey = g => pkey(g.school, g, { subj: g.subject });
+  const tkHints = () => {
+    const m = new Map();
+    for (const x of preCells()) {
+      const d = preGet(x); if (!d || !d.lk || !preDone(x.k)) continue;
+      const g = saiMarks(x.k);
+      for (const id of Object.keys(d.lk)) {
+        let lost = 0, near = false;
+        for (const [q, p] of d.lk[id]) if (typeof g[q] === 'number' && g[q] < p) { lost += p - g[q]; if (g[q] > 0) near = true; }
+        m.set(id, { near, pt: lost });
+      }
+    }
+    return m;
+  };
+  const tkHint = (x, m) => m.get(x.it.id) || { near: !!x.it.near, pt: Number(x.it.pt) || 0 };
+  // いきなり自力で出してよいか（t0＝その日の始まり）
+  const tkDir = (x, h, t0) => {
+    const p = redoP[x.it.id] || {}, o = sai.open && sai.open[tkKey(x.g)];
+    return !!h.near && !p.d && !p.d2 && !p.w && !(Number(p.pos) > 0) && !p.n2 && !(o && dayStart(o) >= t0);
+  };
+  // 出せる問題を、出す順にならべる（tmr＝あしたの分を先に見るとき。きょうの助けは関係ない）
+  const tkCand = (t0, tmr) => {
+    const hm = tkHints(), on = t => !!t && dayStart(t) === t0, cand = [];
+    allItems().forEach((x, i) => {
+      const id = x.it.id, p = redoP[id] || {};
+      if (p.d2 || (p.d && typeof p.r2 !== 'number')) return;             // 卒業した問題・前の形でおわった問題
+      if ((p.d && dayStart(p.d) >= t0) || on(p.a2)) return;              // その日にもうやった問題
+      if (!tmr && window.NekoHojo && window.NekoHojo.heldToday(id)) return; // 助けを使った日は出さない
+      const h = tkHint(x, hm), n = p.n2 || 0, dir = tkDir(x, h, t0), self = !!p.d || dir;
+      cand.push({ g: x.g, it: x.it, i, self, dir, near: h.near ? 1 : 0, pt: h.pt, math: x.g.subject === '算数' ? 1 : 0, d: p.d || 0, cls: n >= 3 ? 3 : n ? 0 : self ? 1 : 2 });
+    });
+    return cand.sort((a, b) => a.cls - b.cls || b.near - a.near || b.math - a.math || b.pt - a.pt || a.d - b.d || a.i - b.i);
+  };
+  // 上から room 問えらぶ（nm＝もう入っている算数の数）
+  const tkTake = (cand, room, nm) => {
+    const got = new Set(), take = f => { for (const c of cand) if (got.size < room && !got.has(c) && f(c)) { got.add(c); nm += c.math; } };
+    take(c => c.cls === 0);
+    take(c => c.cls < 3 && !(c.math && nm >= TK_MATH));
+    take(() => true);
+    return cand.filter(c => got.has(c));
+  };
+  const tkToday = () => {
+    const t0 = dayStart(Date.now()), on = t => !!t && dayStart(t) === t0, items = allItems(), dn = dailyNow();
+    if (!items.length) return { done: [], out: [] };
+    const has = Array.isArray(dn.tk), ids = has ? dn.tk.slice() : items.filter(x => { const p = redoP[x.it.id]; return p && on(p.a2); }).map(x => x.it.id);
+    const cand = tkCand(t0), out = cand.filter(c => ids.includes(c.it.id));
+    const done = items.filter(x => { const p = redoP[x.it.id]; return p && ids.includes(x.it.id) && (on(p.a2) || on(p.d) || on(p.d2)); });
+    const add = tkTake(cand.filter(c => !ids.includes(c.it.id)), TK_DAY - done.length - out.length, done.concat(out).filter(x => x.g.subject === '算数').length);
+    if (add.length || !has) { dn.tk = ids.concat(add.map(c => c.it.id)); ui.daily = dn; saveUI(); }
+    // その日の中では、自力の問題を先に、点の小さい（軽い）問題から出す
+    return { done, out: out.concat(add).sort((a, b) => b.self - a.self || a.pt - b.pt || a.i - b.i) };
+  };
+  const tkTmr = () => { const t1 = dayStart(dayStart(Date.now()) + 36 * 3600e3); return tkTake(tkCand(t1, true), TK_DAY, 0); };   // あしたの3問（いまのまま、何もしなかったとき）
+  /* TK-END */
   const blankInfo = () => {
     const t0 = dayStart(Date.now()), items = allItems();
-    const tried = items.filter(x => { const p = redoP[x.it.id]; return p && typeof p.r2 === 'number' && p.a2 && dayStart(p.a2) === t0; });
+    const tried = items.filter(x => { const p = redoP[x.it.id]; return p && p.a2 && dayStart(p.a2) === t0; });
     const wait = items.filter(x => r2Wait(redoP[x.it.id]));
-    const due = wait.filter(x => { const p = redoP[x.it.id]; return dayStart(p.d) < t0 && !(p.a2 && dayStart(p.a2) === t0) && !(window.NekoHojo && window.NekoHojo.heldToday(x.it.id)); })
-      .sort((a, b) => redoP[a.it.id].d - redoP[b.it.id].d);
-    const room = Math.max(0, R2_DAY - tried.length);
     // いつ自力で出すか。now＝きょう出ている、tmr＝あした出る、seq＝1日3問のじゅんばんで、あしたより先かもしれない。
-    // あしたの3問は、そのとき残っている中の古い3問。きょうの分をやらなくても出る分だけを tmr にする（うそにならないように）
-    const today = due.slice(0, room), plan = {}, q = wait.slice().sort((a, b) => redoP[a.it.id].d - redoP[b.it.id].d);
+    // あしたの分は、きょうの残りをやらなかったとして選ぶ（きょうの分をやれば、順番は早くなるだけ）
+    const today = tkToday().out.filter(c => c.self), tmr = tkTmr().filter(c => c.self), plan = {};
     today.forEach(x => { plan[x.it.id] = 'now'; });
-    q.forEach((x, k) => { if (!plan[x.it.id]) plan[x.it.id] = k < R2_DAY ? 'tmr' : 'seq'; });
-    return { wait, due, today, tried, later: wait.filter(x => dayStart(redoP[x.it.id].d) >= t0).length, plan, tmrN: Math.min(R2_DAY, q.length) };
+    tmr.forEach(x => { if (!plan[x.it.id]) plan[x.it.id] = 'tmr'; });
+    wait.forEach(x => { if (!plan[x.it.id]) plan[x.it.id] = 'seq'; });
+    return { wait, today, tried, plan, tmrN: tmr.length };
   };
   // 子どもに見せる状態の言い方（「自力まち」とは書かない）
   const R2ST = { now: 'きょう<br>自力で', tmr: 'あした<br>自力で', seq: 'じゅんばんに<br>自力で' };
-  const R2TX = { now: 'きょう自力で', tmr: 'あした自力で', seq: 'じゅんばんに自力で' };
+  const R2TX = { now: 'きょう自力で', tmr: 'あした自力で', seq: 'じゅんばんに自力で', dv: '動画のあとに自力で' };
   const r2Cnt = (xs, bare) => {
     const bp = blankInfo().plan, n = {};
-    xs.forEach(x => { const k = bp[x.it.id] || 'seq'; n[k] = (n[k] || 0) + 1; });
-    const ks = ['now', 'tmr', 'seq'].filter(k => n[k]);
+    xs.forEach(x => { const k = bp[x.it.id] || ((redoP[x.it.id] || {}).d ? 'seq' : 'dv'); n[k] = (n[k] || 0) + 1; });
+    const ks = ['now', 'tmr', 'seq', 'dv'].filter(k => n[k]);
     return bare && ks.length === 1 ? R2TX[ks[0]] : ks.map(k => R2TX[k] + n[k] + '問').join('・');
   };
   const blankBoxH = () => {
     const bi = blankInfo();
-    if (!bi.wait.length && !bi.tried.length) return '';
-    const btn = (x, st, attr) => '<button class="item' + (attr ? ' r2' : ' done') + '" ' + (attr || 'data-item="' + esc(x.it.id) + '"') + '><span class="il">' + esc(x.it.label) + (attr && r2Paper(x.g, x.it) ? '<em class="r2pp">紙で解こう</em>' : '') + '<small>' + esc(examName(x.g)) + '</small></span><span class="st r2s">' + st + '</span></button>';
+    if (!bi.wait.length && !bi.tried.length && !bi.today.length) return '';
+    const btn = (x, st, attr) => '<button class="item' + (attr ? ' r2' : ' done') + '" ' + (attr || 'data-item="' + esc(x.it.id) + '"') + '><span class="il">' + esc(x.it.label) + (attr && r2Paper(x.g, x.it) ? '<em class="r2pp">紙で解こう</em>' : '') + (attr && x.dir ? '<em class="r2pp">あと少しで取れた</em>' : '') + '<small>' + esc(examName(x.g)) + '</small></span><span class="st r2s">' + st + '</span></button>';
     const kp = (...a) => a.map(s => '<span class="k">' + s + '</span>').join('');   // 折れるのは、ことばの区切りだけ（「1日3問」を「1」と「日3問」に分けない）
     // きょうやる問題があるときは、やること①②③と問題のボタンを先に出す（幅320でも、タブを開いた最初の画面にボタンが入るように）。「自力で」の意味は、ボタンのすぐ下
     const def = '<p class="r2def">' + kp('<b>自力で</b>＝', '動画もカードも見ないで、', 'はじめから', '自分で解くこと') + '</p>';
@@ -10180,10 +10251,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
         : '<li><b>①</b><span>' + kp('下のボタンで', '問題を見る') + '</span></li><li><b>②</b><span>' + kp('何も見ないで、', 'メモか紙に解く') + '</span></li><li><b>③</b><span>答え合わせ</span></li>') + '</ol>' +
       '<div class="items">' + bi.today.map(x => btn(x, R2ST.now, 'data-blank="' + esc(x.it.id) + '"')).join('') + '</div>' + def.replace('r2def', 'r2def r2def2');
     else h += def + '<p class="r2now">' + (bi.tried.length ? kp('きょうの自力は、', 'おわり！') : kp('きょうは、', '自力でやる問題はないよ。')) + '</p>';
-    if (bi.tried.length) h += '<p class="r2sub">きょう自力でやった問題</p><div class="items">' + bi.tried.map(x => btn(x, redoP[x.it.id].d2 ? '◎ 卒業' : R2ST[bi.plan[x.it.id]] || R2ST.seq)).join('') + '</div>';
+    if (bi.tried.length) h += '<p class="r2sub">きょう自力でやった問題</p><div class="items">' + bi.tried.map(x => btn(x, redoP[x.it.id].d2 ? '◎ 卒業' : !redoP[x.it.id].d ? '動画を<br>見よう' : R2ST[bi.plan[x.it.id]] || R2ST.seq)).join('') + '</div>';
     const rest = bi.wait.filter(x => bi.plan[x.it.id] !== 'now').length, tm = new Date(dayStart(Date.now()) + 36 * 3600e3);
-    if (!bi.today.length && bi.wait.length) h += '<p class="r2lead">' + kp('つぎは、', 'あした（' + (tm.getMonth() + 1) + '月' + tm.getDate() + '日）。', bi.tmrN + '問出るよ。') + '</p>';
-    else if (rest) h += '<p class="r2lead">' + kp('このあと自力でやる問題は、', 'あと' + rest + '問。', '1日' + R2_DAY + '問ずつ、', '古いものから出るよ。') + '</p>';
+    if (!bi.today.length && bi.tmrN) h += '<p class="r2lead">' + kp('つぎは、', 'あした（' + (tm.getMonth() + 1) + '月' + tm.getDate() + '日）。', bi.tmrN + '問出るよ。') + '</p>';
+    else if (rest) h += '<p class="r2lead">' + kp('このあと自力でやる問題は、', 'あと' + rest + '問。', '1日' + R2_DAY + '問まで、', 'じゅんばんに出るよ。') + '</p>';
     return h + '</div>';
   };
   window.__nekoBlank = () => r2Cnt(blankInfo().wait);   // 「どこまでやった？」の送る文が使う（自力でやる問題を、いつ出るかで数える）
@@ -10244,15 +10315,18 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const openBlank = id => {
     const x = findItem(id); if (!x) return;
     const p = redoP[id] || {}, t0 = dayStart(Date.now());
-    if (!r2Wait(p) || dayStart(p.d) >= t0 || (p.a2 && dayStart(p.a2) === t0) || (window.NekoHojo && window.NekoHojo.heldToday(id))) { renderMain(); return; }
+    const dir = tkDir(x, tkHint(x, tkHints()), t0);   // いきなり自力（途中まで合っていた問題。動画の前）
+    if (!(dir || (r2Wait(p) && dayStart(p.d) < t0)) || (p.a2 && dayStart(p.a2) === t0) || (window.NekoHojo && window.NekoHojo.heldToday(id))) { renderMain(); return; }
     if (!ui.mute) ac();
     const it = x.it, hj = (window.NekoHojo && window.NekoHojo.r2(it)) || null, mode = (hj && hj.mode) || r2Mode(it);
-    r2 = { g: x.g, it, mode, buf: '', num: mode === 'num' ? r2Num(it.answer) : null, pts: mode === 'self' ? ((hj && hj.pts) || r2Pts(it)) : [], on: [], state: 'input', counted: false };
+    r2 = { g: x.g, it, mode, buf: '', num: mode === 'num' ? r2Num(it.answer) : null, pts: mode === 'self' ? ((hj && hj.pts) || r2Pts(it)) : [], on: [], state: 'input', counted: false, dir };
     r2.paper = r2Paper(x.g, it); $('r2PaperTag').hidden = !r2.paper;   // 紙で解く問題には、札「紙で解こう」
     $('r2Title').textContent = x.g.subject + '　' + it.label;
     let q = '<p class="r2where">' + esc(examName(x.g)) + '<small>' + esc(x.g.school) + '</small></p>';
+    if (dir) q += '<p class="tkdir"><span class="k">途中まで合っていた問題だよ。</span><span class="k">こんどは、</span><span class="k">答えまで書いてみよう。</span>' + (redoYen > 0 ? '<span class="k">できたら+' + ym(redoYen) + '</span>' : '') + '</p>';
     q += '<p class="r2q">' + esc(it.card && it.card.q ? it.card.q : it.summary ? it.summary : '問題用紙の' + it.label) + '</p><p class="r2sum"><span class="k">' + (r2.paper ? '紙に、' : 'メモか紙に、') + '</span><span class="k">はじめから</span><span class="k">自分で解いてね。</span></p>';
     if (it.figure) q += '<p class="r2fig"><b>この問題には図があるよ。</b><span class="k">図はアプリに出ないので、</span><span class="k">手元の問題用紙の図を見て</span><span class="k">解いてね。</span></p>';
+    if (dir && it.vid) q += '<button type="button" class="link tkvid" data-tkvid="1">先に動画を見る</button>';
     $('r2Q').innerHTML = q;
     if (window.NekoHojo) window.NekoHojo.r2Q(it, $('r2Q'));   // 補助輪：元の問題文・無印の図・少し助けて（手順データのある問題だけ）
     show('r2v'); r2Draw();
@@ -10260,7 +10334,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   const r2Draw = () => {
     const { it, mode, state } = r2;
-    const ans = $('r2Ans'), res = $('r2Res');
+    const ans = $('r2Ans'), res = $('r2Res'), tv = $('r2Q').querySelector('[data-tkvid]');
+    if (tv) tv.hidden = state !== 'input';   // 答えを見たあとは「先に動画を見る」を消す
     ans.hidden = mode !== 'num'; ans.className = 'cans' + (state === 'pass' ? ' right' : state === 'fail' && mode === 'num' ? ' wrong' : '');
     res.innerHTML = '';
     if (mode === 'num') ans.innerHTML = state === 'pass' ? '<span class="lab">○</span>' + inputH(r2.buf) + (r2.num.unit ? '<span class="unit">' + esc(r2.num.unit) + '</span>' : '') : state === 'fail' ? r2AnsH(false) + '<span class="fix">' + Calc.valH(r2.num.v) + (r2.num.unit ? '<span class="unit">' + esc(r2.num.unit) + '</span>' : '') + '</span>' : r2AnsH(true);
@@ -10279,9 +10354,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       const p = redoP[it.id] || {};
       res.innerHTML += state === 'pass'
         ? '<p class="r2res">◎ 卒業！</p>' + (r2.got ? '<p class="r2got">+' + ym(r2.got) + '</p>' : '') + '<p class="r2note">' + (r2.got ? 'おこづかいに入れたよ。' : '') + 'この問題は、もう自分の力で解けるね。</p>'
-        : '<p class="r2res">きょうは、ここまで</p><p class="r2note">' + (r2.saveNg ? 'おこづかいの記録ができませんでした。もう一度やると入ります。' : (blankInfo().plan[it.id] === 'seq' ? 'じゅんばんがきたら、もう一度出すよ。' : 'あしたもう一度出すよ。') + (it.vid ? '動画で、とき方をもう一度見ておこう。' : 'カードで、とき方をおさらいしておこう。')) + '</p>';
+        : '<p class="r2res">きょうは、ここまで</p><p class="r2note">' + (r2.saveNg ? 'おこづかいの記録ができませんでした。もう一度やると入ります。' : r2.dir && !p.d ? tkP('つぎは、' + (it.vid ? '動画を見て、' : ''), 'カードまでおわらせよう。', 'つぎの日から、', 'もう一度自力でできるよ。') : (blankInfo().plan[it.id] === 'seq' ? 'じゅんばんがきたら、もう一度出すよ。' : 'あしたもう一度出すよ。') + (it.vid ? '動画で、とき方をもう一度見ておこう。' : 'カードで、とき方をおさらいしておこう。')) + '</p>';
       $('r2Vid').hidden = state !== 'fail' || r2.saveNg;
-      $('r2Vid').textContent = it.vid ? '動画をもう一度見る' : 'カードでおさらい';
+      $('r2Vid').textContent = it.vid ? (r2.dir ? '動画を見る' : '動画をもう一度見る') : 'カードでおさらい';
       r2Docks('r2EndDock');
       return;
     }
@@ -10319,16 +10394,19 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const p = redoP[id] || {};
     r2.got = 0; r2.saveNg = false;
     if (ok) {
-      const got = p.r2 > 0 ? addReward('解き直し　自力で　' + g.subject + it.label, p.r2, 'redo2', id) : 0;
+      // いきなり自力でできた：カードまでの分（動画の分は入れない）を先に入れて、1段階目もおわった形にする（z＝動画の前に自力でできた印）
+      let g1 = 0;
+      if (r2.dir && !p.d) { const w2 = redo2Now(); g1 = addReward('解き直し　' + g.subject + it.label, Math.max(0, redoYen - w2), 'redo', id); if (g1 !== null) { p.d = Date.now(); p.y = g1; p.r2 = w2; p.z = 1; } }
+      const got = g1 === null ? null : p.r2 > 0 ? addReward('解き直し　自力で　' + g.subject + it.label, p.r2, 'redo2', id) : 0;
       if (got === null) { r2.saveNg = true; delete p.a2; p.n2 = Math.max(0, (p.n2 || 1) - 1); ok = false; }
-      else { p.d2 = Date.now(); p.y2 = got; r2.got = got; }
+      else { p.d2 = Date.now(); p.y2 = got; r2.got = got + g1; }
       redoP[id] = p; saveRedo();
     }
     try { if (ok && window.NekoBag) window.NekoBag.r2Pass({ id, mode: r2.mode, subj: g.subject }); } catch (e) {}   // 推しねこバッグ：卒業を保存できたら、同じバッジが金色に（補助輪があるときだけ）
     r2.state = ok ? 'pass' : 'fail';
     r2Draw();
     if (ok) { r2Say(pick(['卒業！すごいにゃ！', 'かんぺき！', 'てんさい！']), 'love', true); snd('done'); meow(3); catRain(36); }
-    else { snd('miss'); r2Say(r2.saveNg ? 'もう一度やってね' : (blankInfo().plan[id] === 'seq' ? 'だいじょうぶ。またやろう！' : 'だいじょうぶ。あしたもう一度！'), 'think', true); }
+    else { snd('miss'); r2Say(r2.saveNg ? 'もう一度やってね' : r2.dir && !p.d ? (it.vid ? 'つぎは動画で！' : 'つぎはカードで！') : (blankInfo().plan[id] === 'seq' ? 'だいじょうぶ。またやろう！' : 'だいじょうぶ。あしたもう一度！'), 'think', true); }
     $('r2Scroll').scrollTop = $('r2Scroll').scrollHeight;
   };
   const leaveBlank = () => { r2 = null; show('main'); renderMain(); };
@@ -11173,8 +11251,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       $('rewardBox').hidden = false;
       $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
       $('rewardNote').textContent = (got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした。もう一度やると入ります' : (p.y ? 'この問題のおこづかいは、もう入っているよ' : 'よくがんばったね')) +
-        (just && r2Wait(p) ? (blankInfo().plan[it.id] === 'tmr' ? '\nあした自力でもう一度できたら' : '\n自力でもう一度できたら') + (p.r2 ? '+' + yen(p.r2) + 'ﾊﾑｺｲﾝ' : '卒業') +
-          (blankInfo().plan[it.id] === 'tmr' ? '' : '\n（自力でやる問題は、1日' + R2_DAY + '問ずつ出るよ）') : '');
+        (just && r2Wait(p) ? '\nつぎの日から、自力でもう一度できたら' + (p.r2 ? '+' + yen(p.r2) + 'ﾊﾑｺｲﾝ' : '卒業') +
+          (blankInfo().plan[it.id] === 'tmr' ? '' : '\n（自力でやる問題は、1日' + R2_DAY + '問まで出るよ）') : '');
       $('tallyBox').hidden = true;
       const ansT = it.card && KANA1.test(String(it.answer || '').trim()) ? backOf(Object.assign({}, it.card, { a: it.answer })) : it.answer;
       $('missList').innerHTML = it.answer ? '<li><b>' + esc(g.subject + '　' + it.label) + 'の答え</b>' + esc(ansT) + '</li>' : '';
@@ -11584,7 +11662,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const kkName = key => { const p = String(key).split('|'); return p.length === 4 ? p[0] + '　' + p[1] + '年度' + p[2] + '　' + p[3] : key; };
   const dayStats = k => {
     const lg = logSt.d[k] || {}, cd = calcSt.days[k] || null;
-    const redo = allItems().filter(x => redoP[x.it.id] && redoP[x.it.id].d && dayKey(redoP[x.it.id].d) === k);
+    const redo = allItems().filter(x => { const p = redoP[x.it.id]; return p && p.d && dayKey(p.d) === k && !(p.z && p.d2); });
     const b2 = allItems().filter(x => redoP[x.it.id] && redoP[x.it.id].d2 && dayKey(redoP[x.it.id].d2) === k);
     const b2x = allItems().filter(x => { const p = redoP[x.it.id]; return p && p.a2 && dayKey(p.a2) === k && !(p.d2 && dayKey(p.d2) === k); });
     const kk = [];
@@ -11695,15 +11773,54 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     lastDeck = '*today';
     startSession({ kind: 'deck', cards: shuffle(out.map(x => x.c)) });
   };
+  /* TK-MENU-START きょうのメニューの「きょう取り返す3問」と「過去問」（2026-12-15） */
+  const tkMenuH = () => {
+    const t = tkToday(), n = t.done.length, nx = t.out[0];
+    if (!nx && !n) return '';
+    const sp = s => '<span>' + s + '</span>';
+    const title = sp('きょう取り返す　') + sp(!nx ? 'おわり！' : (n ? 'のこり' : '') + t.out.length + '問');
+    const sub = !nx ? sp('もっとやるときは、') + sp('「解き直し」のタブから') :
+      (n ? '' : sp('過去問で落とした問題だよ。')) + sp('つぎは、<i>' + esc(nx.g.subject + '　' + nx.it.label) + '</i>。') +
+      (nx.self ? sp(nx.g.subject === '算数' || r2Paper(nx.g, nx.it) ? '紙とえんぴつを出してね' : '何も見ないで答えよう') : sp('動画から'));
+    return '<button class="menu tkm' + (nx ? '' : ' did') + '" id="mTori"><span><b>' + title + '</b><small>' + sub + '</small></span><span class="ck">' + (n ? '○' + n + '問' : '') + '</span></button>';
+  };
+  // つぎの過去問：丸つけがまだの教科（解いた日か、答えを開いた日の古い順）→ 途中の回の残りの教科（残りが少ない回から。同じなら、さいごに解いた回から）→ なければ null
+  const kkNext = () => {
+    const pend = [], part = [];
+    for (const e of (D.exams || [])) for (const r of e.rounds) {
+      if (r.keep) continue;
+      const a = r.subjects.map(s => { const k = pkey(e.school, r, s), v = solves(s, k), o = Number(sai.open && sai.open[k]) || 0; return { e, r, s, k, t: v.length ? v[v.length - 1].t : o, ok: v.length > 0 || o > 0 || s.score != null }; });
+      for (const x of a) if (x.t && x.s.ans && x.s.score == null && saiTot(x.k, x.s) == null) pend.push(Object.assign({ mode: 'sai' }, x));
+      const did = a.filter(x => x.ok), no = a.filter(x => !x.ok);
+      if (did.length && no.length) part.push(Object.assign({ mode: 'solve', left: no.length, last: Math.max(...did.map(x => x.t)) }, no[0]));
+    }
+    pend.sort((a, b) => a.t - b.t); part.sort((a, b) => a.left - b.left || b.last - a.last);
+    return pend[0] || part[0] || null;
+  };
+  const kkToday = () => { const k = dayKey(Date.now()); return Object.keys(pmark).reduce((n, key) => n + marks(key).filter(r => dayKey(r.t) === k).length, 0); };
+  const kkMenuH = () => {
+    if (!(D.exams || []).length) return '';
+    const x = kkNext(), n = kkToday(), sai1 = dailyNow().sai || 0, did = (n > 0 || sai1 > 0) && !(x && x.mode === 'sai');
+    const sp = s => '<span>' + s + '</span>', nm = x ? (x.e.short ? '<span class="g">' + esc(x.e.short) + '</span>' : '') + '<span class="g">' + esc(x.r.year + '年度' + x.r.round) + '</span>' + sp(esc(x.s.subj)) : '';
+    const sub = x && x.mode === 'sai' ? sp('まだ丸つけしていない') + sp('教科があるよ。') + nm :
+      did ? sp('きょうの過去問は、') + sp('おわり！') :
+      x ? sp('つぎは、') + nm + sp('。') + (x.r.subjects.length > 1 && x.r.minScore ? sp('あと' + x.left + '教科で、') + sp('合格最低点とくらべられるよ') : '') :
+      sp('過去問のタブから、') + sp('1教科えらぼう');
+    return '<button class="menu kkm' + (did ? ' did' : '') + '" id="mKako"><span><b>' + sp('過去問　') + sp(x && x.mode === 'sai' ? '丸つけ' : '1教科') + '</b><small>' + sub + '</small></span><span class="ck">' + (n ? '○' + n + '教科' : '') + '</span></button>';
+  };
+  const tkOpen = () => { const nx = tkToday().out[0]; if (!nx) setTab('redo'); else if (nx.self) openBlank(nx.it.id); else openItem(nx.it.id); };
+  const kkOpen = () => { const x = kkNext(); if (x) openSchool = x.e.school; setTab('log'); if (x) showExam(x.k); };
+  /* TK-MENU-END */
   const todayMenuH = () => {
     const dl = daysLeft(), st = streakN(), dy = dailyNow(), p = todayPool();
     let h = '<div class="today"><p class="sec">きょうのメニュー' + (dl > 0 ? '<small>2月1日まで、<span style="white-space:nowrap">あと' + dl + '日</span></small>' : '') + '</p>';
     h += sqMenuH();   // きょうの算数（sq）：いちばん上
-    h += '<button class="menu' + (dy.calc ? ' did' : '') + '" id="mCalc"><span><b>計算と逆算　' + CALC_N + '問</b><small>入試で毎回出る形。長い式も2問。紙に書いてから答えを入れる</small></span><span class="ck">' + (dy.calc ? '○' + dy.calc + '回' : '') + (calcSt.bestL ? '<small>ベスト' + fmtSec(calcSt.bestL) + '</small>' : '') + '</span></button>';
+    h += tkMenuH() + kkMenuH();   // 取り返す3問と過去問（tk）
+    h += '<button class="menu' + (dy.calc ? ' did' : '') + '" id="mCalc"><span><b>計算と逆算　' + CALC_N + '問</b><small>入試で毎回出る形。長い式も2問。紙に書いてから答えを入れる</small></span><span class="ck">' + (dy.calc ? '○' + dy.calc + '回' : '') + (calcSt.run > 1 ? '<small>全問正解<br>' + calcSt.run + '回つづき</small>' : '') + '</span></button>';
     const parts = (p.miss.length ? ['苦手' + p.miss.length + '枚'] : []).concat(p.due.length ? ['そろそろ復習' + p.due.length + '枚'] : []);
     const sub = parts.length ? parts.join('と、') + 'から先に出るよ' : '入試によく出る単元から多めに出るよ';
     h += '<button class="menu' + (dy.cards ? ' did' : '') + '" id="mToday"><span><b>きょうのカード　' + TODAY_N + '枚</b><small>' + sub + '</small></span><span class="ck">' + (dy.cards ? '○' + dy.cards + 'セット' : '') + '</span></button>';
-    h += '<button class="menu' + (dy.sent ? ' did' : '') + '" id="mSend"><span><b>おうちの人に送る</b><small>' + (!dy.sent && dy.calc && dy.cards ? 'さいごにこれ。' : '') + 'きょうやったことを、メッセージで送る</small></span><span class="ck">' + (dy.sent ? '○送った' : '') + '</span></button>';
+    h += '<button class="menu' + (dy.sent ? ' did' : '') + '" id="mSend"><span><b>おうちの人に送る</b><small>' + (!dy.sent && (kkToday() || dy.sai || tkToday().done.length) ? 'さいごにこれ。' : '') + 'きょうやったことを、メッセージで送る</small></span><span class="ck">' + (dy.sent ? '○送った' : '') + '</span></button>';
     if (st >= 2) h += '<p class="streak">' + PAW + st + '日つづけてるよ</p>';
     return h + '</div>';
   };
@@ -11712,7 +11829,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const CKEY = 'tangocho-calc-v1';
   const calcSt = (() => {
     const v = readLS(CKEY);
-    return { days: v.days && typeof v.days === 'object' ? v.days : {}, bestL: Number(v.bestL) || 0,
+    return { days: v.days && typeof v.days === 'object' ? v.days : {}, bestL: Number(v.bestL) || 0, run: Number(v.run) || 0, runB: Number(v.runB) || 0,
       lastSid: Number(v.lastSid) || 0, miss: Array.isArray(v.miss) ? v.miss.filter(p => p && typeof p.html === 'string' && p.ans && p.ans.d && Array.isArray(p.steps)).map((p, i) => Object.assign(p, { html: p.html.replace(/class="hole"/g, 'class="sq"'), mid: p.mid || ('old' + i + '-' + (Number(p.sid) || 0)) })) : [] };
   })();
   const saveCalc = () => writeLS(CKEY, calcSt);
@@ -11830,7 +11947,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     calcSt.days[k] = { sets: dd.sets + 1, n: dd.n + n, ok: dd.ok + c.ok, sec: dd.sec + sec };
     const ks = Object.keys(calcSt.days); if (ks.length > 90) for (const d of ks.slice(0, ks.length - 90)) delete calcSt.days[d];
     const perfect = c.ok === n, newBest = perfect && n === CALC_N && (!calcSt.bestL || sec < calcSt.bestL);
-    if (newBest) calcSt.bestL = sec;
+    if (newBest) calcSt.bestL = sec;   // 記録は残すが、画面には出さない（落としているのは速さではなく計算ちがい）
+    if (n === CALC_N) { calcSt.run = perfect ? (calcSt.run || 0) + 1 : 0; calcSt.runB = Math.max(calcSt.runB || 0, calcSt.run); }
     calcSt.lastSid = c.t0;
     saveCalc();
     addStamp(); markDaily('calc');
@@ -11839,7 +11957,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     $('doneTitle').textContent = '計算' + n + '問おわり';
     $('rewardBox').hidden = false;
     $('rewardYen').textContent = fmtSec(sec);
-    $('rewardNote').textContent = 'かかった時間。\n' + (perfect ? (newBest ? 'ぜんぶ1回で正解、\u2060じ\u2060こ\u2060ベ\u2060ス\u2060ト\u2060！' : 'ぜんぶ1回で正解！') : (c.retry ? '見直して正解が' + c.retry + '問。' : '') + (c.missed.length ? 'まちがえた問題は、あとの計算でまた出るよ' : 'よくがんばったね'));
+    $('rewardNote').textContent = 'かかった時間。\n' + (perfect ? (calcSt.run > 1 ? 'ぜんぶ1回で正解、' + calcSt.run + '回つづき！' : 'ぜんぶ1回で正解！') : (c.retry ? '見直して正解が' + c.retry + '問。' : '') + (c.missed.length ? 'まちがえた問題は、あとの計算でまた出るよ' : 'よくがんばったね'));
     $('tallyBox').hidden = false; $('tOk').textContent = c.right; $('tMiss').textContent = n - c.right;
     $('catVidBtn').hidden = !cats.length;
     $('missList').innerHTML = c.missed.map(p => '<li><span class="cq">' + p.html + '</span><b>答え　' + Calc.valH(p.ans) + '</b><details class="mhow"><summary>とき方を見る</summary><div class="csteps">' + p.steps.map(x => '<p>' + x + '</p>').join('') + '</div></details></li>').join('');
@@ -12315,7 +12433,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (pm) savePmark();
     // 解き直し：その問題を「まだ」にもどす（見た動画の記録は残す）
     const rid = e.ref && e.k === 'redo' ? e.ref : !e.k && String(e.name).startsWith('解き直し　') ? (allItems().find(x => '解き直し　' + x.g.subject + x.it.label === e.name && redoP[x.it.id] && redoP[x.it.id].d) || { it: {} }).it.id : null;
-    if (rid && redoP[rid]) { const q = redoP[rid]; delete q.d; delete q.y; delete q.r2; delete q.a2; delete q.n2; saveRedo(); }
+    if (rid && redoP[rid]) { const q = redoP[rid]; delete q.d; delete q.y; delete q.r2; delete q.a2; delete q.n2; delete q.z; saveRedo(); }
     // 自力でもう一度：卒業の印を消して「自力まち」にもどす（取っておいた分 r2 はそのまま）
     if (e.k === 'redo2' && e.ref && redoP[e.ref]) { delete redoP[e.ref].d2; delete redoP[e.ref].y2; saveRedo(); }
     renderMoney();
@@ -12810,7 +12928,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (v !== 'k') delete ak[id];
     if (!saiSave()) { if (was === undefined) delete m[id]; else m[id] = was; if (wasK === undefined) delete ak[id]; else ak[id] = wasK; return; }
     const after = saiSum(c.a, m).left;
-    if (before > 0 && after === 0) { snd('done'); meow(2); catBurst(8); } else snd('flip');
+    if (before > 0 && after === 0) { markDaily('sai'); snd('done'); meow(2); catBurst(8); } else snd('flip');
     saiDraw(true);
   };
   const saiText = k => {
@@ -12891,10 +13009,13 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('r2No').addEventListener('click', () => { if (r2 && r2.state === 'check') r2Done(false); });
   $('r2Vid').addEventListener('click', () => { if (!r2) return; const id = r2.it.id; r2 = null; openItem(id); });
   $('r2Back').addEventListener('click', leaveBlank);
+  $('r2Q').addEventListener('click', e => { if (!e.target.closest('[data-tkvid]') || !r2 || r2.state !== 'input') return; const id = r2.it.id; r2 = null; openItem(id); });
   $('r2Quit').addEventListener('click', leaveBlank);
   $('pCards').addEventListener('click', e => {
     if (e.target.closest('#mCalc')) { startCalc(); return; }
     if (e.target.closest('#mSansu')) { startSansu(); return; }
+    if (e.target.closest('#mTori')) { tkOpen(); return; }
+    if (e.target.closest('#mKako')) { kkOpen(); return; }
     if (e.target.closest('#mToday')) { startToday(); return; }
     if (e.target.closest('#mSend')) { openReport(); return; }
     const b = e.target.closest('[data-deck]'); if (b) startDeck(b.dataset.deck, b.dataset.part || null); else if (e.target.closest('#weakAllBtn')) startWeak();
@@ -13162,6 +13283,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 88, d: '12/15', t: '算数のカードが、ひとつずつ解く形になったよ', s: '速さ・図形・場合の数・きまりの問題も、紙なしで1つずつ進めるよ。きょうの算数にも出てくるよ。' },
     { id: 89, d: '12/15', t: '理科の解き直しが、実験でためせるよ', s: 'LED・注射器・豆電球は、予想してから実験でためして確かめるよ。理由を書く問題は、図を見ながら一つずつ考えて、自分のことばで答えよう。あそぶにも「ねこ駅の電光けい示板」と「ねこの空気実験室」がふえたよ。' },
     { id: 90, d: '12/15', t: 'ねこ探偵：自分の答えをみがく', s: '事件ファイルの下に『自分の答えをみがく』がふえたよ。事件18では、まず自分で答えを書いて（紙でもいいよ）、本文の手がかりを一つずつ見つけてから、自分で書き直すよ。答えの例は、書き直したあとに見られるよ。' },
+    { id: 91, d: '12/15', t: 'きょうのメニュー：取り返す3問と過去問', s: 'きょうのメニューに『きょう取り返す』と『過去問』がふえたよ。途中まで合っていた問題は、動画の前に自分でためせるよ。計算は、全問正解が何回つづいたかが出るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -13593,14 +13715,14 @@ B.r2Pass = o => {
   let help = true; try { help = !!H.helpUsedOn(o.id); } catch (e) {}
   if (help) return;                                                            // 助けを使った日は金色にしない
   const p = verRedo(o.id, 'd2'); if (!p || dayOf(p.d2) !== dayOf(Date.now())) return;   // 卒業が保存できたときだけ
-  if (p.d && dayOf(p.d) === dayOf(p.d2)) return;                               // 練習と同じ日は金色にしない
+  if (p.d && dayOf(p.d) === dayOf(p.d2) && !p.z) return;                               // 練習と同じ日は金色にしない
   let hf = null; try { hf = typeof H.record === 'function' ? H.record(o.id).f : null; } catch (e) {}
   if (hf && hf === dayOf(p.d2)) return;                                         // その日に「いっしょに解こう」をしたときも金色にしない
   hold = Date.now() + 2600;
   const id = 'redo:' + o.id, cf = o.mode === 'self' ? 'self' : 'auto';
   upd(id, cur => {
     if (cur) { if (cur.g) return null; cur.g = p.d2; cur.conf = cf; return cur; }
-    return newRec(id, { kind: 'redo', sj: String(o.subj || '').slice(0, 4), p: p.d || p.d2, g: p.d2, conf: cf });
+    return newRec(id, { kind: 'redo', sj: String(o.subj || '').slice(0, 4), p: p.d || p.d2, g: p.d2, conf: cf, z: p.z ? 1 : 0 });
   }).then(r => { paint(); if (r.wrote && !r.rec.cel) gold(r.rec); else hold = 0; }, () => { hold = 0; });
 };
 // 過去問の「きょうやった」（保存のすぐ前に呼ばれる。保存されたことを確かめてから）
@@ -14145,7 +14267,7 @@ const gold = r => {
   ensure(); gRec = r;
   const has = made(r);
   gV.innerHTML = '<div class="bagGoldIn"><div class="bagGoldPin" id="bagGoldPin">' + (has ? pinHTML(Object.assign({}, r, { g: null })) : '<span class="bagHole">✧</span>') + '<span class="bagRim" aria-hidden="true"></span>' + STAR + '</div>' +
-    '<p class="bagGoldT">' + (r.conf === 'self' ? '★自分で確認' : '★自力でできた') + '</p><h2 id="bagGoldH" tabindex="-1">' + k1('前は一緒に。') + k1(r.conf === 'self' ? '今日は自分で書けた！' : '今日は自分で解けた！') + '</h2>' +
+    '<p class="bagGoldT">' + (r.conf === 'self' ? '★自分で確認' : '★自力でできた') + '</p><h2 id="bagGoldH" tabindex="-1">' + k1(r.z ? '動画を見る前に、' : '前は一緒に。') + k1(r.conf === 'self' ? '今日は自分で書けた！' : '今日は自分で解けた！') + '</h2>' +
     '<p>' + (r.conf === 'self' ? k1('自分で確認して') + k1('卒業したよ') : k1('自力でもう一度、') + k1('卒業したよ')) + (has ? '' : '<br>' + k1('金色のバッジを') + k1('作れるよ')) + '</p>' +
     '<div class="row">' + (has ? '<button type="button" class="btn main" data-g="x">とじる</button>' : '<button type="button" class="btn ghost" data-g="x">あとで</button><button type="button" class="btn main" data-g="make">作る</button>') + '</div></div>';
   gV.hidden = false;
@@ -18391,7 +18513,7 @@ const redoOf = s => {
     for (const it of g.items || []) {
       const p = redoP[it.id] || {};
       gn++;
-      if (p.d) { gd++; if (dayKey(p.d) === tk) today++; }
+      if (p.d) { gd++; if (dayKey(p.d) === tk && !(p.z && p.d2)) today++; }
       if (p.d2) { bdn++; if (dayKey(p.d2) === tk) btoday++; } else if (p.d && typeof p.r2 === 'number') bw++;   // 自力でもう一度（2段階目）
       if (it.vid) { vn++; if (p.w || p.d) vdn++; if (p.w && dayKey(p.w) === tk) vtoday++; }
     }
