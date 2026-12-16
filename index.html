@@ -561,6 +561,7 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .trg{margin:6px 0 0;font-weight:900;font-size:18px;line-height:1.5}.trg b{font-size:26px;color:var(--red);margin:0 1px}
 .trg .k,.trBox .k{display:inline-block}
 .trBox .trBy{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;font-weight:900;font-size:15px}
+.kwa{margin:14px 0 0;text-align:center;font-weight:900;font-size:38px;line-height:1.35;letter-spacing:.04em}.kwa.l{font-size:26px;letter-spacing:0}.kwp{margin:0;text-align:center;font-weight:700;font-size:15px}.kww{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--soft);color:var(--softink);font-weight:700;font-size:14px;line-height:1.6;white-space:pre-line}.kwl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.kwl li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;padding:8px 12px;border-radius:12px;background:var(--soft);color:var(--softink)}.kwl b{font-size:18px}.kwl em{font-style:normal;font-weight:700;font-size:14px}.kwm{margin-top:14px;border-color:var(--sub);color:var(--ink)}.menu.kwn b span,.menu.kwn small span{display:inline-block}.menu.kwn b span{white-space:nowrap}.deck .kwd{display:block;font-weight:700}
 .tkdir{margin:0 0 8px;font-weight:700;font-size:15px;line-height:1.6;color:var(--ink)}
 .tkdir .k,.r2note .k{display:inline-block}
 .tkvid{color:var(--sub);opacity:1}
@@ -6227,6 +6228,7 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
         <div class="erow fixed"><span>あそぶ<span class="playNw">（段階クリア1つ）</span></span><input id="playYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="あそぶの段階クリア1つの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>計算と逆算（1日1回）</span><input id="calcYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算と逆算の1日1回の金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>算数（1問）</span><input id="sansuYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="算数1問の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>社会の語句を書く（5語）</span><input id="kakuYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="社会の語句を5語書いたときの金額（ハムコイン）"><span></span></div>
         <div class="acts"><button class="cancel" id="editCancel">やめる</button><button class="save" id="editSave">保存する</button></div>
       </div>
       <p class="sec">きろく</p>
@@ -6352,7 +6354,7 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
   </div>
   <div class="scroll" id="r2Scroll">
     <div class="cbox">
-      <p class="ctype">自力でもう一度<span class="r2pp" id="r2PaperTag" hidden>紙で解こう</span></p>
+      <p class="ctype"><span id="r2Kind">自力でもう一度</span><span class="r2pp" id="r2PaperTag" hidden>紙で解こう</span></p>
       <div id="r2Q"></div>
       <div class="cans" id="r2Ans" hidden></div>
       <div id="r2Res"></div>
@@ -10452,7 +10454,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const it = x.it, hj = (window.NekoHojo && window.NekoHojo.r2(it)) || null, mode = (hj && hj.mode) || r2Mode(it);
     r2 = { g: x.g, it, mode, buf: '', num: mode === 'num' ? r2Num(it.answer) : null, pts: mode === 'self' ? ((hj && hj.pts) || r2Pts(it)) : [], on: [], state: 'input', counted: false, dir };
     r2.paper = r2Paper(x.g, it); $('r2PaperTag').hidden = !r2.paper;   // 紙で解く問題には、札「紙で解こう」
-    $('r2Title').textContent = x.g.subject + '　' + it.label;
+    kwOff(); $('r2Title').textContent = x.g.subject + '　' + it.label;
     let q = '<p class="r2where">' + esc(examName(x.g)) + '<small>' + esc(x.g.school) + '</small></p>';
     if (dir) q += '<p class="tkdir"><span class="k">途中まで合っていた問題だよ。</span><span class="k">こんどは、</span><span class="k">答えまで書いてみよう。</span>' + (redoYen > 0 ? '<span class="k">できたら+' + ym(redoYen) + '</span>' : '') + '</p>';
     q += '<p class="r2q">' + esc(it.card && it.card.q ? it.card.q : it.summary ? it.summary : '問題用紙の' + it.label) + '</p><p class="r2sum"><span class="k">' + (r2.paper ? '紙に、' : 'メモか紙に、') + '</span><span class="k">はじめから</span><span class="k">自分で解いてね。</span></p>';
@@ -10540,7 +10542,159 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     else { snd('miss'); r2Say(r2.saveNg ? 'もう一度やってね' : r2.dir && !p.d ? (it.vid ? 'つぎは動画で！' : 'つぎはカードで！') : (blankInfo().plan[id] === 'seq' ? 'だいじょうぶ。またやろう！' : 'だいじょうぶ。あしたもう一度！'), 'think', true); }
     $('r2Scroll').scrollTop = $('r2Scroll').scrollHeight;
   };
-  const leaveBlank = () => { r2 = null; show('main'); renderMain(); };
+  const leaveBlank = () => { r2 = null; kwOff(); show('main'); renderMain(); };
+  /* KW-START 社会の語句を紙に漢字で書く（第3・2026-12-16）。「選べた」と「書けた」を分ける。
+     カードで○になった語句を、つぎの日から、選択肢なしで紙に書く。答えを見て自分で丸をつけ、書けたら「書けた」の印。1回5語で、何回でもできる。
+     出す順：前に書けなかった語（1回に3語まで）→ 過去問で落とした語（解き直しにある社会の語句。○を待たない）→ ○になった語のうち塾のテストでまちがえた語 → ほかの○になった語
+       → それでも5語にならないときだけ、テストでまちがえた語のうち、まだ○でない語。
+     その日にカード・解き直し・きょう取り返す3問・答え合わせで見た語は、つぎの日まで出さない。
+     記録は KWKEY だけ。カードの○（rec）・解き直し（redoP）・おさいふは、読むだけで書きかえない。
+     ﾊﾑｺｲﾝは、5語おわるごとに kakuYen（はじめは10。台帳の k:'kaku'）。書けた・書けなかったで額は変わらない（丸つけを正直にできるように）。
+       w[id] = { t：さいごに答えを見た時刻, n：書いてみた回数, s：1＝書けた・0＝書けなかった（答えを見ただけでやめたら、ない）, d：書けた時刻 }
+     KW_SET：選択肢がなくても答えが1つに決まる語句だけを、1枚ずつ読んで選んだもの（束のid：カードの番号）。社会の束を足したら、ここにも足す。 */
+  const KWKEY = 'tangocho-kaku-v1', KW_N = 5, KW_AGAIN = 3, KW_KANJI = /[\u4e00-\u9fff々]/;
+  const KW_SET = {
+    'mk-chiri': '1-13,15-17,19-21,23-25,28,30-37,39,42,44-47', 'mk-reki': '1-7,9,10,12,14-19,21-25,27-29,31,34-36,39,40',
+    'sy-chiri': '1-3,6-8,11,12,14,17-20,22,25-37', 'sy-reki': '1-12,14-22,24-33,35', 'sy-koumin': '1-3,6,8,11-14,18-21,23,27',
+    'kp-1': '1,2,4,5,7-11,13,15-19', 'kp-2': '2-4,6-8,10-18,20,21,24,26-28', 'kp-3': '1,2,5-14,17-20,22,24',
+    'sh-nishi': '2,3,5,8-12,15', 'sh-higashi': '1,3,5-7,13,15,17,19,20,25', 'sh-kokudo': '2,4,5,9,13-15', 'sh-kogyo': '2-4,7,10,11,14,22',
+    'sh-boeki': '4,6,10-13,17', 'sh-seiji': '2,3,5,7,9,10', 'sh-kokusai': '6,8,11,15,16,19', 'sh-nogyo': '3,5,8,11,12,14,17,22,25,26,29,30', 'sh-ringyo': '1,3,7,14',
+    'sh-kodai': '1-6,8-10,13-17,19,20', 'sh-edo': '1,2,7,10,11,14-16,19,20,22-28,30,31', 'sh-meiji': '3-7,10,19,20,23-26,34-37'
+  };
+  const kwIds = new Set(Object.entries(KW_SET).flatMap(([d, s]) => s.split(',').flatMap(p => { const [a, b] = p.split('-').map(Number), o = []; for (let n = a; n <= (b || a); n++) o.push(d + '-' + String(n).padStart(3, '0')); return o; })));
+  const kwP = (w => w && typeof w === 'object' && !Array.isArray(w) ? w : {})(readLS(KWKEY).w);
+  const kwSave = (id, o) => {   // 保存できなかったら、画面の中の記録も元にもどして false
+    const old = kwP[id]; kwP[id] = Object.assign({}, old, o);
+    if (writeLS(KWKEY, { v: 1, w: kwP })) return true;
+    if (old) kwP[id] = old; else delete kwP[id];
+    return false;
+  };
+  const kwSeen = new Map();   // 答えを見た時刻（この画面を開いているあいだだけ）。保存できなかった語も、その日はもう出さない
+  const kwWord = a => String(a == null ? '' : a).replace(/[（(].*$/, '').trim();   // かっこの中の言いかえは、書かなくてよい
+  // 書く語句を集める。t：0＝過去問で落とした語、1＝塾のテストでまちがえた語、2＝ほかの社会の束
+  const kwItems = () => {
+    const out = [], seen = new Set();
+    for (const x of allItems()) {
+      const it = x.it, c = it.card, a = String(it.answer == null ? '' : it.answer).trim();
+      if (x.g.subject !== '社会' || !c || !c.q || it.figure || seen.has(it.id) || r2Mode(it) === 'choice') continue;
+      if (!(/^\d{3,4}$/.test(a) || (KW_KANJI.test(a) && /^[^。．、，,・（(]{1,10}$/.test(a)))) continue;
+      seen.add(it.id); out.push({ id: it.id, t: 0, q: String(c.q), a, why: c.why || '', tag: examName(x.g) + '　' + it.label, x });
+    }
+    for (const d of visDecks()) for (const c of d.cards) {
+      if (!kwIds.has(c.id) || seen.has(c.id) || c.fig || !KW_KANJI.test(kwWord(c.a))) continue;
+      seen.add(c.id); out.push({ id: c.id, t: d.group === '間違えた問題' ? 1 : 2, q: String(c.q), a: String(c.a).trim(), why: c.why || '', tag: d.title, w: deckW(d) });
+    }
+    return out;
+  };
+  // 書けた：ここで書けた語か、解き直しの「自力でもう一度」で卒業した語
+  const kwDone = x => { const w = kwP[x.id], p = x.t === 0 && redoP[x.id]; return !!(w && w.s === 1) || !!(p && p.d2); };
+  // きょう出せる語。k：出す順（0＝前に書けなかった、1＝過去問、2＝テスト、3＝ほか、4＝まだ○でないテストの語）
+  const kwCand = items => {
+    const t0 = dayStart(Date.now()), on = t => !!t && dayStart(t) >= t0, tk = dailyNow().tk, hm = tkHints();
+    return items.filter(x => {
+      const w = kwP[x.id], r = rec[x.id];
+      if (kwDone(x) || (w && on(w.t)) || on(kwSeen.get(x.id)) || (r && on(r.t))) return false;
+      if (x.t === 0) {
+        const p = redoP[x.id] || {};
+        if ((Array.isArray(tk) && tk.includes(x.id)) || on(p.d) || on(p.w) || on(p.a2) || on(sai.open && sai.open[tkKey(x.x.g)]) || tkDir(x.x, tkHint(x.x, hm), t0) || (window.NekoHojo && window.NekoHojo.heldToday(x.id))) return false;
+      }
+      x.k = w && w.s === 0 ? 0 : x.t === 0 ? 1 : r && r.r === 'ok' ? x.t + 1 : x.t === 1 ? 4 : 9;
+      return x.k < 9;
+    });
+  };
+  const kwTake = () => {
+    const items = kwItems(), c = kwCand(items), t0 = dayStart(Date.now()), out = [];
+    const did = items.filter(x => { const w = kwP[x.id]; return w && dayStart(w.t) === t0; });
+    // 片方の問いの文に、もう片方の答えが出てくる2語は、同じ日に出さない（足りないときだけ出す）
+    const leak = x => out.concat(did).some(y => x.q.includes(kwWord(y.a)) || y.q.includes(kwWord(x.a)));
+    const add = (xs, n, any) => { for (const x of xs) { if (n <= 0 || out.length >= KW_N) return; if (out.includes(x) || (!any && leak(x))) continue; out.push(x); n--; } };
+    const by = k => c.filter(x => x.k === k), mix = xs => xs.map(x => [Math.pow(Math.random(), 1 / (x.w || 1)), x]).sort((a, b) => b[0] - a[0]).map(y => y[1]);   // mix：よく出る束を多めに、まぜる
+    const old = by(0).sort((a, b) => kwP[a.id].t - kwP[b.id].t), rest = [by(1), mix(by(2)), mix(by(3)), mix(by(4)), old];
+    add(old, KW_AGAIN); rest.forEach(xs => add(xs, KW_N)); rest.forEach(xs => add(xs, KW_N, true));
+    return out;
+  };
+  // 数える（画面も送る文も、ここ1か所）。sel＝○になったか、書いてみた語。wr＝書けた語。day・dayOk＝きょう書いてみた語・書けた語。ng＝まだ書けない語
+  const kwSum = () => {
+    const t0 = dayStart(Date.now()), o = { n: 0, sel: 0, wr: 0, day: 0, dayOk: 0, dayNg: [], ng: [] };
+    for (const x of kwItems()) {
+      const w = kwP[x.id], ok = kwDone(x), tried = !!w && typeof w.s === 'number';
+      o.n++; if (ok) o.wr++; if (ok || tried || (rec[x.id] && rec[x.id].r === 'ok')) o.sel++;
+      if (tried && !ok) o.ng.push(kwWord(x.a));
+      if (tried && dayStart(w.t) === t0) { o.day++; if (w.s) o.dayOk++; else if (!ok) o.dayNg.push(kwWord(x.a)); }
+    }
+    return o;
+  };
+  const kwMap = () => new Map(kwItems().map(x => [x.id, kwDone(x)]));
+  // カードのタブの束の行：「漢字で書けた　3／27語」。○が1枚もない束には出さない
+  const kwDeckH = (cs, m) => { const t = cs.filter(c => m.has(c.id)), w = t.filter(c => m.get(c.id)).length; return t.length && (w || t.some(c => rec[c.id] && rec[c.id].r === 'ok')) ? '<span class="kwd">漢字で書けた　<b>' + w + '</b>／' + t.length + '語</span>' : ''; };
+  const kwMenuH = () => {
+    const n = Math.min(KW_N, kwCand(kwItems()).length), s = kwSum(), sp = t => '<span>' + t + '</span>';
+    if (!n && !s.day) return '';
+    const py = n >= KW_N && kakuYen > 0 && ready() ? sp(KW_N + '語で+' + yen(kakuYen) + 'ﾊﾑｺｲﾝ') : '', dot = py ? '。' : '';
+    return '<button class="menu kwn' + (!n || dailyNow().kaku ? ' did' : '') + '" id="mKaku"><span><b>' + sp('社会の語句を書く　') + sp(n ? n + '語' : 'おわり！') + '</b><small>' +
+      (!n ? sp('きょう書ける語は、') + sp('ぜんぶ書いたよ') : s.wr || s.day ? sp('何も見ないで、') + sp('紙に漢字で書こう' + dot) + py : sp('過去問やカードで') + sp('出た語句を、') + sp('何も見ないで') + sp('紙に書くよ' + dot) + py) + '</small></span><span class="ck">' + (s.dayOk ? '○' + s.dayOk + '語' : '') + '</span></button>';
+  };
+  // 画面は「自力でもう一度」の画面を使う。r2 は空のままにするので、解き直しの記録・卒業・おこづかいの処理は動かない
+  let kw = null;   // { l：出す語（書けなかった語は、うしろにもう一度つく）, i, n：はじめの数, st：input・check・end, ok, ng, bad：保存できなかった }
+  const kwOff = () => { if (kw) { kw = null; $('r2Kind').textContent = '自力でもう一度'; } };
+  const kwOpen = () => {
+    const l = kwTake();
+    if (!l.length) { kwOff(); show('main'); renderMain(); return; }
+    if (!ui.mute) ac();
+    r2 = null; kw = { l, i: 0, n: l.length, st: 'input', ok: 0, ng: [], bad: false };
+    $('r2Kind').textContent = '社会の語句を書く'; $('r2PaperTag').hidden = true; $('r2Ans').hidden = true;
+    show('r2v'); kwDraw();
+  };
+  const kwDraw = (msg, mood) => {
+    const x = kw.l[kw.i], re = kw.i >= kw.n, num = /^\d+$/.test(x.a), w = kwWord(x.a);
+    $('r2Title').textContent = re ? 'もう一度　のこり' + (kw.l.length - kw.i) + '語' : (kw.i + 1) + '／' + kw.n + '語';
+    if (kw.st === 'input') {
+      $('r2Q').innerHTML = '<p class="r2where">' + esc(x.tag) + '</p><p class="r2q">' + esc(x.q) + '</p><p class="r2sum">' + (num ? tkP('何も見ないで、', '紙に、', '数字で書いてね。') : tkP('何も見ないで、', '紙に、', '漢字で書いてね。')) + '</p>';
+      $('r2Res').innerHTML = ''; r2Docks('r2SelfDock'); $('r2Show').disabled = false;   // 社会の補助輪（解答らん2つ以上）が、押せない形のまま残していることがある
+      r2Say(msg || '紙に書いてから、答えを見てね', mood || 'norm');
+      $('r2Scroll').scrollTop = 0;
+      return;
+    }
+    $('r2Res').innerHTML = '<p class="kwa' + (w.length > 6 ? ' l' : '') + '">' + esc(w) + '</p>' + (w !== x.a ? '<p class="kwp">' + esc(x.a.slice(w.length)) + '</p>' : '') +
+      '<p class="r2note">' + (num ? '' : tkP('1字ずつ、', '見くらべてね。')) + tkP('書けなかったら、', '答えを見ながら、', '紙に1回書こう。') + '</p>' + (x.why ? '<p class="kww">' + esc(x.why) + '</p>' : '');
+    r2Docks('r2JudgeDock'); $('r2Yes').disabled = false;
+    r2Say(num ? '同じ数字かな？' : '同じ漢字かな？', 'norm');
+    const sc = $('r2Scroll'); sc.scrollTop += $('r2Res').getBoundingClientRect().top - sc.getBoundingClientRect().top - 8;
+  };
+  const kwShow = () => {
+    if (!kw || kw.st !== 'input') return;
+    const x = kw.l[kw.i]; kwSeen.set(x.id, Date.now());
+    if (kw.i < kw.n && !kwSave(x.id, { t: Date.now(), n: ((kwP[x.id] || {}).n || 0) + 1 })) kw.bad = true;   // 答えを見たところで残す（見たあとで閉じても、その日はもう出ない）
+    kw.st = 'check'; kwDraw();
+  };
+  const kwJudge = ok => {
+    if (!kw || kw.st !== 'check') return;
+    const x = kw.l[kw.i], now = Date.now();
+    if (kw.i < kw.n) {   // 印がつくのは、はじめの1回だけ。「もう一度」は、答えを見たすぐあとなので、記録しない
+      if (!kwSave(x.id, ok ? { s: 1, t: now, d: now } : { s: 0, t: now })) kw.bad = true;
+      else if (ok) kw.ok++;
+      if (!ok) { kw.ng.push(x); kw.l.push(x); }
+    }
+    snd(ok ? 'ok' : 'miss'); if (ok) meow(1);
+    kw.i++;
+    if (kw.i >= kw.l.length) { kwEnd(); return; }
+    kw.st = 'input';
+    kwDraw(ok ? pick(['にゃー！書けた！', 'すごいにゃ！', 'その調子！']) : 'だいじょうぶ、さいごにもう一回出るよ', ok ? pick(['happy', 'love', 'wink']) : 'think');
+  };
+  const kwEnd = () => {
+    kw.st = 'end'; markDaily('kaku'); addStamp();
+    const full = kw.n >= KW_N, got = full && kakuYen > 0 ? addReward('社会の語句を書く', kakuYen, 'kaku') : 0;   // null＝おさいふに保存できなかった
+    const more = Math.min(KW_N, kwCand(kwItems()).length), all = kwSum().wr, li = (x, ok) => '<li><b>' + esc(kwWord(x.a)) + '</b><em>' + (ok ? '○ 書けた' : 'つぎの日に、もう一度') + '</em></li>';
+    $('r2Title').textContent = ''; $('r2Q').innerHTML = '';
+    $('r2Res').innerHTML = '<p class="r2res">' + kw.n + '語おわり！</p>' + (got ? '<p class="r2got">+' + ym(got) + '</p>' : got === null ? '<p class="r2note">' + tkP('おこづかいの記録が', 'できませんでした。') + '</p>' : !full && kakuYen > 0 ? '<p class="r2note">' + tkP(KW_N + '語より少ない回は、', 'おこづかいなし。') + '</p>' : '') + (kw.bad ? '<p class="r2note">' + tkP('保存できなかった語があります。', 'その語は、', 'また出るよ。') + '</p>' : '') +
+      '<ul class="kwl">' + kw.l.slice(0, kw.n).map(x => li(x, !kw.ng.includes(x))).join('') + '</ul>' +
+      '<p class="r2note">' + tkP('漢字で書けた社会の語句は、', 'ぜんぶで' + all + '語。') + '</p>' + (more ? '<button class="btn ghost wide kwm" data-kwmore>もう' + more + '語</button>' : '');
+    $('r2Vid').hidden = true; r2Docks('r2EndDock');
+    r2Say(kw.ng.length ? 'がんばったね！' : 'ぜんぶ書けた！', 'love', true);
+    snd('done'); meow(3); if (!kw.ng.length) catRain(36);
+    $('r2Scroll').scrollTop = 0;
+  };
+  /* KW-END */
 
   /* ---------- カード ---------- */
   const KANA1 = /^[アイウエオカキク]$/;
@@ -10589,6 +10743,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
     if (w) h += '<button class="btn main wide" id="weakAllBtn">苦手だけ（' + w + '枚' + (addN ? '＋おさらい' + addN + '枚' : '') + '）</button>';
     let lastGroup = '';
+    const kwM = kwMap();
     for (const d of decks) {
       if (d.group !== lastGroup) { if (lastGroup) h += '</div>'; h += '<p class="sec">' + esc(d.group) + (d.group === '解いた過去問から' ? '<small>解いた回のカードだけ</small>' : '') + '</p><div class="decks">'; lastGroup = d.group; }
       // まざった束（sq-v2b）：段のあるカードとないカードがあるときは、行を2つに分ける（ひとつずつ＝段のあるカードだけ・4択＝ないカードだけ）。ほかは今の1行のまま
@@ -10596,7 +10751,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       const parts = sqN && sqN < d.cards.length ? [['sq', '　ひとつずつ', '問', nstHas], ['pick', '　4択', '枚', c => !nstHas(c)]] : [['', '', '枚', null]];
       for (const [pt, nm, u, f] of parts) {
         const cs = f ? d.cards.filter(f) : d.cards, n = cs.length, ok = cs.filter(c => rec[c.id] && rec[c.id].r === 'ok').length;
-        h += '<button class="deck" data-deck="' + esc(d.id) + '"' + (pt ? ' data-part="' + pt + '"' : '') + '><span><b>' + esc(d.title) + nm + '</b><small>' + esc(d.sub || '') + '　' + n + u + '</small></span><span class="dn">○' + ok + '／' + n + '</span><span class="m"><i style="width:' + (n ? Math.round(ok / n * 100) : 0) + '%"></i></span></button>';
+        h += '<button class="deck" data-deck="' + esc(d.id) + '"' + (pt ? ' data-part="' + pt + '"' : '') + '><span><b>' + esc(d.title) + nm + '</b><small>' + esc(d.sub || '') + '　' + n + u + kwDeckH(cs, kwM) + '</small></span><span class="dn">○' + ok + '／' + n + '</span><span class="m"><i style="width:' + (n ? Math.round(ok / n * 100) : 0) + '%"></i></span></button>';
       }
     }
     if (lastGroup) h += '</div>';
@@ -11776,7 +11931,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
   // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
-  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats, trSum, trLines });
+  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats, trSum, trLines, kwSum, kwOn: !!kw });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -11808,6 +11963,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     L.push('■計算と逆算：' + (st.cd ? st.cd.sets + '回（' + st.cd.n + '問中' + st.cd.ok + '問を1回で正解・' + fmtSec(st.cd.sec) + '）' : 'なし'));
     L.push('■カード：' + (st.lg.cards ? st.lg.cards + 'セット（正解' + (st.lg.ok || 0) + '・まちがえ' + (st.lg.miss || 0) + '）' : 'なし'));
     if (st.lg.cards && st.lg.decks) L.push('　' + Object.entries(st.lg.decks).map(([t, n]) => t + (n > 1 ? '×' + n : '')).join('、'));
+    { const w = kwSum(); if (w.day) L.push('■社会の語句を紙に漢字で：' + w.day + '語のうち' + w.dayOk + '語書けた（いままでに' + w.wr + '語）' + (w.dayNg.length ? '\n　まだ書けない語：' + w.dayNg.join('、') : '')); }   // KW
     if (sqAvail() && sqPool().length) L.push(sqRepLine(st.lg));   // きょうの算数（sq）：自力○・ヒントあり○
     if (st.redo.length) {
       const by = new Map(); for (const x of st.redo) { const n = examName(x.g); by.set(n, (by.get(n) || []).concat([x.it.label])); }
@@ -11819,7 +11975,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     L.push('■おさいふ（1ﾊﾑｺｲﾝ＝1円）：きょう+' + yen(st.yenDay) + 'ﾊﾑｺｲﾝ（いま' + yen(balance()) + 'ﾊﾑｺｲﾝ）');
     const gx = xfers.filter(x => !x.voidAt && dayKey(x.at) === k);
     if (gx.length) L.push('　おうちの人に渡した：' + gx.map(x => yen(x.yen) + 'ﾊﾑｺｲﾝ（' + x.memo + '）').join('、'));
-    const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && x.k !== 'calc' && x.k !== 'sansu' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
+    const hw = ledger.filter(x => dayKey(x.at) === k && x.k !== 'redo' && x.k !== 'kakomon' && x.k !== 'card' && x.k !== 'calc' && x.k !== 'sansu' && x.k !== 'kaku' && !/^(カード|解き直し|過去問)　/.test(String(x.name)));
     // あそぶ（k === 'play'）は宿題ではないので、「■あそぶ」の行に分ける。同じゲームの段階クリアは1つにまとめる（12/12）
     const hwW = hw.filter(x => x.k !== 'play'), hwP = hw.filter(x => x.k === 'play');
     if (hwW.length) L.push('■宿題：' + hwW.map(x => String(x.name).replace(/　+/g, '') + '（' + yen(x.yen) + 'ﾊﾑｺｲﾝ）').join('、'));
@@ -11952,6 +12108,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const parts = (p.miss.length ? ['苦手' + p.miss.length + '枚'] : []).concat(p.due.length ? ['そろそろ復習' + p.due.length + '枚'] : []);
     const sub = parts.length ? parts.join('と、') + 'から先に出るよ' : '入試によく出る単元から多めに出るよ';
     h += '<button class="menu' + (dy.cards ? ' did' : '') + '" id="mToday"><span><b>きょうのカード　' + TODAY_N + '枚</b><small>' + sub + '</small></span><span class="ck">' + (dy.cards ? '○' + dy.cards + 'セット' : '') + '</span></button>';
+    h += kwMenuH();   // 社会の語句を書く（KW）
     h += '<button class="menu' + (dy.sent ? ' did' : '') + '" id="mSend"><span><b>おうちの人に送る</b><small>' + (!dy.sent && (kkToday() || dy.sai || tkToday().done.length) ? 'さいごにこれ。' : '') + 'きょうやったことを、メッセージで送る</small></span><span class="ck">' + (dy.sent ? '○送った' : '') + '</span></button>';
     if (st >= 2) h += '<p class="streak">' + PAW + st + '日つづけてるよ</p>';
     return h + '</div>';
@@ -12309,6 +12466,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // playPaid：{ 'ゲームのid:段階': 時刻 }。払った段階は＋の時刻、金額が0のときにクリアしていた段階は払わずに−の時刻（あとで金額をもどしても、その分は入らない）。'*'＝はじめて見た時刻
   let playYen = 10, playPaid = {};
   const PLAY_K = /^[a-z][a-z0-9]{0,15}:[A-Za-z0-9_-]{1,24}$/; // 'ゲームのid:段階'
+  let kakuYen = 10; // 社会の語句を書く（KW）：5語おわるごと（0で止まる。おうちの人が「社会の語句を書く（5語）」で変えられる）
   let sansuYen = 10; // きょうの算数（sq）：段で解く算数の1問ごと（同じカードはその日1回。0で止まる。おうちの人が「算数（1問）」で変えられる）
   let calcYen = 20; // 計算と逆算：その日の最初の1回を終えたら入る（ご家庭「つける」。30分で100円の目安、計算と逆算は5〜8分）
   let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, redo2Yen = 30, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
@@ -12325,7 +12483,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // 残高＝paidAt のない記録の合計−取り消していない xfers の合計。前の「おこづかいをもらった」（paidAt）は残高に入らないので、移し替えはいらない
   const objsOf = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : [];
   const rowsOf = a => objsOf(a).map(x => Number.isFinite(x.yen) && Number.isFinite(x.at) ? x : Object.assign({}, x, { yen: Number(x.yen) || 0, at: Number(x.at) || 0 }));
-  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen, playYen, playPaid, sansuYen });
+  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen, playYen, playPaid, sansuYen, kakuYen });
   // 渡した記録は別のキーにも写しておく。古い版の画面が tangocho-money-v1 を書きかえて xfers を落としても、読み込みで合わせてもどす
   // （渡した記録は消さずに「取り消し」の印をつけるだけなので、両方を合わせても数がふえすぎることはない）
   const XKEY = MKEY + '-x';
@@ -12364,6 +12522,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
         } }
         calcYen = Number.isFinite(o.calcYen) && o.calcYen >= 0 ? Math.round(o.calcYen) : 20; // 前の版の記録には無いので、そのときは20
         sansuYen = Number.isFinite(o.sansuYen) && o.sansuYen >= 0 ? Math.round(o.sansuYen) : 10; // きょうの算数（sq）。前の版の記録には無いので、そのときは10
+        kakuYen = Number.isFinite(o.kakuYen) && o.kakuYen >= 0 ? Math.round(o.kakuYen) : 10; // 社会の語句を書く（KW）。前の版の記録には無いので、そのときは10
         redoYen = Number.isFinite(o.redoYen) ? o.redoYen : 50; redo2Yen = Number.isFinite(o.redo2Yen) ? Math.max(0, Math.min(o.redo2Yen, redoYen)) : Math.min(30, redoYen); vidYen = Number.isFinite(o.vidYen) ? o.vidYen : 10; tgN = Number.isInteger(o.tgN) && o.tgN >= 0 && o.tgN < TG_EVERY ? o.tgN : 0; tgYen = Number.isFinite(o.tgYen) ? o.tgYen : 100; cardYen = Number.isFinite(o.cardYen) ? o.cardYen : 10; cardMax = Number.isFinite(o.cardMax) ? o.cardMax : 100; return; }
       // 記録が読めないときは、写しも控えにまわして、まっさらから始める（写しだけ残ると残高がマイナスになるため）
       try { const rx = localStorage.getItem(XKEY); if (rx !== null) { if (!localStorage.getItem(XKEY + '-broken')) localStorage.setItem(XKEY + '-broken', rx); localStorage.removeItem(XKEY); } } catch (e) {}
@@ -12464,6 +12623,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const sqB = sansuYen; let sqy = Math.round(Number($('sansuYenIn').value));
     if ($('sansuYenIn').value.trim() === '' || !Number.isFinite(sqy) || sqy < 0 || sqy > 100000) sqy = sansuYen;
     sansuYen = sqy;
+    const kwB = kakuYen; let kwy = Math.round(Number($('kakuYenIn').value));
+    if ($('kakuYenIn').value.trim() === '' || !Number.isFinite(kwy) || kwy < 0 || kwy > 100000) kwy = kakuYen;
+    kakuYen = kwy;
     const playB = playYen; let pyy = Math.round(Number($('playYenIn').value));
     if ($('playYenIn').value.trim() === '' || !Number.isFinite(pyy) || pyy < 0 || pyy > 100000) pyy = playYen;
     playYen = pyy;
@@ -12472,6 +12634,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (editing) playYen = playB; // あそぶの金額も、もとにもどす
     if (editing) calcYen = calcB; // 計算と逆算の金額も、もとにもどす
     if (editing) sansuYen = sqB; // 算数（1問）の金額も、もとにもどす
+    if (editing) kakuYen = kwB; // 社会の語句を書く（5語）の金額も、もとにもどす
     renderMoney();
   };
   const plus = text => { const el = document.createElement('div'); el.className = 'plus'; el.innerHTML = text; document.body.appendChild(el); setTimeout(() => el.remove(), 1150); };
@@ -13141,6 +13304,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('r2No').addEventListener('click', () => { if (r2 && r2.state === 'check') r2Done(false); });
   $('r2Vid').addEventListener('click', () => { if (!r2) return; const id = r2.it.id; r2 = null; openItem(id); });
   $('r2Back').addEventListener('click', leaveBlank);
+  $('r2Show').addEventListener('click', kwShow); $('r2Yes').addEventListener('click', () => kwJudge(true)); $('r2No').addEventListener('click', () => kwJudge(false));   // 社会の語句を書く（KW）
+  $('r2Res').addEventListener('click', e => { if (kw && kw.st === 'end' && e.target.closest('[data-kwmore]')) kwOpen(); });
   $('r2Q').addEventListener('click', e => { if (!e.target.closest('[data-tkvid]') || !r2 || r2.state !== 'input') return; const id = r2.it.id; r2 = null; openItem(id); });
   $('r2Quit').addEventListener('click', leaveBlank);
   $('pCards').addEventListener('click', e => {
@@ -13149,6 +13314,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (e.target.closest('#mTori')) { tkOpen(); return; }
     if (e.target.closest('#mKako')) { kkOpen(); return; }
     if (e.target.closest('#mToday')) { startToday(); return; }
+    if (e.target.closest('#mKaku')) { kwOpen(); return; }
     if (e.target.closest('#mSend')) { openReport(); return; }
     const b = e.target.closest('[data-deck]'); if (b) startDeck(b.dataset.deck, b.dataset.part || null); else if (e.target.closest('#weakAllBtn')) startWeak();
   });
@@ -13245,6 +13411,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('editBtn').addEventListener('click', openEdit);
   $('editBtn').addEventListener('click', () => { $('calcYenIn').value = calcYen; });
   $('editBtn').addEventListener('click', () => { $('sansuYenIn').value = sansuYen; }); // 算数（1問）の金額
+  $('editBtn').addEventListener('click', () => { $('kakuYenIn').value = kakuYen; }); // 社会の語句を書く（5語）の金額
   $('editBtn').addEventListener('click', () => { $('playYenIn').value = playYen; }); // あそぶ（段階クリア1つ）の金額 // 計算と逆算（1日1回）の金額
   $('editCancel').addEventListener('click', () => { closeEdit(); renderMoney(); });
   $('editSave').addEventListener('click', saveEdit);
@@ -13418,6 +13585,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 91, d: '12/15', t: 'きょうのメニュー：取り返す3問と過去問', s: 'きょうのメニューに『きょう取り返す』と『過去問』がふえたよ。途中まで合っていた問題は、動画の前に自分でためせるよ。計算は、全問正解が何回つづいたかが出るよ。' },
     { id: 92, d: '12/15', t: '「取り返した点」ができたよ', s: '過去問で落とした問題を、あとから自分の力で解けたら、その点がたまっていくよ。「どこまでやった？」で見てね。' },
     { id: 93, d: '12/16', t: 'ねこ探偵：事件19〜22がひらいたよ', s: '事件19では、えらんだ答えの言葉を本文とくらべて、たしかめるよ。事件20は動きが目にうかぶ説明、事件21は本文から写す字を一字ずつ見直すよ。事件22は初めての文章を、ひとりで三問。とちゅうで『助けがほしい』を押すと、そこから先は練習になるよ。『自分の紙で直す』では、手元の答えを指でさしながら直せるよ。' },
+    { id: 94, d: '12/16', t: '「社会の語句を書く」ができたよ', s: '過去問やカードで出た語句を、何も見ないで、紙に漢字で書いてみよう。5語おわるごとに+10ﾊﾑｺｲﾝ。書けなかった語があっても、同じだけ入るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -18805,7 +18973,7 @@ const useWhich = () => {
     if (sh.querySelector('#repText')) return 'send';     // おうちの人に送る
   }
   if (vis(root)) return 'prog';                          // どこまでやった？
-  if (vis($p('r2v'))) return (uWork = 'r2');             // 自力でもう一度
+  if (vis($p('r2v'))) { let w = false; try { w = window.__nekoProg().kwOn; } catch (e) {} return (uWork = w ? 'cards' : 'r2'); }             // 自力でもう一度
   if (vis($p('calc'))) return (uWork = 'calc');
   if (vis($p('vview'))) return (uWork = 'redo');         // 解説動画
   if (vis($p('play'))) {
@@ -19076,6 +19244,13 @@ const trPgBox = (s, rd) => {
   else h += '<p class="pgHint">' + k('「きょう取り返す」の問題を、', '自分の力で解けると、', 'その問題の点が', 'ここにたまるよ。') + '</p>';
   return h + '</div>';
 };
+// 社会の語句（KW）：カードで○になった語のうち、紙に漢字で書けた語。数は本体の kwSum（読むだけ）
+const kwPgH = s => {
+  const w = typeof s.kwSum === 'function' ? s.kwSum() : null;
+  if (!w || !w.sel) return '';
+  return '<p class="pgLine"><span>社会の語句を漢字で書けた</span><em>' + w.wr + '<small>／' + w.sel + '語</small></em></p>' + meter(w.wr, w.sel) +
+    '<p class="pgHint">カードで○になった語句と、過去問で落とした語句のうち、何も見ないで紙に書けた数。' + (w.ng.length ? 'まだ書けない語：' + escP(w.ng.slice(0, 8).join('、')) + (w.ng.length > 8 ? '　ほか' + (w.ng.length - 8) + '語' : '') : '') + '</p>';
+};
 const renderPg = (first) => {
   const s = snap();
   if (!s) { closePg(); return; }
@@ -19134,6 +19309,7 @@ const renderPg = (first) => {
     h += '<div class="pgStack" role="img" aria-label="○になった' + cd.ok + '枚、苦手' + cd.ng + '枚、まだ' + cd.fresh + '枚"><i class="ok" style="width:' + wpc(cd.ok, cd.n) + '%"></i><i class="ng" style="width:' + wpc(cd.ng, cd.n) + '%"></i></div>' +
       '<div class="pgLeg"><span><i class="ok"></i>○になった<b>' + cd.ok + '</b></span><span><i class="ng"></i>苦手<b>' + cd.ng + '</b></span><span><i></i>まだ<b>' + cd.fresh + '</b></span></div>';
   }
+  h += kwPgH(s);   // 社会の語句（KW）
   if (cd.locked) h += '<p class="pgHint">過去問を解いて「きょうやった」を押すと、その回から作ったカードがふえるよ（あと' + cd.locked + '枚）。</p>';
   h += '</div>';
   // この2週間
