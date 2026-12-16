@@ -2573,7 +2573,7 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .tanteiRdNote{margin:4px 0 0;font-size:16px;font-weight:700;line-height:1.45;color:#8a5a00}
 .tanteiRdCat{margin:4px 0 0;padding:4px 8px;border-radius:10px;background:#fff4c2;color:#5a3a00;font-size:16px;font-weight:700;line-height:1.5}
 .tanteiRdWarnM{margin:6px 0 0;padding:4px 8px;border-radius:10px;background:#ffd2da;color:#8a1020;font-size:16px;font-weight:900;line-height:1.45}
-.tanteiRdAskB,.tanteiRdHintB{float:right;margin:0 0 2px 8px;height:40px;min-width:60px;padding:0 10px;border-radius:20px;font-size:16px;font-weight:900;background:var(--rule);color:var(--ink)}
+.tanteiRdAskB,.tanteiRdHintB{float:right;margin:0 0 2px 8px;height:44px;min-width:60px;padding:0 10px;border-radius:22px;font-size:16px;font-weight:900;background:var(--rule);color:var(--ink)}
 .tanteiRdHintB{float:none;display:block;margin:6px 0 0 auto;background:#fff4c2;color:#5a3a00}
 .tanteiRdHintB:disabled{opacity:.45}
 .tanteiRdAskB[aria-expanded="true"]{background:#ffe27a;color:#18213a}
@@ -2688,6 +2688,50 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .tanteiRdEx{margin-top:8px}
 .tanteiRdExT{margin:6px 0 0;padding:6px 10px;border-radius:12px;background:#fff4c2;color:#18213a;font-size:17px;font-weight:700;line-height:1.7}
 .tanteiRdExT small{font-size:16px;color:#5d6884}
+/* 第2便：えらぶ問題・写す問題・事件22の一続き・紙で直す入口 */
+.tanteiRdOpts{display:flex;flex-direction:column;gap:4px;padding-bottom:3px}
+.tanteiRdOpt{display:flex;gap:6px;align-items:flex-start;width:100%;text-align:left;min-height:44px;padding:4px 8px;border-radius:14px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:700;line-height:1.4;box-shadow:0 3px 0 var(--deep)}
+.tanteiRdOptLW{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tanteiRdOptLW small{font-size:16px;font-weight:900;line-height:1.2;color:#8a5a00}
+.tanteiRdOpt[aria-pressed="true"] .tanteiRdOptLW small{color:#5a3a00}
+.tanteiRdBtnRow{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.tanteiRdBtnRow .tanteiRdHintB{margin:0}
+.tanteiRdHintB.tanteiRdSkipB{background:var(--rule);color:var(--ink)}
+.tanteiRdDock .tanteiRdSub:disabled{opacity:.45}
+.tanteiRdOpt[aria-pressed="true"]{background:#ffe27a;color:#18213a;box-shadow:inset 0 0 0 3px #e08a00}
+.tanteiRdOptL{flex:none;display:inline-block;min-width:1.6em;padding:0 4px;border-radius:8px;background:var(--rule);color:var(--ink);font-weight:900;text-align:center}
+.tanteiRdOptT{flex:1;min-width:0}
+.tanteiRdDotW{outline:2px dashed #e0406a;outline-offset:-1px}
+.tanteiRdWhy{color:#1f5a8a}
+.tanteiRdSrc{display:none;margin:0 0 6px}
+.tanteiRdSrc>small{display:block;margin:0 0 3px;font-size:16px;font-weight:900;color:#cdd9ff}
+.tanteiRdSrc .tanteiRdMine{font-size:18px;line-height:1.7;padding:4px 10px}
+.tanteiRdTyping .tanteiRdSrc{display:block}
+.tanteiRdInX{display:flex;flex-direction:column}
+.tanteiRdXm,.tanteiRdXr{background:#ffd2da;color:#18213a;box-shadow:inset 0 -3px 0 #e0406a}
+.tanteiRdXi{text-decoration:line-through;text-decoration-thickness:2px;color:#c0284f}
+.tanteiRdXg{display:inline-block;margin:0 1px;padding:0 3px;border:2px dashed #e0406a;border-radius:6px;color:#c0284f;font-size:16px;line-height:1.4}
+.tanteiRdXl{margin:4px 0 0;padding-left:1.2em;font-size:16px;font-weight:700;line-height:1.5}
+.tanteiRdCatW{display:flex;flex-direction:row-reverse;gap:8px;margin:8px 0}
+.tanteiRdCatB{flex:1;min-width:0;padding:6px 4px;border-radius:14px;background:var(--rule);color:var(--ink);display:flex;flex-direction:column;align-items:center}
+.tanteiRdCatB>small{display:block;margin:0 0 4px;font-size:16px;font-weight:900}
+.tanteiRdCatT{margin:0;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;height:11.5em;font-size:22px;line-height:2;letter-spacing:.25em;font-weight:700}
+.tanteiRdCc{border-radius:4px}
+.tanteiRdCc[data-rx]{cursor:pointer}
+.tanteiRdCs{background:#ffe27a;color:#18213a;outline:3px solid #e0406a}
+.tanteiRdCx{background:#ffd2da;color:#18213a}
+.tanteiRdCg{box-shadow:inset 0 3px 0 #e0406a}
+.tanteiRdCatBtns{margin-top:8px}
+.tanteiRdCatBtns .tanteiRdBig:disabled{opacity:.45}
+.tanteiRdFBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}
+.tanteiRdFDot{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:56px;padding:0 8px;border-radius:12px;background:var(--rule);color:var(--sub);font-size:16px;font-weight:900}
+button.tanteiRdFDot{background:#bff0cf;color:#0b3d1e}
+.tanteiRdFDot.tanteiRdFNow{background:#ffe27a;color:#18213a}
+.tanteiRdFHelp{margin-left:auto;min-height:44px;padding:0 12px;border-radius:22px;background:#fff4c2;color:#5a3a00;font-size:16px;font-weight:900}
+.tanteiRdFPrac{margin-left:auto;padding:4px 10px;border-radius:12px;background:#fff4c2;color:#5a3a00;font-size:16px;font-weight:900}
+.tanteiRdCase.tanteiRdPaperB{background:#fff4c2;color:#5a3a00}
+.tanteiRdPNo{margin:0 0 6px;font-size:16px;font-weight:900;color:var(--sub)}
+.tanteiRdPStep{margin:0;font-size:19px;font-weight:900;line-height:1.6;text-wrap:pretty}
 @media (max-width:359px){.tanteiRdBig{font-size:16px}.tanteiRdInBar .tanteiRdGo{min-width:112px;font-size:16px}.tanteiRdRow{gap:6px}.tanteiRdSub{padding:4px 10px}}
 @media (max-height:600px){.tanteiRdCard{padding:5px 10px 6px;margin:2px 0 5px}.tanteiRdStep{line-height:1.35}.tanteiRdIn{min-height:84px}.tanteiRdWork{margin-top:5px}.tanteiRdDock{padding-top:4px;padding-bottom:max(6px,env(safe-area-inset-bottom))}.tanteiRdGo,.tanteiRdSub,.tanteiRdBig{min-height:48px}.tanteiRdTxt{line-height:1.95}}
 @media (prefers-color-scheme:dark){
@@ -2717,6 +2761,23 @@ i.chisoPic{border-radius:50%;background:rgba(0,0,0,.08);font-style:normal;font-w
 .tanteiRdExT{background:#4a3e12;color:#fff4c2}
 .tanteiRdExT small{color:#e8d9a0}
 .tanteiRdSeg button[aria-pressed="true"]{background:#ffcf3f;color:#18213a;box-shadow:inset 0 0 0 2px #fff4c2}
+}
+@media (prefers-color-scheme:dark){
+.tanteiRdOptLW small{color:#ffe27a}
+.tanteiRdOpt[aria-pressed="true"] .tanteiRdOptLW small{color:#5a3a00}
+.tanteiRdHintB.tanteiRdSkipB{background:var(--rule);color:var(--ink)}
+.tanteiRdDotW{outline-color:#ff9db0}
+.tanteiRdWhy{color:#9fd0ff}
+.tanteiRdXm,.tanteiRdXr{background:#5a2430;color:#ffd2da;box-shadow:inset 0 -3px 0 #ff9db0}
+.tanteiRdXi{color:#ff9db0}
+.tanteiRdXg{border-color:#ff9db0;color:#ff9db0}
+.tanteiRdCs{background:#ffcf3f;color:#18213a;outline-color:#ff9db0}
+.tanteiRdCx{background:#5a2430;color:#ffd2da}
+.tanteiRdCg{box-shadow:inset 0 3px 0 #ff9db0}
+button.tanteiRdFDot{background:#2f6e48;color:#e6fff0}
+.tanteiRdFDot.tanteiRdFNow{background:#ffcf3f;color:#18213a}
+.tanteiRdFHelp,.tanteiRdFPrac{background:#4a3e12;color:#fff4c2}
+.tanteiRdCase.tanteiRdPaperB{background:#4a3e12;color:#fff4c2}
 }
 @media (prefers-reduced-motion:reduce){.tanteiRdDocB::before,.tanteiRdDocB::after{transition:none}}
 </style>
@@ -13356,6 +13417,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 90, d: '12/15', t: 'ねこ探偵：自分の答えをみがく', s: '事件ファイルの下に『自分の答えをみがく』がふえたよ。事件18では、まず自分で答えを書いて（紙でもいいよ）、本文の手がかりを一つずつ見つけてから、自分で書き直すよ。答えの例は、書き直したあとに見られるよ。' },
     { id: 91, d: '12/15', t: 'きょうのメニュー：取り返す3問と過去問', s: 'きょうのメニューに『きょう取り返す』と『過去問』がふえたよ。途中まで合っていた問題は、動画の前に自分でためせるよ。計算は、全問正解が何回つづいたかが出るよ。' },
     { id: 92, d: '12/15', t: '「取り返した点」ができたよ', s: '過去問で落とした問題を、あとから自分の力で解けたら、その点がたまっていくよ。「どこまでやった？」で見てね。' },
+    { id: 93, d: '12/16', t: 'ねこ探偵：事件19〜22がひらいたよ', s: '事件19では、えらんだ答えの言葉を本文とくらべて、たしかめるよ。事件20は動きが目にうかぶ説明、事件21は本文から写す字を一字ずつ見直すよ。事件22は初めての文章を、ひとりで三問。とちゅうで『助けがほしい』を押すと、そこから先は練習になるよ。『自分の紙で直す』では、手元の答えを指でさしながら直せるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -30766,12 +30828,12 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiState =
 </script>
 <script id="tanteiReadJs">
 {
-/* ---------- ねこ探偵の国語読解（2026-12-14）：事件18〜21「自分の答えをみがく」・事件22「初めての文章でためす」。
+/* ---------- ねこ探偵の国語読解（2026-12-14、第2便 2026-12-15）：事件18〜21「自分の答えをみがく」・事件22「初めての文章でためす」・「自分の紙で直す」。
    ねこ探偵の層（#tanteiView）の中に出す（ids・classes は "tanteiRd" で始まる）。記録は tangocho-tantei-reading-v1 だけ（ねこ探偵の tangocho-tantei-v1・おさいふにはさわらない）。
-   教材は書き下ろしの11問だけ。ﾊﾑｺｲﾝの払い出し・クリアの知らせ・星はない。意味を機械で○×にしない。書いた文・名前・成績は記録に入れない。外への通信はしない。 */
+   教材は書き下ろしの11問だけ。ﾊﾑｺｲﾝの払い出し・クリアの知らせ・星はない。意味を機械で○×にしない。書いた文・写した文・名前・成績は記録に入れない。外への通信はしない。 */
 /* ---------- 国語読解の教材（書き下ろしの11問だけ。make_rdata.py が書き下ろし教材.json から作る。手で直さない） ---------- */
 const RDATA = {"v":1,"groups":[["M1","M2"],["S1","S2"],["C1","C2"],["X1","X2"],["F1","F2","F3"]],"items":[{"id":"M1","kind":"write","text":"　放送当番の朝、渚は、読むのが苦手な弟の原稿を半分にした。これで弟も安心するだろう。\n　ところが弟は紙をじっと見て、「ここ、ぼくが一番読みたくて、きのう何度も練習したところだよ」と言った。\n　渚は、赤鉛筆をつかんだまま動けなかった。どうしたいか、一度も弟に聞いていない。気のきく姉のつもりでいた自分が急に恥ずかしくなった。","ask":"渚が赤鉛筆をつかんだまま動けなかったときの気持ちを、そこに至るまでが分かるように六十五字以内で説明しなさい。","max":65,"catDraft":"弟を安心させたかったのに、弟が喜ばずに悲しい。","criteria":[{"label":"初めの思い","prompt":"初め、渚は弟にどうなってほしかった？","evidence":["これで弟も安心するだろう"]},{"label":"きっかけ","prompt":"弟は、消されたところをどう思っていた？","evidence":["ぼくが一番読みたくて","きのう何度も練習したところだよ"]},{"label":"気づき","prompt":"渚は、自分が何をしていなかったと気づいた？","evidence":["どうしたいか、一度も弟に聞いていない"]},{"label":"気持ち","prompt":"そのあと、どんな自分をどう感じた？","evidence":["自分が急に恥ずかしくなった","急に恥ずかしくなった"]}],"example":"弟を安心させるつもりが、一番読みたい所だったと聞き、弟の希望を確かめずに消した自分を恥ずかしく思った。","exampleLength":51,"hint":"「喜ばなかった」は弟のことだね。渚は自分のしたことをどう見ているかな。"},{"id":"M2","kind":"write","text":"　「音楽会の係、だれかやらない？」と先生が聞いた。結は元気に手を挙げた。ところが、机に置かれた銀色のベルを見たとたん、その手がすっと下がった。\n　去年の音楽会で、合図より早くベルを鳴らしてしまい、みんなの演奏が一度止まった。あのときのしんとした体育館の様子が、目の前に浮かんだのだ。","ask":"結が手を下ろしたのはなぜですか。六十字以内で具体的に説明しなさい。","max":60,"catDraft":"去年の音楽会で早くベルを鳴らし、みんなの演奏が止まったから。","criteria":[{"label":"今のきっかけ","prompt":"手を下ろすすぐ前、何を見た？","evidence":["机に置かれた銀色のベルを見たとたん","銀色のベルを見た"]},{"label":"以前の出来事","prompt":"去年どんなことがあった？","evidence":["合図より早くベルを鳴らしてしまい、みんなの演奏が一度止まった"]},{"label":"今とのつながり","prompt":"去年のことが、今どうなった？","evidence":["目の前に浮かんだのだ","あのときのしんとした体育館の様子が、目の前に浮かんだ"]}],"example":"銀色のベルを見て、去年、合図より早く鳴らしてみんなの演奏を止めてしまったことを思い出したから。","exampleLength":47,"hint":"前に起きたことは書けているね。手を下ろしたのはいつだろう。"},{"id":"S1","kind":"compare","text":"　小屋の絵を見た冬子が「窓、小さすぎない？」と言った。悟は唇を結んだ。定規を取り出し、「ここにかいた人の背と比べてみて。窓は腰から上にあるだろう」と、絵の二か所を指した。","ask":"唇を結んだあとの悟の様子として、最もふさわしいものを選びなさい。","options":[["a","窓の大きさを間違えたと認め、すぐに絵を直そうとした。","間違えたと認め",["窓は腰から上にあるだろう"],"大きさに理由があることを伝えている。描き直しはしていない。"],["b","冬子の言い方に腹を立て、説明をあきらめた。","説明をあきらめた",["絵の二か所を指した","ここにかいた人の背と比べてみて"],"言葉と指の動きで説明を続けている。"],["c","窓の大きさに理由があることを、絵を使って伝えようとした。","絵を使って伝えようとした",["ここにかいた人の背と比べてみて","絵の二か所を指した"],"人の背と窓の位置を比べて説明した。"],["d","冬子に窓の大きさを決めてもらおうとした。","決めてもらおうとした",["窓は腰から上にあるだろう"],"自分で決めた位置を説明している。"]],"key":"c","foil":"b","check":"foil","hint":"唇を結んだあと、手と口は何をしている？"},{"id":"S2","kind":"compare","text":"　町の地図作りで大切にしたいのは、二人がそれぞれの得意なことを持ち寄り、作っている時間も一緒に楽しむことだ。","ask":"この考え方に最もよく合う活動を選びなさい。","options":[["a","絵の上手な姉に任せ、弟は出来上がった地図を楽しんだ。","姉に任せ",["二人がそれぞれの得意なことを持ち寄り"],"弟の得意なことが生かされていない。"],["b","道に詳しい姉と絵の得意な弟が、笑い合いながら一緒に地図を描いた。","笑い合いながら一緒に",["二人がそれぞれの得意なことを持ち寄り","作っている時間も一緒に楽しむ"],"それぞれの得意なことが生き、二人とも作業を楽しんでいる。"],["c","道に詳しい姉と絵の得意な弟が分担したが、二人とも作業が苦痛だった。","二人とも作業が苦痛だった",["作っている時間も一緒に楽しむ"],"分担はできている。楽しかったかを比べよう。"],["d","姉の地図を手本に、弟が一人で地図を仕上げて満足した。","一人で",["二人がそれぞれの得意なことを持ち寄り","作っている時間も一緒に楽しむ"],"弟一人の達成と、二人で作る過程を楽しむことには違いがある。"]],"key":"b","foil":"d","check":"foil","hint":"誰の得意なことが生きた？次に、楽しんだのはいつ、だれ？","supportSpans":["道に詳しい姉と絵の得意な弟","笑い合いながら一緒に"]},{"id":"C1","kind":"write","text":"　机の上に置いたままの筆は、ただの毛の束に見える。同じ筆でも、使う人の指しだいで、いろいろな線が生まれる。指に力を入れて穂を紙に押しつけると、毛が広がって太い線が引ける。筆を少し持ち上げ、穂の先だけを当てれば、糸のような細い線になる。","ask":"「使う人の指しだいで、いろいろな線が生まれる」とはどういうことですか。本文の例を一つ使って具体的に説明しなさい。","max":null,"catDraft":"人が使うと筆が本来の役割を果たすということ。","criteria":[{"label":"動作","prompt":"筆をどう動かした？","evidence":["穂を紙に押しつける","穂の先だけを当てれば"]},{"label":"結果","prompt":"そのとき、どんな線になった？","evidence":["太い線が引ける","糸のような細い線になる"]}],"example":"筆の穂を紙に押しつけると、毛が広がり、太い線が引けるということ。","exampleLength":32,"hint":"書いた説明を読んで、ねこが同じ線を引けそうかな。","allowedPairs":[[0,0],[1,1]],"otherExample":"筆を持ち上げ、穂先だけを紙に当てると、細い線が引けるということ。"},{"id":"C2","kind":"write","text":"　図書室では、背の低い子にも本の名前が読めるよう、上の棚の本の一覧を低い場所にはった。放送室では、耳の遠い人にもお知らせが届くよう、話した内容を文字でも掲示した。","ask":"二つの取り組みに共通する考え方を、具体例を使わず四十字以内で説明しなさい。","max":40,"catDraft":"一覧を低い場所にはり、お知らせを文字で掲示する。","criteria":[{"label":"相手の事情","prompt":"受け取る人には、それぞれどんな事情がある？","evidence":["背の低い子にも","耳の遠い人にも"]},{"label":"共通の工夫","prompt":"どちらも、何をどう工夫した？","evidence":["一覧を低い場所にはった","話した内容を文字でも掲示した"]}],"example":"受け取る人に合わせて、必要な情報の伝え方を工夫するという考え方。","exampleLength":32,"hint":"二つの例を読み比べよう。場所が変わっても言えることは何かな。","needAllEvidence":true},{"id":"X1","kind":"copy","text":"　雨の日には玄関が混み合う。そこで当番は、ぬれたかさの置き場所を玄関の外に移すことにした。晴れた日は元の場所に戻す。","ask":"雨の日の当番の工夫を、「ことにした」につながるように、二十五字以内で抜き出しなさい。","max":25,"target":"ぬれたかさの置き場所を玄関の外に移す","variants":[["same","ぬれたかさの置き場所を玄関の外に移す"],["replace","ぬれたかさの置き場所を玄関の中に移す"],["delete","ぬれたかさの置き場所を玄関外に移す"],["insert","ぬれたかさの置き場所を玄関の外側に移す"]],"hint":"始めと終わりを決めたら、まん中の字も一つずつ指で追おう。"},{"id":"X2","kind":"copy","text":"　池の周りの草を全部かると、虫のかくれ場所がなくなる。そこで、池のふちに細長く草を残すようにした。","ask":"虫のためにした工夫を、「ようにした」に続くように十五字以内で抜き出しなさい。","max":15,"target":"池のふちに細長く草を残す","variants":[["same","池のふちに細長く草を残す"],["replace","池のふちに細長い草を残す"],["delete","池のふちに細く草を残す"],["insert","池のふちには細長く草を残す"]],"hint":"どこに、どんなふうに残したかな。"},{"id":"F1","kind":"write","text":"　夜の観察会で雲が広がり、星は一つも見えなかった。ぼくは望遠鏡のふたを閉め、持ち帰るつもりで記録用紙を二つに折った。\n　「星が出ないと、観察はできないの？」妹が、暗くなる前は東にあった雲を指した。見ると、今は頭の真上まで来ている。\n　ぼくは用紙を開いて、折り目を指でのばした。そして、五分ごとに雲の位置を地図に記すことにした。空の変化そのものが、今夜の観察の題材になる。次の五分が待ち遠しかった。","ask":"ぼくが用紙を開いて折り目をのばしたのはなぜですか。気持ちの変化が分かるように六十字以内で説明しなさい。","max":60,"catDraft":null,"criteria":[{"label":"初め","prompt":"初めは用紙をどうするつもりだった？","evidence":["持ち帰るつもりで記録用紙を二つに折った"]},{"label":"きっかけ","prompt":"妹は何を指した？","evidence":["妹が、暗くなる前は東にあった雲を指した"]},{"label":"発見と変化","prompt":"今はどんなことが楽しみ？","evidence":["空の変化そのものが、今夜の観察の題材になる","次の五分が待ち遠しかった"]}],"example":"星が見えず帰ろうとしたが、妹の言葉で雲の動きも観察できると気づき、楽しみになったから。","exampleLength":43,"hint":"妹が話す前と後を比べよう。"},{"id":"F2","kind":"compare","text":"　夜の観察会で雲が広がり、星は一つも見えなかった。ぼくは望遠鏡のふたを閉め、持ち帰るつもりで記録用紙を二つに折った。\n　「星が出ないと、観察はできないの？」妹が、暗くなる前は東にあった雲を指した。見ると、今は頭の真上まで来ている。\n　ぼくは用紙を開いて、折り目を指でのばした。そして、五分ごとに雲の位置を地図に記すことにした。空の変化そのものが、今夜の観察の題材になる。次の五分が待ち遠しかった。","ask":"妹の言葉と行動がぼくに与えた影響に最も近いものを選びなさい。","options":[["a","観察するものの見方を広げた。","見方を広げた",["空の変化そのものが、今夜の観察の題材になる"],"星から空の変化へと観察対象が広がった。"],["b","星を見つける場所を変えるように促した。","星を見つける場所",["五分ごとに雲の位置を地図に記す"],"変えたのは観察するもの。"],["c","星が出る時刻を予想する気にさせた。","星が出る時刻",["五分ごとに雲の位置を地図に記す"],"時刻の予想はしていない。"],["d","今夜の観察を中止する決心をさせた。","中止する決心",["今夜の観察の題材になる"],"今夜の観察を続けた。"]],"key":"a","foil":"b","check":"chosen","hint":"紙を広げたあと、何を記録した？"},{"id":"F3","kind":"copy","text":"　夜の観察会で雲が広がり、星は一つも見えなかった。ぼくは望遠鏡のふたを閉め、持ち帰るつもりで記録用紙を二つに折った。\n　「星が出ないと、観察はできないの？」妹が、暗くなる前は東にあった雲を指した。見ると、今は頭の真上まで来ている。\n　ぼくは用紙を開いて、折り目を指でのばした。そして、五分ごとに雲の位置を地図に記すことにした。空の変化そのものが、今夜の観察の題材になる。次の五分が待ち遠しかった。","ask":"ぼくが決めた作業を、時間の間隔も含めて「ことにした」に続くように二十字以内で抜き出しなさい。","max":20,"target":"五分ごとに雲の位置を地図に記す","variants":[],"hint":"どれくらいの間隔でするのかな。"}]};
-const RCASES = [{"no":18,"g":0,"sec":1,"name":"消えた部分点を取り戻せ","sub":"書けていたところを残して、本文から直す","ready":true},{"no":19,"g":1,"sec":1,"name":"犯人はこの一言だ！","sub":"えらんだ答えを、本文でたしかめる","ready":false},{"no":20,"g":2,"sec":1,"name":"もっと具体的に！","sub":"説明を読んで、動きが目にうかぶか","ready":false},{"no":21,"g":3,"sec":1,"name":"ことば泥棒","sub":"えらんだ所と、写した字を分けてたしかめる","ready":false},{"no":22,"g":4,"sec":2,"name":"ひとりで捜査","sub":"初めての文章で、ひとりで答える","ready":false}];
+const RCASES = [{"no":18,"g":0,"sec":1,"name":"消えた部分点を取り戻せ","sub":"書けていたところを残して、本文から直す","ready":true},{"no":19,"g":1,"sec":1,"name":"犯人はこの一言だ！","sub":"えらんだ答えを、本文でたしかめる","ready":true},{"no":20,"g":2,"sec":1,"name":"もっと具体的に！","sub":"説明を読んで、動きが目にうかぶか","ready":true},{"no":21,"g":3,"sec":1,"name":"ことば泥棒","sub":"えらんだ所と、写した字を分けてたしかめる","ready":true},{"no":22,"g":4,"sec":2,"name":"ひとりで捜査","sub":"初めての文章で、ひとりで答える","ready":true}];
 /* ---------- 国語読解（事件18〜22）の、画面を使わない部分（node でも試せる）。記録は tangocho-tantei-reading-v1 だけ ----------
    本文は、字の並び（改行と、段落のはじめの全角空白をのぞく）と、元の位置の対応表に分けて持つ。根拠と答えの比べは、この字の並びの上でする。
    記録に残すのは、ID・教材の版・試行ID・日付・初見か・答え方・出したか・助けを使った段階・機械で数えた字数の結果・手がかりごとの自分のたしかめ・おうちの人の確認・終わったか。
@@ -30855,23 +30917,44 @@ const rEndOk = (end, s) => {
 const rToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const rEmpty = () => ({ v: 1, seen: {}, tries: [] });
 const ENUM = {
-  how1: ['input', 'paper', 'cat', 'draft'], how2: ['input', 'paper', 'oral'],
-  ev: ['found', 'hint', 'rev'], self: ['yes', 'not', 'unsure'], par: ['ok', 'more', 'hold']
+  how1: ['input', 'paper', 'cat', 'draft', 'pick'], how2: ['input', 'paper', 'oral'],
+  ev: ['found', 'hint', 'rev'], self: ['yes', 'not', 'unsure'], par: ['ok', 'more', 'hold'],
+  opt: ['a', 'b', 'c', 'd'], evc: ['found', 'hint', 'rev', 'skip'], word: ['ok', 'none', 'hint', 'skip'], fit: ['fit', 'nofit', 'unsure'], rv: ['same', 'fix'],
+  ptype: ['emo', 'now', 'sel', 'conc', 'ext']
 };
 const pick = (v, list) => list.includes(v) ? v : null;
 const bool = v => v === true;
 const intOr = v => Number.isInteger(v) && v >= -1 && v <= 9999 ? v : null;
 const boolOr = v => v === true || v === false ? v : null;
 const arr = (v, f, n) => Array.isArray(v) ? v.slice(0, n || 12).map(f) : [];
-// 決まった欄だけを、決まった形で写す（知らない欄・文は落とす）
-const rClean = t => ({
-  id: String(t.id).slice(0, 24), q: t.q, mv: Number.isInteger(t.mv) ? t.mv : 1, d: /^\d{4}-\d\d-\d\d$/.test(t.d) ? t.d : '',
-  first: bool(t.first), with: bool(t.with), how1: pick(t.how1, ENUM.how1), sub1: bool(t.sub1), len1: intOr(t.len1), in1: boolOr(t.in1), dot1: boolOr(t.dot1), solo: bool(t.solo),
-  keep: intOr(t.keep), help: arr(t.help, h => typeof h === 'string' && /^[a-z]{1,8}(:\d{1,2})?$/.test(h) ? h : 'x', 40),
-  ev: arr(t.ev, v => pick(v, ENUM.ev)), s1: arr(t.s1, v => pick(v, ENUM.self)), pt: arr(t.pt, v => v === true),
-  how2: pick(t.how2, ENUM.how2), sub2: bool(t.sub2), len2: intOr(t.len2), in2: boolOr(t.in2), dot2: boolOr(t.dot2),
-  s2: arr(t.s2, v => pick(v, ENUM.self)), ex: bool(t.ex), par: pick(t.par, ENUM.par), done: bool(t.done)
-});
+// 決まった欄だけを、決まった形で写す（知らない欄・文は落とす）。欄は問題の種類（kind）ごと。
+// 書く問題（事件18・20・22の問一）の欄と順は第1便のまま（事件18の記録は、読んで書いても同じバイト）。足す欄は、その問題で使うときだけ（C1の alt・C2の ev2・事件22の sid と fp）
+const helpOk = h => typeof h === 'string' && /^[a-z]{1,8}(:\d{1,2})?$/.test(h) ? h : 'x';
+const sidOk = v => typeof v === 'string' && /^[a-z0-9]{1,24}$/.test(v) ? v : '';
+const rClean = t => {
+  const q = RQ[t.q] || {}, kind = q.kind;
+  const o = { id: String(t.id).slice(0, 24), q: t.q, mv: Number.isInteger(t.mv) ? t.mv : 1, d: /^\d{4}-\d\d-\d\d$/.test(t.d) ? t.d : '', first: bool(t.first), with: bool(t.with), how1: pick(t.how1, ENUM.how1), sub1: bool(t.sub1) };
+  if (kind === 'compare') {
+    Object.assign(o, { c1: pick(t.c1, ENUM.opt), c1ok: boolOr(t.c1ok), solo: bool(t.solo), help: arr(t.help, helpOk, 40),
+      chk: pick(t.chk, ENUM.opt), w: pick(t.w, ENUM.word), ev: arr(t.ev, v => pick(v, ENUM.evc), 1), fit: pick(t.fit, ENUM.fit),
+      c2: pick(t.c2, ENUM.opt), c2ok: boolOr(t.c2ok), sup: arr(t.sup, v => pick(v, ENUM.evc), 4), say: bool(t.say), done: bool(t.done) });
+  } else if (kind === 'copy') {
+    Object.assign(o, { solo: bool(t.solo), help: arr(t.help, helpOk, 40), rs: boolOr(t.rs), re: boolOr(t.re), rm: intOr(t.rm), rok: bool(t.rok),
+      m1: boolOr(t.m1), rv: pick(t.rv, ENUM.rv), fixn: intOr(t.fixn), m2: boolOr(t.m2), catn: intOr(t.catn), catt: intOr(t.catt), par: pick(t.par, ENUM.par), done: bool(t.done) });
+  } else {
+    Object.assign(o, { len1: intOr(t.len1), in1: boolOr(t.in1), dot1: boolOr(t.dot1), solo: bool(t.solo),
+      keep: intOr(t.keep), help: arr(t.help, helpOk, 40),
+      ev: arr(t.ev, v => pick(v, ENUM.ev)), s1: arr(t.s1, v => pick(v, ENUM.self)), pt: arr(t.pt, v => v === true),
+      how2: pick(t.how2, ENUM.how2), sub2: bool(t.sub2), len2: intOr(t.len2), in2: boolOr(t.in2), dot2: boolOr(t.dot2),
+      s2: arr(t.s2, v => pick(v, ENUM.self)), ex: bool(t.ex), par: pick(t.par, ENUM.par), done: bool(t.done) });
+    if (q.allowedPairs) o.alt = bool(t.alt);
+    if (q.needAllEvidence) o.ev2 = arr(t.ev2, v => pick(v, ENUM.ev));
+  }
+  if (/^F/.test(t.q)) { o.sid = sidOk(t.sid); o.fp = bool(t.fp); }
+  return o;
+};
+// 紙で直す入口の記録：練習した型・日付・おうちの人の確認（えらんだときだけ）。紙の中身は残さない
+const rPaperClean = p => ({ t: pick(p.t, ENUM.ptype), d: /^\d{4}-\d\d-\d\d$/.test(p.d) ? p.d : '', par: pick(p.par, ENUM.par) });
 // 読む：ない → 空。こわれている・形がちがう → broken（上書きしない。この回は記録を残さない）
 const rLoad = raw => {
   if (raw == null) return { o: rEmpty(), broken: false };
@@ -30881,6 +30964,8 @@ const rLoad = raw => {
   const o = rEmpty();
   if (rIsObj(x.seen)) for (const id of RIDS) if (typeof x.seen[id] === 'string' && /^\d{4}-\d\d-\d\d$/.test(x.seen[id])) o.seen[id] = x.seen[id];
   if (Array.isArray(x.tries)) for (const t of x.tries) if (rIsObj(t) && typeof t.id === 'string' && t.id && RIDS.includes(t.q)) o.tries.push(rClean(t));
+  // 紙で直す入口（使ったことがあるときだけ、この欄がある）
+  if (Array.isArray(x.paper)) { const ps = x.paper.filter(rIsObj).map(rPaperClean).filter(p => p.t); if (ps.length) o.paper = ps.slice(-200); }
   return { o, broken: false };
 };
 // 開いたら既読に（同じ本文の問題もいっしょに）
@@ -30889,15 +30974,22 @@ const rSeen = (o, id, d) => {
   for (const q of RDATA.items) if (q.text === t && !o.seen[q.id]) o.seen[q.id] = d;
 };
 // 試行を足す・直す（同じ試行IDなら1つのまま。初答の欄は、一度出したら変えない）
-const FIRST = ['first', 'with', 'how1', 'sub1', 'len1', 'in1', 'dot1', 'solo'];
+const FIRSTS = {
+  write: ['first', 'with', 'how1', 'sub1', 'len1', 'in1', 'dot1', 'solo'],
+  compare: ['first', 'with', 'how1', 'sub1', 'c1', 'c1ok', 'solo'],
+  copy: ['first', 'with', 'how1', 'sub1', 'rs', 're', 'm1', 'solo']
+};
 const rUpsert = (o, t) => {
   t = rClean(t);
+  const FIRST = FIRSTS[RQ[t.q].kind];
   const i = o.tries.findIndex(x => x.id === t.id);
   if (i < 0) { o.tries.push(t); }
   else {
     const old = o.tries[i];
     // 初答の欄は、出したら（または一緒に考えるをえらんだら）変えない。答え方（how1）だけは、一緒に考えるのあとで「ねこの答え・書きかけ」をえらんだときに一度だけ入る
     if (old.sub1 || old.with) for (const k of FIRST) { if (k !== 'how1') t[k] = old[k]; }
+    // 写す問題の、範囲の一回目（はじめ・おわりが合ったか）は、初答の前でも一度入ったら変えない
+    if (RQ[t.q].kind === 'copy' && old.rs != null) { t.rs = old.rs; t.re = old.re; }
     else t.first = old.first;
     if (old.how1) t.how1 = old.how1;
     if (old.done && !t.done) t.done = true;
@@ -30914,7 +31006,7 @@ const rUpsert = (o, t) => {
 };
 // メニューの数（得点のあつかいにはしない）：練習した問題・初めて自分で答えた問題・おうちの人の確認待ち。
 // 確認待ちは、紙に書き直した答えで、おうちの人がまだえらんでいないもの（アプリに書いた文はとじると消えるので、あとから確かめられない）
-const rWait = t => !!t && t.done && !t.par && t.how2 === 'paper';
+const rWait = t => !!t && t.done && !t.par && (t.how2 === 'paper' || (RQ[t.q] && RQ[t.q].kind === 'copy' && t.how1 === 'paper'));
 const rSum = o => {
   const prac = new Set(), solo = new Set(), last = {};
   for (const t of o.tries) {
@@ -30925,6 +31017,16 @@ const rSum = o => {
   const wait = Object.keys(last).filter(q => rWait(last[q]));
   return { prac: prac.size, solo: solo.size, wait: wait.length };
 };
+// 事件22：同じセット（sid）の三問が、初見・助けなし・初答を出した、のそろったセットがあるか
+const rSetSolo = o => {
+  const by = {};
+  for (const t of o.tries) if (t.sid && /^F/.test(t.q)) (by[t.sid] = by[t.sid] || {})[t.q] = t;
+  return Object.values(by).some(m => RDATA.groups[4].every(id => m[id] && m[id].first && m[id].solo && m[id].sub1 && !m[id].fp));
+};
+// 事件22のセットのようす：solo（ひとりで三問）・prac（練習した）・seen（ひらいた）・new
+const rSetState = o => rSetSolo(o) ? 'solo' : o.tries.some(t => /^F/.test(t.q)) ? 'prac' : RDATA.groups[4].some(id => o.seen[id]) ? 'seen' : 'new';
+// 紙で直す入口の記録を足す
+const rPaperAdd = (o, p) => { const c = rPaperClean(p); if (!c.t) return o; o.paper = (o.paper || []).concat([c]).slice(-200); return o; };
 // 問題ごとの今のようす（メニューの小さな字）
 const rQState = (o, id) => {
   const ts = o.tries.filter(t => t.q === id);
@@ -30933,6 +31035,68 @@ const rQState = (o, id) => {
   if (rWait(last)) return 'wait';
   if (ts.some(t => t.solo && t.first)) return 'solo';
   return 'prac';
+};
+/* ---------- 事件19・22の「えらぶ問題」（compare）の、画面を使わない部分 ----------
+   選択肢：[固定ID, 全文, 比べる部分, 本文の根拠の候補, あとで出す説明]。正誤はIDで見る（ならびの位置では見ない）。
+   たしかめる選択肢：check が 'foil' なら、初答が正しいとき foil、ちがうとき初答。'chosen' なら、いつも初答。 */
+const rOpt = (q, id) => { const o = q.options.find(x => x[0] === id); return o ? { id: o[0], text: o[1], part: o[2], ev: o[3], why: o[4] } : null; };
+const rCheckId = (q, first) => q.check === 'chosen' ? first : first === q.key ? q.foil : first;
+// 選択肢の字（横書き）の中で、比べる部分の位置 [はじめ, おわり]
+const rPartSpan = (text, part) => { const cs = rChars(text), ps = rChars(part); for (let i = 0; i + ps.length <= cs.length; i++) if (ps.every((c, k) => cs[i + k] === c)) return [i, i + ps.length - 1]; return null; };
+/* 選択肢の中の「気になる言葉」をかこんだときの判定。
+   ok：比べる部分をふくみ、前後あわせて4字までのはみ出し（句読点はのぞいて数える）。選択肢の全部をかこむのは通さない（比べる部分が全部のときをのぞく）。
+   near：比べる部分と重なるが、ふくみきれていない。wide：ふくむが広すぎる。other：重ならない（ほかの言葉） */
+const rJudgeWord = (text, part, a, b) => {
+  if (a > b) { const x = a; a = b; b = x; }
+  const cs = rChars(text), sp = rPartSpan(text, part);
+  if (!sp) return { ok: false, code: 'other' };
+  const [s, e] = sp, whole = a === 0 && b >= cs.length - 1, partWhole = s === 0 && e >= cs.length - 1;
+  if (a <= s && b >= e) {
+    let extra = 0;
+    for (let i = a; i < s; i++) if (!RPUNC.includes(cs[i])) extra++;
+    for (let i = e + 1; i <= b; i++) if (!RPUNC.includes(cs[i])) extra++;
+    if (whole && !partWhole) return { ok: false, code: 'wide' };
+    return extra <= 4 ? { ok: true } : { ok: false, code: 'wide' };
+  }
+  if (a <= e && b >= s) return { ok: false, code: 'near' };
+  return { ok: false, code: 'other' };
+};
+
+/* ---------- 事件21・22の「写す問題」（copy）の、画面を使わない部分 ----------
+   ずれの比べは最短の書きかえ（同じ・ちがう字・ぬけ・よけい）で出す。ぬけ一字のあとを、全部ちがうとはしない。 */
+// a（本文の所）と b（写した字）をならべる。返すのは [{op, i, j}]：op は same／replace／delete（a の字が b にない）／insert（b によけいな字）
+const rDiff = (a, b) => {
+  const A = rChars(a), B = rChars(b), n = A.length, m = B.length;
+  const D = Array.from({ length: n + 1 }, (_, i) => { const r = new Array(m + 1).fill(0); r[0] = i; return r; });
+  for (let j = 0; j <= m; j++) D[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) D[i][j] = Math.min(D[i - 1][j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1), D[i - 1][j] + 1, D[i][j - 1] + 1);
+  const out = [];
+  let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && A[i - 1] === B[j - 1] && D[i][j] === D[i - 1][j - 1]) { out.push({ op: 'same', i: i - 1, j: j - 1 }); i--; j--; }
+    else if (i > 0 && j > 0 && D[i][j] === D[i - 1][j - 1] + 1) { out.push({ op: 'replace', i: i - 1, j: j - 1 }); i--; j--; }
+    else if (i > 0 && D[i][j] === D[i - 1][j] + 1) { out.push({ op: 'delete', i: i - 1, j }); i--; }
+    else { out.push({ op: 'insert', i, j: j - 1 }); j--; }
+  }
+  return out.reverse();
+};
+const rDiffN = (a, b) => rDiff(a, b).filter(x => x.op !== 'same').length;
+// ねこの写し（ちがいは一つまで）の、正しい見つけ方：same → まちがいはない。replace → その字がちがう。insert → その字はいらない。delete → ぬけた所のすぐあとの字の「前がぬけている」
+const rCatOp = (target, variant) => {
+  const d = rDiff(target, variant).filter(x => x.op !== 'same');
+  if (!d.length) return { op: 'same', j: -1 };
+  const x = d[0];
+  return { op: x.op, j: x.j };
+};
+// 範囲の判定（写す問題）：本文の答えの所と、はじめ・おわりを別に、ぴったりで見る
+const rRange = (P, target, a, b) => {
+  if (a > b) { const x = a; a = b; b = x; }
+  const sp = P.span(target);
+  if (!sp) return { ok: false, s: false, e: false, code: 'none' };
+  const s = a === sp[0], e = b === sp[1];
+  if (s && e) return { ok: true, s, e };
+  const code = s ? 'end' : e ? 'start' : (a <= sp[1] && b >= sp[0]) ? 'near' : b < sp[0] ? 'before' : 'after';
+  return { ok: false, s, e, code };
 };
 /* ---------- 国語読解の画面（事件18〜22：自分の答えをみがく・初めての文章でためす）。ねこ探偵の層（#tanteiView）の中に出す。ids・classes は "tanteiRd" で始まる ----------
    入口：ねこ探偵の事件ファイルの末尾。ねこ探偵からもらう道具（host）で、題・音・事件ファイルへのもどりを使う。
@@ -30946,13 +31110,14 @@ const rQState = (o, id) => {
      rew   自分で書き直す（字数・句点・おわりの形を見る。こえても消さない）。「書き直しを出す」まで答えの例は出さない
      cmp   見くらべる：最初の答えと書き直し、手がかりごとの「本文で見つけた」と「自分の文にも書いた」。例は「一つの書き方を見る」で。
            おうちの人の確認（意味が伝わる／もう一歩／保留）。「ここでおしまい」と「別の一問」を同じ画面に。
-   意味を機械で○×にしない。書いた文は記録に入れない（この問題を開いているあいだの画面のメモリだけ）。 */
+   意味を機械で○×にしない。書いた文は記録に入れない（この問題を開いているあいだの画面のメモリだけ）。
+   えらぶ問題（事件19・22の問二）は rui_c、写す問題（事件21・22の問三）は rui_x、事件22の一続きは rui_f、紙で直す入口は rui_p に書く。 */
 const resc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KAN = ['一', '二', '三', '四', '五'];
 const NUMS = ['①', '②', '③', '④', '⑤', '⑥'];
 const kanNum = n => { if (n == null) return ''; const t = Math.floor(n / 10), o = n % 10; return (t ? (t > 1 ? KAN9[t] : '') + '十' : '') + (o ? KAN9[o] : ''); };
 const KAN9 = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
-let H = null, E = null, rec = rEmpty(), broken = false, nosave = false, R = null, caseNo = 0, pop = null, blurT = 0, comp = false;
+let H = null, E = null, rec = rEmpty(), broken = false, nosave = false, R = null, caseNo = 0, pop = null, blurT = 0, comp = false, SET = null;
 const rd$ = id => document.getElementById(id);
 const rsfx = k => { try { if (H && H.sfx) H.sfx(k); } catch (e) {} };
 const rReduced = () => { try { return !!(H && H.reduced && H.reduced()); } catch (e) { return false; } };
@@ -30967,11 +31132,15 @@ const saveRec = () => {
   if (broken || nosave) return false;
   try { localStorage.setItem(RKEY, JSON.stringify(rec)); return true; } catch (e) { nosave = true; return false; }
 };
-const tryObj = () => ({
-  id: R.tid, q: R.q.id, mv: RDATA.v, d: R.d, first: R.first, with: R.with, how1: R.how1, sub1: R.sub1, len1: R.len1, in1: R.in1, dot1: R.dot1, solo: R.solo,
-  keep: R.keepN, help: R.help.slice(), ev: R.ev.slice(), s1: R.s1.slice(), pt: R.pt.slice(), how2: R.how2, sub2: R.sub2, len2: R.len2, in2: R.in2, dot2: R.dot2,
-  s2: R.s2.slice(), ex: R.ex, par: R.par, done: R.done
-});
+const tryObj = () => {
+  const k = R.q.kind, t = { id: R.tid, q: R.q.id, mv: RDATA.v, d: R.d, first: R.first, with: R.with, how1: R.how1, sub1: R.sub1 };
+  if (k === 'compare') Object.assign(t, { c1: R.c1, c1ok: R.c1ok, solo: R.solo, help: R.help.slice(), chk: R.chk, w: R.w, ev: R.cev ? [R.cev] : [], fit: R.fit, c2: R.c2, c2ok: R.c2ok, sup: R.sup.slice(), say: R.say, done: R.done });
+  else if (k === 'copy') Object.assign(t, { solo: R.solo, help: R.help.slice(), rs: R.rs, re: R.re, rm: R.rm, rok: R.rok, m1: R.m1, rv: R.rv, fixn: R.fixn, m2: R.m2, catn: R.catn, catt: R.catt, par: R.par, done: R.done });
+  else Object.assign(t, { len1: R.len1, in1: R.in1, dot1: R.dot1, solo: R.solo, keep: R.keepN, help: R.help.slice(), ev: R.ev.slice(), s1: R.s1.slice(), pt: R.pt.slice(),
+    how2: R.how2, sub2: R.sub2, len2: R.len2, in2: R.in2, dot2: R.dot2, s2: R.s2.slice(), ex: R.ex, par: R.par, done: R.done, alt: R.alt, ev2: R.ev2.slice() });
+  if (R.sid) { t.sid = R.sid; t.fp = R.fp; }
+  return t;
+};
 const commit = () => { if (!R || !R.started) return; rUpsert(rec, tryObj()); if (!saveRec()) paintWarn(); };
 const warnText = () => broken ? '記録を読めないので、この練習の記録は残せません。練習はできます。' : nosave ? 'この回は記録を残せません。練習はできます。' : '';
 const paintWarn = () => { const w = rd$('tanteiRdWarn'); if (w) { w.textContent = warnText(); w.hidden = !w.textContent; } };
@@ -30987,6 +31156,7 @@ const menuHTML = () => {
   const sm = rSum(rec);
   return '<p class="tanteiRdSecH" id="tanteiRdSec">自分の答えをみがく（事件18〜21）<small>自分で答えてから、本文を手がかりに直す</small></p>' +
     RCASES.filter(C => C.sec === 1).map(caseBtn).join('') +
+    '<button type="button" class="tanteiRdCase tanteiRdPaperB" data-rd="p"><span class="tanteiRdNo">紙</span><span class="tanteiRdT"><b>自分の紙で直す</b><small>手元の答えと本文を、指でさしながら</small></span></button>' +
     '<p class="tanteiRdSecH">初めての文章でためす（事件22）<small>手がかりなしで、ひとりで答える</small></p>' +
     RCASES.filter(C => C.sec === 2).map(caseBtn).join('') +
     '<div class="tanteiRdSum" id="tanteiRdSum"><span>練習した問題<b>' + sm.prac + '</b></span><span>初めて自分で答えた問題<b>' + sm.solo + '</b></span><span>おうちの人の確認待ち<b>' + sm.wait + '</b></span></div>' +
@@ -31044,32 +31214,38 @@ const enter = () => {
   vvWatch(true);
   addEventListener('resize', onResize);
 };
+const HOW = {
+  write: [['まず、自分で答える（アプリか紙に）', '自分の答えで、使いたい所に線を引く', '本文の手がかりを、一つずつ見つける', '自分で書き直す', '前の答えと見くらべる'], '「一緒に考える」もえらべるよ。答えの例は、自分で書いたあとに見られる。'],
+  compare: [['まず、自分でえらぶ', 'えらんだ説明の、気になる言葉をかこむ', '本文で、くらべる所を見つける', 'もう一度、全部の選択肢からえらぶ', '答えと、わけを見る'], '「一緒に考える」もえらべるよ。答えとわけは、えらび直したあとに出る。'],
+  copy: [['本文から、答えになる所をえらぶ', '本文を見ながら、自分で写す（アプリか紙に）', '写した字を、一字ずつ見直す', '答え合わせ', 'ねこの写しを調べる（練習）'], '写すのは自分の手で。えらんだ所が、自動で入ることはないよ。']
+};
 const openCase = no => {
   const C = RCASES.find(c => c.no === no);
   if (!C || !C.ready) return;
-  caseNo = no; R = null; closePop(-1);
+  caseNo = no; R = null; SET = null; closePop(-1);
   enter();
   readRec();
   E.play.hidden = true; E.sheet.hidden = false;
   H.title('<small>事件' + no + '</small>' + resc(C.name));
-  const ids = RDATA.groups[C.g];
+  if (C.sec === 2) { fCasePage(C); return; }
+  const ids = RDATA.groups[C.g], how = HOW[RQ[ids[0]].kind];
   const stTxt = { new: 'まだ', seen: 'ひらいた', prac: '練習した', solo: '自分で答えた', wait: 'おうちの人の確認待ち' };
   E.sheet.innerHTML =
     '<div class="tanteiPaper tanteiRdCaseP"><p class="tanteiRuleNo">事件' + no + '</p><h3 class="tanteiH3">' + resc(C.name) + '</h3><p class="tanteiSub">' + resc(C.sub) + '</p>' +
-      '<p class="tanteiRuleK">すすめ方</p><ol class="tanteiRuleL tanteiRdHowL"><li>まず、自分で答える（アプリか紙に）</li><li>自分の答えで、使いたい所に線を引く</li><li>本文の手がかりを、一つずつ見つける</li><li>自分で書き直す</li><li>前の答えと見くらべる</li></ol>' +
-      '<p class="tanteiNote">「一緒に考える」もえらべるよ。答えの例は、自分で書いたあとに見られる。</p>' +
+      '<p class="tanteiRuleK">すすめ方</p><ol class="tanteiRuleL tanteiRdHowL">' + how[0].map(x => '<li>' + x + '</li>').join('') + '</ol>' +
+      '<p class="tanteiNote">' + how[1] + '</p>' +
       '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p></div>' +
     '<p class="tanteiRdPick">好きな問題からえらぼう</p>' +
     ids.map((id, j) => {
       const q = RQ[id], head = q.text.replace(/^[　\s]+/, '').slice(0, 9) + '…', s = rQState(rec, id);
       return '<button type="button" class="tanteiRdCase tanteiRdQB" data-rq="' + id + '"><span class="tanteiRdNo">問' + KAN[j] + '</span><span class="tanteiRdT"><b>' + resc(head) + '</b><small>' + stTxt[s] + '</small></span></button>' +
-        (s === 'wait' ? '<button type="button" class="tanteiWide tanteiRdParB" data-rpw="' + id + '">問' + KAN[j] + '：おうちの人の確認（紙の答え）</button>' : '');
+        (s === 'wait' ? '<button type="button" class="tanteiWide tanteiRdParB" data-rpw="' + id + '">問' + KAN[j] + '：おうちの人の確認（紙の' + (q.kind === 'copy' ? '写し' : '答え') + '）</button>' : '');
     }).join('') +
     '<button type="button" class="tanteiWide" data-rgo="menu">事件ファイルにもどる</button>';
   E.sheet.scrollTop = 0;
 };
 const toMenu = () => {
-  leaveQ();
+  leaveQ(); SET = null; PP = null;
   if (E) { E.root.hidden = true; E.sheet.innerHTML = ''; }
   vvWatch(false); removeEventListener('resize', onResize);
   H.menu();
@@ -31083,27 +31259,37 @@ const leaveQ = () => {
   R = null; closePop(-1);
 };
 // ねこ探偵の × や Esc：書きかけ・とちゅうなら、文が消えることを知らせてから
-const dirty = () => !!R && R.ph !== 'cmp' && (R.started || !!(R.text || '').trim() || !!(R.text2 || '').trim());
+const ENDPH = ['cmp', 'cres', 'xres', 'xcat'];
+const dirty = () => (!!SET && !SET.review) || (!!R && !ENDPH.includes(R.ph) && (R.started || !!(R.text || '').trim() || !!(R.text2 || '').trim() || !!(R.copy1 || '').trim()));
 const canLeave = then => {
   if (!dirty()) return true;
-  showPop('hint', 'とじる？', '書いた文は、とじると消えます（記録にはのこしません）。', [['つづける', null], ['とじる', () => { leaveQ(); then(); }, true]]);
+  const msg = SET && !SET.review ? '書いた文は、とじると消えます。もう一度ひらいても、初めての文章にはもどりません。' : '書いた文は、とじると消えます（記録にはのこしません）。';
+  showPop('hint', 'とじる？', msg, [['つづける', null], ['とじる', () => { leaveQ(); SET = null; then(); }, true]]);
   return false;
 };
 const reset = () => {
-  leaveQ();
+  leaveQ(); SET = null; PP = null;
   if (E) { E.root.hidden = true; E.sheet.innerHTML = ''; }
   vvWatch(false); removeEventListener('resize', onResize);
 };
 
 /* ---------- 一つの問題 ---------- */
-const openQ = id => {
+const openQ = (id, opt) => {
   readRec();
-  const q = RQ[id], d = rToday();
+  const q = RQ[id], d = rToday(), set = opt && opt.set;
   R = {
-    q, P: rPrep(q), n: q.criteria ? q.criteria.length : 0, tid: 'r' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), d, first: !rec.seen[id], started: false,
-    ph: 'ans', mode: null, text: '', with: false, base: null, how1: null, sub1: false, len1: null, in1: null, dot1: null, solo: false, text1: '',
+    q, P: rPrep(q), n: q.criteria ? q.criteria.length : 0, tid: 'r' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), d, first: set ? set.first : !rec.seen[id], started: false,
+    ph: q.kind === 'compare' ? 'cpick' : q.kind === 'copy' ? 'xr' : 'ans', mode: null, text: '', with: false, base: null, how1: null, sub1: false, len1: null, in1: null, dot1: null, solo: false, text1: '',
     keep: [], keepP: null, keepN: null, ci: 0, ev: [], evK: [], miss: [], hl: [], s1: [], pt: [], ptSel: null, note: '',
-    mode2: null, text2: '', text2set: false, how2: null, sub2: false, len2: null, in2: null, dot2: null, s2: [], ex: false, par: null, done: false, help: [], sel: null, askOpen: false
+    mode2: null, text2: '', text2set: false, how2: null, sub2: false, len2: null, in2: null, dot2: null, s2: [], ex: false, par: null, done: false, help: [], sel: null, askOpen: false,
+    // 事件20：見つけた候補の番号（C1 の組）・二つめの根拠（C2）・ほかの例の組（C1）
+    evI: [], evK2: [], ev2: [], need2: -1, alt: false,
+    // えらぶ問題（rui_c）
+    pick: null, c1: null, c1ok: null, chk: null, w: null, wsel: null, wsp: null, wmiss: 0, whl: 0, cev: null, cevK: null, emiss: 0, ehl: 0, fit: null, c2: null, c2ok: null, sup: [], supK: [], supDoneK: [], supi: -1, say: false, rekey: null, rekeyK: null,
+    // 写す問題（rui_x）
+    rs: null, re: null, rm: 0, rok: false, xsel: null, xhl: 0, m1: null, rv: null, fixn: null, m2: null, catn: 0, catt: 0, copy1: '', copy2: '', mark: [], cat: null,
+    // 事件22の一続き（rui_f）
+    set: set || null, sid: set ? set.sid : '', fp: set ? set.prac : false, fhint: set ? set.prac : false
   };
   if (!broken) { rSeen(rec, id, d); saveRec(); }
   E.sheet.hidden = true; E.sheet.innerHTML = ''; E.play.hidden = false;
@@ -31139,17 +31325,43 @@ const cueDoc = () => {
   E.docB.classList.toggle('tanteiRdMoreL', left > 2);
   E.docB.classList.toggle('tanteiRdMoreR', left < max - 2);
 };
+// 本文をえらぶ段階（根拠・範囲）。ヒントで光らせる候補と、ヒントの段
+const DOCSEL = ['find', 'cev', 'crev', 'csupe', 'xr'];
+// 書く問題の手がかり ci の候補。C1：一つめの組に合う候補だけ。C2：二つめは、一つめとちがう候補だけ（えらばない候補は null）
+const findCands = ci => {
+  const q = R.q, all = R.P.ev[ci];
+  if (q.allowedPairs && ci > 0 && R.evI[0] != null) return all.map((sp, k) => q.allowedPairs.some(p => p[0] === R.evI[0] && p[ci] === k) ? sp : null);
+  if (R.need2 === ci) return all.map((sp, k) => k === R.evI[ci] ? null : sp);
+  return all;
+};
+const candSpans = () => {
+  const P = R.P, ph = R.ph;
+  if (ph === 'find') return findCands(R.ci);
+  if (ph === 'cev') return rOpt(R.q, R.chk).ev.map(P.span);
+  if (ph === 'crev') return rOpt(R.q, R.q.key).ev.map(P.span);
+  if (ph === 'csupe') return [P.span(rOpt(R.q, R.q.key).ev[R.supi])];
+  if (ph === 'xr') return [P.span(R.q.target)];
+  return [];
+};
+const hlNow = () => R.ph === 'find' ? (R.hl[R.ci] || 0) : R.ph === 'xr' ? R.xhl : R.ehl;
 const paintDoc = () => {
   const P = R.P, cls = new Array(P.ch.length).fill('');
-  R.evK.forEach(sp => { if (sp) for (let i = sp[0]; i <= sp[1]; i++) cls[i] += ' tanteiRdGot'; });
-  if (R.ph === 'find') {
-    const ci = R.ci, hl = R.hl[ci] || 0, cand = P.ev[ci].filter(Boolean);
+  const got = sp => { if (sp) for (let i = sp[0]; i <= sp[1]; i++) cls[i] += ' tanteiRdGot'; };
+  R.evK.forEach(got); R.evK2.forEach(got); R.supK.forEach(got);
+  if (R.cevK && R.ph !== 'cev') got(R.cevK);
+  if (R.xsel && R.ph !== 'xr') { if (R.rok) got(R.xsel); else for (let i = R.xsel[0]; i <= R.xsel[1]; i++) cls[i] += ' tanteiRdSel'; }
+  if (DOCSEL.includes(R.ph)) {
+    const hl = hlNow(), cand = candSpans().filter(Boolean);
     if (hl >= 1) for (const sp of cand) { const S = P.sents[rSentOf(P, sp[0])]; for (let i = S[0]; i <= S[1]; i++) if (!cls[i].includes('tanteiRdHl')) cls[i] += ' tanteiRdHl'; }
     if (hl >= 2) for (const sp of cand) for (let i = sp[0]; i <= sp[1]; i++) cls[i] += ' tanteiRdRev';
     if (R.sel) for (let i = R.sel.s; i <= R.sel.e; i++) cls[i] += ' tanteiRdSel' + (i === R.sel.s ? ' tanteiRdS' : '') + (i === R.sel.e && !R.sel.pend ? ' tanteiRdE' : '') + (R.sel.pend && i === R.sel.s ? ' tanteiRdP' : '');
   }
   E.spans.forEach((sp, i) => { sp.className = 'tanteiRdC' + cls[i]; });
 };
+// 本文をえらぶときの下のボタン（はじめ・おわりの▲▼と、決めるボタン）
+const selDock = (act, label) => '<div class="tanteiNg"><small>はじめ</small><span><button type="button" data-rn="s-1" aria-label="はじめを1字前へ">▲</button><button type="button" data-rn="s1" aria-label="はじめを1字後ろへ">▼</button></span></div>' +
+  '<button type="button" class="tanteiRdGo" data-ra="' + act + '" data-rsel="1"' + (R.sel && !R.sel.pend ? '' : ' disabled') + '>' + label + '</button>' +
+  '<div class="tanteiNg"><small>おわり</small><span><button type="button" data-rn="e-1" aria-label="おわりを1字前へ">▲</button><button type="button" data-rn="e1" aria-label="おわりを1字後ろへ">▼</button></span></div>';
 const seeChar = i => {
   const sp = E.spans[i]; if (!sp) return;
   const D = E.doc.getBoundingClientRect(), r = sp.getBoundingClientRect();
@@ -31178,6 +31390,7 @@ const cntHTML = (t, chk) => {
     h += '<ul class="tanteiRdChk" id="tanteiRdChk">' +
       '<li class="' + (mx ? (n && !over ? 'tanteiRdY' : 'tanteiRdN') : (n ? 'tanteiRdY' : 'tanteiRdN')) + '">' + (mx ? maxTxt() : '字数のきまりはない') + '</li>' +
       (endT ? '<li class="' + (eok === true ? 'tanteiRdY' : eok === false ? 'tanteiRdN' : 'tanteiRdQ') + '">' + endT + '</li>' : '') +
+      (R.q.needAllEvidence ? '<li class="tanteiRdQ">例をならべず、共通する工夫で書く（自分でたしかめよう）</li>' : '') +
       '<li class="' + (dot ? 'tanteiRdY' : 'tanteiRdN') + '">おわりに「。」</li></ul>';
   }
   return h;
@@ -31191,6 +31404,8 @@ const putInput = val => { const ta = rd$('tanteiRdIn'); if (ta) ta.value = val; 
 /* ---------- 画面の中身（いまの段階で） ---------- */
 const paint = () => {
   if (!R) return;
+  if (R.q.kind === 'compare') { paintC(); return; }
+  if (R.q.kind === 'copy') { paintX(); return; }
   const ph = R.ph, q = R.q;
   E.play.className = 'tanteiRdPlay tanteiRdPh-' + ph + (E.play.classList.contains('tanteiRdTyping') ? ' tanteiRdTyping' : '');
   E.play.hidden = ph === 'cmp'; E.sheet.hidden = ph !== 'cmp';
@@ -31203,7 +31418,7 @@ const paint = () => {
   let card = '', work = '', dock = '';
   if (ph === 'ans') {
     setTitle('自分で答える');
-    card = askP + warn;
+    card = fBar() + askP + fHintLine() + warn;
     if (!R.mode) {
       work = '<p class="tanteiRdLead">答え方をえらぼう</p><div class="tanteiRdRow"><button type="button" class="tanteiRdBig" data-ra="input">アプリに書く</button><button type="button" class="tanteiRdBig" data-ra="paper">紙に書く</button></div>';
     } else if (R.mode === 'input') {
@@ -31211,7 +31426,7 @@ const paint = () => {
     } else {
       work = '<p class="tanteiRdLead">手元の紙に答えを書こう' + (R.q.max ? '（' + maxTxt() + '）' : '') + '。書けたら、下のボタンをおそう。</p><div class="tanteiRdRow"><button type="button" class="tanteiRdGo tanteiRdGoW" data-ra="sub1p">紙に書けた</button></div><button type="button" class="tanteiRdLink" data-ra="input">アプリに書く方にする</button>';
     }
-    dock = '<button type="button" class="tanteiRdSub" data-ra="with">一緒に考える</button>';
+    dock = R.set ? '' : '<button type="button" class="tanteiRdSub" data-ra="with">一緒に考える</button>';
   } else if (ph === 'with') {
     setTitle('一緒に考える');
     card = '<p class="tanteiRdStep">一緒に考えよう。どこから始める？</p>' + (R.askOpen ? askP : '') + warn;
@@ -31232,15 +31447,14 @@ const paint = () => {
   } else if (ph === 'find') {
     const c = q.criteria[R.ci];
     setTitle('手がかり' + (R.ci + 1) + '／' + R.n);
-    card = askBtn + dots + '<p class="tanteiRdStep">' + resc(c.prompt) + '</p><p class="tanteiRdSmall" id="tanteiRdSay">' + resc(findSay()) + '</p>' + note + (R.askOpen ? askP : '') + warn +
+    card = askBtn + dots + '<p class="tanteiRdStep">' + resc(c.prompt) + '</p>' + (R.need2 === R.ci ? '<p class="tanteiRdNote">もう一つの例でも、同じことをさがそう。</p>' : '') + '<p class="tanteiRdSmall" id="tanteiRdSay">' + resc(findSay()) + '</p>' + note + (R.askOpen ? askP : '') + warn +
       '<button type="button" class="tanteiRdHintB" data-rg="hint"' + ((R.hl[R.ci] || 0) >= 2 ? ' disabled' : '') + '>ヒント</button>';
-    dock = '<div class="tanteiNg"><small>はじめ</small><span><button type="button" data-rn="s-1" aria-label="はじめを1字前へ">▲</button><button type="button" data-rn="s1" aria-label="はじめを1字後ろへ">▼</button></span></div>' +
-      '<button type="button" class="tanteiRdGo" data-ra="ev"' + (R.sel && !R.sel.pend ? '' : ' disabled') + '>これが根拠</button>' +
-      '<div class="tanteiNg"><small>おわり</small><span><button type="button" data-rn="e-1" aria-label="おわりを1字前へ">▲</button><button type="button" data-rn="e1" aria-label="おわりを1字後ろへ">▼</button></span></div>';
+    dock = selDock('ev', 'これが根拠');
   } else if (ph === 'link') {
     const c = q.criteria[R.ci], sp = R.evK[R.ci];
     setTitle('手がかり' + (R.ci + 1) + '／' + R.n);
-    card = askBtn + dots + '<p class="tanteiRdStep">見つけた！「' + resc(R.P.ch.slice(sp[0], sp[1] + 1).join('')) + '」</p>' +
+    const sp2 = R.evK2[R.ci];
+    card = askBtn + dots + '<p class="tanteiRdStep">見つけた！「' + resc(R.P.ch.slice(sp[0], sp[1] + 1).join('')) + '」' + (sp2 ? '「' + resc(R.P.ch.slice(sp2[0], sp2[1] + 1).join('')) + '」' : '') + '</p>' +
       (R.base ? '<p class="tanteiRdSmall">「' + resc(c.prompt) + '」のこと。' + baseName() + 'に、書いてある？</p>' : '<p class="tanteiRdSmall">このことを、自分の言葉で、口で言ってみよう。</p>') + (R.askOpen ? askP : '') + warn;
     work = R.base ? '<div class="tanteiRdRow tanteiRdRow3"><button type="button" class="tanteiRdBig" data-rs="yes">書いてある</button><button type="button" class="tanteiRdBig" data-rs="not">まだ</button><button type="button" class="tanteiRdBig" data-rs="unsure">迷う</button></div>'
       : '<div class="tanteiRdRow"><button type="button" class="tanteiRdGo tanteiRdGoW" data-rs="said">言えた・つぎへ</button></div>';
@@ -31251,7 +31465,7 @@ const paint = () => {
     dock = '<button type="button" class="tanteiRdSub" data-ra="ptback">もどる</button><button type="button" class="tanteiRdGo" data-ra="ptok"' + (R.ptSel && !R.ptSel.pend ? '' : ' disabled') + '>ここに書いた</button>';
   } else if (ph === 'rew') {
     setTitle('書き直す');
-    card = askP + '<p class="tanteiRdStep">自分の一文に直そう。</p>' + note + warn + (R.q.hint ? '<button type="button" class="tanteiRdHintB" data-rg="rhint">ヒント</button>' : '');
+    card = askP + '<p class="tanteiRdStep">自分の一文に直そう。</p>' + (R.q.needAllEvidence ? '<p class="tanteiRdCat">ねこ先生：二つに共通する工夫を、ひとことで言うと？</p>' : '') + note + warn + (R.q.hint ? '<button type="button" class="tanteiRdHintB" data-rg="rhint">ヒント</button>' : '');
     const ref = R.base ? '<div class="tanteiRdRef"><small>' + baseName() + (R.base.kind === 'paper' ? '' : '（線は使いたい所）') + '</small>' + (R.base.kind === 'paper' ? '<p class="tanteiRdMine">紙に書いた答え</p>' : mineHTML(R.base.text, '')) + '</div>' : '';
     if (!R.mode2) {
       work = ref + '<p class="tanteiRdLead">書き直し方をえらぼう</p><div class="tanteiRdRow' + (R.with ? ' tanteiRdRow3' : '') + '"><button type="button" class="tanteiRdBig" data-ra="input2">アプリに書く</button><button type="button" class="tanteiRdBig" data-ra="paper2">紙に書く</button>' + (R.with ? '<button type="button" class="tanteiRdBig" data-ra="oral2">口で言う</button>' : '') + '</div>';
@@ -31272,7 +31486,8 @@ const paint = () => {
   paintDoc();
   after(20, () => layoutDoc(true));
 };
-const findSay = () => !R.sel ? '本文から、そう言える所をえらぼう。はじめの字をタップ。' : R.sel.pend ? 'つぎに、おわりの字をタップ。' : 'よければ「これが根拠」。▲▼で一字ずつ直せる。';
+const findSay = () => R.ph === 'xr' ? (!R.sel ? '答えになる所の、はじめの字をタップ。' : R.sel.pend ? 'つぎに、おわりの字をタップ。' : 'よければ「これでえらぶ」。▲▼で一字ずつ直せる。')
+  : !R.sel ? (R.ph === 'find' ? '本文から、そう言える所をえらぼう。' : '') + 'はじめの字をタップ。' : R.sel.pend ? 'つぎに、おわりの字をタップ。' : 'よければ「' + (R.ph === 'find' ? 'これが根拠' : 'ここをくらべる') + '」。▲▼で一字ずつ直せる。';
 
 /* ---------- 見くらべる ---------- */
 const S_TXT = { yes: '書いた', not: 'まだ', unsure: '迷う' };
@@ -31290,27 +31505,29 @@ const paintCmp = () => {
       q.criteria.map((c, i) => {
         const sp = R.evK[i];
         return '<div class="tanteiRdCr"><b>' + NUMS[i] + resc(c.label) + '</b>' +
-          '<p class="tanteiRdCrL"><span>本文</span>' + (sp ? '「' + resc(R.P.ch.slice(sp[0], sp[1] + 1).join('')) + '」<em>' + EV_TXT[R.ev[i]] + '</em>' : '—') + '</p>' +
+          '<p class="tanteiRdCrL"><span>本文</span>' + (sp ? '「' + resc(R.P.ch.slice(sp[0], sp[1] + 1).join('')) + '」' + (R.evK2[i] ? '「' + resc(R.P.ch.slice(R.evK2[i][0], R.evK2[i][1] + 1).join('')) + '」' : '') + '<em>' + EV_TXT[R.ev[i]] + '</em>' : '—') + '</p>' +
           (R.base ? '<p class="tanteiRdCrL"><span>' + baseName() + '</span>' + (R.s1[i] ? S_TXT[R.s1[i]] + (R.pt[i] ? '（さした）' : '') : '—') + '</p>' : '') +
           '<div class="tanteiRdCrL tanteiRdCrB"><span>書き直し</span><span class="tanteiRdSeg" role="group" aria-label="' + resc(c.label) + 'を書き直しに書いたか">' +
             ['yes', 'not', 'unsure'].map(v => '<button type="button" data-r2="' + i + ':' + v + '" aria-pressed="' + (R.s2[i] === v ? 'true' : 'false') + '">' + S_TXT[v] + '</button>').join('') + '</span></div></div>';
       }).join('') + '</div>' +
     '<div class="tanteiPaper"><button type="button" class="tanteiWide tanteiRdExB" data-rc="ex" aria-expanded="' + (R.ex ? 'true' : 'false') + '">一つの書き方を見る</button>' +
       '<div class="tanteiRdEx" id="tanteiRdEx"' + (R.ex ? '' : ' hidden') + '><p class="tanteiRdSmall">言い方はちがっていい。同じことが書けているか、見くらべよう。</p>' +
-        '<p class="tanteiRdExT">「' + resc(q.example) + '」<small>（' + rLen(q.example) + '字）</small></p>' +
-        (q.otherExample ? '<p class="tanteiRdExT">「' + resc(q.otherExample) + '」<small>（' + rLen(q.otherExample) + '字）</small></p>' : '') + '</div></div>' +
+        (q.otherExample ? [[q.example, R.alt ? 'もう一つの例を使った書き方' : ''], [q.otherExample, R.alt ? '' : 'もう一つの例を使った書き方']].sort((a, b) => (a[1] ? 1 : 0) - (b[1] ? 1 : 0)) : [[q.example, '']]).map(([x, l]) =>
+          '<p class="tanteiRdExT">' + (l ? '<small>' + l + '</small><br>' : '') + '「' + resc(x) + '」<small>（' + rLen(x) + '字）</small></p>').join('') + '</div></div>' +
     '<div class="tanteiPaper"><p class="tanteiRuleK">おうちの人と見る</p><p class="tanteiRdSmall">' + (R.how2 === 'paper' ? 'ここは、おうちの人が紙を見てえらびます。あとでもいいよ（事件のページからえらべる）。' : R.how2 === 'oral' ? 'ここは、おうちの人がえらびます。言った答えを、いま聞いてもらおう。' : 'ここは、おうちの人がえらびます。書いた文はとじると消えるので、見てもらうなら、いまだよ。') + '</p>' +
       '<div class="tanteiRdSeg tanteiRdPar" role="group" aria-label="おうちの人の確認">' + [['ok', '意味が伝わる'], ['more', 'もう一歩'], ['hold', '保留']].map(([v, t]) => '<button type="button" data-rpar="' + v + '" aria-pressed="' + (R.par === v ? 'true' : 'false') + '">' + t + '</button>').join('') + '</div></div>' +
-    '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>' +
-    '<button type="button" class="tanteiWide tanteiMain" data-rc="end">ここでおしまい</button>' +
-    '<button type="button" class="tanteiWide" data-rc="other">別の一問</button>';
+    '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>' + endBtns();
 };
+// 終わりのボタン：「ここでおしまい」と「別の一問」を同じ画面に。事件22の見直しのときは「見直しにもどる」
+const endBtns = () => R && R.set ? '<button type="button" class="tanteiWide tanteiMain" data-ra="fback">見直しにもどる</button>' :
+  '<button type="button" class="tanteiWide tanteiMain" data-rc="end">ここでおしまい</button><button type="button" class="tanteiWide" data-rc="other">別の一問</button>';
 
 /* ---------- あとから、おうちの人が紙の答えを確認する（事件のページから） ---------- */
 const parLater = id => {
   const t = rec.tries.filter(x => x.q === id && x.done).pop();
   if (!t || !rWait(t)) return;
   const set = v => { t.par = v; if (!saveRec()) paintWarn(); openCase(caseNo); };
+  if (RQ[id].kind === 'copy') { showPop('hint', 'おうちの人の確認', '本文の答え「' + RQ[id].target + '」と、紙の写しを一字ずつくらべて、えらんでください。', [['ぴったり同じ', () => set('ok')], ['ちがう所がある', () => set('more')], ['保留', () => set('hold')], ['あとで', null, true]]); return; }
   showPop('hint', 'おうちの人の確認', '紙に書き直した答えを見て、えらんでください。', [['意味が伝わる', () => set('ok')], ['もう一歩', () => set('more')], ['保留', () => set('hold')], ['あとで', null, true]]);
 };
 
@@ -31344,15 +31561,17 @@ const sub1 = force => {
   if (is.length && !force) { showPop('hint', 'このまま出す？', is.join('') + '（たしかめだけ。直さなくても出せるよ）', [['直す', () => { const ta = rd$('tanteiRdIn'); if (ta) ta.focus(); }], ['このまま出す', () => sub1(true), true]]); return; }
   const ta = rd$('tanteiRdIn'); if (ta) ta.blur();
   R.text1 = t; R.how1 = 'input'; R.sub1 = true; R.len1 = rLen(t); R.in1 = R.q.max ? R.len1 <= R.q.max : null; R.dot1 = rDot(t);
-  R.solo = R.first && !R.help.length;
+  R.solo = R.first && !R.help.length && !R.fp;
   R.base = { kind: 'own', text: t };
   start(); commit(); rsfx('ok');
+  if (R.set && !R.set.review) { fNext(); return; }
   R.ph = 'keep'; paint();
 };
 const sub1p = () => {
-  R.how1 = 'paper'; R.sub1 = true; R.solo = R.first && !R.help.length;
+  R.how1 = 'paper'; R.sub1 = true; R.solo = R.first && !R.help.length && !R.fp;
   R.base = { kind: 'paper', text: '' };
   start(); commit(); rsfx('ok');
+  if (R.set && !R.set.review) { fNext(); return; }
   R.ph = 'keep'; paint();
 };
 const withStart = () => {
@@ -31368,26 +31587,52 @@ const nextCrit = () => {
   else R.ph = 'find';
   commit(); paint();
 };
+const EVMSG = {
+  long: ['おしい', '根拠は、えらんだ中にあるよ。もう少し短く、一つの文の中でしぼろう。'],
+  near: ['おしい', '近い！はじめか、おわりを見直そう。'],
+  wide: ['もう一度', '一つの文の中で、えらぼう。'],
+  before: ['もう一度', 'そこより、あと（左の行）を読もう。'],
+  after: ['もう一度', 'そこより、前（右の行）を読もう。'],
+  mid: ['もう一度', '近いよ。そのまわりを読もう。']
+};
+const evType = lv => lv >= 2 ? 'rev' : lv === 1 ? 'hint' : 'found';
 const judgeEv = () => {
   if (!R.sel || R.sel.pend) return;
-  const ci = R.ci, j = rJudge(R.P, R.P.ev[ci], R.sel.s, R.sel.e);
+  const ci = R.ci, q = R.q, all = R.P.ev[ci], lv = R.hl[ci] || 0;
+  // C2：二つめは、一つめとちがう例で
+  if (R.need2 === ci && rJudge(R.P, [all[R.evI[ci]]], R.sel.s, R.sel.e).ok) {
+    rsfx('ng'); showPop('hint', 'そこは見つけたね', 'もう一つの例で、同じことをさがそう。', [['さがす', () => paint(), true]]); R.sel = null; paintDoc(); return;
+  }
+  const cands = R.need2 === ci ? all.map((sp, k) => k === R.evI[ci] ? null : sp) : all;
+  const j = rJudge(R.P, cands, R.sel.s, R.sel.e);
   if (j.ok) {
-    R.ev[ci] = (R.hl[ci] || 0) >= 2 ? 'rev' : (R.hl[ci] || 0) === 1 ? 'hint' : 'found';
+    // rJudge の k は、null をのぞいた候補の中の番号。元の候補の番号にもどす
+    const k = cands.map((sp, k2) => sp ? k2 : -1).filter(k2 => k2 >= 0)[j.k];
+    // C1：動かし方と線は、同じ組で（ちがう組なら、因果を見直す）
+    if (q.allowedPairs && ci > 0 && R.evI[0] != null && !q.allowedPairs.some(p => p[0] === R.evI[0] && p[ci] === k)) {
+      R.miss[ci] = (R.miss[ci] || 0) + 1; rsfx('ng');
+      const sp0 = R.evK[0], w0 = sp0 ? R.P.ch.slice(sp0[0], sp0[1] + 1).join('') : '';
+      showPop('hint', 'その線は、どんな動かし方のとき？', '見つけた「' + w0 + '」のときに、どんな線になるかな。動かし方を、えらび直してもいいよ。',
+        [['線をさがす', () => paint(), true], ['①をえらび直す', () => { R.ci = 0; R.ev[0] = undefined; R.evK[0] = undefined; R.evI = []; R.s1[0] = undefined; R.pt[0] = undefined; R.sel = null; R.ph = 'find'; commit(); paint(); }]]);
+      R.sel = null; paintDoc();
+      return;
+    }
+    if (R.need2 === ci) {
+      R.ev2[ci] = evType(lv); R.evK2[ci] = [R.sel.s, R.sel.e]; R.need2 = -1; R.sel = null; R.note = '';
+      rsfx('ok'); commit(); R.ph = 'link'; paint(); return;
+    }
+    R.ev[ci] = evType(lv); R.evI[ci] = k;
     R.evK[ci] = [R.sel.s, R.sel.e]; R.sel = null; R.note = '';
+    if (q.allowedPairs && ci === q.criteria.length - 1) R.alt = R.evI[0] !== 0;
     rsfx('ok'); commit();
+    // C2：手がかりごとに、二つの例の両方を読む
+    if (q.needAllEvidence) { R.need2 = ci; R.hl[ci] = 0; showPop('hint', '見つけた！', 'もう一つの例でも、同じことをさがそう。', [['さがす', () => paint(), true]]); paint(); return; }
     R.ph = 'link'; paint();
     return;
   }
   R.miss[ci] = (R.miss[ci] || 0) + 1;
   rsfx('ng');
-  const M = {
-    long: ['おしい', '根拠は、えらんだ中にあるよ。もう少し短く、一つの文の中でしぼろう。'],
-    near: ['おしい', '近い！はじめか、おわりを見直そう。'],
-    wide: ['もう一度', '一つの文の中で、えらぼう。'],
-    before: ['もう一度', 'そこより、あと（左の行）を読もう。'],
-    after: ['もう一度', 'そこより、前（右の行）を読もう。'],
-    mid: ['もう一度', '近いよ。そのまわりを読もう。']
-  }[j.code];
+  const M = EVMSG[j.code];
   let msg = M[1];
   if (R.miss[ci] >= 3 && (R.hl[ci] || 0) < 2) { R.hl[ci] = 2; R.help.push('auto:' + ci); msg += '点線の所を見てみよう。そこから、えらび直そう。'; commit(); }
   if (j.code !== 'near' && j.code !== 'long') R.sel = null;
@@ -31401,11 +31646,11 @@ const useHint = () => {
   commit(); rsfx('hint');
   showPop('hint', 'ヒント', lv === 1 ? 'うすく光った文の中にあるよ。' : '点線の所を見てみよう。そこを、はじめとおわりでえらぼう。', [['さがす', () => paint(), true]]);
   paintDoc();
-  const P = R.P, sp = P.ev[ci].filter(Boolean)[0];
+  const sp = candSpans().filter(Boolean)[0];
   if (sp) seeChar(sp[0]);
 };
 const tapCh = i => {
-  if (!R || R.ph !== 'find' || pop) return;
+  if (!R || !DOCSEL.includes(R.ph) || pop) return;
   rsfx('tick');
   if (!R.sel || !R.sel.pend) R.sel = { s: i, e: i, pend: true };
   else R.sel = { s: Math.min(R.sel.s, i), e: Math.max(R.sel.s, i), pend: false };
@@ -31413,10 +31658,10 @@ const tapCh = i => {
 };
 const paintFindBits = () => {
   const say = rd$('tanteiRdSay'); if (say) say.textContent = findSay();
-  const go = E.dock.querySelector('[data-ra="ev"]'); if (go) go.disabled = !(R.sel && !R.sel.pend);
+  const go = E.dock.querySelector('[data-rsel]'); if (go) go.disabled = !(R.sel && !R.sel.pend);
 };
 const nudge = code => {
-  if (!R || R.ph !== 'find' || !R.sel || pop) return;
+  if (!R || !DOCSEL.includes(R.ph) || !R.sel || pop) return;
   const n = R.P.ch.length - 1, d = code.endsWith('-1') ? -1 : 1;
   let { s, e } = R.sel;
   if (code[0] === 's') s = Math.max(0, Math.min(n, s + d)); else e = Math.max(0, Math.min(n, e + d));
@@ -31476,27 +31721,42 @@ const onClick = e => {
   const ch = t.closest('[data-i]');
   if (ch && E.txt.contains(ch)) { tapCh(+ch.dataset.i); return; }
   const b = t.closest('button');
-  if (!b || b.disabled) { const a = t.closest('[data-a]'); if (a) tapMine(+a.dataset.a); return; }
+  if (!b || b.disabled) {
+    const a = t.closest('[data-a]'), w = t.closest('[data-rw]'), x = t.closest('[data-rx]');
+    if (a) tapMine(+a.dataset.a); else if (w) cWordTap(+w.dataset.rw); else if (x) xTap(+x.dataset.rx);
+    return;
+  }
   if (H.ac) try { H.ac(); } catch (x) {}
   const d = b.dataset;
   if (d.a != null) { tapMine(+d.a); return; }
   if (d.rq != null) { rsfx('tick'); openQ(d.rq); return; }
+  if (d.rk != null) { cPickTap(d.rk); return; }
+  if (d.rfit != null) { cFit(d.rfit); return; }
+  if (d.rf != null) { fDot(+d.rf); return; }
+  if (d.rfr != null) { rsfx('tick'); fReview(+d.rfr); return; }
+  if (d.rset != null) { rsfx('tick'); fStart(); return; }
+  if (d.rpt != null || d.rpp != null) { rsfx('tick'); pAct(d); return; }
   if (d.rpw != null) { rsfx('tick'); parLater(d.rpw); return; }
   if (d.rgo === 'menu') { rsfx('tick'); toMenu(); return; }
   if (d.rn != null) { nudge(d.rn); return; }
   if (d.rs != null) { setSelf(d.rs); return; }
   if (d.r2 != null) { const [i, v] = d.r2.split(':'); R.s2[+i] = v; rsfx('tick'); commit(); const y = E.sheet.scrollTop; paintCmp(); E.sheet.scrollTop = y; return; }
-  if (d.rpar != null) { R.par = d.rpar; rsfx('tick'); commit(); const y = E.sheet.scrollTop; paintCmp(); E.sheet.scrollTop = y; return; }
+  if (d.rpar != null) { R.par = d.rpar; rsfx('tick'); commit(); const y = E.sheet.scrollTop; if (R.q.kind === 'copy') paintXres(); else paintCmp(); E.sheet.scrollTop = y; return; }
   if (d.rc === 'ex') { R.ex = !R.ex; rsfx('tick'); commit(); const y = E.sheet.scrollTop; paintCmp(); E.sheet.scrollTop = y; return; }
   if (d.rc === 'end') { rsfx('tick'); toMenu(); return; }
   if (d.rc === 'other') { rsfx('tick'); const no = caseNo; leaveQ(); openCase(no); return; }
   if (d.rg === 'ask') { R.askOpen = !R.askOpen; rsfx('tick'); paint(); return; }
   if (d.rg === 'hint') { useHint(); return; }
+  if (d.rg === 'whint' || d.rg === 'ehint') { cHint(d.rg[0]); return; }
+  if (d.rg === 'xhint') { xHint(); return; }
   if (d.rg === 'rhint') { if (!R.help.includes('rhint')) { R.help.push('rhint'); commit(); } rsfx('hint'); showPop('hint', 'ヒント', R.q.hint, [['書く', null, true]]); return; }
   if (d.rg === 'seedoc') { const ta = rd$('tanteiRdIn'); if (ta) ta.blur(); E.play.classList.remove('tanteiRdTyping'); after(20, () => layoutDoc(true)); return; }
   const a = d.ra;
   if (!a) return;
   rsfx('tick');
+  if (fAct(a)) return;
+  if (R && R.q.kind === 'compare') { cAct(a); return; }
+  if (R && R.q.kind === 'copy') { xAct(a); return; }
   if (a === 'input' || a === 'paper') { const ta = rd$('tanteiRdIn'); if (ta) R.text = ta.value; R.mode = a; paint(); if (a === 'input') after(30, () => { const x = rd$('tanteiRdIn'); if (x) x.focus(); }); }
   else if (a === 'sub1') sub1(false);
   else if (a === 'sub1p') sub1p();
@@ -31517,7 +31777,7 @@ const onClick = e => {
 const onInput = e => {
   if (!R || e.target.id !== 'tanteiRdIn') return;
   const v = e.target.value;
-  if (R.ph === 'ans') R.text = v; else if (R.ph === 'rew') R.text2 = v;
+  if (R.ph === 'ans') R.text = v; else if (R.ph === 'rew') R.text2 = v; else if (R.ph === 'xw') R.copy1 = v; else if (R.ph === 'xfix') R.copy2 = v;
   const w = rd$('tanteiRdCntW'); if (w) w.innerHTML = cntHTML(v, R.ph === 'rew');
 };
 // 入力の Enter：変換中（IME）は何もしない。変換が終わったあとの Enter は改行せず、キーボードをとじるだけ（出さない）
@@ -31545,19 +31805,623 @@ const onBlur = e => {
 const click = (b, host) => {
   H = host;
   if (b.dataset.rdj != null) { const h = rd$('tanteiRdSec'), sh = rd$('tanteiSheet'); if (h && sh) sh.scrollTop += h.getBoundingClientRect().top - sh.getBoundingClientRect().top - 4; return; }
+  if (b.dataset.rd === 'p') { openPaper(); return; }
   const no = +b.dataset.rd, C = RCASES.find(c => c.no === no);
   if (!C || !C.ready) return;
   openCase(no);
 };
+/* ---------- 国語読解の画面：えらぶ問題（事件19、事件22の問二） ----------
+   えらぶ → えらんだ説明の気になる言葉をかこむ → 本文でくらべる所を見つける → 合う？ → もう一度えらぶ → 答えとわけ。
+   正しい答えは、えらび直すまで出さない。二つにしぼってから合った答えは、初答に足さない（c1・c1ok は最初のえらび方だけ）。 */
+const LBL = { a: 'ア', b: 'イ', c: 'ウ', d: 'エ' };
+const optLine = id => { const o = rOpt(R.q, id); return o ? LBL[id] + '「' + o.text + '」' : ''; };
+const spTxt = sp => sp ? R.P.ch.slice(sp[0], sp[1] + 1).join('') : '';
+// 選択肢のボタン（えらぶとき）
+const optBtns = (sel, mark) => '<div class="tanteiRdOpts" role="group" aria-label="選択肢">' + R.q.options.map(o =>
+  '<button type="button" class="tanteiRdOpt" data-rk="' + o[0] + '" aria-pressed="' + (sel === o[0] ? 'true' : 'false') + '"' + (mark === o[0] ? ' aria-label="' + LBL[o[0]] + '（最初にえらんだ）' + resc(o[1]) + '"' : '') + '><span class="tanteiRdOptLW"><span class="tanteiRdOptL">' + LBL[o[0]] + '</span>' + (mark === o[0] ? '<small>最初</small>' : '') + '</span><span class="tanteiRdOptT">' + resc(o[1]) + '</span></button>').join('') + '</div>';
+// 選択肢の字（かこむとき）。done：もうたしかめた言葉。dot：ヒントの点線
+const wordHTML = (id, done, dot) => {
+  const o = rOpt(R.q, id), cs = rChars(o.text), on = new Array(cs.length).fill('');
+  for (const sp of done || []) for (let i = sp[0]; i <= sp[1]; i++) on[i] += ' tanteiRdK';
+  if (dot) { const sp = rPartSpan(o.text, dot); if (sp) for (let i = sp[0]; i <= sp[1]; i++) on[i] += ' tanteiRdDotW'; }
+  if (R.wsel) for (let i = R.wsel.s; i <= R.wsel.e; i++) on[i] += ' tanteiRdPt' + (R.wsel.pend && i === R.wsel.s ? ' tanteiRdKp' : '');
+  return '<p class="tanteiRdMine tanteiRdMineT tanteiRdOptW" id="tanteiRdMine"><span class="tanteiRdOptL">' + LBL[id] + '</span>' +
+    cs.map((c, i) => '<span class="tanteiRdA' + on[i] + '" data-rw="' + i + '">' + resc(c) + '</span>').join('') + '</p>';
+};
+const cWordSay = () => !R.wsel ? '本文とくらべたい言葉の、はじめの字をタップ。' : R.wsel.pend ? 'つぎに、おわりの字をタップ。' : 'よければ「この言葉をくらべる」。';
 
+const paintC = () => {
+  const ph = R.ph, q = R.q;
+  E.play.className = 'tanteiRdPlay tanteiRdPh-' + ph;
+  E.play.hidden = ph === 'cres'; E.sheet.hidden = ph !== 'cres';
+  if (ph === 'cres') { paintCres(); return; }
+  const askBtn = '<button type="button" class="tanteiRdAskB" data-rg="ask" aria-expanded="' + (R.askOpen ? 'true' : 'false') + '">問い</button>';
+  const askP = '<p class="tanteiRdAsk">' + resc(q.ask) + '</p>';
+  const warn = '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>';
+  const catHint = (R.with || R.whl >= 1) && q.hint ? '<p class="tanteiRdCat">ねこ先生：' + resc(q.hint) + '</p>' : '';
+  let card = '', work = '', dock = '';
+  if (ph === 'cpick') {
+    setTitle(R.with ? '一緒に考える' : '自分でえらぶ');
+    card = fBar() + askP + (R.set ? fHintLine() : catHint) + warn;
+    work = optBtns(R.pick, null);
+    dock = (R.set || R.with ? '' : '<button type="button" class="tanteiRdSub" data-ra="with">一緒に考える</button>') +
+      '<button type="button" class="tanteiRdGo" data-ra="cgo"' + (R.pick ? '' : ' disabled') + '>これで答える</button>';
+  } else if (ph === 'cword') {
+    setTitle('この説明をたしかめよう');
+    card = askBtn + '<p class="tanteiRdStep">この説明をたしかめよう。</p><p class="tanteiRdSmall" id="tanteiRdSay">' + cWordSay() + '</p>' + (R.askOpen ? askP : '') + catHint + warn;
+    work = wordHTML(R.chk, null, R.whl >= 2 ? rOpt(q, R.chk).part : null) + '<button type="button" class="tanteiRdLink" data-ra="wnone">合わない所はない</button>';
+    dock = '<button type="button" class="tanteiRdSub" data-rg="whint"' + (R.whl >= 2 ? ' disabled' : '') + '>ヒント</button><button type="button" class="tanteiRdGo" data-ra="wok" data-rws="1"' + (R.wsel && !R.wsel.pend ? '' : ' disabled') + '>この言葉をくらべる</button>';
+  } else if (ph === 'cev' || ph === 'crev' || ph === 'csupe') {
+    setTitle(ph === 'crev' ? '理由をさがす' : '本文でくらべる');
+    const w = ph === 'cev' ? (R.w === 'none' ? '' : spWord(R.chk, R.wsp)) : ph === 'csupe' ? q.supportSpans[R.supi] : '';
+    const step = ph === 'crev' ? '答えは合ったよ。理由をもう一度さがそう。' + LBL[q.key] + 'の説明と同じことが書いてある所を、本文から見つけよう。'
+      : w ? '「' + w + '」と、くらべる所を本文から見つけよう。' : '合っている、と言える所を本文から見つけよう。';
+    card = askBtn + '<p class="tanteiRdStep">' + resc(step) + '</p><p class="tanteiRdSmall" id="tanteiRdSay">' + resc(findSay()) + '</p>' + (R.askOpen ? askP : '') + warn +
+      '<div class="tanteiRdBtnRow">' + (ph === 'cev' ? '<button type="button" class="tanteiRdHintB tanteiRdSkipB" data-ra="cskip">まだ見つからない</button>' : '') +
+      '<button type="button" class="tanteiRdHintB" data-rg="ehint"' + (R.ehl >= 2 ? ' disabled' : '') + '>ヒント</button></div>';
+    dock = selDock(ph === 'cev' ? 'cev' : ph === 'crev' ? 'crevok' : 'sev', 'ここをくらべる');
+  } else if (ph === 'cfit') {
+    setTitle('本文でくらべる');
+    card = askBtn + '<p class="tanteiRdStep">この言葉は、ここでの行動と合う？</p>' +
+      '<p class="tanteiRdSmall">' + (R.w === 'none' ? resc(optLine(R.chk)) : '「' + resc(spWord(R.chk, R.wsp)) + '」') + '</p><p class="tanteiRdSmall">本文「' + resc(spTxt(R.cevK)) + '」</p>' + (R.askOpen ? askP : '') + warn;
+    work = '<div class="tanteiRdRow tanteiRdRow3">' + [['fit', '合う'], ['nofit', '合わない'], ['unsure', '迷う']].map(([v, t]) => '<button type="button" class="tanteiRdBig" data-rfit="' + v + '">' + t + '</button>').join('') + '</div>';
+  } else if (ph === 'cfinal') {
+    setTitle('もう一度えらぶ');
+    card = askBtn + '<p class="tanteiRdStep">もう一度、全部の中からえらぼう（同じでもいいよ）。</p>' + (R.askOpen ? askP : '') + warn;
+    work = optBtns(R.pick, R.c1);
+    dock = '<button type="button" class="tanteiRdGo" data-ra="c2go"' + (R.pick ? '' : ' disabled') + '>これで答える</button>';
+  } else if (ph === 'csupw') {
+    setTitle('この説明をたしかめよう');
+    const left = q.supportSpans.length - R.sup.length;
+    card = askBtn + '<p class="tanteiRdStep">この説明をたしかめよう。</p><p class="tanteiRdSmall" id="tanteiRdSay">あと' + KAN[left - 1] + 'つ。' + cWordSay() + '</p>' + (R.askOpen ? askP : '') + catHint + warn;
+    const done = R.supDoneK.map(k => rPartSpan(rOpt(q, q.key).text, q.supportSpans[k]));
+    work = wordHTML(q.key, done, R.whl >= 2 ? q.supportSpans.find((s, k) => !R.supDoneK.includes(k)) : null);
+    dock = '<button type="button" class="tanteiRdSub" data-rg="whint"' + (R.whl >= 2 ? ' disabled' : '') + '>ヒント</button><button type="button" class="tanteiRdGo" data-ra="sok" data-rws="1"' + (R.wsel && !R.wsel.pend ? '' : ' disabled') + '>この言葉をくらべる</button>';
+  }
+  E.card.innerHTML = card; E.work.innerHTML = work; E.dock.innerHTML = dock;
+  E.work.hidden = !work; E.dock.hidden = !dock;
+  paintDoc();
+  after(20, () => layoutDoc(true));
+};
+const spWord = (id, sp) => { if (!sp) return ''; const cs = rChars(rOpt(R.q, id).text); return cs.slice(sp[0], sp[1] + 1).join(''); };
+
+/* 答えとわけ（えらび直したあと） */
+const EVC_TXT = { found: '見つけた', hint: 'ヒントで見つけた', rev: '点線を見て見つけた', skip: 'まだ見つからない' };
+const FIT_TXT = { fit: '合う', nofit: '合わない', unsure: '迷う' };
+const cWeak = () => (R.c2 ? R.c2ok : R.c1ok) && !R.rekey && !R.sup.length && !['found', 'hint', 'rev'].includes(R.cev);
+const paintCres = () => {
+  setTitle('答えとわけ');
+  const q = R.q, key = rOpt(q, q.key);
+  const box = (lab, id) => '<div class="tanteiRdBox"><small>' + lab + '</small><p class="tanteiRdMine">' + (id ? resc(optLine(id)) : 'なし（一緒に考えた）') + '</p></div>';
+  E.sheet.innerHTML =
+    '<div class="tanteiPaper tanteiRdCmpP"><h3 class="tanteiH3">答えとわけ</h3>' +
+      (R.with ? '' : box('最初にえらんだ', R.c1)) + box('えらび直した', R.c2) +
+      '<div class="tanteiRdBox tanteiRdBox2"><small>答え</small><p class="tanteiRdMine">' + resc(optLine(q.key)) + '</p></div>' +
+      '<p class="tanteiRdSmall">' + resc(key.why) + '</p>' +
+      (cWeak() ? '<p class="tanteiRdCat">ねこ先生：答えは合ったよ。理由をもう一度さがそう。</p><button type="button" class="tanteiWide tanteiRdExB" data-ra="crev">本文で理由をさがす</button>' : '') +
+      (R.rekey ? '<p class="tanteiRdSmall">理由：本文「' + resc(spTxt(R.rekeyK)) + '」</p>' : '') + '</div>' +
+    '<div class="tanteiPaper"><p class="tanteiRuleK">たしかめたこと</p>' +
+      '<div class="tanteiRdCr"><b>' + resc(optLine(R.chk)) + '</b>' +
+        '<p class="tanteiRdCrL"><span>言葉</span>' + (R.w === 'none' ? '合わない所はない' : R.wsp ? '「' + resc(spWord(R.chk, R.wsp)) + '」' : '—') + '</p>' +
+        '<p class="tanteiRdCrL"><span>本文</span>' + (R.cevK ? '「' + resc(spTxt(R.cevK)) + '」' : '—') + (R.cev ? '<em>' + EVC_TXT[R.cev] + '</em>' : '') + '</p>' +
+        '<p class="tanteiRdCrL"><span>合う？</span>' + (R.fit ? FIT_TXT[R.fit] : '—') + '</p></div>' +
+      (R.sup.length ? '<div class="tanteiRdCr"><b>' + resc(optLine(q.key)) + '</b>' + R.supK.map((sp, i) => '<p class="tanteiRdCrL"><span>本文</span>「' + resc(spTxt(sp)) + '」<em>' + EVC_TXT[R.sup[i]] + '</em></p>').join('') + '</div>' : '') +
+    '</div>' +
+    '<div class="tanteiPaper"><p class="tanteiRuleK">選択肢ごとのわけ</p>' +
+      q.options.map(o => '<div class="tanteiRdCr"><b>' + LBL[o[0]] + (o[0] === q.key ? '（答え）' : '') + '</b><p class="tanteiRdCrL">' + resc(o[1]) + '</p><p class="tanteiRdCrL tanteiRdWhy">' + resc(o[4]) + '</p></div>').join('') + '</div>' +
+    '<div class="tanteiPaper"><p class="tanteiRdSmall">答えとわけを、口で言ってみよう。</p><div class="tanteiRdSeg tanteiRdPar"><button type="button" data-ra="say" aria-pressed="' + (R.say ? 'true' : 'false') + '">言えた</button></div></div>' +
+    '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>' + endBtns();
+};
+
+/* 操作 */
+const cPickTap = id => {
+  if (!R || pop || (R.ph !== 'cpick' && R.ph !== 'cfinal')) return;
+  R.pick = id; rsfx('tick'); paint();
+};
+const cWordTap = i => {
+  if (!R || pop || (R.ph !== 'cword' && R.ph !== 'csupw')) return;
+  rsfx('tick');
+  if (!R.wsel || !R.wsel.pend) R.wsel = { s: i, e: i, pend: true };
+  else R.wsel = { s: Math.min(R.wsel.s, i), e: Math.max(R.wsel.s, i), pend: false };
+  const y = E.work.scrollTop; paint(); E.work.scrollTop = y;
+};
+const WMSG = {
+  near: ['ng', 'おしい', '近いよ。かこむ所を、少し広げたり、ずらしたりしよう。'],
+  wide: ['ng', 'もう少しせまく', '気になる言葉だけを、かこもう。'],
+  other: ['hint', 'そこまでは合っているよ', '続きはどう？ほかの言葉も、本文とくらべよう。']
+};
+const wMiss = (code, extra) => {
+  R.wmiss++; rsfx(code === 'other' ? 'hint' : 'ng');
+  const M = code === 'none' ? ['ng', 'もう一度', '言葉を一つずつ、本文とくらべよう。'] : WMSG[code];
+  let msg = M[2];
+  if (R.wmiss >= 3 && R.whl < 2) { R.whl = 2; R.help.push('wauto'); msg += '点線の言葉を見てみよう。'; }
+  if (code !== 'near') R.wsel = null;
+  commit();
+  showPop(M[0], M[1], msg + (extra || ''), [['もう一度', () => paint(), true]]);
+  paint();
+};
+const cJudgeWord = () => {
+  if (!R.wsel || R.wsel.pend) return;
+  const o = rOpt(R.q, R.chk), j = rJudgeWord(o.text, o.part, R.wsel.s, R.wsel.e);
+  if (j.ok) { R.w = R.whl ? 'hint' : 'ok'; R.wsp = [R.wsel.s, R.wsel.e]; R.wsel = null; R.sel = null; R.ehl = 0; R.emiss = 0; rsfx('ok'); commit(); R.ph = 'cev'; paint(); return; }
+  wMiss(j.code);
+};
+const cNone = () => {
+  if (R.chk === R.q.key) { R.w = 'none'; R.wsel = null; R.sel = null; R.ehl = 0; R.emiss = 0; rsfx('ok'); commit(); R.ph = 'cev'; paint(); return; }
+  wMiss('none');
+};
+// 本文の根拠（たしかめる選択肢の根拠・答えの理由・答えの二つの言葉）
+const cJudgeEv = () => {
+  if (!R.sel || R.sel.pend) return;
+  const ph = R.ph, cands = candSpans(), j = rJudge(R.P, cands, R.sel.s, R.sel.e), sp = [R.sel.s, R.sel.e], ty = R.ehl >= 2 ? 'rev' : R.ehl === 1 ? 'hint' : 'found';
+  if (j.ok) {
+    R.sel = null; rsfx('ok');
+    if (ph === 'cev') { R.cev = ty; R.cevK = sp; commit(); R.ph = 'cfit'; paint(); return; }
+    if (ph === 'crev') { R.rekey = ty; R.rekeyK = sp; R.help.push('rekey'); commit(); R.ph = 'cres'; paint(); E.sheet.scrollTop = 0; return; }
+    R.sup.push(ty); R.supK.push(sp); R.supDoneK.push(R.supi); commit();
+    if (R.supDoneK.length >= R.q.supportSpans.length) { R.ph = 'cres'; paint(); E.sheet.scrollTop = 0; return; }
+    R.whl = 0; R.wsel = null; R.ph = 'csupw'; paint(); return;
+  }
+  R.emiss++; rsfx('ng');
+  const M = EVMSG[j.code];
+  let msg = M[1];
+  if (R.emiss >= 3 && R.ehl < 2) { R.ehl = 2; R.help.push('eauto'); msg += '点線の所を見てみよう。そこから、えらび直そう。'; }
+  if (j.code !== 'near' && j.code !== 'long') R.sel = null;
+  commit();
+  showPop('ng', M[0], msg, [['もう一度', () => paint(), true]]);
+  paintDoc();
+};
+// 答えの二つの言葉：どちらの順でもいい
+const cJudgeSup = () => {
+  if (!R.wsel || R.wsel.pend) return;
+  const q = R.q, o = rOpt(q, q.key), left = q.supportSpans.map((s, k) => k).filter(k => !R.supDoneK.includes(k));
+  const hit = left.find(k => rJudgeWord(o.text, q.supportSpans[k], R.wsel.s, R.wsel.e).ok);
+  if (hit != null) { R.supi = hit; R.wsel = null; R.sel = null; R.ehl = 0; R.emiss = 0; rsfx('ok'); R.ph = 'csupe'; paint(); return; }
+  const codes = left.map(k => rJudgeWord(o.text, q.supportSpans[k], R.wsel.s, R.wsel.e).code);
+  wMiss(codes.includes('near') ? 'near' : codes.includes('wide') ? 'wide' : 'other');
+};
+const cFit = v => {
+  if (!R || R.ph !== 'cfit') return;
+  R.fit = v; rsfx('tick'); commit();
+  R.pick = null; R.ph = 'cfinal'; paint();
+};
+const cHint = k => {
+  if (k === 'w') {
+    if (R.whl >= 2) return;
+    R.whl++; R.help.push(R.whl === 1 ? 'whint' : 'wshow'); commit(); rsfx('hint');
+    showPop('hint', 'ヒント', R.whl === 1 ? (R.q.hint || 'えらんだ説明を、言葉ごとに区切って読もう。') : '点線の言葉を、本文とくらべよう。', [['かこむ', () => paint(), true]]);
+    paint(); return;
+  }
+  if (R.ehl >= 2) return;
+  R.ehl++; R.help.push(R.ehl === 1 ? 'esent' : 'eshow'); commit(); rsfx('hint');
+  showPop('hint', 'ヒント', R.ehl === 1 ? 'うすく光った文の中にあるよ。' : '点線の所を見てみよう。そこを、はじめとおわりでえらぼう。', [['さがす', () => paint(), true]]);
+  paintDoc();
+  const sp = candSpans().filter(Boolean)[0];
+  if (sp) seeChar(sp[0]);
+};
+const cAct = a => {
+  const q = R.q;
+  if (a === 'with') { R.with = true; R.help.push('with'); start(); commit(); paint(); return; }
+  if (a === 'cgo') {
+    if (!R.pick) return;
+    R.c1 = R.pick; R.c1ok = R.pick === q.key; R.how1 = 'pick'; R.sub1 = true; R.solo = R.first && !R.help.length && !R.fp;
+    R.chk = rCheckId(q, R.c1); R.pick = null;
+    start(); commit(); rsfx('ok');
+    if (R.set && !R.set.review) { fNext(); return; }
+    R.wsel = null; R.ph = 'cword'; paint(); return;
+  }
+  if (a === 'wok') { cJudgeWord(); return; }
+  if (a === 'wnone') { cNone(); return; }
+  if (a === 'cev' || a === 'crevok' || a === 'sev') { cJudgeEv(); return; }
+  if (a === 'cskip') { R.cev = 'skip'; R.sel = null; commit(); R.pick = null; R.ph = 'cfinal'; paint(); return; }
+  if (a === 'c2go') {
+    if (!R.pick) return;
+    R.c2 = R.pick; R.c2ok = R.pick === q.key; R.pick = null; rsfx('ok');
+    if (R.c2ok && q.supportSpans) { R.done = true; commit(); R.wsel = null; R.whl = 0; R.ph = 'csupw'; paint(); return; }
+    R.done = true; commit(); R.ph = 'cres'; paint(); E.sheet.scrollTop = 0; return;
+  }
+  if (a === 'sok') { cJudgeSup(); return; }
+  if (a === 'crev') { R.sel = null; R.ehl = 0; R.emiss = 0; R.ph = 'crev'; paint(); after(40, () => layoutDoc(false)); return; }
+  if (a === 'say') { R.say = !R.say; commit(); const y = E.sheet.scrollTop; paintCres(); E.sheet.scrollTop = y; }
+};
+/* ---------- 国語読解の画面：写す問題（事件21、事件22の問三） ----------
+   範囲をえらぶ（はじめ・おわりを別に、ぴったりで見る）→ 本文を見ながら自分で写す（自動では入れない）→ 一字ずつ見直す → 答え合わせ → ねこの写しを調べる（練習）。
+   見直す前に赤い印はつけない。紙の写しは、アプリで採点しない（おうちの人の確認）。 */
+const XMSG = {
+  end: ['おしい', 'はじめは合っているよ。おわりを見直そう。'],
+  start: ['おしい', 'おわりは合っているよ。はじめを見直そう。'],
+  near: ['おしい', '近いよ。はじめとおわりを、一字ずつ見直そう。'],
+  before: ['もう一度', 'そこより、あと（左の行）を読もう。'],
+  after: ['もう一度', 'そこより、前（右の行）を読もう。'],
+  none: ['もう一度', 'えらび直そう。']
+};
+const xSetLive = () => !!(R.set && !R.set.review);
+const selTxt = () => R.xsel ? R.P.ch.slice(R.xsel[0], R.xsel[1] + 1).join('') : '';
+const plainHTML = (text, tap, marks) => {
+  const cs = rChars(text);
+  if (!cs.length) return '<p class="tanteiRdMine tanteiRdMineE">（何も写していない）</p>';
+  return '<p class="tanteiRdMine' + (tap ? ' tanteiRdMineT' : '') + '">' + cs.map((c, i) => '<span class="tanteiRdA' + (marks && marks.includes(i) ? ' tanteiRdXm' : '') + '"' + (tap ? ' data-rx="' + i + '"' : '') + '>' + resc(c) + '</span>').join('') + '</p>';
+};
+// 写した字に、本文とのちがいの印をつける（ちがう字・いらない字・ぬけた所）。ぬけ一字のあとを、全部ちがうにしない
+const diffHTML = (target, text) => {
+  const B = rChars(text), A = rChars(target), d = rDiff(target, text);
+  let h = '';
+  for (const x of d) {
+    if (x.op === 'same') h += '<span class="tanteiRdA">' + resc(B[x.j]) + '</span>';
+    else if (x.op === 'replace') h += '<span class="tanteiRdA tanteiRdXr">' + resc(B[x.j]) + '</span>';
+    else if (x.op === 'insert') h += '<span class="tanteiRdA tanteiRdXi">' + resc(B[x.j]) + '</span>';
+    else h += '<span class="tanteiRdXg" aria-label="ぬけ">' + resc(A[x.i]) + '</span>';
+  }
+  return '<p class="tanteiRdMine tanteiRdXd">' + h + '</p>';
+};
+const diffList = (target, text) => {
+  const A = rChars(target), B = rChars(text);
+  return rDiff(target, text).filter(x => x.op !== 'same').map(x =>
+    x.op === 'replace' ? '「' + B[x.j] + '」は、本文では「' + A[x.i] + '」' : x.op === 'insert' ? '「' + B[x.j] + '」は、本文にない' : '本文の「' + A[x.i] + '」がぬけている');
+};
+
+const paintX = () => {
+  const ph = R.ph, q = R.q;
+  E.play.className = 'tanteiRdPlay tanteiRdPh-' + ph + (E.play.classList.contains('tanteiRdTyping') ? ' tanteiRdTyping' : '');
+  const sheet = ph === 'xres' || ph === 'xcat';
+  E.play.hidden = sheet; E.sheet.hidden = !sheet;
+  if (ph === 'xres') { paintXres(); return; }
+  if (ph === 'xcat') { paintXcat(); return; }
+  const askBtn = '<button type="button" class="tanteiRdAskB" data-rg="ask" aria-expanded="' + (R.askOpen ? 'true' : 'false') + '">問い</button>';
+  const askP = '<p class="tanteiRdAsk">' + resc(q.ask) + '</p>';
+  const warn = '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>';
+  const head = xSetLive() ? fBar() + askP + fHintLine() : askBtn + (R.askOpen ? askP : '');
+  let card = '', work = '', dock = '';
+  if (ph === 'xr') {
+    setTitle('答えの所をえらぶ');
+    card = head + '<p class="tanteiRdStep">答えになる所を、本文からえらぼう' + (q.max ? '（' + maxTxt() + '）' : '') + '。</p><p class="tanteiRdSmall" id="tanteiRdSay">' + resc(findSay()) + '</p>' + warn +
+      (xSetLive() ? '' : '<button type="button" class="tanteiRdHintB" data-rg="xhint"' + (R.xhl >= 2 ? ' disabled' : '') + '>ヒント</button>');
+    dock = selDock('xgo', 'これでえらぶ');
+  } else if (ph === 'xw') {
+    setTitle('自分で写す');
+    card = head + '<p class="tanteiRdStep">本文を見ながら、自分で写そう。</p><p class="tanteiRdSmall">えらんだ所が、自動で入ることはないよ。</p>' + warn;
+    const src = '<div class="tanteiRdSrc"><small>えらんだ所（本文）</small><p class="tanteiRdMine">' + resc(selTxt()) + '</p></div>';
+    if (!R.mode) work = '<p class="tanteiRdLead">写し方をえらぼう</p><div class="tanteiRdRow"><button type="button" class="tanteiRdBig" data-ra="xin">アプリに写す</button><button type="button" class="tanteiRdBig" data-ra="xpaper">紙に写す</button></div>';
+    else if (R.mode === 'input') work = '<div class="tanteiRdInX">' + src + inputHTML(R.copy1, false, '写した', 'xsub') + '</div><button type="button" class="tanteiRdLink" data-ra="xpaper">紙に写す方にする</button>';
+    else work = '<p class="tanteiRdLead">手元の紙に写そう' + (q.max ? '（' + maxTxt() + '）' : '') + '。写せたら、下のボタンをおそう。</p><div class="tanteiRdRow"><button type="button" class="tanteiRdGo tanteiRdGoW" data-ra="xsubp">紙に写せた</button></div><button type="button" class="tanteiRdLink" data-ra="xin">アプリに写す方にする</button>';
+  } else if (ph === 'xrv') {
+    setTitle('一字ずつ見直す');
+    const paper = R.how1 === 'paper';
+    card = askBtn + '<p class="tanteiRdStep">写した字を、本文と一字ずつ見直そう。</p><p class="tanteiRdSmall">' + (paper ? '手元の紙の字と、本文のえらんだ所を、指で一字ずつくらべよう。' : '本文のえらんだ所と、指で一字ずつくらべよう。') + '</p>' + (R.askOpen ? askP : '') + warn;
+    work = (paper ? '' : '<div class="tanteiRdRef"><small>自分の写し</small>' + plainHTML(R.copy1, false) + '</div>') +
+      '<div class="tanteiRdRow"><button type="button" class="tanteiRdBig" data-ra="xsame">' + (paper ? '同じだった' : '同じ') + '</button><button type="button" class="tanteiRdBig" data-ra="' + (paper ? 'xpfix' : 'xdiff') + '">' + (paper ? '紙で直した' : 'ちがう所がある') + '</button></div>';
+  } else if (ph === 'xmark') {
+    setTitle('一字ずつ見直す');
+    card = askBtn + '<p class="tanteiRdStep">ちがう字をタップしよう。</p><p class="tanteiRdSmall">ぬけている所は、そのすぐあとの字をタップ。</p>' + (R.askOpen ? askP : '') + warn;
+    work = '<div class="tanteiRdRef"><small>自分の写し</small>' + plainHTML(R.copy1, true, R.mark) + '</div>';
+    dock = '<button type="button" class="tanteiRdSub" data-ra="xmback">もどる</button><button type="button" class="tanteiRdGo" data-ra="xmok"' + (R.mark.length ? '' : ' disabled') + '>直す</button>';
+  } else if (ph === 'xfix') {
+    setTitle('直す');
+    card = askBtn + '<p class="tanteiRdStep">印をつけた所を、直そう。</p>' + (R.askOpen ? askP : '') + warn;
+    const src = '<div class="tanteiRdSrc"><small>えらんだ所（本文）</small><p class="tanteiRdMine">' + resc(selTxt()) + '</p></div>';
+    work = '<div class="tanteiRdRef"><small>自分の写し（印は、ちがうと思った所）</small>' + plainHTML(R.copy1, false, R.mark) + '</div><div class="tanteiRdInX">' + src + inputHTML(R.copy2, false, '直した', 'xfixok') + '</div>';
+  }
+  E.card.innerHTML = card; E.work.innerHTML = work; E.dock.innerHTML = dock;
+  E.work.hidden = !work; E.dock.hidden = !dock;
+  if (ph === 'xw' && R.mode === 'input') putInput(R.copy1);
+  if (ph === 'xfix') putInput(R.copy2);
+  paintDoc();
+  after(20, () => layoutDoc(true));
+};
+
+/* 答え合わせ */
+const paintXres = () => {
+  setTitle('答え合わせ');
+  const q = R.q, paper = R.how1 === 'paper', fin = R.rv === 'fix' && !paper ? R.copy2 : R.copy1, n = paper ? 0 : rDiffN(q.target, fin);
+  const msg = paper ? '紙の写しは、アプリでは答え合わせをしないよ。おうちの人と、本文の答えと一字ずつくらべよう。'
+    : R.m1 ? '初めから、本文と同じに写せた。' : R.m2 ? '見直して、本文と同じになった。' : 'ちがう所が' + KAN[Math.min(n, 5) - 1] + (n > 5 ? 'つ以上' : 'つ') + 'あるよ。';
+  const list = paper || !n ? '' : '<ul class="tanteiRdXl">' + diffList(q.target, fin).map(x => '<li>' + resc(x) + '</li>').join('') + '</ul>';
+  E.sheet.innerHTML =
+    '<div class="tanteiPaper tanteiRdCmpP"><h3 class="tanteiH3">答え合わせ</h3>' +
+      '<div class="tanteiRdBox tanteiRdBox2"><small>本文の答え（' + rLen(q.target) + '字）</small><p class="tanteiRdMine">' + resc(q.target) + '</p></div>' +
+      (R.rok ? '' : '<p class="tanteiRdSmall">えらんだ所：「' + resc(selTxt()) + '」</p>') +
+      (paper ? '' : (R.rv === 'fix' ? '<div class="tanteiRdBox"><small>最初の写し</small>' + plainHTML(R.copy1, false) + '</div>' : '') +
+        '<div class="tanteiRdBox"><small>' + (R.rv === 'fix' ? '直した写し' : '自分の写し') + '</small>' + (n ? diffHTML(q.target, fin) : plainHTML(fin, false)) + '</div>') +
+      '<p class="tanteiRdSmall">' + msg + '</p>' + list + '</div>' +
+    (paper ? '<div class="tanteiPaper"><p class="tanteiRuleK">おうちの人と見る</p><p class="tanteiRdSmall">ここは、おうちの人が紙を見てえらびます。あとでもいいよ（事件のページからえらべる）。</p>' +
+      '<div class="tanteiRdSeg tanteiRdPar" role="group" aria-label="おうちの人の確認">' + [['ok', 'ぴったり同じ'], ['more', 'ちがう所がある'], ['hold', '保留']].map(([v, t]) => '<button type="button" data-rpar="' + v + '" aria-pressed="' + (R.par === v ? 'true' : 'false') + '">' + t + '</button>').join('') + '</div></div>' : '') +
+    (q.variants.length ? '<div class="tanteiPaper"><p class="tanteiRdSmall">ねこも写してみたよ。まちがいがあるかな？（練習）</p><button type="button" class="tanteiWide tanteiRdExB" data-ra="xcat">ねこの写しを調べる</button></div>' : '') +
+    '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>' + endBtns();
+};
+
+/* ねこの写しを調べる（縦書き。右が本文、左がねこの写し。高さをそろえて、同じ字が同じ所にならぶ） */
+const xCatVar = () => {
+  const q = R.q, base = rec.tries.filter(t => t.q === q.id && t.catt > 0 && t.id !== R.tid).length;
+  return q.variants[(base + R.cat.round) % q.variants.length];
+};
+const paintXcat = () => {
+  setTitle('ねこの写し');
+  const q = R.q, C = R.cat, v = xCatVar()[1], ans = rCatOp(q.target, v);
+  const col = (lab, text, tap) => '<div class="tanteiRdCatB"><small>' + lab + '</small><p class="tanteiRdCatT">' + rChars(text).map((c, j) => {
+    let cl = 'tanteiRdCc';
+    if (tap && C.sel === j) cl += ' tanteiRdCs';
+    if (tap && C.show && ans.op !== 'same' && ans.j === j) cl += ans.op === 'delete' ? ' tanteiRdCg' : ' tanteiRdCx';
+    return '<span class="' + cl + '"' + (tap && !C.done ? ' data-rx="' + j + '"' : '') + '>' + resc(c) + '</span>';
+  }).join('') + '</p></div>';
+  const btn = (op, t) => '<button type="button" class="tanteiRdBig" data-ra="xc:' + op + '"' + (C.done || (op !== 'same' && C.sel == null) ? ' disabled' : '') + '>' + t + '</button>';
+  E.sheet.innerHTML =
+    '<div class="tanteiPaper tanteiRdCatP"><h3 class="tanteiH3">ねこの写しを調べる</h3><p class="tanteiRdSmall">右が本文、左がねこの写し。上から一字ずつくらべよう。まちがいは一つまで。</p>' +
+      '<div class="tanteiRdCatW">' + col('本文', q.target, false) + col('ねこの写し', v, true) + '</div>' +
+      (C.msg ? '<p class="tanteiRdCat">' + resc(C.msg) + '</p>' : '<p class="tanteiRdSmall">' + (C.sel == null ? 'ちがうと思う字があったら、その字をタップ。' : '「' + resc(rChars(v)[C.sel]) + '」をえらんだよ。') + '</p>') +
+      (C.done ? '' : '<div class="tanteiRdCol tanteiRdCatBtns">' + btn('same', 'まちがいはない') + btn('replace', 'この字がちがう') + btn('insert', 'この字はいらない') + btn('delete', 'この字の前がぬけている') + '</div>') +
+      '<p class="tanteiRdSmall">ねこの写しで見つけた数：' + R.catn + '</p></div>' +
+    (C.done ? '<button type="button" class="tanteiWide tanteiMain" data-ra="xcnext">つぎのねこの写し</button>' : '') +
+    '<button type="button" class="tanteiWide" data-ra="xcres">答え合わせにもどる</button>' +
+    '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>';
+};
+const xCatJudge = op => {
+  const q = R.q, C = R.cat, v = xCatVar()[1], ans = rCatOp(q.target, v), cs = rChars(v), A = rChars(q.target);
+  if (C.done || (op !== 'same' && C.sel == null)) return;
+  const ok = op === ans.op && (op === 'same' || C.sel === ans.j);
+  R.catt++; C.tries++;
+  const why = ans.op === 'same' ? 'ねこの写しは、本文と同じ。' : (() => {
+    const d = rDiff(q.target, v).find(x => x.op !== 'same');
+    return ans.op === 'replace' ? '本文は「' + A[d.i] + '」、ねこは「' + cs[d.j] + '」。' : ans.op === 'insert' ? '「' + cs[d.j] + '」は、本文にない。' : '「' + cs[d.j] + '」の前の「' + A[d.i] + '」がぬけている。';
+  })();
+  if (ok) { R.catn++; C.done = true; C.show = true; C.msg = '見つけた！' + why; rsfx('ok'); }
+  else if (C.tries >= 2) { C.done = true; C.show = true; C.msg = 'ここだったよ。' + why; rsfx('hint'); }
+  else { C.sel = null; C.msg = 'ちがうみたい。上から一字ずつ、指でくらべよう。'; rsfx('ng'); }
+  commit();
+  const y = E.sheet.scrollTop; paintXcat(); E.sheet.scrollTop = y;
+};
+const xTap = i => {
+  if (!R || pop) return;
+  if (R.ph === 'xmark') { const k = R.mark.indexOf(i); if (k >= 0) R.mark.splice(k, 1); else R.mark.push(i); R.mark.sort((a, b) => a - b); rsfx('tick'); paint(); return; }
+  if (R.ph === 'xcat' && R.cat && !R.cat.done) { R.cat.sel = R.cat.sel === i ? null : i; R.cat.msg = ''; rsfx('tick'); const y = E.sheet.scrollTop; paintXcat(); E.sheet.scrollTop = y; }
+};
+const xHint = () => {
+  if (R.xhl >= 2) return;
+  R.xhl++; R.help.push(R.xhl === 1 ? 'xsent' : 'xshow'); commit(); rsfx('hint');
+  showPop('hint', 'ヒント', R.xhl === 1 ? (R.q.hint || '') + 'うすく光った文の中にあるよ。' : '点線の所が答えだよ。はじめとおわりを、ぴったりえらぼう。', [['えらぶ', () => paint(), true]]);
+  paintDoc();
+  const sp = R.P.span(R.q.target); if (sp) seeChar(sp[0]);
+};
+const xGo = () => {
+  if (!R.sel || R.sel.pend) return;
+  const q = R.q, s = R.sel.s, e = R.sel.e, j = rRange(R.P, q.target, s, e);
+  R.rm++;
+  if (R.rs == null) { R.rs = j.s; R.re = j.e; }
+  start();
+  // 事件22の一続き：判定を出さずに次へ（見直しで判定する）
+  if (xSetLive()) { R.xsel = [s, e]; R.sel = null; commit(); rsfx('tick'); R.mode = null; R.ph = 'xw'; paint(); return; }
+  if (j.ok) {
+    R.rok = true; R.xsel = [s, e]; R.sel = null; commit(); rsfx('ok');
+    if (R.sub1) { R.ph = 'xrv'; paint(); return; }
+    R.mode = null; R.ph = 'xw'; paint(); return;
+  }
+  R.xmiss = (R.xmiss || 0) + 1; rsfx('ng');
+  const M = XMSG[j.code] || XMSG.none;
+  let msg = M[1];
+  if (q.max && e - s + 1 > q.max) msg += maxTxt() + 'より長いよ。';
+  if (R.xmiss >= 3 && R.xhl < 2) { R.xhl = 2; R.help.push('xauto'); msg += '点線の所を見てみよう。'; }
+  if (j.code === 'before' || j.code === 'after' || j.code === 'none') R.sel = null;
+  commit();
+  showPop('ng', M[0], msg, [['もう一度', () => paint(), true]]);
+  paintDoc(); paintFindBits();
+};
+const xSub = () => {
+  const t = (R.copy1 || '').replace(/[\r\n]/g, '');
+  if (!t.trim()) { showPop('hint', 'まだ写していないよ', '本文を見ながら、写してから出そう。', [['もどる', null, true]]); return; }
+  const ta = rd$('tanteiRdIn'); if (ta) ta.blur();
+  R.copy1 = t; R.how1 = 'input'; R.sub1 = true; R.solo = R.first && !R.help.length && !R.fp; R.m1 = rDiffN(R.q.target, t) === 0;
+  start(); commit(); rsfx('ok');
+  if (xSetLive()) { fNext(); return; }
+  R.ph = 'xrv'; paint();
+};
+const xSubP = () => {
+  R.how1 = 'paper'; R.sub1 = true; R.solo = R.first && !R.help.length && !R.fp; R.m1 = null;
+  start(); commit(); rsfx('ok');
+  if (xSetLive()) { fNext(); return; }
+  R.ph = 'xrv'; paint();
+};
+const xDone = () => { R.done = true; commit(); R.ph = 'xres'; paint(); E.sheet.scrollTop = 0; };
+const xAct = a => {
+  if (a === 'xgo') { xGo(); return; }
+  if (a === 'xin' || a === 'xpaper') { const ta = rd$('tanteiRdIn'); if (ta) R.copy1 = ta.value; R.mode = a === 'xin' ? 'input' : 'paper'; paint(); if (a === 'xin') after(30, () => { const x = rd$('tanteiRdIn'); if (x) x.focus(); }); return; }
+  if (a === 'xsub') { xSub(); return; }
+  if (a === 'xsubp') { xSubP(); return; }
+  if (a === 'xsame') { R.rv = 'same'; R.m2 = R.how1 === 'paper' ? null : R.m1; xDone(); return; }
+  if (a === 'xpfix') { R.rv = 'fix'; R.m2 = null; xDone(); return; }
+  if (a === 'xdiff') { R.mark = []; R.ph = 'xmark'; paint(); return; }
+  if (a === 'xmback') { R.mark = []; R.ph = 'xrv'; paint(); return; }
+  if (a === 'xmok') { if (!R.mark.length) return; R.copy2 = R.copy1; R.ph = 'xfix'; paint(); after(30, () => { const x = rd$('tanteiRdIn'); if (x) x.focus(); }); return; }
+  if (a === 'xfixok') {
+    const t = (R.copy2 || '').replace(/[\r\n]/g, '');
+    if (!t.trim()) { showPop('hint', 'まだ写していないよ', '直した写しを書いてから出そう。', [['もどる', null, true]]); return; }
+    const ta = rd$('tanteiRdIn'); if (ta) ta.blur();
+    R.copy2 = t; R.rv = 'fix'; R.fixn = R.mark.length; R.m2 = rDiffN(R.q.target, t) === 0; rsfx('ok'); xDone(); return;
+  }
+  if (a === 'xcat') { R.cat = { round: 0, sel: null, done: false, show: false, msg: '', tries: 0 }; R.ph = 'xcat'; paint(); E.sheet.scrollTop = 0; return; }
+  if (a === 'xcnext') { R.cat = { round: R.cat.round + 1, sel: null, done: false, show: false, msg: '', tries: 0 }; paintXcat(); E.sheet.scrollTop = 0; return; }
+  if (a === 'xcres') { R.ph = 'xres'; paint(); E.sheet.scrollTop = 0; return; }
+  if (a.startsWith('xc:')) xCatJudge(a.slice(3));
+};
+/* ---------- 国語読解の画面：事件22（初めての文章を、ひとりで） ----------
+   三問を一つずつ。問三を出すまで、ヒント・カード・答えの例・色・正誤は出さない。出した答えは変えられない（見るだけ）。
+   「助けがほしい」を使うと、そこから先は練習（出した答えは、そのまま）。とちゅうでとじると、書いた文は消え、もう一度ひらいても初めてにはもどらない。
+   初めてかどうかは、はじめるときに一度だけ決める（rSeen が三問をいっしょに「ひらいた」にするので、その前に）。 */
+const fIds = () => RDATA.groups[RCASES.find(c => c.sec === 2).g];
+const fLive = () => !!(R && R.set && !R.set.review);
+const SET_TXT = { solo: 'ひとりでできた', prac: '練習した', seen: 'ひらいた', new: 'まだ' };
+const fCasePage = C => {
+  const st = rSetState(rec);
+  E.sheet.innerHTML =
+    '<div class="tanteiPaper tanteiRdCaseP"><p class="tanteiRuleNo">事件' + C.no + '</p><h3 class="tanteiH3">' + resc(C.name) + '</h3><p class="tanteiSub">' + resc(C.sub) + '</p>' +
+      '<p class="tanteiRuleK">すすめ方</p><ol class="tanteiRuleL tanteiRdHowL"><li>初めての文章を読んで、三つの問いに一つずつ答える</li><li>問三を出すまで、ヒントや答え合わせは出ない</li><li>こまったら「助けがほしい」。そこから先は練習になる</li><li>問三を出したら、一つずつ見直す</li></ol>' +
+      '<p class="tanteiNote">' + (st === 'new' ? 'とちゅうでとじると、書いた文は消えます。もう一度ひらくと、初めての文章ではなく、練習になるよ。' : 'この文章は、もうひらいたよ。ここからは練習になるよ。') + '</p>' +
+      '<p class="tanteiRdSmall">いま：' + SET_TXT[st] + '</p>' +
+      '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p></div>' +
+    '<button type="button" class="tanteiWide tanteiMain" data-rset="1">はじめる</button>' +
+    '<button type="button" class="tanteiWide" data-rgo="menu">事件ファイルにもどる</button>';
+  E.sheet.scrollTop = 0;
+};
+const fStart = () => {
+  readRec();
+  const ids = fIds(), first = ids.every(id => !rec.seen[id]);
+  SET = { sid: 's' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), first, prac: false, ids, i: 0, items: {}, review: false, rv: {} };
+  openQ(ids[0], { set: SET });
+};
+// 問一〜問三の印（出した問いは、見るだけ）と「助けがほしい」
+const fBar = () => {
+  if (!fLive()) return '';
+  return '<div class="tanteiRdFBar">' + SET.ids.map((id, i) => i < SET.i ? '<button type="button" class="tanteiRdFDot" data-rf="' + i + '" aria-label="問' + KAN[i] + 'の答えを見る">問' + KAN[i] + '</button>'
+    : '<span class="tanteiRdFDot' + (i === SET.i ? ' tanteiRdFNow' : '') + '">問' + KAN[i] + '</span>').join('') +
+    (SET.prac ? '<span class="tanteiRdFPrac">練習</span>' : '<button type="button" class="tanteiRdFHelp" data-ra="fhelp">助けがほしい</button>') + '</div>';
+};
+const fHintLine = () => fLive() && R.fhint && R.q.hint ? '<p class="tanteiRdCat">ねこ先生：' + resc(R.q.hint) + '</p>' : '';
+const fNext = () => {
+  SET.items[R.q.id] = R;
+  const ta = rd$('tanteiRdIn'); if (ta) { ta.value = ''; ta.blur(); }
+  E.play.classList.remove('tanteiRdTyping');
+  closePop(-1);
+  SET.i++;
+  if (SET.i < SET.ids.length) { openQ(SET.ids[SET.i], { set: SET }); return; }
+  SET.review = true;
+  fReviewPage();
+};
+const fDot = i => {
+  if (!fLive()) return;
+  const X = SET.items[SET.ids[i]];
+  if (!X) return;
+  const q = X.q;
+  const txt = q.kind === 'write' ? (X.how1 === 'paper' ? '紙に書いた' : '「' + X.text1 + '」') : q.kind === 'compare' ? LBL[X.c1] + '「' + rOpt(q, X.c1).text + '」' : (X.how1 === 'paper' ? '紙に写した' : '「' + X.copy1 + '」');
+  rsfx('tick');
+  showPop('hint', '問' + KAN[i] + 'で出した答え', txt + '（出した答えは、変えられないよ）', [['もどる', null, true]]);
+};
+const fHelp = () => {
+  SET.prac = true; R.fp = true; R.fhint = true; R.help.push('fhelp'); R.solo = false;
+  if (R.started) commit();
+  paint();
+};
+const fAct = a => {
+  if (a === 'fhelp') {
+    if (!fLive() || SET.prac) return true;
+    showPop('hint', '助けを使う？', 'ここから先は、練習になるよ。出した答えは、そのまま残る。', [['やめる', null], ['使う', fHelp, true]]);
+    return true;
+  }
+  if (a === 'fback') { if (R && SET) { SET.items[R.q.id] = R; SET.rv[R.q.id] = true; } fReviewPage(); return true; }
+  return false;
+};
+// 問三を出したあと：一つずつ見直す
+const fReviewPage = () => {
+  closePop(-1);
+  const ta = rd$('tanteiRdIn'); if (ta) { ta.value = ''; ta.blur(); }
+  E.play.classList.remove('tanteiRdTyping');
+  R = null;
+  E.play.hidden = true; E.sheet.hidden = false;
+  H.title('<small>事件' + caseNo + '</small>見直す');
+  const solo = SET.ids.every(id => { const X = SET.items[id]; return X && X.first && X.solo && X.sub1 && !X.fp; });
+  E.sheet.innerHTML =
+    '<div class="tanteiPaper tanteiRdCaseP"><h3 class="tanteiH3">三つとも出せたね</h3><p class="tanteiRdSmall">' +
+      (solo ? '初めての文章で、ひとりで答えられた。' : SET.first && SET.prac ? '助けを使ったので、練習になったよ。' : 'この回は練習だよ。') + 'ここから、一つずつ見直そう。</p>' +
+      '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p></div>' +
+    SET.ids.map((id, i) => {
+      const q = RQ[id], head = q.ask.slice(0, 10) + '…';
+      return '<button type="button" class="tanteiRdCase tanteiRdQB" data-rfr="' + i + '"><span class="tanteiRdNo">問' + KAN[i] + '</span><span class="tanteiRdT"><b>' + resc(head) + '</b><small>' + (SET.rv[id] ? '見直した' : 'まだ見直していない') + '</small></span></button>';
+    }).join('') +
+    '<button type="button" class="tanteiWide tanteiMain" data-rc="end">ここでおしまい</button>';
+  E.sheet.scrollTop = 0;
+};
+const fReview = i => {
+  if (!SET || !SET.review) return;
+  const X = SET.items[SET.ids[i]];
+  if (!X) return;
+  R = X;
+  E.sheet.hidden = true; E.sheet.innerHTML = ''; E.play.hidden = false;
+  renderDoc();
+  const k = R.q.kind;
+  if (k === 'write' && R.ph === 'ans') R.ph = 'keep';
+  if (k === 'compare' && R.ph === 'cpick') { R.wsel = null; R.ph = 'cword'; }
+  if (k === 'copy' && R.ph === 'xw') { R.ph = 'xr'; R.sel = R.xsel ? { s: R.xsel[0], e: R.xsel[1], pend: false } : null; }
+  paint();
+  if (['cmp', 'cres', 'xres', 'xcat'].includes(R.ph)) E.sheet.scrollTop = 0;
+  after(30, () => layoutDoc(false));
+};
+/* ---------- 自分の紙で直す（手元の答えと本文を、指でさしながら） ----------
+   型ごとに、短い問いを一つずつ。写真や書いた文はもとめない。記録に残すのは、練習した型と、おうちの人の確認（えらんだときだけ）。 */
+let PP = null;
+const PTYPES = [
+  ['emo', '気持ちの変化', '自分の答えで、残したいところを指でさそう。',
+    ['はじめは、どんな気持ち？本文で、その所を指でさそう。', '何があって、気持ちが変わった？本文で、その所を指でさそう。', 'あとは、どんな気持ち？本文で、その所を指でさそう。'], 'ヒントをとじて、紙に書き直そう。'],
+  ['now', '今と昔', '自分の答えで、残したいところを指でさそう。',
+    ['前は、どうだった？本文で、その所を指でさそう。', '今は、どうなった？本文で、その所を指でさそう。', '前と今で、何がちがう？口で言ってみよう。'], 'ヒントをとじて、紙に書き直そう。'],
+  ['sel', '選択肢', '自分がえらんだ選択肢を、指でさそう。',
+    ['えらんだ選択肢の、気になる言葉を指でかこもう。', '本文で、その言葉とくらべる所を指でさそう。', 'その言葉は、本文と合う？合わない所はある？'], 'ヒントをとじて、全部の選択肢から、もう一度えらぼう。'],
+  ['conc', '具体的な説明', '自分の答えで、残したいところを指でさそう。',
+    ['だれが、何をどう動かした？本文で、その所を指でさそう。', 'それで、何がどう変わった？本文で、その所を指でさそう。', '自分の答えに、その二つが入っている？'], 'ヒントをとじて、紙に書き直そう。'],
+  ['ext', '抜き出し', '自分が写した所の、はじめの字とおわりの字を指でさそう。',
+    ['本文の答えの所の、はじめの字とおわりの字を指でさそう。', 'まん中の字も、一字ずつ指で追おう。', '字数は合っている？指で数えよう。'], 'ヒントをとじて、本文を見ながら、紙に写し直そう。']
+];
+const pSteps = t => { const T = PTYPES.find(x => x[0] === t); return [T[2]].concat(T[3], [T[4], '前の答えと見くらべよう。手元の解説の答えの例とも、くらべよう。']); };
+const openPaper = () => {
+  caseNo = 0; R = null; SET = null; closePop(-1);
+  enter();
+  readRec();
+  PP = { t: null, i: 0, par: null };
+  E.play.hidden = true; E.sheet.hidden = false;
+  paintPaper();
+};
+const paintPaper = () => {
+  H.title('自分の紙で直す');
+  const warn = '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>';
+  if (!PP.t) {
+    E.sheet.innerHTML =
+      '<div class="tanteiPaper tanteiRdCaseP"><h3 class="tanteiH3">自分の紙で直す</h3><p class="tanteiRdSmall">手元に、問題と自分の答えを出そう。どの型の問題？</p>' + warn + '</div>' +
+      PTYPES.map(T => '<button type="button" class="tanteiRdCase" data-rpt="' + T[0] + '"><span class="tanteiRdT"><b>' + T[1] + '</b></span></button>').join('') +
+      '<button type="button" class="tanteiWide" data-rgo="menu">事件ファイルにもどる</button>';
+    E.sheet.scrollTop = 0;
+    return;
+  }
+  const T = PTYPES.find(x => x[0] === PP.t), S = pSteps(PP.t), last = PP.i >= S.length;
+  if (!last) {
+    E.sheet.innerHTML =
+      '<div class="tanteiPaper tanteiRdCaseP"><p class="tanteiRdPNo">' + T[1] + '・' + (PP.i + 1) + '／' + S.length + '</p><p class="tanteiRdPStep">' + S[PP.i] + '</p></div>' +
+      '<button type="button" class="tanteiWide tanteiMain" data-rpp="next">できた</button>' +
+      '<button type="button" class="tanteiWide" data-rpp="prev">' + (PP.i ? 'ひとつ前にもどる' : '型をえらび直す') + '</button>';
+  } else {
+    E.sheet.innerHTML =
+      '<div class="tanteiPaper tanteiRdCaseP"><h3 class="tanteiH3">直せたね</h3><p class="tanteiRdSmall">' + T[1] + 'の型で、自分の紙を直したよ。</p></div>' +
+      '<div class="tanteiPaper"><p class="tanteiRuleK">おうちの人と見る（えらばなくてもいい）</p><p class="tanteiRdSmall">ここは、おうちの人が紙を見てえらびます。</p>' +
+        '<div class="tanteiRdSeg tanteiRdPar" role="group" aria-label="おうちの人の確認">' + [['ok', '意味が伝わる'], ['more', 'もう一歩'], ['hold', '保留']].map(([v, t]) => '<button type="button" data-rpp="par:' + v + '" aria-pressed="' + (PP.par === v ? 'true' : 'false') + '">' + t + '</button>').join('') + '</div></div>' +
+      warn +
+      '<button type="button" class="tanteiWide tanteiMain" data-rpp="end">ここでおしまい</button>' +
+      '<button type="button" class="tanteiWide" data-rpp="types">ほかの型で直す</button>';
+  }
+  E.sheet.scrollTop = 0;
+};
+const pSave = () => { readRec(); if (broken) return; rPaperAdd(rec, { t: PP.t, d: rToday(), par: PP.par }); if (!saveRec()) paintWarn(); };
+const pAct = d => {
+  if (!PP) return;
+  if (d.rpt != null) { PP = { t: d.rpt, i: 0, par: null }; paintPaper(); return; }
+  const a = d.rpp;
+  if (a === 'next') { PP.i++; paintPaper(); return; }
+  if (a === 'prev') { if (PP.i) PP.i--; else PP = { t: null, i: 0, par: null }; paintPaper(); return; }
+  if (a && a.startsWith('par:')) { const v = a.slice(4); PP.par = PP.par === v ? null : v; const y = E.sheet.scrollTop; paintPaper(); E.sheet.scrollTop = y; return; }
+  if (a === 'end') { pSave(); PP = null; toMenu(); return; }
+  if (a === 'types') { pSave(); PP = { t: null, i: 0, par: null }; paintPaper(); }
+};
 window.TanteiRead = { menuHTML, topHTML, click, canLeave, reset };
 // 手元の試験のときだけ：いまのようす（書いた文は返さない。長さだけ）
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiReadState = () => R ? {
   q: R.q.id, ph: R.ph, ci: R.ci, n: R.n, first: R.first, with: R.with, mode: R.mode, mode2: R.mode2, sub1: R.sub1, sub2: R.sub2, solo: R.solo, how1: R.how1, how2: R.how2,
   base: R.base ? R.base.kind : null, keep: R.keep.slice(), keepN: R.keepN, ev: R.ev.slice(), evK: R.evK.slice(), s1: R.s1.slice(), pt: R.pt.slice(), s2: R.s2.slice(), hl: R.hl.slice(), miss: R.miss.slice(),
   help: R.help.slice(), sel: R.sel, ptSel: R.ptSel, ex: R.ex, par: R.par, done: R.done, pop: pop ? E.popT.textContent : null, len1: R.len1, len2: R.len2,
-  evSpans: R.P.ev, sents: R.P.sents, nch: R.P.ch.length, broken, nosave, tid: R.tid
-} : { q: null, caseNo, broken, nosave, open: !!E && !E.root.hidden };
+  evSpans: R.P.ev, sents: R.P.sents, nch: R.P.ch.length, broken, nosave, tid: R.tid,
+  kind: R.q.kind, evI: R.evI.slice(), evK2: R.evK2.slice(), ev2: R.ev2.slice(), need2: R.need2, alt: R.alt,
+  pick: R.pick, c1: R.c1, c1ok: R.c1ok, chk: R.chk, w: R.w, wsel: R.wsel, wsp: R.wsp, whl: R.whl, wmiss: R.wmiss, cev: R.cev, cevK: R.cevK, ehl: R.ehl, emiss: R.emiss, fit: R.fit,
+  c2: R.c2, c2ok: R.c2ok, sup: R.sup.slice(), supK: R.supK.slice(), supi: R.supi, say: R.say, rekey: R.rekey,
+  parts: R.q.options ? R.q.options.map(o => rPartSpan(o[1], o[2])) : null, supSp: R.q.supportSpans ? R.q.supportSpans.map(x => rPartSpan(rOpt(R.q, R.q.key).text, x)) : null,
+  optEv: R.q.options ? R.q.options.map(o => o[3].map(R.P.span)) : null,
+  tgt: R.q.target ? R.P.span(R.q.target) : null, rs: R.rs, re: R.re, rm: R.rm, rok: R.rok, xsel: R.xsel, xhl: R.xhl, m1: R.m1, rv: R.rv, fixn: R.fixn, m2: R.m2,
+  catn: R.catn, catt: R.catt, mark: R.mark.slice(), len1c: rLen(R.copy1 || ''), len2c: rLen(R.copy2 || ''),
+  cat: R.cat ? { round: R.cat.round, sel: R.cat.sel, done: R.cat.done, tries: R.cat.tries, ans: rCatOp(R.q.target, xCatVar()[1]), vlen: rChars(xCatVar()[1]).length } : null,
+  sid: R.sid, fp: R.fp, fhint: R.fhint, set: SET ? { first: SET.first, prac: SET.prac, i: SET.i, review: SET.review, rv: Object.assign({}, SET.rv) } : null
+} : { q: null, caseNo, broken, nosave, open: !!E && !E.root.hidden, set: SET ? { first: SET.first, prac: SET.prac, i: SET.i, review: SET.review, rv: Object.assign({}, SET.rv) } : null, pp: PP ? { t: PP.t, i: PP.i, par: PP.par } : null };
 }
 </script>
 <script id="jidaiJs">
