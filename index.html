@@ -1498,6 +1498,23 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .pgLeg2 .paw{width:16px;height:16px;fill:var(--pink);flex:none}
 /* 送る */
 .pgSend{min-height:58px;border-radius:18px;background:#ffd54a;color:#18213a;font-weight:900;font-size:19px;box-shadow:0 4px 0 var(--deep);width:100%}
+.pgWeekOpen{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px;background:#d9f5ed;color:#143c42;border-radius:17px;text-align:left;box-shadow:0 4px 0 var(--deep)}
+.pgWeekOpen b,.pgWeekOpen small{display:block;font-size:17px;line-height:1.5}
+.pgWeekOpen small{font-size:13px;font-weight:700}
+.pgWeekOpen i{font-style:normal;font-size:24px;font-weight:800}
+.pgWeekOpen[aria-expanded=true] i{transform:rotate(45deg)}
+#pgWeekView{overflow-wrap:anywhere;font-variant-numeric:tabular-nums;line-height:1.6}
+#pgWeekView[hidden],#pgWFallback[hidden]{display:none!important}
+#pgWeekView h4{margin:0 0 4px;font-size:16px}
+#pgWeekView section{border-top:1px solid #8798aa61;margin:12px 0;padding:11px 0 0}
+#pgWeekView section:first-of-type{border:none;border-radius:12px;padding:12px;background:#d9f5ed;color:#143c42}
+#pgWeekView section p{margin:5px 0;font-size:14px;font-weight:600;white-space:pre-wrap}
+#pgWeekView section:first-of-type p{font-size:16px}
+.pgWActions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+#pgWeekView button{flex:1 0 105px;min-height:46px;padding:8px;border-radius:13px;background:#203b60;color:white;font-weight:800;font-size:14px}
+#pgWeekView #pgWCopy{background:#12675f}
+#pgWClose,#pgWFallback{width:100%}
+#pgWFallback{font-size:16px;user-select:text;-webkit-user-select:text}
 .pgSend:active{transform:translateY(2px)}
 .pgNote{margin:-4px 0 6px;font-size:13px;opacity:.85;line-height:1.6;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.pgC.now::after,.pgT.pop i{animation:none}.pgSc .pgScH i{transition:none}}
@@ -11965,6 +11982,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (st.lg.cards && st.lg.decks) L.push('　' + Object.entries(st.lg.decks).map(([t, n]) => t + (n > 1 ? '×' + n : '')).join('、'));
     { const w = kwSum(); if (w.day) L.push('■社会の語句を紙に漢字で：' + w.day + '語のうち' + w.dayOk + '語書けた（いままでに' + w.wr + '語）' + (w.dayNg.length ? '\n　まだ書けない語：' + w.dayNg.join('、') : '')); }   // KW
     if (sqAvail() && sqPool().length) L.push(sqRepLine(st.lg));   // きょうの算数（sq）：自力○・ヒントあり○
+    try {
+      const date = new Date(now), dk = [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
+      const p = window.TanteiRead.paperReport(dk, dk);
+      if (p.summary) L.push('■国語の紙の一問（練習）　' + p.summary + (p.next ? '　' + p.next : ''));
+    } catch (_) { L.push('■国語の紙の記録を読み取れません。'); }
     if (st.redo.length) {
       const by = new Map(); for (const x of st.redo) { const n = examName(x.g); by.set(n, (by.get(n) || []).concat([x.it.label])); }
       L.push('■解き直し：' + st.redo.length + '問');
@@ -13586,6 +13608,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 92, d: '12/15', t: '「取り返した点」ができたよ', s: '過去問で落とした問題を、あとから自分の力で解けたら、その点がたまっていくよ。「どこまでやった？」で見てね。' },
     { id: 93, d: '12/16', t: 'ねこ探偵：事件19〜22がひらいたよ', s: '事件19では、えらんだ答えの言葉を本文とくらべて、たしかめるよ。事件20は動きが目にうかぶ説明、事件21は本文から写す字を一字ずつ見直すよ。事件22は初めての文章を、ひとりで三問。とちゅうで『助けがほしい』を押すと、そこから先は練習になるよ。『自分の紙で直す』では、手元の答えを指でさしながら直せるよ。' },
     { id: 94, d: '12/16', t: '「社会の語句を書く」ができたよ', s: '過去問やカードで出た語句を、何も見ないで、紙に漢字で書いてみよう。5語おわるごとに+10ﾊﾑｺｲﾝ。書けなかった語があっても、同じだけ入るよ。' },
+    { id: 95, d: '12/17', t: 'ねこ探偵で、書く前から一問', s: '「自分の紙で直す」で、手元の問題を一問やってみよう。迷ったらヒントを開けるよ。「どこまでやった？」から7日分の学習記録をコピー・保存できるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -18881,12 +18904,13 @@ const todayOf = s => {
    other は、分けて数える前の版で「そのほか」に入れていた分。もう足さないが、消さずに「くわしく分ける前」として見せる。
    知らないキー（あとの版で足したもの）は、捨てずに残す（見せない）。形がこわれていたら捨てて0から。 */
 const UKEY = 'tangocho-use-v1';
-const USTUDY = ['kk', 'redo', 'hito', 'r2', 'cards', 'calc'];   // redo と hito は、まとめて「解き直し」（hito は内訳）
+const USTUDY = ['kk', 'redo', 'hito', 'r2', 'cards', 'calc', 'paper'];   // redo と hito は、まとめて「解き直し」（hito は内訳）
 const UGAME0 = ['cut', 'heart', 'chiso', 'baibai'];   // 前から数えているゲーム（キー＝NekoPlay の id。cut は立体を切ろう）
 const UVIEW = ['money', 'prog', 'send', 'home', 'other'];
 UVIEW.splice(UVIEW.indexOf('home'), 0, 'bag');   // 推しねこバッグ（バッグ・缶バッジ屋さん・ごほうびのねこ動画）。勉強の時間には入れない
 const UFIX = USTUDY.concat(UGAME0, ['pmenu'], UVIEW);
 const UNAME = { kk: '過去問', redo: '解き直し', hito: 'ひとつずつ図で解く', r2: '自力でもう一度', cards: 'カード', calc: '計算と逆算', cut: '立体を切ろう', heart: '心臓ドクドク', chiso: '地層ストン', baibai: 'ねこのお店', pmenu: 'ゲームをえらぶ', money: 'おさいふ', prog: 'どこまでやった？', send: 'おうちの人に送る', home: 'はじめの画面', other: 'くわしく分ける前' };
+UNAME.paper = '国語の紙の一問';
 UNAME.bag = '推しねこバッグ';
 const nekoPlay = () => { try { return Array.isArray(window.NekoPlay) ? window.NekoPlay.filter(g => g && g.id != null) : []; } catch (e) { return []; } };
 const gameKey = id => {
@@ -18963,6 +18987,7 @@ const useWhich = () => {
   if (vis($p('newsBox'))) return 'home';                 // おしらせ（開いたときに出る）
   if (vis($p('tmV'))) return 'kk';                       // タイマー（時間になったときの「おわり！」も、この中）
   if (vis($p('bagV')) || vis($p('bagMk')) || vis($p('bagGold'))) return 'bag';   // 推しねこバッグ（タイマーのつぎ）
+  if (window.TanteiRead && window.TanteiRead.paperActive()) return 'paper';
   const g = gameNow(); if (g) return g;                  // あそぶ：ゲームごと
   if (vis($p('playMenu'))) return 'pmenu';               // あそぶ：ゲームをえらぶ一覧
   if (vis($p('hitoView'))) return 'hito';                // 解き直し：ひとつずつ図で解く
@@ -19047,7 +19072,7 @@ const useLine = () => {
   const u = useToday(), L = [], one = c => { if (u.sec[c] > 0) L.push(uName(c) + u.lab(c)); };
   one('kk');
   if (u.S(URD) > 0) L.push('解き直し' + u.labS(URD) + (u.sec.hito > 0 ? '〔' + uName('hito') + u.lab('hito') + '〕' : ''));
-  ['r2', 'cards', 'calc'].forEach(one);
+  ['r2', 'cards', 'calc', 'paper'].forEach(one);
   const gs = u.games.filter(c => u.sec[c] > 0);
   if (gs.length) L.push('あそぶ' + u.labS(u.games) + '〔' + gs.map(c => uName(c) + u.lab(c)).join('・') + '〕');
   UVIEW.forEach(one);
@@ -19056,7 +19081,7 @@ const useLine = () => {
 // 箱：過去問・解き直し・自力でもう一度・カード・計算と逆算・あそぶ・おさいふは、いつも出す。内訳と、ほかの画面は、使ったときだけ出す
 const useBoxH = img => {
   const u = useToday(), gs = u.games.filter(c => u.sec[c] > 0), vs = UVIEW.filter(c => c === 'money' || u.sec[c] > 0);
-  const mx = Math.max(1, u.S(URD), u.S(u.games), ...['kk', 'r2', 'cards', 'calc'].concat(UVIEW).map(c => u.sec[c]));
+  const mx = Math.max(1, u.S(URD), u.S(u.games), ...['kk', 'r2', 'cards', 'calc', 'paper'].concat(UVIEW).map(c => u.sec[c]));
   const big = u.T >= 60 ? '<b>' + Math.floor(u.T / 60) + '</b>時間' + (u.T % 60 ? '<b>' + (u.T % 60) + '</b>分' : '') : u.T ? '<b>' + u.T + '</b>分' : '<b class="lt">' + u.totL + '</b>';
   const row = (name, s, lab, cls, sub) => '<span class="pgUseN' + (sub ? ' sub' : '') + '">' + escP(name) + '</span>' +
     '<span class="pgUseB' + (sub ? ' sub' : '') + '" aria-hidden="true"><i class="' + cls + (s > 0 ? '' : ' z') + '" style="width:' + wpc(s, mx) + '%"></i></span>' +
@@ -19067,6 +19092,7 @@ const useBoxH = img => {
   h += one('kk', 's') + row('解き直し', u.S(URD), u.labS(URD), 's');
   if (u.sec.hito > 0) h += row(uName('hito'), u.sec.hito, u.lab('hito'), 's', true);
   h += one('r2', 's') + one('cards', 's') + one('calc', 's');
+  if (u.sec.paper > 0) h += one('paper', 's');
   h += sep + row('あそぶ', u.S(u.games), u.labS(u.games), 'p');
   for (const c of gs) h += row(uName(c), u.sec[c], u.lab(c), 'p', true);
   h += sep;
@@ -19203,6 +19229,7 @@ const build = () => {
     if (sc) { const i = sc.dataset.pgsc; openSc.which = openSc.which === i ? null : i; renderPg(); const b = root.querySelector('[data-pgsc="' + i + '"]'); if (b) b.focus({ preventScroll: true }); return; }
     const jb = e.target.closest('[data-pgjump]');
     if (jb) { jump(jb.dataset.pgjump); return; }
+    if (e.target.closest('#pgWeekOpen')) { pgWeekOpen(); return; }
     if (e.target.closest('#pgSend')) { const s = snap(); if (s && typeof s.openReport === 'function') s.openReport(); }
   });
 };
@@ -19251,6 +19278,152 @@ const kwPgH = s => {
   return '<p class="pgLine"><span>社会の語句を漢字で書けた</span><em>' + w.wr + '<small>／' + w.sel + '語</small></em></p>' + meter(w.wr, w.sel) +
     '<p class="pgHint">カードで○になった語句と、過去問で落とした語句のうち、何も見ないで紙に書けた数。' + (w.ng.length ? 'まだ書けない語：' + escP(w.ng.slice(0, 8).join('、')) + (w.ng.length > 8 ? '　ほか' + (w.ng.length - 8) + '語' : '') : '') + '</p>';
 };
+// 直近7日は端末の暦日。集計済みの数と教材の固定名だけで、画面と書き出しに同じ文章を使う。
+const weekNum = n => Number.isSafeInteger(n) && n >= 0 ? n : 0;
+const weekSubject = (deck, card) => {
+  const ex = String(card.ex || '').split('|').pop();
+  if (SUBJ.includes(ex)) return ex;
+  for (const title of [deck.group, deck.title]) {
+    const sj = SUBJ.find(v => String(title).startsWith(v));
+    if (sj) return sj;
+  }
+  const label = deck.group === '間違えた問題' ? deck.title : deck.group;
+  if (/^(漢字|言葉|俳句|短歌)/.test(label)) return '国語';
+  if (/^(生物|地学|化学|物理)/.test(label)) return '理科';
+  if (/^(地理|歴史|公民|年号|憲法)/.test(label)) return '社会';
+  return 'その他';
+};
+const weekReport = s => {
+  const today = new Date(), days = new Map();
+  today.setHours(12,0,0,0);
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(today.getDate()-i);
+    const day = s.dayKey(d.getTime()), l = s.logSt.d[day] || {}, c = s.calcSt.days[day] || {};
+    days.set(ukey(d), {sets:weekNum(l.cards), j:weekNum(l.sqj), h:weekNum(l.sqh), calc:weekNum(c.n),
+      right:weekNum(c.ok), red:0, solo:0, ex:0, marked:0});
+  }
+  const dates = [...days.keys()], from = dates[0], to = dates[6];
+  const when = t => typeof t === 'number' && t > 0 ? days.get(ukey(t)) : null;
+  const rows = new Map(SUBJ.concat('その他').map(k => [k, {ok:0, ng:0, n:0, changed:0, rd:0, solo:0, wait:0, ex:0, all:0, done:0}]));
+  const row = k => rows.get(k) || rows.get('その他');
+  const weak = new Map();
+  // 話題は固定の分類名だけ。束の名前や問題文そのものは出さない。
+  const topics = ['速さ','数と和差','割合と比','場合の数','平面図形','比の文章題','規則性','立体図形',
+    '漢字','慣用句','俳句','四字熟語','敬語','ことわざ','文法','季語','語句','言葉',
+    '消化','血液','植物','動物','人体','地層','気象','天気','天体','水溶液','電気','熱','光','物理','生物','化学','地学',
+    '歴史','地理','地図記号','公民','年号','憲法','工業','貿易','農業'];
+  const seen = new Set();
+  for (const deck of s.visDecks()) for (const card of deck.cards) {
+    if (seen.has(card.id)) continue;
+    seen.add(card.id);
+    const a = row(weekSubject(deck, card)), r = s.rec[card.id]; a.n++;
+    if (!r || !['miss','ok'].includes(r.r)) continue;
+    if (r.r === 'ok') a.ok++; else a.ng++;
+    const d = when(r.t); if (d) { d.marked++; a.changed++; }
+    if (d && r.r === 'miss') {
+      const tag = topics.find(t => (deck.title||'').includes(t)) || topics.find(t => (deck.group||'').includes(t));
+      const label = weekSubject(deck,card) + (tag ? '「' + tag + '」' : '');
+      weak.set(label,(weak.get(label)||0)+1);
+    }
+  }
+  for (const g of s.redoGroups()) for (const it of g.items || []) {
+    const p = s.redoP[it.id] || {}, a = row(g.subject), d = when(p.d), d2 = when(p.d2);
+    a.all++; if (p.d) a.done++;
+    if (d && !(p.z && p.d2)) { a.rd++; d.red++; }
+    if (d2) { a.solo++; d2.solo++; }
+    if (p.d && typeof p.r2 === 'number' && !p.d2) a.wait++;
+  }
+  for (const e of s.D.exams || []) for (const r of e.rounds || []) if (!r.keep)
+    for (const sb of r.subjects || []) for (const m of s.marks(s.pkey(e.school,r,sb))) {
+      const d = when(m.t); if (d) { d.ex++; row(sb.subj).ex++; }
+    }
+  const all = [...days.values()], sum = k => all.reduce((v,d) => v + d[k],0);
+  let paper;
+  try { paper = window.TanteiRead.paperReport(from,to); } catch (_) { paper = null; }
+  const sections = [];
+  const add = (title, ...lines) => sections.push({title, lines});
+  const pending = [...rows].filter(([,a]) => a.wait).sort((a,b) => b[1].wait-a[1].wait);
+  const top = [...weak].sort((a,b) => b[1]-a[1]).slice(0,4);
+  const next = paper && paper.needs ? paper.next : pending.length ? pending[0][0] + 'の「自力でもう一度」から一問試そう。' :
+    sum('h') ? 'ヒントを使った算数を一問、最初の一手から考えてみよう。' :
+    top.length ? top[0][0] + 'の苦手なカードを一枚、答えを見ずに思い出してみよう。' :
+    (paper && paper.next) || '次に解く紙の問題で、問いに合う答えを書けたか一問だけ確かめよう。';
+  add('次の一問', next);
+  add('この7日間の記録',
+    '過去問の「きょうやった」' + sum('ex') + '件　カード' + sum('sets') + 'セット',
+    '解き直し' + sum('red') + '問　自力でもう一度できた' + sum('solo') + '問',
+    '算数ひとつずつ　自力' + sum('j') + '問・ヒントあり' + sum('h') + '問',
+    sum('calc') ? '計算と逆算　初回正解' + sum('right') + '／' + sum('calc') + '問' : '計算と逆算　記録なし');
+  add('国語｜紙の一問・7日間', ...(!paper ? ['紙の記録を読み取れません。'] : !paper.summary ? ['この期間の記録なし'] :
+    [paper.summary, ...paper.lines, '本人のふり返り。ヒントなしは、正解や初見を表しません。']));
+  const visible = [...rows].filter(([k,a]) => k !== 'その他' || a.n || a.all || a.ex);
+  add('教科ごとの7日間', ...visible.map(([k,a]) => k + '　過去問' + a.ex + '件・カード' + a.changed + '枚・解き直し' + a.rd + '問・自力で再挑戦できた' + a.solo + '問'),
+    '過去問はこの端末で付けた印。カードは最後の○・苦手の更新が期間内の枚数。同じカードは一度だけ数えます。');
+  if (top.length) add('最近の苦手なカード',top.map(([topic,n]) => topic + ' ' + n + '枚').join('、'),'7日以内に判定がつき、今も苦手なもの。多い順に4つまで。');
+  add('日別の記録', ...dates.slice().reverse().map(date => {
+    const d = days.get(date);
+    const items = [['過去問',d.ex,'件'],['カード',d.sets,'セット'],['判定更新',d.marked,'枚'],['算数自力',d.j,'問'],['算数ヒント',d.h,'問'],['計算',d.calc,'問'],['直し',d.red,'問'],['自力再挑戦',d.solo,'問']].filter(x => x[1]).map(x => x.join(''));
+    if (paper && paper.byDay[date]) items.push('国語の紙' + paper.byDay[date] + '回');
+    return date.slice(5).replace('-','/') + '　' + (items.join('・') || '上の項目の記録なし');
+  }), '国語の紙は、ねこ探偵で記録した分。ゲームのクリア数は別に集計しています。');
+  const w = s.kwSum();
+  add('今の到達点｜この端末', ...visible.map(([k,a]) => k + '　カード○' + a.ok + '・苦手' + a.ng + '・まだ' + (a.n-a.ok-a.ng) + '枚' + (a.all ? '／解き直し' + a.done + '／' + a.all + '問、自力待ち' + a.wait + '問' : '')),
+    '今ひらける教材だけの集計です。', '社会の語句　紙に漢字で書けた' + w.wr + '語・練習中' + w.ng.length + '語');
+  add('ねこ探偵｜事件18〜22', ...(!paper ? ['読解の記録を読み取れません。'] :
+    [...(paper.reading.length ? paper.reading : ['この7日間に解いた記録なし']),
+      'これまでに練習' + paper.sm.prac + '問・初めて自分で答えた' + paper.sm.solo + '問・おうちの人の確認待ち' + paper.sm.wait + '問']));
+  const games = [];
+  try {
+    const {keys,names} = window.__playPay.collect(), counts = new Map();
+    for (const key of new Set(keys)) {
+      const id = key.split(':')[0]; counts.set(id, (counts.get(id)||0)+1);
+    }
+    for (const [id,n] of counts) games.push((names[id] || 'ゲーム') + ' ' + n + '段階');
+  } catch (_) { games.push('ゲームの記録を読み取れません。'); }
+  add('あそぶ｜これまでにクリアした段階', games.join('、') || '記録なし', 'アプリがクリアを数えられるゲームのみ。');
+  const title = 'ねこの単語帳　' + from + ' 〜 ' + to + '（この端末）';
+  const text = [title, ...sections.map(g => '■ ' + g.title + '\n' + g.lines.join('\n'))].join('\n\n');
+  return {from, to, sections, text};
+};
+const pgWeekOpen = () => {
+  const s = snap(); if (!s) return;
+  const b = $p('pgWeekOpen'), panel = $p('pgWeekView');
+  if (!panel.hidden) { panel.hidden = true; panel.replaceChildren(); b.setAttribute('aria-expanded','false'); return; }
+  panel.hidden = false; b.setAttribute('aria-expanded','true');
+  let r;
+  try { r = weekReport(s); } catch (_) { panel.textContent = '記録を読み取れませんでした。画面を開き直してね。'; return; }
+  panel.innerHTML = '<h3>学習の記録<small>' + r.from.replace(/-/g,'/') + ' 〜 ' + r.to.slice(5).replace('-','/') + '</small></h3>' +
+    '<p class="pgHint">下の内容だけを書き出すよ。名前・書いた答え・おさいふの情報は入りません。</p>' +
+    '<div class="pgWActions"><button id="pgWCopy">コピーする</button><button id="pgWFile">保存する (.txt)</button>' +
+    (typeof navigator.share === 'function' ? '<button id="pgWShare">共有先を選ぶ</button>' : '') +
+    '</div><p class="pgHint" id="pgWMsg" role="status"></p>' +
+    '<textarea id="pgWFallback" aria-label="コピーする記録" rows="5" hidden readonly></textarea>' +
+    r.sections.map(g => '<section><h4>' + escP(g.title) + '</h4>' + g.lines.map(line => '<p>' + escP(line) + '</p>').join('') + '</section>').join('') +
+    '<button id="pgWClose">まとめをとじる</button>';
+  const msg = $p('pgWMsg'), area = $p('pgWFallback');
+  const manual = () => {
+    area.value = r.text; area.hidden = false; area.focus(); area.select(); area.setSelectionRange(0, area.value.length);
+    msg.textContent = '下の文を長押ししてコピーできます。';
+  };
+  $p('pgWCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(r.text); msg.textContent = '7日分をコピーしたよ。'; }
+    catch (_) { manual(); }
+  };
+  $p('pgWFile').onclick = () => {
+    try {
+      const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['\uFEFF',r.text],{type:'text/plain;charset=utf-8'}));
+      a.href = url; a.download = 'ねこの単語帳_学習記録_' + r.to + '.txt';
+      panel.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url),60000);
+      msg.textContent = '保存が始まらないときはコピーを使ってね。';
+    } catch (_) { manual(); }
+  };
+  if ($p('pgWShare')) $p('pgWShare').onclick = async () => {
+    try { await navigator.share({text:r.text}); }
+    catch (err) { if (err.name !== 'AbortError') manual(); }
+  };
+  $p('pgWClose').onclick = () => { b.click(); b.focus(); };
+  b.scrollIntoView({block:'start'});
+};
 const renderPg = (first) => {
   const s = snap();
   if (!s) { closePg(); return; }
@@ -19272,6 +19445,8 @@ const renderPg = (first) => {
     chip('redo', rdT.length > 0, '解き直し', rdT.length ? rdT.join('<br>') : 'まだ', '解き直しのタブを開く。きょうは' + (rdT.length ? rdT.join('と') : 'まだ')) +
     chip('cards', td.cards > 0, 'カード', td.cards ? td.cards + 'セット' : 'まだ', 'カードのタブを開く。きょうは' + (td.cards ? td.cards + 'セットやった' : 'まだ')) +
     chip('calc', td.calc > 0, '計算', td.calc ? td.calc + '回' : '逆算' + cN + '問', '計算と逆算を始める（' + cN + '問）。きょうは' + (td.calc ? td.calc + '回やった' : 'まだ')) + '</div></div>';
+  h += '<button class="pgWeekOpen" type="button" id="pgWeekOpen" aria-expanded="false" aria-controls="pgWeekView"><span><b>7日分の学習記録</b><small>おうちの人へ　コピー・保存</small></span><i aria-hidden="true">＋</i></button>' +
+    '<div class="pgBox" id="pgWeekView" hidden></div>';
   // きょう使った時間
   h += useBoxH(img);
   // 過去問のマス
@@ -31096,7 +31271,7 @@ const ENUM = {
   how1: ['input', 'paper', 'cat', 'draft', 'pick'], how2: ['input', 'paper', 'oral'],
   ev: ['found', 'hint', 'rev'], self: ['yes', 'not', 'unsure'], par: ['ok', 'more', 'hold'],
   opt: ['a', 'b', 'c', 'd'], evc: ['found', 'hint', 'rev', 'skip'], word: ['ok', 'none', 'hint', 'skip'], fit: ['fit', 'nofit', 'unsure'], rv: ['same', 'fix'],
-  ptype: ['emo', 'now', 'sel', 'conc', 'ext']
+  ptype: ['emo', 'now', 'sel', 'conc', 'ext', 'act', 'line', 'end', 'copy', 'focus']
 };
 const pick = (v, list) => list.includes(v) ? v : null;
 const bool = v => v === true;
@@ -31130,7 +31305,14 @@ const rClean = t => {
   return o;
 };
 // 紙で直す入口の記録：練習した型・日付・おうちの人の確認（えらんだときだけ）。紙の中身は残さない
-const rPaperClean = p => ({ t: pick(p.t, ENUM.ptype), d: /^\d{4}-\d\d-\d\d$/.test(p.d) ? p.d : '', par: pick(p.par, ENUM.par) });
+const rPaperClean = p => {
+  const o = { t: pick(p.t, ENUM.ptype), d: /^\d{4}-\d\d-\d\d$/.test(p.d) ? p.d : '', par: pick(p.par, ENUM.par) };
+  if (['solo','help'].includes(p.mode) && ['ok','fix','more'].includes(p.result)) {
+    o.mode = p.mode; o.result = p.result;
+    o.sec = Number.isFinite(p.sec) ? Math.min(86400, Math.max(0, Math.round(p.sec))) : 0;
+  }
+  return o;
+};
 // 読む：ない → 空。こわれている・形がちがう → broken（上書きしない。この回は記録を残さない）
 const rLoad = raw => {
   if (raw == null) return { o: rEmpty(), broken: false };
@@ -31332,13 +31514,13 @@ const menuHTML = () => {
   const sm = rSum(rec);
   return '<p class="tanteiRdSecH" id="tanteiRdSec">自分の答えをみがく（事件18〜21）<small>自分で答えてから、本文を手がかりに直す</small></p>' +
     RCASES.filter(C => C.sec === 1).map(caseBtn).join('') +
-    '<button type="button" class="tanteiRdCase tanteiRdPaperB" data-rd="p"><span class="tanteiRdNo">紙</span><span class="tanteiRdT"><b>自分の紙で直す</b><small>手元の答えと本文を、指でさしながら</small></span></button>' +
+    '<button type="button" class="tanteiRdCase tanteiRdPaperB" data-rd="p"><span class="tanteiRdNo">紙</span><span class="tanteiRdT"><b>自分の紙で直す</b><small>書く前から一問・書いた答えの見直し</small></span></button>' +
     '<p class="tanteiRdSecH">初めての文章でためす（事件22）<small>手がかりなしで、ひとりで答える</small></p>' +
     RCASES.filter(C => C.sec === 2).map(caseBtn).join('') +
     '<div class="tanteiRdSum" id="tanteiRdSum"><span>練習した問題<b>' + sm.prac + '</b></span><span>初めて自分で答えた問題<b>' + sm.solo + '</b></span><span>おうちの人の確認待ち<b>' + sm.wait + '</b></span></div>' +
     (broken ? '<p class="tanteiRdWarnM">' + resc(warnText()) + '</p>' : '');
 };
-const topHTML = () => '<button type="button" class="tanteiWide tanteiRdJump" data-rdj="1">自分の答えをみがく（事件18〜）</button>';
+const topHTML = () => '<button type="button" class="tanteiWide tanteiRdJump" data-rdj="1">自分の答えをみがく（事件18〜）</button><button type="button" class="tanteiWide tanteiMain" data-rd="p">自分の紙で直す</button>';
 
 /* ---------- 画面の骨組み（はじめてひらくときに、ねこ探偵の .tanteiIn に足す） ---------- */
 const build = () => {
@@ -32519,7 +32701,7 @@ const fReview = i => {
   after(30, () => layoutDoc(false));
 };
 /* ---------- 自分の紙で直す（手元の答えと本文を、指でさしながら） ----------
-   型ごとに、短い問いを一つずつ。写真や書いた文はもとめない。記録に残すのは、練習した型と、おうちの人の確認（えらんだときだけ）。 */
+   型ごとに、短い問いを一つずつ。写真や書いた文はもとめない。手順に沿った直しは型と任意の親の確認、書く前からの一問は型とヒント有無、自己評価、画面の秒数。 */
 let PP = null;
 const PTYPES = [
   ['emo', '気持ちの変化', '自分の答えで、残したいところを指でさそう。',
@@ -32533,6 +32715,112 @@ const PTYPES = [
   ['ext', '抜き出し', '自分が写した所の、はじめの字とおわりの字を指でさそう。',
     ['本文の答えの所の、はじめの字とおわりの字を指でさそう。', 'まん中の字も、一字ずつ指で追おう。', '字数は合っている？指で数えよう。'], 'ヒントをとじて、本文を見ながら、紙に写し直そう。']
 ];
+// 紙に書く前からの一問。自分で書く回には型・色・問いのヒントを出さない。
+const PFOCUS = {
+  act: ['理由と行動', '問いの中で、何を説明するのかが分かる言葉はどこ？', '「どうすれば」なら、だれが何をする？　本文でその行動をさがそう。', 'その行動をすすめる理由は、本文のどこかな？', '理由のほかに、だれが何をすればよいかも書けた？', '次は、理由を残して「だれが何をする」を一つ足そう。'],
+  line: ['一文のはし', '「一文」と書いてあるかな。まず、問いに答える所を本文でさそう。', 'その文の書き出しから、文が終わるところまでを指でなぞろう。', '一文まるごとで、字数のきまりに合う？　それから両はしの指定を見よう。', '一文の途中で切っていない？　句読点の数え方も確かめよう。', '次は、一文を最後まで指でなぞってから、はしの字を数えよう。'],
+  sel: ['合う・合わない', '本文に合うもの？　合わないもの？　問いの言葉を指でさそう。', 'いくつえらぶのかな？', 'えらぶもの一つずつ、決め手になった言葉を本文と見くらべよう。', '問いの向きと、えらぶ数は合っていた？　一つずつ根拠を言えるかな。', '次は「合う・合わない」と、えらぶ数を先に指でさそう。'],
+  end: ['答えのおわり', '問いの最後を読もう。どんな聞き方をしている？', '「なぜ」なら理由、「どのようなこと」なら出来事。どう結ぶと自然かな？', '問いと答えを続けて、頭の中で言ってみよう。', '問いと答えを続けて読んで、文のおわりはつながった？', '次は、問いと答えの最後を続けて読んでみよう。'],
+  copy: ['写した字', '問いを読んで、本文のどこを写すか指でさそう。', '書き出す字の位置を確かめよう。', '似た漢字はあるかな。短く区切って写そう。', '真ん中も含めて、本文と一字ずつ同じだった？', '次は、写した文の真ん中も一字ずつ合わせよう。'],
+  focus: ['何について書くか', '問いの中で、だれのこと、何のことを聞かれている？', '使う言葉が指定されていたら、一つずつ指でさそう。', 'その言葉は、どれも聞かれたものについて説明しているかな？', '答えの途中で、別の人やものの話に変わらなかった？', '次は、問いの「何について」と答えの主語を見くらべよう。']
+};
+const pKinds = Object.keys(PFOCUS);
+const pButton = (key, text, main) => '<button type="button" class="tanteiWide' + (main ? ' tanteiMain' : '') + '" data-rpp="' + key + '">' + text + '</button>';
+const pList = () => pKinds.map(k => pButton('kind:' + k, PFOCUS[k][0])).join('');
+// 画面が隠れた間は除く。紙に書く間も含む画面時間の目安で、試験の所要時間ではない。
+const pClock = () => {
+  if (!PP || !PP.phase) return;
+  const now = performance.now();
+  if (PP.start != null) PP.ms += Math.max(0, now - PP.start);
+  PP.start = document.hidden ? null : now;
+};
+document.addEventListener('visibilitychange', pClock);
+const pNew = () => ({phase:'write', t:null, par:null, help:false, i:0, ms:0, start:performance.now()});
+const pPaintNew = warn => {
+  const f = PFOCUS[PP.t];
+  const box = (tag, q, foot) => '<div class="tanteiPaper tanteiRdCaseP"><p class="tanteiRdPNo">' + tag + '</p><p class="tanteiRdPStep">' + q + '</p>' + (foot ? '<p class="tanteiRdSmall">' + foot + '</p>' : '') + '</div>';
+  let html = '';
+  if (PP.phase === 'write') {
+    html = box(PP.help ? 'ヒントをとじたよ' : 'まずは、ひとりで', PP.help ? '問いにもどって、自分の言葉で紙に答えよう。' : '紙の問いを読もう。何を答えればいいかな？', '一問だけ、紙に答えよう。答え合わせは書いたあとで。') +
+      pButton('wrote','紙に書いた',true) + pButton('help','ヒントがほしい') + pButton('cancel','記録せずにもどる');
+  } else if (PP.phase === 'help' || PP.phase === 'check') {
+    const help = PP.phase === 'help';
+    html = box(help ? 'ヒント' : '書いたあとで', help ? 'どこで迷った？' : 'どこを確かめたい？', '一つえらぼう。') + pList() + pButton('backWrite',help ? 'ヒントをとじる' : 'まだ書いている');
+  } else if (PP.phase === 'hint') {
+    html = box(f[0] + '　' + (PP.i+1) + '／3', f[PP.i+1]) +
+      pButton('backWrite','ヒントをとじて書く',true) + (PP.i < 2 ? pButton('hintNext','もう一つヒント') : '') + pButton(PP.i ? 'hintPrev' : 'help', PP.i ? '一つもどる' : 'ほかのヒント');
+  } else if (PP.phase === 'review') {
+    html = box('答え合わせ　' + f[0], f[4], '手元の解説とくらべよう。合っていたところは残して、足りないところだけ直そう。') +
+      pButton('result:ok','はじめからできた',true) + pButton('result:fix','見直して直せた') + pButton('result:more','まだ迷っている') +
+      pButton(PP.help ? 'backWrite' : 'checkAgain', PP.help ? '書くところにもどる' : '確かめるところを変える');
+  } else {
+    const done = PP.saved;
+    html = box(f[0] + (PP.help ? '　ヒントあり' : '　ヒントなし'), PP.result === 'ok' ? '自分で確かめられたね。' : PP.result === 'fix' ? '自分で直せたところが、今日の発見だね。' : '迷ったところが分かったね。', PP.result === 'ok' ? '次は別の文章でもやってみよう。' : f[5]) +
+      (done ? '<p class="tanteiRdSmall" role="status">' + (done === 'ok' ? 'この端末に記録したよ。' : '今回は記録できなかったよ。') + '</p>' + pButton('finish','ここでおしまい',true)
+       : pButton('save','この一問を記録する',true) + pButton('redoCheck','えらび直す'));
+  }
+  E.sheet.innerHTML = html + warn;
+  E.sheet.scrollTop = 0;
+};
+const pNewAct = a => {
+  if (PP.saved) { if (a === 'finish') { PP = null; toMenu(); } return; }
+  if (a === 'cancel') PP = {t:null, i:0, par:null};
+  else if (a === 'help') { PP.phase = 'help'; PP.help = true; }
+  else if (a === 'backWrite') PP.phase = 'write';
+  else if (a === 'wrote') PP.phase = PP.t ? 'review' : 'check';
+  else if (a === 'checkAgain') { PP.t = null; PP.phase = 'check'; }
+  else if (a.startsWith('kind:') && pKinds.includes(a.slice(5))) {
+    PP.t = a.slice(5); PP.i = 0; PP.phase = PP.phase === 'help' ? 'hint' : 'review';
+  } else if (a === 'hintNext' && PP.i < 2) PP.i++;
+  else if (a === 'hintPrev' && PP.i) PP.i--;
+  else if (a.startsWith('result:')) { PP.result = a.slice(7); PP.phase = 'end'; }
+  else if (a === 'redoCheck') PP.phase = 'review';
+  else if (a === 'save' && PP.phase === 'end') {
+    pClock(); readRec();
+    PP.saved = 'failed';
+    if (!broken && !nosave) {
+      rPaperAdd(rec, { t:PP.t, d:rToday(), mode:PP.help ? 'help' : 'solo', result:PP.result, sec:Math.round(PP.ms/1000) });
+      if (saveRec()) PP.saved = 'ok';
+    }
+  }
+  paintPaper();
+};
+// 読むだけ。書いた答え・入力文字・写真は取り出さない。
+const paperReport = (from, to) => {
+  const raw = localStorage.getItem(RKEY), state = rLoad(raw);
+  if (state.broken || nosave) throw new Error('reading unavailable');
+  const o = state.o, inRange = x => x.d >= from && x.d <= to;
+  const ps = (o.paper || []).filter(inRange), tracked = ps.filter(p => p.mode);
+  const n = tracked.length, solo = tracked.filter(p => p.mode === 'solo').length;
+  const old = ps.length - n, total = tracked.reduce((v,p) => v + (p.sec || 0), 0);
+  const elapsed = total < 60 ? '1分未満' : Math.floor(total / 60) + '分' + (total%60 ? total%60 + '秒' : '');
+  const summary = (n ? 'ヒントなし' + solo + '回・ヒントあり' + (n-solo) + '回（画面を開いた目安 ' + elapsed + '）' : '') +
+    (old ? (n ? '、' : '') + '手順に沿った練習' + old + '回' : '');
+  const lines = [], latest = new Map();
+  for (const k of pKinds) {
+    const list = tracked.filter(p => p.t === k);
+    if (!list.length) continue;
+    const count = r => list.filter(p => p.result === r).length;
+    lines.push(PFOCUS[k][0] + '　はじめからできた' + count('ok') + '・直せた' + count('fix') + '・迷い' + count('more'));
+    latest.set(k, list[list.length-1]);
+  }
+  for (const [k,name] of PTYPES) {
+    const count = ps.filter(p => !p.mode && p.t === k).length;
+    if (count) lines.push(name + '　手順に沿って' + count + '回');
+  }
+  const focus = tracked.slice().reverse().find(p => latest.get(p.t) === p && p.result !== 'ok');
+  const next = focus ? PFOCUS[focus.t][5] : n ? '次は別の文章で、ヒントを開かず一問だけ試そう。' : '';
+  const sm = rSum(o), tries = o.tries.filter(inRange);
+  const reading = RCASES.map(c => {
+    const set = RDATA.groups[c.g], a = tries.filter(t => set.includes(t.q));
+    if (!a.length) return '';
+    const first = a.filter(t => t.solo && t.first && t.sub1 && !t.fp).length;
+    return '事件' + c.no + ' ' + c.name + '　完了' + a.filter(t => t.done).length + '回・途中' + a.filter(t => !t.done).length + '回／初見で自分で答えた' + first + '問';
+  }).filter(Boolean);
+  const byDay = {};
+  for (const p of ps) byDay[p.d] = (byDay[p.d]||0)+1;
+  return {summary, lines, next, needs:!!focus, reading, sm, byDay};
+};
 const pSteps = t => { const T = PTYPES.find(x => x[0] === t); return [T[2]].concat(T[3], [T[4], '前の答えと見くらべよう。手元の解説の答えの例とも、くらべよう。']); };
 const openPaper = () => {
   caseNo = 0; R = null; SET = null; closePop(-1);
@@ -32545,9 +32833,12 @@ const openPaper = () => {
 const paintPaper = () => {
   H.title('自分の紙で直す');
   const warn = '<p class="tanteiRdWarnM" id="tanteiRdWarn"' + (warnText() ? '' : ' hidden') + '>' + resc(warnText()) + '</p>';
+  if (PP.phase) { pPaintNew(warn); return; }
   if (!PP.t) {
     E.sheet.innerHTML =
-      '<div class="tanteiPaper tanteiRdCaseP"><h3 class="tanteiH3">自分の紙で直す</h3><p class="tanteiRdSmall">手元に、問題と自分の答えを出そう。どの型の問題？</p>' + warn + '</div>' +
+      '<div class="tanteiPaper tanteiRdCaseP"><h3 class="tanteiH3">自分の紙で直す</h3><p class="tanteiRdSmall">手元に、問題と本文を出そう。自分で考えて、迷ったらヒントを開けるよ。</p>' + warn + '</div>' +
+      pButton('start','書く前から一問',true) +
+      '<p class="tanteiRdSecH">書いた答えを直す<small>いっしょに手順をたどるよ</small></p>' +
       PTYPES.map(T => '<button type="button" class="tanteiRdCase" data-rpt="' + T[0] + '"><span class="tanteiRdT"><b>' + T[1] + '</b></span></button>').join('') +
       '<button type="button" class="tanteiWide" data-rgo="menu">事件ファイルにもどる</button>';
     E.sheet.scrollTop = 0;
@@ -32573,6 +32864,8 @@ const paintPaper = () => {
 const pSave = () => { readRec(); if (broken) return; rPaperAdd(rec, { t: PP.t, d: rToday(), par: PP.par }); if (!saveRec()) paintWarn(); };
 const pAct = d => {
   if (!PP) return;
+  if (d.rpp === 'start' && !PP.phase) { PP = pNew(); paintPaper(); return; }
+  if (PP.phase) { if (d.rpp) pNewAct(d.rpp); return; }
   if (d.rpt != null) { PP = { t: d.rpt, i: 0, par: null }; paintPaper(); return; }
   const a = d.rpp;
   if (a === 'next') { PP.i++; paintPaper(); return; }
@@ -32581,7 +32874,7 @@ const pAct = d => {
   if (a === 'end') { pSave(); PP = null; toMenu(); return; }
   if (a === 'types') { pSave(); PP = { t: null, i: 0, par: null }; paintPaper(); }
 };
-window.TanteiRead = { menuHTML, topHTML, click, canLeave, reset };
+window.TanteiRead = { paperReport, paperActive: () => !!(PP && E && !E.root.hidden && !E.sheet.hidden), menuHTML, topHTML, click, canLeave, reset };
 // 手元の試験のときだけ：いまのようす（書いた文は返さない。長さだけ）
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiReadState = () => R ? {
   q: R.q.id, ph: R.ph, ci: R.ci, n: R.n, first: R.first, with: R.with, mode: R.mode, mode2: R.mode2, sub1: R.sub1, sub2: R.sub2, solo: R.solo, how1: R.how1, how2: R.how2,
