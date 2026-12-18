@@ -425,6 +425,44 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .news li small{color:var(--sub);font-weight:700;font-size:12px;margin-left:6px}
 .news .more{margin:0 0 10px;color:var(--sub);font-weight:700;font-size:14px}
 .news .btn{flex:none;width:100%;background:var(--btn);color:#fff;box-shadow:0 4px 0 var(--deep)}
+/* ASAMENU: planned study, independent of the selected tab */
+#asa{margin:6px 0 14px;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+#asa .amBox{background:var(--paper);border-radius:20px;padding:14px 15px 10px;box-shadow:0 4px 0 var(--deep)}
+#asa .amHead,#asa .amRow,#asa .amFiles{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#asa .amHead{font-size:13px;font-weight:800;justify-content:space-between;color:var(--sub)}
+#asa .amHead b{color:var(--ink);background:var(--rule);padding:3px 8px;border-radius:10px}
+#asa .amSteps{display:flex;gap:5px;margin:10px 0 11px}
+#asa .amSteps i{flex:1;height:6px;background:var(--rule);border-radius:4px}
+#asa .amSteps .amNow{background:#f6a52c}
+#asa .amSteps .amDone{background:#2caa8c}
+#asa h2{font-size:clamp(19px,5vw,23px);font-weight:900;margin:3px 0;line-height:1.4}
+#asa p{margin:4px 0 10px;line-height:1.55;font-size:15px;font-weight:600}
+#asa button,#asa a,#asa summary{cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center;line-height:1.4;font-weight:700;font-size:14px;border-radius:12px;padding:6px 9px}
+#asa :focus-visible{outline:3px solid #ec930e;outline-offset:1px}
+#asa .amGo{width:100%;font-size:18px;color:white;background:#2448bd;min-height:50px;box-shadow:0 3px 0 #152e82;margin:5px 0 6px;gap:10px}
+#asa .amGo:active{transform:translateY(2px)}
+#asa .amFiles{margin-bottom:9px;gap:6px}
+#asa .amFiles a,#asa .amAlt{color:var(--ink);background:var(--rule);flex:1;text-decoration:underline;text-underline-offset:3px}
+#asa .amRow{justify-content:space-between;gap:3px}
+#asa .amRow button{padding:6px 4px;flex:1}
+#asa summary{border-top:1px solid var(--rule);border-radius:0;color:var(--sub);justify-content:space-between;padding:8px 2px 2px}
+#asa summary::after{content:'＋';font-size:18px}
+#asa details[open] summary::after{content:'−'}
+#asa summary::-webkit-details-marker{display:none}
+#asa ol{font-size:14px;margin:7px 0 12px;padding-left:1.6em}
+#asa li{margin:6px 0}
+#asa small{font-size:13px;font-weight:700;color:var(--sub)}
+#asa .amMini{background:var(--soft);color:var(--softink);border-radius:14px;width:100%}
+#asa .amStop{font-size:14px;color:var(--sub)}
+#asa .amWarn{color:var(--red)}
+#asa .amTools{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+#asa .amTools button{background:var(--rule);flex:auto}
+#asa .amTools button[aria-pressed=true]{background:#2448bd;color:white}
+#asa .amWhy{margin-top:8px;border-top:1px dashed var(--sub);padding-top:8px}
+#asa .amTitle{display:flex;align-items:center;gap:8px}
+#asa .amTitle svg{flex:none;width:31px;height:31px}
+#asa .amNext{font-size:13px;color:var(--sub);margin-bottom:7px}
+
 /* きょうのメニュー */
 .rep{white-space:pre-wrap;font:inherit;font-size:14px;font-weight:700;line-height:1.65;background:var(--soft);color:var(--softink);border-radius:12px;padding:10px 12px;max-height:34vh;overflow:auto;margin:8px 0;-webkit-user-select:text;user-select:text}
 .repnote{font-size:13px;color:var(--sub);margin:4px 0 0}
@@ -6179,6 +6217,7 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
       <h1>ねこの単語帳</h1>
       <button class="mute" id="mute" aria-label="音"></button>
     </div>
+    <section id="asa" aria-label="きょうの予定" hidden></section>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="redo">解き直し</button>
       <button role="tab" data-tab="cards">カード</button>
@@ -10093,7 +10132,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
 
   /* ---------- screens ---------- */
   let view = 'main';
-  const show = v => { view = v; for (const id of ['main', 'vview', 'play', 'done', 'calc', 'r2v']) $(id).hidden = id !== v; };
+  const show = v => {
+    view = v; for (const id of ['main', 'vview', 'play', 'done', 'calc', 'r2v']) $(id).hidden = id !== v;
+    if (v==='done' && asaBusy) { $('againBtn').textContent='きょうの予定へ'; $('againWeak').hidden=true; }
+    if (v==='main' && asaBusy) asaReturn();
+  };
   const setTab = t => { ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0; };
 
   const renderMain = () => {
@@ -10113,6 +10156,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (ui.tab === 'cards' && D) renderCards();
     if (ui.tab === 'log' && D) renderLog();
     if (ui.tab === 'money') renderMoney();
+    asaPaint();
     setCat('headCat', 'norm');
     try { if (window.NekoBag) window.NekoBag.home(); } catch (e) {}   // 推しねこバッグ：ホームの帯
   };
@@ -11267,7 +11311,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // startSession が呼ぶ。段で解く算数のカードだけの回なら、1問ずつの形にする
   const sqInit = o => {
     const on = o.kind === 'deck' && sqAvail() && o.cards.length > 0 && o.cards.every(nstHas);
-    sess.sq = on ? { from: lastDeck, base: lastDeck === '*sansu' ? +sqDay().sqt || 0 : 0, n: 0, j: 0, h: 0, x: 0, yen: 0, combo: 0, best: 0, stamp: 0, clear: false, cleared: false, reached: {}, last: null, cats: [] } : null;
+    sess.sq = on ? { asa:!!o.asa, from: lastDeck, base: lastDeck === '*sansu' ? +sqDay().sqt || 0 : 0, n: 0, j: 0, h: 0, x: 0, yen: 0, combo: 0, best: 0, stamp: 0, clear: false, cleared: false, reached: {}, last: null, cats: [] } : null;
     $('sqStop').hidden = true; $('nextBtn').textContent = 'つぎへ';
     $('sqWal').hidden = true; $('sqWal').innerHTML = '';
   };
@@ -11275,9 +11319,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const sqBar = () => {
     const S = sess && sess.sq; if (!S) return;
     const i = sess.i, at = S.base + i;
-    if (S.from === '*sansu') $('pos').textContent = at < 3 ? (at + 1) + '／3' : (at + 1) + '問目';
+    if (S.asa) $('pos').textContent = '1／1';
+    else if (S.from === '*sansu') $('pos').textContent = at < 3 ? (at + 1) + '／3' : (at + 1) + '問目';
     else $('pos').textContent = i < sess.total ? (i + 1) + '／' + sess.total : (i + 1) + '問目';
-    $('meterFill').style.width = Math.min(100, (S.from === '*sansu' ? (S.base + S.n) / 3 : S.n / Math.max(1, sess.total)) * 100) + '%';
+    $('meterFill').style.width = Math.min(100, (!S.asa && S.from === '*sansu' ? (S.base + S.n) / 3 : S.n / Math.max(1, sess.total)) * 100) + '%';
     $('sqWal').hidden = !(S.yen > 0); $('sqWal').innerHTML = S.yen > 0 ? '+' + ym(S.yen) : '';
   };
   // カードを描いたあと（renderCard のおわり）：1問ずつの回は、いっしょに解こうをすぐ開く（押したタップの中で開く）
@@ -11345,7 +11390,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     sqBag();
     sqBar();
     $('sqStop').hidden = false;
-    $('nextBtn').textContent = sess.i + 1 < sess.q.length ? 'つぎの問題' : 'もう1問';
+    $('nextBtn').textContent = S.asa ? 'まとめを見る' : sess.i + 1 < sess.q.length ? 'つぎの問題' : 'もう1問';
     docks('dockNext');
     setTimeout(() => { if (sess && sess.answered && curCard() === c) { snd('flip'); setFlip(true); } }, 380);
     const w = kill ? '苦手をたおした！' : clear ? '3問クリア！' : ok ? (S.combo >= 2 ? S.combo + '問つづけて自力！' : pick(['自力で解けた！', 'すごいにゃ！', 'かんぺき！'])) : pick(['最後まで考えたね！', 'よくがんばったね！', 'できたね！']);
@@ -11379,6 +11424,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   // つぎの問題（つぎへのボタン）：ならんでいなければ1問足す。足せないときは、まとめへ
   const sqNext = () => {
+    if (sess.sq && sess.sq.asa) { sqFinish(); return; }
     if (sess.i + 1 >= sess.q.length) { const c = sqExtra(); if (!c) { finish(); return; } sess.q.push(c); }
     sess.i++; sess.on = false; renderCard();
   };
@@ -12096,6 +12142,14 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   // つぎの過去問：丸つけがまだの教科（解いた日か、答えを開いた日の古い順）→ 途中の回の残りの教科（残りが少ない回から。同じなら、さいごに解いた回から）→ なければ null
   const kkNext = () => {
+    if (asaPriv && asaPriv.first && asaDay(new Date())<=asaPriv.end) {
+      const now = new Date(), s=asaRead(asaDay(now)), rule=asaRule(now);
+      if (s.rest || rule.sealed || (s.mode||rule.kind)!=='full') return null;
+      const q=asaExams(now,asaPriv), x=q.today||q.late||q.next;
+      if (!x) return null;
+      if (q.today || q.late) return x.s.ans && x.s.score==null && saiTot(x.k,x.s)==null ? {...x,mode:'sai'} : null;
+      return {...x,mode:'solve',left:x.r.subjects.filter(v=>v.score==null && !solves(v,pkey(x.e.school,x.r,v)).length).length};
+    }
     const pend = [], part = [];
     for (const e of (D.exams || [])) for (const r of e.rounds) {
       if (r.keep) continue;
@@ -12115,7 +12169,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const sub = x && x.mode === 'sai' ? sp('まだ丸つけしていない') + sp('教科があるよ。') + nm :
       did ? sp('きょうの過去問は、') + sp('おわり！') :
       x ? sp('つぎは、') + nm + sp('。') + (x.r.subjects.length > 1 && x.r.minScore ? sp('あと' + x.left + '教科で、') + sp('合格最低点とくらべられるよ') : '') :
-      sp('過去問のタブから、') + sp('1教科えらぼう');
+      sp('過去問のタブで、') + sp('記録を見よう');
     return '<button class="menu kkm' + (did ? ' did' : '') + '" id="mKako"><span><b>' + sp('過去問　') + sp(x && x.mode === 'sai' ? '丸つけ' : '1教科') + '</b><small>' + sub + '</small></span><span class="ck">' + (n ? '○' + n + '教科' : '') + '</span></button>';
   };
   const tkOpen = () => { const nx = tkToday().out[0]; if (!nx) setTab('redo'); else if (nx.self) openBlank(nx.it.id); else openItem(nx.it.id); };
@@ -12123,7 +12177,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   /* TK-MENU-END */
   const todayMenuH = () => {
     const dl = daysLeft(), st = streakN(), dy = dailyNow(), p = todayPool();
-    let h = '<div class="today"><p class="sec">きょうのメニュー' + (dl > 0 ? '<small>2月1日まで、<span style="white-space:nowrap">あと' + dl + '日</span></small>' : '') + '</p>';
+    let h = '<div class="today"><p class="sec">自分でえらぶ' + (dl > 0 ? '<small>2月1日まで、<span style="white-space:nowrap">あと' + dl + '日</span></small>' : '') + '</p>';
     h += sqMenuH();   // きょうの算数（sq）：いちばん上
     h += tkMenuH() + kkMenuH();   // 取り返す3問と過去問（tk）
     h += '<button class="menu' + (dy.calc ? ' did' : '') + '" id="mCalc"><span><b>計算と逆算　' + CALC_N + '問</b><small>入試で毎回出る形。長い式も2問。紙に書いてから答えを入れる</small></span><span class="ck">' + (dy.calc ? '○' + dy.calc + '回' : '') + (calcSt.run > 1 ? '<small>全問正解<br>' + calcSt.run + '回つづき</small>' : '') + '</span></button>';
@@ -13400,7 +13454,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('quit').addEventListener('click', () => { if (sess && sess.sq && sess.sq.n) finish(); else leavePlay(); });   // きょうの算数（sq）：1問でも進んでいたら、まとめを出す
   $('toHome').addEventListener('click', leavePlay);
   $('doneQuit').addEventListener('click', leavePlay);
-  $('againBtn').addEventListener('click', again);
+  $('againBtn').addEventListener('click', () => asaBusy ? leavePlay() : again());
   $('againWeak').addEventListener('click', startWeak);
   $('catVidBtn').addEventListener('click', playCatVideo);
   $('card').addEventListener('click', () => { if (sess) flip(!sess.on); });
@@ -13506,6 +13560,318 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       localStorage.setItem(FIXK, JSON.stringify({ at: Date.now(), n }));
     } catch (e) {}
   })();
+  /* ASAMENU-BEGIN 2026/12/18. Date decisions are local. No changes to rewards, scoring or unlocks. */
+  const asaDay = d => [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+  const asaShift = (d,n) => new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+  const asaRule = d => {
+    const iso = asaDay(d), wd = d.getDay(), md = iso.slice(5);
+    if (iso >= '2027-02-01') return {name:'入試の日',kind:'off',sealed:true};
+    if (iso >= '2027-01-28') return {name:'仕上げ',kind:md==='01-31'?'one':'short',sealed:true};
+    if ((md >= '12-26' && md <= '12-29') || (md >= '01-04' && md <= '01-07')) return {name:'冬期講習',kind:'short',sealed:true};
+    if (['01-08','01-09','01-16','01-17','01-24'].includes(md)) return {name:'テスト・塾の日',kind:'one',sealed:true};
+    if (iso >= '2026-12-30' && iso <= '2027-01-03') return {name:'年末年始',kind:md==='01-01'?'one':'short'};
+    if (wd === 0) return {name:'日曜',kind:'one'};
+    if (wd===6 || (iso<'2027-01-25' && (wd===2 || wd===4))) return {name:iso<'2026-12-26'?'塾の前に':'短めの日',kind:'short'};
+    return {name:'じっくりの日',kind:'full'};
+  };
+  const asaPeriod = iso => iso<'2026-12-26' ? '途中まで解けた問題を、答えまで。' :
+    iso<'2027-01-11' ? '短く続けよう。まちがえた所をひとつ。' :
+    iso<'2027-01-25' ? '時間を計って、見直す時間も残そう。' : 'できる問題を、ていねいに。';
+  const asaKey = 'tangocho-asa-v1';
+  let asaPriv = null, asaKeyUsed = null, asaCache = null, asaError = false, asaSmall = false, asaOpen = false, asaBusy = false;
+  const asaLoad = async key => {
+    asaKeyUsed = key;
+    try {
+      const plain = await openBox(b64d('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'),key);
+      if (key !== aesKey) return;
+      asaPriv = JSON.parse(new TextDecoder().decode(plain));
+    } catch (_) { if (key!==aesKey) return; asaPriv = {}; }
+    asaPaint();
+  };
+  const asaRead = iso => {
+    if (!asaCache || asaCache.day!==iso) {
+      const q = readLS(asaKey);
+      asaCache = {day:iso, mode:'', skip:[], rest:false, hold:'', paper:false};
+      if (q && q.day===iso) {
+        if (['one','short','full'].includes(q.mode)) asaCache.mode=q.mode;
+        if(typeof q.card==='string' && q.card.length<120) asaCache.card=q.card;
+        if (Array.isArray(q.skip)) asaCache.skip=q.skip.filter(k=>typeof k==='string').slice(0,8);
+        asaCache.rest=q.rest===true;
+        asaCache.paper=q.paper===true;
+        if (['review','jp','word','math','calc','sci','exam','check'].includes(q.hold)) asaCache.hold=q.hold;
+      }
+      asaSmall=false; asaOpen=false; asaBusy=false;
+    }
+    return asaCache;
+  };
+  const asaSave = () => { asaError=!writeLS(asaKey,asaCache); };
+  const asaPaperN = day => {
+    try { return Number(window.TanteiRead.paperReport(day,day).byDay[day]) || 0; } catch (_) { return 0; }
+  };
+  const asaScience = () => {
+    const ds = visDecks().filter(d=>d.group==='理科' && deckCards(d).length);
+    const rated = ds.map(d=>{
+      const cards = deckCards(d), bad = cards.filter(c=>rec[c.id] && rec[c.id].r==='miss').length;
+      const due = cards.filter(c=>isDue(rec[c.id],Date.now())).length;
+      const hit = /気体|空気|電気|電流|光と|実験|水溶液|ものの燃え|物のすがた/.test(d.title);
+      return {d, weight:bad*20 + Math.min(8,due) + (hit?5:0),last:Math.max(0,...cards.map(c=>Number((rec[c.id]||{}).t)||0))};
+    });
+    return rated.sort((a,b)=>b.weight-a.weight || a.last-b.last)[0]?.d;
+  };
+  const asaExams = (now,priv,reserved) => {
+    const t0=dayStart(now), y=dayStart(asaShift(now,-1)), today=[], yesterday=[], todo=[], late=[];
+    const labels=['算数','理科','国語','社会'];
+    for (const e of D.exams||[]) {
+      const a=e.school===priv.first, b=e.school===priv.second;
+      if (!a && !b) continue;
+      for (const r of e.rounds||[]) {
+        if (r.keep || Number(r.year)>=2026) continue;
+        const round = r.year+'|'+r.round;
+        const order=(a ? ['2023|第1回','2024|第1回','2025|第2回','2022|第1回','2024|第2回','2021|第1回'] :
+          ['2025|第2回','2024|第2回','2025|第3回','2024|第3回']).indexOf(round);
+        for (const s of r.subjects||[]) {
+          const k=pkey(e.school,r,s), sv=solves(s,k), last=sv.length?sv[sv.length-1].t:0;
+          const x={e,r,s,k,a,order,round,last, label:(e.short||e.school)+' '+r.year+'年度'+r.round+' '+s.subj,
+            min:Number(s.min)||(s.subj==='社会'||s.subj==='理科'?40:50)};
+          if (last && dayStart(last)===t0) today.push(x);
+          if (sv.some(v=>dayStart(v.t)===y)) yesterday.push(x);
+          if (!reserved?.has(k) && last && last<t0 && s.ans && s.score==null && saiTot(k,s)==null && !s.date && marks(k).length && t0-last<7*86400000) late.push(x);
+          if (reserved?.has(k) || order<0 || s.score!=null || last || (sai.open&&sai.open[k]) || saiTot(k,s)!=null) continue;
+          if (a && (priv.skip||[]).some(v=>v===round || v===round+'|'+s.subj)) continue;
+          if (b && !['国語','算数'].includes(s.subj)) continue;
+          todo.push(x);
+        }
+      }
+    }
+    // A reserve-school session about once per four full slots. An omitted session never doubles the next day's load.
+    const dates=['12-23','01-13','01-22','01-26'];
+    const sub=dates.includes(asaDay(now).slice(5));
+    const rank=x=>(x.a===sub?100:0)+10*x.order+labels.indexOf(x.s.subj);
+    todo.sort((l,r)=>rank(l)-rank(r));
+    return {today:today[0], yesterday:yesterday[0], next:todo[0], late:late.sort((a,b)=>b.last-a.last)[0]};
+  };
+  const asaPair = (x,priv) => {
+    if(!x || !priv.links || x.a==null) return null;
+    const keys=['paper','sheet'].map(f=>[x.a?'a':'b',x.round,x.s.subj,f].join('|'));
+    return keys.every(k=>priv.links[k]) ? keys : null;
+  };
+  const asaBuild = (now,priv,state) => {
+    const iso=asaDay(now), t0=dayStart(now), rule=asaRule(now), wd=now.getDay();
+    const kind=rule.kind==='off'?'off':state.mode==='full' && rule.sealed?rule.kind:(state.mode||rule.kind);
+    const list=[], add=(id,title,hint,btn,done,extra)=>list.push({id,title,hint,btn,done:!!done,...extra});
+    if (kind==='off') return {list,rule,kind};
+    const d=dailyNow(), lg=sqDay(), exam=asaExams(now,priv), y=exam.yesterday;
+    const didPaper=asaPaperN(iso), doneMath=(Number(lg.sqj)||0)+(Number(lg.sqh)||0);
+    const special=iso==='2026-12-18', other=iso==='2026-12-21';
+    const regular=kind==='full' && !rule.sealed, quiet=kind==='one';
+    const raw=allItems(), on=t=>!!t && dayStart(t)===t0;
+    const worked = raw.filter(x=>{const p=redoP[x.it.id]||{};return on(p.d)||on(p.d2)||on(p.a2);});
+    const cand=tkCand(t0).map(x=>x.math && !x.d && x.self ? {...x,self:false}:x);
+    const match=x=>y && tkKey(x.g)===y.k;
+    const tried=worked.find(match), prior=cand.find(match);
+    const canTest=cand.find(x=>x.math && x.d && x.self);
+    const pick=prior || canTest || cand.find(x=>x.math && x.near) || cand.find(x=>x.self) || cand[0];
+    const jp = (label,hint,files)=>add('jp',label,hint,'書く前から一問',didPaper,{files});
+    const rev = (x,finished) => {
+      const p=redoP[x.it.id]||{}, independently=!!(p.d && on(p.d2) && dayStart(p.d)<t0);
+      add('review',x.g.subject+'　'+x.it.label,x.g.year+'年度'+x.g.round+'。'+(x.self?'前の答えをかくして、一人で解いてみよう。':'どこまで合っていたかな。一つずつ確かめよう。'),x.self?'自分で解く':'一緒に直す',finished,
+        {x, files:asaPair({a:x.g.school===priv.first?true:x.g.school===priv.second?false:null,round:x.g.year+'|'+x.g.round,s:{subj:x.g.subject}},priv), result:independently?'別の日に自力で正解':on(p.d2)?'自力で正解':on(p.d)?'練習した':'答えを見た'});
+    };
+    const math = () => {
+      if (sqAvail() && sqPool().length) add('math','算数をひとつずつ　1問','図や式を見て、最初の一歩から。迷ったらヒントを開いていいよ。','算数をはじめる',doneMath,
+        {result:lg.sqh && !lg.sqj?'ヒントありで練習':lg.sqj && !lg.sqh?'ヒントなしで練習':'練習した'});
+      else calc();
+    };
+    const calc=()=>add('calc','計算と逆算　5問','紙に式を書こう。計算の順番と、□の位置を確かめてね。','計算をはじめる',d.calc);
+    const sci=()=>{
+      const deck=asaScience(); if(!deck)return false;
+      const did=visDecks().some(q=>q.group==='理科' && lg.decks && lg.decks[q.title]>0);
+      const n=deckCards(deck).length;
+      add('sci',did?'理科のカード':'理科　'+deck.title,'条件を一つ変えると、どうなるかな。'+(n>12?10:n)+'枚を1セット。','理科をはじめる',did,{deck});
+      return true;
+    };
+    const word=()=>{
+      const n=Math.min(KW_N,kwCand(kwItems()).length);
+      if(!n && !d.kaku)return false;
+      add('word',d.kaku?'社会の語句を書く':'社会を漢字で　'+n+'語','答えを見る前に、紙に書こう。書けない字があっても大丈夫。','語句をはじめる',d.kaku);
+      return true;
+    };
+    const shortSeason=rule.sealed || (iso>='2026-12-30' && iso<='2027-01-03');
+    const paperReview = y && y.s.subj==='国語';
+    if (special) jp('国語　【一】問七','きのうの物語をもう一度。直しの1ページ目を開き、紙に一問書こう。目安は5〜8分。',['redo','text']);
+    else if(!shortSeason && paperReview && !(y.s.ans && y.s.score==null && saiTot(y.k,y.s)==null)) jp('きのうの国語　1問',y.label+'。点を落とした記述か抜き出しを、もう一度紙に。',asaPair(y,priv));
+    else if (!shortSeason && y && !prior && !tried) {
+      if(y.s.ans && y.s.score==null && saiTot(y.k,y.s)==null)
+        add('check','きのうの丸つけ',y.label+'。答案と見比べて、まちがえた所を見つけよう。','丸つけを開く',false,{exam:y});
+      else if((y.s.score??saiTot(y.k,y.s))!==y.s.max) add('paper','きのうの'+y.s.subj+'　1問',y.label+'。△か×を一つ。考え方を確かめてから答えを見比べよう。','直し方を見る',state.paper,{exam:y,files:asaPair(y,priv),result:'紙で練習（自己申告）'});
+    } else if(!shortSeason && (worked.length || pick)) rev(tried || worked[0] || pick,!!worked.length);
+    if (!list.length && quiet) { if (wd===0) { if (!word()) math(); } else math(); }
+    if (!quiet || !list.length) {
+      const mathReview=list.some(t=>t.x?.g.subject==='算数'||(t.id==='paper'&&t.exam.s.subj==='算数'));
+      if (mathReview) calc();
+      else if (!shortSeason && (special || paperReview) && (canTest || worked.find(x=>x.g.subject==='算数'))) {
+        const got=worked.find(x=>x.g.subject==='算数'); rev(got||canTest,!!got);
+      } else math();
+      if (regular) {
+        const x=exam.today || (list.some(t=>t.id==='check') ? null : exam.late || exam.next);
+        if (x) {
+          const grade=x.s.ans && x.s.score==null && saiTot(x.k,x.s)==null;
+          const pending=(exam.today || exam.late) && grade;
+          const did=!!exam.today && !pending;
+          const files=asaPair(x,priv);
+          add('exam',pending?'丸つけ　'+x.s.subj:'過去問　'+x.s.subj,x.label+'。'+(pending?'解き終えた答案と答えを見比べよう。':'休けいしてから、紙とえんぴつを用意。'+x.min+'分を計ろう。'),
+            pending?'丸つけを開く':x.min+'分のタイマーと記録へ',did,{exam:x,files,pending,result:x.s.ans?'丸つけ済み':'実施の印'});
+        }
+        if (!list.some(t=>t.id==='calc')) calc();
+      }
+      if (other && !list.some(t=>t.id==='jp')) jp('国語　【二】問五','前の物語とは別の文章だよ。直しの紙を見て、一問だけ書こう。',['redo','text']);
+      else if (regular && !y && wd===3 && !list.some(t=>t.id==='jp')) jp('国語　紙で1問','最近の記述か抜き出しを一つ。何を答えるか、自分で決めよう。');
+      else if (shortSeason ? +iso.slice(-2)%2===0 : wd===2 || wd===5 && !special || wd===6) { if(!sci()) word(); }
+      else if(!word()) sci();
+    }
+    const seen=new Set();
+    const cap=quiet?1:regular?5:3;
+    const tasks=list.filter(t=>!seen.has(t.id) && !!seen.add(t.id)).slice(0,cap);
+    return {list:tasks,rule,kind};
+  };
+
+  const asaBtn = (act,label,cls='',attr='')=>'<button type="button" data-asa="'+act+'" class="'+cls+'" '+attr+'>'+esc(label)+'</button>';
+  const asaFiles = a => {
+    const out = (a||[]).map(k=>{
+      const url=(asaPriv.links||{})[k], label={redo:'直しの紙',text:'国語の本文',paper:'問題用紙',sheet:'解答用紙'}[k.split('|').pop()];
+      const school=typeof url==='string' && new URL(url).origin===asaPriv.schoolSite && /\/202[45]_[23]_(sansu|kokugo)(_sht)?\.pdf$/.test(url);
+      if (!label || !school && !/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view(?:\?usp=drivesdk)?$/.test(url)) return '';
+      return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+label+' ↗</a>';
+    }).join('');
+    return out?'<div class="amFiles">'+out+'</div>':'';
+  };
+  const asaChoice = (list,s)=>s.rest?null:list.find(x=>!x.done&&!s.skip.includes(x.id));
+  const asaAhead = (now,list,state) => {
+    const rows=[], planned=new Set(), today=list.find(t=>t.id==='exam' && !t.done);
+    if(today && !state.rest && !state.skip.includes('exam')) planned.add(today.exam.k);
+    for(let i=1;i<=7;i++){
+      const d=asaShift(now,i),r=asaRule(d);
+      if(asaDay(d)>asaPriv.end) break;
+      let text=r.name;
+      if(r.kind==='full'){
+        const e=asaExams(d,asaPriv,planned),x=e.late||e.next;
+        if(x){text=(e.late?'丸つけ　':'')+x.label;planned.add(x.k);}
+        else text='復習';
+      } else if(r.kind!=='off') text+=r.kind==='one'?'・ひとつだけ':'・短め';
+      rows.push('<li>'+esc(dLabel(d)+'　'+text)+'</li>');
+    }
+    return '<details><summary>おうちの人へ　この先の予定</summary><p class="amNext">予定どおり進んだ場合の目安です。紙で解いたら、過去問の「きょうやった」と丸つけをこの端末に残してください。</p><ol>'+rows.join('')+'</ol><p class="amNext">塾の日は短めに。丸つけの残りや実施の印で、次の教科が変わります。週に一度、別の日に一人で解けた問題と、まだ助けがいる問題を見比べてください。</p>'+asaBtn('week','7日分の学習記録を開く','amAlt')+'</details>';
+  };
+  const asaRender = () => {
+    const box=$('asa');
+    if(!D || !aesKey){box.hidden=true;box.replaceChildren();asaPriv=null;asaKeyUsed=null;return;}
+    if(asaKeyUsed!==aesKey){asaPriv=null;asaLoad(aesKey);}
+    if(!asaPriv){box.hidden=true;return;}
+    const now=new Date(), iso=asaDay(now), s=asaRead(iso);
+    if(iso<(asaPriv.start||'2026-12-18') || iso>(asaPriv.end||'2027-02-01')){box.hidden=true;return;}
+    box.hidden=false;
+    if (asaSmall){box.innerHTML=asaBtn('expand','きょうの予定をひらく','amMini');return;}
+    const {list,kind,rule}=asaBuild(now,asaPriv,s), cur=asaChoice(list,s);
+    const done=list.filter(t=>t.done).length, skipped=list.filter(t=>!t.done&&s.skip.includes(t.id));
+    const status=t=>t.done?(t.result||'取り組んだ'):s.skip.includes(t.id)?'あとで':t===cur?'いまここ':'これから';
+    const next=list.find(t=>t!==cur&&!t.done&&!s.skip.includes(t.id));
+    const badge=kind==='one'?'ひとつだけ':kind==='short'?'短め':kind==='off'?'応援しているよ':'いつもの量';
+    let h='<div class="amBox"><div class="amHead"><span>'+dLabel(now)+'　'+rule.name+'</span><b>'+badge+'</b></div>';
+    if(kind==='off'){
+      box.innerHTML=h+'<h2>いってらっしゃい！</h2><p>今日は新しい問題はお休み。持ち物を確かめて、ゆっくり深呼吸しよう。</p></div>';return;
+    }
+    h+='<div class="amSteps" aria-hidden="true">'+list.map(t=>'<i class="'+(t.done?'amDone':t===cur?'amNow':'')+'"></i>').join('')+'</div>';
+    if(cur) {
+      const here=s.hold===cur.id?'この課題から':done||skipped.length?'つぎはこれ':'まずはこれ';
+      h+='<small>'+here+'　'+(list.indexOf(cur)+1)+' / '+list.length+'</small><h2>'+esc(cur.title)+'</h2><p>'+esc(cur.hint)+'</p>'+asaFiles(cur.files);
+      if(cur.id==='paper' && s.hold==='paper'){
+        h+='<p class="amWhy">① どこまでは合っていたかな。<br>② 止まった所の解説だけ見よう。<br>③ 紙に直して、答えと比べよう。</p>';
+        h+=asaBtn('paper','紙で直して比べた','amGo')+'<small>自分のふり返りだけ。自力正解の数には入らないよ。</small>';
+      } else h+=asaBtn('go',cur.btn+'　→','amGo','data-task="'+cur.id+'" data-day="'+iso+'"');
+      h+='<div class="amRow">'+asaBtn('skip','あとでやる')+asaBtn('rest','今日はここまで')+'</div>';
+      if(next) h+='<p class="amNext">このあと　'+esc(next.title)+'</p>';
+    } else {
+      h+='<h2>今日はここまで</h2><p>'+(done?'取り組んだのは'+done+'つ。おつかれさま！':'ゆっくり休もう。')+(skipped.length?'　あとで見るものが'+skipped.length+'つあるよ。':'')+'</p>';
+      if(s.rest || skipped.length) h+=asaBtn('resume','つづきに戻る','amGo');
+      if(done) h+=asaBtn('week','7日分の記録を見る','amAlt');
+    }
+    if(asaError) h+='<p role="alert" class="amWarn">予定の変更を保存できなかったよ。この画面を閉じると元に戻るよ。</p>';
+    if(!asaPriv.first) h+='<p class="amWarn">紙のリンクを読めなかったよ。手元の問題を使おう。</p>';
+    const preview=asaRule(asaShift(now,1));
+    h+='<details '+(asaOpen?'open':'')+'><summary>きょうの順番・量を変える</summary><ol>'+list.map(t=>'<li>'+esc(t.title)+'　<small>'+esc(status(t))+'</small></li>').join('')+'</ol>';
+    h+='<p class="amNext">'+asaPeriod(iso)+'<br>あしたは「'+preview.name+'」。今日の記録で決めるよ。</p>';
+    h+='<div class="amTools">'+[['one','ひとつ'],['short','短め'],['full','いつもの量']].filter(([v])=>!(v==='full'&&rule.sealed)).map(([v,label])=>asaBtn(v,label,'','aria-pressed="'+(kind===v)+'"')).join('')+'</div>';
+    if(skipped.length && cur)h+=asaBtn('resume','あとでやるものを戻す','amAlt');
+    if(s.paper) h+=asaBtn('undoPaper','紙の直しの印を取り消す');
+    h+='<div class="amRow">'+asaBtn('week','7日分の記録')+asaBtn('fold','予定を小さく')+'</div></details>'+asaAhead(now,list,s)+'</div>';
+    box.innerHTML=h;
+    box.querySelector('details').addEventListener('toggle',e=>{if(e.target.isConnected)asaOpen=e.target.open;});
+  };
+  function asaPaint(){
+    try {asaRender();} catch (e) {
+      const el=$('asa');if(el){el.hidden=!D;el.innerHTML=asaBtn('retry','予定をもう一度読みこむ','amMini');}
+      console.warn('asa', e.name);
+    }
+  }
+  const asaReturn = () => {asaBusy=false;asaOpen=false;asaPaint();$('mainScroll').scrollTop=0;};
+  const asaStart = t => {
+    asaBusy=true;asaOpen=false;$('mainScroll').scrollTop=0;
+    switch(t.id){
+      case 'jp': window.NekoPlay.find(g=>g.id==='tantei').dayPaper(asaReturn); break;
+      case 'review': if(t.x.self)openBlank(t.x.it.id);else openItem(t.x.it.id);break;
+      case 'math': {
+        const pool=sqPool(), chosen=pool.find(q=>q.c.id===asaCache.card && !sqDoneToday().has(q.c.id));
+        const cards=chosen?[chosen.c]:sqPick([pool.some(q=>q.r&&q.r.r==='miss')?'miss':'easy'],new Set());
+        if(!cards.length){asaReturn();break;}
+        if(!ui.mute)ac();
+        asaCache.card=cards[0].id;asaSave();
+        lastDeck='*sansu';startSession({kind:'deck',cards,asa:true});
+        break;
+      }
+      case 'calc': startCalc(); break;
+      case 'word': kwOpen();break;
+      case 'sci': startDeck(t.deck.id,null);break;
+      case 'paper': asaReturn();break;
+      case 'check':
+      case 'exam': {const x=t.exam;openSchool=x.e.school;setTab('log');showExam(x.k);break;}
+    }
+  };
+  $('asa').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-asa]');if(!b||!D||!asaPriv)return;
+    const a=b.dataset.asa, now=new Date(), iso=asaDay(now), s=asaRead(iso);
+    const t=asaChoice(asaBuild(now,asaPriv,s).list,s);
+    if (a==='week'){window.__nekoProgOpen();const week=$('pgWeekOpen');if(week&&week.getAttribute('aria-expanded')!=='true')week.click();return;}
+    if(a==='fold')asaSmall=true;
+    if(a==='expand')asaSmall=false;
+    if(a==='rest')s.rest=true;
+    if(a==='resume'){s.rest=false;s.skip=[];}
+    if(a==='paper'&&t?.id==='paper'&&s.hold==='paper')s.paper=true;
+    if(a==='undoPaper')s.paper=false;
+    if(a==='skip'&&t&&!s.skip.includes(t.id))s.skip.push(t.id);
+    if(['one','short','full'].includes(a)){s.mode=a;s.rest=false;asaOpen=false;}
+    if(a==='go'&&t&&b.dataset.day===iso&&b.dataset.task===t.id){
+      s.hold=t.id;asaSave();asaPaint();asaStart(t);return;
+    }
+    asaSave();asaPaint();$('mainScroll').scrollTop=0;
+  });
+  const asaRefresh = () => {
+    if(!D || document.hidden || view!=='main')return;
+    if(asaCache && asaCache.day!==asaDay(new Date())){$('mainScroll').scrollTop=0;}
+    asaPaint();
+  };
+  window.addEventListener('pageshow',asaRefresh);
+  document.addEventListener('visibilitychange',asaRefresh);
+  setInterval(()=>{if(asaCache && asaCache.day!==asaDay(new Date()))asaRefresh();},30000);
+  // Returning to the menu after a timed paper, a grade, an answer or a card set.
+  new MutationObserver(()=>{
+    if(view==='main' && $('sheet').hidden && asaBusy)asaReturn();
+    else if(view==='main' && $('sheet').hidden)asaPaint();
+  }).observe($('sheet'),{attributes:true,attributeFilter:['hidden']});
+  /* ASAMENU-END */
+
+  document.querySelector('#main .tabs').addEventListener('click',e=>{
+    if (e.target.closest('[data-tab]') && D) { asaSmall=true; asaPaint(); }
+  });
   show('main');
   renderMain();
   bootData();
@@ -13609,6 +13975,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 93, d: '12/16', t: 'ねこ探偵：事件19〜22がひらいたよ', s: '事件19では、えらんだ答えの言葉を本文とくらべて、たしかめるよ。事件20は動きが目にうかぶ説明、事件21は本文から写す字を一字ずつ見直すよ。事件22は初めての文章を、ひとりで三問。とちゅうで『助けがほしい』を押すと、そこから先は練習になるよ。『自分の紙で直す』では、手元の答えを指でさしながら直せるよ。' },
     { id: 94, d: '12/16', t: '「社会の語句を書く」ができたよ', s: '過去問やカードで出た語句を、何も見ないで、紙に漢字で書いてみよう。5語おわるごとに+10ﾊﾑｺｲﾝ。書けなかった語があっても、同じだけ入るよ。' },
     { id: 95, d: '12/17', t: 'ねこ探偵で、書く前から一問', s: '「自分の紙で直す」で、手元の問題を一問やってみよう。迷ったらヒントを開けるよ。「どこまでやった？」から7日分の学習記録をコピー・保存できるよ。' },
+    { id: 96, d: '12/18', t: '開いたら、まずはこれ', s: 'いちばん上に今日の一つが出るよ。終わったら予定に戻ろう。忙しい日は「きょうの順番・量を変える」で、ひとつだけにもできるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -19152,7 +19519,7 @@ const makeBar = () => {
   if (!head || $p('pgGo')) return;
   bar = document.createElement('button');
   bar.type = 'button'; bar.className = 'pgGo'; bar.id = 'pgGo'; bar.hidden = true;
-  head.insertAdjacentElement('afterend', bar);
+  ($p('asa') || head).insertAdjacentElement('afterend', bar);
   bar.addEventListener('click', () => {
     if (Date.now() - tapT < 600) return;   // つづけて押したとき
     tapT = Date.now();
@@ -19441,7 +19808,7 @@ const renderPg = (first) => {
   const rdT = [rd.today ? rd.today + '問' : '', rd.btoday ? '自力' + rd.btoday + '問' : '', rd.vtoday ? '動画' + rd.vtoday + '本' : ''].filter(Boolean), cN = s.CALC_N || 5;
   const now = new Date();
   h += '<div class="pgBox"><h3>きょう<small>' + (now.getMonth() + 1) + '月' + now.getDate() + '日（' + WDP[now.getDay()] + '）</small></h3><div class="pgToday">' +
-    chip('kk', ex.today > 0, '過去問', ex.today ? ex.today + '教科' : '毎日1つ', '過去問のタブを開く。きょうの過去問は' + (ex.today ? ex.today + '教科やった' : 'まだ'), true) +
+    chip('kk', ex.today > 0, '過去問', ex.today ? ex.today + '教科' : '記録を見る', '過去問のタブを開く。きょうの過去問は' + (ex.today ? ex.today + '教科やった' : 'まだ'), true) +
     chip('redo', rdT.length > 0, '解き直し', rdT.length ? rdT.join('<br>') : 'まだ', '解き直しのタブを開く。きょうは' + (rdT.length ? rdT.join('と') : 'まだ')) +
     chip('cards', td.cards > 0, 'カード', td.cards ? td.cards + 'セット' : 'まだ', 'カードのタブを開く。きょうは' + (td.cards ? td.cards + 'セットやった' : 'まだ')) +
     chip('calc', td.calc > 0, '計算', td.calc ? td.calc + '回' : '逆算' + cN + '問', '計算と逆算を始める（' + cN + '問）。きょうは' + (td.calc ? td.calc + '回やった' : 'まだ')) + '</div></div>';
@@ -31139,6 +31506,7 @@ const wire = () => {
 };
 
 /* ---------- ひらく・とじる ---------- */
+let dayReturn = null;
 const openGame = () => {
   if (!V) build();
   st = loadSt();
@@ -31155,11 +31523,15 @@ const close = () => {
   if (window.TanteiRead) window.TanteiRead.reset();
   V.hidden = true;
   view = 'menu';
+  const f=dayReturn; dayReturn=null; if (f) f();
 };
 // 国語読解（tanteiReadJs）にわたす道具：この層の中に画面を出す・題・音・事件ファイルにもどる
 const rdHost = () => ({ root: V.querySelector('.tanteiIn'), show: () => show('read'), menu: openMenu, title: h => { $t('tanteiTitle').innerHTML = h; }, sfx, ac, reduced: reducedMo });
 
-(window.NekoPlay = window.NekoPlay || []).push({ id: 'tantei', title: 'ねこ探偵', sub: '文章から証拠をぬき出そう', icon: '🔍', open: () => openGame(), cleared: clearedKeys });
+(window.NekoPlay = window.NekoPlay || []).push({ id: 'tantei', title: 'ねこ探偵', sub: '文章から証拠をぬき出そう', icon: '🔍', open: () => openGame(), dayPaper: back => {
+  openGame(); dayReturn = back;
+  window.TanteiRead.dayStart({...rdHost(),menu:close});
+}, cleared: clearedKeys });
 // 手元の試験のときだけ：事件 i の証拠 j をすぐひらく（画面の並びを全部の証拠で見るため）
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiJump = (i, j) => { if (!V || V.hidden) return false; si = i; startStage(); k = j; loadPuzzle(); return true; };
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiState = () => ({
@@ -32874,7 +33246,7 @@ const pAct = d => {
   if (a === 'end') { pSave(); PP = null; toMenu(); return; }
   if (a === 'types') { pSave(); PP = { t: null, i: 0, par: null }; paintPaper(); }
 };
-window.TanteiRead = { paperReport, paperActive: () => !!(PP && E && !E.root.hidden && !E.sheet.hidden), menuHTML, topHTML, click, canLeave, reset };
+window.TanteiRead = { dayStart:host => { H=host; openPaper(); pAct({rpp:'start'}); }, paperReport, paperActive: () => !!(PP && E && !E.root.hidden && !E.sheet.hidden), menuHTML, topHTML, click, canLeave, reset };
 // 手元の試験のときだけ：いまのようす（書いた文は返さない。長さだけ）
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__tanteiReadState = () => R ? {
   q: R.q.id, ph: R.ph, ci: R.ci, n: R.n, first: R.first, with: R.with, mode: R.mode, mode2: R.mode2, sub1: R.sub1, sub2: R.sub2, solo: R.solo, how1: R.how1, how2: R.how2,
