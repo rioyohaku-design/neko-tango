@@ -425,6 +425,62 @@ img.cat.photo{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shado
 .news li small{color:var(--sub);font-weight:700;font-size:12px;margin-left:6px}
 .news .more{margin:0 0 10px;color:var(--sub);font-weight:700;font-size:14px}
 .news .btn{flex:none;width:100%;background:var(--btn);color:#fff;box-shadow:0 4px 0 var(--deep)}
+/* ねこ駅 */
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"]{background:#142f52;color:#fff}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slGame{gap:6px;max-width:470px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slTab{font-size:13px;line-height:1.3;padding:3px 0;min-height:46px;white-space:normal;border-radius:9px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slTab span{display:block;font-size:12px;color:inherit}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slTab:disabled{opacity:.68}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slTab:last-child{border-color:#5ce5c8}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slGHead h2{font-size:16px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slCat{width:36px;height:36px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slProg{font-size:13px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slGWork{gap:6px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slGWork .slQ{margin:0;line-height:1.45}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slGWork .slGoB{color:#fff;background:#155e74;border-color:#155e74}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slGWork .slBtns .slB{flex:1}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slGWork small{color:#395674;line-height:1.45}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slLedF{max-width:clamp(264px,42vh,340px)}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slBr.isOne{max-width:202px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slOn.lsPixel{fill:#ffdd88}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slOff.lsPixel{fill:#3d5270}
+.slLayer .lsSky{height:auto;width:100%;max-height:58px;display:block}
+.slLayer .lsPins,.slLayer .lsTools,.slLayer .lsGrid{display:grid;align-items:center;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.slLayer .lsPins{grid-template-columns:2.4em repeat(4,minmax(0,1fr))}
+.slLayer .lsGrid{grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0}
+.slLayer .lsProof{font-size:13px}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] :is(.lsPins,.lsGrid,.lsTools) .slB{padding:3px 0;min-width:0}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] :is(.lsPins,.lsGrid,.lsTools) .slB[aria-pressed=true]::before{content:none}
+:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .lsGrid .slB{font-size:13px}
+.slLayer .lsRule{margin:0;font-size:13px;color:#d3ebfa;line-height:1.5}
+@keyframes lsGo{0%,10%{transform:translateX(0)}58%{transform:translateX(245px);opacity:1}59%{opacity:0}60%{opacity:0;transform:translateX(-307px)}61%{opacity:1}100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){.lsSky .lsDepart{animation:lsGo 2.4s ease-in-out both}}
+@media(max-width:360px){:is(#hitoView,.slLayer)[data-neko-play="ledstation"] .slGHead .slCat{display:none}}
+
+#asa details:not([open])>summary::after{content:'＋'}
+#asa .amNeed,#asa .amWaiting{padding:9px 10px;margin:7px 0 5px;border-radius:12px;background:var(--rule);font-size:14px}
+#asa .amNeed button,#asa .amWaiting button{margin:4px 0 0;width:100%;background:var(--paper);color:var(--ink);font-size:14px}
+#asa #amHome>summary{color:var(--ink)}
+#asa #amHome h3{font-size:17px;margin:12px 0 6px}
+#asa .amLocal{background:var(--rule);padding:12px;border-radius:14px;font-size:14px;margin:10px 0}
+#asa .amLocal p,#asa .amPrint p{font-size:14px;margin:4px 0}
+#asa .amLocal .amNext{font-size:13px}
+#asa .amLocal button{width:100%;background:var(--paper);margin:8px 0 0}
+#asa .amLocal small{display:block;font-size:13px}
+#asa .amPrint{padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+#asa .amFiles{margin:6px 0 3px}
+#asa .amFiles a{font-size:14px;flex:1 1 100px;line-height:1.4}
+#asa #amFuture ol{padding-left:1.2em}
+#asa #amFuture li{margin:8px 0 14px}
+#asa #amCatalog>summary,#asa #amFuture>summary{font-size:14px}
+#asa .amWaiting button{min-height:44px}
+#asa .amTell{width:100%;margin:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+#asa .amShared{background:#e3f8f3;border-left:5px solid #00796b;color:#103946;padding:12px;border-radius:12px}
+#asa .amShared h2{color:inherit}
+#asa .amShared .amWarn{color:#8d290d}
+#asa .amLines{white-space:pre-line;line-height:1.85;font-size:14px}
+#amTransfer{width:100%;padding:8px;border:1px solid var(--sub);font:inherit;font-size:16px;border-radius:12px;color:var(--ink);background:var(--paper)}
 /* ASAMENU: planned study, independent of the selected tab */
 #asa{margin:6px 0 14px;color:var(--ink);text-align:left;overflow-wrap:anywhere}
 #asa .amBox{background:var(--paper);border-radius:20px;padding:14px 15px 10px;box-shadow:0 4px 0 var(--deep)}
@@ -8978,7 +9034,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
      ここにあるのは、LED・豆電球・注射器のきまりの計算と、図の描き方だけ。
    - 子どもが予想を決めるまで、光らせない・動かさない・正しい所に吸いつけない・色で答えを見せない。予想→ためす→くらべる。
    - 段の進め方・記録（共通部品の f と h）・少し助けて・自力でもう一度は、共通部品（NekoHojo）と本体のまま。ここは本体の記録・ﾊﾑｺｲﾝに書かない。
-   - ここが localStorage に書くのは、あそぶの2つの記録（tangocho-ledst-v1・tangocho-airlab-v1）だけ。段階のはじめてのクリアは cleared() で渡す（払うのは本体）。 */
+   - ここが localStorage に書くのは、あそぶの記録と駅の看板（tangocho-ledst-v1・tangocho-airlab-v1・tangocho-led-sign-v1）だけ。段階のはじめてのクリアは cleared() で渡す（払うのは本体）。 */
 (() => {
   const PLUG = 'sci-lab';
   const H = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9712,22 +9768,25 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const NEED = 3;
   const mkGame = G => {
     let root = null, st = null;
-    const rec = () => { const r = read(G.key) || {}; return { v: 1, ok: r.ok && typeof r.ok === 'object' ? r.ok : {}, clr: Array.isArray(r.clr) ? r.clr.filter(x => G.stages.some(s => s.id === x)) : [] }; };
+    const rec = () => { const r = read(G.key) || {}; return { v: 1, ok: r.ok && typeof r.ok === 'object' ? r.ok : {}, clr: Array.isArray(r.clr) ? r.clr.filter(x => G.stages.some(s => s.id === x && !s.free)) : [] }; };
     const cleared = () => { try { return rec().clr.slice(); } catch (e) { return null; } };
-    const open1 = sid => { st = { sid, q: G.make(sid), pick: null, tested: false, first: true }; draw(); };
+    const open1 = sid => { st = { sid, q: G.make(sid,Number(rec().ok[sid])||0), pick: null, tested: false, first: true }; draw(); if(G.station)root.scrollTop=0; };
     const cat = () => { const im = document.querySelector('#headCat img.photo'), s = im && im.getAttribute('src'); return s ? '<img class="slCat" src="' + H(s) + '" alt="">' : ''; };
     const draw = () => {
       if (!root) return;
       const r = rec(), sg = G.stages.find(s => s.id === st.sid) || G.stages[0], n = Math.min(NEED, Number(r.ok[st.sid]) || 0), done = r.clr.includes(st.sid);
-      const tabs = G.stages.map((s, i) => { const lock = i > 0 && !r.clr.includes(G.stages[i - 1].id); return '<button type="button" class="slTab" data-g="st:' + s.id + '" aria-current="' + (s.id === st.sid) + '"' + (lock ? ' disabled aria-label="' + H(s.name) + '（まだひらいていない）"' : '') + '>' + H((i + 1) + '　' + s.name) + (r.clr.includes(s.id) ? '　✓' : '') + '</button>'; }).join('');
+      const tabs = G.stages.map((s, i) => { const lock = !s.free && i > 0 && !r.clr.includes(G.stages[i - 1].id); return '<button type="button" class="slTab" data-g="st:' + s.id + '" aria-current="' + (s.id === st.sid) + '"' + (lock ? ' disabled aria-label="' + H(s.name) + '（まだひらいていない）"' : '') + '>' + (G.station ? '<span>'+ (r.clr.includes(s.id)?'✓':(i+1)) +'</span>'+H(s.name) : H((i + 1) + '　' + s.name) + (r.clr.includes(s.id) ? '　✓' : '')) + '</button>'; }).join('');
+      const next=G.stages[G.stages.indexOf(sg)+1];
+      const link=G.station&&done&&st.end&&next?gbtn('st:'+next.id,'次へ　'+next.name+' →'):'';
+      const hint=st.sid==='night'?'この信号では、三角の向きにだけ通れるよ。':'この駅のきまり　上も下も＋から－へ時計回り。真ん中は片方でも光れば点灯。';
       root.innerHTML = '<div class="slGame"><div class="slGHead">' + cat() + '<div><h2>' + H(G.title) + '</h2><p>' + H(sg.lead) + '</p></div><button type="button" class="slX" data-g="x" aria-label="とじる">×</button></div>' +
-        '<div class="slTabs">' + tabs + '</div><p class="slProg">' + (done ? 'この段階はクリア！　つづけて練習もできるよ。' : '最初の予想で合ったら1つ。' + n + '／' + NEED) + '</p>' +
-        '<div class="slGFig">' + G.fig(st) + '</div><div class="slGWork">' + G.work(st) + '</div></div>';
+        '<div class="slTabs">' + tabs + '</div>' + (G.station ? ledScene(r,st) : '') + '<p class="slProg">' + (sg.free ? '自由にためそう。ここはクリアも点数もないよ。' : done ? 'この段階はクリア！　つづけて練習もできるよ。' : '最初の予想で合ったら1つ。' + n + '／' + NEED) + '</p>' +
+        '<div class="slGFig">' + G.fig(st) + '</div><div class="slGWork">' + G.work(st) + link + '</div>'+(G.station ? '<p class="lsRule">'+hint+'</p>':'')+'</div>';
       st.anim = false;   // 動くのは、ためした1回だけ
     };
     const finish = ok => {
       const r = rec();
-      if (ok && st.first) { r.ok[st.sid] = Math.min(999, (Number(r.ok[st.sid]) || 0) + 1); if (r.ok[st.sid] >= NEED && !r.clr.includes(st.sid)) r.clr.push(st.sid); write(G.key, r); }
+      if (ok && st.first && !G.stages.find(s=>s.id===st.sid)?.free) { r.ok[st.sid] = Math.min(999, (Number(r.ok[st.sid]) || 0) + 1); if (r.ok[st.sid] >= NEED && !r.clr.includes(st.sid)) r.clr.push(st.sid); write(G.key, r); }
     };
     const onClick = e => {
       const b = e.target.closest('[data-g],[data-hp]'); if (!b || b.disabled) return;
@@ -9748,7 +9807,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
         document.body.appendChild(root);
       }
       const r = rec(); let sid = G.stages[0].id;
-      for (let i = 0; i < G.stages.length; i++) { if (i > 0 && !r.clr.includes(G.stages[i - 1].id)) break; sid = G.stages[i].id; if (!r.clr.includes(sid)) break; }
+      for (let i = 0; i < G.stages.length; i++) { if(G.stages[i].free)break; if (i > 0 && !r.clr.includes(G.stages[i - 1].id)) break; sid = G.stages[i].id; if (!r.clr.includes(sid)) break; }
       root.hidden = false; open1(sid); root.scrollTop = 0;
     };
     (window.NekoPlay = window.NekoPlay || []).push({ id: G.id, title: G.title, sub: G.sub, icon: G.icon, open, cleared });
@@ -9758,20 +9817,210 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const gbtn = (g, t, o) => btn(g, t, o).replace('data-hp', 'data-g');
   // ねこ駅の電光けい示板
   const DIGW = (() => { const out = []; const opt = [null]; for (let p = 0; p < 4; p++) for (let m = 0; m < 4; m++) if (p !== m) opt.push({ p, m }); for (const a of opt) for (const b of opt) { if (!a || !b) continue; const r = ledLit({ top: a, bot: b }); const d = digitOf(r.seg); if (d >= 0) out.push({ w: { top: a, bot: b }, d }); } return out; })();
+  // LED station. The original two stages and the practice engine use the same circuit solver.
+  const ledStops = [
+    {id:'read', name:'読む',lead:'電池のつなぎ方を見て、光る数字を予想しよう。'},
+    {id:'make', name:'作る',lead:'めあての数字になるように、－極をつなぐ角を選ぼう。'},
+    {id:'fix',name:'修理',lead:'ねこ駅の修理係。動かせるのは、線を１本だけ！'},
+    {id:'back',name:'逆算',lead:'消えた電光けい示板。上下の－極をもどしてね。'},
+    {id:'odd',name:'駅長',lead:'駅長からの挑戦状。３つのうち１つは作れないよ。'},
+    {id:'night',name:'深夜',lead:'深夜の駅を救え！　信号を直して、ねこ列車を出そう。'},
+    {id:'free',name:'工房',lead:'電光けい示板工房。好きなもようを作って、駅にかざろう。',free:true}
+  ];
+  const ledCorners = [0,1,2,3], ledSides = ['top','bot'];
+  const ledAt = (s,i) => nm(null,s,i), ledName = s=>s==='top'?'上':'下';
+  const ledClone = w => ({top:{...w.top},bot:{...w.bot}});
+  const ledPick = a => a[rnd(a.length)];
+  const ledMoves = [];
+  for (const from of DIGW) for (const to of DIGW) {
+    if (from.d===to.d) continue;
+    const diff=ledSides.flatMap(s=>['p','m'].filter(k=>from.w[s][k]!==to.w[s][k]).map(k=>({s,k})));
+    if(diff.length===1)ledMoves.push({from,to,...diff[0]});
+  }
+  // Enumerate every allowed pair of minus corners, including patterns that are not numerals.
+  const ledMatrix = (a,b) => ledCorners.filter(i=>i!==a).flatMap(i=>ledCorners.filter(j=>j!==b).map(j=>{
+    const w={top:{p:a,m:i},bot:{p:b,m:j}};
+    return {w,d:digitOf(ledLit(w).seg)};
+  }));
+  const ledRiddles=ledCorners.flatMap(a=>ledCorners.map(b=>{
+    const all=ledMatrix(a,b), ds=[...new Set(all.map(e=>e.d).filter(d=>d>=0))];
+    return {all,ds,w:{top:{p:a,m:null},bot:{p:b,m:null}}};
+  })).filter(q=>q.ds.length===2);
+  const ledShowKey='tangocho-led-sign-v1';
+  const ledSign=()=>{
+    const p=read(ledShowKey);
+    return p && ledSides.every(s=>p[s] && ledPath(p[s].p,p[s].m)) ? ledClone(p) : null;
+  };
+  const ledNight = () => {
+    // Three parallel branches, each with two diodes. Only complete paths count.
+    const nodes={P:[6,45],M:[94,45]},edges=[], labels=['上','中','下'], mask=1+rnd(6);
+    labels.forEach((_,i)=>{
+      const a='a'+i,b='b'+i,c='c'+i,y=13+i*32;
+      nodes[a]=[20,y];nodes[b]=[50,y];nodes[c]=[80,y];
+      const rev=mask&(1<<i)?0:1+rnd(3);
+      edges.push(rev&1?[b,a]:[a,b],rev&2?[c,b]:[b,c]);
+    });
+    const flip=!!rnd(2), pts=[[94,45],[94,96],[6,96],[6,45]];
+    if(flip) {
+      pts.reverse();
+      edges.forEach(e=>e.reverse());
+    }
+    edges.push(['P','a1',0],['a0','a1',0],['a1','a2',0],['c0','c1',0],['c1','c2',0],['c1','M',0]);
+    const ck={nodes,edges,dots:['a1','c1'],bat:{plus:flip?'M':'P',minus:flip?'P':'M',pts,seg:1}};
+    const lit=brLit(ck);
+    return {ck,labels,lit,good:labels.map((_,i)=>lit.has(i*2)&&lit.has(i*2+1)),sel:[false,false,false],flip};
+  };
+  let ledPrevious='';
+  const ledNew = (sid,n) => {
+    if(sid==='fix'){
+      const deck=n===0?ledMoves.filter(x=>x.from.d===5 && x.to.d===6):
+        ledMoves.filter(x=>(n>2 || (n===1?x.s==='top' && x.k==='m':x.k==='p')) && x.from.d+'>'+x.to.d!==ledPrevious);
+      const x=ledPick(deck.length?deck:ledMoves);
+      ledPrevious=x.from.d+'>'+x.to.d;
+      return {w:ledClone(x.from.w),home:x.from.w[x.s][x.k],old:x.from.d,d:x.to.d,s:x.s,k:x.k};
+    }
+    if(sid==='back'){
+      const x=ledPick(DIGW.filter(x=>String(x.d)!==ledPrevious));
+      ledPrevious=String(x.d);
+      return {d:x.d,w:{top:{p:x.w.top.p,m:null},bot:{p:x.w.bot.p,m:null}}};
+    }
+    if(sid==='odd'){
+      const q=ledRiddles[n%ledRiddles.length], pool=DIG.map((_,i)=>i).filter(i=>!q.ds.includes(i));
+      const d=ledPick(pool.filter(i=>i!==8 && String(i)!==ledPrevious)), choices=q.ds.slice();
+      ledPrevious=String(d);
+      choices.splice(rnd(3),0,d);
+      return {...q,d,choices};
+    }
+    if(sid==='night')return ledNight();
+    if(sid==='free')return {w:ledSign()||ledClone(ledPick(DIGW).w),side:'top',pin:'m'};
+    return null;
+  };
+  const ledScene=(r,st)=>{
+    const saved=ledSign(), badge=saved?ledLit(saved).seg:new Set(DIG[String(Math.min(6,r.clr.length))].split('').map(Number));
+    const go=st.sid==='night' && st.end?.ok;
+    const cats=['#ffd09a','#f5f1e7','#b1c5dc','#ffc676','#ffd8d6','#fff4c4'];
+    const passenger=(x,i)=>'<g transform="translate('+x+' 15)"><rect width="21" height="19" rx="4" fill="'+(i<r.clr.length?'#ffe799':'#294868')+'"/>'+
+      (i<r.clr.length?'<path d="M2 17V4L7 8Q10 7 14 8L19 4V17Q11 20 2 17Z" stroke="#734358" fill="'+cats[i]+'"/><path d="M7 11v2m7-2v2m-5 2q1.5 2 3 0" fill="none" stroke="#4b3452" stroke-width="1.3" stroke-linecap="round"/>':'')+'</g>';
+    return '<svg class="lsSky" viewBox="0 0 328 50" role="img" aria-label="ねこ駅　お客さん'+r.clr.length+'匹'+(saved?'　工房の作品を展示中':'')+'"><rect width="328" height="50" rx="11" fill="#10213e"/>'+
+      '<circle cx="312" cy="11" r="7" fill="#ffecab"/><circle cx="309" cy="9" r="6.5" fill="#10213e"/><path d="M89 8h4m-2-2v4m22-6v2m130-2v2m49 1v4m-2-2h4M19 6h2" stroke="#ffeeaa" stroke-width="1.6"/>'+
+      '<path d="M0 41H328v6H0" fill="#4e6883"/><path d="M0 45H328" stroke="#93acd1" stroke-width="2" stroke-dasharray="8 4"/>'+
+      '<g transform="translate(11 10)"><rect width="69" height="28" rx="5" fill="#253e5d"/><text x="5" y="18" font-size="12" font-weight="bold" fill="#fff">'+(saved?'工房':'ねこ駅')+'</text>'+seven(46,4,14,21,badge,'lsPixel')+'</g>'+
+      '<g class="'+(go?'lsDepart':'')+'"><path d="M100 40V20Q100 10 109 10H270Q285 10 294 35Q295 40 290 40Z" fill="#50d2c0"/><path d="M101 36H292" stroke="#ffd795" stroke-width="3"/>'+
+      cats.map((_,i)=>passenger(108+26*i,i)).join('')+'<path d="M267 15h8q6 3 10 13h-18Z" fill="#173653"/><circle cx="287" cy="33" r="3" fill="#fffbd2"/>'+
+      [120,144,247,271].map(x=>'<circle cx="'+x+'" cy="41" r="4.2" fill="#111b34" stroke="#7994ad" stroke-width="2"/>').join('')+'</g></svg>';
+  };
+  const ledLight=st=>{
+    st.tested=true;st.anim=true;
+    const r=ledLit(st.q.w);
+    st.order=ledSides.flatMap(s=>r.e[s].map(i=>({s,i})));
+    return digitOf(r.seg);
+  };
+  const ledFigure=st=>{
+    const q=st.q;
+    if(st.sid==='night')return bridgeSvg({cks:[q.ck],at:0,pm:true,lit:st.tested?[q.lit]:[]});
+    if(st.sid==='odd'){
+      const w=st.sample||q.w;
+      return ledSvg({w,lit:ledLit(w).e,digit:!!st.sample})+(st.end?'':digitsSvg());
+    }
+    const shine=st.tested || (st.sid==='fix' && st.pick==null);
+    return ledSvg({w:q.w,lit:shine?ledLit(q.w).e:null,digit:shine,goal:q.d,anim:st.anim,order:st.order});
+  };
+
+  const ledWork=st=>{
+    const q=st.q, sid=st.sid, show=(s,k)=>'<div class="lsPins"><strong>'+ledName(s)+(k==='p'?'＋':'－')+'</strong>'+
+      ledCorners.map(i=>gbtn('pin:'+s+':'+k+':'+i,ledAt(s,i),{cls:'lsPin',lab:ledName(s)+(k==='p'?'のプラス':'のマイナス')+'を'+ledAt(s,i)+'へ',on:q.w[s][k]===i,dis:q.w[s][k==='p'?'m':'p']===i || sid==='fix'&&q.home===i})).join('')+'</div>';
+    const say=st.say?'<p class="slMsg" role="status">'+H(st.say)+'</p>':'';
+    const ask=(question,options,ready,action='ためす')=>'<p class="slQ">'+H(question)+'</p>'+options+say+
+      '<div class="slGo">'+gbtn('test',action,{cls:'slGoB',dis:!ready})+'</div>';
+    if(st.end) {
+      let extra='';
+      if(sid==='odd'){
+        extra='<div class="lsProof"><strong>上下の－を３通りずつ、全部ためすと</strong><div class="lsGrid">'+q.all.map((x,i)=>gbtn('see:'+i,
+          ledAt('top',x.w.top.m)+ledAt('bot',x.w.bot.m)+' → '+(x.d<0?'形':x.d),{on:st.sample===x.w})).join('')+
+          '</div>押すと上の図で光るよ。「形」は数字にならないもの。</div>';
+      }
+      return '<p class="slMsg" role="status">'+H(st.end.say)+'</p>'+extra+
+        '<div class="slEnd">'+gbtn('x','ここまで')+gbtn('more','もう１問',{cls:'slGoB'})+'</div>';
+    }
+    if(sid==='fix')return ask(q.old+'を'+q.d+'に！ '+ledName(q.s)+'の'+(q.k==='m'?'－':'＋')+'を'+ledAt(q.s,q.home)+'からどこへ動かす？',show(q.s,q.k),st.pick!=null,'修理する');
+    if(sid==='back')return ask('数字の'+q.d+'にするには？　－を上下１つずつ選ぼう。',show('top','m')+show('bot','m'),ledSides.every(s=>q.w[s].m!=null));
+    if(sid==='odd')return ask('＋はこのまま。上下の－を１つずつつないでも、作れない数字は？',
+      '<div class="slBtns">'+q.choices.map(d=>gbtn('odd:'+d,String(d),{on:st.pick===d})).join('')+'</div>',st.pick!=null,'答えを決める');
+    if(sid==='night')return ask('＋から－まで三角の向きに通れる道をぜんぶ選ぼう。', '<div class="slBtns">'+q.labels.map((label,i)=>gbtn('line:'+i,label+'の道',{on:q.sel[i]})).join('')+'</div>',q.sel.some(Boolean),'信号をつける');
+    const menu=ledSides.flatMap(s=>['p','m'].map(k=>gbtn('move:'+s+':'+k,ledName(s)+(k==='p'?'＋':'－'),{on:q.side===s && q.pin===k}))).join('');
+    return '<div class="lsTools">'+menu+'</div>'+show(q.side,q.pin)+say+
+      '<div class="slEnd">'+gbtn('save','駅にかざる',{dis:!st.tested})+gbtn('test','点灯！',{cls:'slGoB'})+'</div><small>動かす線を選んでから、つなぐ角を選ぼう。同じ角に＋と－は置けないよ。かざれるのは１作品だよ。</small>';
+  };
+  const ledAction=(st,g)=>{
+    const q=st.q,sid=st.sid, [cmd,a,b,c]=g.split(':');
+    if(sid==='odd' && st.end && cmd==='see' && q.all[a]){st.sample=q.all[a].w;return;}
+    if(st.end)return;
+    if(cmd==='line'&&sid==='night'&&q.labels[a]){q.sel[a]=!q.sel[a];st.say='';st.tested=false;return;}
+    if(cmd==='odd'&&sid==='odd'&&q.choices.includes(+a)){st.pick=+a;return;}
+    if(cmd==='move'&&sid==='free'){q.side=a;q.pin=b;return;}
+    if(cmd==='pin'){
+      if(!ledSides.includes(a)||!['p','m'].includes(b)||!ledCorners.includes(+c)||q.w[a][b==='p'?'m':'p']===+c)return;
+      if(sid==='fix'&&(q.home===+c||q.s!==a||q.k!==b))return;
+      if(sid==='back'&&b!=='m')return;
+      q.w[a][b]=+c;st.pick=+c;st.tested=false;st.say='';return;
+    }
+    if(cmd==='save' && sid==='free' && st.tested){
+      write(ledShowKey,q.w);
+      const sign=ledSign();
+      st.say=sign&&ledSides.every(s=>['p','m'].every(k=>sign[s][k]===q.w[s][k]))?'ねこ駅の看板にかざったよ！':'保存できなかったよ。このまま遊べるよ。';
+      return;
+    }
+    if(g!=='test')return;
+    if(sid==='free'){
+      const d=ledLight(st);
+      st.say=d<0?'ねこ駅だけのマークができたよ。':'数字の'+d+'ができたよ！';
+      return;
+    }
+    if(sid==='night'){
+      const i=q.good.findIndex((v,i)=>v!==q.sel[i]);
+      if(i>=0){
+        st.say=q.labels[i]+'の道をもう一度。'+(q.flip?'右':'左')+'の＋から、三角２つがどちらも－のほうを向いているかな？';
+        return {done:false};
+      }
+      st.tested=true;
+      st.end={ok:true,say:'出発進行！ '+q.labels.filter((l,i)=>q.good[i]).join('と')+'の道で＋から－までつながって、LEDが'+q.lit.size+'個光ったよ。'};
+      return {done:true};
+    }
+    if(sid==='odd'){
+      const ok=st.pick===q.d;
+      st.sample=q.all.find(x=>x.d===(ok?q.ds[0]:st.pick)).w;
+      st.end={ok,say:(ok?'駅長もびっくり！ ':'図のように'+st.pick+'は作れるよ。')+' この＋の位置で作れる数字は'+q.ds.join('と')+'だけ。'+q.d+'は作れないね。'};
+      return {done:ok};
+    }
+    const d=ledLight(st), result=d<0?'数字以外の形':String(d);
+    if(d===q.d){
+      const effect=ledSides.map(s=>ledAt(s,q.w[s].p)+'→'+ledAt(s,q.w[s].m)).join('、');
+      st.end={ok:true,say:(sid==='fix'?'修理できた！ ':'看板がもどったよ！ ')+effect+'。'+(sid==='fix'&&q.old===5&&d===6?'左下が１本ふえて、５が６になったね。':'上下を合わせると'+d+'だね。')};
+      return {done:true};
+    }
+    const r=ledLit(q.w), goal=DIG[q.d], parts=['いちばん上','右上','右下','いちばん下','左下','左上','真ん中'];
+    const i=parts.findIndex((_,i)=>goal.includes(String(i))!==r.seg.has(i));
+    st.say=result+'になったよ。'+parts[i]+'の線が'+(r.seg.has(i)?'余分に光っているね。':'まだ光っていないね。')+'＋からたどってみよう。';
+    return {done:false};
+  };
+
   mkGame({
-    id: 'ledstation', key: 'tangocho-ledst-v1', title: 'ねこ駅の電光けい示板', sub: 'LEDの向きで、数字を光らせよう', icon: '🚉',
-    stages: [{ id: 'read', name: '数字を読む', lead: '電池のつなぎ方を見て、光る数字を予想しよう。' }, { id: 'make', name: '数字をつくる', lead: 'めあての数字になるように、－極をつなぐ角を選ぼう。' }],
-    make(sid) {
+    id: 'ledstation', key: 'tangocho-ledst-v1', title: 'ねこ駅の電光けい示板', sub: 'ねこ駅の修理係と、自由に作れる看板工房', icon: '🚉',
+    stages:ledStops,station:true,
+    make(sid,n) {
+      const q=ledNew(sid,n);if(q)return q;
       const x = DIGW[rnd(DIGW.length)];
       if (sid === 'read') return { w: x.w, d: x.d };
       const side = rnd(2) ? 'top' : 'bot', w = JSON.parse(JSON.stringify(x.w)), ans = w[side].m; w[side].m = null;
       return { w, d: x.d, side, ans };
     },
     fig(st) {
+      if(!['read','make'].includes(st.sid))return ledFigure(st);
       const q = st.q, lit = st.tested ? ledLit(st.tw || q.w).e : { top: [], bot: [] };
       return ledSvg({ w: st.tw || q.w, lit, digit: st.tested, goal: st.sid === 'make' ? q.d : null, anim: st.anim, order: st.order });
     },
     work(st) {
+      if(!['read','make'].includes(st.sid))return ledWork(st);
       const q = st.q;
       if (st.sid === 'read') {
         if (st.end) return endRow(st.end.ok, st.end.say);
@@ -9782,6 +10031,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       return '<p class="slQ">' + H((s === 'top' ? '上' : '下') + 'の四角の－極は、どの角につなぐ？') + '</p><div class="slBtns">' + [0, 1, 2, 3].filter(i => i !== q.w[s].p).map(i => gbtn('m' + i, nm(f, s, i), { on: st.pick === i, cls: 'slK' })).join('') + '</div>' + (st.say ? '<p class="slMsg">' + H(st.say) + '</p>' : '') + '<div class="slGo">' + gbtn('test', 'ためす', { cls: 'slGoB', dis: st.pick == null }) + '</div>';
     },
     click(st, g) {
+      if(!['read','make'].includes(st.sid))return ledAction(st,g);
       const q = st.q;
       if (st.end) return null;
       if (/^d\d$/.test(g)) { st.pick = Number(g.slice(1)); return null; }
@@ -13591,14 +13841,15 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const asaRead = iso => {
     if (!asaCache || asaCache.day!==iso) {
       const q = readLS(asaKey);
-      asaCache = {day:iso, mode:'', skip:[], rest:false, hold:'', paper:false};
+      asaCache = {day:iso, mode:'', skip:[],wait:[], rest:false, hold:'', paper:false};
       if (q && q.day===iso) {
         if (['one','short','full'].includes(q.mode)) asaCache.mode=q.mode;
         if(typeof q.card==='string' && q.card.length<120) asaCache.card=q.card;
         if (Array.isArray(q.skip)) asaCache.skip=q.skip.filter(k=>typeof k==='string').slice(0,8);
+        if(Array.isArray(q.wait))asaCache.wait=q.wait.filter(id=>['jp','exam','paper'].includes(id)&&asaCache.skip.includes(id));
         asaCache.rest=q.rest===true;
         asaCache.paper=q.paper===true;
-        if (['review','jp','word','math','calc','sci','exam','check'].includes(q.hold)) asaCache.hold=q.hold;
+        if (['review','jp','word','math','calc','sci','exam','check','paper'].includes(q.hold)) asaCache.hold=q.hold;
       }
       asaSmall=false; asaOpen=false; asaBusy=false;
     }
@@ -13739,41 +13990,178 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const asaFiles = a => {
     const out = (a||[]).map(k=>{
       const url=(asaPriv.links||{})[k], label={redo:'直しの紙',text:'国語の本文',paper:'問題用紙',sheet:'解答用紙'}[k.split('|').pop()];
-      const school=typeof url==='string' && new URL(url).origin===asaPriv.schoolSite && /\/202[45]_[23]_(sansu|kokugo)(_sht)?\.pdf$/.test(url);
+      const school=typeof url==='string' && /^https:\/\//.test(url) && new URL(url).origin===asaPriv.schoolSite && /\/202[45]_[23]_(sansu|kokugo)(_sht)?\.pdf$/.test(url);
       if (!label || !school && !/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view(?:\?usp=drivesdk)?$/.test(url)) return '';
       return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+label+' ↗</a>';
     }).join('');
     return out?'<div class="amFiles">'+out+'</div>':'';
   };
   const asaChoice = (list,s)=>s.rest?null:list.find(x=>!x.done&&!s.skip.includes(x.id));
-  const asaAhead = (now,list,state) => {
-    const rows=[], planned=new Set(), today=list.find(t=>t.id==='exam' && !t.done);
-    if(today && !state.rest && !state.skip.includes('exam')) planned.add(today.exam.k);
+  // The child's schedule only uses the printed copy. All document links live in this adult section.
+  const asaPrintTask=t=>!!t && !t.done && !t.pending && (t.id==='exam'||t.id==='jp'||t.id==='paper');
+  const asaTime=d=>dLabel(d)+' '+[d.getHours(),d.getMinutes()].map(n=>('0'+n).slice(-2)).join(':');
+  const asaGradeList=()=>{
+    const counts=[];
+    for(const e of D.exams||[])for(const r of e.rounds)for(const v of r.subjects){
+      const k=pkey(e.school,r,v), n=saiAskN(k);
+      const grade=v.ans&&v.score==null&&saiTot(k,v)==null&&
+        (!!marks(k).length||sai.done?.[k]||sai.open?.[k]||Object.keys(saiMarks(k)).length);
+      if(n||grade)counts.push({label:(e.short||e.school)+' '+r.year+'年度'+r.round+' '+v.subj,sub:v.subj,n,grade:!!grade});
+    }
+    return counts;
+  };
+  const asaStatus=(t,s,cur)=>{
+    if(t.pending||t.id==='check')return '丸つけ待ち';
+    if(t.done){
+      if(t.id==='exam' && saiAskN(t.exam.k))return 'おうちの人の確認待ち';
+      return t.result || (t.id==='jp'?'紙で練習（自己申告）':'取り組んだ');
+    }
+    if(s.wait.includes(t.id))return '印刷待ち';
+    if(s.skip.includes(t.id))return 'あとで';
+    if(s.hold===t.id)return '開いた・完了の記録なし';
+    return t===cur?'次の案内':'これから';
+  };
+  const asaPrintTitle=t=>t.id==='exam'?t.exam.label:t.id==='jp'&&t.files?.[0]==='redo'?asaPriv.first+' 2023年度第1回 '+t.title:t.exam?.label||t.title;
+  const asaPrintNote=t=>t.files?.[0]==='redo'?(t.title.includes('【一】')?'直しの１ページ目と本文。続きは取っておいてください。':'前回の直しと本文を再使用。') : t.id==='exam'?'問題用紙と解答用紙を１部ずつ。':'前に解いた問題と答案を用意。';
+  const asaPrintRow=(label,files,note='')=>'<div class="amPrint"><b>'+esc(label)+'</b>'+(note?'<p>'+esc(note)+'</p>':'')+
+    (asaFiles(files)||'<small>手元の紙を使ってください。</small>')+'</div>';
+  const asaCatalog=()=>{
+    const entries=Object.keys(asaPriv.links||{}).filter(k=>/^[ab]\|202[1-5]\|第[123]回\|(算数|理科|国語|社会)\|paper$/.test(k)).sort();
+    return '<details id="amCatalog"><summary>予定と違うときは教材を選ぶ</summary><p class="amNext">子どもの画面と同じ学校・年度・回・教科を選んでください。</p>'+
+      asaPrintRow(asaPriv.first+' 2023年度第1回 国語の直し',['redo','text'])+
+      entries.map(k=>{const [sc,y,r,sub]=k.split('|');return asaPrintRow((sc==='a'?asaPriv.first:asaPriv.second)+' '+y+'年度'+r+' '+sub,[k,k.replace(/\|paper$/,'|sheet')]);}).join('')+'</details>';
+  };
+  const asaAhead=(now,list,state)=>{
+    const rows=[], planned=new Set(), current=list.find(t=>t.id==='exam' && !t.done);
+    if(current && !state.rest && (!state.skip.includes('exam')||state.wait.includes('exam')))planned.add(current.exam.k);
+    const today=list.filter(asaPrintTask);
     for(let i=1;i<=7;i++){
       const d=asaShift(now,i),r=asaRule(d);
-      if(asaDay(d)>asaPriv.end) break;
-      let text=r.name;
+      if(asaDay(d)>asaPriv.end)break;
+      let text=r.name, files=null;
       if(r.kind==='full'){
         const e=asaExams(d,asaPriv,planned),x=e.late||e.next;
-        if(x){text=(e.late?'丸つけ　':'')+x.label;planned.add(x.k);}
+        if(x){text=(e.late?'丸つけ　':'')+x.label;planned.add(x.k);if(!e.late)files=asaPair(x,asaPriv);}
         else text='復習';
-      } else if(r.kind!=='off') text+=r.kind==='one'?'・ひとつだけ':'・短め';
-      rows.push('<li>'+esc(dLabel(d)+'　'+text)+'</li>');
+      }else if(r.kind!=='off')text+=r.kind==='one'?'・ひとつだけ':'・短め';
+      rows.push('<li>'+esc(dLabel(d)+'　'+text)+asaFiles(files)+(asaDay(d)==='2026-12-21'?'<p class="amNext">国語【二】問五の候補。12/18の直しと本文を再使用。</p>'+asaFiles(['redo','text']):'')+'</li>');
     }
-    return '<details><summary>おうちの人へ　この先の予定</summary><p class="amNext">予定どおり進んだ場合の目安です。紙で解いたら、過去問の「きょうやった」と丸つけをこの端末に残してください。</p><ol>'+rows.join('')+'</ol><p class="amNext">塾の日は短めに。丸つけの残りや実施の印で、次の教科が変わります。週に一度、別の日に一人で解けた問題と、まだ助けがいる問題を見比べてください。</p>'+asaBtn('week','7日分の学習記録を開く','amAlt')+'</details>';
+    return '<h3>今日の印刷</h3><p class="amNext">保護者の端末で開き、印刷して渡してください。すでにある紙はそのまま使えます。</p>'+
+      (today.length?today.map(t=>asaPrintRow(asaPrintTitle(t),t.files,(state.wait.includes(t.id)?'印刷待ち。':'')+asaPrintNote(t))).join(''):'<p>この予定で新しく印刷するものはありません。</p>')+
+      '<details id="amFuture"><summary>明日から７日先までの印刷と予定</summary><p class="amNext">この端末の予定どおりに進んだ場合の目安です。丸つけや実施の印で変わります。前日に確認してください。</p><ol>'+rows.join('')+'</ol></details>'+asaCatalog();
   };
+  const asaHome=(now,list,s,cur)=>{
+    const pending=asaGradeList();
+    const done=list.filter(t=>t.done).length;
+    const n=sqDay(), act='算数　自力 '+(n.sqj||0)+'問 ／ ヒントあり '+(n.sqh||0)+'問';
+    return '<details id="amHome"><summary>おうちの人へ　印刷と進みぐあい</summary>'+
+      '<p class="amNext">子どもが使った端末で進みぐあいを確認してください。別のスマホやパソコンでは予定が異なることがあります。</p>'+
+      '<div class="amLocal"><b>'+esc(asaTime(now))+' 時点　この端末</b><h3>'+done+' / '+list.length+' 件に記録あり</h3>'+
+      '<p>'+esc(s.rest?'今日はここまで':cur?'いまの案内　'+cur.title:'いまの案内はありません')+'</p>'+
+      '<ol>'+list.map(t=>'<li>'+esc(t.title)+'<small>'+esc(asaStatus(t,s,cur))+'</small></li>').join('')+'</ol>'+
+      '<p>'+esc(act)+'</p><p class="amNext">予定にある課題の記録です。正解数や、今その画面を見ているかを示すものではありません。紙の過去問は「きょうやった」と丸つけを記録してください。</p>'+
+      (pending.length?'<h3>丸つけ・確認待ち</h3>'+pending.map(g=>'<p>'+esc(g.label)+'<br>'+[g.grade?'丸つけ待ち':'',g.n?'おうちの人に確認 '+g.n+'問':''].filter(Boolean).join(' ／ ')+'</p>').join(''):'<p>丸つけ・確認待ちの記録なし</p>')+
+      asaBtn('week','この端末の７日分の記録','amAlt')+'</div>'+asaAhead(now,list,s)+'</details>';
+  };
+  const asaWaiting=(list,s)=>{
+    const wait=list.filter(t=>!t.done&&s.wait.includes(t.id));
+    if(!wait.length)return '';
+    return '<div class="amWaiting"><b>紙が届いたらここから</b>'+wait.map(t=>asaBtn('ready',t.title+' の紙がきた','amAlt','data-for="'+t.id+'"')).join('')+'</div>';
+  };
+  // Manual handoff only. The fragment contains fixed task/status codes, a time and counts.
+  // No free text, names, scores, storage keys, answers or Drive paths enter the link.
+  const asaNames=['国語の紙','解き直し','社会の語句','算数１問','計算と逆算','理科のカード','過去問','丸つけ','紙の直し'];
+  const asaIds=['jp','review','word','math','calc','sci','exam','check','paper'];
+  const asaCodes=['これから','次の案内','開いた・完了の記録なし','あとで','印刷待ち','丸つけ待ち','取り組んだ','紙で練習（自己申告）','自力で正解','別の日に自力で正解','ヒントありで練習','ヒントなしで練習','練習した','答えを見た','丸つけ済み','実施の印','おうちの人の確認待ち'];
+  const asaSubjects=['','国語','算数','社会','理科'];
+  const asaPaperCode=files=>{
+    const k=files?.[0]||'';
+    if(k==='redo')return 'r';
+    const m=/^([ab])\|202([1-5])\|第([123])回\|(国語|算数|社会|理科)\|paper$/.exec(k);
+    return m?m[1]+m[2]+m[3]+asaSubjects.indexOf(m[4]):'x';
+  };
+  const asaDecodePaper=k=>{
+    if(k==='r')return {name:asaPriv.first+' 2023年度第1回 国語の直し',files:['redo','text']};
+    if(!/^[ab][1-5][1-3][1-4]$/.test(k))return null;
+    const label='202'+k[1]+'年度第'+k[2]+'回 '+asaSubjects[k[3]];
+    const files=['paper','sheet'].map(t=>[k[0],'202'+k[1],'第'+k[2]+'回',asaSubjects[k[3]],t].join('|'));
+    return {name:(k[0]==='a'?asaPriv.first:asaPriv.second)+' '+label,label,files};
+  };
+  const asaSnapshot=(now,list,s)=>{
+    const cur=asaChoice(list,s), grades=asaGradeList();
+    const tasks=list.map(t=>{
+      const i=asaIds.indexOf(t.id), z=asaCodes.indexOf(asaStatus(t,s,cur)), k=asaPrintTask(t)?asaPaperCode(t.files):'x';
+      const subject=t.exam?.s.subj||t.x?.g.subject||'';
+      return ''+i+Math.max(0,z).toString(36)+Math.max(0,asaSubjects.indexOf(subject))+k;
+    });
+    const ns=[Math.floor(now.getTime()/1000),Number(s.rest),list.indexOf(cur)+1,Math.min(999,grades.filter(g=>g.grade).length),Math.min(999,grades.reduce((a,g)=>a+g.n,0))];
+    return '#neko1.'+ns.concat(tasks).join('.');
+  };
+  const asaDecode=hash=>{
+    if(hash.length>100||!/^#neko1\.\d{10}\.[01]\.[0-5]\.\d{1,3}\.\d{1,3}(\.[0-8][0-9a-g][0-4]([rx]|[ab][1-5][1-3][1-4])){1,5}$/.test(hash))return null;
+    const [,time,rest,at,wait,n,...fields]=hash.split('.'),d=new Date(Number(time)*1000);
+    if(asaDay(d)<'2026-12-18'||asaDay(d)>'2027-02-01'||Number(at)>fields.length)return null;
+    const items=fields.map(f=>{
+      const id=Number(f[0]),code=parseInt(f[1],36),paper=asaDecodePaper(f.slice(3)),sub=asaSubjects[f[2]];
+      const name=asaNames[id]+(sub?' '+sub:'');
+      return {name,code,status:asaCodes[code],paper};
+    });
+    return {d,at:Number(at),rest:rest==='1',wait:+wait,n:+n,items};
+  };
+  const asaLines=q=>{
+    const done=q.items.filter(x=>x.code>=6).length;
+    const lines=['ねこの単語帳　'+asaTime(q.d)+' 時点',done+' / '+q.items.length+' 件に記録あり',
+      q.rest?'今日はここまで':q.at?'いまの案内　'+q.items[q.at-1].name:'いまの案内はおしまい'];
+    q.items.forEach((x,i)=>lines.push((i+1)+'　'+x.name+'　'+x.status));
+    lines.push('丸つけ待ち '+q.wait+'教科 ／ おうちの人に確認 '+q.n+'問');
+    const papers=q.items.filter(x=>x.paper).map(x=>x.paper.label||'国語の直しと本文');
+    if(papers.length)lines.push('使う紙　'+papers.join('、'));
+    return lines.join('\n');
+  };
+  const asaShare=async(now,list,state)=>{
+    if(!list.length)return;
+    const key=asaSnapshot(now,list,state), data=asaDecode(key);
+    if(!data)return;
+    const url=location.origin+location.pathname+key, text=asaLines(data);
+    if(navigator.share){
+      try{await navigator.share({text,url});return;}catch(e){if(e?.name==='AbortError')return;}
+    }
+    openSheet('<h3>おうちの人に進みを知らせる</h3><p class="repnote">下の文をコピーして、おうちの人にだけ送ってね。</p><textarea id="amTransfer" rows="10" readonly aria-label="進みぐあいと確認用のリンク">'+esc(text+'\n'+url)+'</textarea><div class="row"><button class="btn main" id="amCopy">コピーする</button><button class="btn ghost" data-close="1">とじる</button></div>');
+    $('amCopy').onclick=async e=>{
+      const b=e.currentTarget, field=$('amTransfer');field.focus();field.select();
+      try{await navigator.clipboard.writeText(field.value);b.textContent='コピーしたよ';}
+      catch(_){b.textContent='選んだ文を長押ししてコピーしてね';}
+    };
+  };
+  const asaReceive=(box,now)=>{
+    if(!location.hash.startsWith('#neko1.'))return false;
+    const q=asaDecode(location.hash), close=asaBtn('local','この端末の予定に戻る','amAlt');
+    box.hidden=false;
+    if(!q){box.innerHTML='<div class="amBox"><h2>進みぐあいを読めません</h2><p>もう一度、届いたリンク全体を開いてください。</p>'+close+'</div>';return true;}
+    const stale=asaDay(q.d)!==asaDay(now)||now-q.d>3600000||q.d-now>300000;
+    const papers=q.items.filter(x=>x.paper);
+    box.innerHTML='<div class="amBox"><div class="amShared"><b>受け取った記録　閲覧のみ</b><h2>'+esc(asaTime(q.d))+' 時点</h2>'+
+      '<p>送った時点の内容です。自動更新はありません。</p>'+(stale?'<p class="amWarn">現在と日時が離れています。新しい連絡も確認してください。</p>':'')+
+      '<p class="amLines">'+esc(asaLines(q).split('\n').slice(1).join('\n'))+'</p></div>'+
+      (papers.length?'<h3>おうちの人が用意する紙</h3>'+papers.map(x=>asaPrintRow(x.paper.name,x.paper.files,x.status==='印刷待ち'?'印刷待ち':'手元にあれば再印刷は不要です。')).join(''):'')+
+      '<p class="amNext">記録の追加や採点は子どもの端末で行ってください。この端末の学習記録は変わりません。</p>'+close+'</div>';
+    return true;
+  };
+  window.addEventListener('hashchange',()=>{if(D&&asaPriv){asaPaint();$('mainScroll').scrollTop=0;}});
+
   const asaRender = () => {
     const box=$('asa');
     if(!D || !aesKey){box.hidden=true;box.replaceChildren();asaPriv=null;asaKeyUsed=null;return;}
     if(asaKeyUsed!==aesKey){asaPriv=null;asaLoad(aesKey);}
     if(!asaPriv){box.hidden=true;return;}
     const now=new Date(), iso=asaDay(now), s=asaRead(iso);
+    if(asaReceive(box,now))return;
     if(iso<(asaPriv.start||'2026-12-18') || iso>(asaPriv.end||'2027-02-01')){box.hidden=true;return;}
     box.hidden=false;
     if (asaSmall){box.innerHTML=asaBtn('expand','きょうの予定をひらく','amMini');return;}
     const {list,kind,rule}=asaBuild(now,asaPriv,s), cur=asaChoice(list,s);
     const done=list.filter(t=>t.done).length, skipped=list.filter(t=>!t.done&&s.skip.includes(t.id));
-    const status=t=>t.done?(t.result||'取り組んだ'):s.skip.includes(t.id)?'あとで':t===cur?'いまここ':'これから';
+    const status=t=>asaStatus(t,s,cur);
     const next=list.find(t=>t!==cur&&!t.done&&!s.skip.includes(t.id));
     const badge=kind==='one'?'ひとつだけ':kind==='short'?'短め':kind==='off'?'応援しているよ':'いつもの量';
     let h='<div class="amBox"><div class="amHead"><span>'+dLabel(now)+'　'+rule.name+'</span><b>'+badge+'</b></div>';
@@ -13783,7 +14171,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     h+='<div class="amSteps" aria-hidden="true">'+list.map(t=>'<i class="'+(t.done?'amDone':t===cur?'amNow':'')+'"></i>').join('')+'</div>';
     if(cur) {
       const here=s.hold===cur.id?'この課題から':done||skipped.length?'つぎはこれ':'まずはこれ';
-      h+='<small>'+here+'　'+(list.indexOf(cur)+1)+' / '+list.length+'</small><h2>'+esc(cur.title)+'</h2><p>'+esc(cur.hint)+'</p>'+asaFiles(cur.files);
+      h+='<small>'+here+'　'+(list.indexOf(cur)+1)+' / '+list.length+'</small><h2>'+esc(cur.title)+'</h2><p>'+esc(cur.hint)+'</p>';
+      if(asaPrintTask(cur)){
+        const what=cur.files?.[0]==='redo'?'国語の直しと本文':cur.id==='exam'?'問題用紙と解答用紙':'前の問題と答案';
+        h+='<div class="amNeed">おうちの人に用意してもらった「'+what+'」を使うよ。'+asaBtn('wait','紙がまだない　ほかの課題へ','','data-task="'+cur.id+'" data-day="'+iso+'"')+'</div>';
+      }
       if(cur.id==='paper' && s.hold==='paper'){
         h+='<p class="amWhy">① どこまでは合っていたかな。<br>② 止まった所の解説だけ見よう。<br>③ 紙に直して、答えと比べよう。</p>';
         h+=asaBtn('paper','紙で直して比べた','amGo')+'<small>自分のふり返りだけ。自力正解の数には入らないよ。</small>';
@@ -13791,20 +14183,23 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       h+='<div class="amRow">'+asaBtn('skip','あとでやる')+asaBtn('rest','今日はここまで')+'</div>';
       if(next) h+='<p class="amNext">このあと　'+esc(next.title)+'</p>';
     } else {
-      h+='<h2>今日はここまで</h2><p>'+(done?'取り組んだのは'+done+'つ。おつかれさま！':'ゆっくり休もう。')+(skipped.length?'　あとで見るものが'+skipped.length+'つあるよ。':'')+'</p>';
-      if(s.rest || skipped.length) h+=asaBtn('resume','つづきに戻る','amGo');
+      h+='<h2>'+(skipped.some(t=>s.wait.includes(t.id))&&!s.rest?'紙がきたらつづきへ':'今日はここまで')+'</h2><p>'+(done?'取り組んだのは'+done+'つ。おつかれさま！':'ゆっくり休もう。')+(skipped.length?'　あとで見るものが'+skipped.length+'つあるよ。':'')+'</p>';
+      if(s.rest || skipped.some(t=>!s.wait.includes(t.id))) h+=asaBtn('resume','つづきに戻る','amGo');
       if(done) h+=asaBtn('week','7日分の記録を見る','amAlt');
     }
+    h+=asaWaiting(list,s);
     if(asaError) h+='<p role="alert" class="amWarn">予定の変更を保存できなかったよ。この画面を閉じると元に戻るよ。</p>';
-    if(!asaPriv.first) h+='<p class="amWarn">紙のリンクを読めなかったよ。手元の問題を使おう。</p>';
+    if(!asaPriv.first) h+='<p class="amWarn">予定の一部を読めなかったよ。おうちの人に聞いてね。</p>';
     const preview=asaRule(asaShift(now,1));
     h+='<details '+(asaOpen?'open':'')+'><summary>きょうの順番・量を変える</summary><ol>'+list.map(t=>'<li>'+esc(t.title)+'　<small>'+esc(status(t))+'</small></li>').join('')+'</ol>';
     h+='<p class="amNext">'+asaPeriod(iso)+'<br>あしたは「'+preview.name+'」。今日の記録で決めるよ。</p>';
     h+='<div class="amTools">'+[['one','ひとつ'],['short','短め'],['full','いつもの量']].filter(([v])=>!(v==='full'&&rule.sealed)).map(([v,label])=>asaBtn(v,label,'','aria-pressed="'+(kind===v)+'"')).join('')+'</div>';
-    if(skipped.length && cur)h+=asaBtn('resume','あとでやるものを戻す','amAlt');
+    if(skipped.some(t=>!s.wait.includes(t.id)) && cur)h+=asaBtn('resume','あとでやるものを戻す','amAlt');
     if(s.paper) h+=asaBtn('undoPaper','紙の直しの印を取り消す');
-    h+='<div class="amRow">'+asaBtn('week','7日分の記録')+asaBtn('fold','予定を小さく')+'</div></details>'+asaAhead(now,list,s)+'</div>';
+    h+='<div class="amRow">'+asaBtn('week','7日分の記録')+asaBtn('fold','予定を小さく')+'</div></details>'+asaBtn('tell','おうちの人に進みを知らせる','amTell')+asaHome(now,list,s,cur)+'</div>';
+    const opened=Array.from(box.querySelectorAll('details[id][open]'),x=>x.id);
     box.innerHTML=h;
+    for(const id of opened){const el=$(id);if(el&&box.contains(el))el.open=true;}
     box.querySelector('details').addEventListener('toggle',e=>{if(e.target.isConnected)asaOpen=e.target.open;});
   };
   function asaPaint(){
@@ -13839,12 +14234,25 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('asa').addEventListener('click',e=>{
     const b=e.target.closest('button[data-asa]');if(!b||!D||!asaPriv)return;
     const a=b.dataset.asa, now=new Date(), iso=asaDay(now), s=asaRead(iso);
-    const t=asaChoice(asaBuild(now,asaPriv,s).list,s);
+    if(a==='local'){
+      try{history.replaceState(history.state,'',location.pathname+location.search);}catch(_){location.hash='';}
+      asaSmall=false;asaPaint();$('mainScroll').scrollTop=0;return;
+    }
+    const list=asaBuild(now,asaPriv,s).list, t=asaChoice(list,s);
+    if(a==='tell'){asaShare(now,list,s);return;}
     if (a==='week'){window.__nekoProgOpen();const week=$('pgWeekOpen');if(week&&week.getAttribute('aria-expanded')!=='true')week.click();return;}
     if(a==='fold')asaSmall=true;
     if(a==='expand')asaSmall=false;
     if(a==='rest')s.rest=true;
-    if(a==='resume'){s.rest=false;s.skip=[];}
+    if(a==='resume'){s.rest=false;s.skip=s.wait.slice();}
+    if(a==='wait'&&asaPrintTask(t)&&b.dataset.day===iso&&b.dataset.task===t.id){
+      if(!s.wait.includes(t.id))s.wait.push(t.id);
+      if(!s.skip.includes(t.id))s.skip.push(t.id);
+    }
+    if(a==='ready'&&s.wait.includes(b.dataset.for)){
+      const id=b.dataset.for;
+      s.wait=s.wait.filter(k=>k!==id);s.skip=s.skip.filter(k=>k!==id);s.rest=false;
+    }
     if(a==='paper'&&t?.id==='paper'&&s.hold==='paper')s.paper=true;
     if(a==='undoPaper')s.paper=false;
     if(a==='skip'&&t&&!s.skip.includes(t.id))s.skip.push(t.id);
@@ -13976,6 +14384,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     { id: 94, d: '12/16', t: '「社会の語句を書く」ができたよ', s: '過去問やカードで出た語句を、何も見ないで、紙に漢字で書いてみよう。5語おわるごとに+10ﾊﾑｺｲﾝ。書けなかった語があっても、同じだけ入るよ。' },
     { id: 95, d: '12/17', t: 'ねこ探偵で、書く前から一問', s: '「自分の紙で直す」で、手元の問題を一問やってみよう。迷ったらヒントを開けるよ。「どこまでやった？」から7日分の学習記録をコピー・保存できるよ。' },
     { id: 96, d: '12/18', t: '開いたら、まずはこれ', s: 'いちばん上に今日の一つが出るよ。終わったら予定に戻ろう。忙しい日は「きょうの順番・量を変える」で、ひとつだけにもできるよ。' },
+    { id: 97, d: '12/18', t: 'ねこ駅に看板工房ができたよ', s: 'あそぶ → ねこ駅の電光けい示板。修理から深夜の信号まで続きができたよ。工房はすぐに遊べるよ。今日の紙はおうちの人に印刷してもらおう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
