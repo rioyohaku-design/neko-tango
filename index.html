@@ -1620,6 +1620,27 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .pgLeg2 .paw{width:16px;height:16px;fill:var(--pink);flex:none}
 /* 送る */
 .pgSend{min-height:58px;border-radius:18px;background:#ffd54a;color:#18213a;font-weight:900;font-size:19px;box-shadow:0 4px 0 var(--deep);width:100%}
+#pgFull{position:fixed;inset:0;margin:auto;width:min(94vw,530px);max-width:94vw;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 15px 18px;border:0;border-radius:20px;background:var(--paper);color:var(--ink);z-index:500;box-shadow:0 12px 45px #091f4b51;font-size:14px;text-align:left;line-height:1.55;overflow-wrap:anywhere}
+#pgFull::backdrop{background:#071933a6}
+#pgFull .pgFullHead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-bottom:1px solid var(--rule);padding:7px 0;z-index:1}
+#pgFull h2{font-size:18px;margin:0;color:inherit}
+#pgFull p{margin:7px 0;font-size:14px}
+#pgFull .pfRange{font-weight:800}
+#pgFull .pfActions{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px}
+#pgFull button{background:#16465d;color:white;flex:1 1 110px;padding:6px 9px;min-height:46px;border-radius:12px;cursor:pointer;font-weight:800;font-size:14px}
+#pgFull #pfClose{flex:0 0 44px;font-size:23px;padding:0;background:var(--rule);color:var(--ink)}
+#pgFull .pfActions button:first-child{background:#116352}
+#pgFull textarea{width:100%;font-size:16px}
+#pgFull #pfMsg{font-size:13px;color:var(--sub)}
+#pgFull details{border-top:1px solid var(--rule);padding:3px 0}
+#pgFull summary{cursor:pointer;font-size:15px;line-height:1.5;font-weight:800;padding:11px 0}
+#pgFull details[open] summary{padding-bottom:4px}
+#pgFull details p{margin:0 0 5px}
+#pgFull details:first-of-type{padding:3px 11px;border-radius:13px;background:#dff5ee;color:#143c42}
+#pgAllOpen{background:#fff2cb;color:#453516}
+#psAllOpen{border-radius:12px;min-height:44px;background:var(--paper);color:var(--ink);font-weight:800;font-size:14px;width:100%;padding:8px}
+#asa #amAllOpen{background:#166452;color:#fff;text-decoration:none}
+
 .pgWeekOpen{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px;background:#d9f5ed;color:#143c42;border-radius:17px;text-align:left;box-shadow:0 4px 0 var(--deep)}
 .pgWeekOpen b,.pgWeekOpen small{display:block;font-size:17px;line-height:1.5}
 .pgWeekOpen small{font-size:13px;font-weight:700}
@@ -6397,6 +6418,7 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
       </div>
       <div id="psStudy"></div>
       <button class="btn main" id="psScan" aria-describedby="psStudy">ピッ　金額と進みぐあいを確認</button>
+      <button type="button" id="psAllOpen">全期間の学習記録を書き出す</button>
       <button class="link" id="psCancel">やめる</button>
     </div>
   </div>
@@ -12273,7 +12295,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
   // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
-  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats, trSum, trLines, kwSum, kwOn: !!kw });
+  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats, trSum, trLines, kwSum, studySteps:sqMLine, studyExtras:()=>studyExtras(), kwOn: !!kw });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -14098,7 +14120,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       '<ol>'+list.map(t=>'<li>'+esc(t.title)+'<small>'+esc(asaStatus(t,s,cur))+'</small></li>').join('')+'</ol>'+
       '<p>'+esc(act)+'</p><p class="amNext">予定にある課題の記録です。正解数や、今その画面を見ているかを示すものではありません。紙の過去問は「きょうやった」と丸つけを記録してください。</p>'+
       (pending.length?'<h3>丸つけ・確認待ち</h3>'+pending.map(g=>'<p>'+esc(g.label)+'<br>'+[g.grade?'丸つけ待ち':'',g.n?'おうちの人に確認 '+g.n+'問':''].filter(Boolean).join(' ／ ')+'</p>').join(''):'<p>丸つけ・確認待ちの記録なし</p>')+
-      asaBtn('week','この端末の７日分の記録','amAlt')+'</div>'+asaAhead(now,list,s)+'</details>';
+      '<button type="button" id="amAllOpen" class="amAlt">全期間をまとめて書き出す</button>'+asaBtn('week','この端末の７日分の記録','amAlt')+'</div>'+asaAhead(now,list,s)+'</details>';
   };
   const asaWaiting=(list,s)=>{
     const wait=list.filter(t=>!t.done&&s.wait.includes(t.id));
@@ -16647,6 +16669,30 @@ const createDataURL = function(width, height, getPixel) {
     if(view==='main' && $('sheet').hidden && asaBusy)asaReturn();
     else if(view==='main' && $('sheet').hidden)asaPaint();
   }).observe($('sheet'),{attributes:true,attributeFilter:['hidden']});
+  // Return only fixed labels, activity counts and dates. No raw keys in the exported text.
+  const studyExtras=()=>{
+    const now=new Date(),iso=asaDay(now),words={},grade={},today=[];
+    try{
+      if(asaPriv?.first&&iso>=asaPriv.start&&iso<=asaPriv.end){
+        const state=asaRead(iso), list=asaBuild(now,asaPriv,state).list;
+        if(list.length){
+          const q=asaDecode(asaSnapshot(now,list,state));
+          if(q)today.push(...asaLines(q).split('\n').slice(1));
+        }
+      }
+    }catch(_){today.push('今日の予定は読み取れませんでした。');}
+    for(const item of kwItems()){
+      const p=kwP[item.id];if(!p||typeof p.s!=='number'||!p.t)continue;
+      const k=asaDay(new Date(p.t));words[k]=(words[k]||0)+1;
+    }
+    for(const e of D.exams||[])for(const r of e.rounds||[])if(!r.keep)for(const v of r.subjects||[]){
+      const k=pkey(e.school,r,v),n=saiAskN(k),t=saiTot(k,v);
+      const pending=v.ans&&v.score==null&&t==null&&(marks(k).length||sai.done?.[k]||sai.open?.[k]||Object.keys(saiMarks(k)).length);
+      grade[k]=[pending?'丸つけ待ち':t!=null&&!n?'丸つけ済み':'',n?'おうちの人に確認 '+n+'問':''].filter(Boolean).join('・');
+    }
+    return {words,grade,today:today.length?today:null};
+  };
+
   /* ASAMENU-END */
 
   document.querySelector('#main .tabs').addEventListener('click',e=>{
@@ -16758,6 +16804,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 96, d: '12/18', t: '開いたら、まずはこれ', s: 'いちばん上に今日の一つが出るよ。終わったら予定に戻ろう。忙しい日は「きょうの順番・量を変える」で、ひとつだけにもできるよ。' },
     { id: 97, d: '12/18', t: 'ねこ駅に看板工房ができたよ', s: 'あそぶ → ねこ駅の電光けい示板。修理から深夜の信号まで続きができたよ。工房はすぐに遊べるよ。今日の紙はおうちの人に印刷してもらおう。' },
     { id: 98, d: '12/18', t: 'おさいふで進みぐあいも見せられるよ', s: 'おうちの人に渡すとき、ピッの画面に今日の進みぐあいが出るよ。おうちの人がQRを読むと、必要な紙も開けるよ。' },
+    { id: 99, d: '12/18', t: '学習記録をひとまとめに', s: '「どこまでやった？」や、おさいふのピッの画面から、この端末に残っている学習記録を１つのファイルにできるよ。おうちの人と使ってね。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -22442,6 +22489,10 @@ const weekSubject = (deck, card) => {
   if (/^(地理|歴史|公民|年号|憲法)/.test(label)) return '社会';
   return 'その他';
 };
+const weekTopics = ['速さ','数と和差','割合と比','場合の数','平面図形','比の文章題','規則性','立体図形',
+    '漢字','慣用句','俳句','四字熟語','敬語','ことわざ','文法','季語','語句','言葉',
+    '消化','血液','植物','動物','人体','地層','気象','天気','天体','水溶液','電気','熱','光','物理','生物','化学','地学',
+    '歴史','地理','地図記号','公民','年号','憲法','工業','貿易','農業'];
 const weekReport = s => {
   const today = new Date(), days = new Map();
   today.setHours(12,0,0,0);
@@ -22457,10 +22508,7 @@ const weekReport = s => {
   const row = k => rows.get(k) || rows.get('その他');
   const weak = new Map();
   // 話題は固定の分類名だけ。束の名前や問題文そのものは出さない。
-  const topics = ['速さ','数と和差','割合と比','場合の数','平面図形','比の文章題','規則性','立体図形',
-    '漢字','慣用句','俳句','四字熟語','敬語','ことわざ','文法','季語','語句','言葉',
-    '消化','血液','植物','動物','人体','地層','気象','天気','天体','水溶液','電気','熱','光','物理','生物','化学','地学',
-    '歴史','地理','地図記号','公民','年号','憲法','工業','貿易','農業'];
+  const topics=weekTopics;
   const seen = new Set();
   for (const deck of s.visDecks()) for (const card of deck.cards) {
     if (seen.has(card.id)) continue;
@@ -22534,6 +22582,191 @@ const weekReport = s => {
   const text = [title, ...sections.map(g => '■ ' + g.title + '\n' + g.lines.join('\n'))].join('\n\n');
   return {from, to, sections, text};
 };
+// One report from this browser's retained study data. No storage dump, account, card text or wallet details.
+const fullReport=s=>{
+  const last=ukey(Date.now()), byDate=new Map(), warn=[], details=[], breakdown=[], use=useRead().d;
+  const dayKey=value=>{
+    if(typeof value==='number'&&Number.isFinite(value)&&value>0)value=ukey(value);
+    const m=typeof value==='string'&&/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
+    if(!m)return '';
+    const d=m[1]+'-'+pad2(+m[2])+'-'+pad2(+m[3]);
+    return d>='2000-01-01'&&d<=last&&ukey(new Date(+m[1],+m[2]-1,+m[3],12))===d?d:'';
+  };
+  const at=k=>{
+    const d=dayKey(k);if(!d)return null;
+    if(!byDate.has(d))byDate.set(d,{d});
+    return byDate.get(d);
+  };
+  const inc=(k,name,n=1)=>{const d=at(k);if(d)d[name]=(d[name]||0)+weekNum(n);};
+  const subject=x=>SUBJ.includes(x)?x:'その他';
+  const school=e=>{
+    const i=(s.D.exams||[]).findIndex(x=>x.school===e);
+    return i>=0?'学校'+(i<26?String.fromCharCode(65+i):String(i+1)):'教材';
+  };
+  const id=(sc,r,subj)=>[school(sc),/^(19|20)\d\d$/.test(r.year)?r.year+'年度':'',/^(第[0-9０-９]+回|午後)$/.test(r.round)?r.round:'',subject(subj)].filter(Boolean).join(' ');
+  for(const [k,l] of Object.entries(s.logSt.d||{})){
+    if(!l)continue;
+    const d=at(k);if(!d)continue;
+    d.sets=weekNum(l.cards);d.ok=weekNum(l.ok);d.ng=weekNum(l.miss);d.j=weekNum(l.sqj);d.h=weekNum(l.sqh);
+    d.sq=weekNum(l.sq);d.kill=weekNum(l.sqx);d.steps=s.studySteps(l.sqm);
+  }
+  for(const [k,c] of Object.entries(s.calcSt.days||{})){
+    const d=at(k);if(!d||!c)continue;
+    d.calc=weekNum(c.n);d.right=weekNum(c.ok);d.sec=weekNum(c.sec);
+  }
+  for(const [k,u] of Object.entries(use)){
+    const seconds=Object.entries(u).reduce((a,[c,n])=>a+(USTUDY.includes(c)?weekNum(n):0),0);
+    const play=Object.entries(u).reduce((a,[c,n])=>a+(isGame(c)?weekNum(n):0),0);
+    if(seconds||play){inc(k,'time',seconds);inc(k,'play',play);}
+  }
+  let paper=null;
+  try{
+    paper=window.TanteiRead.paperReport('2000-01-01',last);
+    for(const [k,n] of Object.entries(paper.byDay))inc(k,'paper',n);
+    for(const [k,n] of Object.entries(paper.traceDays||{}))inc(k,'detective',n);
+  }catch(_){warn.push('国語の紙と読解の記録を読み取れませんでした。');}
+  const weekly=weekReport(s),copySection=t=>weekly.sections.find(x=>x.title.startsWith(t));
+  const extras=s.studyExtras();
+  for(const [k,n] of Object.entries(extras.words))inc(k,'words',n);
+  const seen=new Set(),weak=new Map();
+  for(const deck of s.visDecks())for(const card of deck.cards||[]){
+    if(seen.has(card.id))continue;
+    seen.add(card.id);
+    const r=s.rec[card.id];if(!r||!['ok','miss'].includes(r.r))continue;
+    inc(r.t,'marked');
+    if(r.r==='miss'){
+      const name=weekSubject(deck,card), t=weekTopics.find(x=>String(deck.title||'').includes(x))||weekTopics.find(x=>String(deck.group||'').includes(x));
+      const k=name+(t?'「'+t+'」':'');
+      weak.set(k,(weak.get(k)||0)+1);
+    }
+  }
+  for(const g of s.redoGroups()){
+    let done=0,retry=0,waiting=0;
+    const entries=[];
+    for(const [i,it] of (g.items||[]).entries()){
+      const p=s.redoP[it.id];if(!p)continue;
+      const first=dayKey(p.d), solo=dayKey(p.d2),again=dayKey(p.a2),watched=dayKey(p.w);
+      if(!(first||solo||again||watched))continue;
+      if(first){done++;if(!(p.z&&solo))inc(first,'rd');}
+      if(solo){retry++;inc(solo,'solo');}
+      else if(first&&typeof p.r2==='number')waiting++;
+      if(again&&again!==solo)inc(again,'try');
+      if(it.vid&&watched)inc(watched,'vid');
+      const label=String(it.label||'');
+      const title=/^[大問小設題一二三四五六七八九十百〇①-⑳0-9０-９（）()【】［］・、のアイウエオカキクケコ上下ー 　\-]{1,28}$/.test(label)?label:'項目'+(i+1);
+      const parts=[watched&&it.vid?'動画 '+watched:'',first&&!(p.z&&solo)?'直し '+first:'',again&&again!==solo?'再挑戦 '+again:'',solo?'自力で正解 '+solo:first&&typeof p.r2==='number'?'自力待ち':''].filter(Boolean);
+      if(parts.length)entries.push('　'+title+'　'+parts.join(' ／ '));
+    }
+    if(entries.length)breakdown.push(id(g.school,g,g.subject)+'　完了 '+done+'／'+g.items.length+'問・自力正解 '+retry+'問・自力待ち '+waiting+'問',...entries);
+  }
+  for(const e of s.D.exams||[])for(const r of e.rounds||[])if(!r.keep)for(const v of r.subjects||[]){
+    const k=s.pkey(e.school,r,v), dates=[...new Set(s.marks(k).map(t=>dayKey(t.t)).filter(Boolean))].sort();
+    dates.forEach(d=>inc(d,'ex'));
+    const info=extras.grade[k]||'';
+    if(dates.length||info)details.push(id(e.school,r,v.subj)+'　'+[dates.join('、'),info].filter(Boolean).join(' ／ '));
+  }
+  const rows=[...byDate.values()].filter(d=>Object.values(d).some(v=>typeof v==='number'&&v>0)).sort((a,b)=>b.d.localeCompare(a.d));
+  const sum=k=>rows.reduce((n,x)=>n+(x[k]||0),0);
+  const fmt=n=>n>=60?Math.floor(n/60)+'分'+(n%60?n%60+'秒':''):n+'秒';
+  const daily=d=>{
+    const a=[];
+    if(d.ex)a.push('過去問 '+d.ex+'教科');
+    if(d.sets)a.push('カード '+d.sets+'セット（○'+d.ok+'・苦手'+d.ng+'）');
+    if(d.marked)a.push('最終判定 '+d.marked+'枚');
+    if(d.sq||d.j||d.h)a.push('算数 自力'+d.j+'・ヒントあり'+d.h+'問'+(d.steps?'（'+d.steps+'）':''));
+    if(d.calc)a.push('計算 初回正解'+d.right+'／'+d.calc+'問'+(d.sec?'・'+fmt(d.sec):''));
+    for(const [k,n,unit] of [['rd','直し','問'],['solo','自力で再挑戦できた','問'],['try','再挑戦の記録','問'],['vid','動画','本'],['paper','国語の紙','回'],['detective','読解完了','回'],['words','社会の書字・最終記録','語']])if(d[k])a.push(n+' '+d[k]+unit);
+    if(d.time)a.push('学習画面 '+fmt(d.time));if(d.play)a.push('ゲーム画面 '+fmt(d.play));
+    return d.d+'　'+a.join(' ／ ');
+  };
+  const sections=[],add=(title,...lines)=>sections.push({title,lines:lines.length?lines:['記録なし']});
+  add('今日の進みぐあい',...(extras.today||['今日の予定の記録はありません。']),...warn);
+  add('端末に残っている記録の合計',
+    '過去問 '+sum('ex')+'教科・解き直し '+sum('rd')+'問・自力で再挑戦できた '+sum('solo')+'問',
+    '算数　自力 '+sum('j')+'問・ヒントあり '+sum('h')+'問',
+    '計算と逆算　'+(sum('calc')?'初回正解 '+sum('right')+'／'+sum('calc')+'問':'記録なし'),
+    'カード '+sum('sets')+'セット・国語の紙 '+sum('paper')+'回・社会の書字 '+sum('words')+'語（最終記録）');
+  const goal=copySection('次の一問');if(goal)add('次の一問の候補（直近７日から）',...goal.lines);
+  for(const k of ['今の到達点','教科ごとの7日間']){const a=copySection(k);if(a)add(a.title,...a.lines);}
+  add('今も苦手なカード',...[...weak].sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n+'枚'));
+  add('過去問と丸つけ（端末の記録）',...details);
+  add('解き直し・再挑戦の内訳',...breakdown);
+  if(paper){
+    add('国語の紙の一問（本人のふり返り）',paper.summary||'記録なし',...paper.lines,'ヒントなしは初見や正解を意味しません。');
+    add('ねこ探偵の読解',...paper.reading,'練習 '+paper.sm.prac+'問・初めて自分で答えた '+paper.sm.solo+'問・確認待ち '+paper.sm.wait+'問');
+  }
+  const game=copySection('あそぶ');if(game)add(game.title,...game.lines);
+  add('日別の記録（新しい順）',...rows.map(daily));
+  add('記録の読み方','この端末の保存分のみ。学校名は記号に置き換えています。過去問はこの端末で付けた印を数えています。',
+    'カード・算数の日別集計は最大60日分、計算は最大90日分、画面の利用時間は直近14日分が目安です。時間は学習画面とゲームを区別しています。',
+    'カードの最終判定と社会の書字は、各項目の最後の日に１回だけ集計。解き直しや再挑戦も残っている日付を使います。記録のない日や古い日の空欄は未学習を意味しません。');
+  const from=rows.length?rows[rows.length-1].d:last;
+  const title='ねこの単語帳　学習記録（全期間・この端末の保存分）\n'+from+' 〜 '+last+'　記録のある日 '+rows.length+'日';
+  return {to:last,from,n:rows.length,sections,text:[title,...sections.map(x=>'■ '+x.title+'\n'+x.lines.join('\n'))].join('\n\n')};
+};
+const openFull=()=>{
+  const s=snap();if(!s)return;
+  const backTo=document.activeElement;
+  let report;
+  try{report=fullReport(s);}catch(_){report=null;}
+  const panel=document.createElement('dialog');
+  panel.id='pgFull';panel.setAttribute('aria-labelledby','pgFullTitle');
+  panel.innerHTML='<div class="pgFullHead"><h2 id="pgFullTitle">全期間の学習記録</h2><button id="pfClose" aria-label="とじる">×</button></div>';
+  if(!report)panel.innerHTML+='<p>記録を読み取れませんでした。いつもの端末で開き直してください。</p>';
+  else panel.innerHTML+='<p class="pfRange">'+report.from+' 〜 '+report.to+'　記録のある日 '+report.n+'日</p>'+
+    '<p>この端末に残っている分を、１つのテキストファイルにまとめます。氏名・学校名・書いた答え・おさいふの情報は含みません。</p>'+
+    '<div class="pfActions">'+(typeof navigator.share==='function'?'<button id="pfShare">まとめて共有</button>':'')+
+    '<button id="pfSave">保存する（.txt）</button><button id="pfCopy">全文コピー</button></div>'+
+    '<p id="pfMsg" role="status">保存したファイルをそのまま相談に添付できます。</p>'+
+    '<textarea id="pfArea" hidden readonly rows="6" aria-label="全文コピー用"></textarea>'+
+    report.sections.map((g,i)=>'<details '+(i<2?'open':'')+'><summary>'+escP(g.title)+'</summary>'+
+      g.lines.map(x=>'<p>'+escP(x)+'</p>').join('')+'</details>').join('');
+  document.body.appendChild(panel);
+  const close=()=>{panel.remove();if(backTo&&backTo.isConnected)backTo.focus({preventScroll:true});};
+  panel.addEventListener('close',close,{once:true});
+  const native=typeof panel.showModal==='function';
+  $p('pfClose').onclick=()=>native?panel.close():close();
+  if(native)panel.showModal();else panel.setAttribute('open','');
+  panel.scrollTop=0;
+  if(!report)return;
+  const msg=$p('pfMsg'),area=$p('pfArea'),name='ねこの単語帳_全期間_'+report.to+'.txt';
+  const data='\uFEFF'+report.text.replace(/\r?\n/g,'\r\n');
+  const manual=()=>{
+    area.value=report.text;area.hidden=false;area.focus();area.select();area.setSelectionRange(0,area.value.length);
+    msg.textContent='選んだ文を長押ししてコピーできます。';
+  };
+  $p('pfCopy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(report.text);msg.textContent='全期間の学習記録をコピーしました。';}catch(_){manual();}
+  };
+  $p('pfSave').onclick=()=>{
+    try{
+      const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
+      const a=document.createElement('a');a.href=url;a.download=name;panel.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      msg.textContent='保存が始まらない場合は、共有か全文コピーを使ってください。';
+    }catch(_){manual();}
+  };
+  const share=$p('pfShare');
+  if(share)share.onclick=async()=>{
+    if(share.disabled)return;
+    share.disabled=true;
+    try{
+      let payload={text:report.text};
+      try{
+        const files=[new File([data],name,{type:'text/plain'})];
+        if(typeof navigator.canShare==='function'&&navigator.canShare({files}))payload={files};
+      }catch(_){}
+      await navigator.share(payload);
+      msg.textContent='共有画面を閉じました。';
+    }catch(e){
+      msg.textContent=e?.name==='AbortError'?'共有を取り消しました。':'共有できませんでした。保存か全文コピーを使ってください。';
+    }finally{share.disabled=false;}
+  };
+};
+document.addEventListener('click',e=>{
+  if(e.target.closest('#pgAllOpen,#psAllOpen,#amAllOpen')&&!$p('pgFull'))openFull();
+});
+
 const pgWeekOpen = () => {
   const s = snap(); if (!s) return;
   const b = $p('pgWeekOpen'), panel = $p('pgWeekView');
@@ -22594,6 +22827,7 @@ const renderPg = (first) => {
     chip('redo', rdT.length > 0, '解き直し', rdT.length ? rdT.join('<br>') : 'まだ', '解き直しのタブを開く。きょうは' + (rdT.length ? rdT.join('と') : 'まだ')) +
     chip('cards', td.cards > 0, 'カード', td.cards ? td.cards + 'セット' : 'まだ', 'カードのタブを開く。きょうは' + (td.cards ? td.cards + 'セットやった' : 'まだ')) +
     chip('calc', td.calc > 0, '計算', td.calc ? td.calc + '回' : '逆算' + cN + '問', '計算と逆算を始める（' + cN + '問）。きょうは' + (td.calc ? td.calc + '回やった' : 'まだ')) + '</div></div>';
+  h += '<button type="button" class="pgWeekOpen" id="pgAllOpen"><span><b>全期間をまとめて書き出す</b><small>おうちの人へ　この端末の学習記録</small></span><i aria-hidden="true">›</i></button>';
   h += '<button class="pgWeekOpen" type="button" id="pgWeekOpen" aria-expanded="false" aria-controls="pgWeekView"><span><b>7日分の学習記録</b><small>おうちの人へ　コピー・保存</small></span><i aria-hidden="true">＋</i></button>' +
     '<div class="pgBox" id="pgWeekView" hidden></div>';
   // きょう使った時間
@@ -35973,7 +36207,9 @@ const paperReport = (from, to) => {
   }).filter(Boolean);
   const byDay = {};
   for (const p of ps) byDay[p.d] = (byDay[p.d]||0)+1;
-  return {summary, lines, next, needs:!!focus, reading, sm, byDay};
+  const traceDays={};
+  for(const t of tries)if(t.done)traceDays[t.d]=(traceDays[t.d]||0)+1;
+  return {summary, lines, next, needs:!!focus, reading, sm, byDay, traceDays};
 };
 const pSteps = t => { const T = PTYPES.find(x => x[0] === t); return [T[2]].concat(T[3], [T[4], '前の答えと見くらべよう。手元の解説の答えの例とも、くらべよう。']); };
 const openPaper = () => {
