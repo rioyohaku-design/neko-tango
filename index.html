@@ -13891,7 +13891,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const asaLoad = async key => {
     asaKeyUsed = key;
     try {
-      const plain = await openBox(b64d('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'),key);
+      const plain = await openBox(b64d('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'),key);
       if (key !== aesKey) return;
       asaPriv = JSON.parse(new TextDecoder().decode(plain));
     } catch (_) { if (key!==aesKey) return; asaPriv = {}; }
@@ -14008,7 +14008,12 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     };
     const shortSeason=rule.sealed || (iso>='2026-12-30' && iso<='2027-01-03');
     const paperReview = y && y.s.subj==='国語';
-    if(iso==='2026-12-19' && window.NekoSocial && (!y || (y.a && y.round==='2023|第1回' && y.s.subj==='社会')) && !(y && y.s.ans && y.s.score==null && saiTot(y.k,y.s)==null)){
+    const cardDay=iso==='2026-12-19' && !!window.NekoMathStep;
+    const cardYesterday=cardDay&&y?.a&&y.round==='2024|第1回'&&y.s.subj==='算数';
+    if(cardDay){
+      add('math','算数　カードの右はし','まずは4段目を見よう。今日はこの1問だけでいいよ。','カードをはじめる',window.NekoMathStep.today(iso),{stepLab:true,result:'練習した'});
+    }
+    if(iso==='2026-12-19' && window.NekoSocial && (!y || cardYesterday || (y.a && y.round==='2023|第1回' && y.s.subj==='社会')) && !(y && y.s.ans && y.s.score==null && saiTot(y.k,y.s)==null)){
       add('social5',quiet?'社会の５分　１枚':'社会の５分　Ａ','答え方を決める言葉を探そう。スマホだけでできるよ。','社会をはじめる',window.NekoSocial.today(iso,quiet),{one:quiet,result:'練習した'});
     } else if (special) jp('国語　【一】問七','きのうの物語をもう一度。直しの1ページ目を開き、紙に一問書こう。目安は5〜8分。',['redo','text']);
     else if(!shortSeason && paperReview && !(y.s.ans && y.s.score==null && saiTot(y.k,y.s)==null)) jp('きのうの国語　1問',y.label+'。点を落とした記述か抜き出しを、もう一度紙に。',asaPair(y,priv));
@@ -14020,7 +14025,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (!list.length && quiet) { if (wd===0) { if (!word()) math(); } else math(); }
     if (!quiet || !list.length) {
       const mathReview=list.some(t=>t.x?.g.subject==='算数'||(t.id==='paper'&&t.exam.s.subj==='算数'));
-      if (mathReview) calc();
+      if (cardDay) { /* The guided card fills the math slot today. */ }
+      else if (mathReview) calc();
       else if (!shortSeason && (special || paperReview) && (canTest || worked.find(x=>x.g.subject==='算数'))) {
         const got=worked.find(x=>x.g.subject==='算数'); rev(got||canTest,!!got);
       } else math();
@@ -14122,6 +14128,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       '<ol>'+list.map(t=>'<li>'+esc(t.title)+'<small>'+esc(asaStatus(t,s,cur))+'</small></li>').join('')+'</ol>'+
       '<p>'+esc(act)+'</p><p class="amNext">予定にある課題の記録です。正解数や、今その画面を見ているかを示すものではありません。紙の過去問は「きょうやった」と丸つけを記録してください。</p>'+
       (pending.length?'<h3>丸つけ・確認待ち</h3>'+pending.map(g=>'<p>'+esc(g.label)+'<br>'+[g.grade?'丸つけ待ち':'',g.n?'おうちの人に確認 '+g.n+'問':''].filter(Boolean).join(' ／ ')+'</p>').join(''):'<p>丸つけ・確認待ちの記録なし</p>')+
+      '<p>算数のもう一歩　'+esc(window.NekoMathStep?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
       '<p>社会の５分　'+esc(window.NekoSocial?.status(asaDay(now))||'今日はまだ記録なし')+'</p><p class="amNext">紙で解き直す場合は、まず１ページだけ。答えは５ページからです。</p>'+asaFiles(['socialpdf'])+
       '<button type="button" id="amAllOpen" class="amAlt">全期間をまとめて書き出す</button>'+asaBtn('week','この端末の７日分の記録','amAlt')+'</div>'+asaAhead(now,list,s)+'</details>';
   };
@@ -16585,6 +16592,8 @@ const createDataURL = function(width, height, getPixel) {
       if(done) h+=asaBtn('week','7日分の記録を見る','amAlt');
     }
     h+=asaWaiting(list,s);
+    if(!s.rest && iso==='2026-12-19' && list.some(t=>t.stepLab&&!t.done) && cur?.id!=='math')
+      h+=asaBtn('stepToday','算数　カードの右はしを開く','amAlt');
     if(!s.rest && !list.some(t=>t.id==='social5') && iso<='2026-12-25') h+=asaBtn('socialMenu','社会の５分　カードを選ぶ','amAlt');
     if(asaError) h+='<p role="alert" class="amWarn">予定の変更を保存できなかったよ。この画面を閉じると元に戻るよ。</p>';
     if(!asaPriv.first) h+='<p class="amWarn">予定の一部を読めなかったよ。おうちの人に聞いてね。</p>';
@@ -16614,6 +16623,7 @@ const createDataURL = function(width, height, getPixel) {
       case 'jp': window.NekoPlay.find(g=>g.id==='tantei').dayPaper(asaReturn); break;
       case 'review': if(t.x.self)openBlank(t.x.it.id);else openItem(t.x.it.id);break;
       case 'math': {
+        if(t.stepLab){window.NekoMathStep.open(asaReturn,true);break;}
         const pool=sqPool(), chosen=pool.find(q=>q.c.id===asaCache.card && !sqDoneToday().has(q.c.id));
         const cards=chosen?[chosen.c]:sqPick([pool.some(q=>q.r&&q.r.r==='miss')?'miss':'easy'],new Set());
         if(!cards.length){asaReturn();break;}
@@ -16638,6 +16648,7 @@ const createDataURL = function(width, height, getPixel) {
       asaSmall=false;asaPaint();$('mainScroll').scrollTop=0;return;
     }
     const list=asaBuild(now,asaPriv,s).list, t=asaChoice(list,s);
+    if(a==='stepToday'&&list.some(x=>x.stepLab&&!x.done)){window.NekoMathStep.open(asaReturn,true);return;}
     if(a==='socialMenu'){window.NekoSocial.open(asaReturn);return;}
     if(a==='tell'){asaShare(now,list,s);return;}
     if (a==='week'){window.__nekoProgOpen();const week=$('pgWeekOpen');if(week&&week.getAttribute('aria-expanded')!=='true')week.click();return;}
@@ -16668,6 +16679,7 @@ const createDataURL = function(width, height, getPixel) {
     asaPaint();
   };
   window.addEventListener('pageshow',asaRefresh);
+  window.addEventListener('neko:mathstep-close',asaRefresh);
   document.addEventListener('visibilitychange',asaRefresh);
   setInterval(()=>{if(asaCache && asaCache.day!==asaDay(new Date()))asaRefresh();},30000);
   // Returning to the menu after a timed paper, a grade, an answer or a card set.
@@ -16812,6 +16824,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 98, d: '12/18', t: 'おさいふで進みぐあいも見せられるよ', s: 'おうちの人に渡すとき、ピッの画面に今日の進みぐあいが出るよ。おうちの人がQRを読むと、必要な紙も開けるよ。' },
     { id: 99, d: '12/18', t: '学習記録をひとまとめに', s: '「どこまでやった？」や、おさいふのピッの画面から、この端末に残っている学習記録を１つのファイルにできるよ。おうちの人と使ってね。' },
     { id: 100, d: '12/18', t: '社会の５分', s: '「あそぶ」の先頭から。Ａは問いの読み方、Ｂは雨温図だよ。説明は自分の言葉で話してから、お手本と比べよう。' },
+    { id: 101, d: '12/19', t: '算数のもう一歩', s: 'きょうの予定に「カードの右はし」が入ったよ。まずは1問。「あそぶ」からいつでも開けるよ。別の日には「ひとりで」で違う問題に挑戦してみよう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -22674,11 +22687,14 @@ const fullReport=s=>{
   }
   const s5=(window.NekoSocial?.report()||[]).filter(l=>dayKey(l.slice(0,10)));
   for(const l of s5)inc(l.slice(0,10),'social5');
+  const ms=(window.NekoMathStep?.report()||[]).filter(l=>dayKey(l.slice(0,10)));
+  for(const l of ms)inc(l.slice(0,10),'mathStep');
   const rows=[...byDate.values()].filter(d=>Object.values(d).some(v=>typeof v==='number'&&v>0)).sort((a,b)=>b.d.localeCompare(a.d));
   const sum=k=>rows.reduce((n,x)=>n+(x[k]||0),0);
   const fmt=n=>n>=60?Math.floor(n/60)+'分'+(n%60?n%60+'秒':''):n+'秒';
   const daily=d=>{
     const a=[];
+    if(d.mathStep)a.push('算数のもう一歩 '+d.mathStep+'件');
     if(d.social5)a.push('社会の５分');
     if(d.ex)a.push('過去問 '+d.ex+'教科');
     if(d.sets)a.push('カード '+d.sets+'セット（○'+d.ok+'・苦手'+d.ng+'）');
@@ -22699,6 +22715,7 @@ const fullReport=s=>{
   const goal=copySection('次の一問');if(goal)add('次の一問の候補（直近７日から）',...goal.lines);
   for(const k of ['今の到達点','教科ごとの7日間']){const a=copySection(k);if(a)add(a.title,...a.lines);}
   add('今も苦手なカード',...[...weak].sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n+'枚'));
+  if(ms.length)add('算数のもう一歩（直近40件まで）',...ms,'一緒に進めた練習と別問題は別々に記録。数は自動判定、説明は本人のふり返りです。');
   if(s5.length)add('社会の５分（直近1500件まで）',...s5,'説明は本人のふり返りです。選択・並べ替えの正解と分けて数えます。');
   add('過去問と丸つけ（端末の記録）',...details);
   add('解き直し・再挑戦の内訳',...breakdown);
@@ -31922,7 +31939,7 @@ const BAIBAICORE = (() => {
    一覧：立体を切ろう（window.__cutOpen）と、window.NekoPlay に登録されたゲーム（{ id, title, sub, open }）。
    ゲームを足すときは、ゲームの script で NekoPlay に1つ push するだけ（入口は作らない）。並びは ORDER、ないものは後ろ。
    記録は書かない（ゲームはそれぞれ自分のキーに書く）。 */
-const ORDER = ['social5', 'cut', 'heart', 'chiso', 'baibai'];
+const ORDER = ['mathStep', 'social5', 'cut', 'heart', 'chiso', 'baibai'];
 const ICON = { cut: '🧊', heart: '❤️', chiso: '🪨', baibai: '🏪' };
 const pad = '<svg class="playIc" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="6.5" width="21" height="12" rx="6" fill="currentColor"/><path d="M7 10v5M4.5 12.5h5" stroke="#ffe27a" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.6" cy="11" r="1.5" fill="#ffe27a"/><circle cx="18.4" cy="14" r="1.5" fill="#ffe27a"/></svg>';
 const games = () => {
@@ -64737,6 +64754,296 @@ window.NekoSocial={open,report,today:(d,one)=>{const s=new Set(read().filter(x=>
 (window.NekoPlay=window.NekoPlay||[]).push({id:'social5',title:'社会の５分',sub:'問題の読み方と理由の説明',icon:'🧭',open:()=>open()});
 })();
 
+
+</script>
+<style>
+#n24lab{background:transparent;border:0;width:min(100vw,540px);padding:0 max(4px,env(safe-area-inset-left)) 0 max(4px,env(safe-area-inset-right));max-width:none;max-height:96vh;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px);margin:auto;overscroll-behavior:contain;overflow:auto;box-sizing:border-box;color:inherit;-webkit-overflow-scrolling:touch}
+#n24lab::backdrop{background:rgba(12,27,51,.62)}
+</style>
+<script>
+
+(()=>{
+'use strict';
+const dialog=document.createElement('dialog'),root=document.createElement('section');
+dialog.id='n24lab';dialog.setAttribute('aria-label','算数のもう一歩');
+root.id='n24math';root.lang='ja';
+const host=document.createElement('div'),shadow=host.attachShadow({mode:'open'}),skin=document.createElement('style');
+skin.textContent="\n#n24math{color-scheme:light dark;--ink:light-dark(#1d3046,#e3edf8);--slate:light-dark(#546478,#b1c6db);--sheet:light-dark(#fff,#192b40);--base:light-dark(#f3f6fb,#101e30);--line:light-dark(#dbe3ee,#394e65);--bright:light-dark(#244bc2,#a9c2ff);--pale:light-dark(#e8efff,#253e68);--mint:light-dark(#dff7ef,#153f3e);--deep:light-dark(#05624e,#91e7c5);--warm:light-dark(#fff1d4,#4d3915);--amber:light-dark(#8c5103,#ffd584);--cta:light-dark(#2347ba,#284cb3);margin:auto;background:var(--base);color:var(--ink);font:500 16px/1.6 -apple-system,BlinkMacSystemFont,\"Yu Gothic UI\",\"Hiragino Sans\",sans-serif;max-width:520px;border-radius:20px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;box-shadow:0 2px 16px #20396010;text-align:left}\n#n24math *{box-sizing:border-box}\n#n24math :is(p,h2,h3,form,ol,ul,figure){margin:0}\n#n24math .nh{display:flex;align-items:center;gap:10px;background:#18305a;color:white;border-radius:20px 20px 0 0;padding:11px 15px}\n#n24math .nh svg{width:43px;flex:none}\n#n24math .nh small{color:#b8cef4;letter-spacing:.08em;font-weight:600;display:block;font-size:11px}\n#n24math .nh b{font-size:17px;color:white}\n#n24math .main{padding:12px;display:grid;gap:11px;grid-template-columns:minmax(0,1fr)}\n#n24math .box{border-radius:16px;padding:14px;background:var(--sheet);box-shadow:0 1px 3px #1528540c}\n#n24math .small,#n24math small{font-size:13px;color:var(--slate)}\n#n24math .row,#n24math .choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n#n24math .apart{justify-content:space-between}\n#n24math .title{font-size:13px;letter-spacing:.04em;color:var(--bright);font-weight:750}\n#n24math .led{display:inline-flex;gap:4px}\n#n24math .led i{display:inline-block;height:9px;width:9px;background:var(--line);border-radius:50%}\n#n24math .led i.y{background:#1bba8b;box-shadow:0 0 7px #40d3a7aa}\n#n24math .led i.next{background:#f7ac36;box-shadow:0 0 7px #ffbe5aa8}\n#n24math h2{font-size:18px;line-height:1.55;font-weight:750;color:var(--ink)}\n#n24math h3{color:var(--ink);font-size:16px}\n#n24math p{margin:5px 0;font-size:15px}\n#n24math button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);background:var(--sheet);font:inherit;font-weight:650;cursor:pointer;min-height:46px;border:1px solid var(--line);border-radius:13px;padding:8px 13px;box-shadow:0 2px 0 var(--line);touch-action:manipulation;line-height:1.45}\n#n24math button:active{transform:translateY(1px);box-shadow:none}\n#n24math .on{background:var(--cta);border-color:var(--cta);color:white;box-shadow:none}\n#n24math .quiet{border:none;box-shadow:none;background:transparent;color:var(--slate);font-size:14px;padding:5px 7px}\n#n24math .chips{font-size:13px;background:var(--pale);color:var(--bright);box-shadow:none;border:0;padding:6px 11px;min-height:44px}\n#n24math .wide{width:100%;margin-top:8px}\n#n24math .choices{margin:12px 0 4px}\n#n24math .choices button{flex-grow:1;min-width:60px}\n#n24math .choices.stacked{display:grid;grid-template-columns:1fr}\n#n24math .map{margin:12px 0 0;display:grid;gap:5px}\n#n24math .cRow{display:flex;align-items:center;gap:3px}\n#n24math .cRow>small{width:34px;flex:none}\n#n24math .tile{width:min(27px,calc((100% - 70px)/9));font-size:14px;text-align:center;background:var(--pale);color:var(--bright);font-weight:700;border-radius:4px;padding:1px 0}\n#n24math .lit{background:var(--mint);color:var(--deep)}\n#n24math .gold{background:var(--warm);color:var(--amber)}\n#n24math .ribbon{padding:8px 11px;border-radius:11px;font-size:14px;margin-top:9px;line-height:1.6}\n#n24math .res{color:var(--deep);font-weight:700}\n#n24math .warn{margin-top:9px}\n#n24math .warn:empty{display:none}\n#n24math .bar{display:flex;align-items:center;gap:4px;font-weight:700}\n#n24math .bar>b{width:23px;color:var(--bright);text-align:center}\n#n24math .bars{flex:1;display:grid;grid-template-columns:repeat(9,1fr);gap:3px}\n#n24math .bars i{border-radius:3px;height:18px;background:var(--bright)}\n#n24math .bar small{width:57px;text-align:right;font-size:14px}\n#n24math .bars .low{background:var(--line)}\n#n24math .bars .sky{background:#559dd8}\n#n24math .bars .tea{background:#28aa92}\n#n24math .bars .sun{background:#eeab38}\n#n24math .num{min-width:0;flex:1;width:90px;min-height:46px;font:inherit;font-size:19px;font-weight:bold;padding:6px 10px;color:var(--ink);border:1px solid var(--slate);border-radius:10px;background:var(--sheet);text-align:right}\n#n24math .entry{margin-top:12px}\n#n24math .pad{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:24px 24px;background-color:var(--sheet);border-radius:10px;width:100%;height:190px;display:block;touch-action:none;cursor:crosshair}\n#n24math summary{font-size:14px;line-height:44px;cursor:pointer;color:var(--bright);font-weight:650}\n#n24math .menu{justify-content:space-between;text-align:left;padding:12px;line-height:1.5}\n#n24math .menu small{display:block;font-weight:500;margin-top:3px}\n#n24math .menu strong{color:var(--bright)}\n#n24math .mini{background:var(--pale);color:var(--bright);border-radius:8px;padding:5px 9px;display:inline-block;font-size:14px}\n#n24math .eq{font-weight:700;color:var(--bright);font-variant-numeric:tabular-nums}\n#n24math .new{display:grid;gap:8px}\n#n24math .new label{display:flex;align-items:center;gap:8px}\n#n24math .rule{height:1px;background:var(--line);margin:10px 0}\n#n24math .out{margin-top:10px;font-size:14px}\n#n24math .dock{border-top:1px solid var(--line);padding:3px;display:flex;flex-wrap:wrap;justify-content:space-around;gap:3px}\n#n24math button.current{color:var(--bright);background:var(--pale)}\n@media(max-width:365px){#n24math .main{padding:8px;gap:8px}#n24math .box{padding:11px}#n24math .choices{gap:6px}#n24math .quiet{font-size:13px;padding:4px}#n24math .led{gap:3px}#n24math .led i{width:7px;height:7px}#n24math .row{gap:6px}}\n\n#n24lab{background:transparent;border:0;width:min(100vw,540px);padding:0 max(4px,env(safe-area-inset-left)) 0 max(4px,env(safe-area-inset-right));max-width:none;max-height:96vh;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px);margin:auto;overscroll-behavior:contain;overflow:auto;box-sizing:border-box;color:inherit;-webkit-overflow-scrolling:touch}\n#n24lab::backdrop{background:rgba(12,27,51,.62)}\n#n24math .nh{position:sticky;top:0;z-index:2;flex-wrap:nowrap;gap:6px;padding:8px 10px}\n#n24math .nh .exit{margin-left:auto;background:#324d77;border:0;box-shadow:none;color:#fff;min-width:56px;padding:7px 8px;font-size:14px;white-space:nowrap}\n#n24math .nh small{margin:0}\n#n24math .nh b{font-size:16px}\n#n24math .box{width:auto;height:auto;text-align:left;white-space:normal;border:none}\n#n24math .main{height:auto;position:static}\n#n24math .choices{position:static}\n#n24math .n24back{margin-top:12px}\n#n24math button{white-space:normal;letter-spacing:normal;-webkit-tap-highlight-color:transparent}\n#n24math .warn{background:transparent;padding:0;color:var(--amber)}\n#n24math .bar{width:100%;background:none;height:auto}\n#n24math .pad{max-width:100%}\n#n24math .num{box-sizing:border-box}\n#n24math label{margin:0;font-size:15px}\n#n24math .menu{position:static}\n#n24math .res{font-size:15px}\n@media (max-width:360px){#n24math .nh svg{width:32px}#n24math .nh b{font-size:15px}}\n";shadow.append(skin,root);dialog.append(host);
+let back=null,focusBefore=null,scheduled=false;
+function closeLab(){
+ if(!dialog.open)return;
+ dialog.close();resetInk();root.textContent='';
+ const cb=back;back=null;
+ if(cb)cb();else{
+   window.dispatchEvent(new Event('neko:mathstep-close'));
+   if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});
+ }
+}
+dialog.addEventListener('cancel',e=>{e.preventDefault();closeLab()});
+const cat='<svg viewBox="0 0 48 46" aria-hidden="true"><g stroke="#10264c" stroke-width="1.8" stroke-linejoin="round"><path fill="#fff5dc" d="M6 22 6 6Q6 3 9 5L19 12Q24 11 29 12L39 5Q42 3 42 7L42 22Q46 29 41 36Q36 42 24 42Q9 42 6 36Q2 30 6 22Z"/><path fill="#fac070" stroke="none" d="M7 18 7 6 17 13Q10 17 7 24M32 12 41 6 41 22 36 19Z"/><path fill="#ffa599" stroke="none" d="M10 15V10L14 13M38 15V10L34 13"/><path d="M21 13v4m5-4v3M14 24v3m20-3v3M21 30q2 3 3 0 2 3 4 0M23 28h2l-1 1zM3 27l6 1M3 33l6-2M45 27l-6 1M45 33l-6-2" fill="none" stroke-linecap="round"/><g fill="#feb19a" stroke="none"><ellipse cx="15" cy="31" rx="3" ry="1.7"/><ellipse cx="33" cy="31" rx="3" ry="1.7"/></g></g></svg>';
+const key='tangocho-math-step-v1';
+function read(){
+ try{
+ const s=JSON.parse(localStorage.getItem(key));
+ if(s?.v!==1||!Number.isInteger(s.id)||s.id<0||s.id>5||s.steps?.length!==6||!Array.isArray(s.log)||!s.seen)return null;
+ if(!Array.isArray(s.steps)||!s.steps.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=[7,11,7,7,7,4][i]))return null;
+ if(s.draft&&(![0,1,2,3].includes(s.draft.i)||!Array.isArray(s.draft.a)||!Number.isInteger(s.draft.k)||s.draft.k<0))return null;
+ if(!s.log.every(r=>Array.isArray(r)&&r.length===4&&typeof r[0]==='string'&&typeof r[1]==='string'&&typeof r[3]==='string'&&Number.isInteger(r[2])))return null;
+ return s;
+ }catch{return null}
+}
+const empty=()=>({v:1,screen:'guide',id:0,n:0,steps:[0,0,0,0,0,0],log:[],seen:{},draft:null});
+let st=read(),temp=false,ink=[],padOpen=false;
+if(st?.v!==1)st=empty();
+const q=s=>root.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function save(){
+ if(st.screen==='guide'){if(st.id===0)st.workDay=date();st.used??={};st.used[st.id]=st.helped}
+ try{localStorage.setItem(key,JSON.stringify(st));temp=false}catch{temp=true}
+}
+const date=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const btn=(txt,act,cl='')=>'<button type="button" class="'+cl+'" data-act="'+act+'">'+txt+'</button>';
+const notice=(s,c='lit')=>s?'<div class="ribbon '+c+'">'+s+'</div>':'';
+const tag=s=>'<div class="title">'+s+'</div>';
+const line=s=>'<div class="box">'+s+'</div>';
+const pick=(ask,opts,yes,hint,fine,extra={})=>({ask,opts,yes,hint,fine,...extra});
+const num=(ask,yes,unit,hint,fine,extra={})=>({ask,yes,unit,hint,fine,...extra});
+const deck=(r,end=4,cycle=10)=>'<div class="map" aria-label="カードの並び">'+Array.from({length:end},(_,i)=>'<div class="cRow"><small>'+(i+1)+'段</small>'+Array.from({length:2*i+1},(_,k)=>'<span class="tile '+(r===i+1&&k===2*i?'gold':'')+'">'+((i*i+k)%cycle+1)+'</span>').join('')+'</div>').join('')+'</div>';
+const bars=(v,group=false,focus=false,able=false)=>'<div class="map">'+['A','B','C','D'].map((p,i)=>(able?'<button type="button" data-act="ans'+i+'" class="bar">':'<div class="bar">')+'<b>'+p+'</b><span class="bars">'+Array.from({length:v[i]||0},(_,k)=>'<i class="'+(group&&i>1?[ 'sky','tea','sun'][Math.floor(k/3)]:focus&&i===0?'sun':'')+'"></i>').join('')+'</span><small>'+(v[i]?v[i]+'こ分':'？')+'</small>'+(able?'</button>':'</div>')).join('')+'</div>';
+const repeat='1～10のカードを順にくり返します。1段目は1枚、2段目は3枚、3段目は5枚。次の段は2枚ずつ増えます。';
+const stages=[
+['4段の右はし','何枚目か','7段の最後の順番','割る数の選択','組の数','残りの枚数','最後の数字'],
+['4人の合計','AとBの比','BとCの比','Cを2組に分ける','Dの個数','比の合計','1こ分の式','1こ分の金額','500円の意味','聞かれた人','Aの金額'],
+['段と総数の関係','12段の総数','12段の右端','99段の総数','何を10で割るか','99段の右端','理由の説明'],
+['上りの速さ','下りの速さ','流れが変わる条件','流れの何倍か','速さの差','流れの速さ','静水の速さ'],
+['四捨五入の範囲','下の割合','下の計算','最小の整数','上の割合','上の計算','最大の整数'],
+['比の1つ分','聞かれた金額','通し番号','くり返しの数字']];
+function assisted(){st.helped=true;st.first??={};st.first[st.id]??=stages[st.id][st.steps[st.id]]}
+const worlds=[
+{title:'カードの右はし',sub:'7段目までの49枚を使おう',src:'大問4（1）イ',prompt:repeat+'<br><b>7段目の右はしの数字は？</b>',
+pic:n=>deck(n>0?4:0)+notice(n===0?'図は4段目まで。':n===1?'4段目の右はしに書いてあるのは 6。':n===2?'4段目 → 16枚目 → 数字は 6':'4段目 → 16枚目 → 6<br>7段目 → 49枚目 → '+(n>=6?'10枚の組が4つと残り9枚。':n>=5?'10枚の組が4つ。あと何枚？':'？'))+ (n>=5?'<div class="row" style="margin-top:8px">'+Array(4).fill('<b class="mini">1〜10</b>').join('')+'<b>＋ '+(n>=6?'9枚':'？')+'</b></div>':''),
+steps:[
+pick('まず図を見よう。4段目のいちばん右に書いてある数は？',['4','6','7'],1,'4段目を左から右へ指でたどろう。最後のカードを見てね。','4段目でも、書いてある数字は6だね。'),
+num('そのカードは、いちばん上から数えて何枚目？',16,'枚目','上から1枚、3枚、5枚、7枚。4段にあるカードをぜんぶ数えよう。','1＋3＋5＋7＝16。16枚目に書いてあるのは6。'),
+pick('7段目までで49枚。7段目のいちばん右は、最初から何枚目？',['7枚目','13枚目','49枚目'],2,'「ここまでに並べた全部の枚数」は、最後に置いたカードの順番だよ。','そう、最後に置いたのが49枚目だね。'),
+pick('49枚目の数字を知りたい。ひと回りの長さを使うなら、どれ？',['49で10を割る','49を10で割る','7を10で割る'],1,'1から10の10枚でひと回り。並べた49枚を、10枚ずつに分けよう。','10枚ずつの組がいくつできて、何枚余るかを調べよう。'),
+num('49枚の中に、10枚そろった組はいくつある？',4,'組','10、20、30……。49枚をこえないところまで。','4組で40枚。次はまた1から。'),
+num('40枚のあと、49枚目まで何枚ある？',9,'枚','49枚の中から、4組の40枚を引こう。','残り9枚に、1から順に数字が並ぶね。'),
+num('7段目の右はしに、何と書いてある？',9,'','41枚目が1、42枚目が2。49枚目まで続けよう。','7段目 → 49枚目 → 49÷10＝4余り9。右はしの数字は9。',{extra:'4組で40枚、残り9枚。'})]},
+{title:'4人の所持金',sub:'1こ分と、聞かれた人の金額',src:'大問1（8）',prompt:'A、B、C、Dの4人の所持金は平均3000円。<br>AはBの4/5倍、BはCの5/6倍、CはDの2/3倍です。<br><b>Aさんの所持金は何円？</b>',
+pic:n=>bars([n>=2?4:0,n>=2?5:0,n>=3?6:0,n>=5?9:0],n===4||n===5,n>=10,n===9&&!st.done)+notice([n>=1?'4人で12000円':'',n>=4?'Cの2組＝6こ分、1組＝3こ分':'',n>=6?'全部で24こ分':'',n>=8?'1こ分＝500円':''].filter(Boolean).join('　')),
+steps:[
+num('平均は1人3000円。4人で合わせていくら持っている？',12000,'円','平均は、同じ金額ずつ分けたときの1人分。3000円が4人分だね。','3000×4＝12000円。4人分の合計を残そう。'),
+pick('AはBの4/5倍。Bのお金を5こに等分すると、Aはいくつ分？',['4こ分','5こ分','6こ分'],0,'5等分したうちの4つがAのお金。','Aは4こ分、Bは5こ分。図に置こう。'),
+num('BはCの5/6倍。Bが5こ分なら、Cはいくつ分？',6,'こ分','Cを同じ大きさに6等分すると、そのうち5つがB。','Cは6こ分だね。'),
+num('CはDの2/3倍。Cの6こを同じ大きさの2組に分けると、1組にいくつ？',3,'こ','Dを3組に分けると、Cはそのうち2組。6こを2組に分けよう。','1組は3こ。Cの2組を色分けしたよ。'),
+num('Dはその3組分。Dはいくつ分？',9,'こ分','3こずつの組が3つ並ぶよ。','Dは9こ分。4人の比は4：5：6：9。'),
+num('図の4人の分を全部合わせると、いくつ分？',24,'こ分','Aの4こ、Bの5こ、Cの6こ、Dの9こを合わせよう。','4＋5＋6＋9＝24こ分が12000円。'),
+pick('同じ大きさの1こ分を知るには？',['12000÷4','12000×24','12000÷24'],2,'4等分すると1人の平均。小さい四角の数で分けよう。','24こに等分した金額を求めよう。'),
+num('12000円を24こに分けると、1こ分は何円？',500,'円','1200÷24で考えてから10倍しよう。','1こ分が500円。何の金額か図に残そう。'),
+pick('今わかった500円は、何のお金？',['Aさんの所持金','小さな四角1こ分','4人の平均'],1,'500円を24こ集めると4人の合計になるね。','500円は四角1こ分。最後の問いをもう一度見よう。'),
+pick('最後に聞かれた人はどの列？ 上の図で選ぼう。',[],0,'最後の1文で聞かれた人と図の左の文字を合わせてみよう。','Aの4こ分を使おう。',{draw:true}),
+num('では、Aさんが持っているお金はいくら？',2000,'円','小さな四角1こに500円。Aの列の分だけ集めよう。','1こ500円がAには4こ。500×4＝2000円。聞かれた人の金額まで出せたね。')]},
+{title:'大きな段でもできる？',sub:'12段目と99段目、理由も話す',src:'大問4（1）カ・（2）',prompt:repeat+'<br><b>12段目と99段目の右はしの数字は？ 99段目は理由も説明しよう。</b>',
+pic:n=>(n<2?deck(0,3):'')+notice('段の数 → そこまでの枚数 → 右はしの数字<br>3段 → 9枚 → 9　・　7段 → 49枚 → 9<br>12段 → '+(n>1?'144枚':'？')+' → '+(n>2?'4':'？')+'<br>99段 → '+(n>3?'9801枚':'？')+' → '+(n>5?'1':'？')),
+steps:[
+pick('ここまでの枚数は、1段で1枚、2段で4枚、3段で9枚。7段で49枚にも合う求め方は？',['段の数＋2','段の数×段の数','段の数×2−1'],1,'2×2＝4、3×3＝9。7の場合にも合うかな。','1、4、9…は同じ数を2回かけた数。'),
+num('12段目までで全部で何枚？',144,'枚','12と12をかけよう。','12×12＝144枚。'),
+num('144枚目に書いてある数字は？',4,'','10枚ずつに分けると14組。140枚の次は1だよ。','144÷10＝14余り4。12段目の右は4。'),
+num('99段目の右は、最初から通して何枚目？',9801,'枚目','99段までの総数は99×99。100組分から1組分を引いてもいいよ。','99×99＝9801枚。ここまでの総数をそのまま使おう。'),
+pick('10枚でひと回り。右はしの数を調べるには？',['99÷10','9801÷99','9801÷10'],2,'10枚ずつに分けるのは、今までに並べたカード全部だよ。','9801枚を10枚ずつに分けるね。'),
+num('99段目の右はしの数字は？',1,'','980組で9800枚。その次の1枚に何と書いてあるかな。','9801枚目は、次の組の最初の1だね。'),
+{talk:true,ask:'なぜその数字になるのか、式を使って自分の言葉で話そう。',fine:'99段までに99×99＝9801枚並ぶ。1から10までくり返し、9801÷10＝980余り1だから、最後の数字は1。'}]},
+{title:'川の流れが変わったら',sub:'上りと下りを、同じ図に置こう',src:'大問1（9）',prompt:'川沿いのA町とB町は48km離れています。船はBからAへ上るのに8時間かかりました。AからBへ下るときは川の流れが2倍になり、4時間かかりました。<br><b>流れがないときの船の速さは時速何km？</b>',
+pic:n=>notice('上り　B → A　48km　8時間'+(n>0?'　時速6km':'')+'<br>下り　A → B　48km　4時間'+(n>1?'　時速12km':''))+(n>=3?'<div class="map"><small>速さをくらべよう　緑は流れ1つ分</small>'+['上り','静水','下り'].map((p,i)=>'<div class="bar"><small>'+p+'</small><div style="display:flex;flex:1;gap:3px"><b class="mini" style="width:48%;text-align:center">6</b>'+Array([0,1,3][i]).fill('<span class="lit" style="flex:0 0 15%;text-align:center;align-self:center;border-radius:4px">'+(n>=6?'2':'？')+'</span>').join('')+'</div></div>').join('')+'</div>':'')+notice([n>=4?'差＝流れ3つ分':'',n>=5?'差は時速6km':'',n>=6?'流れ1つ＝時速2km':''].filter(Boolean).join('　')),
+steps:[
+num('48kmを8時間。上りでは1時間に何km進む？',6,'km','48kmを8時間に同じずつ分けよう。','48÷8＝6。上りは時速6km。'),
+num('下りは同じ48kmを4時間。1時間に何km進む？',12,'km','上りと同じ道のりを4時間に分けよう。','48÷4＝12。下りは時速12km。'),
+pick('上りは流れの分だけ遅くなる。下りのとき、船を押す流れは上りの何倍？',['1倍','2倍','3倍'],1,'「川の流れが…」の続きを読んでみよう。','上りで引かれた1つ分を戻すと静水。そこに2つ分足すと下りだね。'),
+num('上りと下りの速さの差は、上りの流れの何倍？',3,'倍','上りから静水へ1つ分、静水から下りへさらに2つ分。','上りの流れ3つ分が速さの差。'),
+num('上りと下りの速さの差は時速何km？',6,'km','時速12kmと時速6kmをくらべよう。','12−6＝6。この差を3つに分けるよ。'),
+num('上りの流れ1つ分は時速何km？',2,'km','差の6が3つ分。同じ数を3つ足して6になるね。','6÷3＝2。流れ1つ分が時速2km。'),
+num('上りに流れ1つ分を戻すと、静水で時速何km？',8,'km','上りは流れにじゃまされていた分だけ遅いよ。','6＋2＝8。下りも8＋2×2＝12でぴったり。')]},
+{title:'四捨五入のさかい目',sub:'割合から、いくつ以上・以下へ',src:'大問5（1）ウ・エ',prompt:'東京都の農業経営体は合わせて5380。円グラフでは露地野菜が51％です。割合の小数第1位を四捨五入しています。<br><b>露地野菜の経営体数は、いくつ以上、いくつ以下？</b>',
+pic:n=>(n===0?'<div class="row" style="margin-top:9px"><div style="width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--bright) 51%,var(--line) 51%)"></div><b class="eq">露地野菜　51％</b></div>':'')+notice(n>=1?'50.5％以上 ～ 51.5％未満<br>下　'+(n>=2?'0.505':'？')+(n>=3?' → 2716.9以上':'')+(n>=4?' → 2717以上':'')+'<br>上　'+(n>=5?'0.515':'？')+(n>=6?' → 2770.7未満':'')+(n>=7?' → 2770以下':''):''),
+steps:[
+pick('四捨五入して51％になる範囲は？',['50％以上51％未満','50.5％以上51.5％未満','51％以上52％未満'],1,'50.5％を四捨五入すると51％。51.5％を四捨五入すると52％。','下のさかい目は含んで、上のさかい目は含めないよ。'),
+pick('いちばん少ない数を調べたい。全体の5380にかけるのは？',['0.5','0.51','0.505'],2,'下のさかい目は50.5％。％を外すときは100で割ろう。','50.5÷100＝0.505。さかい目を変えずに使おう。'),
+num('5380の0.505倍はいくつ？',2716.9,'','半分の2690に、5380の0.005倍を足してもいいよ。小数まで出そう。','5380×0.505＝2716.9。ここから上だよ。',{pad:true}),
+num('2716.9以上の整数で、いちばん小さいのは？',2717,'','2716だと2716.9より小さい。次の整数は？','最小は2717。次は多い方を見よう。'),
+pick('最大を調べるとき、全体の5380にかけるのは？',['0.515','0.51','0.505'],0,'上のさかい目は51.5％。小数に直そう。','51.5÷100＝0.515。'),
+num('5380の0.515倍はいくつ？',2770.7,'','0.505倍の2716.9に、0.01倍の53.8を足す方法もあるよ。','5380×0.515＝2770.7。これより小さい数を探そう。',{pad:true}),
+num('2770.7未満の整数で、いちばん大きいのは？',2770,'','2771を選ぶと、上のさかい目をこえてしまうね。','最大は2770。整数の答えは2717以上2770以下だね。')]},
+{title:'残り10分の見直し',sub:'途中の答えを見つけて、空欄を一つ',src:'見直しの練習',prompt:'あと10分。ねこが書いた答えと、まだ空いているところを一緒に見よう。<br><b>同じ問題で止まったら、動けるところへ。</b>',
+pic:n=>n<2?notice('姉と妹で2400円を 3：5 に分けます。<br><b>妹はいくらもらいますか。</b><br>ねこの式　2400÷（3＋5）＝300<br>ねこの答え　300円','gold'):notice('まだ空欄の問題<br>1～5をくり返すカード。1段目から1枚、3枚、5枚と並べます。<br><b>3段目の右はしの数字は？</b>')+deck(0,2,5)+notice(n>=3?'3段までで9枚。':''),
+steps:[
+pick('はじめの5分は書いた答えを見るよ。ねこの300円は何を表す？',['比の1つ分','姉の分','妹の分'],0,'2人の分を合わせた8つ分で割ったね。','300円は比の1つ分。聞かれた妹は5つ分だね。'),
+num('答えは妹のお金。いくらになる？',1500,'円','妹の5つ分だけ、300円を集めよう。','300×5＝1500円。「円」が合っていても、だれのお金かも確かめよう。'),
+num('あとの5分は空欄を一つ。3段目まで並べると何枚？',9,'枚','小さな図に3段目の5枚を足そう。','1＋3＋5＝9。空欄でも、まずここまで書けた。'),
+num('次は1～5のくり返し。9枚目に書いてある数は？',4,'','5枚目の次の6枚目が1。そこから数えよう。','9÷5＝1余り4。見直しで「何の数か」と「小さい図」が使えたね。')]}
+];
+function fresh(id,i){
+ const j=i%3;
+ if(id===0){
+ const r=[9,8,6][j],m=[8,6,9][j],x=r*r,y=x%m||m;
+ return {p:'1から'+m+'までの数を順にくり返すカードを、1段目に1枚、2段目に3枚、3段目に5枚と、2枚ずつ増やして並べます。'+r+'段目の右はしの数を求め、理由も説明しましょう。',answers:[y],names:['右はしの数'],ex:r+'段までで'+r+'×'+r+'＝'+x+'枚。'+x+'÷'+m+'＝'+Math.floor(x/m)+'余り'+(x%m)+'。'+(x%m?'余りが'+y+'なので、右はしは'+y+'。':'最後がちょうどひと回りの終わりなので、右はしは'+m+'。')};
+ }
+ if(id===1){
+ const [a,b,c,u,t]=[[2,3,5,360,1],[3,4,5,450,0],[5,6,7,250,2]][j],v=[a,b,c],name='PQR'[t],s=a+b+c,av=s*u/3;
+ return {p:'P、Q、Rの所持金の平均は'+av+'円です。PはQの'+a+'/'+b+'倍、QはRの'+b+'/'+c+'倍です。'+name+'の所持金は何円ですか。式も示しましょう。',answers:[v[t]*u],names:[name+'の所持金（円）'],ex:'比は'+v.join('：')+'。合計は'+av+'×3＝'+s*u+'円。1こ分が'+s*u+'÷'+s+'＝'+u+'円で、'+name+'は'+u+'×'+v[t]+'＝'+v[t]*u+'円。'};
+ }
+ if(id===2){
+ const [l,h,d,k]=[[60,10,5,1],[72,12,6,2],[120,15,6,3]][j],u=l/h,v=l/d,f=(v-u)/(k+1);
+ return {p:'川の同じ区間'+l+'kmを、船で上ると'+h+'時間、下ると'+d+'時間です。下るとき、川の流れの速さは'+(k===1?'上りと同じ':'上りの'+k+'倍')+'でした。静水での船の速さを求め、式も示しましょう。',answers:[u+f],names:['静水の速さ（時速km）'],ex:'上りは時速'+u+'km、下りは時速'+v+'km。差は上りの流れ'+(k+1)+'つ分。流れは（'+v+'−'+u+'）÷'+(k+1)+'＝'+f+'。静水では時速'+(u+f)+'km。'};
+ }
+ const [x,k]=[[800,23],[730,36],[620,41]][j],a=x*(k*10-5)/1000,b=x*(k*10+5)/1000;
+ return {p:'全校'+x+'人のうち、徒歩で通う人の割合は小数第1位を四捨五入して'+k+'％です。歩いて通う人数は何人以上、何人以下ですか。理由も説明しましょう。',answers:[Math.ceil(a),Math.ceil(b)-1],names:['最小（人）','最大（人）'],ex:(k-0.5)+'％以上'+(k+0.5)+'％未満なので、'+a+'人以上'+b+'人未満。整数では'+Math.ceil(a)+'人以上'+(Math.ceil(b)-1)+'人以下。'};
+}
+const ids=[0,1,3,4],names=['カード','所持金','流水算','四捨五入'];
+function pad(){
+ return '<details class="sheet" '+(padOpen?'open':'')+'><summary>指で書ける計算スペース</summary><canvas class="pad" width="900" height="430" aria-label="手書き用の方眼"></canvas><div class="row apart"><small>この問題の中で使えるよ</small>'+btn('1つもどす','undo','quiet')+btn('消す','clear','quiet')+'</div></details>';
+}
+function drawing(){
+ const el=q('.pad');if(!el)return;
+ const ctx=el.getContext('2d');if(!ctx)return;let pen=false;
+ function repaint(){
+ ctx.clearRect(0,0,900,430);ctx.lineWidth=4.5;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=getComputedStyle(root).color;
+ for(const stroke of ink){ctx.beginPath();for(const [x,y] of stroke)ctx.lineTo(x,y);ctx.stroke()}
+ }
+ const draw=e=>{if(!pen)return;const r=el.getBoundingClientRect();ink.at(-1).push([(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*430/r.height]);repaint()};
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pen=true;ink.push([]);draw(e)};
+ el.onpointermove=draw;el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>pen=false;
+ q('.sheet').ontoggle=()=>{if(q('.sheet'))padOpen=q('.sheet').open};repaint();
+}
+const title=(a,b)=>'<div class="row apart">'+tag(a)+'<small>'+b+'</small></div>';
+const dots=(i,n)=>'<span class="led" aria-label="'+n+'つのうち'+i+'つ終わり">'+Array.from({length:n},(_,j)=>'<i class="'+(j<i?'y':i===j?'next':'')+'"></i>').join('')+'</span>';
+const menu=(title,sub,act,end)=>btn('<span>'+title+'<small>'+sub+'</small></span><strong>'+end+' ›</strong>',act,'wide menu');
+function guide(){
+ const w=worlds[st.id],n=st.steps[st.id],s=w.steps[n];
+ if(!s)return home();
+ let a=title(w.src+'　'+w.title,dots(n,w.steps.length))+'<p>'+w.prompt+'</p>'+w.pic(n);
+ if(st.done&&s.talk)return line(a)+line(tag('自分の言葉とくらべよう')+'<p>'+s.fine+'</p><h2>枚数と、くり返しの両方を話せた？</h2>'+btn('両方話せた','spoken1','on wide')+btn('もう少し練習したい','spoken0','wide'));
+ let body='<h2>'+s.ask+'</h2>'+(s.extra?notice(s.extra):'');
+ if(st.done)body=notice('✓　'+s.fine)+btn(n===w.steps.length-1?'今日はここまで':'次の一歩へ','next','on wide');
+ else if(s.talk)body+=btn('話したので、例とくらべる','talk','on wide')+btn('まだむずかしい。例を見る','talkhelp','wide');
+ else{
+ body+=s.draw?'':s.opts?'<div class="choices '+(Math.max(...s.opts.map(x=>x.length))>10?'stacked':'')+'">'+s.opts.map((s,i)=>btn(s,'ans'+i)).join('')+'</div>':'<form class="row entry"><input class="num" aria-label="答え" inputmode="'+(s.yes%1?'decimal':'numeric')+'" autocomplete="off" maxlength="10" required><b>'+s.unit+'</b><button class="on" type="submit">決定</button></form>';
+ body+='<div class="warn" role="alert"></div><div class="row apart">'+btn('ヒント','help','quiet')+(st.tips?btn('この一歩だけ教えて','give','chips'):'')+'</div>';
+ }
+ if(st.tips&&!st.done)body+=notice(s.hint,'gold');
+ return line(a)+line(body)+(s.talk?'':pad());
+}
+function home(){
+ return line(title('一緒に解く','今日は一つでOK')+'<h2>どこからやってみる？</h2>'+worlds.map((w,i)=>menu((i+1)+'　'+w.title,w.sub,'go'+i,st.steps[i]===w.steps.length?'もう一度':st.steps[i]?'続き':'開始')).join(''));
+}
+function soloList(){
+ if(st.draft){const d=st.draft;return line(tag('ひとりで')+'<h2>途中の問題があるよ</h2>'+menu(names[d.i],d.evaluated?'説明の確認':'答えを考えているところ','try'+d.i,'続き'))}
+ return line(tag('ひとりで')+'<h2>別の問題にチャレンジ</h2><p>教わったことが使えそうな日に、1問だけ。答えと理由が出てから答え合わせだよ。</p>'+names.map((t,i)=>{const n=st.seen[i]||0;return menu(t,n<3?'この端末で未出題の問題があと'+(3-n)+'問':'3問見たよ。ここからは再挑戦。','try'+i,st.draft?.i===i?'続き':'挑戦')}).join(''));
+}
+function solo(){
+ const d=st.draft,v=fresh(d.i,d.k);
+ const head=title('ひとりで　'+names[d.i],(d.k<3?'この端末で初回':'再挑戦')+'　'+(d.k%3+1)+'/3')+'<p>'+v.p+'</p>';
+ if(d.evaluated){
+ const said=d.said,ok=d.ok;
+ return line(head)+line(tag('あなたの答え')+'<p>'+d.a.map((a,i)=>v.names[i]+'　'+esc(a)).join('<br>')+'</p>'+notice(ok?'数は合っているよ。':'例の中で、自分と違うところを探そう。',ok?'lit':'gold')+'<div class="rule"></div>'+tag('説明の例')+'<p>'+v.ex+'</p>'+(said?'<h2>式や理由も自分で説明できた？</h2>'+btn('説明できた','eval1','on wide')+btn('説明は練習したい','eval0','wide'):btn('記録して終わる','eval0','on wide')))+pad();
+ }
+ return line(head)+line('<form class="new">'+v.names.map((a,i)=>'<label>'+a+'<input class="num" value="'+esc(d.a[i]||'')+'" inputmode="numeric" maxlength="9" autocomplete="off" required></label>').join('')+'<div class="warn" role="alert"></div><p>式や理由を、声に出すか下に書いてね。</p><button class="on" type="submit">理由も伝えた。答え合わせ</button>'+btn('今は数字だけで答え合わせ','noreason')+btn('ここから一緒に練習する','switch','quiet')+'</form>')+pad();
+}
+function log(){
+ const labels=outcomes;
+ return line(tag('この画面の記録')+'<h2>一緒に練習 ／ ひとりで</h2><p class="small">「ひとりで」は、ここで初めて見た問題をヒントなしで解いたとき。理由は自己チェックだよ。直近40件まで。</p>'+(st.log.map(e=>'<div class="rule"></div><div class="row apart"><small>'+esc(e[0].slice(5).replace('-','/'))+'　'+esc(e[1])+'</small><b class="res">'+labels[e[2]]+'</b></div><div class="small">'+esc(e[3])+'</div>').join('')||notice('まだ記録はないよ。'))+'<p class="small">この端末での練習記録だよ。紙の点数やおさいふは変わらないよ。</p>');
+}
+function finish(){
+ const last=st.log[0];return line(tag('ここでひと休み')+'<h2>'+esc(last[1])+'、おつかれさま。</h2>'+notice(esc(last[3]))+'<p>また別の日に、自分でできるか試そう。</p>'+btn(scheduled?'きょうの予定へ':'もとの画面へ','exit','on wide n24back')+btn('練習を選ぶ','home','wide')+btn('練習の記録を見る','log','wide'));
+}
+function paint(){
+ if(st.screen==='guide'&&worlds[st.id].steps[st.steps[st.id]]?.pad&&!st.done)padOpen=true;
+ const ui=({guide,home,soloList,solo,log,finish})[st.screen]||home;
+ root.innerHTML='<div class="nh">'+cat+'<div><small>ねこの単語帳　／　算数</small><b>もう一歩、どうする？</b></div>'+btn('閉じる','exit','exit')+'</div><div class="main">'+ui()+'<div class="dock">'+[['home','一緒に解く'],['soloList','ひとりで'],['log','記録']].map(([a,b])=>btn(b,a,'quiet '+([a,a==='home'?'guide':a==='soloList'?'solo':'log'].includes(st.screen)?'current':''))).join('')+'</div>'+(temp?'<small>この環境では閉じると記録が消えることがあります。</small>':'')+'</div>';
+ drawing();dialog.scrollTop=0;
+}
+const resetInk=()=>{ink=[];padOpen=false};
+const write=(title,k,note)=>{st.log.unshift([date(),title,k,note]);if(k===0&&st.id===0)st.rightDay=date();st.log=st.log.slice(0,40)};
+const display=m=>{st.screen=m;save();paint()};
+function start(i){
+ st.id=i;if(st.steps[i]===worlds[i].steps.length){st.steps[i]=0;if(st.used)st.used[i]=false;if(st.first)delete st.first[i]}
+ st.done=false;st.tips=false;st.helped=!!st.used?.[i];st.talkhelp=false;resetInk();display('guide');
+}
+function next(spoken){
+ const w=worlds[st.id];st.steps[st.id]++;st.done=false;st.tips=false;
+ if(st.steps[st.id]===w.steps.length){
+ const explain=spoken===undefined?'':spoken&&!st.talkhelp?' ／ 理由も話せた（自己申告）':' ／ 理由はもう一度';
+ write(w.title,st.id===5?1:0,'一緒に最後まで進んだよ。'+(st.first?.[st.id]?' 最初のヒントは「'+st.first[st.id]+'」。':'')+explain);
+ resetInk();display('finish');return
+ }
+ padOpen=!!w.steps[st.steps[st.id]].pad;display('guide');
+}
+const clean=x=>x.normalize('NFKC').trim().replace(/^(\d{1,3}),(\d{3})$/,'$1$2');
+function check(value){
+ const s=worlds[st.id].steps[st.steps[st.id]];
+ if(value===s.yes){st.done=true;padOpen=false;display('guide');return}
+ assisted();
+ st.tips=true;save();paint();q('.warn').textContent='ここだけ、もう一度試そう。';
+ if(q('.num'))q('.num').select();
+}
+function grade(said){
+ const d=st.draft,v=fresh(d.i,d.k);
+ d.a=[...root.querySelectorAll('.num')].map(x=>clean(x.value));
+ if(d.a.some(a=>!/^\d+$/.test(a))){q('.warn').textContent='答えの数を入れよう。';return}
+ d.ok=d.a.every((a,i)=>Number(a)===v.answers[i]);d.said=said;d.evaluated=true;display('solo');
+}
+root.oninput=e=>{if(st.screen==='solo'&&st.draft&&!st.draft.evaluated){st.draft.a=[...root.querySelectorAll('.num')].map(t=>t.value);save()}};
+root.onsubmit=e=>{
+ e.preventDefault();
+ if(st.screen==='solo'){grade(true);return}
+ const t=clean(q('.num').value);
+ if(!/^\d+(\.\d+)?$/.test(t)){q('.warn').textContent='数字を入れよう。';return}
+ check(Number(t));
+};
+root.onclick=e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const a=b.dataset.act;if(a==='exit'){closeLab();return}
+ if(a==='clear'||a==='undo'){if(a==='clear')ink=[];else ink.pop();drawing();return}
+ if(['home','log','soloList'].includes(a)){resetInk();display(a);return}
+ if(a.startsWith('go')){const id=Number(a.slice(2));markHelp(id);if(st.id===id&&st.steps[id]<worlds[id].steps.length){display('guide');return}start(id);return}
+ if(a.startsWith('ans')){check(Number(a.slice(3)));return}
+ if(a==='help'){st.tips=true;assisted();display('guide');return}
+ if(['give','talk','talkhelp'].includes(a)){st.done=true;if(a!=='talk')assisted();if(a==='talkhelp')st.talkhelp=true;display('guide');return}
+ if(a==='next'){next();return}
+ if(a.startsWith('spoken')){next(a==='spoken1');return}
+ if(a.startsWith('try')){
+ const i=Number(a.slice(3));if(st.draft&&st.draft.i!==i){display('solo');return}
+ if(!st.draft){const k=st.seen[i]||0;st.seen[i]=k+1;st.draft={i,k,a:[]};resetInk()}
+ display('solo');return
+ }
+ if(a==='noreason'){grade(false);return}
+ if(a==='switch'){const d=st.draft;write(names[d.i]+' '+(d.k%3+1),4,'困ったところから、一緒に考えよう。');st.draft=null;start(ids[d.i]);return}
+ if(a==='eval0'||a==='eval1'){const d=st.draft;write(names[d.i]+' '+(d.k%3+1),d.support?4:d.ok?(d.k<3?2:5):3,(d.support?'練習メニューを開いた回':d.k<3?'初回':'再挑戦')+' ／ '+(d.ok?'数が合った':'数を確かめよう')+' ／ '+(a==='eval1'?'理由も話せた（自己申告）':'理由はもう一度'));st.draft=null;resetInk();display('finish');return}
+};
+const outcomes=['一緒に完了','見直し完了','ひとりで数が正解','もう一度','途中で練習へ','再挑戦で数が正解'];
+function markHelp(id){
+ if(st.draft&&!st.draft.evaluated&&ids[st.draft.i]===(id===2?0:id))st.draft.support=true;
+}
+function open(cb=null,direct=false){
+ if(dialog.open)return;
+ if(!temp)st=read()||empty();
+ focusBefore=document.activeElement;back=cb;scheduled=direct;
+ if(!dialog.isConnected)document.body.append(dialog);
+ resetInk();dialog.showModal();
+ if(direct){
+  markHelp(0);
+  if(st.id===0&&st.steps[0]<worlds[0].steps.length)display('guide');else start(0);
+ }else{st.screen='home';paint()}
+}
+const freshData=()=>temp?st:read()||st;
+const status=d=>{
+ const data=freshData(),r=data.log.filter(e=>e[0]===d);
+ if(!r.length)return data.workDay===d&&data.steps[0]&&data.steps[0]<7?'カードの右はし　'+data.steps[0]+' / 7 まで':'今日はまだ記録なし';
+ return r.length+'件　直近は'+r[0][1]+'（'+outcomes[r[0][2]]+'）';
+};
+const report=()=>freshData().log.map(e=>e[0]+'　'+e[1]+'　'+outcomes[e[2]]+'　'+e[3]);
+window.NekoMathStep={open,status,report,today:d=>freshData().rightDay===d};
+(window.NekoPlay=window.NekoPlay||[]).push({id:'mathStep',title:'算数のもう一歩',sub:'カードの右はし・所持金・流水算・割合',icon:'🐾',open:()=>open()});
+})();
 
 </script>
 </body>
