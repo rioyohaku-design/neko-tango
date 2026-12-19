@@ -6274,6 +6274,58 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 
 
 </style>
+<style>
+#jp19s{background:var(--paper);color:var(--ink);padding:11px 12px 7px;border-radius:18px;text-align:left;margin-bottom:12px;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+#jp19s .jpTop{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:10px}
+#jp19s .jpTop small,#jp19s .jpDeck small{display:block;font-size:12px;color:var(--sub)}
+#jp19s .jpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:4px 0 5px}
+#jp19s summary{cursor:pointer;font-size:14px;font-weight:700;min-height:40px;padding:12px 0 5px}
+#jp19s .jpDeck{font-size:16px;line-height:1.4;background:var(--rule);padding:9px 10px;border-left:4px solid #ba6695;border-radius:12px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#play.jpread{overflow-y:auto;overscroll-behavior:contain}
+#play.jpread .bar,#play.jpread .cheer,#play.jpread .dock{flex-shrink:0}
+#play.jpread .stage{min-height:276px;padding-top:30px}
+#play.jpread .wrap{max-height:none}
+#play.jpread #card.rs19flat>.front{gap:2px;padding:42px 14px 22px;cursor:default}
+#play.jpread #card.rs19flat>.front #fText{margin:2px 0;width:100%;white-space:normal;word-break:normal;line-break:strict;overflow-wrap:anywhere;font-size:clamp(17px,4.6vw,19px);font-weight:600;line-height:1.72}
+#play.jpread .jpAsk{display:block;margin-bottom:9px;padding-bottom:9px;border-bottom:2px dashed var(--rule);font-size:16px;line-height:1.55;font-weight:800}
+#play.jpread #jpLetters{display:block;line-height:1;text-align:left;font-size:0}
+#jpLetters button{font:700 clamp(19px,5.4vw,22px)/1.65 "Yu Gothic UI","Hiragino Sans",sans-serif;color:var(--ink);padding:0;width:1.25em;min-height:34px;border-radius:5px;vertical-align:middle;text-align:center}
+#jpLetters button:focus-visible,#jpPairs button:focus-visible{outline:2px dashed #d17838;outline-offset:-2px}
+#jpLetters button.marked{background:#ffdd80;color:#1d3358;box-shadow:inset 0 -3px 0 #ca782c}
+#jpLetters button:disabled{opacity:1}
+#play.jpread .choices button,#jpPairs button{font-size:clamp(15px,4.1vw,17px);min-height:47px;line-height:1.4;padding:8px 11px;overflow-wrap:anywhere;white-space:normal;gap:8px}
+#play.jpread #dockChoice{padding-top:6px}
+#jpDock{display:flex;flex-direction:column;gap:7px;width:100%;text-align:center}
+#jpAnswer{font-size:15px;font-weight:700;line-height:1.45}
+#jpDock>.jpControls{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+#jpDock .btn{min-height:48px;font-size:16px;border-radius:14px;padding:5px 4px}
+#jpDock .btn:disabled{opacity:.55}
+#jpPairs{display:grid;gap:6px}
+#jpPairs button{border-radius:13px;box-shadow:0 2px 0 var(--deep);display:flex;align-items:center;background:var(--paper);color:var(--ink);text-align:left;font-weight:700}
+#jpPairs b{color:var(--red);flex:none}
+#jpPairs button[aria-pressed=true]{background:#fff0b6;color:#18213a;box-shadow:inset 0 0 0 3px #f9b643}
+#jpPairs button[aria-pressed=true] b{color:#993619}
+#jpPairs button:disabled:not([aria-pressed=true]){opacity:.74}
+#play.jpread .cheer{flex-wrap:wrap;gap:6px;margin-top:7px;min-height:44px}
+#play.jpread #rs19help{max-width:102px;font-size:14px;white-space:nowrap;padding:8px 9px}
+#jpToOptions{flex:none;min-height:38px;color:var(--ink);font-size:14px;font-weight:bold;padding:5px 8px;border-radius:12px;background:var(--paper)}
+#play.jpread #jpMore{white-space:nowrap;padding:6px 12px;background:var(--btn);bottom:-8px}
+#play.jpread .cheer .cat{width:44px;height:44px}
+#play.jpread .bubble{font-size:14px;line-height:1.4;max-width:54%;white-space:normal}
+#play.jpread #card.rs19flat>.back #bText{font-size:clamp(18px,5vw,22px);text-align:left;line-height:1.6;word-break:normal;overflow-wrap:anywhere}
+#play.jpread #card.rs19flat>.back #bWhy{color:var(--ink)}
+#jpMine{display:block;padding:9px 12px;border-radius:12px;background:var(--rule);color:var(--ink);font-size:15px;line-height:1.55;text-align:left;white-space:pre-line;overflow-wrap:anywhere}
+
+@media(max-height:670px){#play.jpread .stage{min-height:270px}#play.jpread .cheer .cat{width:36px;height:36px}#play.jpread .jpAsk{font-size:15px}}
+
+#play.jpread .wrap::before{transform:none;inset:8px -5px -8px 5px}#play.jpread .wrap::after{transform:none;inset:4px -2px -4px 2px}
+
+#jpLetters .jpGlyphs{display:inline-block;white-space:nowrap;vertical-align:top}
+#play.jpread #card>.back>*{flex-shrink:0}
+#jpEvidence{display:block;width:100%;max-width:24em;border-top:2px dashed var(--rule);padding:10px 0 4px;text-align:left;font-size:16px;line-height:1.74;font-weight:600;overflow-wrap:anywhere}
+#jpEvidence mark{background:#ffdd80;color:#18213a;box-shadow:inset 0 -2px 0 #c57828;font-weight:800}
+
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -6479,7 +6531,7 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 <section class="view" id="play" hidden>
   <div class="bar">
     <button class="icon" id="quit" aria-label="もどる">×</button>
-    <div class="meter"><i id="meterFill"></i></div>
+    <button id="jpToOptions" type="button" hidden>下の選択肢へ ↓</button><div class="meter"><i id="meterFill"></i></div>
     <span class="pos" id="pos">1 / 10</span>
     <span class="sqWal" id="sqWal" hidden></span>
   </div>
@@ -6490,7 +6542,7 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
         <div class="face front"><span class="hole"></span><span class="tag" id="fTag"></span><span class="pre" id="fPre" hidden></span><div class="fig" id="fFig" hidden></div><span class="qt" id="fText"></span><div class="nst-w" id="nstBox" hidden></div></div>
         <div class="face back"><span class="hole"></span><span class="tag">こたえ</span><span class="qt" id="bText"></span><div class="fig" id="bFig" hidden></div><span class="why" id="bWhy"></span></div>
       </div>
-      <button class="more" id="bMore" hidden>▼　したにつづく</button>
+      <button class="more" id="jpMore" type="button" hidden>本文のつづき　↓</button><button class="more" id="bMore" hidden>▼　したにつづく</button>
     </div>
   </div>
   <div class="cheer"><span id="playCat"></span><span class="bubble" id="bubble">考えてから、カードをタップ</span><button id="rs19help" type="button" hidden>手がかり</button><button class="nmemo-btn" id="pMemo" type="button" hidden aria-pressed="false" aria-label="メモ。紙がないときは、メモに書いてもいいよ"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.7 18.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>メモ</b><small>紙がないとき</small></button></div>
@@ -6499,7 +6551,7 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
     <button class="btn ghost" id="missBtn">まちがえた</button>
     <button class="btn main" id="okBtn"><span class="maru"></span>正解</button>
   </div>
-  <div class="dock" id="dockChoice" hidden><button id="rs19say" type="button" class="btn main wide" hidden>一文で言ってから、選択肢を見る</button><div class="choices" id="choices"></div></div>
+  <div class="dock" id="dockChoice" hidden><div id="jpDock" hidden><div id="jpPairs" hidden></div><div id="jpAnswer" role="status"></div><div class="jpControls"><button id="jpReset" class="btn ghost" type="button">選び直す</button><button id="jpCheck" class="btn main" type="button">決める</button></div></div><button id="rs19say" type="button" class="btn main wide" hidden>一文で言ってから、選択肢を見る</button><div class="choices" id="choices"></div></div>
   <div class="dock" id="dockNext" hidden><button class="btn ghost" id="sqStop" hidden>ここでやめる</button><button class="btn main" id="nextBtn">つぎへ</button></div>
   <div class="dock" id="pMemoDock" hidden></div>
 </section>
@@ -11137,9 +11189,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // 理科と社会の新しい束。ほかのカードの採点・おさいふは本体に任せる。
   const rs19=(()=>{
     const key='tangocho-rs-1219-v1';
-    const valid=id=>/^rs19-[rs][1-9]-\d\d$/.test(id);
+    const valid=id=>/^(?:rs19-[rs][1-9]|jp19-[1-8a-d])-\d\d$/.test(id);
     const deck=d=>/^rs19-[rs][1-9]$/.test(d.id);
-    const subject=id=>id[5]==='r'?'理科':'社会';
+    const subject=id=>id.startsWith('jp19-')?'国語':id[5]==='r'?'理科':'社会';
     const stamp=()=>asaDay(new Date());
     let memo=null,dialog=null;
     const read=()=>memo||readLS(key);
@@ -11152,11 +11204,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       put(s)
     }
     const held=c=>valid(c.id)&&!!read()[stamp()]?.[c.id]?.h;
-    const titleMap=()=>new Map((D?.decks||[]).filter(deck).map(d=>[d.id,d.title]));
-    function group(day,data,titles){
+    const titleMap=()=>new Map((D?.decks||[]).filter(d=>deck(d)||/^jp19-[1-8a-d]$/.test(d.id)).map(d=>[d.id,d.title]));
+    function group(day,data,titles,jp=false){
       const a=Object.entries(data[day]||{}).filter(([id,r])=>valid(id)&&r&&typeof r.ok==='boolean');
       const out=[];
-      for(const sub of ['理科','社会']){
+      for(const sub of jp?['国語']:['理科','社会']){
         const entries=a.filter(([id])=>subject(id)===sub);if(!entries.length)continue;
         const first=entries.filter(([,r])=>!r.guided),guided=entries.filter(([,r])=>r.guided);
         const topics=[...new Set(entries.map(([id])=>titles.get(id.slice(0,-3))).filter(Boolean))];
@@ -11166,9 +11218,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       return out.join(' ／ ')
     }
     const status=d=>group(d,read(),titleMap());
-    const report=()=>{
+    const statusJP=d=>group(d,read(),titleMap(),true);
+    const report=(jp=false)=>{
       const data=read(),titles=titleMap();
-      return Object.keys(data).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=stamp()).sort().reverse().map(day=>{const s=group(day,data,titles);return s?day+'　'+s:''}).filter(Boolean)
+      return Object.keys(data).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&k<=stamp()).sort().reverse().map(day=>{const s=group(day,data,titles,jp);return s?day+'　'+s:''}).filter(Boolean)
     };
     const done=d=>d.cards.filter(c=>rec[c.id]?.r==='ok').length;
     const choose=ds=>{
@@ -11226,7 +11279,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       say('自分の一文に近いのは？','norm')
     });
     function prepare(c){
-      const oral=c.id?.startsWith('rs19-s8-');
+      const oral=c.id?.startsWith('rs19-s8-')||/^jp19-[356abc]-/.test(c.id);
       gate.hidden=!oral;$('choices').hidden=!!oral;
       $('card').classList.toggle('rs19flat',valid(c.id));
       const b=$('rs19help');
@@ -11239,15 +11292,168 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       remember(c,'answer',ok);
       if(held(c)&&ok&&!sess.missed.includes(c.id)){sess.rsCount=(sess.rsCount||0)+1}
     }
-    window.NekoRS19={report,status};
+    window.NekoRS19={report:()=>report(false),status};
+    window.NekoJp19={report:()=>report(true),status:statusJP};
     return {prepare,held,mark,menu,deck,choose,active:()=>!!dialog||!gate.hidden};
   })();
 
 
 
+  // 同じカードの出題・再挑戦・おさいふを使い、国語だけ入力方法を変える。
+  const jp19=(()=>{
+    const dock=$('jpDock'), go=$('jpCheck'), reset=$('jpReset'), area=$('jpAnswer'), pairs=$('jpPairs');
+    const inJP=c=>/^jp19-[1-8a-d]-\d\d$/.test(c?.id)&&c.board?.jp19;
+    let state=null;
+    const custom=()=>!!state&&[1,2,8].includes(state.no);
+    const toOptions=$('jpToOptions'),play=$('play'),more=$('jpMore'),front=$('card').querySelector('.front');
+    function sync(){
+      toOptions.hidden=!(state&&sess&&!sess.on&&play.clientHeight&&play.scrollHeight>play.clientHeight+play.scrollTop+10&&(!$('choices').hidden||!pairs.hidden));
+      more.hidden=!(state&&sess&&!sess.on&&front.clientHeight>0&&front.scrollHeight>front.clientHeight+front.scrollTop+5)
+    }
+    const observe=new ResizeObserver(sync);observe.observe(front);observe.observe($('dockChoice'));observe.observe(play);
+    play.addEventListener('scroll',sync,{passive:true});
+    toOptions.addEventListener('click',()=>play.scrollTo({top:play.scrollHeight,behavior:'smooth'}));
+    front.addEventListener('scroll',sync,{passive:true});
+    more.addEventListener('click',()=>{front.scrollBy({top:Math.max(90,front.clientHeight-75),behavior:'smooth'})});
+    function menu(ds){
+      const all=ds.filter(d=>/^jp19-[1-8a-d]$/.test(d.id));if(!all.length)return '';
+      const pick=rs19.choose(all);
+      const link=d=>'<button type="button" class="jpDeck" data-deck="'+esc(d.id)+'"><b>'+esc(d.title)+'</b><small>自力で○ '+d.cards.filter(c=>rec[c.id]?.r==='ok').length+' / '+d.cards.length+'　›</small></button>';
+      return '<section id="jp19s"><div class="jpTop"><div><strong>国語　読解</strong><small>１セット６枚</small></div>'+link(pick)+'</div><details><summary>読解のテーマを選ぶ（全'+all.length+'テーマ）</summary><div class="jpGrid">'+all.map(link).join('')+'</div></details></section>'
+    }
+    function draw(){
+      const {no,selected,start,end,chars}=state;
+      const many=no===8;
+      go.disabled=many?selected.size!==2:end<0;
+      reset.disabled=many?!selected.size:start<0;
+      if(many){
+        area.textContent='選んだ数　'+selected.size+' / 2';
+        for(const b of pairs.children){
+          const on=selected.has(+b.dataset.pair);
+          b.setAttribute('aria-pressed',String(on));b.disabled=selected.size>=2&&!on;
+        }
+        return;
+      }
+      const letters=$('jpLetters');
+      Array.from(letters.querySelectorAll('button')).forEach((el,i)=>{
+        const on=i>=start&&i<=Math.max(start,end);
+        el.classList.toggle('marked',on);
+        el.setAttribute('aria-pressed',String(on))
+      });
+      const t=chars.slice(start,end+1);
+      area.textContent=start<0?(no===1?'答えの最初の字をタップ':'一文の最初の字をタップ'):end<0?'「'+chars[start]+'」から、最後の字をタップ':
+        no===1?'選んだ字　'+t.join(''):t.length+'字　初め「'+t.slice(0,3).join('')+'」／終わり「'+t.slice(-3).join('')+'」';
+    }
+    function clear(){
+      state.start=state.end=-1;state.selected.clear();draw()
+    }
+    function take(e){
+      const b=e.target.closest('[data-ji]');
+      if(!b||!state)return;
+      e.stopPropagation();if(sess.answered||rs19.active())return;
+      const i=+b.dataset.ji;
+      if(state.no===1){
+        if(i===state.chars.length-1){clear();area.textContent='二字のうち、初めの字を選んでね';return}
+        state.start=i;state.end=i+1;
+      }else if(state.start<0||state.end>=0||i<state.start){state.start=i;state.end=-1}
+      else state.end=i;
+      draw()
+    }
+    $('fText').addEventListener('click',take);
+    pairs.addEventListener('click',e=>{
+      const b=e.target.closest('[data-pair]');if(!b||b.disabled||!state||sess.answered||rs19.active())return;
+      const i=+b.dataset.pair,set=state.selected;
+      if(set.has(i))set.delete(i);else if(set.size<2)set.add(i);
+      draw();
+      if(set.size===2&&play.scrollHeight>play.clientHeight+8)go.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+    reset.addEventListener('click',()=>{if(state&&!sess.answered&&!rs19.active())clear()});
+    go.addEventListener('click',()=>{
+      if(!state||!custom()||go.disabled||sess.answered||rs19.active())return;
+      const c=curCard();if(c!==state.card)return;
+      const {no,selected,order,chars,start,end}=state;
+      let ok=false;
+      if(no===8){
+        const ans=[...selected].map(i=>order[i]);
+        if(ans.length!==2)return;
+        const right=ans.filter(i=>i<2);
+        ok=right.length===2;
+        state.mine=ans.map(i=>state.pair[i]).join(' ／ ');
+        state.partial=right.length===1?'「'+state.pair[right[0]]+'」は合っていたよ。':'';
+      }else{
+        if(end<start||start<0)return;
+        state.mine=chars.slice(start,end+1).join('');ok=state.mine===c.back;
+      }
+      choose(ok?c.ai:(c.ai+1)%c.choices.length,true);
+    });
+    function lineOfButtons(chars){
+      let run='',html='';
+      chars.forEach((x,i)=>{
+        run+='<button type="button" data-ji="'+i+'" aria-pressed="false">'+esc(x)+'</button>';
+        if(/[「（『【]/.test(x)||/[、。！？）」』】っゃゅょぁぃぅぇぉァィゥェォッャュョー]/.test(chars[i+1]||''))return;
+        html+='<span class="jpGlyphs">'+run+'</span>';run='';
+      });
+      return html+run
+    }
+    function prepare(c){
+      const p=inJP(c),screen=$('play'),face=$('fText');
+      more.hidden=toOptions.hidden=true;
+      if(p||state)screen.scrollTop=0;
+      state=null;dock.hidden=true;pairs.replaceChildren();$('jpMine')?.remove();$('jpEvidence')?.remove();
+      screen.classList.toggle('jpread',!!p);
+      $('card').setAttribute('aria-label',p?'本文と問い':'カードをめくる');
+      if(!p)return;
+      state={...p,card:c,start:-1,end:-1,selected:new Set(),chars:Array.from(p.text),order:[]};
+      const extract=p.no<3,dual=p.no===8;
+      face.className='qt S jpBody';
+      const text=extract?'<span id="jpLetters" role="group" aria-label="本文から選ぶ">'+lineOfButtons(state.chars)+'</span>':'<span class="jpText">'+esc(p.text)+'</span>';
+      face.innerHTML='<span class="jpAsk">'+esc(p.q)+'</span>'+text;
+      if(!custom())return;
+      dock.hidden=false;$('choices').hidden=true;pairs.hidden=!dual;
+      go.textContent=dual?'二つで決める':'これで決める';
+      if(dual){
+        state.order=shuffle([0,1,2,3]);
+        pairs.innerHTML=state.order.map((n,i)=>'<button type="button" data-pair="'+i+'"><b>'+'アイウエ'[i]+'</b><span>'+esc(p.pair[n])+'</span></button>').join('');
+      }
+      draw();
+    }
+    function guide(){
+      if(!state||!custom())return;
+      say(state.no===1?'二字をさがそう':state.no===2?'初めと終わりをタップ':'二つえらぼう','norm')
+    }
+    function mark(c,ok,k){
+      if(!state||state.card!==c)return;
+      const mine=state.mine||c.choices[k]||'';
+      const b=document.createElement('span'),txt=[];b.id='jpMine';
+      $('play').scrollTop=0;
+      if(!ok){
+        if(state.partial)txt.push(state.partial);
+        txt.push('選んだ答え　'+mine);
+      }
+      if(state.no===2){
+        const x=Array.from(c.back);
+        txt.push('正しい一文は'+x.length+'字。初め「'+x.slice(0,3).join('')+'」と終わり「'+x.slice(-3).join('')+'」')
+      }
+      if([3,5,6].includes(state.no))txt.push('自分の一文にも、大事なところが入ったかな？');
+      const back=$('bWhy').parentElement;
+      if(txt.length){b.textContent=txt.join('\n');back.append(b)}
+      if(state.no<3){
+        const at=state.text.indexOf(c.back);
+        if(at>=0){
+          const context=document.createElement('span'),hit=document.createElement('mark');
+          context.id='jpEvidence';hit.textContent=c.back;
+          context.append(state.text.slice(0,at),hit,state.text.slice(at+c.back.length));back.append(context)
+        }
+      }
+      go.disabled=true;reset.disabled=true;
+      if(custom())for(const x of document.querySelectorAll('#jpLetters button,#jpPairs button'))x.disabled=true;
+    }
+    return {prepare,menu,mark,guide,custom,inJP,sync};
+  })();
+
   const renderCards = () => {
     const decks = visDecks();
-    let h = rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
+    let h = jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
     if (ready() && cardYen > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>' + (cardToday() ? '<i class="ym">（きょう' + ym(cardToday()) + '）</i>' : '') + '</p>';
     const w = weakMix().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
@@ -11460,6 +11666,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const setFlip = on => {
     sess.on = on;
     $('card').classList.toggle('on', on);
+    jp19.sync();
     if (on) sess.seen = true;
     const c = curCard();
     if (c.choices) docks(sess.answered ? 'dockNext' : 'dockChoice');
@@ -11506,6 +11713,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     nstAfter(c);
     hktAfter(c);
     rs19.prepare(c);
+    jp19.prepare(c);
     void card.offsetWidth;
     card.classList.remove('snap');
     sess.seen = false; sess.answered = false;
@@ -11513,6 +11721,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     say(c.choices ? 'えらんでタップ' : (sess.kind === 'redo' ? (sa ? 'メモか紙に書いてから、めくってね' : '紙に書いてから、めくってね') : '考えてから、カードをタップ'), 'norm');
     if (sess.nst && sess.nst.phase === 'guided') say('下のボタンから、ひとつずつ解こう', 'norm');
     if (!$('rs19say').hidden) say('まず、自分の言葉で','think');
+    jp19.guide();
     sqAuto(c);   // きょうの算数（sq）：いっしょに解こうを、すぐ開く
   };
   const flip = on => {
@@ -12010,15 +12219,22 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   const hktAfter = c => { try { if (window.HktCard && typeof window.HktCard.after === 'function') window.HktCard.after(c, hktHost); } catch (e) {} };
   const hktHeld = c => { try { return !!(c && window.HktCard && typeof window.HktCard.held === 'function' && window.HktCard.held(c.id)); } catch (e) { return false; } };
-  const choose = k => {
-    if (!sess || sess.answered || rs19.active()) return;
+  const choose = (k,viaJP=false) => {
+    if (!sess || sess.answered || rs19.active() || (jp19.custom()&&!viaJP)) return;
+    if (jp19.inJP(curCard()) && (!Number.isInteger(k)||k<0||k>=curCard().choices.length)) return;
     const c = curCard();
     if (sess.nst && sess.nst.phase === 'guided') return;  // いっしょに解く前は、カードの4択では答えない（キーの1〜4も）
     sess.answered = true;
     const ok = k === c.ai;
     rs19.mark(c,ok);
+    jp19.mark(c,ok,k);
     for (const b of $('choices').children) { const j = +b.dataset.k; if (j === c.ai) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); }
     record(ok);
+    if (jp19.inJP(c)) {
+      if (!ok) say('根拠を見てみよう','think',true);
+      snd('flip');setFlip(true);
+      return;
+    }
     if (!ok) say('こたえは「' + c.back + '」', 'think', true);
     setTimeout(() => { if (sess && sess.answered && curCard() === c) { snd('flip'); setFlip(true); } }, ok ? 450 : 700);
     docks('dockChoice');
@@ -12520,6 +12736,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     L.push('');
     { const pg = typeof window.__nekoProgText === 'function' ? window.__nekoProgText() : ''; if (pg) L.push(pg, ''); }
     {const extra=line19(extraStudy19(asaDay(new Date(now))));if(extra)L.push('■'+extra,'');}
+    {const text=window.NekoJp19.status(asaDay(new Date(now)));if(text)L.push('■国語　読解（今日の最初の答え）',text,'');}
     {const text=rs19.status(asaDay(new Date(now)));if(text)L.push('■理科・社会　考えるカード（今日の最初の答え）',text,'');}
     L.push('これまでに終わったもの');
     const gs = redoGroups().map(g => ({ g, n: g.items.length, dn: g.items.filter(it => redoP[it.id] && redoP[it.id].d) })).filter(x => x.dn.length);
@@ -14292,6 +14509,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       '<p>'+esc(act)+'</p><p class="amNext">予定にある課題の記録です。正解数や、今その画面を見ているかを示すものではありません。紙の過去問は「きょうやった」と丸つけを記録してください。</p>'+
       (pending.length?'<h3>丸つけ・確認待ち</h3>'+pending.map(g=>'<p>'+esc(g.label)+'<br>'+[g.grade?'丸つけ待ち':'',g.n?'おうちの人に確認 '+g.n+'問':''].filter(Boolean).join(' ／ ')+'</p>').join(''):'<p>丸つけ・確認待ちの記録なし</p>')+
       ((a)=>a.length?'<details id="amSteps19"><summary>算数の４テーマの進みぐあい</summary><p class="amNext">この端末の直近300件。別日は、図で練習した後、別の日に初めての問題をヒントなしで解いた回です。理由は本人のふり返りです。</p>'+a.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')(window.NekoMathStep?.overview()||[])+
+      ((x)=>x?'<p id="jpDaily">'+esc(x)+'</p><p class="amNext">今日の初答です。抜き出した範囲と選択の正誤を記録し、口で答えた内容は採点しません。</p>':'')(window.NekoJp19?.status(asaDay(now)))+
       ((x)=>x?'<p id="rs19daily">新しい理社カード　'+esc(x)+'</p><p class="amNext">各カードで今日最初に答えた回です。手がかりを開いた日の正解は練習に分けています。</p>':'')(window.NekoRS19?.status(asaDay(now)))+
       '<p>算数のもう一歩　'+esc(window.NekoMathStep?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
       '<p>電光パネル（自由練習）　'+esc(window.PanelBook19?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
@@ -17004,6 +17222,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 101, d: '12/19', t: '算数のもう一歩', s: 'きょうの予定に「カードの右はし」が入ったよ。まずは1問。「あそぶ」からいつでも開けるよ。別の日には「ひとりで」で違う問題に挑戦してみよう。' },
     { id: 102, d: '12/19', t: '別の日にチャレンジ・ねこの電光パネル', s: '一緒に解いたら、別の日にひとりで１問。「あそぶ」に「ねこの電光パネル」が登場！ねこは何個目？　どの数字が光るかな？' },
     { id: 103, d: '12/19', t: '理科・社会　考えるカード', s: '「カード」の上に16テーマ、各12枚。気になるものを１つ選んでね。実験や資料で迷ったら「手がかり」を押そう。答えを見る前に、一つだけ一緒に考えよう。' },
+    { id: 104, d: '12/19', t: '国語　読解カード', s: '「カード」に国語の読解が入ったよ。テーマは12こ。１回６枚。まずは本文を指でタップして、答えの二字を見つけてみよう。迷ったら「手がかり」も使えるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -22750,6 +22969,8 @@ const weekReport = s => {
     '解き直し' + sum('red') + '問　自力でもう一度できた' + sum('solo') + '問',
     '算数ひとつずつ　自力' + sum('j') + '問・ヒントあり' + sum('h') + '問',
     sum('calc') ? '計算と逆算　初回正解' + sum('right') + '／' + sum('calc') + '問' : '計算と逆算　記録なし');
+  const jpRows=(window.NekoJp19?.report()||[]).filter(x=>dates.includes(x.slice(0,10)));
+  if(jpRows.length)add('国語　読解｜7日間',...jpRows,'カードごとの初答。抜き出した範囲と選択の正誤です。発話内容は採点しません。');
   const rsRows=(window.NekoRS19?.report()||[]).filter(x=>dates.includes(x.slice(0,10)));
   if(rsRows.length)add('理科・社会　考えるカード｜7日間',...rsRows,'各カードでその日の最初に答えた回です。');
   const stepRows=dates.slice().reverse().map(date=>{
@@ -22872,6 +23093,8 @@ const fullReport=s=>{
     const info=extras.grade[k]||'';
     if(dates.length||info)details.push(id(e.school,r,v.subj)+'　'+[dates.join('、'),info].filter(Boolean).join(' ／ '));
   }
+  const jpRows=(window.NekoJp19?.report()||[]).filter(x=>dayKey(x.slice(0,10)));
+  for(const l of jpRows)inc(l.slice(0,10),'jpCards');
   const rsRows=(window.NekoRS19?.report()||[]).filter(x=>dayKey(x.slice(0,10)));
   for(const l of rsRows)inc(l.slice(0,10),'rsCards');
   const s5=(window.NekoSocial?.report()||[]).filter(l=>dayKey(l.slice(0,10)));
@@ -22886,6 +23109,7 @@ const fullReport=s=>{
   const daily=d=>{
     const a=[];
     if(d.panel19)a.push('電光パネル（自由練習）');
+    if(d.jpCards)a.push('国語・読解');
     if(d.rsCards)a.push('理社・考えるカード');
     if(d.mathStep)a.push('算数のもう一歩 '+d.mathStep+'件');
     if(d.social5)a.push('社会の５分');
@@ -22911,6 +23135,7 @@ const fullReport=s=>{
   const seen19=window.NekoMathStep?.overview()||[];
   if(seen19.length)add('算数の４テーマの進みぐあい',...seen19,'この端末の直近300件。理由は本人のふり返りです。');
   if(led19.length)add('ねこの電光パネル（自由練習）',...led19,'各問の初回完了を記録。算数の別日正解やおさいふには加算しません。');
+  if(jpRows.length)add('国語　読解',...jpRows,'カードごとの初答。抜き出した範囲と選択の正誤です。発話内容は採点しません。');
   if(rsRows.length)add('理科・社会　考えるカード',...rsRows,'各カードでその日の最初に答えた回。手がかりを開いた日の正解は練習に分けています。');
   if(ms.length)add('算数のもう一歩（直近300件まで）',...ms,'別日の初回と、同じ日の練習や再挑戦は分けています。数は自動判定、説明は本人のふり返りです。');
   if(s5.length)add('社会の５分（直近1500件まで）',...s5,'説明は本人のふり返りです。選択・並べ替えの正解と分けて数えます。');
