@@ -6326,6 +6326,52 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 #jpEvidence mark{background:#ffdd80;color:#18213a;box-shadow:inset 0 -2px 0 #c57828;font-weight:800}
 
 </style>
+<style>
+#tw21Lab{margin:auto;padding:0;background:#fffcf6;color:#453427;border:0;border-radius:22px;box-shadow:0 12px 48px #51341b29;width:min(540px,calc(100vw - 12px));max-width:100vw;max-height:95vh;max-height:95dvh;overflow:auto;overscroll-behavior:contain;font-family:inherit}
+#tw21Lab::backdrop{background:rgba(34,27,25,.58)}
+#tw21Lab button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+#tw21Lab .twStart{padding:25px 18px 16px;text-align:left;line-height:1.65}
+.twStart h2{font-size:27px;margin:0;color:#20625a}
+.twStart p{font-size:15px;margin:10px 0 16px}
+.twStart small,.twStart p.twNote{font-size:13px;color:#705d4d}
+.twStart .twClose{float:right;background:#f2eadd;color:#654935;border-radius:20px;border:none;padding:10px 14px;font-size:14px}
+.twStart [data-twin]{display:grid;width:100%;padding:13px 16px;line-height:1.65;border:1px solid #e0d8ca;border-radius:16px;background:#fff;color:#43372c;text-align:left;margin:9px 0}
+.twStart [data-twin=guide]{background:#dbf4eb;border-color:#98d0bb;color:#194e43}
+.twStart [data-twin] strong{font-size:18px}
+.twStart [data-twin] span{font-size:14px}
+#ss21{margin:6px 0 14px;padding:12px;border:1px solid #d5dfd7;border-radius:18px;background:#f2faf6;text-align:left;color:#285d51}
+#ss21 .rshead{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}
+#ss21 .rshead>b{font-size:16px}
+#ss21 .rshead small{font-size:12px}
+#ss21 .rsgrid{margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#ss21 .rsOpen{color:#285448;text-align:left;line-height:1.45;background:white;border-radius:12px;border:1px solid #c6dcd0;padding:9px 8px;min-width:0;display:grid;gap:3px;font:inherit}
+#ss21 .rsOpen b{font-size:clamp(13px,3.7vw,17px)}
+#ss21 .rsOpen small{font-size:12px}
+#ss21 button:active,.twStart button:active{transform:translateY(1px)}#tw21Lab [hidden]{display:none!important}
+#tw21Lab .tw21 .t21back {min-height:42px}
+#tw21Lab .tw21 .t21fig svg text{font-size:13px}
+#tw21Lab .tw21 .t21fig svg .wl{font-size:11px}
+#tw21Lab .tw21 .t21cap{font-size:12px;color:#745c46}
+#tw21Lab .tw21 .t21row input{width:4.4em;min-height:42px}
+#tw21Lab .tw21 .t21row .mk{white-space:nowrap}
+#tw21Lab .tw21 .t21row .lb{white-space:normal;line-height:1.4}
+#tw21Lab .tw21 .q{line-height:1.55;letter-spacing:0}
+#tw21Lab .tw21 .t21memo{display:flex;flex-wrap:wrap;gap:5px}
+#tw21Lab .tw21 .ch{flex:1 1 38%;line-height:1.45;padding:9px 6px}
+#tw21Lab .tw21 .inr input{width:4.5em}
+#tw21Lab .tw21 .t21fig{max-width:410px;margin:auto}
+#tw21Lab .tw21 .t21fig .g{pointer-events:all}
+#tw21Lab .tw21 .t21fig .hide{display:none}
+#tw21Lab .twSlide{border-radius:16px;padding:10px;background:white}
+#tw21Lab .twSlide svg{width:100%;max-height:245px;font-size:15px;font-weight:bold;fill:#584332}
+#tw21Lab .twSlide input{flex:1;width:0;min-width:0;accent-color:#187563;border:0;padding:0;height:44px}
+#tw21Lab .twSlide div{display:flex;align-items:center;gap:8px}
+#tw21Lab .twSlide button{font-size:20px;background:#d8f5e7;min-width:44px}
+#tw21Lab .twSlide output{color:#186452;font-weight:bold;display:block;font-size:15px;padding-top:7px}
+#tw21Lab .tw21 .t21go{color:#493120}
+@media (prefers-reduced-motion:reduce){#tw21Lab *{animation:none!important;transition:none!important}}
+
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -11189,7 +11235,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // 理科と社会の新しい束。ほかのカードの採点・おさいふは本体に任せる。
   const rs19=(()=>{
     const key='tangocho-rs-1219-v1';
-    const valid=id=>/^(?:rs19-[rs][1-9]|jp19-[1-8a-d])-\d\d$/.test(id);
+    const valid=id=>/^(?:rs21-s[1-4]|rs19-[rs][1-9]|jp19-[1-8a-d])-\d\d$/.test(id);
     const deck=d=>/^rs19-[rs][1-9]$/.test(d.id);
     const subject=id=>id.startsWith('jp19-')?'国語':id[5]==='r'?'理科':'社会';
     const stamp=()=>asaDay(new Date());
@@ -11204,7 +11250,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       put(s)
     }
     const held=c=>valid(c.id)&&!!read()[stamp()]?.[c.id]?.h;
-    const titleMap=()=>new Map((D?.decks||[]).filter(d=>deck(d)||/^jp19-[1-8a-d]$/.test(d.id)).map(d=>[d.id,d.title]));
+    const titleMap=()=>new Map((D?.decks||[]).filter(d=>deck(d)||d.id.startsWith('rs21-s')||/^jp19-[1-8a-d]$/.test(d.id)).map(d=>[d.id,d.title]));
     function group(day,data,titles,jp=false){
       const a=Object.entries(data[day]||{}).filter(([id,r])=>valid(id)&&r&&typeof r.ok==='boolean');
       const out=[];
@@ -11213,7 +11259,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
         const first=entries.filter(([,r])=>!r.guided),guided=entries.filter(([,r])=>r.guided);
         const topics=[...new Set(entries.map(([id])=>titles.get(id.slice(0,-3))).filter(Boolean))];
         const text=[first.length?'手がかりなしで正解 '+first.filter(([,r])=>r.ok).length+'/'+first.length+'枚':'',guided.length?'手がかりありで正解 '+guided.filter(([,r])=>r.ok).length+'/'+guided.length+'枚':''].filter(Boolean).join('、');
-        out.push(sub+'　'+text+'（'+topics.join('・')+'）'+(entries.some(([id])=>id.startsWith('rs19-s8-'))?' ※「理由を一文で」は選択の正誤。話した内容の採点はありません。':''))
+        out.push(sub+'　'+text+'（'+topics.join('・')+'）'+(entries.some(([id])=>['rs21-s2-06','rs21-s4-05'].includes(id))?' ※一文の問題は選択を採点。話した内容は採点しません。':entries.some(([id])=>id.startsWith('rs19-s8-'))?' ※「理由を一文で」は選択の正誤。話した内容の採点はありません。':''))
       }
       return out.join(' ／ ')
     }
@@ -11279,7 +11325,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       say('自分の一文に近いのは？','norm')
     });
     function prepare(c){
-      const oral=c.id?.startsWith('rs19-s8-')||/^jp19-[356abc]-/.test(c.id);
+      const oral=['rs21-s2-06','rs21-s4-05'].includes(c.id)||c.id?.startsWith('rs19-s8-')||/^jp19-[356abc]-/.test(c.id);
       gate.hidden=!oral;$('choices').hidden=!!oral;
       $('card').classList.toggle('rs19flat',valid(c.id));
       const b=$('rs19help');
@@ -11451,9 +11497,14 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     return {prepare,menu,mark,guide,custom,inJP,sync};
   })();
 
+  function social21Menu(ds){
+    const list=['3','1','2','4'].map(k=>ds.find(d=>d.id==='rs21-s'+k)).filter(Boolean);
+    if(!list.length)return '';
+    return '<section id="ss21"><div class="rshead"><b>社会　もう一度</b><small>１つ選んでね</small></div><div class="rsgrid">'+list.map(d=>'<button class="rsOpen" type="button" data-deck="'+esc(d.id)+'"><b>'+esc(d.title)+'</b><small>自力で○ '+d.cards.filter(c=>rec[c.id]?.r==='ok').length+' / '+d.cards.length+'枚　›</small></button>').join('')+'</div></section>';
+  }
   const renderCards = () => {
     const decks = visDecks();
-    let h = jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
+    let h = social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
     if (ready() && cardYen > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>' + (cardToday() ? '<i class="ym">（きょう' + ym(cardToday()) + '）</i>' : '') + '</p>';
     const w = weakMix().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
@@ -14512,7 +14563,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       ((x)=>x?'<p id="jpDaily">'+esc(x)+'</p><p class="amNext">今日の初答です。抜き出した範囲と選択の正誤を記録し、口で答えた内容は採点しません。</p>':'')(window.NekoJp19?.status(asaDay(now)))+
       ((x)=>x?'<p id="rs19daily">新しい理社カード　'+esc(x)+'</p><p class="amNext">各カードで今日最初に答えた回です。手がかりを開いた日の正解は練習に分けています。</p>':'')(window.NekoRS19?.status(asaDay(now)))+
       '<p>算数のもう一歩　'+esc(window.NekoMathStep?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
-      '<p>電光パネル（自由練習）　'+esc(window.PanelBook19?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
+      '<p>理科　２本のてこ　'+esc(window.TwinLab21?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
+    '<p>電光パネル（自由練習）　'+esc(window.PanelBook19?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
       '<p>社会の５分　'+esc(window.NekoSocial?.status(asaDay(now))||'今日はまだ記録なし')+'</p><p class="amNext">紙で解き直す場合は、まず１ページだけ。答えは５ページからです。</p>'+asaFiles(['socialpdf'])+
       '<button type="button" id="amAllOpen" class="amAlt">全期間をまとめて書き出す</button>'+asaBtn('week','この端末の７日分の記録','amAlt')+'</div>'+asaAhead(now,list,s)+'</details>';
   };
@@ -17223,6 +17275,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 102, d: '12/19', t: '別の日にチャレンジ・ねこの電光パネル', s: '一緒に解いたら、別の日にひとりで１問。「あそぶ」に「ねこの電光パネル」が登場！ねこは何個目？　どの数字が光るかな？' },
     { id: 103, d: '12/19', t: '理科・社会　考えるカード', s: '「カード」の上に16テーマ、各12枚。気になるものを１つ選んでね。実験や資料で迷ったら「手がかり」を押そう。答えを見る前に、一つだけ一緒に考えよう。' },
     { id: 104, d: '12/19', t: '国語　読解カード', s: '「カード」に国語の読解が入ったよ。テーマは12こ。１回６枚。まずは本文を指でタップして、答えの二字を見つけてみよう。迷ったら「手がかり」も使えるよ。' },
+    { id: 105, d: '12/21', t: '社会のカードと、２本のてこ', s: '「カード」の「社会　もう一度」に４つのテーマが入ったよ。「あそぶ」の「２本のてこ」では、ひもが棒をどちらに引くか、図を動かしてみよう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -22973,6 +23026,8 @@ const weekReport = s => {
   if(jpRows.length)add('国語　読解｜7日間',...jpRows,'カードごとの初答。抜き出した範囲と選択の正誤です。発話内容は採点しません。');
   const rsRows=(window.NekoRS19?.report()||[]).filter(x=>dates.includes(x.slice(0,10)));
   if(rsRows.length)add('理科・社会　考えるカード｜7日間',...rsRows,'各カードでその日の最初に答えた回です。');
+  const twinRows=(window.TwinLab21?.report()||[]).filter(x=>dates.includes(x.slice(0,10)));
+  if(twinRows.length)add('理科　２本のてこ｜7日間',...twinRows,'その日の各コース初回の記録。いっしょには練習です。');
   const stepRows=dates.slice().reverse().map(date=>{
     const a=window.NekoMathStep?.counts(date)||[0,0,0,0],b=window.PanelBook19?.today(date)||0;
     if(!a.some(Boolean)&&!b&&window.NekoMathStep?.status(date)==='今日はまだ記録なし')return '';
@@ -23099,6 +23154,8 @@ const fullReport=s=>{
   for(const l of rsRows)inc(l.slice(0,10),'rsCards');
   const s5=(window.NekoSocial?.report()||[]).filter(l=>dayKey(l.slice(0,10)));
   for(const l of s5)inc(l.slice(0,10),'social5');
+  const twinRows=(window.TwinLab21?.report()||[]).filter(x=>dayKey(x.slice(0,10)));
+  for(const l of twinRows)inc(l.slice(0,10),'twin21');
   const led19=(window.PanelBook19?.report()||[]).filter(l=>dayKey(l.slice(0,10)));
   for(const l of led19)inc(l.slice(0,10),'panel19');
   const ms=(window.NekoMathStep?.report()||[]).filter(l=>dayKey(l.slice(0,10)));
@@ -23108,6 +23165,7 @@ const fullReport=s=>{
   const fmt=n=>n>=60?Math.floor(n/60)+'分'+(n%60?n%60+'秒':''):n+'秒';
   const daily=d=>{
     const a=[];
+    if(d.twin21)a.push('２本のてこ');
     if(d.panel19)a.push('電光パネル（自由練習）');
     if(d.jpCards)a.push('国語・読解');
     if(d.rsCards)a.push('理社・考えるカード');
@@ -23134,6 +23192,7 @@ const fullReport=s=>{
   add('今も苦手なカード',...[...weak].sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n+'枚'));
   const seen19=window.NekoMathStep?.overview()||[];
   if(seen19.length)add('算数の４テーマの進みぐあい',...seen19,'この端末の直近300件。理由は本人のふり返りです。');
+  if(twinRows.length)add('理科　２本のてこ',...twinRows,'直近300回のうち、その日の各コース初回の記録。');
   if(led19.length)add('ねこの電光パネル（自由練習）',...led19,'各問の初回完了を記録。算数の別日正解やおさいふには加算しません。');
   if(jpRows.length)add('国語　読解',...jpRows,'カードごとの初答。抜き出した範囲と選択の正誤です。発話内容は採点しません。');
   if(rsRows.length)add('理科・社会　考えるカード',...rsRows,'各カードでその日の最初に答えた回。手がかりを開いた日の正解は練習に分けています。');
@@ -32361,7 +32420,7 @@ const BAIBAICORE = (() => {
    一覧：立体を切ろう（window.__cutOpen）と、window.NekoPlay に登録されたゲーム（{ id, title, sub, open }）。
    ゲームを足すときは、ゲームの script で NekoPlay に1つ push するだけ（入口は作らない）。並びは ORDER、ないものは後ろ。
    記録は書かない（ゲームはそれぞれ自分のキーに書く）。 */
-const ORDER = ['mathStep', 'panel19', 'social5', 'cut', 'heart', 'chiso', 'baibai'];
+const ORDER = ['mathStep', 'twin21', 'panel19', 'social5', 'cut', 'heart', 'chiso', 'baibai'];
 const ICON = { cut: '🧊', heart: '❤️', chiso: '🪨', baibai: '🏪' };
 const pad = '<svg class="playIc" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="6.5" width="21" height="12" rx="6" fill="currentColor"/><path d="M7 10v5M4.5 12.5h5" stroke="#ffe27a" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.6" cy="11" r="1.5" fill="#ffe27a"/><circle cx="18.4" cy="14" r="1.5" fill="#ffe27a"/></svg>';
 const games = () => {
@@ -66706,6 +66765,216 @@ window.PanelBook19={today:ledToday,report,status};
 if(window.NekoPanel19)window.NekoPlay.push({id:'panel19',title:'ねこの電光パネル',sub:'光を追って、ねこを探そう。全12問',icon:'💡',open:()=>panel()});
 })();
 
+</script>
+
+<script>
+(()=>{
+function mountTwin(root,opts){
+opts=opts||{};
+var mode=(opts.mode==='solo'||opts.mode==='new')?opts.mode:'guide';
+var P=mode==='new'?{l:30,r:120,len:120,s:90,a:80,b:60}:{l:40,r:140,len:150,s:120,a:60,b:90};
+var A={X:P.l*P.len/P.s,E:P.l+P.r-P.s};A.F=A.E*P.a/P.b;A.I=A.E+A.F;
+var uid='tw21'+Math.random().toString(36).slice(2,7),ended=false,sol={},st={};
+function fin(c,t){if(ended)return;ended=true;if(opts.onExit)opts.onExit();}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function btn(x,c,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b;}
+function num(s){s=String(s).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));return /^\d{1,5}$/.test(s)?+s:NaN;}
+var CSS='.tw21{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:#4a3426;background:#fffaf0;max-width:520px;margin:0 auto;padding:8px 10px 18px;box-sizing:border-box;line-height:1.55}'+
+'.tw21 *{box-sizing:border-box}.tw21 .t21top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}'+
+'.tw21 .t21tag{font-size:12px;background:#e3f5ec;border-radius:10px;padding:2px 10px}'+
+'.tw21 button{font:inherit;color:#4a3426;border:0;border-radius:14px;min-height:44px;padding:8px 14px;cursor:pointer}'+
+'.tw21 button:disabled{cursor:default}.tw21 .t21back{background:#f6ecdc;min-height:36px;font-size:14px}'+
+'.tw21 .t21fig svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #efe3cf;border-radius:14px}'+
+'.tw21 .t21cap{font-size:11px;color:#9a8470;text-align:right;margin:2px 2px 4px}'+
+'.tw21 .prog{height:6px;background:#f2e7d6;border-radius:3px;overflow:hidden;margin:4px 0}.tw21 .prog i{display:block;height:100%;background:#8fd5b5;transition:width .4s}'+
+'.tw21 .q{font-size:15px;font-weight:700;margin:6px 0}.tw21 .area{margin:6px 0}'+
+'.tw21 .chs{display:flex;flex-wrap:wrap;gap:8px}.tw21 .ch{flex:1 1 40%;background:#fff;border:2px solid #f3d6b5}'+
+'.tw21 .ch.sel{background:#cdeedd;border-color:#6cc39b}.tw21 .ch.x{opacity:.45}'+
+'.tw21 .act{background:#cdeedd;font-weight:700}.tw21 .act:disabled{opacity:.5}'+
+'.tw21 .t21go{display:block;width:100%;background:#ffc994;font-weight:700;margin-top:8px;font-size:17px}.tw21 .t21go:disabled{opacity:.35}'+
+'.tw21 input{font:inherit;font-size:18px;width:5.5em;padding:6px 8px;border:2px solid #e7d6bd;border-radius:10px;text-align:right;background:#fff;color:#4a3426}'+
+'.tw21 .inr{display:flex;gap:8px;align-items:center}.tw21 .u{font-weight:700}'+
+'.tw21 .t21row{display:flex;align-items:center;gap:6px;margin:7px 0;font-size:15px}.tw21 .lb{flex:1}.tw21 .mk{min-width:1.6em;font-weight:700;font-size:13px}'+
+'.tw21 .fb{min-height:1.6em;font-size:14px;margin-top:6px}.tw21 .ok{color:#2c8a63}.tw21 .ng{color:#c2562b}'+
+'.tw21 .t21memo{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.tw21 .t21memo span{background:#e3f5ec;border-radius:10px;padding:2px 8px;font-size:12px}'+
+'.tw21 .tail{display:flex;gap:8px;flex-wrap:wrap}.tw21 .tail button{flex:1}'+
+'.tw21 .ceil{stroke:#6b4a35;stroke-width:3}.tw21 .t21bar{stroke:#6b4a35;stroke-width:6;stroke-linecap:round;transition:stroke .3s}.tw21 .t21bar.hl{stroke:#3aa57a}'+
+'.tw21 .st,.tw21 .str{stroke:#8a6a52;stroke-width:1.6}.tw21 .sc{fill:#fff;stroke:#8a6a52;stroke-width:1.5}.tw21 .wt{fill:#ffe2c4;stroke:#c98a55}'+
+'.tw21 .ln{stroke:#a08a78;stroke-width:1}.tw21 .lt{font-size:11px;fill:#7a6352}.tw21 .wl{font-size:10px;font-weight:700;fill:#4a3426}'+
+'.tw21 .nm,.tw21 .vl{font-size:12px;font-weight:700;fill:#4a3426}'+
+'.tw21 .fa{stroke:#e2683c;stroke-width:3.5;fill:none;stroke-dasharray:7 4;animation:tw21f .8s linear infinite}@keyframes tw21f{to{stroke-dashoffset:-11}}'+
+'.tw21 .ft,.tw21 .fn{font-size:11px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3}.tw21 .ft{fill:#c94f27}.tw21 .fn{fill:#2c7f5b}'+
+'.tw21 .ra,.tw21 .rb{fill:none;stroke-width:2.5}.tw21 .ra{stroke:#e2683c}.tw21 .rb{stroke:#2f9a6c}'+
+'.tw21 .pvc{fill:rgba(205,238,221,.65);stroke:#2f9a6c;stroke-width:2;stroke-dasharray:3 2;cursor:pointer;animation:tw21p 1.2s ease-in-out infinite}@keyframes tw21p{50%{opacity:.45}}'+
+'.tw21 .tri{fill:#6cc39b}.tw21 .t21dot{fill:#e2683c}.tw21 .hide{display:none}.tw21 .g{transition:transform .8s ease,opacity .5s}';
+function tx(x,y,s,c,an,k){return '<text x="'+x+'" y="'+y+'" class="'+(c||'lt')+'"'+(an?' text-anchor="'+an+'"':'')+(k?' data-k="'+k+'"':'')+'>'+s+'</text>';}
+function ln(a,b,c,d,k){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" class="'+k+'"/>';}
+function dim(a,b,y){return ln(a,y,b,y,'ln')+ln(a,y-4,a,y+4,'ln')+ln(b,y-4,b,y+4,'ln');}
+function sc(x,y0,y1,yb){return ln(x,8,x,y0,'st')+'<rect x="'+(x-9)+'" y="'+y0+'" width="18" height="'+(y1-y0)+'" rx="4" class="sc"/>'+ln(x-4,y0+9,x+4,y0+9,'ln')+ln(x-4,y0+16,x+4,y0+16,'ln')+ln(x-4,y0+23,x+4,y0+23,'ln')+ln(x,y1,x,yb,'st');}
+function wt(x,y,s){return ln(x,y,x,y+20,'st')+'<rect x="'+(x-15)+'" y="'+(y+20)+'" width="30" height="22" rx="4" class="wt"/>'+tx(x,y+35,s,'wl','middle');}
+function ar(a,b,c,d){return '<path class="fa" d="M'+a+' '+b+' L'+c+' '+d+'" marker-end="url(#'+uid+'m)"/>';}
+function mk(n,col){return '<marker id="'+uid+n+'" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="'+col+'"/></marker>';}
+var S='<svg viewBox="0 0 340 280" role="img" aria-label="ひもでつながった2本の棒の模式図"><defs>'+mk('m','#e2683c')+mk('n','#2f9a6c')+'</defs>'+ln(50,8,290,8,'ceil')+
+'<g data-k="gU" class="g"><g data-k="wU" class="g">'+sc(245,26,56,88)+wt(315,90,'F')+'</g>'+tx(233,44,'い','nm','end')+tx(258,44,'?','vl','start','vI')+
+ln(195,90,315,90,'t21bar')+dim(195,245,104)+dim(245,315,104)+tx(220,118,P.a+'cm','lt','middle')+tx(280,118,P.b+'cm','lt','middle')+tx(315,148,'?','vl','middle','vF')+
+'<circle data-k="upv" class="tri hide" cx="245" cy="90" r="5"/>'+
+'<g data-k="fU" class="hide">'+ar(195,92,195,130)+tx(189,112,'E','ft','end')+ar(245,88,245,48)+tx(251,64,'い','ft','start')+ar(315,92,315,132)+tx(309,134,'F','ft','end')+'</g>'+
+'<rect data-k="pkU" x="185" y="78" width="140" height="24" fill="transparent"/></g>'+
+'<g data-k="gL" class="g"><g data-k="wL" class="g">'+sc(110,96,128,178)+wt(25,180,P.l+'g')+wt(195,180,P.r+'g')+tx(124,114,P.s+'g','vl','start')+'</g>'+
+'<line data-k="barL" class="t21bar" x1="25" y1="180" x2="195" y2="180"/>'+dim(110,195,166)+tx(152,146,'X','vl','middle','vX')+dim(25,195,252)+tx(110,268,P.len+'cm','lt','middle')+
+'<g data-k="fL" class="hide">'+ar(25,182,25,232)+tx(31,236,P.l+'g','ft','start')+ar(110,178,110,136)+tx(103,137,P.s+'g','ft','end')+ar(195,182,195,232)+tx(189,240,P.r+'g','ft','end')+ar(195,178,195,138)+tx(201,146,'E','ft','start')+'</g>'+
+'<g data-k="rot" class="hide"><path class="ra" d="M165 164 A34 34 0 0 0 165 196" marker-end="url(#'+uid+'m)"/>'+tx(164,210,P.l+'g','ft','end')+
+'<path class="rb" d="M138 204 A62 62 0 0 1 138 156" marker-end="url(#'+uid+'n)"/>'+tx(126,221,P.s+'g','fn','end')+'</g>'+
+'<g data-k="pv" class="hide"><circle data-k="pv0" cx="25" cy="180" r="15" class="pvc"/><circle data-k="pv1" cx="110" cy="180" r="15" class="pvc"/><circle data-k="pv2" cx="195" cy="180" r="15" class="pvc"/></g>'+
+'<g data-k="tri" class="hide"><polygon points="195,184 188,196 202,196" class="tri"/>'+tx(203,174,'支点','fn','start')+'</g>'+
+'<rect data-k="pkL" x="15" y="168" width="190" height="24" fill="transparent"/></g>'+
+'<g data-k="gE" class="g">'+ln(195,90,195,180,'str')+tx(201,142,'E','nm','start')+tx(212,142,'','vl','start','vE')+'<circle data-k="dot" cx="195" cy="178" r="5" class="t21dot hide"/></g></svg>';
+root.innerHTML='';
+var w=el('div','tw21');w.appendChild(el('style',null,CSS));
+var top=el('div','t21top');top.appendChild(btn('← もどる','t21back',function(){if(opts.onExit)opts.onExit();}));
+top.appendChild(el('span','t21tag',mode==='guide'?'いっしょに解く':mode==='solo'?'ひとりで解く':'べつの問題'));w.appendChild(top);
+var fig=el('div','t21fig',S);w.appendChild(fig);w.appendChild(el('div','t21cap','図の長さは目安だよ。かかれた数字を使おう。'));
+var pan=el('div','pan');w.appendChild(pan);var memoBox=el('div','t21memo');if(mode==='guide')w.appendChild(memoBox);root.appendChild(w);
+function k(n){return fig.querySelector('[data-k="'+n+'"]');}
+function sh(n,v){k(n).classList.toggle('hide',!v);}
+function upd(){
+k('gU').style.transform=st.split?'translate(6px,-4px)':'';k('gL').style.transform=st.split?'translate(-7px,5px)':'';
+k('gE').style.opacity=st.split?'0':'';k('wL').style.opacity=st.fL?'0':'';k('wU').style.opacity=st.fU?'0':'';
+sh('fL',st.fL);sh('fU',st.fU);sh('rot',st.rot);sh('pv',st.pick);sh('tri',st.pv);sh('upv',st.upv);
+k('pkL').style.pointerEvents=st.pick?'none':'auto';k('gE').style.pointerEvents='none';k('barL').classList.toggle('hl',!!st.sel);
+k('vX').textContent=sol.X?'X＝'+A.X+'cm':'X';k('vE').textContent=sol.E?A.E+'g':'';
+k('fL').querySelectorAll('text')[3].textContent=sol.E?'E '+A.E+'g':'E';k('fU').querySelectorAll('text')[0].textContent=sol.E?'E '+A.E+'g':'E';k('vF').textContent=sol.F?A.F+'g':'?';k('vI').textContent=sol.I?A.I+'g':'?';
+}
+function trace(cb){var d=k('dot'),t0=null;d.classList.remove('hide');
+function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300);d.setAttribute('cy',178-86*p);if(p<1)requestAnimationFrame(f);else{d.classList.add('hide');d.setAttribute('cy',178);cb();}}
+requestAnimationFrame(f);}
+upd();
+if(mode!=='guide'){solo();return;}
+var eq1=P.l+'×'+P.len+'＝'+P.s+'×X',eq2=A.E+'×'+P.a+'＝F×'+P.b;
+var steps=[
+{kind:'info',q:'2本の棒が水平につりあっています。棒・ひも・はかりの重さは考えません。<br>求めるもの：①X　②Eにかかる力　③Fの重さ　④「い」の目盛り',enter:function(){st={};}},
+{kind:'ch',tap:'bar',q:'まず、どちらの棒から考える？ 図の棒を押してもいいよ。',opts:['下の棒','上の棒'],ans:0,hint:'上の棒は E も F もまだ分からないね。分かっている数が多いのはどっち？',ok:'下の棒には、分かっている力が3つあるね。',memo:'下の棒から',win:function(){st.sel=1;}},
+{kind:'info',q:'下の棒だけを取り出して、おもりやはかりを「力の矢印」に置きかえよう。',act:{l:'棒を分けて見る',run:function(cb){st.split=1;st.fL=1;upd();setTimeout(cb,900);}},after:'下向き：'+P.l+'g と '+P.r+'g。上向き：ばねばかり '+P.s+'g と ひもE。'},
+{kind:'ch',tap:'pv',q:'下の棒の支点（回す中心）を、どこに取ると考えやすい？ 図の丸を押してね。',opts:['左端','ばねばかりの所','右端'],ans:2,enter:function(){st.pick=1;},hint:'まだ分からない E がかかっている所を中心にすると、E は棒を回さないよ。',ok:'右端には E と '+P.r+'g がかかるけど、支点の上の力は回す力が 0。式から消せるね。',memo:'支点：右端',win:function(){st.pick=0;st.pv=1;}},
+{kind:'ch',q:P.l+'gのおもりは、棒を右端のまわりにどちら向きに回す？',act:{l:'回す向きを見る',run:function(cb){st.rot=1;upd();setTimeout(cb,600);}},opts:['左回り','右回り'],ans:0,hint:'左端が下がると、棒はどちらへ回る？ 曲がった矢印を見てね。',ok:'ばねばかり '+P.s+'g は反対の右回り。この2つがつりあうよ。',memo:P.l+'g→左回り　'+P.s+'g→右回り'},
+{kind:'in',q:P.l+'gの腕の長さ（支点からの長さ）は？',unit:'cm',ans:P.len,hint:'左端から右端まで、棒全体の長さだよ。',memo:P.l+'gの腕 '+P.len+'cm'},
+{kind:'ch',q:'120gで引くばねばかり。右端からその位置までの長さはどれ？',opts:['150cm','X cm','150−X cm'],ans:1,hint:'右端から、はかりの真下までを指でたどろう。',memo:'120gの腕 X cm'},
+{kind:'ch',q:'つりあいの式はどれ？（左回り＝右回り）',opts:[P.r+'×X＝'+P.s+'×'+P.len,eq1,P.l+'×X＝'+P.s+'×'+P.len],ans:1,hint:'左回りは '+P.l+'g×'+P.len+'cm、右回りは '+P.s+'g×X cm だよ。',memo:eq1},
+{kind:'in',q:''+eq1+' から、X は何cm？',unit:'cm',ans:A.X,hint:'まず '+P.l+'×'+P.len+' を計算しよう。それを '+P.s+' でわると？',memo:'X＝'+A.X+'cm',win:function(){sol.X=1;}},
+{kind:'slide',q:'下の棒を右端で支えるよ。ばねばかりを動かして、今求めた位置でつり合わせよう。',enter:function(){st.rot=0;}},
+{kind:'in',q:'今度は上向きと下向き。下の棒にかかる、下向きの力の合計は？',enter:function(){st.rot=0;},unit:'g',ans:P.l+P.r,hint:P.l+'g と '+P.r+'g をたそう。',memo:'下向き '+(P.l+P.r)+'g'},
+{kind:'in',q:'上向きは ばねばかり'+P.s+'g と E。上向き＝下向きだから、E にかかる力は？',unit:'g',ans:A.E,hint:(P.l+P.r)+' − '+P.s+' を計算しよう。',memo:'E＝'+A.E+'g',win:function(){sol.E=1;}},
+{kind:'ch',q:'ひもEは、上の棒の左端をどちら向きに引いている？',act:{l:'ひもをたどる',run:function(cb){st.split=0;st.fL=0;st.pv=0;st.sel=0;upd();trace(function(){st.split=1;st.fL=1;st.fU=1;upd();setTimeout(cb,800);});}},opts:['上向き','下向き'],ans:1,hint:'ひもは下の棒を上へ引き上げているね。ひもの上の端は、そのぶん上の棒をどう引く？',ok:'同じ1本のひもだから、上の棒も '+A.E+'g で下へ引かれるよ。',memo:'上の棒の左端：下へ'+A.E+'g'},
+{kind:'ch',q:'上の棒を「い」の位置で支えるよ。「い」から左のひもE、右のおもりFまでの距離は？',enter:function(){st.upv=1;},opts:['左60cm・右90cm','左90cm・右60cm','左60cm・右150cm'],ans:0,hint:'上の棒の緑の点が支点だよ。そこからそれぞれの端までを見てね。',memo:'Eの腕60cm、Fの腕90cm'},
+{kind:'ch',q:'上の棒は「い」が支点。つりあいの式はどれ？',enter:function(){st.upv=1;},opts:[A.E+'×'+P.b+'＝F×'+P.a,A.E+'×'+P.a+'＝F×'+P.a,eq2],ans:2,hint:'左回りは E '+A.E+'g×'+P.a+'cm、右回りは F×'+P.b+'cm。',memo:eq2},
+{kind:'in',q:''+eq2+' から、F の重さは？',unit:'g',ans:A.F,hint:A.E+'×'+P.a+'＝'+(A.E*P.a)+'。それを '+P.b+' でわると？',memo:'F＝'+A.F+'g',win:function(){sol.F=1;}},
+{kind:'in',q:'上の棒を支える「い」の目盛りは何g？',unit:'g',ans:A.I,hint:'上の棒を下に引いているのは E と F。たそう。',memo:'い＝'+A.I+'g',win:function(){sol.I=1;}},
+{kind:'info',q:'4つとも求められたね。ひもでつながった棒は、1本ずつ分けて考えると解けるよ。',enter:function(){st={};}}
+];
+var si=0,c=0,t=0,okNow=false,tried=false,actDone=false,pickFn=null,fb,nx,memo=[];
+function tapF(kind,i){var s=steps[si];if(s.tap===kind&&actDone&&pickFn)pickFn(i);}
+k('pkL').onclick=function(){tapF('bar',0);};k('pkU').onclick=function(){tapF('bar',1);};
+[0,1,2].forEach(function(i){k('pv'+i).onclick=function(){tapF('pv',i);};});
+k('pkL').style.cursor=k('pkU').style.cursor='pointer';
+function drawMemo(){memoBox.innerHTML='';memo.forEach(function(m){memoBox.appendChild(el('span',null,m));});}
+function judge(g,s){if(okNow)return;if(!tried){tried=true;t++;if(g)c++;}
+if(g){okNow=true;if(s.memo)memo.push(s.memo);if(s.win)s.win();upd();drawMemo();fb.className='fb ok';fb.textContent='🐾 そのとおり。'+(s.ok||'');nx.disabled=false;}
+else{fb.className='fb ng';fb.textContent='もう一歩。'+s.hint;}}
+function go(){
+var s=steps[si];tried=false;pickFn=null;actDone=!s.act;okNow=(s.kind==='info'&&!s.act);
+if(si===steps.length-1&&opts.onDone)opts.onDone({correct:c,total:t});if(s.enter)s.enter();upd();pan.innerHTML='';
+fig.hidden=s.kind==='slide';w.querySelector('.t21cap').hidden=fig.hidden;
+var lab=root.closest('dialog');if(lab)lab.scrollTop=0;
+pan.appendChild(el('div','prog','<i style="width:'+Math.round(si*100/(steps.length-1))+'%"></i>'));
+pan.appendChild(el('div','q',s.q));var area=el('div','area');pan.appendChild(area);fb=el('div','fb');
+nx=btn(si===steps.length-1?'おわる':'次へ','t21go',function(){if(!okNow)return;if(si===steps.length-1){fin(c,t);return;}si++;go();});
+if(s.act){var ab=btn(s.act.l,'act',function(){ab.disabled=true;s.act.run(function(){actDone=true;
+ab.hidden=true;if(s.after){fb.className='fb';fb.textContent=s.after;}if(s.kind==='info'){okNow=true;nx.disabled=false;}else build();});});area.appendChild(ab);}else build();
+pan.appendChild(fb);nx.disabled=!okNow;pan.appendChild(nx);drawMemo();
+function build(){
+if(s.kind==='slide'){slideScale(area);return;}
+if(s.kind==='ch'){var box=el('div','chs');var bs=s.opts.map(function(o,i){var b=btn(o,'ch',function(){pickFn(i);});box.appendChild(b);return b;});area.appendChild(box);
+pickFn=function(i){if(okNow)return;var g=i===s.ans;bs[i].classList.add(g?'sel':'x');if(!g)bs[i].disabled=true;judge(g,s);if(g)bs.forEach(function(b){b.disabled=true;});};}
+else if(s.kind==='in'){var r=el('div','inr'),inp=el('input');inp.inputMode='numeric';inp.setAttribute('aria-label','答え（'+s.unit+'）');
+var cb=btn('たしかめる','act',function(){var v=num(inp.value);if(isNaN(v)){fb.className='fb';fb.textContent='数を入れてね。';return;}
+var g=v===s.ans;judge(g,s);if(!g){inp.focus();inp.select();}if(g){inp.disabled=true;cb.disabled=true;}});
+inp.onkeydown=function(e){if(e.key==='Enter')cb.click();};r.appendChild(inp);r.appendChild(el('span','u',s.unit));r.appendChild(cb);area.appendChild(r);}
+}
+}
+go();
+function slideScale(container){
+ const calc=document.createElement('div');calc.className='twSlide';
+ calc.innerHTML='<svg viewBox="0 0 320 166" role="img" aria-label="支える位置と回り方"><path stroke="#84755a" d="M28 10H284"/><path fill="#8bc7b1" d="M282 85l-11 16h22Z"/><g class="tBeam"><path stroke="#634832" stroke-width="6" stroke-linecap="round" d="M42 85H282"/><path stroke="#d76239" stroke-width="3" d="M42 85v37"/><path fill="#d76239" d="M42 128l-6-10h12Z"/><text x="42" y="145" text-anchor="middle">40g</text></g><circle cx="282" cy="85" r="4" fill="#194e43"/><g class="tSpring"><path stroke="#267260" stroke-width="2" d="M0 10v27"/><rect x="-8" y="15" width="16" height="23" rx="4" stroke="#3a775d" fill="#c5f0db"/><path stroke="#3a775d" d="M-5 21h10M-5 26h10M-5 31h10"/><path class="tForce" stroke="#267260" stroke-width="2.8"/><path fill="#267260" d="M0 40l-6 10h12Z"/><text x="-11" y="31" text-anchor="end">120g</text></g><path class="tRule" fill="none" stroke="#867862" stroke-dasharray="4 2"/><text x="282" y="119" text-anchor="middle">右端</text><text class="tX" x="208" y="144" text-anchor="middle"/></svg><div><button type="button" aria-label="左へ">←</button><input type="range" aria-label="ばねばかりの位置" min="0" max="90" step="5" value="25"><button type="button" aria-label="右へ">→</button></div><output aria-live="polite"></output>';
+ container.appendChild(calc);const find=s=>calc.querySelector(s),slider=find('input'),bs=calc.querySelectorAll('button');
+ function slide(){
+  const X=110-Number(slider.value),a=(X-A.X)*.075,rad=a*Math.PI/180;
+  const x=282-X*1.6*Math.cos(rad),y=85-X*1.6*Math.sin(rad);
+  find('.tBeam').setAttribute('transform','rotate('+a+' 282 85)');
+  find('.tSpring').setAttribute('transform','translate('+x+' 0)');
+  find('.tForce').setAttribute('d','M0 '+y+'V48');
+  find('.tRule').setAttribute('d','M'+x+' '+y+'V130H282V123');
+  find('.tX').textContent='右端まで '+X+'cm';
+  find('output').textContent=X>A.X?'左が上がるよ。右端に近づけてみよう。':X<A.X?'左が下がるよ。右端から離してみよう。':'水平になった！　40×150＝120×50';
+  nx.disabled=!(okNow=X===A.X);bs[0].disabled=+slider.value===0;bs[1].disabled=+slider.value===90;
+ }
+ slider.oninput=slide;bs.forEach((b,i)=>b.onclick=()=>{slider.value=+slider.value+(i?5:-5);slide()});slide();
+}
+function solo(){
+pan.appendChild(el('div','q','2本の棒は水平につりあっています。棒・ひも・はかりの重さは考えません。①〜④を求めよう。'));
+var items=[['X','① X','cm'],['E','② Eにかかる力','g'],['F','③ Fの重さ','g'],['I','④「い」の目盛り','g']],ins={},mks={},first=null;
+items.forEach(function(it){var r=el('label','t21row');r.appendChild(el('span','lb',it[1]));var i=el('input');i.inputMode='numeric';i.oninput=chk;
+i.onkeydown=function(e){if(e.key==='Enter'&&!cb.disabled)check();};ins[it[0]]=i;r.appendChild(i);r.appendChild(el('span','u',it[2]));
+mks[it[0]]=el('span','mk');r.appendChild(mks[it[0]]);pan.appendChild(r);});
+var cb=btn('答え合わせ','t21go',check);cb.disabled=true;pan.appendChild(cb);var f2=el('div','fb');pan.appendChild(f2);var tail=el('div','tail');pan.appendChild(tail);
+function chk(){cb.disabled=items.some(function(it){return isNaN(num(ins[it[0]].value));});}
+function check(){var n=0;items.forEach(function(it){var g=num(ins[it[0]].value)===A[it[0]];mks[it[0]].textContent=g?'○':'×';mks[it[0]].className='mk '+(g?'ok':'ng');if(g){n++;sol[it[0]]=1;ins[it[0]].disabled=true;}});upd();
+if(n===4)cb.disabled=true;if(first===null){first=n;if(opts.onDone)opts.onDone({correct:first,total:4});cb.textContent='直してもう一度';tail.innerHTML='';
+if(n<4){var rv=btn('答えを見る','ch',function(){rv.disabled=true;items.forEach(function(it){if(mks[it[0]].textContent!=='○'){mks[it[0]].textContent='× '+A[it[0]]+it[2];}sol[it[0]]=1;});upd();});tail.appendChild(rv);}
+tail.appendChild(btn('おわる','t21go',function(){fin(first,4);}));}
+if(n===4){cb.hidden=true;var ansBtn=tail.querySelector('.ch');if(ansBtn)ansBtn.hidden=true;}f2.textContent='最初の答え：4問中'+first+'問正解'+(n!==first?'（直した答え：'+n+'問正解）':'');}
+}
+}
+
+(()=>{
+  'use strict';
+  const key='tangocho-twin21-v1',titles={guide:'いっしょに',solo:'ひとりで',new:'別の問題'};
+  const day=()=>{const t=new Date();return [t.getFullYear(),('0'+(t.getMonth()+1)).slice(-2),('0'+t.getDate()).slice(-2)].join('-')};
+  let dialog,root,first,fallback;
+  function read(){try{let rows=fallback||JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(rows)?rows.filter(r=>r&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&Object.hasOwn(titles,r.m)&&Number.isInteger(r.n)&&Number.isInteger(r.t)&&r.t>0&&r.n>=0&&r.n<=r.t):[]}catch{return[]}}
+  const describe=r=>titles[r.m]+'　初めの答え '+r.n+'/'+r.t+(r.m==='guide'?'段（練習）':'問');
+  const status=d=>{let a=read().filter(x=>x.d===d);return Object.keys(titles).map(m=>a.find(r=>r.m===m)).filter(Boolean).map(describe).join(' ／ ')||'今日はまだ記録なし'};
+  const report=()=>[...new Set(read().map(r=>r.d))].sort().reverse().map(d=>d+'　'+status(d));
+  function close(){if(!dialog)return;dialog.close();dialog.remove();dialog=null;first?.focus?.({preventScroll:true})}
+  function show(){
+    const rows=read();
+    root.innerHTML='<section class="twStart"><button type="button" class="twClose">とじる</button><small>理科　・　力のつり合い</small><h2>２本のてこ</h2><p>上と下の棒をつなぐ、１本のひも。<br>どこを、どちらに引いているかな？</p>'+
+    Object.keys(titles).map((m,i)=>{let r=rows.filter(x=>x.m===m).at(-1);return '<button type="button" data-twin="'+m+'"><strong>'+titles[m]+'　›</strong><span>'+['図を動かして、ひとつずつ','同じ図で４問。ヒントはお休み','長さと重さを変えて、ひとりで４問'][i]+'</span>'+(r?'<small>前回 '+r.d.slice(5).replace('-','/')+'　初めに正解 '+r.n+'/'+r.t+(i?'問':'段')+'</small>':'')+'</button>'}).join('')+'<p class="twNote">'+(fallback?'この画面を閉じると記録が消えることがあります。':'練習と、ひとりで解いた記録は分けて残るよ。')+'</p></section>';
+    root.querySelector('.twClose').onclick=close;
+    for(let a of root.querySelectorAll('[data-twin]'))a.onclick=()=>start(a.dataset.twin);
+    dialog.scrollTop=0;
+  }
+  function start(mode){
+    let logged=false;root.replaceChildren();
+    const surface=document.createElement('div');root.append(surface);
+    mountTwin(surface,{mode,onExit:show,onDone:({correct:n,total:t})=>{
+      if(logged||!surface.isConnected)return;
+      logged=true;const a=[...read(),{m:mode,n,t,d:day()}].slice(-300);
+      try{localStorage.setItem(key,JSON.stringify(a));fallback=null}catch{fallback=a}
+    }});
+    dialog.scrollTop=0;
+  }
+  function open(){
+    if(dialog?.open)return;
+    first=document.activeElement;
+    dialog=document.createElement('dialog');dialog.id='tw21Lab';dialog.setAttribute('aria-label','２本のてこ');root=document.createElement('div');dialog.append(root);
+    document.body.append(dialog);
+    dialog.onkeydown=e=>e.stopPropagation();dialog.oncancel=e=>{e.preventDefault();close()};
+    dialog.showModal();show();
+  }
+  window.TwinLab21={status,report,open};
+  (window.NekoPlay=window.NekoPlay||[]).push({id:'twin21',title:'２本のてこ',sub:'ひもをたどって、力の向きを見よう',icon:'⚖️',open});
+})();
+})();
 </script>
 </body>
 </html>
