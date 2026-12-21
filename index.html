@@ -1620,6 +1620,29 @@ div.nkg-row{padding:0 10px 0 9px;gap:6px}
 .pgLeg2 .paw{width:16px;height:16px;fill:var(--pink);flex:none}
 /* 送る */
 .pgSend{min-height:58px;border-radius:18px;background:#ffd54a;color:#18213a;font-weight:900;font-size:19px;box-shadow:0 4px 0 var(--deep);width:100%}
+#pgFull.plan21{width:min(96vw,485px);max-width:96vw;max-height:95vh;max-height:95dvh;padding:0 13px 14px;color:#19374a;background:#fffef8;line-height:1.42;text-align:left}
+#pgFull.plan21 .pgFullHead{background:#fffef8;padding:4px 0}
+#pgFull.plan21::backdrop{background:#113448}
+#pgFull.plan21 h2{font-size:19px;color:#123a50}
+#pgFull .plan21shot h3{font-size:14px;line-height:1.4;background:#105c57;color:white;border-radius:10px;padding:7px 11px;margin:8px 0 2px}
+#pgFull .plan21shot div{padding:8px 0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:9px;row-gap:2px;border-bottom:1px solid #d7e4df;overflow-wrap:anywhere}
+#pgFull .plan21shot b{border-radius:6px;padding:3px 6px;color:#105c57;background:#dff4e8;font-size:14px;grid-row:1 / span 2}
+#pgFull .plan21shot strong{font-size:14px;line-height:1.45}
+#pgFull .plan21shot small{font-size:13px;font-weight:600;color:#614324;grid-column:2}
+#pgFull .plan21shot .plan21more{padding:7px 9px;background:#f9efd5;font-size:13px;font-weight:700;border-radius:9px}
+#pgFull .plan21shot .plan21foot{font-size:12px;color:#415764;font-weight:600;line-height:1.45}
+#pgFull.plan21 .pfActions button{flex:1 1 70px;padding:5px 3px}
+#pgFull.plan21 details p{overflow-wrap:anywhere;line-height:1.55}
+#pgFull.plan21 #pfMsg{color:#415764}
+#psStudy .plan21open, #asa .plan21open{background:#105c57;color:white;margin:9px 0 2px;padding:9px;font-size:15px;font-weight:800;min-height:44px;text-align:center;border-radius:12px;width:100%;cursor:pointer}
+#pCards #mToday.plan21priority{background:#d6f4e9;color:#123b43;border-left:6px solid #3fbf9c;margin:2px 0 12px}
+#pCards #mToday.plan21priority small{color:#205453}
+@media(max-width:360px),(max-height:680px){
+ #pgFull .plan21shot div{padding:5px 0;column-gap:5px}
+ #pgFull .plan21shot strong,#pgFull .plan21shot b{font-size:13px}
+ #pgFull .plan21shot small{font-size:12px}
+}
+
 #pgFull{position:fixed;inset:0;margin:auto;width:min(94vw,530px);max-width:94vw;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 15px 18px;border:0;border-radius:20px;background:var(--paper);color:var(--ink);z-index:500;box-shadow:0 12px 45px #091f4b51;font-size:14px;text-align:left;line-height:1.55;overflow-wrap:anywhere}
 #pgFull::backdrop{background:#071933a6}
 #pgFull .pgFullHead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-bottom:1px solid var(--rule);padding:7px 0;z-index:1}
@@ -11340,7 +11363,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     }
     window.NekoRS19={report:()=>report(false),status};
     window.NekoJp19={report:()=>report(true),status:statusJP};
-    return {prepare,held,mark,menu,deck,choose,active:()=>!!dialog||!gate.hidden};
+    return {prepare,held,mark,menu,deck,choose,read,valid,active:()=>!!dialog||!gate.hidden};
   })();
 
 
@@ -11528,6 +11551,17 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     h += '<p class="note">カードの記録は、この端末の中にだけ残ります。</p>';
     h += '<p class="note"><button class="link" data-news>あたらしくなったこと</button></p>';
     $('pCards').innerHTML = h;
+    try {
+      const daily=$('mToday');
+      if(daily && !dailyNow().cards){
+        const a=practice21.index().byId;
+        if(decks.some(d=>d.cards.some(c=>a.get(c.id)?.priority&&!sqMixOut(c)))){
+          daily.querySelector('small').textContent='前に練習したカードも入れたよ。まずは自分で考えてみよう。';
+          daily.classList.add('plan21priority');
+          $('pCards').prepend(daily);
+        }
+      }
+    } catch(_){}
   };
   let lastDeck = null, lastPart = null;
   // part（sq-v2b・まざった束）：'sq'＝段のあるカードだけ（1問ずつの形）・'pick'＝段のないカードだけ（4択）。書かないで呼ぶ（もう1セット・もう1問）ときは、同じ束なら前の part のまま
@@ -11786,6 +11820,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const c = curCard();
     try { if (window.NekoBag) window.NekoBag.ans({ ok, fix: !!ok && sess.missed.includes(c.id), where: 'card', s: sess }); } catch (e) {}   // 推しねこバッグ：ふつうの正解か、見直して直せたか
     if (sess.kind === 'deck') {
+      practice21.mark(c,ok);
       const prev = rec[c.id];
       if (ok) { if (!sess.missed.includes(c.id)) rec[c.id] = sqKeep({ r: 'ok', s: prev && prev.r === 'ok' ? prev.s + 1 : 1, t: Date.now() }, prev); }
       else rec[c.id] = sqKeep({ r: 'miss', s: 0, t: Date.now() }, prev);
@@ -12713,7 +12748,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
   // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
-  window.__nekoProg = () => ({ D, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats, trSum, trLines, kwSum, studySteps:sqMLine, studyExtras:()=>studyExtras(), kwOn: !!kw });
+  window.__nekoProg = () => ({ D, practice21, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats, trSum, trLines, kwSum, studySteps:sqMLine, studyExtras:()=>studyExtras(), kwOn: !!kw });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -12838,14 +12873,111 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       per[x.d] = (per[x.d] || 0) + 1; out.push(x); k--;
     }
   };
+// 端末内の復習。理社・読解の初答は既存の記録を使う。他のカードはその日の最初の判定だけを保存。
+  const practice21 = (() => {
+    const key='tangocho-first21-v1';
+    let volatile=null;
+    const days=()=>{
+      const now=new Date();
+      return Array.from({length:7},(_,i)=>asaDay(asaShift(now,i-6)));
+    };
+    const valid=id=>typeof id==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,54}$/.test(id);
+    const recent=dates=>{
+      const s=volatile||readLS(key), a={};
+      for(const d of dates)if(s[d]&&typeof s[d]==='object'&&!Array.isArray(s[d]))a[d]=s[d];
+      return a;
+    };
+    // o / x = 初答, p / b = 本人判定, m = 段階練習。選んだ語や入力した値は保存しない。
+    function mark(c,ok) {
+      try {
+        if(!valid(c.id)||rs19.valid(c.id)||sess?.kind!=='deck')return;
+        const dates=days(),day=dates.at(-1),s=recent(dates),r=s[day]||(s[day]={});
+        if(Object.hasOwn(r,c.id))return;
+        const step=sess.nst?.m;
+        r[c.id]=hktHeld(c)?'h':nstHas(c)?ok?'mo':'m'+(SQ_KNAME[step]?step:'x'):
+          c.choices?.length?(ok?'o':'x'):(ok?'p':'b');
+        volatile=writeLS(key,s)?null:s;
+      } catch (_) { /* 練習と採点は元のまま続ける */ }
+    }
+    const labels={o:'初答○',x:'初答×',g:'手がかり○',w:'手がかり×',p:'自己○',b:'自己△',h:'補助あり',mo:'段階練習○',mx:'段階練習△',
+      my:'読み取り△',mz:'図△',ms:'立式△',mk:'計算△',u:'最終○',v:'最終△',a:'手がかりのみ'};
+    const pending=k=>!['o','p','mo','u','a'].includes(k);
+    const index=()=>{
+      const dates=days(), today=dates.at(-1),first=recent(dates),old=rs19.read(),map=new Map();
+      const put=(id,d,k)=>{
+        if(!valid(id))return;
+        if(!map.has(id))map.set(id,[]);
+        map.get(id).push({d,k});
+      };
+      for(const day of dates){
+        for(const [id,k] of Object.entries(first[day]||{}))
+          if(typeof k==='string'&&Object.hasOwn(labels,k)&&!rs19.valid(id))put(id,day,k);
+        for(const [id,r] of Object.entries(old[day]||{})){
+          if(!rs19.valid(id)||!r)continue;
+          if(typeof r.ok==='boolean')put(id,day,r.guided?(r.ok?'g':'w'):(r.ok?'o':'x'));
+          else if(r.h===true)put(id,day,'a');
+        }
+      }
+      // 最終判定しかない版では初答や回数を補わない。
+      for(const [id,r] of Object.entries(rec)){
+        if(!r||!Number.isFinite(r.t)||!['ok','miss'].includes(r.r))continue;
+        const d=asaDay(new Date(r.t)),a=map.get(id);
+        if(!dates.includes(d)||a?.some(x=>x.d===d))continue;
+        put(id,d,r.r==='ok'?'u':'v');
+        if(a)a.sort((i,j)=>i.d.localeCompare(j.d));
+      }
+      const byId=new Map();
+      for(const [id,history] of map){
+        const trials=history.filter(x=>x.k!=='a'),last=trials.at(-1);
+        const needs=!!last&&pending(last.k), todaySeen=history.at(-1).d===today;
+        const back=trials.findLastIndex(x=>!pending(x.k));
+        const count=trials.slice(back+1).length;
+        const later=trials.some((x,i)=>x.k==='o'&&trials.slice(0,i).some(y=>pending(y.k)&&!['v','b'].includes(y.k)));
+        byId.set(id,{id,history,last,needs,todaySeen,count,later,priority:needs&&!todaySeen});
+      }
+      return {dates,byId,unsaved:!!volatile};
+    };
+    function picks(pool){
+      try{
+        const {byId}=index();
+        const poolReady=pool.filter(x=>!byId.get(x.c.id)?.todaySeen);
+        const order=poolReady.filter(x=>byId.get(x.c.id)?.priority);
+        order.sort((x,y)=>{
+          const a=byId.get(x.c.id), b=byId.get(y.c.id);
+          return (b.count>1)-(a.count>1) || (a.last.k==='v')-(b.last.k==='v') ||
+            a.last.d.localeCompare(b.last.d)||b.w-x.w||a.id.localeCompare(b.id);
+        });
+        const chosen=[],seen=new Set();
+        for(const max of [1,2,3]){
+          for(const x of order){
+            if(chosen.length===4)break;
+            if(seen.has(x.c.id)||chosen.filter(y=>y.d===x.d).length>=max)continue;
+            chosen.push(x);seen.add(x.c.id);
+          }
+        }
+        // 今日もう見たカードは同じセット内の従来の解き直しに任せる。
+        const other=poolReady.filter(x=>!byId.get(x.c.id)?.priority);
+        return {chosen,other};
+      }catch(_){return {chosen:[],other:pool}}
+    }
+    function select(p){
+      const {chosen,other}=picks(p.all),out=[...chosen],per={};
+      for(const x of chosen)per[x.d]=(per[x.d]||0)+1;
+      const fresh=other.filter(x=>!x.r),due=other.filter(x=>isDue(x.r,Date.now())&&x.r?.r==='ok');
+      wTake(other.filter(x=>x.r?.r==='miss'),4-chosen.length,out,per,3);
+      wTake(due,3,out,per,3);
+      wTake(fresh,TODAY_N-out.length,out,per,3);
+      if(out.length<TODAY_N)wTake(other,TODAY_N-out.length,out,per,5);
+      if(out.length<TODAY_N)wTake(other,TODAY_N-out.length,out,{},99);
+      if(out.length<TODAY_N)wTake(p.all,TODAY_N-out.length,out,{},99);
+      return out;
+    }
+    return {mark,index,select,labels};
+  })();
+
   const TODAY_N = 10;
   const startToday = () => {
-    const p = todayPool(), out = [], per = {};
-    wTake(p.miss, 4, out, per, 3);
-    wTake(p.due, 3, out, per, 3);
-    wTake(p.fresh, TODAY_N - out.length, out, per, 3);
-    if (out.length < TODAY_N) wTake(p.miss.concat(p.due), TODAY_N - out.length, out, per, 5);
-    if (out.length < TODAY_N) wTake(p.all, TODAY_N - out.length, out, {}, 99);
+    const out = practice21.select(todayPool());
     if (!out.length) { leavePlay(); return; }
     if (!ui.mute) ac();
     lastDeck = '*today';
@@ -12904,7 +13036,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     h += tkMenuH() + kkMenuH();   // 取り返す3問と過去問（tk）
     h += '<button class="menu' + (dy.calc ? ' did' : '') + '" id="mCalc"><span><b>計算と逆算　' + CALC_N + '問</b><small>入試で毎回出る形。長い式も2問。紙に書いてから答えを入れる</small></span><span class="ck">' + (dy.calc ? '○' + dy.calc + '回' : '') + (calcSt.run > 1 ? '<small>全問正解<br>' + calcSt.run + '回つづき</small>' : '') + '</span></button>';
     const parts = (p.miss.length ? ['苦手' + p.miss.length + '枚'] : []).concat(p.due.length ? ['そろそろ復習' + p.due.length + '枚'] : []);
-    const sub = parts.length ? parts.join('と、') + 'から先に出るよ' : '入試によく出る単元から多めに出るよ';
+    const sub = parts.length ? 'おさらいと新しいカードをまぜて出すよ' : '入試によく出る単元から多めに出るよ';
     h += '<button class="menu' + (dy.cards ? ' did' : '') + '" id="mToday"><span><b>きょうのカード　' + TODAY_N + '枚</b><small>' + sub + '</small></span><span class="ck">' + (dy.cards ? '○' + dy.cards + 'セット' : '') + '</span></button>';
     h += kwMenuH();   // 社会の語句を書く（KW）
     h += '<button class="menu' + (dy.sent ? ' did' : '') + '" id="mSend"><span><b>おうちの人に送る</b><small>' + (!dy.sent && (kkToday() || dy.sai || tkToday().done.length) ? 'さいごにこれ。' : '') + 'きょうやったことを、メッセージで送る</small></span><span class="ck">' + (dy.sent ? '○送った' : '') + '</span></button>';
@@ -14566,6 +14698,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       '<p>理科　２本のてこ　'+esc(window.TwinLab21?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
     '<p>電光パネル（自由練習）　'+esc(window.PanelBook19?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
       '<p>社会の５分　'+esc(window.NekoSocial?.status(asaDay(now))||'今日はまだ記録なし')+'</p><p class="amNext">紙で解き直す場合は、まず１ページだけ。答えは５ページからです。</p>'+asaFiles(['socialpdf'])+
+      '<button type="button" class="plan21open" id="amPlan21">対策メモ　７日間</button>'+
       '<button type="button" id="amAllOpen" class="amAlt">全期間をまとめて書き出す</button>'+asaBtn('week','この端末の７日分の記録','amAlt')+'</div>'+asaAhead(now,list,s)+'</details>';
   };
   const asaWaiting=(list,s)=>{
@@ -16911,7 +17044,8 @@ const createDataURL = function(width, height, getPixel) {
       (q.items.length?'<div class="payStudyNow"><b>'+done+' / '+q.items.length+' 件に記録</b><span>'+esc(first)+'</span></div><ul>'+q.items.map(row).join('')+'</ul>':'<p>今日の課題一覧はありません。端末に残った記録です。</p>')+
       (totals?'<p>'+esc(totals)+'</p>':'')+
       '<p class="'+(q.wait||q.n||wait.length?'psAlert':'')+'">'+esc(info)+(wait.length?'<br>印刷待ち　'+esc(wait.join('、')):'')+'</p>'+
-      (qr?'<div class="payStudyCode">'+qr+'<span><b>自分のスマホでも見る</b>おうちの人のカメラで読み取ると、進みぐあいと必要な紙を開けます。金額や買うものは入りません。</span></div>':'')+'</section>';
+      (!receipt&&D&&aesKey?'<button type="button" class="plan21open" id="psPlan21">対策メモ　７日間を見る</button>':'')+
+      (qr?'<div class="payStudyCode">'+qr+'<span><b>この時点の概要と印刷</b>初めて開く端末ではアプリの４けたが必要です。詳しい対策メモは、いつも勉強する端末で見られます。</span></div>':'')+'</section>';
   };
   const payStudyMessage=x=>{
     if(x.voidAt)return '';
@@ -17276,6 +17410,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 103, d: '12/19', t: '理科・社会　考えるカード', s: '「カード」の上に16テーマ、各12枚。気になるものを１つ選んでね。実験や資料で迷ったら「手がかり」を押そう。答えを見る前に、一つだけ一緒に考えよう。' },
     { id: 104, d: '12/19', t: '国語　読解カード', s: '「カード」に国語の読解が入ったよ。テーマは12こ。１回６枚。まずは本文を指でタップして、答えの二字を見つけてみよう。迷ったら「手がかり」も使えるよ。' },
     { id: 105, d: '12/21', t: '社会のカードと、２本のてこ', s: '「カード」の「社会　もう一度」に４つのテーマが入ったよ。「あそぶ」の「２本のてこ」では、ひもが棒をどちらに引くか、図を動かしてみよう。' },
+    { id: 106, d: '12/21', t: '前に練習したカードにもう一度', s: '「きょうのカード」の10枚に、前の日までに手がかりを使ったカードも入るよ。おうちの人は「どこまでやった？」の「対策メモ」で７日分を見られます。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -23063,9 +23198,95 @@ const weekReport = s => {
   add('あそぶ｜これまでにクリアした段階', games.join('、') || '記録なし', 'アプリがクリアを数えられるゲームのみ。');
   const title = 'ねこの単語帳　' + from + ' 〜 ' + to + '（この端末）';
   const text = [title, ...sections.map(g => '■ ' + g.title + '\n' + g.lines.join('\n'))].join('\n\n');
-  return {from, to, sections, text};
+  return {from, to, sections, text, paperCounts:{ex:sum('ex'),red:sum('red'),solo:sum('solo')}};
 };
 // One report from this browser's retained study data. No storage dump, account, card text or wallet details.
+const studyMemo21=s=>{
+  const {dates,byId,unsaved}=s.practice21.index(),labels=s.practice21.labels;
+  const rows=[],used=new Set(),subjects=['算数','国語','理科','社会'];
+  const short=d=>d.slice(5).replace('-','/');
+  for(const deck of s.visDecks())for(const c of deck.cards){
+    const v=byId.get(c.id);
+    if(!v||used.has(c.id))continue;
+    used.add(c.id);
+    const subj=weekSubject(deck,c);
+    const exact=/^(?:jp19-[1-8a-d]|rs19-[rs][1-9]|rs21-s[1-4])$/.test(deck.id);
+    const topic=exact ? deck.title : (weekTopics.find(x=>String(deck.title).includes(x))||weekTopics.find(x=>String(deck.group).includes(x))||'カード');
+    const oldStage=v.last?.k==='v'&&s.rec[c.id]?.r==='miss' ? ({y:'読み取り',z:'図',s:'立式',k:'計算'})[s.rec[c.id].m] : '';
+    rows.push({...v,subj,topic,oldStage});
+  }
+  rows.sort((a,b)=>b.needs-a.needs||b.count-a.count||(a.last?.k==='v')-(b.last?.k==='v')||
+    b.history.at(-1).d.localeCompare(a.history.at(-1).d)||a.id.localeCompare(b.id));
+  const trace=t=>t.history.map(z=>short(z.d)+' '+labels[z.k]).join(' → ')+(t.oldStage?'（'+t.oldStage+'）':'');
+  const describe=t=>t.id+'　'+t.topic+'　'+trace(t);
+  const to=dates.at(-1),range=short(dates[0])+' 〜 '+short(to);
+  const summary=[],sections=[],add=(title,...lines)=>sections.push({title,lines});
+  for(const sub of subjects){
+    const a=rows.filter(x=>x.subj===sub),n=a.filter(x=>x.last).length,needs=a.filter(x=>x.needs);
+    const latest=a.filter(x=>x.later&&x.last?.k==='o');
+    const first=needs[0]||latest[0]||a.find(x=>!x.last);
+    let lead=n?n+'枚中、再確認 '+needs.length+'枚':'判定の記録なし';
+    if(latest.length)lead+='・別日○ '+latest.length+'枚';
+    const recent=first?.last||first?.history.at(-1);
+    const detail=first ? first.id+'　'+(first.oldStage||first.topic)+'　'+labels[recent.k]+(first.count>1?'（要確認'+first.count+'日）':'') : n?'この期間に再確認の候補なし':'';
+    summary.push({sub,lead,detail});
+  }
+  const totals={j:0,h:0,n:0,ok:0},math=[0,0,0,0],step=[],social=[],twin=[];
+  for(const d of dates){
+    const key=s.dayKey(new Date(d+'T12:00:00').getTime()),l=s.logSt.d[key]||{},c=s.calcSt.days[key]||{};
+    totals.j+=weekNum(l.sqj);totals.h+=weekNum(l.sqh);totals.n+=weekNum(c.n);totals.ok+=weekNum(c.ok);
+    const m=window.NekoMathStep?.counts(d)||[];
+    m.forEach((x,i)=>math[i]+=weekNum(x));
+    const a=window.NekoMathStep?.status(d);
+    if(a&&a!=='今日はまだ記録なし')step.push(short(d)+'　'+a);
+    const b=window.NekoSocial?.status(d);
+    if(b)social.push(short(d)+'　'+b);
+    const t=window.TwinLab21?.status(d);
+    if(t&&t!=='今日はまだ記録なし')twin.push(short(d)+'　'+t);
+  }
+  const extra=[];
+  let week;
+  try{week=weekReport(s)}catch(_){}
+  const paper=week?.paperCounts;
+  if(paper&&(paper.ex||paper.red||paper.solo))extra.push('過去問 '+paper.ex+'件・解き直し '+paper.red+'問・自力で再挑戦○ '+paper.solo+'問');
+  if(totals.n)extra.push('計算　初回○ '+totals.ok+'/'+totals.n);
+  if(totals.j||totals.h)extra.push('算数　自力 '+totals.j+'・補助あり '+totals.h);
+  if(math[0]||math[1])extra.push('算数のもう一歩　練習 '+math[0]+'問'+(math[1]?'・別問の数○ '+math[2]+'/'+math[1]:''));
+  if(twin.length)extra.push('２本のてこ　'+twin.at(-1).replaceAll('初めの答え ','').replaceAll('（練習）',''));
+  const repeats=rows.filter(x=>x.count>=2);
+  const target=repeats[0]||rows.find(x=>x.needs);
+  const note=unsaved?'保存できなかった判定があります。画面を閉じる前に控えてください。':
+    target? (target.count>1?'別の日にも再確認　':'次に確かめる候補　')+target.subj+'・'+target.topic+'　'+target.id:
+    rows.length?'別の問題でもできるか確かめよう。':'カードの判定が少ない場合は、いつもの端末・アイコンか確認してください。';
+  add('カードの記録',...summary.map(x=>x.sub+'　'+x.lead),...extra,note);
+  if(step.length)add('算数のもう一歩',...step);
+  if(twin.length)add('２本のてこ　各コース・各日の初回',...twin);
+  if(social.length)add('社会の５分',...social);
+  if(week)for(const g of week.sections){
+    if(/^(この7日間の記録|国語｜紙の一問|ねこ探偵｜|教科ごとの7日間|日別の記録|あそぶ｜)/.test(g.title))add(g.title,...g.lines);
+  }
+  const others=rows.filter(x=>!subjects.includes(x.subj));
+  for(const sub of subjects.concat(others.length?['その他']:[])){
+    const a=rows.filter(x=>x.subj===sub);
+    if(!a.length)continue;
+    const issues=a.filter(x=>x.needs);
+    if(issues.length)add(sub+'　次に確かめるカード',...issues.map(describe));
+    const result=a.filter(x=>!x.needs);
+    if(result.length)add(sub+'　ほかの記録',...result.map(describe));
+  }
+  add('読み方','同じカードは１枚。直近７日間で、各日の初答か自己判定を記載。以前の記録で最終判定だけ分かるものは「最終」と表示。△は練習・要確認。手がかりを開いただけのときは判定に含めません。',
+    '再確認は、最後に判定のあった日の初答が×、補助あり、または△のもの。別日○はこの期間内に誤答や補助を経て、後日の初答で手がかりなしの○を記録したカード。最後の判定日がこの○のものを集計。',
+    '段階練習○はアプリの段階を通った記録。記述・発話の内容や、初見問題が解けるかは分かりません。問題番号はアプリ内の識別子。記録がない項目の実施状況は不明です。');
+  const title='ねこの単語帳　対策メモ　'+dates[0]+' 〜 '+to;
+  const text=[title,...sections.map(g=>'■ '+g.title+'\n'+g.lines.join('\n'))].join('\n\n');
+  const html='<section class="plan21shot"><h3>'+escP(range)+'　カードの記録</h3>'+
+    summary.map(x=>'<div><b>'+x.sub+'</b><strong>'+escP(x.lead)+'</strong>'+(x.detail?'<small>'+escP(x.detail)+'</small>':'')+'</div>').join('')+
+    (extra.length?'<p class="plan21more">'+extra.map(escP).join('<br>')+'</p>':'')+
+    '<p class="plan21foot">各日の初答を使用。旧記録の「最終」は最後の判定。<br>別日○は後日、手がかりなしで初答が正解。<br>△は要確認。記録なしのときは実施状況不明。</p>'+
+    (unsaved?'<p role="alert">'+escP(note)+'</p>':'')+'</section>';
+  return {text,to,html,sections};
+};
+
 const fullReport=s=>{
   const last=ukey(Date.now()), byDate=new Map(), warn=[], details=[], breakdown=[], use=useRead().d;
   const dayKey=value=>{
@@ -23213,22 +23434,23 @@ const fullReport=s=>{
   const title='ねこの単語帳　学習記録（全期間・この端末の保存分）\n'+from+' 〜 '+last+'　記録のある日 '+rows.length+'日';
   return {to:last,from,n:rows.length,sections,text:[title,...sections.map(x=>'■ '+x.title+'\n'+x.lines.join('\n'))].join('\n\n')};
 };
-const openFull=()=>{
+const openFull=(memo=false)=>{
   const s=snap();if(!s)return;
   const backTo=document.activeElement;
   let report;
-  try{report=fullReport(s);}catch(_){report=null;}
+  try{report=memo?studyMemo21(s):fullReport(s);}catch(_){report=null;}
   const panel=document.createElement('dialog');
+  if(memo)panel.className='plan21';
   panel.id='pgFull';panel.setAttribute('aria-labelledby','pgFullTitle');
-  panel.innerHTML='<div class="pgFullHead"><h2 id="pgFullTitle">全期間の学習記録</h2><button id="pfClose" aria-label="とじる">×</button></div>';
+  panel.innerHTML='<div class="pgFullHead"><h2 id="pgFullTitle">'+(memo?'対策メモ　７日間':'全期間の学習記録')+'</h2><button id="pfClose" aria-label="とじる">×</button></div>';
   if(!report)panel.innerHTML+='<p>記録を読み取れませんでした。いつもの端末で開き直してください。</p>';
-  else panel.innerHTML+='<p class="pfRange">'+report.from+' 〜 '+report.to+'　記録のある日 '+report.n+'日</p>'+
-    '<p>この端末に残っている分を、１つのテキストファイルにまとめます。氏名・学校名・書いた答え・おさいふの情報は含みません。</p>'+
-    '<div class="pfActions">'+(typeof navigator.share==='function'?'<button id="pfShare">まとめて共有</button>':'')+
-    '<button id="pfSave">保存する（.txt）</button><button id="pfCopy">全文コピー</button></div>'+
-    '<p id="pfMsg" role="status">保存したファイルをそのまま相談に添付できます。</p>'+
+  else panel.innerHTML+=(memo?report.html:'<p class="pfRange">'+report.from+' 〜 '+report.to+'　記録のある日 '+report.n+'日</p>'+
+    '<p>この端末に残っている分を、１つのテキストファイルにまとめます。氏名・学校名・書いた答え・おさいふの情報は含みません。</p>')+
+    '<div class="pfActions">'+(typeof navigator.share==='function'?'<button id="pfShare">'+(memo?'共有':'まとめて共有')+'</button>':'')+
+    '<button id="pfSave">'+(memo?'保存（.txt）':'保存する（.txt）')+'</button><button id="pfCopy">全文コピー</button></div>'+
+    '<p id="pfMsg" role="status">'+(memo?'この画面を撮ると各教科の代表例が残ります。保存・共有・コピーには下の問題別の記録も入ります。家族の中で扱ってください。':'保存したファイルをそのまま相談に添付できます。')+'</p>'+
     '<textarea id="pfArea" hidden readonly rows="6" aria-label="全文コピー用"></textarea>'+
-    report.sections.map((g,i)=>'<details '+(i<2?'open':'')+'><summary>'+escP(g.title)+'</summary>'+
+    report.sections.map((g,i)=>'<details '+(!memo&&i<2?'open':'')+'><summary>'+escP(g.title)+'</summary>'+
       g.lines.map(x=>'<p>'+escP(x)+'</p>').join('')+'</details>').join('');
   document.body.appendChild(panel);
   const close=()=>{panel.remove();if(backTo&&backTo.isConnected)backTo.focus({preventScroll:true});};
@@ -23238,14 +23460,14 @@ const openFull=()=>{
   if(native)panel.showModal();else panel.setAttribute('open','');
   panel.scrollTop=0;
   if(!report)return;
-  const msg=$p('pfMsg'),area=$p('pfArea'),name='ねこの単語帳_全期間_'+report.to+'.txt';
+  const msg=$p('pfMsg'),area=$p('pfArea'),name=(memo?'ねこの単語帳_対策メモ_':'ねこの単語帳_全期間_')+report.to+'.txt';
   const data='\uFEFF'+report.text.replace(/\r?\n/g,'\r\n');
   const manual=()=>{
     area.value=report.text;area.hidden=false;area.focus();area.select();area.setSelectionRange(0,area.value.length);
     msg.textContent='選んだ文を長押ししてコピーできます。';
   };
   $p('pfCopy').onclick=async()=>{
-    try{await navigator.clipboard.writeText(report.text);msg.textContent='全期間の学習記録をコピーしました。';}catch(_){manual();}
+    try{await navigator.clipboard.writeText(report.text);msg.textContent=memo?'対策メモをコピーしました。':'全期間の学習記録をコピーしました。';}catch(_){manual();}
   };
   $p('pfSave').onclick=()=>{
     try{
@@ -23273,6 +23495,7 @@ const openFull=()=>{
   };
 };
 document.addEventListener('click',e=>{
+  if(e.target.closest('.plan21open')&&!$p('pgFull'))openFull(true);
   if(e.target.closest('#pgAllOpen,#psAllOpen,#amAllOpen')&&!$p('pgFull'))openFull();
 });
 
@@ -23336,6 +23559,7 @@ const renderPg = (first) => {
     chip('redo', rdT.length > 0, '解き直し', rdT.length ? rdT.join('<br>') : 'まだ', '解き直しのタブを開く。きょうは' + (rdT.length ? rdT.join('と') : 'まだ')) +
     chip('cards', td.cards > 0, 'カード', td.cards ? td.cards + 'セット' : 'まだ', 'カードのタブを開く。きょうは' + (td.cards ? td.cards + 'セットやった' : 'まだ')) +
     chip('calc', td.calc > 0, '計算', td.calc ? td.calc + '回' : '逆算' + cN + '問', '計算と逆算を始める（' + cN + '問）。きょうは' + (td.calc ? td.calc + '回やった' : 'まだ')) + '</div></div>';
+  h += '<button type="button" class="pgWeekOpen plan21open" id="pgPlan21"><span><b>対策メモ　７日間</b><small>おうちの人へ　問題ごとの記録</small></span><i aria-hidden="true">›</i></button>';
   h += '<button type="button" class="pgWeekOpen" id="pgAllOpen"><span><b>全期間をまとめて書き出す</b><small>おうちの人へ　この端末の学習記録</small></span><i aria-hidden="true">›</i></button>';
   h += '<button class="pgWeekOpen" type="button" id="pgWeekOpen" aria-expanded="false" aria-controls="pgWeekView"><span><b>7日分の学習記録</b><small>おうちの人へ　コピー・保存</small></span><i aria-hidden="true">＋</i></button>' +
     '<div class="pgBox" id="pgWeekView" hidden></div>';
@@ -66928,7 +67152,7 @@ mks[it[0]]=el('span','mk');r.appendChild(mks[it[0]]);pan.appendChild(r);});
 var cb=btn('答え合わせ','t21go',check);cb.disabled=true;pan.appendChild(cb);var f2=el('div','fb');pan.appendChild(f2);var tail=el('div','tail');pan.appendChild(tail);
 function chk(){cb.disabled=items.some(function(it){return isNaN(num(ins[it[0]].value));});}
 function check(){var n=0;items.forEach(function(it){var g=num(ins[it[0]].value)===A[it[0]];mks[it[0]].textContent=g?'○':'×';mks[it[0]].className='mk '+(g?'ok':'ng');if(g){n++;sol[it[0]]=1;ins[it[0]].disabled=true;}});upd();
-if(n===4)cb.disabled=true;if(first===null){first=n;if(opts.onDone)opts.onDone({correct:first,total:4});cb.textContent='直してもう一度';tail.innerHTML='';
+if(n===4)cb.disabled=true;if(first===null){first=n;if(opts.onDone)opts.onDone({correct:first,total:4,missed:items.map(function(it,i){return sol[it[0]]?0:(1<<i)}).reduce(function(a,b){return a|b},0)});cb.textContent='直してもう一度';tail.innerHTML='';
 if(n<4){var rv=btn('答えを見る','ch',function(){rv.disabled=true;items.forEach(function(it){if(mks[it[0]].textContent!=='○'){mks[it[0]].textContent='× '+A[it[0]]+it[2];}sol[it[0]]=1;});upd();});tail.appendChild(rv);}
 tail.appendChild(btn('おわる','t21go',function(){fin(first,4);}));}
 if(n===4){cb.hidden=true;var ansBtn=tail.querySelector('.ch');if(ansBtn)ansBtn.hidden=true;}f2.textContent='最初の答え：4問中'+first+'問正解'+(n!==first?'（直した答え：'+n+'問正解）':'');}
@@ -66941,7 +67165,12 @@ if(n===4){cb.hidden=true;var ansBtn=tail.querySelector('.ch');if(ansBtn)ansBtn.h
   const day=()=>{const t=new Date();return [t.getFullYear(),('0'+(t.getMonth()+1)).slice(-2),('0'+t.getDate()).slice(-2)].join('-')};
   let dialog,root,first,fallback;
   function read(){try{let rows=fallback||JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(rows)?rows.filter(r=>r&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&Object.hasOwn(titles,r.m)&&Number.isInteger(r.n)&&Number.isInteger(r.t)&&r.t>0&&r.n>=0&&r.n<=r.t):[]}catch{return[]}}
-  const describe=r=>titles[r.m]+'　初めの答え '+r.n+'/'+r.t+(r.m==='guide'?'段（練習）':'問');
+  const describe=r=>{
+    const missing=r.m!=='guide'&&Number.isInteger(r.missed)&&r.missed>0&&r.missed<=15?
+      ['①距離X','②ひもE','③おもりF','④目盛りい'].filter((_,i)=>r.missed&(1<<i)):[];
+    return titles[r.m]+'　初めの答え '+r.n+'/'+r.t+(r.m==='guide'?'段（練習）':'問')+
+      (missing.length&&missing.length===r.t-r.n?'（再確認 '+missing.join('・')+'）':'');
+  };
   const status=d=>{let a=read().filter(x=>x.d===d);return Object.keys(titles).map(m=>a.find(r=>r.m===m)).filter(Boolean).map(describe).join(' ／ ')||'今日はまだ記録なし'};
   const report=()=>[...new Set(read().map(r=>r.d))].sort().reverse().map(d=>d+'　'+status(d));
   function close(){if(!dialog)return;dialog.close();dialog.remove();dialog=null;first?.focus?.({preventScroll:true})}
@@ -66956,9 +67185,9 @@ if(n===4){cb.hidden=true;var ansBtn=tail.querySelector('.ch');if(ansBtn)ansBtn.h
   function start(mode){
     let logged=false;root.replaceChildren();
     const surface=document.createElement('div');root.append(surface);
-    mountTwin(surface,{mode,onExit:show,onDone:({correct:n,total:t})=>{
+    mountTwin(surface,{mode,onExit:show,onDone:({correct:n,total:t,missed})=>{
       if(logged||!surface.isConnected)return;
-      logged=true;const a=[...read(),{m:mode,n,t,d:day()}].slice(-300);
+      logged=true;const a=[...read(),{m:mode,n,t,d:day(),...(mode!=='guide'&&Number.isInteger(missed)?{missed}:{})}].slice(-300);
       try{localStorage.setItem(key,JSON.stringify(a));fallback=null}catch{fallback=a}
     }});
     dialog.scrollTop=0;
