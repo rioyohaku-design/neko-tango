@@ -4467,6 +4467,8 @@ button.tanteiRdFDot{background:#2f6e48;color:#e6fff0}
 .hitoSkOps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .hitoSkOps.isParen{grid-template-columns:repeat(6,minmax(0,1fr))}
 .hitoV .hitoSkOps button{min-height:48px;padding:2px;font-size:25px;background:#fff2db;color:#7a3a05;box-shadow:inset 0 -2px 0 #f0cf9c}
+.hitoV #hitoSkMode{display:block;margin:5px auto 0;min-height:44px;padding:5px 15px;color:inherit;background:transparent;font-size:15px;text-decoration:underline;text-underline-offset:4px;box-shadow:none;border:none}
+.hitoV.isSpaceW #hitoTask .hitoSk,.hitoV.isSpaceW #hitoSkMode{display:none}
 .hitoV .hitoAction #hitoSkDel:disabled{opacity:.45;cursor:default}
 .hitoFr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.68em}
 .hitoFr i{font-style:normal}.hitoFr i:first-child{border-bottom:2px solid currentColor;padding:0 3px}
@@ -6443,6 +6445,10 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 #sh22 .sh22Tip{font-size:14px;line-height:1.5;color:#784116;margin:12px 0 8px;font-weight:600}
 #sh22 .sh22Row button{min-width:27%}
 #sh22 button.go{flex:1;background:#11685e;border-radius:13px;color:white;box-shadow:0 3px 0 #143f39;font-size:17px}
+#sh22 .shActions{margin-top:12px;gap:5px}
+#sh22 .shActions button{padding-inline:5px;min-width:0}
+#sh22 .shActions .sub{font-size:14px}
+#sh22 .shActions .go{font-size:16px}
 #sh22 .wide,#sh22 .choice{width:100%;margin-top:10px}
 #sh22 .sh22Why{margin:12px 1px 16px;font-size:16px}
 #sh22 .sh22Keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -6513,6 +6519,7 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 #goal23 section svg{width:100%;max-height:152px;display:block;margin:5px auto;font:bold 14px system-ui;text-anchor:middle}
 #goal23 .gReview{margin:10px 0}
 #goal23 p{font-size:16px;line-height:1.55;margin:6px 0}
+#goal23 button.mode111{color:var(--muted);background:transparent;box-shadow:none;border:0;text-decoration:underline;text-underline-offset:4px;margin:6px 0 0}
 #goal23 .gAnswer{font-size:26px;font-weight:800}
 #goal23 .gLine,#goal23 .gInput,#goal23 .gNums,#goal23 .gKeys,#goal23 .gChoices{display:grid;gap:7px;margin:8px 0 10px;align-items:stretch}
 #goal23 .gLine{grid-template-columns:1fr 1fr}
@@ -6578,6 +6585,12 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
  #asa #m30Encore .cq,#asa #m30Encore p,#asa #m30Encore .csteps{color:#172b3a}
  #asa #m30Encore .op{color:#224466}
 }
+</style>
+<style id="direct111">
+#yakusuEx:has(#yakusuTypedR){font-size:17px}
+#yakusuEx:has(#yakusuTypedR) .yakusuBox{min-width:1.7em;font-size:20px}
+#newtonEx .mode111,#imozuruEx .mode111,#yakusuEx .mode111{white-space:nowrap}
+#newtonEx .mode111,#imozuruEx .mode111,#yakusuEx .mode111{border:1px solid currentColor;background:transparent;color:inherit;font:700 13px/1.25 system-ui;border-radius:12px;min-height:44px;padding:4px 7px;margin-left:auto;cursor:pointer;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -7242,18 +7255,19 @@ const taskH = (it, ctx) => {
     '<div class="hitoAction"><button type="button" id="hitoCheck" class="hitoSubmit">言えた・決めた</button></div>';
   if (x.kind === 'picks') return h + choicesH(x.choices, 'hpk', s.sel, s.no) + '<div class="hitoAction"><button type="button" id="hitoPicked" class="hitoSubmit">これで決める</button></div>';
   if (x.kind === 'topic') return h + choicesH(x.choices, 'htp', null, null);
-  // 第5版：shiki のある段は、式が合うまで組み立てる所だけ。合ったら、本人の式を答えの欄の前（選ぶ段は選択肢の上）に出す
+  // 111：数・選択肢を先に出す。札を使い、式が合った場合だけ本人が作った式を添える。
   const K = skOf(x), sk = K ? skSt() : null;
-  if (K && !sk.ok) return h + '<div class="hitoSk" id="hitoSk">' + skBody(it) + '</div>';
-  const made = K ? '<div class="hitoEntry hitoSkDone" aria-label="作った式"><span>' + skHtml(sk.toks) + '</span></div>' : '';
-  if (x.choices) return h + made + choicesH(x.choices, 'hopt', null, s.no);
-  const at = x.eq.indexOf('□'), l = x.eq.slice(0, at), r = x.eq.slice(at + 1), pre = K && !at ? '<span class="hitoSkX">' + skHtml(sk.toks) + '＝</span>' : '';
+  const toggle = sk && !sk.ok ? '<button type="button" id="hitoSkMode">' + (sk.tiles ? (x.choices ? '答えを選ぶ' : '答えを入れる') : '式で考える') + '</button>' : '';
+  if (sk && sk.tiles && !sk.ok) return h + '<div class="hitoSk" id="hitoSk">' + skBody(it) + '</div>' + toggle;
+  const made = sk && sk.ok ? '<div class="hitoEntry hitoSkDone" aria-label="作った式"><span>' + skHtml(sk.toks) + '</span></div>' : '';
+  if (x.choices) return h + made + choicesH(x.choices, 'hopt', null, s.no) + toggle;
+  const at = x.eq.indexOf('□'), l = x.eq.slice(0, at), r = x.eq.slice(at + 1), pre = sk && sk.ok && !at ? '<span class="hitoSkX">' + skHtml(sk.toks) + '＝</span>' : '';
   return h + (K && at ? made : '') + '<div class="hitoEntry">' + pre + (l ? '<span>' + hesc(l) + '</span>' : '') + '<output class="hitoSlot" id="hitoSlot" aria-label="いまの答え">' + hesc(s.buf || '？') + '</output>' + (r ? '<span>' + hesc(r) + '</span>' : '') + '</div>' +
-    padH(/\./.test(x.a || '')) + '<div class="hitoAction"><button type="button" id="hitoDel" aria-label="1文字消す">⌫　消す</button><button type="button" id="hitoCheck" class="hitoSubmit">図に書きこむ</button></div>';
+    padH(/\./.test(x.a || '')) + '<div class="hitoAction"><button type="button" id="hitoDel" aria-label="1文字消す">⌫　消す</button><button type="button" id="hitoCheck" class="hitoSubmit">図に書きこむ</button></div>' + toggle;
 };
 /* ---------- 式を組み立てる段（第5版、12/13） ----------
    ご家庭「算数の補助輪なんだけど、式まで書いてしまっていて、その式を計算すれば先に進めるようになってるところがあるから、それはダメだと思う　式を立てられるように誘導してあげたい」。
-   段に shiki があるとき（数を入れる段 num・1つ選ぶ段 pick）、先に本人が数の札と＋−×÷で式を組み立てる。合ったら、今までの答える所（数のキー・選択肢）へ進む。
+   段に shiki があるとき（数を入れる段 num・1つ選ぶ段 pick）、111から任意で式の札を開く。合ったら数のキー・選択肢へ戻る。
    shiki = { use:[式に使う数（同じ数を2回使うなら2回書く）], ans:'式', more?:[ほかに正しい式], fake?:[まぎらわしい数の札], see?:'ヒント①の一言',
              look?:[ヒント①で光らせる図の文字], mean:'ヒント②ことばで意味', miss?:{ '式':'一言', '数':'一言', flip:'一言', op:'一言' } }
    ・たし算・かけ算の入れかえ（3×6と6×3、79−36−10と79−10−36）は同じ式とみる。（）の中も同じ。式の形（□○□）は ans の数の個数。ans に（）があれば（）の札も出して、順に並べる。
@@ -7341,7 +7355,7 @@ let skDemo = false;   // 指のお手本（アプリを開いているあいだ�
 const skSt = () => { const s = st(); return s.sk || (s.sk = { toks: [], ok: false, lv: 0, warn: false }); };
 // いま答えている段（いっしょに解こう・少し助けての段）が shiki の段なら、その段
 const skIt = () => { if (!books.length && !bk) return null; const it = mode === 'guided' || (bk && bk.phase === 'step') ? cur() : null; return it && it.s && !it.resume && skOf(it.s) ? it : null; };
-const skBuilding = it => !!(it && it.s && !it.resume && skOf(it.s) && !(st().sk && st().sk.ok));
+const skBuilding = it => !!(it && it.s && !it.resume && skOf(it.s) && st().sk?.tiles && !st().sk.ok);
 const skCalc = it => !!(it && it.s && !it.resume && skOf(it.s) && st().sk && st().sk.ok);
 // 組み立てる所（式の欄・数の札・記号・消す・式ができた）
 const skBody = it => {
@@ -7582,7 +7596,7 @@ const memoToAns = () => {
 // 別の問題に移ったら、白にもどす（紙は出したまま）
 const memoKeep = k => { if (k === memoKey) return; memoKey = k; if (memo) memo.clear(); };
 // space の段に入った・出たとき（描くたびに呼ぶ。同じ段の描きなおしでは何もしない）
-const spaceOf = it => !!(it && it.s && it.s.space === 'open' && !it.resume && !skBuilding(it));
+const spaceOf = it => !!(it && it.s && it.s.space === 'open' && !it.resume);
 const spaceOff = () => {
   if (memoG) { memoG.clear(); memoG.close(); }
   grid = false; keysOut = false; root.classList.remove('isSpaceW');
@@ -8182,6 +8196,13 @@ const onClick = ev => {
       break;
     case 'hitoLearn': if (x) { run.model = true; modal('この一歩のお手本', '<p>' + hesc(st().model || x.model || x.h) + '</p><div class="hitoReview">' + hesc(x.note) + '</div><p>とじたら、同じところを自分で入れてみよう。</p>', 'learn'); } break;
     case 'hitoBack': goBack(); break;
+    case 'hitoSkMode': {
+      if (!skIt() || skSt().ok) break;
+      const sk = skSt(); sk.tiles = !sk.tiles;
+      render();
+      if (sk.tiles && sk.lv) { sk.lv--; skHint(it); }
+      break;
+    }
     case 'hitoSkDel': skDel(); break;
     case 'hitoSkGo': skGo(); break;
     case 'hitoNext':
@@ -12142,7 +12163,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       steps: c.steps.map((x, i) => {
         const [ch, ai] = mixChoices({ choices: x.choices, answer_index: x.answer_index, a: '' });
         // SQ-SHIKI 第2便（sq-v2a）：段の shiki（式の答え）を共通部品の第5版へそのまま渡す。use・ans・mean のそろった shiki のときだけ、部品が
-        // 数の札と＋−×÷で式を組み立てる所を出す（式が合ってから選択肢。ヒントは①見る所→②意味→③記号→④式。①〜③は自力のまま）
+        // 数の札と＋−×÷を任意で使える（式のヒントは①見る所→②意味→③記号→④式。①〜③は従来どおり）
         return { id: 's' + (i + 1), kind: 'pick', q: String(x.q), choices: ch.map(String), ok: ai, wrong: sqWrong(x, ch), h: String(x.hint || ''), note: String(x.got || ''),
           shiki: x.shiki && typeof x.shiki === 'object' && !Array.isArray(x.shiki) ? x.shiki : null,
           // SQ-KIND 第2便（sq-v2b）：段の種類（読み取り・図・式・計算）。部品は使わない。さしこむ部分が、つまずいた段の種類を見るのに使う
@@ -12242,7 +12263,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     say(st.miss ? 'だいじょうぶ。もう一度、ひとつずつ解こう' : 'はじめから、もう一度ひとつずつ解こう', 'think');
   };
   // 共通部品の下の一言（カードは記録が変わるので、解き直しの「練習だよ」とは変える）
-  const NST_FOOT = { guided: 'まちがえずに最後まで行けたら、このカードは正解。式づくりの①〜③のヒントは使ってもいいよ。そうでなくても、あとでまた出るよ。' };
+  const NST_FOOT = { guided: 'わかったら答えを選ぼう。迷ったら「式で考える」で札を使えるよ。' };
   const nstOpen = (c, mode) => {
     const H = nstH(), st = sess && sess.nst; if (!H || !st || sess.answered) return;
     let opened = false;
@@ -15255,7 +15276,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       ((x)=>x?'<p id="jpDaily">'+esc(x)+'</p><p class="amNext">今日の初答です。抜き出した範囲と選択の正誤を記録し、口で答えた内容は採点しません。</p>':'')(window.NekoJp19?.status(asaDay(now)))+
       ((x)=>x?'<p id="rs19daily">新しい理社カード　'+esc(x)+'</p><p class="amNext">各カードで今日最初に答えた回です。手がかりを開いた日の正解は練習に分けています。</p>':'')(window.NekoRS19?.status(asaDay(now)))+
       '<p>算数のもう一歩　'+esc(window.NekoMathStep?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
-      ((rows)=>rows.length?'<p>算数　式だけ１問　'+esc(rows[0])+'（直近120件まで）</p>':'')(window.Shiki22?.report()||[])+
+      ((rows)=>rows.length?'<p>算数　図で１問　'+esc(rows[0])+'（直近120件まで）</p>':'')(window.Shiki22?.report()||[])+
       '<p>理科　２本のてこ　'+esc(window.TwinLab21?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
     '<p>電光パネル（自由練習）　'+esc(window.PanelBook19?.status(asaDay(now))||'今日はまだ記録なし')+'</p>'+
       '<p>社会の５分　'+esc(window.NekoSocial?.status(asaDay(now))||'今日はまだ記録なし')+'</p><p class="amNext">紙で解き直す場合は、まず１ページだけ。答えは５ページからです。</p>'+asaFiles(['socialpdf'])+
@@ -17758,7 +17779,7 @@ const createDataURL = function(width, height, getPixel) {
       if(s.rest || skipped.some(t=>!s.wait.includes(t.id))) h+=asaBtn('resume','つづきに戻る','amGo');
       if(done) h+=asaBtn('week','7日分の記録を見る','amAlt');
     }
-    if(bundle&&alt30)h+=bundle.exam||bundle.minutes===10?'<div class="m30More"><details><summary>算数カード・式だけ１問</summary>'+alt30+'</details></div>':'<div class="m30More">'+alt30+'</div>';
+    if(bundle&&alt30)h+=bundle.exam||bundle.minutes===10?'<div class="m30More"><details><summary>算数カード・図で１問</summary>'+alt30+'</details></div>':'<div class="m30More">'+alt30+'</div>';
     if(bundle&&m30Warning)h+='<p role="alert" class="amWarn">途中の記録を保存できないことがあるよ。おうちの人に伝えてね。</p>';
     h+=asaWaiting(list,s);
     if(!s.rest && iso==='2026-12-19' && list.some(t=>t.stepLab&&!t.done) && cur?.id!=='math')
@@ -18026,6 +18047,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 108, d: '12/22', t: '算数カードが上にきたよ', s: '最初の画面で「算数カード」を押すと、すぐに単元を選べるよ。「カード」でも算数は上にあるよ。短くやりたい日は、となりの「式だけ１問」で、絵を見て式と理由を選んでみよう。' },
     { id: 109, d: '12/22', t: '算数　さいごまで１問', s: '予定の上か「算数カード」から開けるよ。式を作って、最後に何を答えるかまでいっしょに考えよう。計算は指で書けるよ。別の日は、ちがう問題にひとりでちょうせん。迷ったら「一緒に解く」を押してね。' },
     { id: 110, d: '12/22', t: 'きょうの算数はここから', s: '最初の画面で青いボタンを押そう。いつもの日は、計算５問、解き直し１問、仕上げの順に進むよ。１つ約10分。冬期講習や過去問の日は短くなるよ。算数の過去問の日はその１回でおしまい。' },
+    { id: 111, d: '12/22', t: '算数　わかったら答えだけでいいよ', s: '「式だけ１問」は「図で１問」になったよ。「さいごまで１問」や算数カード、解き直しでも、数がわかったらそのまま答えよう。迷ったときは「式で考える」で札を使えるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -23782,7 +23804,7 @@ const weekReport = s => {
   const goalWeek=window.Goal23?.report(dates)||[];
   if(goalWeek.length)add('算数　さいごまで｜7日間',...goalWeek);
   const eqWeek=window.Shiki22?.report(dates)||[];
-  if(eqWeek.length)add('算数　式だけ１問｜7日間',...eqWeek);
+  if(eqWeek.length)add('算数　図で１問｜7日間',...eqWeek);
   const twinRows=(window.TwinLab21?.report()||[]).filter(x=>dates.includes(x.slice(0,10)));
   if(twinRows.length)add('理科　２本のてこ｜7日間',...twinRows,'その日の各コース初回の記録。いっしょには練習です。');
   const stepRows=dates.slice().reverse().map(date=>{
@@ -23885,7 +23907,7 @@ const studyMemo21=s=>{
   if(twin.length)add('２本のてこ　各コース・各日の初回',...twin);
   if(social.length)add('社会の５分',...social);
   if(week)for(const g of week.sections){
-    if(/^(算数　さいごまで|算数　式だけ１問|この7日間の記録|国語｜紙の一問|ねこ探偵｜|教科ごとの7日間|日別の記録|あそぶ｜)/.test(g.title))add(g.title,...g.lines);
+    if(/^(算数　さいごまで|算数　図で１問|この7日間の記録|国語｜紙の一問|ねこ探偵｜|教科ごとの7日間|日別の記録|あそぶ｜)/.test(g.title))add(g.title,...g.lines);
   }
   const others=rows.filter(x=>!subjects.includes(x.subj));
   for(const sub of subjects.concat(others.length?['その他']:[])){
@@ -24013,7 +24035,7 @@ const fullReport=s=>{
   const daily=d=>{
     const a=[];
     if(d.goal23)a.push('さいごまで '+d.goal23+'問');
-    if(d.eq22)a.push('式だけ１問');
+    if(d.eq22)a.push('図で１問');
     if(d.twin21)a.push('２本のてこ');
     if(d.panel19)a.push('電光パネル（自由練習）');
     if(d.jpCards)a.push('国語・読解');
@@ -24041,7 +24063,7 @@ const fullReport=s=>{
   add('今も苦手なカード',...[...weak].sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n+'枚'));
   const seen19=window.NekoMathStep?.overview()||[];
   if(goalRows.length)add('算数　さいごまで',...goalRows,'過去問や計算５問とは別の練習。時間は画面を開いていた目安です。');
-  if(eqRows.length)add('算数　式だけ１問（直近120件まで）',...eqRows,'最終操作日で集計。式と理由は選択式。過去問の自力正解や計算５問の数には含めません。');
+  if(eqRows.length)add('算数　図で１問（直近120件まで）',...eqRows,'最終操作日で集計。旧「式だけ１問」を含みます。過去問の自力正解や計算５問の数には含めません。');
   if(seen19.length)add('算数の４テーマの進みぐあい',...seen19,'この端末の直近300件。理由は本人のふり返りです。');
   if(twinRows.length)add('理科　２本のてこ',...twinRows,'直近300回のうち、その日の各コース初回の記録。');
   if(led19.length)add('ねこの電光パネル（自由練習）',...led19,'各問の初回完了を記録。算数の別日正解やおさいふには加算しません。');
@@ -58248,7 +58270,7 @@ let open = false, raf = 0, memo = null;
 let PL = null;      // その段階のあそび：{ id, rounds, ri, wrong, help, passed, newG }
 let R = null;       // いまの回
 let fx = [];        // スタンプ・うかぶ字・紙ふぶき
-let combo = 0, fast = false, demoBuild = false;
+let combo = 0, fast = false;
 let LAST = [];      // the texts drawn in the last frame (for checking)
 const timers = [];
 const later = (f, ms) => { const r = R; const id = setTimeout(() => { const i = timers.indexOf(id); if (i >= 0) timers.splice(i, 1); if (R === r && open) f(); }, ms); timers.push(id); };
@@ -58671,6 +58693,14 @@ const renderDock = () => {
   syncMemo();
 };
 // 問いの欄
+// 111: 表示を変えても、同じ段の数、式の札、ヒント、誤答はそのまま。
+const canSwitch111 = () => R.S?.kind==='build' && !R.expr?.length && (R.ph==='build'||R.ph==='num') && !R.calcDone;
+const input111 = () => {
+  handAt = null;
+  setPh(R.ph==='build'?'num':'build');
+  say(R.ph==='build'?'数と記号をならべよう。':'');
+  renderAll();
+};
 const renderAsk = () => {
   if (!R) return;
   const S = R.S, ph = R.ph;
@@ -58680,12 +58710,13 @@ const renderAsk = () => {
     ex = R.built.map((x, i) => '<button type="button" class="newtonSl' + (i % 2 ? ' op' : '') + (x ? ' f' : '') + '" data-a="s' + i + '" aria-label="' + (x ? esc(x.v) : 'あいている所') + '">' + (x ? esc(i % 2 ? NW.SHOW[x.v] : x.v) : (i % 2 ? '○' : '□')) + '</button>').join('') +
       '<span>' + NW.EQ + '？' + esc(S.unit) + '</span>';
   } else if (ph === 'num') {
-    ex = '<span>' + esc(show(R.expr)) + NW.EQ + '</span><span class="newtonBox" id="newtonTyped">' + esc(R.typed || '') + '</span><span>' + esc(S.unit) + '</span>';
+    ex = (R.expr.length?'<span>' + esc(show(R.expr)) + NW.EQ + '</span>':'') + '<span class="newtonBox" id="newtonTyped">' + esc(R.typed || '') + '</span><span>' + esc(S.unit) + '</span>';
   } else if (ph === 'numDone') {
-    ex = '<span>' + esc(show(R.expr)) + NW.EQ + '</span><span class="newtonBox ok">' + S.val + '</span><span>' + esc(S.unit) + '</span>';
+    ex = (R.expr.length?'<span>' + esc(show(R.expr)) + NW.EQ + '</span>':'') + '<span class="newtonBox ok">' + S.val + '</span><span>' + esc(S.unit) + '</span>';
   } else if (ph === 'exam') {
     ex = '<span>こたえ</span><span class="newtonBox" id="newtonTyped">' + esc(R.typed || '') + '</span><span>' + esc(S.unit) + '</span>';
   }
+  if (canSwitch111()) ex += '<button type="button" class="mode111" data-a="mode111">' + (ph==='build'?'数で答える':'式で考える') + '</button>';
   exEl.innerHTML = ex;
   const ht = $n('newtonHt'); ht.hidden = !(ph === 'build' || ph === 'num' || ph === 'exam' || ph === 'pick' || (ph === 'gates' && !S.touch));
   syncMemo();
@@ -58764,10 +58795,7 @@ const nextStep = () => {
   else if (S.kind === 'gates') { setPh('gates'); say(S.touch ? '窓口の数をえらぶと、すぐにためせるよ。' : 'メモ（✏️）で計算してから、' + scOf().gate + 'の数をえらぼう。'); }
   else if (S.kind === 'build') {
     R.cards = NW.cardsOf(S); R.built = Array(NW.slotsOf(S)).fill(null); R.used = []; R.order = [];
-    setPh('build');
-    if (R.rd.i === 0 && R.si === 0) { R.hint = 1; R.lk = S.look || []; say('💡' + esc(S.see) + '札で式を作ろう。'); }
-    else say('札をならべて、式を作ろう。');
-    if (!demoBuild) { demoBuild = true; const t = tok(S.ans)[0]; handAt = 'c' + R.cards.indexOf(t); }
+    R.expr = []; R.typed = ''; handAt = null; setPh('num'); say('');
   } else if (S.kind === 'pick') { setPh('pick'); say(S.pred ? '予想してから、ためそう。' : ''); }
   if (R.rd.zu === 'fwd' && (S.zu || S.key === 'cmp')) R.zuOn = true;
   renderAll();
@@ -58802,7 +58830,7 @@ const checkBuilt = () => {
   const S = R.S, t = R.built.map(x => x ? x.v : '');
   const res = NW.judge(S, t.some(x => !x) ? [] : t);
   if (res.ok) {
-    R.expr = t; R.typed = ''; setPh('num'); R.lk = [];
+    R.expr = t; setPh('num'); R.lk = [];
     say(memo ? '式ができたね。こんどは計算しよう。メモ（✏️）に書いてもいいよ。' : '式ができたね。こんどは計算しよう。', 'ok'); sfx('ok');
     R.hint = 0; renderAll(); return;
   }
@@ -58830,7 +58858,8 @@ const answerNum = () => {
 const hint = () => {
   const S = R.S; if (!S) return;
   R.hint = (R.hint || 0) + 1;
-  if (R.ph === 'build') {
+  if (R.ph === 'build' || canSwitch111()) {
+    if (R.hint >= 4 && R.ph !== 'build') input111();
     const h = Math.min(4, R.hint);
     if (h === 1) { R.lk = S.look || []; say('💡' + esc(S.see)); }
     else if (h === 2) { R.lk = S.look || []; say('💡' + esc(S.mean)); }
@@ -59069,6 +59098,7 @@ const onAct = (a, el) => {
   if (a === 'shx') { closeSheet(); return; }
   if (a === 'zc') { const x = NW.GUESTS.find(q => q.id === el.getAttribute('data-id')), z = x && st.zk[x.id]; const r = $n('newtonZr'); if (r) r.textContent = z ? x.e + x.n + '（' + z.n + '回）' + (z.k ? '✨' : '') + '：' + z.r : 'まだ会っていないお客さん。'; return; }
   if (!R) return;
+  if (a==='mode111' && canSwitch111()) { input111(); return; }
   if (a === 'skip') { skipRun(R.sim); return; }
   if (a === 'next') { nextAfter(); return; }
   if (a === 'again') { if (R.rd.kind === 'free') { R.again = false; R.canNext = false; resetSim(0); R.gOpen = Array(R.S.kmax).fill(false); R.sim.gOpen = R.gOpen.slice(); setPh('free'); R.q = R.S.q; say('窓口をあけてから、▶スタート。'); renderAll(); } return; }
@@ -63168,6 +63198,14 @@ const renderDock = () => {
   syncMemo();
 };
 // 問いの欄
+// 111: 表示を変えても、同じ段の数、式の札、ヒント、誤答はそのまま。
+const canSwitch111 = () => R.S?.t==='build' && !R.expr?.length && (R.ph==='build'||R.ph==='calc') && !R.calcDone;
+const input111 = () => {
+  handAt = null;
+  setPh(R.ph==='build'?'calc':'build');
+  say(R.ph==='build'?'数と記号をならべよう。':'');
+  renderAll();
+};
 const renderAsk = () => {
   if (!R) return;
   const S = R.S, ph = R.ph;
@@ -63177,10 +63215,11 @@ const renderAsk = () => {
     ex = R.built.map((x, i) => '<button type="button" class="imozuruSl' + (i % 2 ? ' op' : '') + (x ? ' f' : '') + '" data-a="s' + i + '" aria-label="' + (x ? esc(x.v) : 'あいている所') + '">' + (x ? esc(i % 2 ? OPS[x.v] : x.v) : (i % 2 ? '○' : '□')) + '</button>').join('') +
       '<span>' + IZ.EQ + '？' + esc(S.unit) + '</span>';
   } else if (ph === 'calc' || ph === 'calcDone') {
-    ex = '<span>' + esc(IZ.show(R.expr)) + IZ.EQ + '</span><span class="imozuruBox' + (ph === 'calcDone' ? ' ok' : '') + '" id="imozuruTyped">' + esc(ph === 'calcDone' ? S.val : R.typed || '') + '</span><span>' + esc(S.unit) + '</span>';
+    ex = (R.expr.length?'<span>' + esc(IZ.show(R.expr)) + IZ.EQ + '</span>':'') + '<span class="imozuruBox' + (ph === 'calcDone' ? ' ok' : '') + '" id="imozuruTyped">' + esc(ph === 'calcDone' ? S.val : R.typed || '') + '</span><span>' + esc(S.unit) + '</span>';
   } else if (ph === 'num' || ph === 'numDone') {
     ex = '<span>' + esc(S.pre) + '</span><span class="imozuruBox' + (ph === 'numDone' ? ' ok' : '') + '" id="imozuruTyped">' + esc(ph === 'numDone' ? R.typedOk : R.typed || '') + '</span><span>' + esc(S.unit) + '</span>';
   }
+  if (canSwitch111()) ex += '<button type="button" class="mode111" data-a="mode111">' + (ph==='build'?'数で答える':'式で考える') + '</button>';
   exEl.innerHTML = ex;
   $z('imozuruAsk').classList.toggle('imozuruAskS', !ex);
   const ht = $z('imozuruHt'); ht.hidden = !(ph === 'build' || ph === 'num' || ph === 'calc' || ph === 'pick' || ph === 'tap' || ph === 'pull' || ph === 'order' || ph === 'flip');
@@ -63256,7 +63295,7 @@ const nextStep = () => {
   } else if (S.t === 'flip') { setPh('flip'); say('「で」の札は、言い方が逆なだけ。下のボタンで回そう。'); }
   else if (S.t === 'build') {
     R.cards = IZ.cardsOf(S.S); R.built = Array(IZ.slotsOf(S.S)).fill(null); R.used = []; R.order = [];
-    setPh('build'); say(esc(say0) || '札をならべて、式を作ろう。');
+    R.expr = []; setPh('calc'); say(esc(say0));
   } else if (S.t === 'pick') {
     const o = S.ch.map((c, i) => i);
     for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)) % (i + 1); const t = o[i]; o[i] = o[j]; o[j] = t; }   // 場所で当たらないよう、ならびをまぜる
@@ -63387,7 +63426,7 @@ const checkBuilt = () => {
   const S = R.S, t = R.built.map(x => x ? x.v : '');
   const res = IZ.judge(S.S, t.some(x => !x) ? [] : t);
   if (res.ok) {
-    R.expr = t; R.typed = ''; R.lk = []; R.hint = 0; setPh('calc');
+    R.expr = t; R.lk = []; R.hint = 0; setPh('calc');
     say(memo ? '式ができたね。こんどは計算しよう。メモ（✏️）に書いてもいいよ。' : '式ができたね。こんどは計算しよう。', 'ok'); sfx('ok');
     renderAll(); return;
   }
@@ -63433,7 +63472,8 @@ const pickAns = i => {
 const hint = () => {
   const S = R.S; if (!S) return;
   R.hint = (R.hint || 0) + 1;
-  if (R.ph === 'build') {
+  if (R.ph === 'build' || canSwitch111()) {
+    if (R.hint >= 4 && R.ph !== 'build') input111();
     const B = S.S, h = Math.min(4, R.hint);
     if (h === 1) { R.lk = B.look || []; say('💡' + esc(B.see)); }
     else if (h === 2) { R.lk = B.look || []; say('💡' + esc(B.mean)); }
@@ -63582,6 +63622,7 @@ const onAct = (a, el) => {
   if (a === 'zk') { openZk(); return; }
   if (a === 'shx') { closeSheet(); return; }
   if (!R) return;
+  if (a==='mode111' && canSwitch111()) { input111(); return; }
   if (a === 'next' && R.ph === 'after') { nextAfter(); return; }
   if (R.ph === 'tap' && a[0] === 't') { tapItem(+a.slice(1)); return; }
   if (R.ph === 'pull' && a === 'pull') { if (!pullDrag) pullOnce(); return; }
@@ -64441,6 +64482,14 @@ const renderDock = () => {
   syncMemo();
 };
 // 問いの欄
+// 111: 表示を変えても、同じ段の数、式の札、ヒント、誤答はそのまま。
+const canSwitch111 = () => R.S?.t==='build' && !R.expr?.length && (R.ph==='build'||R.ph==='calc') && !R.calcDone;
+const input111 = () => {
+  handAt = null;
+  setPh(R.ph==='build'?'calc':'build');
+  say(R.ph==='build'?'数と記号をならべよう。':'');
+  renderAll();
+};
 const renderAsk = () => {
   if (!R) return;
   const S = R.S, ph = R.ph;
@@ -64452,13 +64501,14 @@ const renderAsk = () => {
       '<span>' + YK.EQ + '？' + esc(S.qr ? '' : S.unit) + '</span>';
   } else if (S && S.t === 'build' && (ph === 'calc' || R.calcDone)) {
     const done = !!R.calcDone;
-    ex = '<span>' + esc(YK.show(R.expr)) + YK.EQ + '</span>';
+    ex = R.expr.length?'<span>' + esc(YK.show(R.expr)) + YK.EQ + '</span>':'';
     if (S.qr) ex += box(done ? S.qr.q : R.typed, done, 'yakusuTyped') + '<span>あまり</span>' + box(done ? S.qr.r : R.typedR, done, 'yakusuTypedR');
     else ex += box(done ? S.val : R.typed, done, 'yakusuTyped') + '<span>' + esc(S.unit) + '</span>';
   } else if (S && S.t === 'num' && (ph === 'num' || R.numDone != null)) {
     const done = R.numDone != null;
     ex = (S.pre ? '<span>' + esc(S.pre) + '</span>' : '') + box(done ? R.numDone : R.typed, done && !S.predict, 'yakusuTyped') + '<span>' + esc(S.unit) + '</span>' + (S.predict ? '<span class="yakusuYs">（予想）</span>' : '');
   }
+  if (canSwitch111()) ex += '<button type="button" class="mode111" data-a="mode111">' + (ph==='build'?'数で答える':'式で考える') + '</button>';
   exEl.innerHTML = ex;
   $y('yakusuAsk').classList.toggle('yakusuAskS', !ex);
   const ht = $y('yakusuHt'); ht.hidden = !(ph === 'build' || ph === 'num' || ph === 'calc' || ph === 'pick' || ph === 'choose' || ph === 'go');
@@ -64524,7 +64574,7 @@ const nextStep = () => {
     if (S.predict && R.p.kind === 'fish' && R.sc.stray) R.sc.guess = null;
   } else if (S.t === 'build') {
     R.cards = YK.cardsOf(S.S); R.built = Array(YK.slotsOf(S.S)).fill(null); R.used = []; R.order = [];
-    setPh('build'); say('札をならべて、式を作ろう。');
+    R.expr = []; setPh('calc'); say(S.qr ? '「あまり」のキーで、あまりの数に進むよ。' : '');
   } else if (S.t === 'pick') {
     const o = S.ch.map((c, i) => i);
     for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)) % (i + 1); const t = o[i]; o[i] = o[j]; o[j] = t; }   // 場所で当たらないよう、ならびをまぜる
@@ -64592,7 +64642,7 @@ const checkBuilt = () => {
   const S = R.S, t = R.built.map(x => x ? x.v : '');
   const res = YK.judge(S.S, t.some(x => !x) ? [] : t);
   if (res.ok) {
-    R.expr = t; R.typed = ''; R.typedR = null; R.lk = []; R.hint = 0; R.lit = null; setPh('calc');
+    R.expr = t; R.lk = []; R.hint = 0; R.lit = null; setPh('calc');
     say((memo ? '式ができたね。こんどは計算しよう。メモ（✏️）に書いてもいいよ。' : '式ができたね。こんどは計算しよう。') + (S.qr ? '「あまり」のキーで、あまりの数に進むよ。' : ''), 'ok'); sfx('ok');
     renderAll(); return;
   }
@@ -64683,7 +64733,8 @@ const pickAns = i => {
 const hint = () => {
   const S = R.S; if (!S) return;
   R.hint = (R.hint || 0) + 1;
-  if (R.ph === 'build') {
+  if (R.ph === 'build' || canSwitch111()) {
+    if (R.hint >= 4 && R.ph !== 'build') input111();
     const B = S.S, h = Math.min(4, R.hint);
     if (h === 1) { R.lk = B.look || []; say('💡' + esc(B.see)); }
     else if (h === 2) { R.lk = B.look || []; say('💡' + esc(B.mean)); }
@@ -64801,6 +64852,7 @@ const onAct = (a, el) => {
   if (a === 'nb') { openNb(); return; }
   if (a === 'shx') { closeSheet(); return; }
   if (!R) return;
+  if (a==='mode111' && canSwitch111()) { input111(); return; }
   if (a === 'skip' && R.ph === 'run') { R.skip = true; return; }
   if (a === 'next' && R.ph === 'after') { nextAfter(); return; }
   if (R.ph === 'choose') { if (a[0] === 'h') toggleSel(+a.slice(1)); else if (a === 'try') tryChoose(); return; }
@@ -67836,7 +67888,7 @@ if(n===4){cb.hidden=true;var ansBtn=tail.querySelector('.ch');if(ansBtn)ansBtn.h
 })();
 </script>
 <script id="sh22script">
-/* 絵から式をつくる。入試原問・採点・報酬からは独立した、端末内の練習。 */
+/* 図で１問。各段で数を答えられる。式の札と理由は任意。入試原問・採点・報酬からは独立した、端末内の練習。 */
 (()=>{
 'use strict';
 const KEY='tangocho-shiki22-v1', names=['比の差','間の数','比の和','追いつき'], signs=['＋','−','×','÷'];
@@ -67867,7 +67919,7 @@ function task(kind,n){
    for(let i=0;i<2;i++){
     let k=i?b:a,y=i?45:9;
     fig+=txt(6,y+19,i?B:A);
-    for(let j=0;j<k;j++)fig+='<rect x="'+(54+j*w)+'" y="'+y+'" width="'+(w-2.5)+'" height="26" rx="4" fill="'+(light&&(s===2?i===(who===A?0:1):sum||j>=b)?hot:i?c1:c2)+'"/>';
+    for(let j=0;j<k;j++)fig+='<rect x="'+(54+j*w)+'" y="'+y+'" width="'+(w-2.5)+'" height="26" rx="4" fill="'+(light&&(s>=2?i===(who===A?0:1):sum||j>=b)?hot:i?c1:c2)+'"/>';
     fig+=txt(265,y+19,k+'こ');
    }
    return svg(A+'は'+a+'こ分、'+B+'は'+b+'こ分',fig+txt(22,94,part+' '+total+u+(s?' ＝ '+m+'こ分':'')+(s>=2?'　１こ '+unit+u:'')));
@@ -67944,25 +67996,32 @@ function choose(a,swap=false){
  const n=count(k);
  return {d,last:d,k,n,phase:'build',tokens:[],i:0,h:0,num:'',miss:0,changes:0,other:a.some(y=>y.k===k&&y.win&&y.win<d)&&!a.some(y=>y.k===k&&y.n%4===n%4)};
 }
+// On older devices a partial expression has tokens but no explicit mode.
+const usingTiles=x=>x.tiles===true||(x.tiles==null&&!!x.tokens.length);
+const usedTiles=x=>!!(x.first||x.why||x.triedTiles||(!x.quick&&x.started&&x.tiles==null&&!x.numeric));
 function label(x){
- const status=x.win?'式と理由まで':x.phase==='reason'?'理由の途中':x.started?'式の途中':'開いた';
+ const status=x.quick?'最初の数を回答':x.win?'式と理由まで':x.phase==='reason'?'理由の途中':x.started?(usingTiles(x)?'式の途中':'数の入力中'):'開いた';
  return names[x.k]+'　'+task(x.k,x.n).title+'・'+(x.other?'別日の新場面':x.n?'別日の練習':'初めの場面')+'　'+status+
  (x.first?'／式の初答'+(x.first==='ok'?'○':'×'):'')+(x.why?'・理由の初答'+(x.why==='ok'?'○':'×'):'')+
+ (x.numeric?'／最初の数の初答'+(x.numeric==='ok'?'○':'×'):'')+
  (x.help?'・手がかりあり':x.win?'・手がかりなし':'')+(x.changes?'・組み直し'+x.changes+'回':'')+
- (x.end?'／答えまで'+(x.aid?'（補助・やり直しあり）':'（初答○）'):x.i||x.phase==='value'?'／計算の途中':'')+
+ (x.end?'／答えまで'+(x.aid||x.help?'（補助・やり直しあり）':'（初答○）'):x.i||x.phase==='value'?'／計算の途中':'')+
  (x.last!==x.d?'（開始 '+x.d.slice(5)+'）':'');
 }
 function report(dates){
  const a=read().filter(x=>!dates||dates.includes(x.last));
  if(!a.length)return [];
- const b=a.filter(x=>x.other&&(x.first||x.help)),ok=b.filter(x=>x.win&&!x.help&&x.first==='ok'&&x.why==='ok');
- return ['式に着手 '+a.filter(x=>x.started).length+'問・式と理由まで '+a.filter(x=>x.win).length+'問・答えまで '+a.filter(x=>x.end).length+'問',
-   b.length?'別日の新しい場面で、式と理由が手がかりなしで初答○ '+ok.length+'／'+b.length+'問（手がかりを使った回・理由の途中も分母に含む）':'別日の新しい場面の初答はこれから。',
+ const b=a.filter(x=>x.other&&(x.first||(!x.quick&&x.help&&usedTiles(x)))),ok=b.filter(x=>x.win&&!x.quick&&!x.help&&x.first==='ok'&&x.why==='ok');
+ const direct=a.filter(x=>x.numeric);
+ return ['取り組み '+a.filter(x=>x.started).length+'問・答えまで '+a.filter(x=>x.end).length+'問（うち手がかり・やり直しなし '+a.filter(x=>x.end&&!x.help&&!x.aid).length+'問）',
+   ...(direct.length?['最初の数を直接回答 '+direct.length+'問（手がかりなしの初答○ '+direct.filter(x=>x.numeric==='ok'&&!x.numericAid).length+'問）。数の正解だけでは式と理由の正解に数えません。']:[]),
+   '式に着手 '+a.filter(usedTiles).length+'問・式と理由まで '+a.filter(x=>x.win&&!x.quick).length+'問',
+   b.length?'別日の新しい場面で、式と理由が手がかりなしで初答○ '+ok.length+'／'+b.length+'問（式を試した回が対象）':'別日の新しい場面での式と理由の初答はこれから。',
    ...a.slice().reverse().map(x=>x.last+'　'+label(x))];
 }
 function entry(home=false){
  const a=read(),x=choose(a),p=task(x.k,x.n),done=!!x.win;
- const lead=x.phase==='value'||x.i&&!x.end?'計算のつづき':done?(x.end?'答えまでできた':'式ができた'):x.started?'式のつづき':'式だけ１問';
+ const lead=x.phase==='value'||x.i&&!x.end?'計算のつづき':done?(x.end?'答えまでできた':'式ができた'):x.started?(usingTiles(x)?'式のつづき':'図のつづき'):'図で１問';
  const short=home?'<button class="s22Go" type="button" data-asa="cards22">'+cat(false)+'<span><strong>算数カード</strong><small>単元を選ぶ ›</small></span></button>':'';
  const caption=home?p.title+(done?' ›':'') : p.title+'　'+(done?(x.end?'見返す':'ここまででもOK'):'紙なしでできるよ');
  const tile='<button type="button" class="sh22Entry'+(done?' sh22Done':'')+'" data-asa="shiki22">'+cat(done)+'<span><strong>'+(home?'':'算数　')+lead+'</strong><small>'+caption+'</small></span><b aria-hidden="true">›</b></button>';
@@ -67974,7 +68033,7 @@ function open(back,bridge){
  const all=read();let x=choose(all),swap=x.k!==choose(all.filter(v=>v.started)).k,msg='',last=document.activeElement;
  const fresh=!x.started;
  if(fresh)save(x);
- dialog=document.createElement('dialog');dialog.id='sh22';dialog.setAttribute('aria-label','算数　式だけ１問');document.body.append(dialog);
+ dialog=document.createElement('dialog');dialog.id='sh22';dialog.setAttribute('aria-label','算数　図で１問');document.body.append(dialog);
  const close=()=>{
   dialog.close();dialog.remove();dialog=null;
   if(back)back();
@@ -67988,21 +68047,19 @@ function open(back,bridge){
  const light=()=>x.h>0||x.phase!=='build'||x.i>0;
  function paint(){
   const p=task(x.k,x.n),s=part(),i=x.i,phase=x.phase;
-  let html='<div class="sh22Head">'+cat(!!x.win)+'<span>算数　'+(phase==='end'?'答え合わせ':phase==='value'||i?'答えまで':'式だけ１問')+'</span>'+b('close','とじる','sub')+'</div>'+
+  let html='<div class="sh22Head">'+cat(!!x.win)+'<span>算数　'+(phase==='end'?'答え合わせ':phase==='value'||i?'答えまで':'図で１問')+'</span>'+b('close','とじる','sub')+'</div>'+
    '<div class="sh22Body"><div class="sh22Pic"><p><strong>'+p.title+'　</strong>'+p.story+' <strong>'+p.goal+'</strong></p>'+p.draw(i===0?light():x.h>0||phase!=='build',i+(phase==='end'?1:0))+'</div>';
   const hist=p.steps.slice(0,phase==='end'?i+1:i);
   if(hist.length)html+='<div class="sh22History">'+hist.map(z=>'<div>'+z.tag+'　'+z.a+z.op+z.b+' ＝ <strong>'+z.v+z.u+'</strong></div>').join('')+'</div>';
   const eq=x.tokens.join(' ')+(x.keep?' □ '+x.keep:'');
   const tips=()=>'<div class="sh22Tip" role="status">'+(msg|| (x.h?s.help[x.h-1]:'数 → 記号 → 数 の順にタップ'))+'</div>';
-  if(phase==='build'){
+  const direct=phase==='build'&&!usingTiles(x);
+  if(phase==='build'&&!direct){
    const nums=roll(qty(),(x.n+1+i)%qty().length);
    html+='<h2>'+s.q+'</h2><div class="sh22Line"><output aria-live="polite">'+(eq||'式をつくろう')+'</output>'+b('undo','１つ戻す','sub',!x.tokens.length)+'</div>'+
     '<div class="sh22Grid">'+nums.map(n=>b('n'+n,n,'tile',x.tokens.length%2===1)).join('')+'</div>'+
     '<div class="sh22Grid">'+signs.map((t,j)=>b('o'+j,t,'op',x.tokens.length!==1)).join('')+'</div>'+tips()+
-    '<div class="sh22Row">'+b('hint',x.h?'もう一歩':'ヒント','sub',x.h>=3)+b('check','式を確かめる','go',x.tokens.length!==3)+'</div>';
-   if(!x.started&&fresh)html+=b('swap','別の絵にする','plain');
-   if(x.d<date()&&x.last<date())html+=b('newday','前の記録を残して、今日の絵へ','plain');
-   if(i)html+=b('close','ここまでを保存して終わる','plain');
+    '<div class="sh22Row">'+b('hint',x.h?'もう一歩':'ヒント','sub',x.h>=3)+b('check','式を確かめる','go',x.tokens.length!==3)+'</div>'+b('numbers','答えを入れる','plain');
   }else if(phase==='reason'){
    html+='<div class="sh22Eq">'+eq+'　✓</div><h2>この式にしたのは、なぜ？</h2>'+
     roll([0,1,2],(x.n+x.k+1)%3).map(j=>b('r'+j,p.why[j],'choice')).join('')+
@@ -68013,11 +68070,15 @@ function open(back,bridge){
     b('close','ここでおしまい','go wide')+(phase==='win'?b('more','このまま答えまで解く','choice'):'')+
     (bridge?b('real','過去問へ　'+bridge.title+' ›','plain'):'');
   }else{
-   html+='<h2>'+s.q+'</h2><div class="sh22Line"><output aria-live="polite">'+eq+' ＝ '+(x.num||'？')+' '+s.u+'</output>'+b('erase','消す','sub',!x.num)+'</div>'+
+   const tip=msg||(direct?(x.h?s.help[x.h-1]:''):s.why);
+   html+='<h2>'+s.q+'</h2><div class="sh22Line"><output aria-live="polite">'+(direct?'':eq+' ＝ ')+(x.num||'？')+' '+s.u+'</output>'+b('erase','消す','sub',!x.num)+'</div>'+
     '<div class="sh22Keys">'+[1,2,3,4,5,6,7,8,9,0].map(n=>b('v'+n,n,'tile')).join('')+'</div>'+
-    '<div class="sh22Tip" role="status">'+(msg||s.why)+'</div><div class="sh22Row">'+b('mathHelp','ヒント','sub')+b('ok','確かめる','go',!x.num)+'</div>';
+    (tip?'<div class="sh22Tip" role="status">'+tip+'</div>':'')+
+    '<div class="sh22Row shActions">'+(direct?b('tiles','式で考える','sub')+b('hint',x.h?'もう一歩':'ヒント','sub',x.h>=3):b('mathHelp','ヒント','sub'))+b('ok','確かめる','go',!x.num)+'</div>';
   }
-  if(phase!=='build'&&x.d<date()&&x.last<date())html+=b('newday','前の記録を残して、今日の絵へ','plain');
+  if(phase==='build'&&!i&&fresh)html+=!x.started?b('swap','別の絵にする','plain'):b('close','ここまでを保存して終わる','plain');
+  if(phase==='build'&&i)html+=b('close','ここまでを保存して終わる','plain');
+  if(x.d<date()&&x.last<date())html+=b('newday','前の記録を残して、今日の絵へ','plain');
   if(fallback)html+='<p role="alert">この画面を閉じる前に確認してね。端末に記録を保存できなかったよ。</p>';
   dialog.innerHTML=html+'</div>';dialog.scrollTop=0;
  }
@@ -68036,6 +68097,14 @@ function open(back,bridge){
   if(id==='real'){close();bridge.go();return}
   if(id==='swap'&&!x.started&&fresh){swap=!swap;x=choose(all.filter(v=>v.d!==x.d),swap);msg='';save(x);paint();return}
   msg='';
+  if(id==='tiles'||id==='numbers'){
+   x.tiles=id==='tiles';if(x.started)save(x);paint();return;
+  }
+  const direct=x.phase==='build'&&!usingTiles(x);
+  if(x.phase==='build'&&!x.i){
+   if(!direct)x.triedTiles=true;
+   x.tiles=!direct;
+  }
   if(id==='undo'){x.keep=0;x.tokens.pop();if(x.i===0)x.changes++}
   else if(/^n\d+$/.test(id))x.tokens.push(+id.slice(1));
   else if(/^o\d$/.test(id)){x.tokens.push(signs[+id[1]]);if(x.keep){x.tokens.push(x.keep);x.keep=0}}
@@ -68046,7 +68115,7 @@ function open(back,bridge){
    const nums=a===s.a&&b===s.b||comm&&b===s.a&&a===s.b;
    const right=nums&&op===s.op;
    if(!x.i&&!x.first)x.first=right?'ok':'miss';
-   if(right){x.phase=x.i?'value':'reason';x.h=0}
+   if(right){x.phase=x.i?'value':'reason';x.h=0;x.keep=0}
    else{
     support();x.miss++;x.h=Math.min(3,x.h+1);
     const first=a===s.a||comm&&a===s.b;
@@ -68065,9 +68134,17 @@ function open(back,bridge){
   else if(id==='erase')x.num=x.num.slice(0,-1);
   else if(id==='mathHelp'){support();msg=calcHint(s)}
   else if(id==='ok'){
-   if(+x.num!==s.v){support();msg='式は合っているよ。'+calcHint(s);x.num=''}
-   else if(x.i===p.steps.length-1){x.phase='end';x.end=date()}
-   else{x.i++;x.phase='build';x.tokens=[];x.num='';x.h=0;msg=s.why}
+   const correct=+x.num===s.v;
+   if(direct&&!x.i&&!x.numeric){x.numeric=correct?'ok':'miss';x.numericAid=!!x.help}
+   if(!correct){
+    support();x.num='';
+    if(direct){x.h=Math.min(3,x.h+1);msg='もう一度。'+s.help[x.h-1]}
+    else msg='式は合っているよ。'+calcHint(s);
+   }else{
+    if(direct&&!x.i){x.quick=true;x.win=date()}
+    if(x.i===p.steps.length-1){x.phase='end';x.end=date()}
+    else{x.i++;x.phase='build';x.tiles=false;x.tokens=[];x.keep=0;x.num='';x.h=0}
+   }
   }
   record();
  };
@@ -68103,7 +68180,7 @@ function make(k,n){
   let v=fix([a+b,a-b,a*b,a/b][ops.indexOf(op)]);
   const formula=[a,op,b];
   const numbers=mix([a,b,...spares],seed+steps.length*13);
-  steps.push({type:'build',q:method||tag+'を出す式は？',a:formula,numbers,why,label:'式'});
+  steps.push({type:'build',q:method||tag+'を出す式は？',tag,a:formula,numbers,why,label:'式'});
   steps.push({type:'num',q:formula.join(' ')+' ＝ ？',a:v,u,why:'出したいのは「'+tag+'」。計算スペースも使えるよ。',label:'計算',memo:tag+'　'+formula.join(' ')+' ＝ '+v+u,eq});
   return v;
  }
@@ -68260,7 +68337,7 @@ const passed=x=>['solo','pair'].includes(x.mode)&&x.first==='ok'&&!x.support;
 const assess=x=>x.mode==='solo'||x.mode==='pair';
 const fmtSec=n=>Math.floor(n/60)+'分'+n%60+'秒';
 const display=(v,u)=>u==='時刻'?Math.floor(v/100)+'時'+String(v%100).padStart(2,'0')+'分':String(v)+u;
-const labels=['図','式','読み取り','答えるもの','位置','境目','計算','答え','途中の値','見直し','助け'];
+const labels=['図','式','数の答え','読み取り','答えるもの','位置','境目','計算','答え','途中の値','見直し','助け'];
 function brief(x){
  let s=x.mode==='fix'?'見直し':x.mode==='guide'?'いっしょに':(x.mode==='pair'?'２問通し':'別問')+(passed(x)?' 初答○':x.first==='miss'?' 初答を直す':x.first==='blank'?' 空欄':x.support?' 補助あり':'');
  if(x.issue&&labels.includes(x.issue))s+='・'+x.issue+'で確認';
@@ -68399,7 +68476,15 @@ function open(back,full=false){
   redraw();
  }
  function guided(x,t){
-  return !assess(x)||x.support?t.steps[x.i]:null;
+  if(assess(x)&&!x.support)return null;
+  const step=t.steps[x.i],num=t.steps[x.i+1];
+  if(step?.type!=='build'||num?.type!=='num'||x.tiles===true||(x.tiles==null&&x.parts.length))return step;
+  const tag=step.tag;
+  const q=tag==='差の区切りの数'?'差は何区切り分？':tag==='右の値'?'等号の右側は、いくつ？':
+   tag==='□'?'□に入る数は？':tag.endsWith('か')?tag.slice(0,-1)+'？':tag+'は？';
+  const why=t.k===0&&step.a[1]==='×'?'その段の右はしまでを、正方形に並べてみよう。':step.why;
+  return {...num,q,why,label:'数の答え',direct:true};
+
  }
  function control(x,t,s){
   const paired=x.mode==='pair',assist=!assess(x)||x.support;
@@ -68415,7 +68500,7 @@ function open(back,full=false){
   if(eq)text+='<p class="gNow">今の式　'+eq+'</p>';
   const ready=paired||x.mode==='solo'&&!x.support;
   if(ready)text+='<div class="gSub">紙か計算スペースに、考えた式も残そう。</div>';
-  if(assist&&s&&x.i===t.steps.length-1&&s.a===t.answer){
+  if(assist&&s&&x.i+(s.direct?1:0)===t.steps.length-1&&s.a===t.answer){
    text+='<div class="gSub">最後に、聞かれたものと単位を見てね。</div>';
   }
   text+='<h2>'+(s?s.q:ready?'答えを入れよう':'聞かれた答えは？')+'</h2>';
@@ -68430,9 +68515,10 @@ function open(back,full=false){
     '<div class="gNums">'+(arr.length===1?ops:s.numbers).map((v,j)=>button('part'+j,v,'',arr.length===3)).join('')+'</div>'+
     button('formula','式をたしかめる','go',arr.length!==3);
    else text+=keys(x,t,s,paired);
+   if(build||s?.direct)text+=button('switchInput',build?'答えを入れる':'式で考える','mode111');
    text+=light(button('pad','計算スペース'+(x.strokes.length?' •':''))+(paired?'':button('help',ready?'一緒に解く':x.help?'ここを教えて':'ヒント')));
   }
-  if(assist&&x.i&&!pad)text+='<div class="gSub">合っていたところは残るよ。続きはあとでも大丈夫。</div>';
+  if(assist&&x.i&&!pad&&x.wrong)text+='<div class="gSub">合っていたところは残るよ。</div>';
   return text;
  }
  function timer(){
@@ -68456,7 +68542,7 @@ function open(back,full=false){
   }
  }
  function next(x){
-  x.i++;x.parts=[];x.val='';x.help=x.wrong=0;msg='';
+  x.i++;x.parts=[];x.val='';x.help=x.wrong=0;msg='';delete x.tiles;delete x.keep;
  }
  function miss(x,s,why){
   mark(x,s?.label||'答え');x.wrong++;
@@ -68466,7 +68552,9 @@ function open(back,full=false){
  function formula(x,s){
   const a=s.a,b=x.parts,comm=['＋','×'].includes(a[1]);
   const pass=(n,m)=>n===a[0]&&m===a[2]||comm&&n===a[2]&&m===a[0];
-  if(pass(b[0],b[2])&&b[1]===a[1]){next(x);return}
+  if(pass(b[0],b[2])&&b[1]===a[1]){
+   const val=x.val;next(x);x.val=val;return;
+  }
   const first=b[0]===a[0]||comm&&b[0]===a[2];
   if(pass(b[0],b[2])){x.keep=b[2];x.parts=b.slice(0,1);miss(x,s,'２つの数は合っているよ。記号を考えよう。 '+s.why)}
   else if(first){x.parts=b.slice(0,b[1]===a[1]?2:1);miss(x,s,'合っているところまで残したよ。 '+s.why)}
@@ -68476,6 +68564,7 @@ function open(back,full=false){
   if(!valOK(x))return;
   const v=Number(x.val);
   if(s){
+   if(s.direct&&v===s.a){x.i++;delete x.tiles;delete x.keep;x.parts=[]}
    if(v===s.a&&x.i===t.steps.length-1&&v===t.answer){finish();return}
    if(v===s.a)next(x);else{miss(x,s);x.val=''}
    return;
@@ -68506,6 +68595,7 @@ function open(back,full=false){
   }
   const x=current(),t=make(x.k,x.n),s=guided(x,t);
   msg='';
+  if(a==='switchInput'&&(s?.direct||s?.type==='build'))x.tiles=!!s.direct;
   if(a==='pad')pad=!pad;
   if(a==='undo')x.strokes.pop();
   if(a==='review'){
@@ -68529,7 +68619,7 @@ function open(back,full=false){
    else{
     mark(x,s?.label||'答え');x.help++;
     if(x.help>1){
-     const response=s?s.type==='build'?s.a.join(' '):s.a:t.unit==='時刻'?display(t.answer,t.unit)+'（入力は'+t.answer+'）':display(t.answer,t.unit);
+     const response=s?s.direct&&x.help===2?t.steps[x.i].a.join(' '):s.type==='build'?s.a.join(' '):s.a:t.unit==='時刻'?display(t.answer,t.unit)+'（入力は'+t.answer+'）':display(t.answer,t.unit);
      msg=(s?s.why:t.tip)+'　この一歩は「'+response+'」。自分で確かめてみよう。';
     }
    }
