@@ -6720,6 +6720,43 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 #newtonEx .mode111,#imozuruEx .mode111,#yakusuEx .mode111{white-space:nowrap}
 #newtonEx .mode111,#imozuruEx .mode111,#yakusuEx .mode111{border:1px solid currentColor;background:transparent;color:inherit;font:700 13px/1.25 system-ui;border-radius:12px;min-height:44px;padding:4px 7px;margin-left:auto;cursor:pointer;touch-action:manipulation}
 </style>
+<style id="styles114">
+/* 計算１問と仕上げのシール */
+.cat114{--ink114:#973d2a;display:inline-flex;flex-direction:column;flex:none;align-items:center;background:#fff0cf;color:var(--ink114);border:2px solid white;outline:1px solid #edbf86;border-radius:20px 20px 13px 13px;width:66px;padding:2px;box-shadow:0 2px 0 #743f2514;line-height:1.1}
+.cat114.chef114{--ink114:#225955;background:#d0f3e9;outline-color:#7dbeb3}
+.cat114 svg.cat,#goal23 .cat114 svg.cat,#asa .cat114 svg.cat{display:block;width:41px;height:41px;max-height:none;max-width:none;margin:0;overflow:visible}
+.cat114 b,#goal23 .cat114 b,#asa .cat114 b{color:var(--ink114);font-size:10px;font-weight:800;line-height:1.25;white-space:nowrap}
+#asa .album114{margin-top:6px;border-top:1px solid #edf0f1}
+#asa .album114 summary{font-size:15px;color:#285269}
+#asa .album114>div{max-height:248px;overflow:auto;padding:2px}
+#asa .album114>div>div{display:flex;align-items:center;gap:10px;padding:7px;background:#fffaf2;border-radius:14px;margin:4px auto}
+#asa .album114 small{min-width:68px;line-height:1.4;color:#4f4840}
+#goal23 .treat114,#cTreat114{width:100%;display:flex;gap:13px;align-items:center;justify-content:center;font-size:16px;color:#513420;background:#fff7e6;border:1px solid #efdfc6;border-radius:16px;line-height:1.4;padding:6px 3px;text-align:left}
+#goal23 .treat114{background:#f0f9f6;color:#17493e;border-color:#b5dcd3;margin:8px auto}
+#cTreat114 small{font-size:13px;display:block}
+#calc #cNextDock.two114{display:grid;grid-template-columns:1fr 1.3fr;gap:7px;align-items:center}
+#cNextDock.two114 .btn{min-height:46px;font-size:16px;line-height:1.3;padding:9px 2px;width:100%;min-width:0}
+#cTreat114,#cGoal114{grid-column:1/-1}
+#calc #cNextDock [hidden],#calc #cNextDock[hidden]{display:none!important}
+#cNextDock #cPause114{color:#365772;background:#eff4fb;border:1px solid #cbdae6}
+#calc #cNextDock.plus114 #cNext{background:#edf9f5;color:#155648;border:1px solid #a9dbce}
+#sh22Offer #offer114 svg.paw{height:30px;width:30px;fill:#187769}
+#asa .m30Home .start114{font-weight:700;font-size:14px;color:#1d6252;margin:3px 0 6px}
+#asa .m30Home .start114 .paw{fill:#28836a;vertical-align:middle;margin-right:5px;width:17px;height:17px}
+#asa .m30Home .switch114{background:#fff8e6;color:#71481d;min-height:44px;border:1px solid #ead2a6;font-size:15px;font-weight:700;width:100%;margin:5px 0;border-radius:14px}
+#asa .m30Home .first114 .m30Title strong{font-size:14px}
+#asa .m30Home .first114 .m30Title b{font-size:13px}
+#asa .m30Home .first114 .m30Guide{display:none}
+@media(max-height:650px){
+ #cNextDock.two114{padding-top:5px;gap:5px}
+ #cNextDock.two114 .btn{min-height:44px;padding:7px 2px;font-size:15px}
+ #cTreat114{padding:3px;gap:8px;font-size:15px}
+ #cTreat114 small{font-size:12px}
+ #cTreat114 .cat114 svg.cat{width:29px;height:29px}
+ #cTreat114 .cat114{width:50px;padding:0}
+ #calc:has(#cNextDock.two114:not([hidden])) .cheer{margin:2px auto;padding-top:2px;padding-bottom:2px}
+}
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -6873,7 +6910,8 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
         <div class="erow fixed"><span>そのうち、自力でもう一度できたら</span><input id="redo2YenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="自力でもう一度できたときの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>カード1セットおわったら（自動で入る）</span><input id="cardYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="カード1セットの金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>あそぶ<span class="playNw">（段階クリア1つ）</span></span><input id="playYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="あそぶの段階クリア1つの金額（ハムコイン）"><span></span></div>
-        <div class="erow fixed"><span>計算と逆算（1日1回）</span><input id="calcYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算と逆算の1日1回の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>計算５問の基本額（０で両方休み）</span><input id="calcYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算と逆算の1日1回の金額（ハムコイン）"><span></span></div>
+        <div class="erow fixed"><span>５問完了ボーナス（１日１回）</span><input id="calcBonus114" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="計算５問の追加額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>算数（1問）</span><input id="sansuYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="算数1問の金額（ハムコイン）"><span></span></div>
         <div class="erow fixed"><span>社会の語句を書く（5語）</span><input id="kakuYenIn" type="number" inputmode="numeric" min="0" max="100000" step="10" aria-label="社会の語句を5語書いたときの金額（ハムコイン）"><span></span></div>
         <div class="acts"><button class="cancel" id="editCancel">やめる</button><button class="save" id="editSave">保存する</button></div>
@@ -6994,7 +7032,7 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
     <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="と">と<small>帯分数</small></button>
     <button data-key="0">0</button><button data-key=".">.<small>小数</small></button><button class="go" data-key="go">こたえる</button>
   </div></div>
-  <div class="dock" id="cNextDock" hidden><button class="btn main" id="cNext">つぎへ</button></div>
+  <div class="dock" id="cNextDock" hidden><div id="cTreat114" role="status" hidden></div><button type="button" class="btn main" id="cGoal114" hidden>さいごまで１問へ</button><button type="button" class="btn ghost" id="cPause114" hidden>ここで休む</button><button class="btn main" id="cNext">つぎへ</button></div>
 </section>
 
 <section class="view" id="r2v" hidden>
@@ -9403,7 +9441,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       const c = x.c, p = x.p;
       const item = makeItem(Pb, {
         id: 'gyaku-calc', calc: true, ref: '計算と逆算　' + (p.label || (Pb.plain ? '計算' : '逆算')), start: '計算するたびに、式が短くなっていくよ。いっしょに解いた問題は、1回目の正解には数えないよ。',
-        onHelp: () => { if (c.state === 'input' && c.list[c.i] === p) c.tries = Math.max(1, Number(c.tries) || 0); }
+        onHelp: () => { if (c.state === 'input' && c.list[c.i] === p) { c.tries = Math.max(1, Number(c.tries) || 0); if(!Array.isArray(c.help114))c.help114=[]; c.help114[c.i]=true; hook()?.backup114?.(); } }
       });
       const G = gs.get(item);
       titleNow = Pb.plain ? '一歩ずつ計算' : null;
@@ -13287,7 +13325,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const dailyNow = () => { const k = dayKey(Date.now()); const d = ui.daily; return d && d.d === k ? d : { d: k, calc: 0, cards: 0 }; };
   const markDaily = kind => { const d = dailyNow(); d[kind] = (d[kind] || 0) + 1; ui.daily = d; saveUI(); };
   // どこまでやった？（progJs）が読むだけ：記録と、ほかの画面と同じ数え方の関数を返す。記録は書きかえない
-  window.__nekoProg = () => ({ D, practice21, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats, trSum, trLines, kwSum, studySteps:sqMLine, studyExtras:()=>studyExtras(), kwOn: !!kw });
+  window.__nekoProg = () => ({ D, practice21, redoGroups, rec, redoP, logSt, calcSt, ui, pkey, marks, solves, visDecks, lockedN, allItems, examName, daysLeft, streakN, dayKey, openReport, setTab, startCalc, CALC_N, sess, sqStats, trSum, trLines, kwSum, studySteps:sqMLine, studyExtras:()=>studyExtras(), goalCat114, kwOn: !!kw });
   /* ---------- おうちの人に送る記録 ---------- */
   const LKEY = 'tangocho-log-v1';
   const logSt = (() => { const v = readLS(LKEY); return { d: v.d && typeof v.d === 'object' ? v.d : {}, sent: Number(v.sent) || 0, since: Number(v.since) || Date.now() }; })();
@@ -13676,6 +13714,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       : '<div class="csteps"><p class="cright">答えは' + Calc.valH(p.ans) + '</p>' + steps + '</div>';
     $('cKeysDock').hidden = true; $('cNextDock').hidden = false;
     $('cNext').textContent = c.i + 1 < c.list.length ? 'つぎへ' : 'おわり';
+    calcResult114(c);
   }
 
   const calcSubmit = () => {
@@ -13688,7 +13727,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (r === 'reduce') { tell('あと少し！約分できるよ'); return; }
     if (r === 'mixed') { tell('帯分数の分数のところは、1より小さくしてね'); return; }
     if (r === 'no' && c.tries === 1 && c.buf === c.prev) { tell('さっきと同じ答えだよ。式を見直してね'); return; }
-    if (r === 'no' && c.tries === 0) { c.tries = 1; c.prev = c.buf; snd('miss'); catPeek(); tell('ちがうみたい。式を見直して、もう1回（⌫で直せるよ）'); showAns(); return; }
+    if (r === 'no' && c.tries === 0) { c.tries = 1; c.prev = c.buf; track114(c); snd('miss'); catPeek(); tell('ちがうみたい。式を見直して、もう1回（⌫で直せるよ）'); showAns(); return; }
     const ok = r === 'ok', first = c.tries === 0;
     try { if (window.NekoBag) window.NekoBag.ans({ ok, fix: ok && !first, where: 'calc' }); } catch (e) {}   // 推しねこバッグ
     c.state = 'result';
@@ -13698,6 +13737,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (ok) { snd('ok'); meow(1); catBurst(12); tell(first ? pick(['にゃー！せいかい！', 'すごいにゃ！', 'てんさい！', 'かんぺき！']) : '見直して正解できたね！', pick(['happy', 'love', 'wink'])); }
     else { snd('miss'); tell('だいじょうぶ。とき方を見て、次につなげよう'); }
     if((!ok||!first)&&c.firstSlip30==null)c.firstSlip30=c.i;
+    if(c.day30){
+      if(!Array.isArray(c.out114))c.out114=[];
+      c.out114[c.i]=ok?(first?'first':'fix'):'miss';
+      track114(c);
+    }
     c.right30=ok; m30Feedback(c,p,ok);
     if (p.again && ok && first) calcSt.miss = calcSt.miss.filter(x => x.mid !== p.mid);
     else if (p.again) { const h = calcSt.miss.find(x => x.mid === p.mid); if (h) h.sid = c.t0; }
@@ -13709,6 +13753,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const calcNext = () => { const c = csess; if (!c || c.state !== 'result') return; c.i++; if (c.i >= c.list.length) finishCalc(); else {renderCalcQ();m30Backup();} };
   const finishCalc = () => {
     const c = csess; clearInterval(cTimer);
+    if(c.day30===m30Today()&&c.list.length===CALC_N){
+      const k114=dayKey(Date.now()),l114=logSt.d[k114];
+      if(!calcSt.days[k114]?.sets&&l114?.try114?.count===CALC_N)
+        log114(l=>{l.try114={...l.try114,done:true}});
+    }
     m30ChooseCheck(c);
     if(c.day30){m30Draft=null;writeLS(C30,{});}
     const sec = Math.max(1, Math.round((Date.now() - c.t0) / 1000)), n = c.list.length, k = dayKey(Date.now());
@@ -13733,9 +13782,12 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     $('againBtn').textContent = 'もう' + CALC_N + '問'; $('againBtn').dataset.next = '';
     $('againWeak').hidden = true;
     // 計算と逆算のおこづかい：その日の最初の1回だけ。正解の数は問わない
-    const paid0 = calcPaid(), cgot = calcYen > 0 && !paid0 ? addReward('計算と逆算', calcYen, 'calc') : 0;
+    const bonus114=n===CALC_N?calcBonus:0;
+    const detail114=bonus114?'基本'+yen(calcYen)+'＋ボーナス'+yen(bonus114):'';
+    const paid0 = calcPaid(), cgot = calcYen>0&&n===CALC_N&&!paid0 ?
+      addReward('計算と逆算'+(detail114?'（'+detail114+'）':''),calcYen+bonus114,'calc') : 0;
     $('calcPay').hidden = !(cgot || cgot === null || (calcYen > 0 && paid0));
-    $('calcPay').innerHTML = cgot ? '<b>+' + ym(cgot) + '</b><small>計算と逆算のおこづかい（1日1回）</small>'
+    $('calcPay').innerHTML = cgot ? '<b>+' + ym(cgot) + '</b><small>'+(detail114||'計算と逆算')+'（１日１回）</small>'
       : cgot === null ? 'おこづかいの記録ができませんでした' : 'きょうの分は、もう入っているよ<small>計算と逆算のおこづかいは1日1回</small>';
     csess = null;
     show('done');
@@ -13743,7 +13795,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     snd('done'); meow(3); catRain(perfect ? 60 : 30);
   };
   const leaveCalc = () => { m30Backup();clearInterval(cTimer); if (csess) { calcSt.lastSid = csess.t0; saveCalc(); } csess = null; show('main'); renderMain(); };
-  window.__nekoGy = { Calc, now: () => csess };   // 一歩ずつ逆算（gyakuJs）が読むだけ：計算エンジンと、計算の画面のいまの問題（助けを使ったら tries を1にする）
+  window.__nekoGy = { Calc, now: () => csess, backup114:m30Backup };   // 一歩ずつ逆算（gyakuJs）が読むだけ：計算エンジンと、計算の画面のいまの問題（助けを使ったら tries を1にする）
 
   /* reward cat video (plain files in cats/) */
   // 見た動画の記録：{動画の名前: 見た日時} だけ。見てから30日たった動画は、また「まだ見ていない」にもどる
@@ -13948,7 +14000,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const PLAY_K = /^[a-z][a-z0-9]{0,15}:[A-Za-z0-9_-]{1,24}$/; // 'ゲームのid:段階'
   let kakuYen = 10; // 社会の語句を書く（KW）：5語おわるごと（0で止まる。おうちの人が「社会の語句を書く（5語）」で変えられる）
   let sansuYen = 10; // きょうの算数（sq）：段で解く算数の1問ごと（同じカードはその日1回。0で止まる。おうちの人が「算数（1問）」で変えられる）
-  let calcYen = 20; // 計算と逆算：その日の最初の1回を終えたら入る（ご家庭「つける」。30分で100円の目安、計算と逆算は5〜8分）
+  let calcYen = 20; let calcBonus = 30; // 計算と逆算：その日の最初の1回を終えたら入る（ご家庭「つける」。30分で100円の目安、計算と逆算は5〜8分）
   let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, redo2Yen = 30, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
   const CARD_MIN = 5; // 5枚より少ないセットはおこづかいに数えない
   // 2026-12-11 ご家庭「上限でﾊﾑｺｲﾝがもらえなくなるのはやめたい（モチベーションが下がる）。バランスは声掛けでとる」で、
@@ -13963,7 +14015,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // 残高＝paidAt のない記録の合計−取り消していない xfers の合計。前の「おこづかいをもらった」（paidAt）は残高に入らないので、移し替えはいらない
   const objsOf = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : [];
   const rowsOf = a => objsOf(a).map(x => Number.isFinite(x.yen) && Number.isFinite(x.at) ? x : Object.assign({}, x, { yen: Number(x.yen) || 0, at: Number(x.at) || 0 }));
-  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen, playYen, playPaid, sansuYen, kakuYen });
+  const moneyObj = () => ({ prices, ledger, xfers, redoYen, vidYen, redo2Yen, tgN, tgYen, cardYen, cardMax, capBase, capRedo, capKako, capMax, calcYen, calcBonus, playYen, playPaid, sansuYen, kakuYen });
   // 渡した記録は別のキーにも写しておく。古い版の画面が tangocho-money-v1 を書きかえて xfers を落としても、読み込みで合わせてもどす
   // （渡した記録は消さずに「取り消し」の印をつけるだけなので、両方を合わせても数がふえすぎることはない）
   const XKEY = MKEY + '-x';
@@ -14000,6 +14052,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
           if (!Number.isFinite(o.playYen) && Number.isFinite(mp.playYen) && mp.playYen >= 0) playYen = Math.round(mp.playYen);
           if (mp.playPaid && typeof mp.playPaid === 'object' && !Array.isArray(mp.playPaid)) for (const [pk, pv] of Object.entries(mp.playPaid).slice(0, 3000)) if (!Object.prototype.hasOwnProperty.call(playPaid, pk) && (pk === '*' || PLAY_K.test(pk)) && Number.isFinite(pv)) playPaid[pk] = pv;
         } }
+        calcBonus = Number.isInteger(o.calcBonus) && o.calcBonus >= 0 && o.calcBonus <= 100000 ? o.calcBonus : 30;
         calcYen = Number.isFinite(o.calcYen) && o.calcYen >= 0 ? Math.round(o.calcYen) : 20; // 前の版の記録には無いので、そのときは20
         sansuYen = Number.isFinite(o.sansuYen) && o.sansuYen >= 0 ? Math.round(o.sansuYen) : 10; // きょうの算数（sq）。前の版の記録には無いので、そのときは10
         kakuYen = Number.isFinite(o.kakuYen) && o.kakuYen >= 0 ? Math.round(o.kakuYen) : 10; // 社会の語句を書く（KW）。前の版の記録には無いので、そのときは10
@@ -14110,9 +14163,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if ($('playYenIn').value.trim() === '' || !Number.isFinite(pyy) || pyy < 0 || pyy > 100000) pyy = playYen;
     playYen = pyy;
     calcYen = ccy;
+    const prevBonus=calcBonus, val114=$('calcBonus114').value;
+    if(val114.trim() && Number.isInteger(+val114) && +val114>=0 && +val114<=100000)calcBonus=+val114;
     if (commit(next, ledger, ry, vy, ty, cy, cardMax, r2y)) closeEdit();
     if (editing) playYen = playB; // あそぶの金額も、もとにもどす
-    if (editing) calcYen = calcB; // 計算と逆算の金額も、もとにもどす
+    if (editing) calcYen = calcB; if(editing)calcBonus=prevBonus; // 計算と逆算の金額も、もとにもどす
     if (editing) sansuYen = sqB; // 算数（1問）の金額も、もとにもどす
     if (editing) kakuYen = kwB; // 社会の語句を書く（5語）の金額も、もとにもどす
     renderMoney();
@@ -14807,6 +14862,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const b = e.target.closest('[data-deck]'); if (b) startDeck(b.dataset.deck, b.dataset.part || null); else if (e.target.closest('#weakAllBtn')) startWeak();
   });
   $('cKeys').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) calcKey(b.dataset.key); });
+  $('cGoal114').addEventListener('click',()=>pause114(true));
+  $('cPause114').addEventListener('click',()=>pause114(false));
   $('cNext').addEventListener('click', calcNext);
   $('cQuit').addEventListener('click', leaveCalc);
   $('cFb').addEventListener('click', e => { if (e.target.closest('#cHow')) { const st = $('cSteps'); if (st) { st.hidden = !st.hidden; $('cHow').textContent = st.hidden ? 'とき方を見る' : 'とき方をとじる'; } } });
@@ -14897,7 +14954,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('onceAdd').addEventListener('click', addOnce);
   $('log').addEventListener('click', e => { const b = e.target.closest('[data-undo]'); if (b) undo(b.dataset.undo); });
   $('editBtn').addEventListener('click', openEdit);
-  $('editBtn').addEventListener('click', () => { $('calcYenIn').value = calcYen; });
+  $('editBtn').addEventListener('click', () => { $('calcYenIn').value = calcYen; $('calcBonus114').value=calcBonus; });
   $('editBtn').addEventListener('click', () => { $('sansuYenIn').value = sansuYen; }); // 算数（1問）の金額
   $('editBtn').addEventListener('click', () => { $('kakuYenIn').value = kakuYen; }); // 社会の語句を書く（5語）の金額
   $('editBtn').addEventListener('click', () => { $('playYenIn').value = playYen; }); // あそぶ（段階クリア1つ）の金額 // 計算と逆算（1日1回）の金額
@@ -14941,7 +14998,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       return;
     }
     if (view === 'calc' && csess) {
-      if (csess.state === 'result') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); calcNext(); } return; }
+      if (csess.state === 'result') { if(e.target?.closest?.('#cPause114,#cGoal114,#cHow'))return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); calcNext(); } return; }
       if (/^[0-9]$/.test(e.key) || e.key === '.' || e.key === '/') calcKey(e.key);
       else if (e.key === 'Backspace') { e.preventDefault(); calcKey('del'); }
       else if (e.key === 'Enter') { e.preventDefault(); calcKey('go'); }
@@ -15216,9 +15273,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if(!steps.length||s.rest)return '';
     const finished=steps.every(t=>t.done);
     const later=t=>s.skip.includes(t.id)&&!t.done;
-    const cls=finished?' m30Done':'';
+    const cls=finished?' m30Done':cur?.id==='calc'?' first114':'';
     const duration=exam?'過去問 '+minutes+'分':'目安 '+minutes+'分';
-    const badge=finished?'算数 おつかれさま！':'きょうの算数';
+    const badge=finished?'算数 おつかれさま！':cur?.id==='calc'?'算数は１問から':'きょうの算数';
     let h='<div class="m30Box'+cls+'"><div class="m30Title"><strong>'+badge+'</strong><b>'+duration+'</b></div>';
     h+='<ol class="m30Lane">'+steps.map((t,i)=>{
       const here=t===cur, status=t.done?(t.result==='答えを見た'?'見':'✓'):later(t)?'後':i+1;
@@ -17957,7 +18014,14 @@ const createDataURL = function(width, height, getPixel) {
   let sh22Shown='';
   function sh22AfterSet(){
     const now=new Date(),iso=asaDay(now),s=asaRead(iso);
-    if(!D||!asaPriv||!sh22Day(iso,s,asaRule(now))||sh22Shown===iso||window.Shiki22.done())return;
+    if(!D||!asaPriv||!sh22Day(iso,s,asaRule(now))||sh22Shown===iso)return;
+    if(m30On(iso)){
+      const o=current114();
+      if(!o||!o.cur||o.p.bundle.exam||s.skip.length||logSt.d[dayKey(Date.now())]?.offer114)return;
+      if(cardOffer114($('sh22Offer'))){sh22Shown=iso;return}
+      if(o.p.bundle.steps.length===1||o.p.bundle.steps.some(v=>v.done))return;
+    }
+    if(window.Shiki22.done())return;
     sh22Shown=iso;
     const box=$('sh22Offer');
     box.innerHTML=window.Shiki22.entry();
@@ -17976,6 +18040,132 @@ const createDataURL = function(width, height, getPixel) {
       if(D&&aesKey&&asaDay(new Date())===iso&&eligible()?.it.id===x.it.id)openBlank(x.it.id);
     }}:null);
   };
+  // １日２種類。算数の既存の学習記録と分けて、先頭の５問の経過だけを残す。
+  function cat114(iso,goal=false){
+    const seed=Math.floor(Date.parse(iso)/86400000)+(goal?3:0);
+    const i=seed%6, j=(Math.floor(seed/6)+2*i+(goal?1:0))%6;
+    const name=['みかん','ごま','くろみつ','しらたま','あんみつ','きなこ'][i];
+    const accent=['#b53452','#03765b','#4b5db4','#9a5217','#99458e','#00748f'][j];
+    const baker=goal?'<path d="M42 28 40 18C21 11 42 -4 50 7Q60 -6 70 7C85 -3 96 16 80 18L78 28Z" fill="white" stroke="#905338" stroke-width="2"/><path d="M42 22H79" stroke="'+accent+'" stroke-width="4"/>':
+      '<path d="M57 28Q33 31 44 16L58 21Q71 2 78 17Q79 29 62 26Z" fill="'+accent+'" stroke="white" stroke-width="2"/><circle cx="59" cy="23" r="4" fill="#ffde78"/>';
+    const ribbon='<path d="M36 83Q60 92 84 83L83 91Q60 99 37 91Z" fill="'+accent+'"/><circle cx="60" cy="95" r="5" fill="#ffd258" stroke="#a75511" stroke-width="1.6"/>';
+    return '<span class="cat114'+(goal?' chef114':'')+'">'+catSVG(goal?'love':'wink',i).replace('</svg>',ribbon+baker+'</svg>')+'<b>'+name+(goal?'店長':'')+'</b></span>';
+  }
+  const fresh114=d=>m30On(d)&&d===m30Today();
+  function log114(f){
+    const k=dayKey(Date.now()),before=logSt.d[k],l={...before};
+    f(l);logSt.d[k]=l;
+    if(saveLog())return true;
+    if(before)logSt.d[k]=before;else delete logSt.d[k];
+    m30Warning=true;return false;
+  }
+  function track114(c,done=false){
+    if(!fresh114(c.day30)||!c.list||c.list.length!==5||calcSt.days[dayKey(Date.now())]?.sets)return false;
+    const n=c.i+Number(c.state==='result');
+    const q={count:n,first:c.ok,fix:c.retry,pending:c.state==='input'&&c.tries===1,done,review:0,reviewOK:0};
+    q.help=Array.isArray(c.help114)?c.help114.slice(0,n).filter(Boolean).length:0;
+    q.helpOK=0;
+    for(let i=0;i<n;i++){
+      if(c.help114?.[i]&&c.out114?.[i]==='fix')q.helpOK++;
+      if(!c.list[i].again)continue;
+      if(c.out114?.[i]){q.review++;if(c.out114[i]==='first')q.reviewOK++}
+    }
+    return log114(l=>{l.try114=q});
+  }
+  function goalCat114(day,save){
+    if(!fresh114(day))return '';
+    const k=dayKey(Date.now());
+    if(!logSt.d[k]?.goal114&&!(save&&log114(l=>{l.goal114=true})))return '';
+    return '<div class="treat114">'+cat114(day,true)+'<span>さいごまでのシール<br><strong>店長がお出迎え！</strong></span></div>';
+  }
+  function album114(){
+    const dates=[];
+    for(const [d,l] of Object.entries(logSt.d)){
+      if(!l||(!l.try114?.count&&!l.goal114)||!/^\d{4}-\d\d?-\d\d?$/.test(d))continue;
+      const iso=d.split('-').map(v=>v.padStart(2,'0')).join('-');
+      if(!m30On(iso)||iso>m30Today())continue;
+      dates.push([iso,Number(l.try114?.count)>0,!!l.goal114]);
+    }
+    if(!dates.length)return '';
+    const total=dates.reduce((s,[d,x,y])=>s+Number(x)+Number(y),0);
+    return '<details class="album114" id="album114"><summary>ねこのシール帳　'+total+'枚</summary><div>'+
+      dates.sort(([a],[b])=>b.localeCompare(a)).map(([d,x,y])=>'<div><small>'+mdj(d)+'</small>'+(x?cat114(d):'')+(y?cat114(d,true):'')+'</div>').join('')+'</div></details>';
+  }
+  function current114(){
+    const now=new Date(),d=asaDay(now);
+    if(!D||!asaPriv||!m30On(d)||!asaCache||asaCache.day!==d||asaCache.rest)return null;
+    const st=asaRead(d),p=asaBuild(now,asaPriv,st);
+    if(!p.bundle||p.bundle.exam)return null;
+    return {d,st,p,cur:asaChoice(p.list,st),goal:p.bundle.steps.find(t=>t.goal23&&!t.done&&!st.skip.includes(t.id))};
+  }
+  function take114(t,o){
+    if(!t||!o||o.d!==m30Today()||t.done)return;
+    const {st,p}=o;
+    st.hold=t.id;st.route30=m30Route(p.bundle);asaSave();asaPaint();asaStart(t);
+  }
+  function calcResult114(c){
+    const active=fresh114(c.day30);
+    const more=active&&c.i<4;
+    const side=more&&c.i===0?current114()?.goal:null;
+    $('cPause114').hidden=!more;
+    $('cGoal114').hidden=!side;
+    $('cNextDock').classList.toggle('two114',!!more);
+    $('cNextDock').classList.toggle('plus114',!!side);
+    const dock=$('cNextDock');
+    dock.style.pointerEvents='none';
+    setTimeout(()=>{dock.style.pointerEvents=''},480);
+    $('cNext').className='btn '+(side?'ghost':'main');
+    if(side)$('cGoal114').textContent=(side.pair30?'見直しまで２問':'さいごまで１問')+'へ　→';
+    if(more)$('cNext').textContent='計算 '+(c.i+2)+'問目へ';
+    const treat=$('cTreat114');
+    const stamped=active&&c.i===0&&logSt.d[dayKey(Date.now())]?.try114?.count>0;
+    treat.hidden=!stamped;
+    treat.innerHTML=stamped?cat114(c.day30)+'<span><b>１問目のシール！</b><small>今日のうちなら続きから。</small></span>':'';
+    if(active)$('cFill').style.width=((c.i+1)*20)+'%';
+  }
+  function pause114(toGoal){
+    const c=csess;
+    if(!c||c.state!=='result'||c.i>=4||!c.day30)return;
+    const day=c.day30;
+    if(!fresh114(day)){leaveCalc();return}
+    // Record the next blank input before leaving, without answering it.
+    calcNext();leaveCalc();
+    if(ui.tab!=='today')setTab('today');
+    if(toGoal){
+      const o=current114();
+      if(o?.goal)take114(o.goal,o);
+    }
+  }
+  function cardOffer114(box){
+    const o=current114(),t=o?.cur;
+    if(!t?.m30||!['calc','review','mredo30','math'].includes(t.id)||t.done)return false;
+    const l=logSt.d[dayKey(Date.now())];
+    if(l?.try114||l?.goal114||l?.offer114||!log114(x=>{x.offer114=true}))return false;
+    const label=t.id==='calc'?'計算を１問だけ':t.goal23?(t.pair30?'算数　見直しまで２問':'算数　さいごまで１問'):'算数の解き直し１問';
+    box.innerHTML='<button type="button" class="sh22Entry" id="offer114">'+PAW+'<span><strong>'+label+'</strong><small>今やってみる？　あとでもいいよ。</small></span><b>›</b></button>';
+    box.firstElementChild.onclick=()=>{
+      const a=current114();
+      if(a?.d!==o.d||a.cur?.id!==t.id){box.replaceChildren();return}
+      leavePlay();setTab('today');take114(a.cur,a);
+    };
+    return true;
+  }
+  function calcHint114(t,draft){
+    const ready=draft?.state==='result',pos=draft?.i||0;
+    const amount=calcYen>0&&!calcPaid()?'５問で '+yen(calcYen+calcBonus)+'ﾊﾑｺｲﾝ。':'';
+    if(!draft){
+      t.title='計算と逆算　まず１問';
+      t.hint='１問でねこのシール。'+amount;
+      t.btn='１問やってみる';
+    }else if(ready){
+      t.hint=pos===4?'「おわり」で今日の記録をつけよう。':'答えを見てから、休んでもいいよ。';
+      t.btn='答え合わせに戻る';
+    }else{
+      t.hint=draft.tries?'途中の式をもう一度見よう。':(pos?pos+'問できたね。'+amount:'続きから始められるよ。');
+      t.btn=pos?'計算 '+(pos+1)+'問目へ':'計算のつづきへ';
+    }
+  }
+
   const asaRender = () => {
     const box=$('asa');
     if(!D || !aesKey){box.hidden=true;box.replaceChildren();asaPriv=null;asaKeyUsed=null;return;}
@@ -17997,6 +18187,7 @@ const createDataURL = function(width, height, getPixel) {
     }
     const alt30=sh22Day(iso,s,rule)&&(cur||window.Shiki22.done()||bundle?.steps.length)?window.Shiki22.entry(true):'';
     if(bundle)h+=m30Strip(bundle,s,cur,iso);else h+=alt30;
+    if(cur?.id==='calc')calcHint114(cur,m30Load(iso));
     h+='<div class="amSteps" aria-hidden="true">'+list.map(t=>'<i class="'+(t.done?'amDone':t===cur?'amNow':'')+'"></i>').join('')+'</div>';
     if(cur) {
       const here=cur.m30?(s.hold===cur.id?'つづきから':bundle.exam?'今日の１回':'いまやること'):s.hold===cur.id?'この課題から':done||skipped.length?'つぎはこれ':'まずはこれ';
@@ -18010,7 +18201,9 @@ const createDataURL = function(width, height, getPixel) {
         h+=asaBtn('paper','紙で直して比べた','amGo')+'<small>自分のふり返りだけ。自力正解の数には入らないよ。</small>';
       } else h+=asaBtn('go',cur.btn+'　→','amGo','data-task="'+cur.id+'" data-day="'+iso+'"');
       h+='<div class="amRow">'+asaBtn('skip','あとでやる')+asaBtn('rest','今日はここまで')+'</div>';
-      if(next) h+='<p class="amNext">このあと　'+esc(next.title)+'</p>';
+      const side114=cur.id==='calc'&&bundle?.steps.find(t=>t.goal23&&!t.done&&!s.skip.includes(t.id));
+      if(side114)h+=asaBtn('goal23',(side114.pair30?'見直しまで２問':'さいごまで１問')+'からでもいいよ　›','switch114');
+      if(next&&cur.id!=='calc') h+='<p class="amNext">このあと　'+esc(next.title)+'</p>';
     } else {
       h+='<h2>'+(skipped.some(t=>s.wait.includes(t.id))&&!s.rest?'紙がきたらつづきへ':'今日はここまで')+'</h2><p>'+(done?'取り組んだのは'+done+'つ。おつかれさま！':'ゆっくり休もう。')+(skipped.length?'　あとで見るものが'+skipped.length+'つあるよ。':'')+'</p>';
       if(s.rest || skipped.some(t=>!s.wait.includes(t.id))) h+=asaBtn('resume','つづきに戻る','amGo');
@@ -18031,7 +18224,7 @@ const createDataURL = function(width, height, getPixel) {
     h+='<div class="amTools">'+[['one','ひとつ'],['short','短め'],['full','いつもの量']].filter(([v])=>!(v==='full'&&rule.sealed)).map(([v,label])=>asaBtn(v,label,'','aria-pressed="'+((bundle?(s.mode||'auto30'):kind)===v)+'"')).join('')+'</div>';
     if(skipped.some(t=>!s.wait.includes(t.id)) && cur)h+=asaBtn('resume','あとでやるものを戻す','amAlt');
     if(s.paper) h+=asaBtn('undoPaper','紙の直しの印を取り消す');
-    h+='<div class="amRow">'+asaBtn('week','7日分の記録')+asaBtn('fold','予定を小さく')+'</div></details>'+asaBtn('tell','おうちの人に進みを知らせる','amTell')+asaHome(now,list,s,cur)+'</div>';
+    h+='<div class="amRow">'+asaBtn('week','7日分の記録')+asaBtn('fold','予定を小さく')+'</div></details>'+asaBtn('tell','おうちの人に進みを知らせる','amTell')+(bundle?album114():'')+asaHome(now,list,s,cur)+'</div>';
     const opened=Array.from(box.querySelectorAll('details[id][open]'),x=>x.id);
     box.innerHTML=h;
     for(const id of opened){const el=$(id);if(el&&box.contains(el))el.open=true;}
@@ -18171,7 +18364,7 @@ const createDataURL = function(width, height, getPixel) {
   // need があるものは、それが true の端末だけに出す。s が関数のものは、今の金額などを入れて文を作る
   const capfixN = () => { try { return Number((JSON.parse(localStorage.getItem('tangocho-capfix-v1') || 'null') || {}).n) || 0; } catch (e) { return 0; } };
   const NEWS = [
-    { id: 1, d: '12/11', t: '計算と逆算でﾊﾑｺｲﾝ', s: () => '計算と逆算を1日1回やると、+' + yen(calcYen) + 'ﾊﾑｺｲﾝ入るよ。' },
+    { id: 1, d: '12/11', t: '計算と逆算でﾊﾑｺｲﾝ', s: () => calcYen?'計算と逆算を５問終えると、１日１回、+' + yen(calcYen+calcBonus) + 'ﾊﾑｺｲﾝ入るよ。':'計算と逆算は５問だよ。' },
     { id: 2, d: '12/11', t: '立体を切ろう：線を引いて切る', s: '右上の「線を引く」を押すと、どの周でも、自分で線を引いて切れるよ。' },
     { id: 3, d: '12/11', t: 'ねこ動画が30本ふえた', s: 'ごほうびのねこ動画が30本ふえたよ。まだ見ていない動画から先に流れるよ。' },
     { id: 4, d: '12/11', t: '「白紙で」が分かりやすくなった', s: '解き直しに「きょう白紙で」「あした白紙で」のように、いつやるかが出るよ。「きょう白紙で」を押すと、白紙でやる画面が開くよ。' },
@@ -18284,6 +18477,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 111, d: '12/22', t: '算数　わかったら答えだけでいいよ', s: '「式だけ１問」は「図で１問」になったよ。「さいごまで１問」や算数カード、解き直しでも、数がわかったらそのまま答えよう。迷ったときは「式で考える」で札を使えるよ。' },
     { id: 112, d: '12/22', t: 'おさいふは、上のメニューにあるよ', s: '上の「おさいふ」を押すと、すぐに残高が見られるよ。予定にもどるときは、左はしの「きょう」を押してね。' },
     { id: 113, d: '12/22', t: '算数　ねこの横の「まずは」から考えよう', s: '「ひとつずつ解く」では、今の問いに黄色い線がついたよ。数が浮かんだら「選択肢を見る」を押そう。迷ったら、ヒントや計算スペースも使えるよ。' },
+    { id: 114, d: '12/22', t: '算数でねこのシールを集めよう', s: ()=>'計算は１問で休んでいいよ。続きは今日のうちに。「さいごまで」には店長ねこもいるよ。'+(calcYen&&calcBonus?'計算５問で１日１回、基本'+yen(calcYen)+'＋ボーナス'+yen(calcBonus)+'ﾊﾑｺｲﾝ！':'') },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -24079,6 +24273,20 @@ const weekReport = s => {
   return {from, to, sections, text, paperCounts:{ex:sum('ex'),red:sum('red'),solo:sum('solo')}};
 };
 // One report from this browser's retained study data. No storage dump, account, card text or wallet details.
+function starts114(s,dates){
+  const lines=[];
+  for(const [key,l] of Object.entries(s.logSt.d||{})){
+    const r=l?.try114;
+    if(!r||!/^\d{4}-\d\d?-\d\d?$/.test(key))continue;
+    const d=key.split('-').map(n=>n.padStart(2,'0')).join('-');
+    if(!dates.includes(d)||![r.count,r.first,r.fix,r.review,r.reviewOK].every(n=>Number.isInteger(n)&&n>=0&&n<=5))continue;
+    const n=r.count+(r.pending?1:0);
+    const state=r.done?'５問完了':r.count===5?'５問の結果まで・終了前':'途中';
+    const help=Number.isInteger(r.help)&&r.help>0&&r.help<=n&&Number.isInteger(r.helpOK)&&r.helpOK<=r.help&&r.helpOK>=0&&r.helpOK<=r.fix;
+    lines.push(d+'　'+state+'　初回○ '+r.first+'／'+n+'問・見直して正解 '+(r.fix-(help?r.helpOK:0))+'問'+(help?'・一歩ずつで正解 '+r.helpOK+'／'+r.help+'問':'')+(r.pending?'・見直し中１問':'')+(r.review?'・前に迷った型の初回○ '+r.reviewOK+'／'+r.review+'問':''));
+  }
+  return lines.sort().reverse();
+}
 const studyMemo21=s=>{
   const {dates,byId,unsaved}=s.practice21.index(),labels=s.practice21.labels;
   const rows=[],used=new Set(),subjects=['算数','国語','理科','社会'];
@@ -24138,6 +24346,8 @@ const studyMemo21=s=>{
     rows.length?'別の問題でもできるか確かめよう。':'カードの判定が少ない場合は、いつもの端末・アイコンか確認してください。';
   add('カードの記録',...summary.map(x=>x.sub+'　'+x.lead),...extra,note);
   if(step.length)add('算数のもう一歩',...step);
+  const starts=starts114(s,dates);
+  if(starts.length)add('計算の１セット目（途中も含む）',...starts);
   if(twin.length)add('２本のてこ　各コース・各日の初回',...twin);
   if(social.length)add('社会の５分',...social);
   if(week)for(const g of week.sections){
@@ -24189,6 +24399,7 @@ const fullReport=s=>{
   for(const [k,l] of Object.entries(s.logSt.d||{})){
     if(!l)continue;
     const d=at(k);if(!d)continue;
+    if(l.try114?.count||l.try114?.pending)d.started114=true;
     d.sets=weekNum(l.cards);d.ok=weekNum(l.ok);d.ng=weekNum(l.miss);d.j=weekNum(l.sqj);d.h=weekNum(l.sqh);
     d.sq=weekNum(l.sq);d.kill=weekNum(l.sqx);d.steps=s.studySteps(l.sqm);
   }
@@ -24280,6 +24491,7 @@ const fullReport=s=>{
     if(d.sets)a.push('カード '+d.sets+'セット（○'+d.ok+'・苦手'+d.ng+'）');
     if(d.marked)a.push('最終判定 '+d.marked+'枚');
     if(d.sq||d.j||d.h)a.push('算数 自力'+d.j+'・ヒントあり'+d.h+'問'+(d.steps?'（'+d.steps+'）':''));
+    if(d.started114&&!d.calc)a.push('計算に取り組んだ（途中）');
     if(d.calc)a.push('計算 初回正解'+d.right+'／'+d.calc+'問'+(d.sec?'・'+fmt(d.sec):''));
     for(const [k,n,unit] of [['rd','直し','問'],['solo','自力で再挑戦できた','問'],['try','再挑戦の記録','問'],['vid','動画','本'],['paper','国語の紙','回'],['detective','読解完了','回'],['words','社会の書字・最終記録','語']])if(d[k])a.push(n+' '+d[k]+unit);
     if(d.time)a.push('学習画面 '+fmt(d.time));if(d.play)a.push('ゲーム画面 '+fmt(d.play));
@@ -24295,6 +24507,8 @@ const fullReport=s=>{
   const goal=copySection('次の一問');if(goal)add('次の一問の候補（直近７日から）',...goal.lines);
   for(const k of ['今の到達点','教科ごとの7日間']){const a=copySection(k);if(a)add(a.title,...a.lines);}
   add('今も苦手なカード',...[...weak].sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n+'枚'));
+  const starts=starts114(s,[...byDate.keys()]);
+  if(starts.length)add('計算の１セット目（途中も含む）',...starts,'完了した分は日別の計算と重なります。見直して正解した分は初回○に含めません。');
   const seen19=window.NekoMathStep?.overview()||[];
   if(goalRows.length)add('算数　さいごまで',...goalRows,'過去問や計算５問とは別の練習。時間は画面を開いていた目安です。');
   if(eqRows.length)add('算数　図で１問（直近120件まで）',...eqRows,'最終操作日で集計。旧「式だけ１問」を含みます。過去問の自力正解や計算５問の数には含めません。');
@@ -68668,7 +68882,10 @@ function open(back,full=false){
    const {strokes,...r}=x;
    data.log.push({...r,d:day(),cross:r.start!==day(),sec:Math.floor(w.elapsed/1000)});
   }
-  w=data.work=null;save(data);msg='';pad=false;draw();
+  const tried114=w.q.some(x=>x.mode!=='pair'||valOK(x));
+  w=data.work=null;save(data);msg='';pad=false;
+  if(tried114&&!warning)window.__nekoProg?.()?.goalCat114?.(day(),true);
+  draw();
  }
  function result(){
   let a=data.log.filter(x=>x.d===day()),pair=a.filter(x=>x.mode==='pair');
@@ -68682,7 +68899,7 @@ function open(back,full=false){
   let list=pair.length?pair.map(x=>a.find(v=>v.mode==='fix'&&v.k===x.k)||x):[a.at(-1)];
   return head('さいごまで')+'<h2>'+(pair.length?'２問のふり返り':'今日はここまで！')+'</h2>'+
    (pair.length?'<p>２問で '+fmtSec(pair[0].sec)+'。見直しの時間もふくむよ。</p>':'')+list.map(show).join('')+
-   button('exit','おしまい','go')+'</section>';
+   (window.__nekoProg?.()?.goalCat114?.(day(),false)||'')+button('exit','おしまい','go')+'</section>';
  }
  function keys(x,t,s,paired){
   const end=!s,clock=end&&t.unit==='時刻',u=end?t.unit:s.u;
