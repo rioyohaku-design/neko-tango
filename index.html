@@ -6534,6 +6534,51 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 @media(prefers-color-scheme:dark){#goal23{--bg:#121f2a;--fg:#f3f8ff;--paper:#203547;--sub:#174448;--teal:#09685e;--line:#456175;--muted:#bed2dc;color-scheme:dark}}
 @media(max-width:360px){#goal23 section{padding:6px 10px 18px}#goal23 .gQuestion{padding:8px 10px;font-size:15px}#goal23 h2{font-size:17px;margin:7px 0}#goal23 .gLine button{font-size:14px}#goal23 section svg{max-height:125px}#goal23 .gNums button{font-size:17px}}
 </style>
+<style id="m30style">
+#asa .m30Home .m30Box{margin:9px 0 10px;padding:11px 10px 9px;border:1px solid #acd5cc;border-radius:16px;color:#123a39;background:#ecf8f3}
+#asa .m30Title{display:flex;align-items:center;justify-content:space-between;gap:4px;line-height:1.4}
+#asa .m30Title strong{font-size:18px;color:#12463c}
+#asa .m30Title b{font-size:13px;background:#fff;border:1px solid #c3ded4;color:#1c524d;border-radius:20px;padding:4px 8px;white-space:nowrap}
+#asa .m30Home .m30Lane{display:flex;gap:5px;list-style:none;padding:0;margin:8px 0 6px}
+#asa .m30Home .m30Lane li{flex:1;min-width:0;padding:0;display:flex;align-items:stretch;margin:0;background:#fff;color:#42625e;border-radius:12px;line-height:1.2;text-align:center;font-weight:bold;box-shadow:0 1px 0 #b4cfc7}
+#asa .m30Lane .m30Link,#asa .m30Lane .m30Static{display:flex;width:100%;min-height:49px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 0;box-shadow:none;border:none;color:inherit;background:none;margin:0;font:inherit;font-size:13px;line-height:1.25}
+#asa .m30Lane .m30Link{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#asa .m30Lane i{display:flex;align-items:center;justify-content:center;font-size:12px;color:#244941;min-width:20px;padding:0 3px;height:20px;background:#e6f1ec;font-style:normal;border-radius:20px}
+#asa .m30Home .m30Lane li.now{background:#125f55;color:white;box-shadow:0 2px 0 #074940}
+#asa .m30Home .m30Lane li.now i{background:#ffe496;color:#67450a}
+#asa .m30Home .m30Lane li.hit{background:#c2e9d7;color:#124d42}
+#asa .m30Home .m30Lane li.hit i{background:#145a50;color:white}
+#asa .m30Home .m30Lane li:only-child>*{flex-direction:row;min-height:36px;gap:7px}
+#asa .m30Home .m30Box .m30Guide{color:#27554e;font-size:13px;line-height:1.45;margin:6px 0 0}
+#asa .m30Home .amSteps{display:none}
+#asa .m30Home .m30More{border-top:1px solid #b9c6cb66;margin:9px 0 0;padding:2px 0 0}
+#asa .m30Home .m30More .s22Pair{margin:6px 0}
+#asa .m30Home .m30More button{min-height:48px}
+#asa .m30Home .m30More svg{max-width:26px;max-height:26px}
+#asa .m30Home .m30More strong{font-size:14px}
+@media(max-width:355px){#asa .m30Home .m30Box{padding:8px;margin:6px 0 8px}#asa .m30Title strong{font-size:16px}#asa .m30Title b{font-size:12px;padding:3px 6px}#asa .m30Lane .m30Link,#asa .m30Lane .m30Static{font-size:12px}#asa .m30Home .m30Lane{gap:4px;margin:6px 0}#asa .m30Home .amNext{margin:3px 0}#asa .m30Home .m30More svg{max-width:20px}}
+#asa #m30Encore{padding:5px 0 0;border:none;margin:0}
+#asa #m30Encore summary{color:#125a54;font-size:14px;padding:8px 0;list-style:revert}
+#asa #m30Encore .cq,#asa #m30Encore p,#asa #m30Encore .csteps{font-size:16px;background:#fff;color:#142d44;overflow-wrap:anywhere}
+#asa #m30Encore .cq{border-radius:9px;padding:8px;font-size:20px;overflow-x:auto}
+#asa #m30Encore .csteps{padding:6px}
+#asa #m30Encore .csteps p{border:none;padding:6px}
+#asa .m30More details{margin:0;padding:0;border:0}
+#asa .m30More details summary{font-size:14px}
+.m30During{font:600 13px/1.4 system-ui;color:#12443e;background:#dcf5e9;width:fit-content;border-radius:20px;padding:4px 12px;margin:2px auto 6px}
+#calc .bar:has(.m30During) .meter{display:none}
+#calc .bar .m30During{min-width:0;flex:1;text-align:center;line-height:1.35;margin:0;padding:6px 2px}
+@media(max-height:650px){
+ #calc:has(.m30During) #cScroll{padding-top:3px;gap:4px}
+ #calc:has(.m30During) .cbox{padding:9px 11px}
+ #calc:has(.m30During) .cans{margin-top:5px;padding-top:4px;min-height:44px}
+ #calc:has(.m30During) #cQ{margin-top:4px;margin-bottom:4px}
+}
+@media(prefers-color-scheme:dark){
+ #asa #m30Encore .cq,#asa #m30Encore p,#asa #m30Encore .csteps{color:#172b3a}
+ #asa #m30Encore .op{color:#224466}
+}
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -10732,12 +10777,17 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   /* ---------- screens ---------- */
   let view = 'main';
   const show = v => {
+    if(asaBusy&&view!==v)document.querySelectorAll('body > .party').forEach(el=>el.remove());
     view = v; for (const id of ['main', 'vview', 'play', 'done', 'calc', 'r2v']) $(id).hidden = id !== v;
     if($('sh22Offer')) {
       $('sh22Offer').replaceChildren();
       if(v==='done'&&!asaBusy&&sess?.kind==='deck'&&!sess.sq&&sess.total>=CARD_MIN)sh22AfterSet();
     }
-    if (v==='done' && asaBusy) { $('againBtn').textContent='きょうの予定へ'; $('againWeak').hidden=true; }
+    if (v==='done' && asaBusy) {
+      m30Tick(true);$('againBtn').textContent='きょうの予定へ'; $('againWeak').hidden=true;
+      m30Next(asaCache?.hold,$('againBtn'));
+    }
+    if(asaBusy&&(v==='calc'||v==='r2v'))m30Badge();
     if (v==='main' && asaBusy) asaReturn();
   };
   const setTab = t => { ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0; };
@@ -11110,6 +11160,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     p.a2 = Date.now(); p.n2 = (p.n2 || 0) + 1; redoP[r2.it.id] = p; saveRedo(); r2.counted = true;
   };
   const openBlank = id => {
+    $('r2Back').textContent='もどる';m30Follow=null;
     const x = findItem(id); if (!x) return;
     const p = redoP[id] || {}, t0 = dayStart(Date.now());
     const dir = tkDir(x, tkHint(x, tkHints()), t0);   // いきなり自力（途中まで合っていた問題。動画の前）
@@ -11155,6 +11206,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       $('r2Vid').hidden = state !== 'fail' || r2.saveNg;
       $('r2Vid').textContent = it.vid ? (r2.dir ? '動画を見る' : '動画をもう一度見る') : 'カードでおさらい';
       r2Docks('r2EndDock');
+      if(asaBusy){m30Tick(true);m30Next(asaCache?.hold,$('r2Back'));}
       return;
     }
     if (mode === 'num') r2Docks('r2KeysDock');
@@ -13292,6 +13344,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const fmtSec = s => (s >= 60 ? Math.floor(s / 60) + '分' : '') + (s % 60) + '秒';
   const startCalc = () => {
     if (!ui.mute) ac();
+    const resume30=m30Load(m30Today());
+    if(resume30){m30Restore(resume30);return;}
     const genOf = k => (k === 'keisan' ? Calc.genKeisan : k === 'gyaku' ? Calc.genGyakusan : Calc.genKufu);
     const replay = p => {
       const q = Number.isInteger(p.shape) ? genOf(p.kind)({ shape: p.shape, long: !!p.long }) : null;
@@ -13312,8 +13366,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (!list.length) return;
     sess = null; lastDeck = '*calc';
     csess = { list, i: 0, buf: '', tries: 0, ok: 0, right: 0, retry: 0, missed: [], t0: Date.now(), state: 'input' };
+    if(m30On(m30Today())&&!dailyNow().calc)csess.day30=m30Today();
     show('calc'); renderCalcQ();
-    setTimeout(() => { if (csess && csess.list === list) list.forEach((p, i) => { if (typeof p === 'function') list[i] = p(); }); }, 60);
+    setTimeout(() => { if (csess && csess.list === list){list.forEach((p, i) => { if (typeof p === 'function') list[i] = p(); });m30Backup();} }, 60);
     $('cTime').textContent = '0:00';
     clearInterval(cTimer);
     cTimer = setInterval(() => { if (csess && view === 'calc') $('cTime').textContent = mmss(Math.floor((Date.now() - csess.t0) / 1000)); }, 1000);
@@ -13331,6 +13386,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   const showAns = () => { $('cAns').innerHTML = '<span class="lab">答え</span>' + inputH(csess.buf, true); };
   const renderCalcQ = () => {
+    if(asaBusy)document.querySelectorAll('body > .party').forEach(el=>el.remove());
     const c = csess;
     if (typeof c.list[c.i] === 'function') c.list[c.i] = c.list[c.i]();
     const p = c.list[c.i];
@@ -13348,15 +13404,25 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   const calcKey = k => {
     const c = csess; if (!c || c.state !== 'input') return;
-    if (k === 'go') { calcSubmit(); return; }
+    if (k === 'go') { calcSubmit();m30Backup(); return; }
     const b = c.buf, lastDigit = /\d$/.test(b), no = t => { $('cBubble').textContent = t; setCat('calcCat', 'think', true); };
     if (k === 'del') c.buf = b.slice(0, -1);
     else if (/^\d$/.test(k)) { if (b.length < 12) c.buf = b + k; }
     else if (k === '.') { if (!/[./と]/.test(b) && b.length < 10) c.buf = (b || '0') + '.'; else no(/[/と]/.test(b) ? '分数の中に小数点は入れられないよ' : '小数点はもう入っているよ'); }
     else if (k === '/') { if (lastDigit && !/[./]/.test(b)) { if (/(^|と)0+$/.test(b)) no('分母に0は入れられないよ'); else c.buf = b + '/'; } else no(/\//.test(b) ? '「分の」はもう入っているよ' : /\./.test(b) ? '小数の中に「分の」は入れられないよ' : 'さきに分母の数字を入れてから「分の」だよ（4分の3なら、4→分の→3）'); }
     else if (k === 'と') { if (lastDigit && !/[./と]/.test(b)) c.buf = b + 'と'; else no(/と/.test(b) ? '「と」はもう入っているよ' : /[./]/.test(b) ? '「と」は分数の前に入れるよ（2と4分の3なら、2→と→4→分の→3）' : 'さきに整数の数字を入れてから「と」だよ'); }
-    showAns();
+    showAns();m30Backup();
   };
+  function m30Feedback(c,p,ok){
+    $('cAns').className = 'cans ' + (ok ? 'right' : 'wrong');
+    $('cAns').innerHTML = (ok ? '<span class="lab">○</span>' + inputH(c.buf) : '<span class="lab">答え</span>' + inputH(c.buf) + '<span class="fix">' + Calc.valH(p.ans) + '</span>');
+    const steps = p.steps.map(x => '<p>' + x + '</p>').join('');
+    $('cFb').innerHTML = ok ? '<button class="link" id="cHow">とき方を見る</button><div class="csteps" id="cSteps" hidden>' + steps + '</div>'
+      : '<div class="csteps"><p class="cright">答えは' + Calc.valH(p.ans) + '</p>' + steps + '</div>';
+    $('cKeysDock').hidden = true; $('cNextDock').hidden = false;
+    $('cNext').textContent = c.i + 1 < c.list.length ? 'つぎへ' : 'おわり';
+  }
+
   const calcSubmit = () => {
     const c = csess, p = c.list[c.i];
     const tell = (t, mood) => { $('cBubble').textContent = t; setCat('calcCat', mood || 'think', true); };
@@ -13376,23 +13442,20 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (ok && !first) c.retry++;
     if (ok) { snd('ok'); meow(1); catBurst(12); tell(first ? pick(['にゃー！せいかい！', 'すごいにゃ！', 'てんさい！', 'かんぺき！']) : '見直して正解できたね！', pick(['happy', 'love', 'wink'])); }
     else { snd('miss'); tell('だいじょうぶ。とき方を見て、次につなげよう'); }
-    $('cAns').className = 'cans ' + (ok ? 'right' : 'wrong');
-    $('cAns').innerHTML = (ok ? '<span class="lab">○</span>' + inputH(c.buf) : '<span class="lab">答え</span>' + inputH(c.buf) + '<span class="fix">' + Calc.valH(p.ans) + '</span>');
-    const steps = p.steps.map(x => '<p>' + x + '</p>').join('');
-    $('cFb').innerHTML = ok ? '<button class="link" id="cHow">とき方を見る</button><div class="csteps" id="cSteps" hidden>' + steps + '</div>'
-      : '<div class="csteps"><p class="cright">答えは' + Calc.valH(p.ans) + '</p>' + steps + '</div>';
+    if((!ok||!first)&&c.firstSlip30==null)c.firstSlip30=c.i;
+    c.right30=ok; m30Feedback(c,p,ok);
     if (p.again && ok && first) calcSt.miss = calcSt.miss.filter(x => x.mid !== p.mid);
     else if (p.again) { const h = calcSt.miss.find(x => x.mid === p.mid); if (h) h.sid = c.t0; }
     if (!ok) c.missed.push(p);
     if (!ok && !p.again) calcSt.miss.unshift({ mid: newMid(), kind: p.kind, label: p.label, long: !!p.long, shape: p.shape, html: p.html, ans: p.ans, steps: p.steps, sid: c.t0 });
     calcSt.miss = calcSt.miss.slice(0, 30);
     saveCalc();
-    $('cKeysDock').hidden = true; $('cNextDock').hidden = false;
-    $('cNext').textContent = c.i + 1 < c.list.length ? 'つぎへ' : 'おわり';
   };
-  const calcNext = () => { const c = csess; if (!c || c.state !== 'result') return; c.i++; if (c.i >= c.list.length) finishCalc(); else renderCalcQ(); };
+  const calcNext = () => { const c = csess; if (!c || c.state !== 'result') return; c.i++; if (c.i >= c.list.length) finishCalc(); else {renderCalcQ();m30Backup();} };
   const finishCalc = () => {
     const c = csess; clearInterval(cTimer);
+    m30ChooseCheck(c);
+    if(c.day30){m30Draft=null;writeLS(C30,{});}
     const sec = Math.max(1, Math.round((Date.now() - c.t0) / 1000)), n = c.list.length, k = dayKey(Date.now());
     const dd = calcSt.days[k] || { sets: 0, n: 0, ok: 0, sec: 0 };
     calcSt.days[k] = { sets: dd.sets + 1, n: dd.n + n, ok: dd.ok + c.ok, sec: dd.sec + sec };
@@ -13424,7 +13487,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     setCat('doneCat', 'love', true, Math.floor(Math.random() * COATS.length));
     snd('done'); meow(3); catRain(perfect ? 60 : 30);
   };
-  const leaveCalc = () => { clearInterval(cTimer); if (csess) { calcSt.lastSid = csess.t0; saveCalc(); } csess = null; show('main'); renderMain(); };
+  const leaveCalc = () => { m30Backup();clearInterval(cTimer); if (csess) { calcSt.lastSid = csess.t0; saveCalc(); } csess = null; show('main'); renderMain(); };
   window.__nekoGy = { Calc, now: () => csess };   // 一歩ずつ逆算（gyakuJs）が読むだけ：計算エンジンと、計算の画面のいまの問題（助けを使ったら tries を1にする）
 
   /* reward cat video (plain files in cats/) */
@@ -14473,7 +14536,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('r2Yes').addEventListener('click', () => { if (r2 && r2.state === 'check') r2Done(true); });
   $('r2No').addEventListener('click', () => { if (r2 && r2.state === 'check') r2Done(false); });
   $('r2Vid').addEventListener('click', () => { if (!r2) return; const id = r2.it.id; r2 = null; openItem(id); });
-  $('r2Back').addEventListener('click', leaveBlank);
+  $('r2Back').addEventListener('click', ()=>m30GoNext(leaveBlank));
   $('r2Show').addEventListener('click', kwShow); $('r2Yes').addEventListener('click', () => kwJudge(true)); $('r2No').addEventListener('click', () => kwJudge(false));   // 社会の語句を書く（KW）
   $('r2Res').addEventListener('click', e => { if (kw && kw.st === 'end' && e.target.closest('[data-kwmore]')) kwOpen(); });
   $('r2Q').addEventListener('click', e => { if (!e.target.closest('[data-tkvid]') || !r2 || r2.state !== 'input') return; const id = r2.it.id; r2 = null; openItem(id); });
@@ -14548,7 +14611,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   $('quit').addEventListener('click', () => { if (sess && sess.sq && sess.sq.n) finish(); else leavePlay(); });   // きょうの算数（sq）：1問でも進んでいたら、まとめを出す
   $('toHome').addEventListener('click', leavePlay);
   $('doneQuit').addEventListener('click', leavePlay);
-  $('againBtn').addEventListener('click', () => asaBusy ? leavePlay() : again());
+  $('againBtn').addEventListener('click', () => asaBusy ? m30GoNext(leavePlay) : again());
   $('againWeak').addEventListener('click', startWeak);
   $('catVidBtn').addEventListener('click', playCatVideo);
   $('card').addEventListener('click', () => { if (sess) flip(!sess.on); });
@@ -14694,7 +14757,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
         if(Array.isArray(q.wait))asaCache.wait=q.wait.filter(id=>['jp','exam','paper'].includes(id)&&asaCache.skip.includes(id));
         asaCache.rest=q.rest===true;
         asaCache.paper=q.paper===true;
-        if (['review','jp','word','math','calc','sci','exam','check','paper','social5'].includes(q.hold)) asaCache.hold=q.hold;
+        if(Array.isArray(q.route30)&&q.route30.length<=3&&q.route30.every(k=>['calc','redo','goal'].includes(k))&&new Set(q.route30).size===q.route30.length)asaCache.route30=q.route30;
+        if (['review','jp','word','math','calc','sci','exam','check','paper','social5','mredo30'].includes(q.hold)) asaCache.hold=q.hold;
       }
       asaSmall=false; asaOpen=false; asaBusy=false;
     }
@@ -14745,13 +14809,263 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const sub=dates.includes(asaDay(now).slice(5));
     const rank=x=>(x.a===sub?100:0)+10*x.order+labels.indexOf(x.s.subj);
     todo.sort((l,r)=>rank(l)-rank(r));
-    return {today:today[0], yesterday:yesterday[0], next:asaDay(now)==='2026-12-18'?null:todo[0], late:late.sort((a,b)=>b.last-a.last)[0]};
+    return {mathToday:today.find(x=>x.s.subj==='算数'), today:today[0], yesterday:yesterday[0], next:asaDay(now)==='2026-12-18'?null:todo[0], late:late.sort((a,b)=>b.last-a.last)[0]};
   };
   const asaPair = (x,priv) => {
     if(!x || !priv.links || x.a==null) return null;
     const keys=['paper','sheet'].map(f=>[x.a?'a':'b',x.round,x.s.subj,f].join('|'));
     return keys.every(k=>priv.links[k]) ? keys : null;
   };
+  // The morning plan and the parent summary use the same actual task objects.
+  const M30='tangocho-morning30-v1', C30='tangocho-calc30-v1';
+  const m30Today=()=>asaDay(new Date());
+  const m30On=d=>d>='2026-12-22'&&d<'2027-02-01';
+  let m30Clock=null, m30Draft=null, m30Warning=false;
+  function m30Elapsed(d){
+    const q=readLS(M30);
+    return q.d===d&&Number.isFinite(q.sec)&&q.sec>=0&&q.sec<86400?q.sec:0;
+  }
+  function m30Tick(stop=false){
+    const c=m30Clock;if(!c)return;
+    const now=Date.now(), same=m30Today()===c.d;
+    if(same&&c.last!=null){
+      const delta=now-c.last;
+      if(delta>0&&delta<45000)c.sec+=delta/1000;
+    }
+    c.last=document.hidden?null:now;
+    if(same&&(stop||document.hidden||c.sec-c.saved>=12)){
+      if(!writeLS(M30,{d:c.d,sec:Math.floor(c.sec)}))m30Warning=true;
+      c.saved=c.sec;
+    }
+    if(!same||stop){c.el?.remove();m30Clock=null}else m30ResumeTime();
+  }
+  function m30Begin(t){
+    m30Tick(true);
+    if(!t.m30||t.id==='exam'||t.id==='paper')return;
+    const d=m30Today(),sec=m30Elapsed(d);
+    m30Clock={d,sec,base:sec,minutes:t.m30Min,saved:sec,last:document.hidden?null:Date.now()};
+  }
+  setInterval(()=>{if(m30Clock)m30Tick()},5000);
+  document.addEventListener('visibilitychange',()=>{m30Tick();if(document.hidden)m30Backup()});
+  window.addEventListener('pagehide',()=>{m30Backup();m30Tick(true)});
+  const m30Budget=(iso,rule,state,examType)=>{
+    const md=iso.slice(5);
+    if(examType==='算数')return 0;
+    if(state.mode==='one'||iso>='2027-01-28'||rule.sealed||md==='01-01')return 10;
+    if(examType||state.mode==='short'||(rule.name==='年末年始'&&!state.mode))return 20;
+    return 30;
+  };
+  function m30Plan(input){
+    const {iso,now,rule,state,kind,list,exam,d,goal23,priv,worked,canTest,cand,doneMath,on}=input;
+    const wk=now.getDay();
+    const row=(id,title,hint,btn,done,opts)=>({id,title,hint,btn,done:!!done,...opts});
+    const calendar=list.find(t=>t.id==='exam');
+    const match=exam.mathToday||exam.today||(!calendar?.pending&&calendar?.exam);
+    const subj=match?.s.subj;
+    const minutes=m30Budget(iso,rule,state,subj);
+    const paper=list.find(t=>t.id==='paper'&&t.exam.s.subj==='算数');
+    const src=list.find(t=>t.id==='review'&&t.x?.g.subject==='算数');
+    const schoolWork=worked.find(t=>t.g.subject==='算数');
+    const already=list.filter(t=>t.id!=='math'&&t.id!=='calc'&&t.id!=='exam'&&t!==src&&t!==paper);
+    const otherReview=already.find(t=>t.id==='review');
+    const bundle={minutes,reason:'',steps:[],exam:false};
+    const add=(t,name)=>{if(t)bundle.steps.push({...t,m30:name,m30Min:bundle.minutes})};
+    if(subj==='算数'){
+      const same=calendar?.exam.k===match.k,recorded=!!exam.mathToday;
+      const grade=recorded&&match.s.ans&&match.s.score==null&&saiTot(match.k,match.s)==null;
+      const pending=!!grade;
+      const task=same?calendar:row('exam','過去問　算数',match.label,'過去問を開く',recorded&&!pending,{pending,exam:match,files:asaPair(match,priv),result:'実施の印'});
+      bundle.exam=true;bundle.minutes=match.min;
+      bundle.reason=recorded?'過去問に取り組んだ日':'今日は過去問の日';
+      add({...task,title:pending?'算数の丸つけ':'過去問　算数',hint:match.label+'。'+(pending?'答えを見比べよう。':'残り10分になったら、空欄と答えの単位を見直そう。'),
+        btn:pending?'丸つけを開く':match.min+'分のタイマーへ'},'過去問と見直し');
+    }else{
+      const mid=otherReview?'mredo30':'review';
+      const draft=m30Load(iso);
+      const calcDone=!!(d.calc||calcSt.days[dayKey(now)]?.sets);
+      const calcTask=row('calc','計算と逆算　５問','計算スペースか紙に、式を一つずつ書こう。',draft?'計算のつづきへ':'計算をはじめる',calcDone,{result:'取り組んだ'});
+      if(draft&&!calcDone){
+        const n=draft.i+1;
+        calcTask.title='計算と逆算　'+n+'問目 / ５問';
+        calcTask.hint='さっきのつづきからできるよ。';
+      }
+      let review=null;
+      const x=schoolWork||src?.x||canTest||(iso<'2027-01-28'&&(cand.find(t=>t.math&&t.near)||cand.find(t=>t.math)));
+      if(paper&&(!schoolWork||state.paper))review=paper;
+      else if(x){
+        const r=redoP[x.it.id]||{},self=!!x.self;
+        const score=on(r.d2)?on(r.d)?'自力で正解':'別の日に自力で正解':on(r.d)?'練習した':'答えを見た';
+        review=row(mid,'解き直し　'+x.it.label,x.g.year+'年度'+x.g.round+'。'+(self?'前の答えをかくして、元の問題から。':'図と問題を見て、一歩ずつ進もう。'),
+          self?'自分で１問解く':'一緒に１問直す',!!schoolWork,{x,result:score});
+      }else if(doneMath||iso<'2027-01-28'&&sqAvail()&&sqPool().length){
+        review=row(mid,'算数をひとつずつ　１問','今日はカードで、前に迷ったところを確かめよう。','１問を開く',doneMath,{m30Card:true,result:'練習した'});
+      }
+      const pair=goal23?.pair&&(goal23.resume||goal23.done||minutes===30);
+      const goal=goal23&&row('math',pair?'見直しまで２問':'さいごまで１問',
+        pair?'空欄にした問題にも、最後に戻れるよ。':'途中の数が出たら、何を答える問題か読み返そう。',
+        goal23.resume?'つづきから':pair?'２問を開く':'１問を開く',goal23.done,{goal23:true,pair30:pair,result:'練習した'});
+      const slots={calc:calcTask,redo:review,goal};
+      const names={calc:'計算５問',redo:paper?'紙の直し':review?.m30Card?'カード':'解き直し',goal:pair?'仕上げ２問':'仕上げ'};
+      const dayNo=Math.round((Date.parse(iso)-Date.parse('2026-12-22'))/86400000);
+      const winter=rule.name==='冬期講習';
+      const final=iso>='2027-01-28';
+      const winterTask=({'12-26':'calc','12-27':'goal','12-28':'redo','12-29':'calc','01-04':'goal','01-05':'redo','01-06':'calc','01-07':'goal'})[iso.slice(5)];
+      let keys=['calc','redo','goal'];
+      if(minutes===20){
+        keys=subj?['calc',paper||canTest||src?.x?.self?'redo':'goal']:['calc',dayNo%2?'goal':'redo'];
+        bundle.reason=subj?subj+'の過去問もある日':'今日は２つだけ';
+      }
+      if(minutes===10){
+        const light=winter?winterTask:final?(wk%2?'redo':'calc'):keys[dayNo%3];
+        keys=[light];bundle.reason=winter?'冬期講習の合間に':final?'入試前は軽く':rule.sealed?'テスト・塾の日':'今日は１つだけ';
+      }
+      if(minutes===30)bundle.reason='１つずつ、順番に';
+      // Honour real work already started today, even when a pending paper changes the plan.
+      const matchId=id=>Object.keys(slots).find(k=>slots[k]?.id===id);
+      const fixed=state.route30?.length===minutes/10&&state.route30.every(k=>slots[k])?state.route30:null;
+      if(fixed)keys=fixed;
+      else if(minutes<30){
+        const preferred=['calc','redo','goal'].filter(k=>slots[k]?.done);
+        if(draft&&!calcDone)preferred.push('calc');
+        if(paper)preferred.push('redo');
+        const held=matchId(state.hold);
+        if(held)preferred.push(held);
+        keys=[...preferred,...keys];
+      }
+      for(const k of new Set([...keys,'calc','redo','goal'])){
+        if(bundle.steps.length>=minutes/10)break;
+        if(slots[k])add(slots[k],names[k]);
+      }
+      if(calendar)already.push(calendar);
+      if(calendar&&already.length>1){
+        already.pop();const i=already.findIndex(t=>['sci','word'].includes(t.id));already.splice(i<0?already.length:i,0,calendar);
+      }
+    }
+    const priority=already.filter(t=>t.id==='check');
+    const rest=already.filter(t=>t.id!=='check');
+    // Keep day-specific paper work, without asking for two copies of a math task.
+    const tasks=[...priority,...bundle.steps,...rest].filter((t,i,a)=>a.findIndex(v=>v.id===t.id)===i);
+    const only=state.mode==='one'||rule.kind==='one'&&minutes===10;
+    const finalList=only?bundle.steps.slice(0,1):tasks.slice(0,5);
+    return {list:finalList,rule,kind,bundle};
+  }
+  const m30Route=b=>b?.steps.map(t=>t.id==='calc'?'calc':t.goal23?'goal':'redo');
+  function m30Text(b,s,iso){
+    if(!b||!b.steps.length)return '';
+    const n=b.steps.filter(t=>t.done||b.exam&&t.pending).length;
+    const sec=m30Elapsed(iso);
+    return (b.exam?'算数の過去問 '+b.minutes+'分':'算数の目安 '+b.minutes+'分')+'　'+n+'／'+b.steps.length+'件に記録'+(sec?'　予定から開いた練習画面 '+fmtSec(sec):'');
+  }
+  function m30Strip(b,s,cur,iso){
+    const {steps,minutes,exam,reason}=b;
+    if(!steps.length||s.rest)return '';
+    const finished=steps.every(t=>t.done);
+    const later=t=>s.skip.includes(t.id)&&!t.done;
+    const cls=finished?' m30Done':'';
+    const duration=exam?'過去問 '+minutes+'分':'目安 '+minutes+'分';
+    const badge=finished?'算数 おつかれさま！':'きょうの算数';
+    let h='<div class="m30Box'+cls+'"><div class="m30Title"><strong>'+badge+'</strong><b>'+duration+'</b></div>';
+    h+='<ol class="m30Lane">'+steps.map((t,i)=>{
+      const here=t===cur, status=t.done?(t.result==='答えを見た'?'見':'✓'):later(t)?'後':i+1;
+      const body='<i aria-hidden="true">'+status+'</i><span>'+esc(t.m30)+'</span>';
+      const link=t.goal23&&!here&&!later(t)&&b.minutes>10;
+      return '<li class="'+(t.done?'hit':here?'now':'')+'" '+(here?'aria-current="step"':'')+'>'+ (link?'<button class="m30Link" data-asa="goal23" type="button" aria-label="さいごまでを開く">'+body+'</button>':'<span class="m30Static">'+body+'</span>')+'</li>';
+    }).join('')+'</ol>';
+    const seconds=m30Elapsed(iso);
+    let desc=finished?exam?'今日の算数はこれでおしまい。':'残りは、迷った式だけ見直せばいいよ。':exam?'いつもの３つはお休み。':reason+(steps.length>1?'。１つ約10分。':'。');
+    if(!exam&&seconds>=60)desc='練習画面 '+Math.floor(seconds/60)+'分　'+(finished?'算数はここまで。':seconds>=minutes*60?'途中でも休んでいいよ。':'続きから始めよう。');
+    if(finished&&!exam&&minutes>=20&&seconds<minutes*60)desc='早く終わったら、途中の式を１問だけ見直そう。';
+    h+='<p class="m30Guide">'+esc(desc)+'</p>';
+    if(!exam&&minutes>=20&&seconds<minutes*60&&finished)h+=m30CheckContent(iso);
+    h+='</div>';
+    return h;
+  }
+
+  // A partial calculation set is never a paid or completed set.
+  const m30SafeMarkup=x=>typeof x==='string'&&x.length<30000&&!x.replace(/<\/?(?:i|b|span)>|<(?:span|b) class="(?:fr|nm|pa|nw|sq|op|ask)">/g,'').includes('<');
+  function m30Load(d){
+    if(!m30On(d)||dailyNow().calc||calcSt.days[dayKey(Date.now())]?.sets)return null;
+    const data=m30Draft||readLS(C30);
+    if(data.d!==d)return null;
+    const c=data.c;
+    const ok=p=>p&&['keisan','gyaku','kufu'].includes(p.kind)&&m30SafeMarkup(p.html)&&p.ans&&Number.isFinite(p.ans.n)&&Number.isFinite(p.ans.d)&&p.ans.d>0&&Array.isArray(p.steps)&&p.steps.every(m30SafeMarkup);
+    if(!c||!Array.isArray(c.list)||c.list.length!==5||!c.list.every(ok)||!Array.isArray(c.missed)||!c.missed.every(ok)||
+      !Number.isInteger(c.i)||c.i<0||c.i>4||!['result','input'].includes(c.state)||![c.ok,c.retry,c.right,c.tries,c.elapsed].every(n=>Number.isInteger(n)&&n>=0)||
+      c.elapsed>86400000||c.ok>5||c.right>5||c.retry>5||![c.buf,c.prev].every(v=>typeof v==='string'&&/^[\d.と/]{0,24}$/.test(v)))return null;
+    return c;
+  }
+  function m30Backup(){
+    const c=csess;
+    if(!c?.day30||c.day30!==m30Today()||c.i>=5)return;
+    c.list.forEach((p,i)=>{if(typeof p==='function')c.list[i]=p()});
+    const elapsed=Math.max(0,(c.pause30||Date.now())-c.t0);
+    m30Draft={d:c.day30,c:{...c,elapsed}};
+    if(!writeLS(C30,m30Draft))m30Warning=true;
+  }
+  function m30Restore(c){
+    const {buf,prev,tries,state}=c;
+    sess=null;lastDeck='*calc';c.t0=Date.now()-c.elapsed;c.pause30=0;csess=c;
+    show('calc');renderCalcQ();Object.assign(c,{buf,prev,tries,state});showAns();
+    if(state==='result')m30Feedback(c,c.list[c.i],c.right30);
+    else if(tries)$('cBubble').textContent='見直しのつづきだよ。式を確かめよう。';
+    $('cTime').textContent=mmss(Math.floor(c.elapsed/1000));
+    clearInterval(cTimer);
+    cTimer=setInterval(()=>{if(csess&&view==='calc')$('cTime').textContent=mmss(Math.floor(((csess.pause30||Date.now())-csess.t0)/1000))},1000);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(!csess?.day30)return;
+    if(document.hidden)csess.pause30=Date.now();
+    else if(csess.pause30){csess.t0+=Date.now()-csess.pause30;csess.pause30=0}
+  });
+  let m30Follow=null;
+  function m30Next(id,button){
+    m30Follow=null;
+    if(!asaBusy||!asaPriv||!asaCache||!m30On(asaCache.day)||asaCache.day!==m30Today())return;
+    const plan=asaBuild(new Date(),asaPriv,asaCache),cur=asaChoice(plan.list,asaCache);
+    if(cur?.m30&&cur.id!==id&&cur.id!=='exam'&&cur.id!=='paper'&&!cur.pending){
+      m30Follow={id:cur.id,day:m30Today(),from:id};
+      button.textContent='つぎへ　'+cur.m30+' →';
+    }
+  }
+  function m30GoNext(fn){
+    const next=m30Follow;m30Follow=null;
+    fn();
+    if(!next||!D||!asaPriv||next.day!==m30Today())return;
+    const st=asaRead(next.day),p=asaBuild(new Date(),asaPriv,st),cur=asaChoice(p.list,st);
+    if(cur?.id!==next.id||!cur.m30||cur.done)return;
+    st.hold=cur.id;st.route30=m30Route(p.bundle);asaSave();asaPaint();asaStart(cur);
+  }
+
+  // Offer just one equation from today's set; re-reading never earns credit.
+  const m30ExtraKey='tangocho-check30-v1';
+  function m30ChooseCheck(c){
+    if(!m30On(m30Today())||dailyNow().calc)return;
+    const id=c.firstSlip30??c.list.findIndex(p=>p.kind==='gyaku');
+    const p=c.list[Math.max(0,id)];
+    if(p)writeLS(m30ExtraKey,{d:m30Today(),html:p.html,steps:p.steps,ans:p.ans,slip:c.firstSlip30!=null});
+  }
+  function m30CheckContent(iso){
+    const q=readLS(m30ExtraKey);
+    if(q.d!==iso||!m30SafeMarkup(q.html)||!Array.isArray(q.steps)||!q.steps.every(m30SafeMarkup)||!Number.isFinite(q.ans?.n)||!Number.isFinite(q.ans?.d)||q.ans.d<=0)return '';
+    return '<details id="m30Encore"><summary>'+(q.slip?'迷った計算を見直す':'逆算の式を見直す')+'　›</summary>'+
+      '<p>答えをかくして、紙に式を１行ずつ書こう。</p><div class="cq">'+q.html+'</div>'+
+      '<details><summary>解いてから、式と答えを見る</summary><div class="csteps">'+q.steps.map(line=>'<p>'+line+'</p>').join('')+'</div><strong>答え　'+Calc.valH(q.ans)+'</strong><p>最初にちがった行に、丸をつけよう。</p></details></details>';
+  }
+  function m30ResumeTime(){
+    const c=m30Clock;
+    if(!c||!c.el||!c.el.isConnected)return;
+    const m=Math.floor(c.sec/60),at=Math.floor((c.sec-c.base)/60);
+    const txt=view==='calc'?(m>=c.minutes?'ひと休みしよう':at>=10?'区切りで休もう':'算数 '+m+' / '+c.minutes+'分'):m>=c.minutes?'目安の時間だよ。途中でも休んでいいよ。':at>=10?'この練習で10分。区切りのいいところまで。':'算数　'+m+'分 / 目安 '+c.minutes+'分';
+    if(c.el.textContent!==txt)c.el.textContent=txt;
+  }
+  function m30Badge(){
+    const c=m30Clock;
+    if(!c||!asaBusy)return;
+    const root=(view==='calc'?$('calc').querySelector('.bar'):view==='r2v'?$('r2Scroll'):null);
+    if(!root||root.querySelector('.m30During'))return;
+    const el=document.createElement('div');el.className='m30During';if(view==='calc')$('cPos').before(el);else root.prepend(el);c.el=el;m30ResumeTime();
+  }
+
   const asaBuild = (now,priv,state) => {
     const iso=asaDay(now), t0=dayStart(now), rule=asaRule(now), wd=now.getDay();
     const kind=rule.kind==='off'?'off':state.mode==='full' && rule.sealed?rule.kind:(state.mode||rule.kind);
@@ -14779,7 +15093,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     // Only swap the generic review when there is no yesterday's work or ongoing review.
     const preferSlot=lesson&&!(iso>='2026-12-22'&&canTest)&&!y&&!quiet&&!worked.length&&state.hold!=='review'&&
       (lesson.done||!doneMath&&(lesson.solo!=null||wd===1||wd===4||state.hold==='math'));
-    const goal23=window.Goal23?.plan(iso,regular&&rule.kind==='full');
+    const goal23=window.Goal23?.plan(iso,m30On(iso)||regular&&rule.kind==='full');
     const math = () => {
       const keep=state.hold==='math'&&state.card || lesson?.solo!=null || window.NekoMathStep?.inProgress?.();
       if(goal23&&(goal23.done||(!lesson?.done&&!doneMath&&(!keep||goal23.resume)))){
@@ -14855,6 +15169,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       else if(!word()) sci();
     }
     const seen=new Set();
+    if(m30On(iso))return m30Plan({iso,now,rule,state,kind,list,exam,d,goal23,priv,worked,canTest,cand,doneMath,on});
     const cap=quiet?1:regular?5:3;
     const tasks=list.filter(t=>!seen.has(t.id) && !!seen.add(t.id)).slice(0,cap);
     return {list:tasks,rule,kind};
@@ -14933,6 +15248,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       '<div class="amLocal"><b>'+esc(asaTime(now))+' 時点　この端末</b><h3>'+done+' / '+list.length+' 件に記録あり</h3>'+
       '<p>'+esc(s.rest?'今日はここまで':cur?'いまの案内　'+cur.title:'いまの案内はありません')+'</p>'+
       '<ol>'+list.map(t=>'<li>'+esc(t.title)+'<small>'+esc(asaStatus(t,s,cur))+'</small></li>').join('')+'</ol>'+
+      (m30On(asaDay(now))?'<p>'+esc(m30Text(asaBuild(now,asaPriv,s).bundle,s,asaDay(now)))+'</p>':'')+
       '<p>'+esc(act)+'</p><p class="amNext">予定にある課題の記録です。正解数や、今その画面を見ているかを示すものではありません。紙の過去問は「きょうやった」と丸つけを記録してください。</p>'+
       (pending.length?'<h3>丸つけ・確認待ち</h3>'+pending.map(g=>'<p>'+esc(g.label)+'<br>'+[g.grade?'丸つけ待ち':'',g.n?'おうちの人に確認 '+g.n+'問':''].filter(Boolean).join(' ／ ')+'</p>').join(''):'<p>丸つけ・確認待ちの記録なし</p>')+
       ((a)=>a.length?'<details id="amSteps19"><summary>算数の４テーマの進みぐあい</summary><p class="amNext">この端末の直近300件。別日は、図で練習した後、別の日に初めての問題をヒントなしで解いた回です。理由は本人のふり返りです。</p>'+a.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')(window.NekoMathStep?.overview()||[])+
@@ -14973,7 +15289,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const asaSnapshot=(now,list,s)=>{
     const cur=asaChoice(list,s), grades=asaGradeList();
     const tasks=list.map(t=>{
-      const i=asaIds.indexOf(t.id), z=asaCodes.indexOf(asaStatus(t,s,cur)), k=asaPrintTask(t)?asaPaperCode(t.files):'x';
+      const i=asaIds.indexOf(t.id==='mredo30'?'review':t.id), z=asaCodes.indexOf(asaStatus(t,s,cur)), k=asaPrintTask(t)?asaPaperCode(t.files):'x';
       const subject=t.exam?.s.subj||t.x?.g.subject||'';
       return ''+i+Math.max(0,z).toString(36)+Math.max(0,asaSubjects.indexOf(subject))+k;
     });
@@ -17412,21 +17728,21 @@ const createDataURL = function(width, height, getPixel) {
     if(iso<(asaPriv.start||'2026-12-18') || iso>(asaPriv.end||'2027-02-01')){box.hidden=true;return;}
     box.hidden=false;
     if (asaSmall){box.innerHTML=asaBtn('expand','きょうの予定をひらく','amMini');return;}
-    const {list,kind,rule}=asaBuild(now,asaPriv,s), cur=asaChoice(list,s);
+    const {list,kind,rule,bundle}=asaBuild(now,asaPriv,s), cur=asaChoice(list,s);
     const done=list.filter(t=>t.done).length, skipped=list.filter(t=>!t.done&&s.skip.includes(t.id));
     const status=t=>asaStatus(t,s,cur);
     const next=list.find(t=>t!==cur&&!t.done&&!s.skip.includes(t.id));
     const badge=kind==='one'?'ひとつだけ':kind==='short'?'短め':kind==='off'?'応援しているよ':'いつもの量';
-    let h='<div class="amBox"><div class="amHead"><span>'+dLabel(now)+'　'+rule.name+'</span><b>'+badge+'</b></div>';
+    let h='<div class="amBox'+(bundle?' m30Home':'')+'"><div class="amHead"><span>'+dLabel(now)+'　'+rule.name+'</span><b>'+(bundle?'きょうの予定':badge)+'</b></div>';
     if(kind==='off'){
       box.innerHTML=h+'<h2>いってらっしゃい！</h2><p>今日は新しい問題はお休み。持ち物を確かめて、ゆっくり深呼吸しよう。</p></div>';return;
     }
-    if(sh22Day(iso,s,rule)&&(cur||window.Shiki22.done()))h+=window.Shiki22.entry(true);
-    if(sh22Day(iso,s,rule)&&kind!=='one'&&cur&&!s.skip.includes('math')&&!cur.goal23)h+=window.Goal23?.tile()||'';
+    const alt30=sh22Day(iso,s,rule)&&(cur||window.Shiki22.done()||bundle?.steps.length)?window.Shiki22.entry(true):'';
+    if(bundle)h+=m30Strip(bundle,s,cur,iso);else h+=alt30;
     h+='<div class="amSteps" aria-hidden="true">'+list.map(t=>'<i class="'+(t.done?'amDone':t===cur?'amNow':'')+'"></i>').join('')+'</div>';
     if(cur) {
-      const here=s.hold===cur.id?'この課題から':done||skipped.length?'つぎはこれ':'まずはこれ';
-      h+='<small>'+here+'　'+(list.indexOf(cur)+1)+' / '+list.length+'</small><h2>'+esc(cur.title)+'</h2><p>'+esc(cur.hint)+'</p>';
+      const here=cur.m30?(s.hold===cur.id?'つづきから':bundle.exam?'今日の１回':'いまやること'):s.hold===cur.id?'この課題から':done||skipped.length?'つぎはこれ':'まずはこれ';
+      h+='<small>'+here+(cur.m30?'':'　'+(list.indexOf(cur)+1)+' / '+list.length)+'</small><h2>'+esc(cur.title)+'</h2><p>'+esc(cur.hint)+'</p>';
       if(asaPrintTask(cur)){
         const what=cur.files?.[0]==='redo'?'国語の直しと本文':cur.id==='exam'?'問題用紙と解答用紙':'前の問題と答案';
         h+='<div class="amNeed">おうちの人に用意してもらった「'+what+'」を使うよ。'+asaBtn('wait','紙がまだない　ほかの課題へ','','data-task="'+cur.id+'" data-day="'+iso+'"')+'</div>';
@@ -17442,6 +17758,8 @@ const createDataURL = function(width, height, getPixel) {
       if(s.rest || skipped.some(t=>!s.wait.includes(t.id))) h+=asaBtn('resume','つづきに戻る','amGo');
       if(done) h+=asaBtn('week','7日分の記録を見る','amAlt');
     }
+    if(bundle&&alt30)h+=bundle.exam||bundle.minutes===10?'<div class="m30More"><details><summary>算数カード・式だけ１問</summary>'+alt30+'</details></div>':'<div class="m30More">'+alt30+'</div>';
+    if(bundle&&m30Warning)h+='<p role="alert" class="amWarn">途中の記録を保存できないことがあるよ。おうちの人に伝えてね。</p>';
     h+=asaWaiting(list,s);
     if(!s.rest && iso==='2026-12-19' && list.some(t=>t.stepLab&&!t.done) && cur?.id!=='math')
       h+=asaBtn('stepToday','算数　カードの右はしを開く','amAlt');
@@ -17451,14 +17769,15 @@ const createDataURL = function(width, height, getPixel) {
     const preview=asaRule(asaShift(now,1));
     h+='<details '+(asaOpen?'open':'')+'><summary>きょうの順番・量を変える</summary><ol>'+list.map(t=>'<li>'+esc(t.title)+'　<small>'+esc(status(t))+'</small></li>').join('')+'</ol>';
     h+='<p class="amNext">'+asaPeriod(iso)+'<br>あしたは「'+preview.name+'」。今日の記録で決めるよ。</p>';
-    h+='<div class="amTools">'+[['one','ひとつ'],['short','短め'],['full','いつもの量']].filter(([v])=>!(v==='full'&&rule.sealed)).map(([v,label])=>asaBtn(v,label,'','aria-pressed="'+(kind===v)+'"')).join('')+'</div>';
+    if(bundle&&s.mode)h+=asaBtn('auto30','今日の自動の予定に戻す','amAlt');
+    h+='<div class="amTools">'+[['one','ひとつ'],['short','短め'],['full','いつもの量']].filter(([v])=>!(v==='full'&&rule.sealed)).map(([v,label])=>asaBtn(v,label,'','aria-pressed="'+((bundle?(s.mode||'auto30'):kind)===v)+'"')).join('')+'</div>';
     if(skipped.some(t=>!s.wait.includes(t.id)) && cur)h+=asaBtn('resume','あとでやるものを戻す','amAlt');
     if(s.paper) h+=asaBtn('undoPaper','紙の直しの印を取り消す');
     h+='<div class="amRow">'+asaBtn('week','7日分の記録')+asaBtn('fold','予定を小さく')+'</div></details>'+asaBtn('tell','おうちの人に進みを知らせる','amTell')+asaHome(now,list,s,cur)+'</div>';
     const opened=Array.from(box.querySelectorAll('details[id][open]'),x=>x.id);
     box.innerHTML=h;
     for(const id of opened){const el=$(id);if(el&&box.contains(el))el.open=true;}
-    box.querySelector('details').addEventListener('toggle',e=>{if(e.target.isConnected)asaOpen=e.target.open;});
+    box.querySelector('.amBox > details').addEventListener('toggle',e=>{if(e.target.isConnected)asaOpen=e.target.open;});
   };
   function asaPaint(){
     try {asaRender();} catch (e) {
@@ -17466,15 +17785,19 @@ const createDataURL = function(width, height, getPixel) {
       console.warn('asa', e.name);
     }
   }
-  const asaReturn = () => {asaBusy=false;asaOpen=false;asaPaint();$('mainScroll').scrollTop=0;};
+  const asaReturn = () => {m30Tick(true);m30Follow=null;asaBusy=false;asaOpen=false;asaPaint();$('mainScroll').scrollTop=0;};
   const asaStart = t => {
     asaBusy=true;asaOpen=false;$('mainScroll').scrollTop=0;
+    m30Begin(t);
     switch(t.id){
       case 'social5': window.NekoSocial.open(asaReturn,true,t.one);break;
       case 'jp': window.NekoPlay.find(g=>g.id==='tantei').dayPaper(asaReturn); break;
-      case 'review': if(t.x.self)openBlank(t.x.it.id);else openItem(t.x.it.id);break;
+      case 'mredo30':
+      case 'review':
+        if(!t.m30Card){if(t.x.self)openBlank(t.x.it.id);else openItem(t.x.it.id);break;}
+        // When no past-paper item is available, use one existing guided math card.
       case 'math': {
-        if(t.goal23){window.Goal23.open(asaReturn,asaRule(new Date()).kind==='full'&&asaRead(asaDay(new Date())).mode!=='short'&&asaRead(asaDay(new Date())).mode!=='one');break;}
+        if(t.goal23){window.Goal23.open(asaReturn,t.m30?!!t.pair30:asaRule(new Date()).kind==='full'&&asaRead(asaDay(new Date())).mode!=='short'&&asaRead(asaDay(new Date())).mode!=='one');break;}
         if(t.lesson){window.NekoMathStep.open(asaReturn,t.lesson);break;}
         if(t.stepLab){window.NekoMathStep.open(asaReturn,true);break;}
         const pool=sqPool(), chosen=pool.find(q=>q.c.id===asaCache.card && !sqDoneToday().has(q.c.id));
@@ -17490,7 +17813,13 @@ const createDataURL = function(width, height, getPixel) {
       case 'sci': startDeck(t.deck.id,null);break;
       case 'paper': asaReturn();break;
       case 'check':
-      case 'exam': {const x=t.exam;openSchool=x.e.school;setTab('log');showExam(x.k);break;}
+      case 'exam': {
+        const x=t.exam;openSchool=x.e.school;setTab('log');showExam(x.k);
+        if(t.m30&&!t.pending&&!t.done&&window.__nekoTimer){
+          window.__nekoTimer.open({min:x.min,subj:x.s.subj,key:x.k,label:x.r.year+'年度'+x.r.round+'　'+x.s.subj});
+        }
+        break;
+      }
     }
   };
   $('asa').addEventListener('click',e=>{
@@ -17500,9 +17829,12 @@ const createDataURL = function(width, height, getPixel) {
       try{history.replaceState(history.state,'',location.pathname+location.search);}catch(_){location.hash='';}
       asaSmall=false;asaPaint();$('mainScroll').scrollTop=0;return;
     }
-    const list=asaBuild(now,asaPriv,s).list, t=asaChoice(list,s);
+    const {list,bundle}=asaBuild(now,asaPriv,s), t=asaChoice(list,s);
     if(a==='goal23'&&aesKey&&sh22Day(iso,s,asaRule(now))){
-      window.Goal23?.open(asaPaint,list.some(o=>o.goal23)&&asaBuild(now,asaPriv,s).kind==='full'&&asaRule(now).kind==='full');return;
+      const target=list.find(o=>o.goal23);
+      if(target&&bundle){s.route30=m30Route(bundle);asaSave();asaStart(target);}
+      else window.Goal23?.open(asaPaint,!!target&&asaRule(now).kind==='full');
+      return;
     }
     if(a==='shiki22'){sh22Start();return;}
     if(a==='cards22'){asaSmall=true;setTab('cards');focusCards22();return;}
@@ -17525,8 +17857,9 @@ const createDataURL = function(width, height, getPixel) {
     if(a==='paper'&&t?.id==='paper'&&s.hold==='paper')s.paper=true;
     if(a==='undoPaper')s.paper=false;
     if(a==='skip'&&t&&!s.skip.includes(t.id))s.skip.push(t.id);
-    if(['one','short','full'].includes(a)){s.mode=a;s.rest=false;asaOpen=false;}
+    if(['one','short','full','auto30'].includes(a)){s.mode=a==='auto30'?'':a;delete s.route30;s.rest=false;asaOpen=false;}
     if(a==='go'&&t&&b.dataset.day===iso&&b.dataset.task===t.id){
+      if(t.m30&&bundle&&!bundle.exam)s.route30=m30Route(bundle);
       s.hold=t.id;asaSave();asaPaint();asaStart(t);return;
     }
     asaSave();asaPaint();$('mainScroll').scrollTop=0;
@@ -17550,10 +17883,11 @@ const createDataURL = function(width, height, getPixel) {
     const now=new Date(),iso=asaDay(now),words={},grade={},today=[];
     try{
       if(asaPriv?.first&&iso>=asaPriv.start&&iso<=asaPriv.end){
-        const state=asaRead(iso), list=asaBuild(now,asaPriv,state).list;
+        const state=asaRead(iso), {list,bundle}=asaBuild(now,asaPriv,state);
         if(list.length){
           const q=asaDecode(asaSnapshot(now,list,state));
           if(q)today.push(...asaLines(q).split('\n').slice(1));
+          if(bundle)today.push(m30Text(bundle,state,iso));
         }
       }
     }catch(_){today.push('今日の予定は読み取れませんでした。');}
@@ -17691,6 +18025,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 107, d: '12/21', t: '社会　資料から二つ見つけよう', s: '「カード」から「社会　読み分け」へ。まずは「資料から二つ」の５枚。自分で説明してから、選択肢とくらべてみてね。' },
     { id: 108, d: '12/22', t: '算数カードが上にきたよ', s: '最初の画面で「算数カード」を押すと、すぐに単元を選べるよ。「カード」でも算数は上にあるよ。短くやりたい日は、となりの「式だけ１問」で、絵を見て式と理由を選んでみよう。' },
     { id: 109, d: '12/22', t: '算数　さいごまで１問', s: '予定の上か「算数カード」から開けるよ。式を作って、最後に何を答えるかまでいっしょに考えよう。計算は指で書けるよ。別の日は、ちがう問題にひとりでちょうせん。迷ったら「一緒に解く」を押してね。' },
+    { id: 110, d: '12/22', t: 'きょうの算数はここから', s: '最初の画面で青いボタンを押そう。いつもの日は、計算５問、解き直し１問、仕上げの順に進むよ。１つ約10分。冬期講習や過去問の日は短くなるよ。算数の過去問の日はその１回でおしまい。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -21651,7 +21986,8 @@ const renderRun = () => {
   $t('tmPause').hidden = over;
   $t('tmPause').textContent = p ? 'つづける' : 'とめる';
   $t('tmQuit').hidden = !p;
-  putMsg(note && now() < noteT ? note : over ? 'いま解いているところに|線を引こう。\n続けて|解いてもいいよ' : '');
+  putMsg(note && now() < noteT ? note : over ? 'いま解いているところに|線を引こう。\n続けて|解いてもいいよ' :
+    !p&&r.key&&r.subj==='算数'&&r.min>=30&&rem<=600000?(rem>300000?'見直し　最後の一文と|答えの単位を見よう':'空欄と考え方の式を|もう一度見よう'):'');
   renderWake(); renderUp();
 };
 const renderDone = () => {
