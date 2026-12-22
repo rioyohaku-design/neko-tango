@@ -4528,6 +4528,87 @@ button.tanteiRdFDot{background:#2f6e48;color:#e6fff0}
 @media(max-width:360px){.hitoSkLine{gap:3px;font-size:18px}.hitoSkLine>span{min-width:33px;padding:0 4px}.hitoSkLine .hitoSkO,.hitoSkLine .hitoSkFo{min-width:28px}.hitoV .hitoSkTiles button{min-width:48px;padding:4px 7px}}
 @media(max-width:795px) and (max-height:735px){.hitoSkLine{min-height:38px}.hitoSkLine>span{min-height:36px}.hitoV .hitoSkTiles button,.hitoV .hitoSkOps button{min-height:40px}}
 </style>
+<style id="readCardCss">
+/* 算数の段階カード。条件→元の問い→今の一問を同じ紙の上で読む。 */
+#hitoView.isReading{
+  --hInk:#172e4c;--hPaper:#fffefa;--hLite:#eff4fb;--hC:#305991;
+  --readBlue:#345d90;--readMuted:#546984;--readEdge:#dce5ef;
+  --rail:clamp(16px,5vw,30px);
+  color:var(--hInk);background:#edf3fa;letter-spacing:.012em;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+/* 前の画面の演出を、考えている間だけ紙の後ろに置く。正解時の演出はそのまま。 */
+#hitoView.isReading:has(.readMarker){z-index:62}
+.isReading .hitoApp{width:min(100%,600px);padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.isReading .hitoHead{gap:6px;margin:0 0 10px}
+.isReading .hitoHead .hitoH{color:var(--readBlue);font-size:16px;font-weight:700}
+.isReading .hitoHead .hitoX{color:var(--readMuted);width:44px;height:44px;font-size:24px;background:transparent}
+.isReading .hitoMain{display:block;background:var(--hPaper);border:1px solid #dbe5f1;border-radius:22px;box-shadow:0 5px 16px #254c7810}
+.isReading .hitoBoard,.isReading .hitoWork{box-shadow:none;background:none;padding:0 var(--rail);border-radius:0}
+.isReading .hitoBoard{padding-top:12px}
+.isReading .hitoTitle{margin:0 0 6px;gap:4px}
+.isReading .hitoTitle b{font-size:13px;line-height:1.45;color:var(--readMuted);font-weight:600}
+.isReading .hitoTitle #hitoQ{color:var(--readBlue);font-size:13px;min-height:44px;padding:0 4px 0 10px;white-space:nowrap;background:transparent;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b0c1d6}
+.isReading .hitoGiven{margin:0;color:#314561;font-size:clamp(16px,4.4vw,19px);line-height:1.85;font-weight:500;text-wrap:pretty;overflow-wrap:anywhere;line-break:strict}
+.isReading .hitoGiven:empty{display:none}
+.isReading .readPhrase{display:inline-block;max-width:100%;text-wrap:pretty}
+.isReading .readAside{display:block;font-weight:500;color:#314561;font-size:16px;line-height:1.65}
+.isReading .readUnit{display:inline-block;max-width:100%;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.isReading .hitoGoal{font-size:clamp(18px,4.9vw,21px);line-height:1.65;font-weight:750;margin:7px 0 0;color:var(--hInk);overflow-wrap:anywhere;text-wrap:pretty}
+.isReading .hitoFig{margin:14px 0 0}
+.isReading #hitoDraw{max-width:100%;margin:0}
+.isReading .hitoPrev.isFirst{display:none}
+.isReading .hitoBoard:has(.hitoPath) .hitoPrev{display:none}
+.isReading .hitoPrev:not(.isFirst){margin-top:13px;min-height:0;padding:9px 11px;line-height:1.55;font-size:15px;background:#eaf6ef;color:#17644e}
+.isReading .hitoWork{padding-bottom:12px}
+.isReading .hitoStep{display:flex;margin:24px 0 12px;gap:8px;color:var(--readMuted);font-size:13px;min-height:26px}
+.isReading .hitoStep .readCat{width:41px;height:31px;flex:none}
+.isReading .readFirst{font-size:15px;font-weight:750;color:var(--readBlue)}
+.isReading .readNum{margin-left:auto;font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.isReading .hitoProg{max-width:24%;gap:4px}
+.isReading .hitoProg i{height:5px;background:#e3e9f0}
+.isReading .hitoProg .isNow{background:#6289bc}
+.isReading .hitoProg .isOk{background:#489580}
+.isReading .hitoPrompt{font-size:clamp(20px,5.6vw,25px);line-height:1.68;letter-spacing:.012em;color:#112d52;font-weight:800;margin:0 0 25px;overflow-wrap:anywhere;line-break:strict;text-wrap:balance}
+.isReading .readMarker{background:linear-gradient(transparent 71%,#ffebad 71%,#ffebad 99%,transparent 99%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.isReading #hitoTask{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.isReading #hitoTask>*{flex:0 0 100%;min-width:0}
+.isReading #hitoReveal,.isReading #hitoSkMode{display:flex;justify-content:center;align-items:center;font-size:15px;line-height:1.45;min-height:49px;border-radius:14px;padding:4px 5px;margin:0;flex:1 0 auto;text-decoration:none;box-shadow:none}
+.isReading #hitoReveal{background:#e4eefa;color:#254f87;gap:10px;border:1px solid #c6d8ef;flex-grow:2}
+.isReading #hitoReveal span{display:block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.isReading #hitoSkMode{color:#355988;border:1px solid var(--readEdge);background:transparent}
+.isReading :is(.hitoChoices:not([hidden]),.hitoSk)+#hitoSkMode{margin:7px 0 0;min-height:44px;border:0;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b0c1d6}
+.isReading .hitoChoices{gap:8px;margin:0;outline:none}
+.isReading .hitoChoices:not(.isWide):has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.isReading .hitoChoices button{background:#f5f8fc;border:1.4px solid #cbd9ea;min-height:49px;font-weight:650;font-size:17px;color:#254570;overflow-wrap:anywhere}
+.isReading .hitoChoices.isWide button{padding:8px;min-height:46px;font-size:16px}
+.isReading .hitoTool{padding:8px 0 0;border-top:1px solid #e3e9f0;gap:4px;margin:16px 0 0}
+.isReading .hitoTool button:disabled{display:none}
+.isReading .hitoTool :is(#hitoMemoB,#hitoHint,#hitoBack,#hitoTrail){min-height:44px;flex:1 1 auto;background:transparent;box-shadow:none;font-size:14px;color:#3e587a;padding:5px 4px;border:none;min-width:0}
+.isReading .hitoTool #hitoMemoB[aria-pressed=true]{color:#fff;background:#305991}
+.isReading .hitoWork:has(.hitoPrompt) .hitoTool #hitoHint::before{content:'?';display:inline-grid;place-items:center;font-family:system-ui;font-weight:700;font-size:12px;margin-right:5px;width:17px;height:17px;line-height:1;border-radius:50%;border:1.5px solid currentColor}
+.isReading .hitoTool #hitoMemoB::before{content:'';display:inline-block;width:14px;height:14px;margin:0 6px -2px 0;border:1px solid currentColor;border-radius:3px;background:linear-gradient(90deg,transparent 46%,currentColor 46% 54%,transparent 54%),linear-gradient(transparent 46%,currentColor 46% 54%,transparent 54%)}
+.isReading .hitoTool:has(#hitoBack:enabled) :is(#hitoMemoB,#hitoHint,#hitoBack,#hitoTrail){flex-basis:calc(50% - 4px)}
+.isReading .hitoFoot{display:block;font-size:13px;font-weight:500;line-height:1.75;color:var(--readMuted);margin:16px 12px 0;text-align:center;text-wrap:balance}
+.isReading #hitoFootT{display:none}
+.isReading .hitoFoot #hitoFootN{background:none}
+@media(max-width:360px),(max-height:690px){
+ .isReading .hitoApp{padding-top:max(3px,env(safe-area-inset-top));padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+ .isReading .hitoHead{margin-bottom:2px}
+ .isReading .hitoTitle{margin-bottom:1px}
+ .isReading .hitoTitle b{font-size:12px}
+ .isReading .hitoTitle #hitoQ{padding-inline:3px}
+ .isReading .hitoBoard{padding-top:4px}
+ .isReading .hitoGiven{font-size:16px;line-height:1.65}
+ .isReading .hitoGoal{font-size:17px;margin-top:4px}
+ .isReading .hitoStep{margin:15px 0 7px}
+ .isReading .hitoPrompt{margin-bottom:16px;font-size:19px}
+ .isReading .hitoTool{margin-top:10px;padding-top:5px}
+ .isReading .hitoWork{padding-bottom:5px}
+ .isReading .hitoFoot{margin-top:9px}
+}
+
+</style>
 <style id="gyakuCss">
 /* ---------- 一歩ずつ逆算（gyakuCss）：補助輪の共通部品の画面（#hitoView）の中の、逆算の式と答える所。と、計算の画面の「一歩ずつ」ボタン #gyGo。名前はどれも gy で始める ---------- */
 /* 計算の画面：問題の右上。手書きメモ（z-index 1）を開いても押せるように、その上に置く */
@@ -6532,6 +6613,9 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 #shelf22 .shelfTools .menu .ck{font-size:12px;color:#773510}
 #shelf22 .sqLine{color:var(--ink);margin:8px 0 0}
 #shelf22 .sqLine .sqZkB{color:var(--ink);background:var(--rule)}
+#shelf22 .shelfNumbers{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;margin:6px 0 0;padding:6px 2px;line-height:1.5;color:#2a5559;font-size:14px;font-weight:600;cursor:pointer}
+#shelf22 .shelfNumbers input{appearance:auto;-webkit-appearance:checkbox;flex:none;width:19px;height:19px;margin:0;accent-color:#20665e;cursor:pointer}
+#shelf22 .shelfNumbers input:focus-visible{outline:3px solid #ce7428;outline-offset:2px}
 #shelf22 button:focus-visible{outline:3px solid #ce7428;outline-offset:1px}
 #pCards button{scroll-margin-top:62px}
 #pCards :focus[tabindex="-1"]{outline:none}
@@ -7119,7 +7203,7 @@ let route = 'redo', from = '', run = { done: false, wrong: false, hint: false, m
 const fresh = () => ({ n: 0, buf: '', fail: false, hint: 0, help: new Set(), used: new Set(), sel: new Set(), no: new Set(), ps: {}, model: null, sk: null });
 const NOST = { n: 0, buf: '', fail: false, hint: 0, help: new Set(), used: new Set(), sel: new Set(), no: new Set(), ps: {}, model: null, sk: null, items: [] };
 // 段をかえたとき（進む・もどる・もう一度）に、その段の答えかけを消す
-const clr = s => Object.assign(s, { buf: '', fail: false, hint: 0, sel: new Set(), no: new Set(), model: null, sk: null });
+const clr = s => Object.assign(s, { revealed:false, buf: '', fail: false, hint: 0, sel: new Set(), no: new Set(), model: null, sk: null });
 const st = () => mode === 'guided' ? states[topic] : bk.run || NOST;
 const list = () => mode === 'guided' ? books[topic].items : (bk.run || NOST).items;
 const cur = () => list()[st().n];
@@ -7294,6 +7378,86 @@ const choicesH = (cs, at, sel, no, pre) => '<div class="hitoChoices' + (cs.some(
   cs.map((c, i) => '<button type="button" data-' + at + '="' + (pre || '') + i + '"' + (sel ? ' aria-pressed="' + sel.has(i) + '"' : '') +
     (no && no.has(i) ? ' class="isNo" disabled aria-label="' + hesc(c) + '（ちがう）"' : '') + '>' + hesc(c) + '</button>').join('') + '</div>';
 // 答える所（選ぶ・いくつか選ぶ・数を入れる・さしこむ部分の custom・言えたら進む say）
+// 算数カードの「ひとつずつ解く」だけ。解き直し・自力・他教科には付けない。
+const readCard = it => mode === 'guided' && plugOf(it)?.name === 'sansu-steps' && from === 'card';
+const quietNumbers = step => step.kind === 'pick' && step.choices?.every(c => /^[0-9０-９]/.test(c)) &&
+  !/どれ(?!だけ|も)|次のうち|選[ぼん]|えら[ぼん]|正しいもの|あてはまるもの/.test(step.q);
+// 同じ段のヒント・式の行き来で一度開いた選択肢を閉じない。保存や判定は行わない。
+const readAnswers = (it, s, sk, opts) => {
+  if (!readCard(it) || !quietNumbers(it.s) || sk?.ok || s.revealed || s.fail || it.e.showNumbers === true) return opts;
+  return '<button type="button" id="hitoReveal" aria-controls="hitoOptions">選択肢を見る<span aria-hidden="true"></span></button>' +
+    opts.replace('<div ', '<div id="hitoOptions" hidden ');
+};
+const readOpen = () => {
+  const answers = $h('hitoOptions'), reveal = $h('hitoReveal');
+  if (!answers || !reveal || !answers.hidden) return;
+  st().revealed = true;
+  answers.hidden = false;
+  reveal.remove();
+  answers.setAttribute('role','group');
+  answers.setAttribute('aria-label','答えを選ぶ');
+  answers.tabIndex = -1;
+  answers.focus({preventScroll:true});
+  answers.scrollIntoView({block:'nearest'});
+};
+// 数字と単位は改行で分けない。取れる空きが少ないときは自然に折り返す。
+const readWords = (el, txt, chunk = true) => {
+  el.replaceChildren();
+  if (chunk) {
+    const phrases = txt.replace(/へ(?=[時分秒]速)|。(?![）」])|、(?=実際|予定|残り|そのあと|その後|[0-9０-９]+日目)/g, '$&\n').split('\n').filter(Boolean);
+    if (phrases.length > 1) {
+      for (const p of phrases) {
+        const line = document.createElement('span');
+        line.className = 'readPhrase';
+        readWords(line, p, false);
+        el.append(line);
+      }
+      return;
+    }
+  }
+  for (const part of txt.split(/([0-9０-９]+(?:[.．,，:：\/][0-9０-９]+)*(?:km|cm|mm|m|㎞|㎝|㎜|㎠|㎤|kg|g|分後|時間|ページ|分|秒|円|人|％|%|回|本|日|才|歳|個|こ|度)?)/g)) {
+    if (!part) continue;
+    if (/^[0-9０-９]/.test(part)) {
+      const n = document.createElement('span'); n.className = 'readUnit'; n.textContent = part; el.append(n);
+    } else el.append(part);
+  }
+};
+const readCat = '<svg class="readCat" aria-hidden="true" viewBox="0 0 46 34" fill="none" stroke="#3a506d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M7 26Q3 22 6 15L6 4Q6 1 9 3L16 8Q22 6 29 8L37 3Q40 1 40 5L39 15Q43 23 37 27Q25 32 7 26Z" fill="#fffaf0"/><path d="M8 6L14 10L8.5 13ZM37.5 6L32 10L37.2 13Z" fill="#efa589" stroke="none"/><path d="M17 8.6l1.1 3m4.5-4v4.5m5-3.5-1 3" stroke="#e9a04b" stroke-width="2.5"/><path d="M14 17.8v1.4m16-1.4v1.4" stroke-width="3.4"/><path d="M19 21q2 3 3.5-.2 1.4 3.2 3.5.2M21.5 19.6h2M2 20l7 1m-6 4 6-1m27-3 7-1m-7 4 6 1"/><path d="M1 28h44" stroke="#aebed3"/><g fill="#fffaf0"><rect x="9" y="25" width="10" height="7" rx="3.5"/><rect x="27" y="25" width="10" height="7" rx="3.5"/></g></svg>';
+const readLayout = (it, at, total) => {
+  const on = readCard(it), goal = $h('hitoGoal'), given = $h('hitoGiven');
+  root.classList.toggle('isReading', on);
+  if (on && given.previousElementSibling === goal) goal.before(given);
+  if (!on && goal.previousElementSibling === given) given.before(goal);
+  const q = $h('hitoTask').querySelector('.hitoPrompt');
+  const same = on && q && it.e.goal === it.s?.q;
+  goal.hidden = !!same;
+  if (!on) return;
+  readWords(given, it.e.given || '');
+  const parts = (it.e.goal || '').replace(/？(?=.)/, '？\n').split('\n');
+  readWords(goal, parts[0] || '');
+  if (parts.length > 1) {
+    const aside = document.createElement('small');
+    aside.className = 'readAside';
+    readWords(aside, parts.slice(1).join(''));
+    goal.append(aside);
+  }
+  if (!q || !it.s) return;
+  const step = $h('hitoStep');
+  const word = total === 1 ? '考えてみよう' : at === 0 ? 'まずは' : at === total - 1 ? 'さいごに' : 'つぎは';
+  step.innerHTML = readCat + '<span class="readFirst">' + word + '</span><span class="readNum">' + (at + 1) + ' / ' + total + '</span>' + progH(at, total);
+  const marker = document.createElement('span');
+  marker.className = 'readMarker';
+  const cut = it.s.q.lastIndexOf('、') + 1;
+  if (cut && it.s.q.length - cut <= 13) {
+    readWords(marker, it.s.q.slice(0, cut), false);
+    const tail = document.createElement('span');
+    tail.className = 'readPhrase';
+    readWords(tail, it.s.q.slice(cut), false);
+    marker.append(tail);
+  } else readWords(marker, it.s.q, false);
+  q.replaceChildren(marker);
+};
+
 const taskH = (it, ctx) => {
   const s = st(), x = it.s;
   const h = '<h3 class="hitoPrompt">' + (x.lead ? '<small class="hitoLead">' + hesc(x.lead) + '</small>' : '') + hesc(x.q) + '</h3>';
@@ -7307,7 +7471,7 @@ const taskH = (it, ctx) => {
   const toggle = sk && !sk.ok ? '<button type="button" id="hitoSkMode">' + (sk.tiles ? (x.choices ? '答えを選ぶ' : '答えを入れる') : '式で考える') + '</button>' : '';
   if (sk && sk.tiles && !sk.ok) return h + '<div class="hitoSk" id="hitoSk">' + skBody(it) + '</div>' + toggle;
   const made = sk && sk.ok ? '<div class="hitoEntry hitoSkDone" aria-label="作った式"><span>' + skHtml(sk.toks) + '</span></div>' : '';
-  if (x.choices) return h + made + choicesH(x.choices, 'hopt', null, s.no) + toggle;
+  if (x.choices) return h + made + readAnswers(it, s, sk, choicesH(x.choices, 'hopt', null, s.no)) + toggle;
   const at = x.eq.indexOf('□'), l = x.eq.slice(0, at), r = x.eq.slice(at + 1), pre = sk && sk.ok && !at ? '<span class="hitoSkX">' + skHtml(sk.toks) + '＝</span>' : '';
   return h + (K && at ? made : '') + '<div class="hitoEntry">' + pre + (l ? '<span>' + hesc(l) + '</span>' : '') + '<output class="hitoSlot" id="hitoSlot" aria-label="いまの答え">' + hesc(s.buf || '？') + '</output>' + (r ? '<span>' + hesc(r) + '</span>' : '') + '</div>' +
     padH(/\./.test(x.a || '')) + '<div class="hitoAction"><button type="button" id="hitoDel" aria-label="1文字消す">⌫　消す</button><button type="button" id="hitoCheck" class="hitoSubmit">図に書きこむ</button></div>' + toggle;
@@ -7534,6 +7698,15 @@ const fitCtl = () => {
   root.scrollTop = 0;
   // せまい画面では、答えるボタンが見える所まで（見本と同じ）。上は「最後に求めるもの」まで
   const ctl = $h('hitoTask').querySelector('.hitoAction,.hitoChoices,.hitoHelpQ');
+  if (root.classList.contains('isReading')) {
+    // 初めは文頭から。途中で値が積み上がったときだけ、今の問いと操作を一緒に見せる。
+    const ask = $h('hitoTask').querySelector('.hitoPrompt'), controls = $h('hitoReveal') || ctl;
+    if (ask && controls && (!$h('hitoLast').classList.contains('isFirst') || ask.getBoundingClientRect().bottom > innerHeight)) {
+      const d = controls.getBoundingClientRect().bottom - innerHeight + 10;
+      if (d > 0) root.scrollTop = Math.min(d, Math.max(0, $h('hitoStep').getBoundingClientRect().top - 6));
+    }
+    return;
+  }
   if (ctl && innerWidth <= 795) {
     const d = ctl.getBoundingClientRect().bottom - innerHeight + 6;
     if (d > 0) root.scrollTop = Math.min(d, Math.max(0, $h('hitoGoal').getBoundingClientRect().top - 3));
@@ -7636,7 +7809,7 @@ const gridKeys = out => {
 // それでも答えの欄（数のキー・選ぶボタン）の下が切れるとき（上の図が高いとき）は、問いの頭が上に着くまで、さらに下げる
 const memoToAns = () => {
   memoSet(false); fitCtl();
-  const t = $h('hitoTask'), c = t.querySelector('.hitoAction,.hitoChoices,.hitoHelpQ'); if (!c) return;
+  const t = $h('hitoTask'), c = t.querySelector('#hitoReveal,.hitoAction,.hitoChoices,.hitoHelpQ'); if (!c) return;
   const d = c.getBoundingClientRect().bottom - innerHeight + 6, a = t.querySelector('.hitoPrompt') || c;
   if (d > 0) root.scrollTop += Math.min(d, Math.max(0, a.getBoundingClientRect().top - 3));
 };
@@ -7825,6 +7998,7 @@ const renderGuided = () => {
     h = askEndH(it, btn);
   } else h = taskH(it, ctxOf(it));
   $h('hitoTask').innerHTML = h;
+  readLayout(it, at, total);
   spaceSync(it);
   $h('hitoFootT').textContent = 'いっしょに解こう';
   setFoot(footOf(it.fin ? 'fin' : 'guided', recOn && route === 'redo' ? '練習だよ。卒業とﾊﾑｺｲﾝは、自力でもう一度で。' : '練習だよ。記録とﾊﾑｺｲﾝは変わらないよ。'));
@@ -7885,6 +8059,7 @@ const askH = a => {
   return h + '</div>' + padH(/\./.test([].concat(a.a).join('')));
 };
 const renderBlank = () => {
+  if (root.classList.contains('isReading')) readLayout(null);
   const e = bk.e.item, b = e.blank, a = b.ask, inStep = bk.phase === 'step', it = inStep ? cur() : null, ak = bk.ak || null;
   root.classList.add('isBlank'); root.classList.remove('isGeo', 'isBars');
   memoKeep('b' + e.id);
@@ -8243,9 +8418,11 @@ const onClick = ev => {
       break;
     case 'hitoLearn': if (x) { run.model = true; modal('この一歩のお手本', '<p>' + hesc(st().model || x.model || x.h) + '</p><div class="hitoReview">' + hesc(x.note) + '</div><p>とじたら、同じところを自分で入れてみよう。</p>', 'learn'); } break;
     case 'hitoBack': goBack(); break;
+    case 'hitoReveal': readOpen(); break;
     case 'hitoSkMode': {
       if (!skIt() || skSt().ok) break;
       const sk = skSt(); sk.tiles = !sk.tiles;
+      if (!sk.tiles && readCard(it)) st().revealed = true;
       render();
       if (sk.tiles && sk.lv) { sk.lv--; skHint(it); }
       break;
@@ -11859,6 +12036,14 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if($('mCalc'))tools.append($('mCalc'));
     shelf.append(tools);
     if(line?.classList.contains('sqLine'))shelf.append(line);
+    const offer = document.createElement('label');
+    offer.className = 'shelfNumbers';
+    const show = document.createElement('input');
+    show.type = 'checkbox';
+    show.checked = ui.showNumbers === true;
+    show.addEventListener('change', () => { ui.showNumbers = show.checked; saveUI(); });
+    offer.append(show, '数字の選択肢をはじめから出す');
+    shelf.append(offer);
     const jumps=[['算数',shelf],['国語',$('jp19s')||findGroup('国語')?.previousElementSibling],
        ['理科',findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss24')||findGroup('社会')?.previousElementSibling]];
     for(const [name,target] of jumps){
@@ -12201,6 +12386,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // 共通部品に渡す問題。最後の1文が「最後に求めるもの」、その前が条件（1文だけなら、最後の「、」で分ける）
   const nstItem = c => {
     const lines = nstLines(c.front);
+    // Keep the question prominent even when followed by a note such as the value of pi.
+    let qi = lines.length - 1;
+    while (qi >= 0 && !lines[qi].endsWith('？')) qi--;
+    if (qi >= 0 && qi < lines.length - 1) lines.splice(qi, lines.length - qi, lines.slice(qi).join(''));
     let goal = lines.pop() || String(c.front || ''), given = lines.join('');
     if (!given) { const i = goal.lastIndexOf('、'); if (i > 0) { given = goal.slice(0, i + 1); goal = goal.slice(i + 1); } }
     return {
@@ -12312,7 +12501,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const nstOpen = (c, mode) => {
     const H = nstH(), st = sess && sess.nst; if (!H || !st || sess.answered) return;
     let opened = false;
-    try { opened = H.open({ items: [nstItem(c)], plug: 'sansu-steps', from: 'card', record: true, mode, foot: sess.sq ? sqFoot(c) : NST_FOOT, onClose: r => nstClosed(c, mode, r || {}) }); } catch (e) { opened = false; }
+    try { opened = H.open({ items: [{ ...nstItem(c), showNumbers: ui.showNumbers === true }], plug: 'sansu-steps', from: 'card', record: true, mode, foot: sess.sq ? sqFoot(c) : NST_FOOT, onClose: r => nstClosed(c, mode, r || {}) }); } catch (e) { opened = false; }
     // 共通部品が開けなかったときは、このカードをふつうの4択にもどす
     if (!opened) { sess.nstOff = c.id; renderCard(); }
   };
@@ -18094,6 +18283,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 110, d: '12/22', t: 'きょうの算数はここから', s: '最初の画面で青いボタンを押そう。いつもの日は、計算５問、解き直し１問、仕上げの順に進むよ。１つ約10分。冬期講習や過去問の日は短くなるよ。算数の過去問の日はその１回でおしまい。' },
     { id: 111, d: '12/22', t: '算数　わかったら答えだけでいいよ', s: '「式だけ１問」は「図で１問」になったよ。「さいごまで１問」や算数カード、解き直しでも、数がわかったらそのまま答えよう。迷ったときは「式で考える」で札を使えるよ。' },
     { id: 112, d: '12/22', t: 'おさいふは、上のメニューにあるよ', s: '上の「おさいふ」を押すと、すぐに残高が見られるよ。予定にもどるときは、左はしの「きょう」を押してね。' },
+    { id: 113, d: '12/22', t: '算数　ねこの横の「まずは」から考えよう', s: '「ひとつずつ解く」では、今の問いに黄色い線がついたよ。数が浮かんだら「選択肢を見る」を押そう。迷ったら、ヒントや計算スペースも使えるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
