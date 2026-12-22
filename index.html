@@ -6494,6 +6494,46 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 #play.sa22card .choices.two button{padding:7px 6px;font-size:clamp(14px,4.45vw,17px);overflow-wrap:anywhere}
 @media(max-width:355px){#shelf22{padding:7px}#asa .s22Go svg{width:25px}#shelf22 .shelfTitle span{font-size:12px}#shelf22 .deck b{font-size:14px}}
 </style>
+<style id="goal23style">
+button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-height:44px;padding:7px 12px;margin:8px 0 4px;font:inherit;font-weight:bold;font-size:14px;line-height:1.45;border:1px solid #e5be6a;border-radius:12px;color:#643c13;background:#ffefc8;box-shadow:0 2px #eccc8a}
+.goal23go span:last-child{font-size:12px}
+#goal23{--bg:#f6f6ed;--paper:white;--fg:#173045;--teal:#126859;--line:#c5d9d4;--muted:#486275;--sub:#e1f3ed;position:fixed;inset:0;margin:auto;max-height:100%;max-height:100dvh;height:100dvh;width:min(100vw,510px);max-width:100%;padding:0;border:0;background:var(--bg);color:var(--fg);font:16px/1.52 system-ui,sans-serif;overscroll-behavior:contain;overflow:auto;text-align:left;overflow-wrap:anywhere;color-scheme:light}
+#goal23::backdrop{background:#122a3bbb}
+#goal23 *{box-sizing:border-box}
+#goal23 section{padding:10px 14px calc(22px + env(safe-area-inset-bottom))}
+#goal23 button{margin:0;min-width:0;width:100%;min-height:44px;height:auto;display:block;padding:8px 9px;background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 0 var(--line);border-radius:13px;font:inherit;font-size:15px;font-weight:700;color:var(--fg);line-height:1.4;cursor:pointer;touch-action:manipulation}
+#goal23 button:disabled{opacity:.52;cursor:default;box-shadow:none}
+#goal23 button:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+#goal23 .go{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 0 #0b473e;font-size:16px}
+#goal23 .gHead{display:flex;align-items:center;position:sticky;top:0;z-index:2;gap:7px;background:#124d48;color:white;padding:calc(4px + env(safe-area-inset-top)) 12px 5px}
+#goal23 .gHead button{width:auto;min-height:42px;margin-left:auto;border:none;background:#e1f3ed;color:#15443f;box-shadow:none;border-radius:25px;padding:6px 13px}
+#goal23 progress{width:100%;height:8px;display:block;margin-bottom:7px;accent-color:#168369}
+#goal23 .gQuestion,#goal23 .gReview{padding:11px 13px;border-radius:16px;background:var(--paper);font-weight:570}
+#goal23 h2{color:var(--fg);margin:10px 0 8px;font-size:18px;line-height:1.45}
+#goal23 section svg{width:100%;max-height:152px;display:block;margin:5px auto;font:bold 14px system-ui;text-anchor:middle}
+#goal23 .gReview{margin:10px 0}
+#goal23 p{font-size:16px;line-height:1.55;margin:6px 0}
+#goal23 .gAnswer{font-size:26px;font-weight:800}
+#goal23 .gLine,#goal23 .gInput,#goal23 .gNums,#goal23 .gKeys,#goal23 .gChoices{display:grid;gap:7px;margin:8px 0 10px;align-items:stretch}
+#goal23 .gLine{grid-template-columns:1fr 1fr}
+#goal23 .gLine:has(output){grid-template-columns:1fr auto}
+#goal23 .gLine button:only-child{grid-column:1/-1}
+#goal23 .gKeys{grid-template-columns:repeat(4,1fr)}
+#goal23 .gKeys button,#goal23 .gNums button{font-size:19px;padding:7px 3px;font-variant-numeric:tabular-nums}
+#goal23 .gKeys button:last-child{font-size:14px}
+#goal23 .gInput{grid-template-columns:1fr auto auto;align-items:center}
+#goal23 output{font-size:20px;line-height:1.4;background:var(--sub);border-radius:10px;color:var(--fg);padding:7px 9px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#goal23 .gNums{grid-template-columns:repeat(auto-fit,minmax(57px,1fr))}
+#goal23 .gHint,#goal23 .gTimer{margin:4px 0 8px;background:#ffebbc;color:#543813;font-size:15px;padding:8px 10px;border-radius:10px}
+#goal23 .gLedger,#goal23 .gNow{font-size:15px;background:var(--sub);border-radius:10px;padding:6px 11px;margin:6px 0;font-weight:600}
+#goal23 summary,#goal23 .gSub{color:var(--muted);font-size:14px;margin:3px 0}
+#goal23 summary{padding:5px 0;cursor:pointer}
+#goal23 label{display:flex;align-items:center;min-height:42px;gap:6px;font-size:15px}
+#goal23 input{width:22px;height:22px;accent-color:var(--teal)}
+#goal23 canvas{display:block;width:100%;height:auto;border-radius:12px;background-color:white;background-image:linear-gradient(#dde5f5 1px,transparent 1px),linear-gradient(90deg,#dde5f5 1px,transparent 1px);background-size:24px 24px;touch-action:none}
+@media(prefers-color-scheme:dark){#goal23{--bg:#121f2a;--fg:#f3f8ff;--paper:#203547;--sub:#174448;--teal:#09685e;--line:#456175;--muted:#bed2dc;color-scheme:dark}}
+@media(max-width:360px){#goal23 section{padding:6px 10px 18px}#goal23 .gQuestion{padding:8px 10px;font-size:15px}#goal23 h2{font-size:17px;margin:7px 0}#goal23 .gLine button{font-size:14px}#goal23 section svg{max-height:125px}#goal23 .gNums button{font-size:17px}}
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -11682,6 +11722,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
         }
       }
     }
+    const goalBox=document.createElement('div');
+    const paintGoal=()=>{goalBox.innerHTML=window.Goal23?.tile()||'';};
+    paintGoal();shelf.append(goalBox);
+    goalBox.onclick=()=>{if(D&&aesKey)window.Goal23?.open(()=>{paintGoal();asaPaint()})};
     const tools=document.createElement('div');tools.className='shelfTools';
     const sq=$('mSansu'),line=sq?.nextElementSibling;
     if(sq)tools.append(sq);
@@ -14722,7 +14766,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const cand=tkCand(t0).map(x=>x.math && !x.d && x.self ? {...x,self:false}:x);
     const match=x=>y && tkKey(x.g)===y.k;
     const tried=worked.find(match), prior=cand.find(match);
-    const canTest=cand.find(x=>x.math && x.d && x.self);
+    const retests=cand.filter(x=>x.math&&x.d&&x.self);
+    const canTest=(iso>='2026-12-22'&&retests.find(x=>x.g.school===priv.first&&/大問[2２][（(][1１][）)]$/.test(x.it.label)))||retests[0];
     const pick=prior || canTest || cand.find(x=>x.math && x.near) || cand.find(x=>x.self) || cand[0];
     const jp = (label,hint,files)=>add('jp',label,hint,'書く前から一問',didPaper,{files});
     const rev = (x,finished) => {
@@ -14732,9 +14777,16 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     };
     const lesson=priv.m19&&window.NekoMathStep?.suggest(iso);
     // Only swap the generic review when there is no yesterday's work or ongoing review.
-    const preferSlot=lesson&&!y&&!quiet&&!worked.length&&state.hold!=='review'&&
+    const preferSlot=lesson&&!(iso>='2026-12-22'&&canTest)&&!y&&!quiet&&!worked.length&&state.hold!=='review'&&
       (lesson.done||!doneMath&&(lesson.solo!=null||wd===1||wd===4||state.hold==='math'));
+    const goal23=window.Goal23?.plan(iso,regular&&rule.kind==='full');
     const math = () => {
+      const keep=state.hold==='math'&&state.card || lesson?.solo!=null || window.NekoMathStep?.inProgress?.();
+      if(goal23&&(goal23.done||(!lesson?.done&&!doneMath&&(!keep||goal23.resume)))){
+        const pair=goal23.pair;
+        add('math',pair?'算数　見直しまで２問':'算数　さいごまで１問',pair?'10分が目安。先に進んでから、空欄に戻れるよ。':'計算スペースも使えるよ。聞かれたものまで答えよう。',goal23.resume?'つづきから':pair?'２問に挑戦':'１問を開く',goal23.done,{goal23:true,result:pair?'２問を見直した':'答えまで練習'});
+        return;
+      }
       if (lesson && (!doneMath || lesson.done) && !(state.hold==='math'&&state.card&&!lesson.done)) {
         add('math','算数　'+lesson.title,lesson.solo!=null?'前の図をしまって、別の問題を１問。式や理由も自分の言葉で。':'図を見ながら、一歩ずつ。途中でとじても続きからできるよ。',lesson.solo!=null?'ひとりで試す':'一緒に解く',lesson.done,{lesson,result:lesson.result});
         return;
@@ -14777,7 +14829,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (!quiet || !list.length) {
       const mathReview=list.some(t=>t.x?.g.subject==='算数'||(t.id==='paper'&&t.exam.s.subj==='算数'));
       if (cardDay) { /* The guided card fills the math slot today. */ }
-      else if (mathReview) calc();
+      else if (mathReview) {
+        const change=goal23&&!d.calc&&state.hold!=='calc'&&!doneMath&&!lesson?.done&&
+          (goal23.done||goal23.resume||(![3,6].includes(wd)&&!state.skip.includes('math')&&!state.card&&lesson?.solo==null&&!window.NekoMathStep?.inProgress?.()));
+        if(change)math();else calc();
+      }
       else if (!shortSeason && (special || paperReview) && (canTest || worked.find(x=>x.g.subject==='算数'))) {
         const got=worked.find(x=>x.g.subject==='算数'); rev(got||canTest,!!got);
       } else math();
@@ -14791,7 +14847,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
           add('exam',pending?'丸つけ　'+x.s.subj:'過去問　'+x.s.subj,x.label+'。'+(pending?'解き終えた答案と答えを見比べよう。':'休けいしてから、紙とえんぴつを用意。'+x.min+'分を計ろう。'),
             pending?'丸つけを開く':x.min+'分のタイマーと記録へ',did,{exam:x,files,pending,result:x.s.ans?'丸つけ済み':'実施の印'});
         }
-        if (!list.some(t=>t.id==='calc')) calc();
+        if (!list.some(t=>t.id==='calc'||t.goal23&&!d.calc&&(mathReview||goal23?.pair))) calc();
       }
       if (other && !list.some(t=>t.id==='jp')) jp('国語　【二】問五','前の物語とは別の文章だよ。直しの紙を見て、一問だけ書こう。',['redo','text']);
       else if (regular && !y && wd===3 && !list.some(t=>t.id==='jp')) jp('国語　紙で1問','最近の記述か抜き出しを一つ。何を答えるか、自分で決めよう。');
@@ -17366,6 +17422,7 @@ const createDataURL = function(width, height, getPixel) {
       box.innerHTML=h+'<h2>いってらっしゃい！</h2><p>今日は新しい問題はお休み。持ち物を確かめて、ゆっくり深呼吸しよう。</p></div>';return;
     }
     if(sh22Day(iso,s,rule)&&(cur||window.Shiki22.done()))h+=window.Shiki22.entry(true);
+    if(sh22Day(iso,s,rule)&&kind!=='one'&&cur&&!s.skip.includes('math')&&!cur.goal23)h+=window.Goal23?.tile()||'';
     h+='<div class="amSteps" aria-hidden="true">'+list.map(t=>'<i class="'+(t.done?'amDone':t===cur?'amNow':'')+'"></i>').join('')+'</div>';
     if(cur) {
       const here=s.hold===cur.id?'この課題から':done||skipped.length?'つぎはこれ':'まずはこれ';
@@ -17417,6 +17474,7 @@ const createDataURL = function(width, height, getPixel) {
       case 'jp': window.NekoPlay.find(g=>g.id==='tantei').dayPaper(asaReturn); break;
       case 'review': if(t.x.self)openBlank(t.x.it.id);else openItem(t.x.it.id);break;
       case 'math': {
+        if(t.goal23){window.Goal23.open(asaReturn,asaRule(new Date()).kind==='full'&&asaRead(asaDay(new Date())).mode!=='short'&&asaRead(asaDay(new Date())).mode!=='one');break;}
         if(t.lesson){window.NekoMathStep.open(asaReturn,t.lesson);break;}
         if(t.stepLab){window.NekoMathStep.open(asaReturn,true);break;}
         const pool=sqPool(), chosen=pool.find(q=>q.c.id===asaCache.card && !sqDoneToday().has(q.c.id));
@@ -17443,6 +17501,9 @@ const createDataURL = function(width, height, getPixel) {
       asaSmall=false;asaPaint();$('mainScroll').scrollTop=0;return;
     }
     const list=asaBuild(now,asaPriv,s).list, t=asaChoice(list,s);
+    if(a==='goal23'&&aesKey&&sh22Day(iso,s,asaRule(now))){
+      window.Goal23?.open(asaPaint,list.some(o=>o.goal23)&&asaBuild(now,asaPriv,s).kind==='full'&&asaRule(now).kind==='full');return;
+    }
     if(a==='shiki22'){sh22Start();return;}
     if(a==='cards22'){asaSmall=true;setTab('cards');focusCards22();return;}
     if(a==='stepToday'&&list.some(x=>x.stepLab&&!x.done)){window.NekoMathStep.open(asaReturn,true);return;}
@@ -17629,6 +17690,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 106, d: '12/21', t: '前に練習したカードにもう一度', s: '「きょうのカード」の10枚に、前の日までに手がかりを使ったカードも入るよ。おうちの人は「どこまでやった？」の「対策メモ」で７日分を見られます。' },
     { id: 107, d: '12/21', t: '社会　資料から二つ見つけよう', s: '「カード」から「社会　読み分け」へ。まずは「資料から二つ」の５枚。自分で説明してから、選択肢とくらべてみてね。' },
     { id: 108, d: '12/22', t: '算数カードが上にきたよ', s: '最初の画面で「算数カード」を押すと、すぐに単元を選べるよ。「カード」でも算数は上にあるよ。短くやりたい日は、となりの「式だけ１問」で、絵を見て式と理由を選んでみよう。' },
+    { id: 109, d: '12/22', t: '算数　さいごまで１問', s: '予定の上か「算数カード」から開けるよ。式を作って、最後に何を答えるかまでいっしょに考えよう。計算は指で書けるよ。別の日は、ちがう問題にひとりでちょうせん。迷ったら「一緒に解く」を押してね。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -23010,6 +23072,7 @@ const useWhich = () => {
   if (window.TanteiRead && window.TanteiRead.paperActive()) return 'paper';
   const g = gameNow(); if (g) return g;                  // あそぶ：ゲームごと
   if (vis($p('playMenu'))) return 'pmenu';               // あそぶ：ゲームをえらぶ一覧
+  if ($p('goal23')?.open) return (uWork='cards');
   if ($p('sh22')?.open) return (uWork='cards');
   if (vis($p('hitoView'))) return 'hito';                // 解き直し：ひとつずつ図で解く
   if (vis($p('paySc')) || vis($p('nkgSh')) || vis($p('nkgSc'))) return 'money';   // おさいふ・ためる目標カレンダー
@@ -23380,6 +23443,8 @@ const weekReport = s => {
   if(jpRows.length)add('国語　読解｜7日間',...jpRows,'カードごとの初答。抜き出した範囲と選択の正誤です。発話内容は採点しません。');
   const rsRows=(window.NekoRS19?.report()||[]).filter(x=>dates.includes(x.slice(0,10)));
   if(rsRows.length)add('理科・社会　考えるカード｜7日間',...rsRows,'各カードでその日の最初に答えた回です。');
+  const goalWeek=window.Goal23?.report(dates)||[];
+  if(goalWeek.length)add('算数　さいごまで｜7日間',...goalWeek);
   const eqWeek=window.Shiki22?.report(dates)||[];
   if(eqWeek.length)add('算数　式だけ１問｜7日間',...eqWeek);
   const twinRows=(window.TwinLab21?.report()||[]).filter(x=>dates.includes(x.slice(0,10)));
@@ -23484,7 +23549,7 @@ const studyMemo21=s=>{
   if(twin.length)add('２本のてこ　各コース・各日の初回',...twin);
   if(social.length)add('社会の５分',...social);
   if(week)for(const g of week.sections){
-    if(/^(算数　式だけ１問|この7日間の記録|国語｜紙の一問|ねこ探偵｜|教科ごとの7日間|日別の記録|あそぶ｜)/.test(g.title))add(g.title,...g.lines);
+    if(/^(算数　さいごまで|算数　式だけ１問|この7日間の記録|国語｜紙の一問|ねこ探偵｜|教科ごとの7日間|日別の記録|あそぶ｜)/.test(g.title))add(g.title,...g.lines);
   }
   const others=rows.filter(x=>!subjects.includes(x.subj));
   for(const sub of subjects.concat(others.length?['その他']:[])){
@@ -23598,6 +23663,8 @@ const fullReport=s=>{
   for(const l of s5)inc(l.slice(0,10),'social5');
   const twinRows=(window.TwinLab21?.report()||[]).filter(x=>dayKey(x.slice(0,10)));
   for(const l of twinRows)inc(l.slice(0,10),'twin21');
+  const goalRows=window.Goal23?.report()||[];
+  for(const d of window.Goal23?.days()||[])if(dayKey(d))inc(d,'goal23');
   const eqRows=window.Shiki22?.report()||[];
   for(const d of window.Shiki22?.days()||[])if(dayKey(d))inc(d,'eq22');
   const led19=(window.PanelBook19?.report()||[]).filter(l=>dayKey(l.slice(0,10)));
@@ -23609,6 +23676,7 @@ const fullReport=s=>{
   const fmt=n=>n>=60?Math.floor(n/60)+'分'+(n%60?n%60+'秒':''):n+'秒';
   const daily=d=>{
     const a=[];
+    if(d.goal23)a.push('さいごまで '+d.goal23+'問');
     if(d.eq22)a.push('式だけ１問');
     if(d.twin21)a.push('２本のてこ');
     if(d.panel19)a.push('電光パネル（自由練習）');
@@ -23636,6 +23704,7 @@ const fullReport=s=>{
   for(const k of ['今の到達点','教科ごとの7日間']){const a=copySection(k);if(a)add(a.title,...a.lines);}
   add('今も苦手なカード',...[...weak].sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n+'枚'));
   const seen19=window.NekoMathStep?.overview()||[];
+  if(goalRows.length)add('算数　さいごまで',...goalRows,'過去問や計算５問とは別の練習。時間は画面を開いていた目安です。');
   if(eqRows.length)add('算数　式だけ１問（直近120件まで）',...eqRows,'最終操作日で集計。式と理由は選択式。過去問の自力正解や計算５問の数には含めません。');
   if(seen19.length)add('算数の４テーマの進みぐあい',...seen19,'この端末の直近300件。理由は本人のふり返りです。');
   if(twinRows.length)add('理科　２本のてこ',...twinRows,'直近300回のうち、その日の各コース初回の記録。');
@@ -65980,7 +66049,7 @@ const overview=()=>{
    return topic+'　'+(line.join(' ／ ')||'まだ記録なし')
  });
 };
-window.NekoMathStep={open,status,report,suggest,counts,overview,today:d=>freshData().rightDay===d};
+window.NekoMathStep={open,status,report,suggest,counts,overview,inProgress:()=>{const s=freshData();return s.active!=null||!!s.draft},today:d=>freshData().rightDay===d};
 
 
 (window.NekoPlay=window.NekoPlay||[]).push({id:'mathStep',title:'算数のもう一歩',sub:'カードの右はし・所持金・流水算・割合',icon:'🐾',open:()=>open()});
@@ -67669,6 +67738,493 @@ function open(back,bridge){
  paint();dialog.showModal();
 }
 window.Shiki22={entry,open,report,days:()=>read().map(x=>x.last),done:()=>!!choose(read()).win};
+})();
+</script>
+<script id="goal23script">
+/* １問ずつ、答えまで。作問・判定・記録はこの端末だけ。 */
+(()=>{
+'use strict';
+const key='tangocho-goal23-v1',ops=['＋','−','×','÷'];
+const titles=['ならび方','比と金額','計算と逆算','図形と長さ','水の量と時刻','速さと流れ','四捨五入','順番と位置','配り方','体積と円周率'];
+const day=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const pick=(a,n)=>a[n%a.length],fix=x=>Math.round(x*1e7)/1e7;
+function mix(a,seed){
+ let b=Array.from(new Set(a));
+ for(let j=b.length-1;j>0;j--){seed=(Math.imul(seed+13,1664525)+1013904223)>>>0;let i=(seed>>>7)%(j+1);[b[i],b[j]]=[b[j],b[i]]}
+ return b;
+}
+const txt=(x,y,t,c='currentColor')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'">'+t+'</text>';
+const box=(x,y,w,h,c='#c9e9e5')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+c+'"/>';
+const svg=(desc,h,b)=>'<svg role="img" aria-label="'+desc+'" viewBox="0 0 300 '+h+'">'+b+'</svg>';
+const ink='#143e4d';
+function make(k,n){
+ let title=titles[k],question,diagram='',summary,steps=[],answer,unit,tip,trap=[],illustrate=null;
+ const seed=953*k+37*n;
+ function choice(q,a,others,why,label='読み取り',memo=''){
+  steps.push({type:'pick',q,a,choices:mix([a,...others],seed+steps.length*17),why,label,memo});
+ }
+ function calc(tag,a,op,b,u,why,spares=[],eq='',method=''){
+  let v=fix([a+b,a-b,a*b,a/b][ops.indexOf(op)]);
+  const formula=[a,op,b];
+  const numbers=mix([a,b,...spares],seed+steps.length*13);
+  steps.push({type:'build',q:method||tag+'を出す式は？',a:formula,numbers,why,label:'式'});
+  steps.push({type:'num',q:formula.join(' ')+' ＝ ？',a:v,u,why:'出したいのは「'+tag+'」。計算スペースも使えるよ。',label:'計算',memo:tag+'　'+formula.join(' ')+' ＝ '+v+u,eq});
+  return v;
+ }
+ function finish(v,u,why,wrong=[]){answer=v;unit=u;summary=why;trap=wrong;tip='問いの最後を読み返そう。何を、どの単位で答えるかな？'}
+ if(k===0){
+  const [item,verb]=pick([['タイル','しきます'],['くじ','並べます'],['旗','立てます'],['シール','はります']],n);
+  const m=pick([8,11,9,13,12,14,16,19,18,21,24,17],n),cycle=pick([3,4,5,3,5,4,3,5,4,3,5,4],n),offset=n%3===2?1:0;
+  const total=m*m,at=total-offset,r=at%cycle||cycle;
+  const row=i=>Array.from({length:i*2-1},(_,j)=>{const x=150+(j-i+1)*34;return box(x-15,i*29-26,30,25,'#c6e5f4')+txt(x,i*29-8,((i-1)**2+j)%cycle+1,ink)}).join('');
+  question=item+'に１から'+cycle+'までの番号をくり返しつけます。上から１、３、５、７、…個ずつ、各段は左から右へ続けて'+verb+'。'+m+'段目の'+(offset?'右から２番目':'右はし')+'の番号は？';
+  diagram=svg('最初の３段。番号は次の段にも続きます。',89,[1,2,3].map(i=>txt(25,i*29-8,i+'段')+row(i)).join(''));
+  choice('３段目の右はしは、最初から数えて何個目？','９個目',['３個目','５個目'],'１段目から３段目まで、図を指で数えよう。','図','１＋３＋５ ＝ ９個');
+  choice('段の終わりは１、４、９、16、…。段数をどう使う？','同じ段数を２回かける',['段数に２をかける','段数に２を足す'],'２段なら２×２、３段なら３×３。','式');
+  calc(m+'段目までの個数',m,'×',m,'個','同じ数字の札は２回押せるよ。',[cycle,2,1]);
+  if(offset)calc('右から２番目の位置',total,'−',1,'個目','右はしから１個だけ前。',[m,cycle]);
+  choice('番号は何個を１組にしてくり返す？',cycle+'個',[m+'個',at+'個'],'問題文の「１から」の続きを見てね。','式');
+  choice('何組できて、何個余る？',Math.floor(at/cycle)+'組と'+at%cycle+'個',[Math.floor(at/m)+'組と'+at%m+'個',Math.floor(at/cycle)+'組と'+(at%cycle+1)%cycle+'個'],at+'個を'+cycle+'個ずつ分けてみよう。','計算',at+' ÷ '+cycle+' ＝ '+Math.floor(at/cycle)+' あまり '+at%cycle);
+  finish(r,'番',at+'個目。'+cycle+'個ごとなので、'+(at%cycle?'余りの'+r+'が番号。':'余り０なら組の最後、'+cycle+'番。'),[[m,'段数を書いていないかな。'],[at,'通しで数えた位置までできたね。'],[0,'ちょうど１組の最後の番号を見てみよう。']]);
+ }else if(k===1){
+  const [a,b]=pick([[7,4],[8,5],[5,2],[9,4],[7,3],[7,5]],n),yen=pick([120,80,150,90,180,70,130],n);
+  const [A,B]=pick([['絵本','ノート'],['お弁当','パン'],['大人','子ども'],['赤い箱','青い箱']],n),who=n%2?A:B,w=n%2?a:b,d=(a-b)*yen;
+  question=A+'と'+B+'の代金の比は '+a+'：'+b+' です。'+A+'の方が'+d+'円高いとき、'+who+'の代金は何円ですか。';
+  illustrate=i=>svg('同じ１区切りは同じ金額。'+A+'と'+B+'の長さを比べよう。',87,[a,b].map((t,j)=>txt(32,23+31*j,j?B:A)+Array.from({length:t},(_,z)=>box(67+z*25,4+31*j,23,26,z>=b&&i>0?'#f8c772':'#9edacc')).join('')).join('')+(i>0?txt(68+b*25+12*(a-b),79,'差 '+d+'円'):''));
+  choice(d+'円は図のどこ？','長い方のはみ出た部分',['長い方の全部','１区切り'],'「高い」は２つを比べた差だね。','図');
+  calc('差の区切りの数',a,'−',b,'つ','同じ長さの分を取り除くよ。',[d]);
+  calc('１区切り分',d,'÷',a-b,'円','差の金額を差の区切りの数で分けよう。',[a,b]);
+  choice('答えるのはどちらの分？',who+'の'+w+'つ分',[(who===A?B:A)+'の'+(w===a?b:a)+'つ分','差の'+(a-b)+'つ分'],'最後の一文と、比の順を照らし合わせよう。','答えるもの');
+  calc(who+'の代金',yen,'×',w,'円','１区切りの金額を、求める方の数だけ集めよう。',[a,b,d]);
+  finish(yen*w,'円','差は'+(a-b)+'つ分。１つ分は'+yen+'円。'+who+'はその'+w+'つ分。',[[yen,'１つ分までは出せたね。何個分だったかな？'],[yen*(a+b-w),'もう一方の代金だね。比の順を見直そう。']]);
+ }else if(k===2){
+  const z=pick([2.6,3.7,6.5,2.4,4.2,1.7,8.4,7.5,6.3,3.6,2.8,1.5],n),a=pick([4,3,2,5],n),b=pick([0.8,0.7,0.5,1.2,0.6],n);
+  const v=fix(a*z),right=n%2===1,r=right?fix(v+5.4):fix(v-b),mul=right?5.4:r;
+  const expr=right?r+' − □ × '+a:'□ × '+a+' − '+b;
+  question=expr+' ＝ '+fix(mul*2)+' ÷ ２　　□ に入る数を求めましょう。';
+  choice('まず、□を使わずに計算できるのは？',fix(mul*2)+' ÷ ２',['□ × '+a,right?r+' − □':a+' − '+b],'等号の右と左を見比べよう。','式');
+  calc('右の値',fix(mul*2),'÷',2,'','右のわり算だけ計算しよう。',[a,right?r:b],expr+' ＝ '+mul);
+  choice('左の式で、いちばん最後にするのは？','ひき算',['かけ算','わり算'],'□ × '+a+' をひとまとまりにしよう。','式');
+  choice('□ × '+a+' は、ひき算のどちら側？',right?'ひく数':'ひかれる数',[right?'ひかれる数':'ひく数'],'７ − ３ の３が、ひく数だね。','式');
+  calc('□ × '+a,right?r:mul,right?'−':'＋',right?mul:b,'',right?'７ − △ ＝ ４ なら、７から４をひくね。':'△ − ３ ＝ ４ なら、４に３を足すね。',[a,2],'□ × '+a+' ＝ '+v);
+  calc('□',v,'÷',a,'','かけた数でわって元に戻そう。',[mul,2],'□ ＝ '+z);
+  finish(z,'','□に '+z+' を入れると、左も右も '+mul+'。',[[v,'それは□に'+a+'をかけた数だね。']]);
+ }else if(k===3){
+  const a=pick([3,4,5,3,2],n),b=pick([2,3,2,4,3],n),v=pick([3,2,5,4],n),big=(a+b)*v,small=a*v,rest=b*v,rev=n%2;
+  const q=rev?'AD':'DB';
+  question='三角形ABCで、DEとBCは平行です。AEは'+a+'cm、ECは'+b+'cm、ABは'+big+'cmです。'+q+'の長さは何cmですか。';
+  const f=a/(a+b),l=145-90*f,y=17+86*f,r=145+90*f;
+  illustrate=i=>svg('頂点Aから左辺上にD、右辺上にE。DEと底辺BCは平行。',132,'<path d="M145 17L55 103H235Z M'+l+' '+y+'H'+r+'" fill="none" stroke="currentColor" stroke-width="2"/>'+txt(145,13,'A')+txt(44,119,'B')+txt(247,119,'C')+txt(l-12,y+3,'D')+txt(r+12,y+3,'E')+txt(180+39*f,14+39*f,a+'cm')+txt(231+35*f,57+46*f,b+'cm')+txt(33,50,'AB')+txt(33,68,big+'cm')+(i>=8?txt(145,126,'AD '+small+'cm','currentColor'):''));
+  choice('三角形ADEとABCで、ADと同じ側の辺は？','AB',['DB','EC'],'頂点Aから左の辺をたどってみよう。','図');
+  calc('AC',a,'＋',b,'cm','AからE、EからCまでをつなぐよ。',[big]);
+  choice('DEとBCが平行だから、AD：ABと等しいのは？','AE：AC',['EC：AC','AE：EC'],'小さい三角形と全体は同じ形。どちらも頂点Aから測るよ。','式');
+  calc('ABはACの何倍か',big,'÷',a+b,'倍','全体どうしで比べよう。左は右の何倍？',[a,b]);
+  calc('AD',a,'×',v,'cm','小さい方でも、左は右の同じ倍になるよ。',[b,big]);
+  if(!rev)calc('DB',big,'−',small,'cm','左の辺全体からADを取り除くよ。',[a,b]);
+  finish(rev?small:rest,'cm','AD：AB ＝ '+a+'：'+(a+b)+'。ADは'+small+'cm。'+(rev?'':'残りのDBは'+rest+'cm。'),[[rev?rest:small,'どの２点の間を聞かれたか、指でなぞろう。']]);
+ }else if(k===4){
+  const h=pick([12,10,18,15,20,25],n),s=pick([24,16,12,18,14],n),l=pick([40,50,20,30],n),base=l*h/10,more=6*s;
+  const speed=base%3===0?3:base%2===0?2:1,t=(base+more)/speed,hr=pick([8,9,11,10],n),start=pick([15,40,5,25,50],n),end=start+t,H=hr+Math.floor(end/60),M=end%60;
+  question=hr+'時'+start+'分から、空の水そうに毎分'+speed+'Lずつ水を入れます。奥行きはどこも100cm。底から'+(h+s)+'cmに達するのは何時何分ですか。24時間で答えます。';
+  const x=35+l*3.7,Y=116-h*1.86,T=Y-s*1.86;
+  diagram=svg('正面の形。上の幅60cm、下の幅'+l+'cm、段の高さ'+h+'cm。',139,'<path d="M35 11V116H'+x+'V'+Y+'H257V11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M35 '+T+'H257" stroke="#439cc0" stroke-width="2" stroke-dasharray="4 3"/>'+txt(146,13,'幅 60cm')+txt((35+x)/2,134,l+'cm')+txt(268,132,h+'cm')+'<path d="M'+x+' 116H283 M267 '+Y+'H283 M275 '+Y+' V116" stroke="currentColor" fill="none"/><path d="M275 '+Y+'l-3 6h6Z M275 116l-3 -6h6Z" fill="currentColor"/>');
+  choice('最後に答えるものは？','水がとどく時刻',['水の量','かかった時間だけ'],'「何時何分」に注目。','答えるもの');
+  calc('段より下の底面積',l,'×',100,'cm²','正面の下の幅と奥行きだね。',[60,h]);
+  calc('段までの体積',l*100,'×',h,'cm³','底面積に段の高さをかけよう。',[h+s,60]);
+  calc('段から上の水の深さ',h+s,'−',h,'cm','下の分を二度数えないようにしよう。',[60,10]);
+  calc('段より上の底面積',60,'×',100,'cm²','段を越えると横幅が変わるよ。',[l,h]);
+  calc('段より上の体積',6000,'×',s,'cm³','上の底面積と、上の深さだけ使うよ。',[h,h+s]);
+  calc('全部の体積',base*1000,'＋',more*1000,'cm³','上下を合わせよう。',[1000,6000]);
+  calc('水の量',(base+more)*1000,'÷',1000,'L','１L は 1000cm³。',[speed,60]);
+  calc('入れた時間',base+more,'÷',speed,'分','毎分何Lずつかな？',[start,60]);
+  finish(H*100+M,'時刻',hr+'時'+start+'分から'+t+'分後。60分たつと１時間進むね。',[[t,'何分かかったかは出ているね。何時から始めたかな？']]);
+  tip='最初の時刻から進めよう。分が60になったら、時計の短い針も１つ進むよ。';
+ }else if(k===5){
+  const speed=pick([14,16,22,19,18,23,15,20,24,17,21,13],n),flow=pick([2,3,4,3,2],n),times=n%2+2,up=speed-flow,down=speed+times*flow;
+  question='同じ船が、川を時速'+up+'kmで上り、帰りは時速'+down+'kmで下りました。帰りの川の流れは行きの'+times+'倍です。静かな水での船の速さは時速何kmですか。';
+  illustrate=i=>svg('時速。上りは流れ１つ分を引き、下りは流れ'+times+'つ分を足す。',89,txt(30,22,'上り')+txt(30,50,'静水')+txt(30,78,'下り')+[up,speed,speed].map((v,j)=>box(60,4+28*j,v*6,22)).join('')+Array.from({length:times},(_,j)=>box(60+speed*6+j*flow*6,60,flow*6-1,22,'#ffc46e')).join('')+box(60+up*6,4,flow*6,22,'#f5c9be')+txt(83,21,up,ink)+txt(83,77,down,ink));
+  choice('上りと下りで変わらないのは？','静かな水での船の速さ',['川の流れ','岸から見た速さ'],'同じ船だよ。どちらで流れが強くなったかな。','図');
+  calc('下りと上りの差',down,'−',up,'km/時','速い方から遅い方をひくよ。',[times]);
+  calc('差は行きの流れの何個分か',1,'＋',times,'個分','上りでひいた１個と、下りで足した分を合わせよう。',[down-up,up]);
+  calc('行きの流れ',down-up,'÷',1+times,'km/時','違いを、流れ何個分かでわろう。',[times,up]);
+  calc('静かな水での速さ',up,'＋',flow,'km/時','上りで失った１個分を取り戻そう。',[down,times],'','上りの速さから静かな水での速さに戻す式は？');
+  finish(speed,'km/時','流れ'+(times+1)+'個分が時速'+(down-up)+'km。上りに１個分を足すと時速'+speed+'km。',[[flow,'行きの流れが求められたね。聞かれたのは何の速さかな？'],[(up+down)/2,'行きと帰りで流れが違うね。']]);
+ }else if(k===6){
+  const group=pick(['読書会','水泳大会','音楽会','科学教室'],n),amount=pick([600,480,350,800,540,700,920,400,240,560],n),rate=pick([36,42,64,28,55,49,73],n),high=n%4===0||n%4===3;
+  const edge=high?rate+.5:rate-.5,x=fix(amount*edge/100),ans=high?Math.ceil(x)-1:Math.ceil(x);
+  question=group+'の参加者は'+amount+'人。６年生の割合を％で表し、小数第１位を四捨五入すると'+rate+'％でした。６年生は'+(high?'最大':'最小')+'で何人ですか。';
+  choice('どちらの境目を調べる？',high?'大きい方':'小さい方',[high?'小さい方':'大きい方','真ん中の割合'],'「最大」「最小」のどちらかな。','読み取り');
+  calc('境目の割合',rate,high?'＋':'−',0.5,'％','小数第１位の５がくり上がるところ。',[1,amount]);
+  choice(edge+'％ちょうどは、条件に入る？',high?'入らない':'入る',[high?'入る':'入らない'],'その割合を四捨五入してみよう。','境目',edge+'％'+(high?'未満':'以上'));
+  calc('１％分',amount,'÷',100,'人','全員で100％だよ。',[edge,rate]);
+  calc('境目の人数',amount/100,'×',edge,'人','１％分の人数を境目の割合だけ集めよう。',[rate,amount]);
+  finish(ans,'人',x+'人'+(high?'より少ない最大の整数':'以上で最小の整数')+'は'+ans+'人。',[[x,'境目の数だね。ぴったりは入るかな？'],[amount*rate/100,'四捨五入する前の割合には幅があるよ。']]);
+  tip='人数は整数。'+(high?'境目と同じ数は入らない。すぐ下の整数を探そう。':'境目と同じか、それを超える最初の整数を探そう。');
+ }else if(k===7){
+  const len=pick([4,5,3,6],n),order=Math.min(len,pick([2,3,2,3,4],n)),target=pick([26,35,48,53,64,37,28],n),start=target-len+order,pos=len-order+1;
+  const seq=i=>Array.from({length:len},(_,j)=>i+j).join('、');
+  question='１組目は '+seq(1)+'、２組目は '+seq(2)+'、３組目は '+seq(3)+'、… と続けます。'+target+' が'+order+'回目に出てくるのは、先頭から何番目ですか。';
+  choice('１組進むと、先頭の数はいくつ大きくなる？','１',['２',len+''],'１、２、３と進んでいるね。','読み取り');
+  calc('最初に出る組',target,'−',len-1,'組目','初めて出るときは組の最後。先頭まで何回戻るかな？',[len,order]);
+  calc(order+'回目に出る組',target-len+1,'＋',order-1,'組目','次の組で２回目、その次が３回目。',[len,order]);
+  choice('その組では何個目？',pos+'個目',[pos+1+'個目',pos>1?pos-1+'個目':'３個目'],start+'から順に'+target+'まで指で数えよう。','位置',start+'組目の'+pos+'個目');
+  calc('手前の組の数',start,'−',1,'組','今いる組の分はまだ数えないよ。',[len,order]);
+  calc('手前の組までの個数',start-1,'×',len,'個','１組は何個かな。',[start,pos]);
+  calc('先頭からの位置',(start-1)*len,'＋',pos,'番目','今いる組の何個目かを足そう。',[len,start]);
+  finish((start-1)*len+pos,'番目',start+'組目の'+pos+'個目だから、'+(start-1)+'組分に'+pos+'を足すよ。',[[start,'組の数まで出たね。'],[(start-1)*len,'手前の組まで数えられたよ。']]);
+ }else if(k===8){
+  const count=pick([12,15,18,14,16,13,17,21,20,11,19,22],n),a=pick([3,5,4,6],n),b=a+pick([2,1,3],n),more=pick([5,7,8,4],n),less=count*(b-a)-more,num=count*a+more;
+  const item=pick(['シール','色紙','写真'],n);
+  question=item+'をみんなに'+a+'枚ずつ配ると'+more+'枚余り、'+b+'枚ずつ配るには'+less+'枚足りません。'+item+'は全部で何枚ですか。';
+  illustrate=i=>svg('必要な枚数と手元の枚数を比べよう。',89,txt(34,21,a+'枚ずつ')+txt(34,49,'手元')+txt(34,77,b+'枚ずつ')+[a*count,num,b*count].map((v,j)=>box(74,28*j+3,v*210/(b*count),23)).join('')+box(74+a*210/b,31,more*210/(b*count),23,'#ffca76')+box(74+num*210/(b*count),59,less*210/(b*count),23,'#f4a99f'));
+  choice('配り方を変えても同じものは？','配る相手の人数',['１人分の枚数','配るのに必要な枚数'],'どちらも同じ人たちに配るよ。','図');
+  calc('１人あたりの増加',b,'−',a,'枚','２通りの配り方を１人分で比べてみよう。',[more,less]);
+  calc('必要な枚数の差',more,'＋',less,'枚','手元の枚数をまたいで、余りと不足をつなぐよ。',[a,b]);
+  calc('人数',more+less,'÷',b-a,'人','全体の差は、１人あたりの差が人数分。',[a,b]);
+  calc(a+'枚ずつ配った分',count,'×',a,'枚','先に、余りが出る配り方で配った分を出そう。',[more,b]);
+  calc(item+'の全部の枚数',count*a,'＋',more,'枚','まだ手元に余っている分も忘れずに。',[less,count]);
+  finish(num,'枚',count+'人。'+a+'枚ずつ配った分に余りを足すと、'+b+'枚ずつ配るには'+less+'枚不足。',[[count,'これは人数だね。聞かれたのは何枚かな？']]);
+ }else{
+  const r=pick([4,5,6,5,7],n),s=pick([2,3,3],n),h=pick([9,12,6,15],n),a=fix(r*r*3.14),b=fix(s*s*3.14),v=fix((a+b)*h);
+  question='半径'+r+'cmと'+s+'cmの２本の円柱があります。高さはどちらも'+h+'cmです。体積の合計は何cm³ですか。円周率は3.14とします。';
+  diagram=svg('２本の円柱。上面の中心から円周までの長さが半径。',119,[r,s].map((m,j)=>{const x=j?215:66,w=m*7;return '<g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M'+(x-w)+' 24v60a'+w+' 14 0 0 0 '+(w*2)+' 0V24"/><ellipse cx="'+x+'" cy="24" rx="'+w+'" ry="14"/><path d="M'+x+' 24h'+w+'"/></g>'+txt(x,52,m+'cm')+txt(x,115,'高さ '+h+'cm')}).join(''));
+  choice('２本の円柱で同じものは？','高さ',['底面積','半径'],'どちらも、という言葉を見つけてね。','図');
+  calc('左の半径の２乗',r,'×',r,'cm²','円の面積を求める式の、半径×半径まで。',[3.14,h]);
+  calc('右の半径の２乗',s,'×',s,'cm²','右の半径も２回かけるよ。',[3.14,h]);
+  calc('半径の２乗の合計',r*r,'＋',s*s,'cm²','円周率をかける前に２つをまとめよう。',[h,3.14]);
+  calc('底面積の合計',r*r+s*s,'×',3.14,'cm²','両方の面積に使う円周率をまとめてかけるよ。',[h,r]);
+  calc('体積の合計',fix(a+b),'×',h,'cm³','高さが同じだから、面積の合計に高さをかけていいね。',[3.14]);
+  finish(v,'cm³','底面積の合計は'+fix(a+b)+'cm²。高さはどちらも'+h+'cm。',[[fix(a+b),'底面積まで出たね。高さは何cmかな？']]);
+ }
+ return {title,question,diagram,illustrate,steps,answer,unit,tip,trap,summary};
+}
+
+const order=[0,1,3,2,6,5,8,4,7,9],limit=12;
+const validDate=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d);
+const empty=()=>({log:[],work:null});
+const idOK=v=>v&&Number.isInteger(v.k)&&order.includes(v.k)&&Number.isInteger(v.n)&&v.n>=0&&v.n<limit;
+const clean=v=>idOK(v)&&validDate(v.d)&&['guide','solo','pair','fix'].includes(v.mode)&&Number.isInteger(v.i)&&v.i>=0&&v.i<=make(v.k,v.n).steps.length&&typeof v.val==='string'&&/^\d{0,8}(\.\d{0,5})?$/.test(v.val)&&(v.keep==null||Number.isFinite(v.keep))&&(!v.strokes||Array.isArray(v.strokes)&&v.strokes.every(l=>Array.isArray(l)&&l.every(Number.isFinite)))&&Array.isArray(v.parts)&&v.parts.length<=3&&v.parts.every(t=>ops.includes(t)||Number.isFinite(t));
+const gap=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000);
+let memory=null,warning='';
+function read(){
+ if(memory)return memory;
+ try{
+  const raw=localStorage.getItem(key);
+  if(!raw)return empty();
+  const data=JSON.parse(raw),w=data.work;
+  if(!Array.isArray(data.log)||!data.log.every(clean)||w&&(!Array.isArray(w.q)||![1,2].includes(w.q.length)||!w.q.every(x=>clean(x)&&Array.isArray(x.strokes))||!Number.isFinite(w.elapsed)||!Number.isInteger(w.at)||!w.q[w.at]))throw Error();
+  return data;
+ }catch(_){warning='前の記録を読めません。この画面だけで練習できます。';return memory=empty()}
+}
+function save(data){
+ if(memory){memory=data;return}
+ try{localStorage.setItem(key,JSON.stringify(data))}catch(_){memory=data;warning='この画面で練習できます。閉じると記録が残らないことがあります。'}
+}
+const passed=x=>['solo','pair'].includes(x.mode)&&x.first==='ok'&&!x.support;
+const assess=x=>x.mode==='solo'||x.mode==='pair';
+const fmtSec=n=>Math.floor(n/60)+'分'+n%60+'秒';
+const display=(v,u)=>u==='時刻'?Math.floor(v/100)+'時'+String(v%100).padStart(2,'0')+'分':String(v)+u;
+const labels=['図','式','読み取り','答えるもの','位置','境目','計算','答え','途中の値','見直し','助け'];
+function brief(x){
+ let s=x.mode==='fix'?'見直し':x.mode==='guide'?'いっしょに':(x.mode==='pair'?'２問通し':'別問')+(passed(x)?' 初答○':x.first==='miss'?' 初答を直す':x.first==='blank'?' 空欄':x.support?' 補助あり':'');
+ if(x.issue&&labels.includes(x.issue))s+='・'+x.issue+'で確認';
+ if(x.written)s+='・途中式あり（自己申告）';
+ if(x.follow)s+='・見直して変更';
+ return s;
+}
+function report(dates){
+ const data=read(),a=data.log.filter(x=>!dates||dates.includes(x.d)),w=data.work;
+ const open=w&&(!dates||dates.includes(w.q[0].d)),b=a.filter(assess);
+ if(!a.length&&!open)return [];
+ const late=b.slice(-6),miss=late.filter(x=>!passed(x));
+ const focus=miss.at(-1);
+ const stage=focus?(focus.issue==='途中の値'?'最後に聞かれた量と単位に線を引く':focus.issue==='式'?'何を表す式か、数字の横に一言残す':'まず何がわかるか、式を一つ残す'):'問題文と必要な図だけで、式と答えを確かめる';
+ return ['一緒に練習 '+a.filter(x=>!assess(x)).length+'問 ／ 別日の別問・補助なしの数値初答○ '+b.filter(passed).length+'／'+b.length+'問',
+  '直近'+late.length+'問のうち '+late.filter(passed).length+'問正解。'+(focus?titles[focus.k]+'で':'')+stage+'。補助・通しの空欄も分母に含む。途中式は自動採点しません。',
+  ...(open?[w.q[0].d+'　途中　'+(w.q.length===2?'２問の見直し':titles[w.q[0].k]+'　'+(w.q[0].i+1)+'歩目')]:[]),
+  ...a.slice().reverse().map(x=>x.d+'　'+titles[x.k]+'　'+brief(x)+(Number.isInteger(x.sec)?'　'+fmtSec(x.sec)+(x.mode==='pair'?'（２問合計）':''):'')+(x.cross?'（別日に再開）':''))];
+}
+function plan(data,d=day(),full=false){
+ const {log,work}=data,done=log.filter(x=>x.d===d&&x.mode!=='fix'),pair=done.some(x=>x.mode==='pair');
+ if(work)return {resume:true,pair:pair||work.q.length===2,done:!!done.length};
+ if(done.length)return {done:true,pair};
+ if(d<'2026-12-22'||d>='2027-01-28')return null;
+ let options=[];
+ for(const k of order){
+  const all=log.filter(x=>x.k===k),last=all.at(-1);
+  const n=last?Math.max(...all.map(x=>x.n))+1:0;
+  if(n>=limit||last&&last.d>=d)continue;
+  const days=last?gap(d,last.d):0,ok=last&&passed(last);
+  const due=ok?6:last?.support||last?.issue?2:3;
+  const ready=last&&days>=due;
+  let rank=!last?2:ready&&!ok?1:ready?3:4;
+  if(last&&!ok&&n>1&&log.slice(-2).some(x=>x.k===k))rank=3;
+  options.push({k,n,rank,days,mode:last?'solo':'guide',ok});
+ }
+ options.sort((a,b)=>a.rank-b.rank||b.days-a.days);
+ if(!options.length)return null;
+ const ready=options.filter(o=>o.ok&&o.days>=3);
+ const second=ready.find(o=>[2,9].includes(o.k)),other=ready.find(o=>![2,9].includes(o.k));
+ const prev=log.filter(x=>x.mode==='pair').at(-1);
+ const two=full&&second&&other&&(!prev||gap(d,prev.d)>=4)&&options[0].rank!==1;
+ return {pick:two?[second,other]:[options[0]],pair:!!two};
+}
+const blank=(o,mode=o.mode)=>({k:o.k,n:o.n,d:day(),start:day(),mode,i:0,parts:[],val:'',strokes:[],help:0,wrong:0,issue:'',support:false,first:'',written:false});
+function start(data,p){
+ data.work={q:p.pick.map(o=>blank(o,p.pair?'pair':o.mode)),at:0,elapsed:0};
+ save(data);
+}
+function tile(){
+ const p=plan(read());
+ if(!p)return '';
+ return '<button type="button" data-asa="goal23" class="goal23go"><span>'+(p.done&&!p.resume?'✓ ': '')+'算数　さいごまで１問</span><span>'+(p.resume?'つづき':p.done?'見返す':'開く')+' ›</span></button>';
+}
+const cat='<svg viewBox="0 0 48 40" width="38" height="32" aria-hidden="true"><path d="M6 19 7 4 18 11Q26 8 30 11L41 4 42 21Q45 37 24 38 3 37 6 19" fill="#fff1da" stroke="#654025" stroke-width="2"/><path d="M9 6L18 12 7 16M39 6 31 12 41 16" fill="#e78543"/><path d="M13 23q3-5 6 0m10 0q3-5 6 0M20 28q4 5 8 0" stroke="#513a2c" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg>';
+const button=(a,label,c='',off=false)=>'<button type="button" data-goal="'+a+'" class="'+c+'"'+(off?' disabled':'')+'>'+label+'</button>';
+const valOK=x=>/^\d+(?:\.\d+)?$/.test(x.val);
+const checked=(x,p)=>valOK(x)&&Number(x.val)===p.answer;
+const mark=(x,v)=>{if(!x.issue)x.issue=v};
+function ledger(x,p){
+ const a=p.steps.slice(Number.isInteger(x.resumeAt)?x.resumeAt:0,x.i).filter(y=>y.memo);
+ if(x.resumeAt&&p.steps[x.resumeAt-1]?.memo)a.unshift({memo:'確かめた数　'+p.steps[x.resumeAt-1].memo});
+ if(!a.length)return '';
+ const line=y=>'<div>'+y.memo+'</div>';
+ return '<div class="gLedger">'+(a.length>1?'<details><summary>ここまでの式　'+(a.length-1)+'つ</summary>'+a.slice(0,-1).map(line).join('')+'</details>':'')+line(a.at(-1))+'</div>';
+}
+let dialog;
+function open(back,full=false){
+ if(dialog?.open||!window.__nekoProg?.()?.D)return;
+ const data=read(),before=document.activeElement;let p=plan(data,day(),full);
+ if(!p)return back?.();
+ if(!data.work&&!p.done)start(data,p);
+ let w=data.work,stamp=Date.now(),msg='',pad=false,inkLine=null,review=false,interval;
+ dialog=document.createElement('dialog');dialog.id='goal23';dialog.setAttribute('aria-label','算数　さいごまで１問');
+ document.body.append(dialog);
+ let current=()=>w.q[w.at];
+ function tick(){
+  if(w&&stamp!=null)w.elapsed+=Math.max(0,Date.now()-stamp);
+  stamp=document.hidden?null:Date.now();
+ }
+ const persist=()=>{tick();save(data)};
+ function hide(){persist();if(w)w.pause=true}
+ function close(){
+  if(w)persist();clearInterval(interval);document.removeEventListener('visibilitychange',hide);window.removeEventListener('pagehide',hide);
+  dialog.close();dialog.remove();dialog=null;back?.();if(before?.isConnected)before.focus({preventScroll:true});
+ }
+ function head(title){
+  return '<div class="gHead">'+cat+'<strong>'+title+'</strong>'+button('exit','とじる')+'</div><section>'+(warning?'<p role="alert">'+warning+'</p>':'');
+ }
+ const light=x=>'<div class="gLine">'+x+'</div>';
+ function finish(){
+  tick();
+  for(const x of w.q){
+   const {strokes,...r}=x;
+   data.log.push({...r,d:day(),cross:r.start!==day(),sec:Math.floor(w.elapsed/1000)});
+  }
+  w=data.work=null;save(data);msg='';pad=false;draw();
+ }
+ function result(){
+  let a=data.log.filter(x=>x.d===day()),pair=a.filter(x=>x.mode==='pair');
+  if(!a.length)return head('算数')+'今日はここまで。'+button('exit','もどる','go')+'</section>';
+  const show=x=>{
+   const t=make(x.k,x.n),good=passed(x),wrong=x.mode==='pair'&&!good;
+   return '<div class="gReview"><b>'+t.title+'　'+(good?'自分で正解！':wrong?'もう一度見よう':x.mode==='fix'?'直せた！':'答えまでできたね')+'</b>'+
+    (wrong?'<p>'+(valOK(x)?'書いた答え　'+display(Number(x.val),t.unit):'ここは空欄だったね。')+'</p>'+button('fix'+x.k,'一緒にここを直す','go'):
+    '<p class="gAnswer">'+display(t.answer,t.unit)+'</p><p>'+t.summary+'</p><details><summary>問題と式を見返す</summary><p>'+t.question+'</p>'+t.diagram+ledger({...x,i:t.steps.length},t)+'</details>')+'</div>';
+  };
+  let list=pair.length?pair.map(x=>a.find(v=>v.mode==='fix'&&v.k===x.k)||x):[a.at(-1)];
+  return head('さいごまで')+'<h2>'+(pair.length?'２問のふり返り':'今日はここまで！')+'</h2>'+
+   (pair.length?'<p>２問で '+fmtSec(pair[0].sec)+'。見直しの時間もふくむよ。</p>':'')+list.map(show).join('')+
+   button('exit','おしまい','go')+'</section>';
+ }
+ function keys(x,t,s,paired){
+  const end=!s,clock=end&&t.unit==='時刻',u=end?t.unit:s.u;
+  return '<div class="gInput"><output>'+(x.val||'　')+'</output><b>'+(clock?'時分':u)+'</b>'+button('del','１字消す')+'</div>'+
+   (clock?'<div class="gSub">８時５分なら 805 と入れるよ。</div>':'')+
+   '<div class="gKeys">'+['1','2','3','4','5','6','7','8','9','0','.','消す'].map((v,i)=>button('key'+i,v,'',i===10&&clock)).join('')+'</div>'+
+   (paired?light(button('move','もう１問へ')+button('review','見直しへ','go')):button('check',end?'答え合わせ':'たしかめる','go',!valOK(x)));
+ }
+
+ function paintPad(x){
+  const c=dialog.querySelector('canvas'),ctx=c?.getContext('2d');
+  if(!ctx)return;
+  function redraw(){
+   ctx.clearRect(0,0,c.width,c.height);ctx.lineWidth=3.3;ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#193753';
+   for(const l of x.strokes){
+    ctx.beginPath();for(let j=0;j<l.length;j+=2)ctx.lineTo(l[j],l[j+1]);ctx.stroke();
+   }
+  }
+  const point=e=>{
+   const b=c.getBoundingClientRect();return [Math.round((e.clientX-b.left)*c.width/b.width),Math.round((e.clientY-b.top)*c.height/b.height)];
+  };
+  c.onpointerdown=e=>{if(!e.isPrimary)return;e.preventDefault();c.setPointerCapture(e.pointerId);inkLine=point(e);x.strokes.push(inkLine)};
+  c.onpointermove=e=>{if(e.isPrimary&&inkLine){inkLine.push(...point(e));redraw()}};
+  c.onlostpointercapture=()=>{inkLine=null;persist()};
+  redraw();
+ }
+ function guided(x,t){
+  return !assess(x)||x.support?t.steps[x.i]:null;
+ }
+ function control(x,t,s){
+  const paired=x.mode==='pair',assist=!assess(x)||x.support;
+  if(review){
+   return '<h2>最後のひと読み</h2><p>聞かれたもの、単位、式の書き残しを確かめよう。</p>'+w.q.map((v,j)=>{
+    const a=make(v.k,v.n);return button('goto'+j,(j+1)+'問目　'+(valOK(v)?display(Number(v.val),a.unit):'空欄')+'　見直す ›');
+   }).join('')+button('grade',w.q.every(valOK)?'２問の答え合わせ':'空欄のまま答え合わせ','go');
+  }
+  const build=s?.type==='build',pickOne=s?.type==='pick',arr=x.parts;
+  let text='<div class="gQuestion">'+t.question+'</div>'+(t.diagram||(assist&&t.illustrate?t.illustrate(x.i):''))+
+    (assist?ledger(x,t):'');
+  const eq=assist&&t.steps.slice(0,x.i).filter(v=>v.eq).at(-1)?.eq;
+  if(eq)text+='<p class="gNow">今の式　'+eq+'</p>';
+  const ready=paired||x.mode==='solo'&&!x.support;
+  if(ready)text+='<div class="gSub">紙か計算スペースに、考えた式も残そう。</div>';
+  if(assist&&s&&x.i===t.steps.length-1&&s.a===t.answer){
+   text+='<div class="gSub">最後に、聞かれたものと単位を見てね。</div>';
+  }
+  text+='<h2>'+(s?s.q:ready?'答えを入れよう':'聞かれた答えは？')+'</h2>';
+  if(msg||x.help){
+   text+='<div class="gHint" role="status">'+(msg||(s?s.why:t.tip))+'</div>';
+  }
+  if(pad)text+='<div class="gPad"><canvas width="840" height="540" aria-label="指で書ける計算スペース"></canvas>'+light(button('undo','ひとつ消す')+button('pad','しまう'))+'</div>';
+  if(!pad&&ready)text+='<label><input type="checkbox" data-written '+(x.written?'checked':'')+'> 途中式を残した</label>';
+  if(!pad){
+   if(pickOne)text+='<div class="gChoices">'+s.choices.map((v,j)=>button('choose'+j,v)).join('')+'</div>';
+   else if(build)text+=light('<output>'+(arr.join(' ')+(x.keep!=null?' □ '+x.keep:'')||'数　記号　数')+'</output>'+button('undoPart','１つ消す','',!arr.length))+
+    '<div class="gNums">'+(arr.length===1?ops:s.numbers).map((v,j)=>button('part'+j,v,'',arr.length===3)).join('')+'</div>'+
+    button('formula','式をたしかめる','go',arr.length!==3);
+   else text+=keys(x,t,s,paired);
+   text+=light(button('pad','計算スペース'+(x.strokes.length?' •':''))+(paired?'':button('help',ready?'一緒に解く':x.help?'ここを教えて':'ヒント')));
+  }
+  if(assist&&x.i&&!pad)text+='<div class="gSub">合っていたところは残るよ。続きはあとでも大丈夫。</div>';
+  return text;
+ }
+ function timer(){
+  const el=dialog?.querySelector('.gTimer');
+  if(!el)return;
+  tick();
+  const sec=Math.floor(w.elapsed/1000);
+  el.textContent=sec>=600?'10分をこえたよ。続けても大丈夫。':sec>=480?'見直しの時間だよ。空欄に戻ろう。':'２問で10分が目安　'+Math.floor(sec/60)+'分経過';
+ }
+ function draw(bottom=false){
+  if(!w){dialog.innerHTML=result();dialog.scrollTop=0;return}
+  let x=current(),t=make(x.k,x.n),s=guided(x,t);
+  const paired=w.q.length===2;
+  dialog.innerHTML=head(paired?'自分で　'+(w.at+1)+' / ２問':assess(x)&&!x.support?'自分で１問':'一緒に１問')+
+   (paired?'<div class="gTimer" role="status"></div>':assess(x)&&!x.support?'':'<progress max="'+(t.steps.length+1)+'" value="'+x.i+'"></progress>')+
+   control(x,t,s)+'</section>';
+  if(pad)paintPad(x);
+  timer();dialog.scrollTop=0;
+  if(bottom){
+   const target=dialog.querySelector(pad?'canvas':'h2');if(target&&target.getBoundingClientRect().top>dialog.clientHeight*.43)dialog.scrollTop=Math.max(0,target.offsetTop-116);
+  }
+ }
+ function next(x){
+  x.i++;x.parts=[];x.val='';x.help=x.wrong=0;msg='';
+ }
+ function miss(x,s,why){
+  mark(x,s?.label||'答え');x.wrong++;
+  msg=why||s?.why||'最後の一文をもう一度見よう。';
+  if(x.wrong>=2)x.help=1;
+ }
+ function formula(x,s){
+  const a=s.a,b=x.parts,comm=['＋','×'].includes(a[1]);
+  const pass=(n,m)=>n===a[0]&&m===a[2]||comm&&n===a[2]&&m===a[0];
+  if(pass(b[0],b[2])&&b[1]===a[1]){next(x);return}
+  const first=b[0]===a[0]||comm&&b[0]===a[2];
+  if(pass(b[0],b[2])){x.keep=b[2];x.parts=b.slice(0,1);miss(x,s,'２つの数は合っているよ。記号を考えよう。 '+s.why)}
+  else if(first){x.parts=b.slice(0,b[1]===a[1]?2:1);miss(x,s,'合っているところまで残したよ。 '+s.why)}
+  else{x.parts=[];miss(x,s,b[0]===a[2]&&b[2]===a[0]?'数の順番を入れ替えてみよう。':s.why)}
+ }
+ function check(x,t,s){
+  if(!valOK(x))return;
+  const v=Number(x.val);
+  if(s){
+   if(v===s.a&&x.i===t.steps.length-1&&v===t.answer){finish();return}
+   if(v===s.a)next(x);else{miss(x,s);x.val=''}
+   return;
+  }
+  if(checked(x,t)){
+   if(x.mode==='solo'&&!x.support)x.first='ok';
+   finish();return;
+  }
+  const trap=t.trap.find(a=>a[0]===v);
+  mark(x,trap?'途中の値':'答え');
+  if(x.mode==='solo'&&!x.support){
+   x.first='miss';x.support=true;
+   if(trap){
+    const i=t.steps.findIndex(s=>s.type==='num'&&s.a===v);
+    if(i>=0&&t.steps.filter(s=>s.type==='num'&&s.a===v).length===1){x.resumeAt=x.i=i+1}
+   }
+  }
+  x.val='';miss(x,null,trap?.[1]||t.tip);
+ }
+ function click(a){
+  if(a==='exit')return close();
+  if(!w){
+   if(a.startsWith('fix')){
+    const r=data.log.find(x=>x.d===day()&&x.k===+a.slice(3)&&x.mode==='pair'&&!passed(x));
+    if(r){w=data.work={q:[blank(r,'fix')],at:0,elapsed:0};stamp=Date.now();save(data);review=false;draw()}
+   }
+   return;
+  }
+  const x=current(),t=make(x.k,x.n),s=guided(x,t);
+  msg='';
+  if(a==='pad')pad=!pad;
+  if(a==='undo')x.strokes.pop();
+  if(a==='review'){
+   review=true;
+   for(const y of w.q)if(y.before==null)y.before=y.val;
+  }
+  if(a==='move'||a.startsWith('goto')){review=false;w.at=a==='move'?1-w.at:+a.slice(4)}
+  if(a==='grade'&&review){
+   if(w.q.every(y=>!valOK(y))){review=false;msg='先に、どちらかの答えを入れてね。'}
+   else{
+    for(const y of w.q){
+     const z=make(y.k,y.n);
+     y.first=checked(y,z)?'ok':valOK(y)?'miss':'blank';y.follow=y.before!==y.val;
+     if(y.first!=='ok')y.issue=z.trap.some(a=>a[0]===Number(y.val))?'途中の値':y.first==='blank'?'見直し':'答え';
+    }
+    return finish();
+   }
+  }
+  if(a==='help'){
+   if(x.mode==='solo'&&!x.support){x.support=true;x.val='';mark(x,'助け');msg='まず一歩ずつ。ここからは練習にするよ。'}
+   else{
+    mark(x,s?.label||'答え');x.help++;
+    if(x.help>1){
+     const response=s?s.type==='build'?s.a.join(' '):s.a:t.unit==='時刻'?display(t.answer,t.unit)+'（入力は'+t.answer+'）':display(t.answer,t.unit);
+     msg=(s?s.why:t.tip)+'　この一歩は「'+response+'」。自分で確かめてみよう。';
+    }
+   }
+  }
+  if(a.startsWith('choose')){
+   if(s.choices[+a.slice(6)]===s.a)next(x);else miss(x,s);
+  }
+  if(a.startsWith('part')){
+   x.parts.push((x.parts.length===1?ops:s.numbers)[+a.slice(4)]);
+   if(x.keep!=null&&x.parts.length===2){x.parts.push(x.keep);delete x.keep}
+  }
+  if(a==='undoPart'){x.parts.pop();delete x.keep}
+  if(a==='formula')formula(x,s);
+  if(a.startsWith('key')){
+   const v='1234567890.'[+a.slice(3)];
+   if(v==null)x.val='';
+   else if(/^\d{1,8}(\.\d{0,5})?$/.test((x.val|| (v==='.'?'0':''))+v))x.val=(x.val||(v==='.'?'0':''))+v;
+  }
+  if(a==='del')x.val=x.val.slice(0,-1);
+  if(a==='check'){check(x,t,s);if(!w)return}
+  persist();
+  draw(!review&&a!=='move'&&!a.startsWith('goto')&&a!=='grade');
+ }
+ dialog.onclick=e=>{const b=e.target.closest('button[data-goal]');if(b&&!b.disabled&&dialog?.contains(b))click(b.dataset.goal)};
+ dialog.onchange=e=>{if(w&&e.target.matches('[data-written]')){current().written=e.target.checked;persist()}};
+ dialog.onkeydown=e=>e.stopPropagation();
+ dialog.oncancel=e=>{e.preventDefault();close()};
+ document.addEventListener('visibilitychange',hide);window.addEventListener('pagehide',hide);
+ dialog.showModal();draw();interval=setInterval(timer,1000);
+}
+window.Goal23={open,tile,report,plan:(d,full)=>plan(read(),d,full),days:()=>read().log.map(x=>x.d)};
 })();
 </script>
 </body>
