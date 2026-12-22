@@ -42,9 +42,53 @@ button:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid #
 h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;margin:0;letter-spacing:-.01em}
 .mute{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
 .mute svg{width:24px;height:24px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(0,0,0,.16);border-radius:16px;padding:5px;margin:12px 0 16px}
-.tabs button{min-height:46px;border-radius:12px;font-weight:900;font-size:clamp(13px,3.9vw,16px);white-space:nowrap;padding:0 2px}
-.tabs button[aria-selected=true]{background:#fff;color:var(--btn)}
+/* 家の画面だけで使うメニュー。問題を解く画面には重ねない。 */
+#main .head{flex:none;min-height:46px;margin:0 2px 7px}
+#main .head .cat{width:46px;height:46px}
+#main .head h1{font-size:clamp(22px,6.6vw,30px)}
+#main .tabs{flex:none;display:grid;grid-template-columns:1fr 1.16fr 1fr 1fr 1.16fr 1fr;align-items:stretch;background:var(--deep);padding:4px;gap:1px;margin:0 0 6px;border-radius:17px}
+#main .tabs button{min-height:54px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:clamp(12px,3.5vw,15px);line-height:1.25;white-space:nowrap;letter-spacing:-.02em;color:white;font-weight:800;background:transparent;border-radius:13px}
+#main .tabs svg{width:23px;height:23px;flex:none;display:block}
+#main .tabs [data-tab=money] svg{color:#fff2c2}
+#main .tabs button[aria-current=page]{background:#fffdf7;color:#153790;box-shadow:0 2px 4px #091a5138}
+#main .tabs [data-tab=money][aria-current=page] svg{color:#153790}
+#main .tabs button:active{background:#ffffff35}
+#main .tabs button:focus-visible{outline:2px solid #ffd46e;outline-offset:-2px}
+#main .tabs #cutGo .playIc{width:25px;height:23px}
+#mainScroll{overscroll-behavior-y:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#mainScroll #asa{margin-top:1px}
+#mainScroll #jump22{padding-top:2px}
+@media(max-width:380px){
+ #main .tabs{margin-inline:-8px;padding:3px;grid-template-columns:1fr 1.18fr 1fr 1fr 1.18fr 1fr}
+ #main .tabs button{font-size:clamp(12px,3.55vw,13px);min-height:52px}
+}
+@media(max-height:450px){
+ #main{padding-top:max(4px,env(safe-area-inset-top))}
+ #main .head{min-height:40px;margin-bottom:3px}
+ #main .head .cat{width:37px;height:37px}
+ #main .head h1{font-size:21px}
+ #main .tabs{margin-bottom:2px;padding:2px}
+ #main .tabs button{min-height:44px;font-size:12px;padding:2px 0;gap:1px}
+ #main .tabs svg,#main .tabs #cutGo .playIc{width:20px;height:20px}
+}
+
+@media(max-height:610px) and (orientation:portrait){
+ #main #asa .m30Home{padding:9px 12px}
+ #main #asa .m30Home .m30Box{padding:5px 7px;margin:5px 0}
+ #main #asa .m30Home .m30Lane{margin:4px 0}
+ #main #asa .m30Home .m30Lane :is(.m30Static,.m30Link){min-height:44px;gap:2px;padding:3px 0}
+ #main #asa .m30Home .m30Guide{margin-top:4px}
+ #main #asa .m30Home>h2{margin:1px 0}
+ #main #asa .m30Home>p{margin:3px 0 5px}
+ #main #asa .m30Home .amGo{margin:3px 0 5px;min-height:46px}
+ #main #asa .m30Home .m30More{margin-top:4px}
+}
+
+@media(max-height:610px) and (orientation:portrait){
+ #main #asa .m30Home .m30Lane li:only-child .m30Static{min-height:32px}
+ #main #asa .m30Home>.amNeed{margin:5px 0 3px;padding:6px 9px;line-height:1.35}
+ #main #asa .m30Home>.amNeed button{min-height:44px}
+}
 .lead{margin:0 0 12px;font-weight:700;opacity:.95}
 .lead b{color:#ffe27a}
 .note{font-size:13px;opacity:.85;margin:14px 0 4px}
@@ -6464,7 +6508,7 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 #asa .s22Pair .sh22Entry small{font-size:12px}
 #jump22{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:4px;padding:4px 0 8px}
 #jump22 button{flex:1;background:var(--deep);color:white;font-size:clamp(13px,4vw,16px);font-weight:800;min-height:44px;line-height:1.25;border-radius:12px;padding:4px 0}
-#jump22 button:first-child{background:#d3f7e9;color:#184942}
+#jump22 button:focus-visible{outline-offset:-3px}
 #jump22 button:active{background:#ffd376;color:#4a3421}
 #shelf22{margin:0 0 15px;background:var(--paper);color:var(--ink);border-radius:19px;padding:11px 10px 10px;box-shadow:0 4px 0 var(--deep)}
 #shelf22 .shelfTitle{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 2px 9px}
@@ -6671,18 +6715,21 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 <div class="app">
 
 <section class="view" id="main">
-  <div class="scroll" id="mainScroll">
     <div class="head">
       <span id="headCat"></span>
       <h1>ねこの単語帳</h1>
       <button class="mute" id="mute" aria-label="音"></button>
     </div>
-    <section id="asa" aria-label="きょうの予定" hidden></section>
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="redo">解き直し</button>
-      <button role="tab" data-tab="cards">カード</button>
-      <button role="tab" data-tab="log">過去問</button>
-      <button role="tab" data-tab="money">おさいふ</button>
+    <div class="tabs" role="group" aria-label="メニュー">
+      <button type="button" data-tab="today" aria-controls="home112"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span>きょう</span></button>
+      <button type="button" data-tab="redo" aria-controls="pRedo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.4 8.4 0 1 1 1.5 7m-2-12v5.5H9"/><path d="m9 13 2.2 2.2 4.4-4.7"/></svg><span>解き直し</span></button>
+      <button type="button" data-tab="cards" aria-controls="pCards"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="7" width="15" height="13" rx="2.8"/><path d="M3 15 2 6.7a2.5 2.5 0 0 1 2.4-2.8l11-1m-4.5 9h6.3m-6.3 3.5h3.6"/></svg><span>カード</span></button>
+      <button type="button" data-tab="log" aria-controls="pLog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9L14 3Z"/><path d="M13.5 3.5V9h6M8 13h8m-8 4h5"/></svg><span>過去問</span></button>
+      <button type="button" data-tab="money" aria-controls="pMoney"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V7a2 2 0 0 1 1.6-2l11-2.2A2 2 0 0 1 18 5v3"/><rect x="3" y="7" width="18" height="14" rx="3" fill="#ffda74"/><path d="M21 11.5h-4.5a2.5 2.5 0 0 0 0 5H21" fill="#fffdf7"/><circle cx="17" cy="14" r=".8" fill="currentColor" stroke="none"/></svg><span>おさいふ</span></button>
+    </div>
+  <div class="scroll" id="mainScroll">
+    <div id="home112" hidden>
+      <section id="asa" aria-label="きょうの予定" hidden></section>
     </div>
 
     <div id="pLock" hidden>
@@ -10528,8 +10575,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const saved = readLS(KEY);
   let rec = saved.rec || {};
   const persist = () => writeLS(KEY, Object.assign({}, saved, { rec }));
-  const ui = Object.assign({ mute: false, stamps: {}, tab: 'redo' }, readLS(UIKEY));
-  if (!['redo', 'cards', 'log', 'money'].includes(ui.tab)) ui.tab = 'redo';
+  const ui = Object.assign({ mute: false, stamps: {} }, readLS(UIKEY));
+  ui.tab = 'today'; // 起動時はいつも予定から。前回のおさいふ操作を再開しない。
   const saveUI = () => writeLS(UIKEY, ui);
   let redoP = readLS(RKEY);
   const saveRedo = () => writeLS(RKEY, redoP);
@@ -10811,11 +10858,18 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if(asaBusy&&(v==='calc'||v==='r2v'))m30Badge();
     if (v==='main' && asaBusy) asaReturn();
   };
-  const setTab = t => { ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0; };
+  const setTab = t => {
+    if (t === 'today') asaSmall = false;
+    ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0;
+  };
 
   const renderMain = () => {
     preSync();
-    for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === ui.tab));
+    for (const b of document.querySelectorAll('#main .tabs [data-tab]')) {
+      if (b.dataset.tab === ui.tab) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    }
+    $('home112').hidden = !(ui.tab === 'today' && D);
     const needData = ui.tab !== 'money';
     $('pLoading').hidden = !(needData && !D && loading);
     $('pLock').hidden = !(needData && !D && !loading);
@@ -10824,7 +10878,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     $('pCards').hidden = !(ui.tab === 'cards' && D);
     $('pLog').hidden = !(ui.tab === 'log' && D);
     $('pMoney').hidden = ui.tab !== 'money';
-    $('payDock').hidden = ui.tab !== 'money' || !$('payAsk').hidden;
+    $('payDock').hidden = ui.tab !== 'money' || giveOpen || !$('payAsk').hidden;
     if (ui.tab !== 'money') $('payAsk').hidden = true;
     if (ui.tab === 'redo' && D) renderRedo();
     if (ui.tab === 'cards' && D) renderCards();
@@ -11806,14 +11860,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     shelf.append(tools);
     if(line?.classList.contains('sqLine'))shelf.append(line);
     const jumps=[['算数',shelf],['国語',$('jp19s')||findGroup('国語')?.previousElementSibling],
-       ['理科',findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss24')||findGroup('社会')?.previousElementSibling],['↑ 予定',$('asa')]];
+       ['理科',findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss24')||findGroup('社会')?.previousElementSibling]];
     for(const [name,target] of jumps){
       if(!target)continue;
       const go=document.createElement('button');go.type='button';go.textContent=name;
       go.onclick=()=>{
-        if(target===$('asa')){
-          asaSmall=false;asaPaint();$('mainScroll').scrollTop=0;return;
-        }
         const sc=$('mainScroll');
         sc.scrollTop+=target.getBoundingClientRect().top-sc.getBoundingClientRect().top-nav.offsetHeight-6;
         target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
@@ -11821,12 +11872,6 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       nav.append(go);
     }
   }
-  function focusCards22(){
-    const sc=$('mainScroll'),tabs=sc.querySelector('.tabs');
-    if(!$('shelf22')||!tabs||$('pCards').hidden)return;
-    sc.scrollTop+=tabs.getBoundingClientRect().top-sc.getBoundingClientRect().top-4;
-  }
-
   const renderCards = () => {
     const decks = visDecks();
     let h = social24Menu(decks) + social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
@@ -14544,7 +14589,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   });
 
   /* ---------- events ---------- */
-  for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => setTab(b.dataset.tab));
+  for (const b of document.querySelectorAll('#main .tabs [data-tab]')) b.addEventListener('click', () => setTab(b.dataset.tab));
   $('mute').addEventListener('click', () => { ui.mute = !ui.mute; saveUI(); renderMute(); if (!ui.mute) meow(1); });
   $('phraseGo').addEventListener('click', () => { const p = $('phrase').value; if (normPhrase(p)) unlock(p); });
   $('phrase').addEventListener('keydown', e => { if (e.key === 'Enter') $('phraseGo').click(); });
@@ -17713,7 +17758,10 @@ const createDataURL = function(width, height, getPixel) {
       '<p class="amNext">記録の追加や採点は子どもの端末で行ってください。この端末の学習記録は変わりません。</p>'+close+'</div>';
     return true;
   };
-  window.addEventListener('hashchange',()=>{if(D&&asaPriv){asaPaint();$('mainScroll').scrollTop=0;}});
+  window.addEventListener('hashchange',()=>{
+    if(location.hash.startsWith('#neko1.'))setTab('today');
+    else if(D&&asaPriv){asaPaint();$('mainScroll').scrollTop=0;}
+  });
 
   // This short introduction never replaces a scheduled review or changes a result.
   const sh22Day=(iso,s,rule)=>window.Shiki22&&!s.rest&&iso>='2026-12-21'&&iso<'2027-01-28'&&rule.kind!=='off';
@@ -17835,7 +17883,7 @@ const createDataURL = function(width, height, getPixel) {
       case 'paper': asaReturn();break;
       case 'check':
       case 'exam': {
-        const x=t.exam;openSchool=x.e.school;setTab('log');showExam(x.k);
+        const x=t.exam;openSchool=x.e.school;showExam(x.k);
         if(t.m30&&!t.pending&&!t.done&&window.__nekoTimer){
           window.__nekoTimer.open({min:x.min,subj:x.s.subj,key:x.k,label:x.r.year+'年度'+x.r.round+'　'+x.s.subj});
         }
@@ -17858,7 +17906,7 @@ const createDataURL = function(width, height, getPixel) {
       return;
     }
     if(a==='shiki22'){sh22Start();return;}
-    if(a==='cards22'){asaSmall=true;setTab('cards');focusCards22();return;}
+    if(a==='cards22'){setTab('cards');return;}
     if(a==='stepToday'&&list.some(x=>x.stepLab&&!x.done)){window.NekoMathStep.open(asaReturn,true);return;}
     if(a==='socialMenu'){window.NekoSocial.open(asaReturn);return;}
     if(a==='tell'){asaShare(now,list,s);return;}
@@ -17926,9 +17974,6 @@ const createDataURL = function(width, height, getPixel) {
 
   /* ASAMENU-END */
 
-  document.querySelector('#main .tabs').addEventListener('click',e=>{
-    if (e.target.closest('[data-tab]') && D) { asaSmall=true; asaPaint(); if(e.target.closest('[data-tab=cards]'))focusCards22(); }
-  });
   show('main');
   renderMain();
   bootData();
@@ -18048,6 +18093,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 109, d: '12/22', t: '算数　さいごまで１問', s: '予定の上か「算数カード」から開けるよ。式を作って、最後に何を答えるかまでいっしょに考えよう。計算は指で書けるよ。別の日は、ちがう問題にひとりでちょうせん。迷ったら「一緒に解く」を押してね。' },
     { id: 110, d: '12/22', t: 'きょうの算数はここから', s: '最初の画面で青いボタンを押そう。いつもの日は、計算５問、解き直し１問、仕上げの順に進むよ。１つ約10分。冬期講習や過去問の日は短くなるよ。算数の過去問の日はその１回でおしまい。' },
     { id: 111, d: '12/22', t: '算数　わかったら答えだけでいいよ', s: '「式だけ１問」は「図で１問」になったよ。「さいごまで１問」や算数カード、解き直しでも、数がわかったらそのまま答えよう。迷ったときは「式で考える」で札を使えるよ。' },
+    { id: 112, d: '12/22', t: 'おさいふは、上のメニューにあるよ', s: '上の「おさいふ」を押すと、すぐに残高が見られるよ。予定にもどるときは、左はしの「きょう」を押してね。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -18641,7 +18687,7 @@ const goZ = document.createElement('button');
 goZ.type = 'button'; goZ.className = 'bagGo bagGoZ'; goZ.id = 'bagGoZ'; goZ.hidden = true;
 goZ.addEventListener('click', () => openBag('zk'));
 const goPlace = () => {
-  const head = document.querySelector('#main .head'); if (!head) return;
+  const head = $b('asa'); if (!head) return;
   const pg = $b('pgGo'), after = pg && pg.parentNode === head.parentNode ? pg : head;
   if (go.previousElementSibling !== after || go.parentNode !== head.parentNode) after.after(go);
   if (goZ.previousElementSibling !== go) go.after(goZ);
@@ -21797,13 +21843,11 @@ const CUTCORE = (() => {
   /* ---------- the way in: a button at the end of the tab row (made after the tabs were wired up) ---------- */
   const tabs = document.querySelector('#main .tabs');
   if (tabs) {
-    const n = tabs.querySelectorAll('button').length;
     const go = document.createElement('button');
     go.className = 'cutGo'; go.id = 'cutGo'; go.type = 'button';
     go.title = '立体を切ろう';
     go.innerHTML = CUBE_ICON + '<span>切る</span>';
     go.addEventListener('click', e => { e.stopPropagation(); openCut(); });
-    tabs.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr)) auto';
     tabs.appendChild(go);
   }
   readColors();
@@ -23397,7 +23441,7 @@ const useFlush = () => {
   try { localStorage.setItem(UKEY, JSON.stringify(o)); upend = keep; } catch (e) { /* 書けないときは、たまった分を持ったまま次に書く */ }
 };
 const vis = el => !!el && !el.hidden && el.getClientRects().length > 0;
-const tabNow = () => { const t = document.querySelector('#main .tabs [aria-selected="true"]'); return t ? t.dataset.tab : ''; };
+const tabNow = () => { const t = document.querySelector('#main .tabs [aria-current="page"]'); return t ? t.dataset.tab : ''; };
 // あそぶの一覧でゲームを押したら、そのあと前に出た一番外の要素を、そのゲームとして覚える（ゲームのキー → 要素）
 const uGameEl = new Map();
 const topEls = () => Array.from(document.body.children).filter(e => e.id !== 'playMenu' && vis(e));
@@ -23606,7 +23650,7 @@ const makeBar = () => {
 const refreshBar = () => {
   if (!bar) return;
   const s = snap();
-  if (!s || !['redo', 'cards', 'log'].includes(s.ui.tab)) { bar.hidden = true; return; }
+  if (!s || s.ui.tab !== 'today') { bar.hidden = true; return; }
   const ex = examsOf(s), top = ex.schools[0];
   if (!top) { bar.hidden = true; return; }
   const rd = redoOf(s), td = todayOf(s), nw = newOf(cntOf(s, ex, rd, cardsOf(s), td)), t = Date.now(), main = $p('main');
@@ -24305,7 +24349,7 @@ const jump = w => {
   closePg(true);
   s.setTab(t);   // カードはタブを開くだけ（始めない）。一番上の「きょうのメニュー」が見える位置
   if (t === 'cards') { const m = document.querySelector('#pCards .today'); if (m && m.scrollIntoView) m.scrollIntoView({ block: 'nearest' }); }
-  const tb = document.querySelector('#main .tabs [aria-selected="true"]');
+  const tb = document.querySelector('#main .tabs [aria-current="page"]');
   if (tb) try { tb.focus({ preventScroll: true }); } catch (e) {}
 };
 const backFromCalc = () => {
@@ -24343,7 +24387,7 @@ const mo = new MutationObserver(() => { later(); backFromCalc(); });
 for (const id of ['pRedo', 'pCards', 'pLog', 'pLock', 'pLoading']) { const el = $p(id); if (el) mo.observe(el, { childList: true, attributes: true, attributeFilter: ['hidden'] }); }
 if ($p('main')) mo.observe($p('main'), { attributes: true, attributeFilter: ['hidden'] });
 const tabsEl = document.querySelector('#main .tabs');
-if (tabsEl) mo.observe(tabsEl, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+if (tabsEl) mo.observe(tabsEl, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); });
 refreshBar();
 window.__nekoProgOpen = openPg;   // 確かめるときだけ使う
