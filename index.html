@@ -202,6 +202,11 @@ h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;marg
 .saiqb button.h[aria-pressed=true]{background:#ffeccc;color:#b85600}
 .saiqb button.x[aria-pressed=true]{background:#e3e8f4;color:#18213a}
 .saiqs{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-weight:900}
+.saiqs select{max-width:45%;min-width:88px;min-height:46px;font-size:18px;font-weight:900;padding:6px;border:2px solid var(--rule);border-radius:10px;color:var(--softink);background:var(--soft)}
+.saiqs{flex-wrap:wrap;font-size:14px;margin:4px 0}
+.saiAll{display:flex;align-items:center;gap:8px;min-height:46px;font-size:15px;font-weight:800;color:var(--softink);background:var(--soft);border-radius:12px;padding:5px 10px}
+.saiAll input{width:22px;height:22px;flex:none}
+@media(max-width:374px){.saiq{gap:6px}.saiqb{gap:3px}.saiqb button{width:44px;height:46px}.saiqh{overflow-wrap:anywhere}.saiqs{gap:6px}}
 .saiqs b{min-width:64px;text-align:center;font-size:18px}
 .saiqs button{width:56px;height:48px;border-radius:12px;background:var(--soft);color:var(--softink);font-size:26px;font-weight:900}
 .saiqs button:disabled{opacity:.35}
@@ -6757,6 +6762,30 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
  #calc:has(#cNextDock.two114:not([hidden])) .cheer{margin:2px auto;padding-top:2px;padding-bottom:2px}
 }
 </style>
+<style id="ri24style">
+#ri24{padding:14px 12px;border-radius:18px;background:#edf8f6;color:#17463f;margin:0 0 14px;text-align:left;box-shadow:0 3px 0 #bfdcd3}
+#ri24 .rshead,#ri24 .rsOpen:first-child,#ri24 .rsOpen:last-child:nth-child(even){display:flex;align-items:center;justify-content:space-between;gap:5px;grid-column:1/-1}
+#ri24 .rshead b{font-size:17px}#ri24 small{font-size:12px;color:#35625e;font-weight:700}
+#ri24 .rsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#ri24 .rsOpen{background:white;color:#144843;padding:12px 9px 11px;font-size:15px;line-height:1.5;text-align:left;border:1px solid #bedbd5;border-radius:12px}
+#ri24 .rsOpen small{display:block}#ri24 .rsOpen:first-child{border-left:6px solid #138673;font-size:18px}
+#ri24 .rsOpen:last-child:nth-child(even){border-left:6px solid #8764ab}#ri24 p{margin:0;font-size:13px;line-height:1.6}
+#card.ri24play>.face{gap:8px;padding:42px 14px 18px}
+#card.ri24play>.front #fText{margin:auto 0 0;line-height:1.56;text-align:left;font-size:clamp(17px,4.7vw,20px);font-weight:750;line-break:strict;word-break:normal;overflow-wrap:anywhere;flex:none}
+#card.ri24play>.front #fText:last-of-type{margin-bottom:auto}
+#card.ri24play>.front:has(.ri24art) #fText{margin-bottom:0}
+#card.ri24play>.back #bText{font-size:clamp(19px,5vw,24px);color:var(--red);flex:none}
+#card.ri24play>.back #bWhy{font-size:16px;line-height:1.62;text-align:left;flex:none}
+.ri24art{display:block;width:min(100%,350px);height:auto;flex:none;margin:3px auto 8px;background:#f5fafc;border-radius:12px;font-weight:700;font-family:"Yu Gothic",Meiryo,sans-serif}
+#card.ri24play>.front .ri24art{margin-bottom:auto}
+#rs19dialog .ri24art{width:min(100%,300px)}
+#rs19dialog.ri24dialog .rsGiven{font-size:15px;margin:6px 0;padding:7px 9px}
+#rs19dialog.ri24dialog h3{font-size:17px;line-height:1.45}
+#rs19dialog.ri24dialog .rsAsk button{min-height:44px;padding:7px 12px}
+#rs19dialog.ri24dialog .s24prev{margin:4px 0}
+@media(max-width:350px){#ri24 .rshead small{display:none}#ri24 .rsOpen{font-size:14px;padding:10px 6px}}
+
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -11737,14 +11766,120 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   };
   const visDecks = () => {
     const done = solvedKeys();
-    return deckList().map(d => d.cards.some(c => c.ex) ? Object.assign({}, d, { cards: d.cards.filter(c => !c.ex || done.has(c.ex)) }) : d).filter(d => d.cards.length);
+    return deckList().filter(d=>d.id!=='rs24-r6'||ri24Ready()).map(d => d.cards.some(c => c.ex) ? Object.assign({}, d, { cards: d.cards.filter(c => !c.ex || done.has(c.ex)) }) : d).filter(d => d.cards.length);
   };
   const lockedN = () => { const done = solvedKeys(); return (D && D.decks || []).reduce((n, d) => n + d.cards.filter(c => c.ex && !done.has(c.ex)).length, 0) + preLockedN(); };
   const weakAll = () => visDecks().flatMap(d => deckCards(d).filter(c => rec[c.id] && rec[c.id].r === 'miss'));
   // 理科と社会の新しい束。ほかのカードの採点・おさいふは本体に任せる。
+// 図は元の条件だけから開始。手がかりの進み方に合わせて線を足す。
+  function scienceDrawing(c,stage=0){
+    const k=c?.board?.scene24;
+    if(!k||k==='none')return '';
+    const ink='#253958',a='#007369',b='#a43e2b',g='#bacbd7',violet='#553e94';
+    let h=154,svg='',desc='';
+    const path=(d,col=ink,w=2,style='')=>svg+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round" '+style+'/>';
+    const line=(x,y,u,v,col,w,s)=>path('M'+x+' '+y+'L'+u+' '+v,col,w,s);
+    const word=(x,y,t,col=ink,size=14,where='middle')=>svg+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+col+'" text-anchor="'+where+'">'+t+'</text>';
+    const circle=(x,y,r,col=ink,fill='none',s='')=>svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+col+'" fill="'+fill+'" stroke-width="2" '+s+'/>';
+    const arrow=(x,y,u,v,col=b)=>{line(x,y,u,v,col,3);let t=Math.atan2(v-y,u-x);for(let i of [-.52,.52])line(u,v,u-10*Math.cos(t+i),v-10*Math.sin(t+i),col,3)};
+    const dash='stroke-dasharray="4 3"';
+    const grid=(left,bot,right,top)=>path('M'+left+' '+top+'V'+bot+'H'+right);
+    if(k==='time'||k==='time2'||k==='gap'){
+      h=139;const gap=k==='gap',rev=k==='time2',dt=rev?.4:.5;
+      word(12,19,'光の強さ',ink,14,'start');word(280,19,'時刻（秒）',ink,14,'end');
+      grid(36,94,280,28);word(21,46,'強');word(21,99,'０');
+      const X=i=>42+i*38;
+      for(let i=0;i<=6;i++){line(X(i),29,X(i),97,g,1,dash);word(X(i),116,gap?(0.47+i/100).toFixed(2):i===0?'0':(i*dt).toFixed(1),ink,gap?13:14)}
+      if(gap){path('M42 42H118V94H194V42H270',a,3);desc='光の強さが0.49秒で０になり0.51秒で元に戻る。'}
+      else{
+        let d='M42 42';
+        for(let i of [1,3,5]){let x=X(i);d+='H'+(x-2)+'V94h4V42';if(stage&&i===1)circle(x,94,7,b);if(stage>1){let sign=(rev?1:-1)*(i===3?-1:1);arrow(x-15*sign,68,x+15*sign,68,i===3?violet:b)}}
+        path(d+'H270',a,2.5);desc=rev?'光が消えるのは0.4、1.2、2.0秒。':'光が消えるのは0.5、1.5、2.5秒。';
+        if(stage>1)word(151,135,'矢印はおもりが進む向き',b,13);
+      }
+    }else if(k==='east'||k==='west'||k==='wind'){
+      const west=k==='west',flag=k==='wind',x=west?187:103,u=west?107:183;
+      desc=flag?'矢印は右上から左下へ。':west?'町は台風の中心の真西。':'町は台風の中心の真東。';
+      word(255,23,'北');arrow(255,68,255,31,ink);word(231,57,'西',ink,12);word(279,57,'東',ink,12);word(255,83,'南',ink,12);
+      if(flag){arrow(204,22,84,133,a);circle(145,77,5,ink,ink);word(119,65,'公園');if(stage)circle(204,22,8,b)}
+      else{
+        circle(x,81,63,g);circle(x,81,43,g);word(x,87,'×',b,22);word(x,107,'中心');
+        circle(u,81,5,a,a);word(u+(west?-20:20),86,'町',a);
+        if(stage){path('M'+(x+57)+' 54a63 63 0 0 0 -114 0',a,3);arrow(x-49,41,x-57,54,a)}
+        if(stage>1){let s=west?-1:1;arrow(u+s*35,81+s*43,u-s*32,81-s*40);word(u+s*34,81+s*59,'根元',b,13)}
+      }
+    }else if(k==='sol20'||k==='sol30'){
+      h=188;desc='水100gにとける量。10、20、30、40℃の順に、食塩は約36、36、36、37g、硝酸カリウムは21、32、45、64g、ホウ酸は4、5、6、9g。';
+      word(13,15,'水100gにとける量（g）',ink,14,'start');
+      const x=i=>43+49*i,y=v=>153-v*1.88;
+      for(let i=0;i<=6;i++){line(40,y(i*10),192,y(i*10),g,1);word(24,y(i*10)+5,i*10,ink,13)}
+      for(let i=0;i<4;i++){line(x(i),26,x(i),155,g,1);word(x(i),171,(i+1)*10)}
+      word(240,173,'温度（℃）');grid(39,154,195,25);
+      for(let [v,t,col,yl] of [[[21,32,45,64],'硝酸カリウム',b,38],[[36,36,36,37],'食塩',a,89],[[4,5,6,9],'ホウ酸',violet,141]]){
+        path(v.map((z,i)=>(i?'L':'M')+x(i)+' '+y(z)).join(''),col,2.6);word(202,yl,t,col,13,'start');
+        if(stage>=2){let i=k==='sol20'?1:2;circle(x(i),y(v[i]),3,col,'#fff')}
+      }
+      if(stage>=2){let xx=x(k==='sol20'?1:2);line(xx,157,xx,21,ink,1.7,dash);circle(xx,166,13,ink)}
+    }else if(k==='swings'){
+      desc='ふりこが真ん中のＰを左へ通ります。';h=143;path('M50 74 Q145 161 240 74',g,2,dash);path('M50 74L145 9L240 74',g,2);line(145,9,145,116);circle(145,116,10,a,a);circle(50,74,8);circle(240,74,8);word(145,141,'Ｐ');arrow(130,114,93,109);word(50,54,'左');word(240,54,'右');if(stage)arrow(63,87,89,102,a)
+    }else if(k==='multi'){
+      h=155;desc='通過時刻。１番は0.5、1.5、2.5秒。２番は0.625、1.875秒。３番は0.25、0.75、1.25秒。その後を考える。';
+      for(let [i,s] of ['0.5　→　1.5　→　2.5','0.625　→　1.875','0.25 → 0.75 → 1.25 → …'].entries()){let Y=50+41*i;word(29,Y,(i+1)+'番',stage&&i===0?g:ink);word(162,Y,s,stage&&i===0?g:i===2&&stage>=2?b:ink,15);line(10,Y+12,280,Y+12,g,1)}
+      word(145,19,'真ん中を通る時刻（秒）',a)
+    }else if(k==='arc'){
+      desc='半径100cm。全体のふれはばは40度、光をさえぎる部分は1.2度。角度は拡大して表示。';h=161;path('M75 93L145 12L215 93M75 93Q145 156 215 93',ink);word(55,35,'全体 40°');word(233,58,'100cm');path('M132 122L145 12L158 122',b,2);path('M132 122Q145 127 158 122',b,5);word(94,139,'光の区間 1.2°',b);word(208,155,'角度は拡大した図',ink,12);if(stage)circle(145,124,18,a)
+    }else if(k==='storm'){
+      h=177;desc='×を囲む実線の大小の円と、先の時刻を示す点線の円。';circle(90,107,61,a);circle(90,107,31,b);word(90,114,'×',ink,23);circle(209,50,37,ink,'none',dash);line(90,107,209,50,g,1.5,dash);word(216,111,'先の時刻');word(23,35,'今');if(stage)word(90,155,'強風域',a,12)
+    }else if(k==='coast'){
+      h=132;desc='左は海。海から来た空気が、右の山を上がる。';path('M4 90H137',a,4);path('M135 90L228 21L285 90',ink,3);arrow(32,72,123,72,a);arrow(133,67,197,18,a);word(67,114,'夏の海',a);word(228,85,'山');if(stage){for(let j of [46,81])arrow(j,87,j,32,b);word(55,19,'水蒸気',b)}
+    }else if(k==='water'||k==='curve'){
+      let water=k==='water';h=167;word(9,16,water?'とける量（g）':'出た量の合計（g）',ink,13,'start');grid(38,128,266,25);word(27,145,'０');word(228,157,water?'水の量（g）':'下がった温度（℃）',ink,13);line(138,28,138,132,g,1,dash);word(138,146,water?'100':'10');word(238,146,water?'200':'20');
+      if(water){path('M38 128Q138 128 238 28',a,3);path('M38 128L238 78',b,3);path('M38 128Q112 74 238 108',violet,3);word(20,107,'32');line(35,103,139,103,g,1,dash);desc='Ａは後ほど急になる線。Ｂは原点からの直線。Ｃは上がってから下がる線。'}
+      else{path('M38 128L138 80L238 32',a,3);path('M38 128L138 80L238 48',b,3);path('M38 128L138 80L238 96',violet,3);word(21,85,'12');line(35,80,138,80,g,1,dash);desc='Ａは同じ傾き、Ｂは途中からゆるく上がり、Ｃは途中から下がる。'}
+      for(let [t,y,col] of [['Ａ',water?31:31,a],['Ｂ',water?81:53,b],['Ｃ',water?113:101,violet]])word(255,y,t,col)
+    }else if(k==='cool'||k==='animals'){
+      const cool=k==='cool';h=116;let rows=cool?[['水の温度','60℃','50℃','40℃'],['とける量','60g','48g','40g']]:[['背骨','あり','なし'],['陸上','Ａ','Ｂ'],['水中','Ｃ','Ｄ']];
+      desc=rows.map(x=>x.join('、')).join('。');rows.forEach((row,j)=>{let y=29+j*35;row.forEach((v,i)=>word((cool?[51,130,192,252]:[52,147,239])[i],y,v,(j&&i)?ink:a,15));line(9,y+9,281,y+9,g,1)});if(cool)word(145,106,'水100gにとける限界の量',ink,14)
+    }
+    return '<svg class="ri24art" viewBox="0 0 290 '+h+'" role="img" aria-label="'+esc(desc)+'" xmlns="http://www.w3.org/2000/svg">'+svg+'</svg>';
+  }
+
+const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
+  function ri24Ready(){
+    const db=rs19.read(),now=asaDay(new Date());
+    return [1,2,3].every(i=>Object.keys(db).some(d=>d<now&&typeof db[d]?.['rs24-r1-0'+i]?.ok==='boolean'));
+  }
+  function ri24Report(day,db){
+    const rows=db[day]||{},parts=[];
+    for(const n of [1,6]){
+      const v=[1,2,3].map(i=>{
+        const id='rs24-r'+n+'-0'+i,r=rows[id];
+        if(!r||typeof r.ok!=='boolean')return '';
+        const first=n===6&&Object.keys(db).some(k=>k<day&&typeof db[k]?.[id]?.ok==='boolean')?'再挑戦':n===6?'初回':'';
+        return ['ふりこ','風向','溶け方'][i-1]+' '+first+(r.guided?'手がかりあり':'自力')+(r.ok?'○':'×');
+      }).filter(Boolean);
+      if(v.length)parts.push((n===6?'別の日の３問':'図から３問')+'　'+v.join('、'));
+    }
+    return parts.length?' ／ 理科の初答（選択のみ）　'+parts.join(' ／ '):'';
+  }
+  function ri24Menu(ds){
+    const list=ds.filter(d=>/^rs24-r[1-6]$/.test(d.id));if(!list.length)return '';
+    const btn=d=>'<button class="rsOpen" type="button" data-deck="'+esc(d.id)+'"><b>'+esc(d.title)+'</b><small>自力○ '+d.cards.filter(c=>rec[c.id]?.r==='ok').length+' / '+d.cards.length+'枚　›</small></button>';
+    const test=list.find(d=>d.id==='rs24-r6');
+    return '<section id="ri24"><div class="rshead"><b>理科　図から考える</b><small>１組ずつでいいよ</small></div><div class="rsgrid">'+list.map(btn).join('')+'</div><p>'+(test?'別の日の３問は、手がかりなしで挑戦。':'最初の３枚に答えると、次の日から新しい３問が出るよ。')+(cardYen>0?' コインは５枚の組から。':'')+'</p></section>';
+  }
+  function ri24Prepare(c){
+    const card=$('card'),yes=ri24Id(c.id);
+    card.querySelectorAll('.ri24art').forEach(el=>el.remove());
+    card.classList.toggle('ri24play',yes);
+    if(!yes)return;
+    $('fText').insertAdjacentHTML('afterend',scienceDrawing(c));
+    $('bText').insertAdjacentHTML('afterend',scienceDrawing(c,3));
+  }
+
   const rs19=(()=>{
     const key='tangocho-rs-1219-v1';
-    const valid=id=>/^(?:rs21-s[1-4]|rs24-s[1-5]|rs19-[rs][1-9]|jp19-[1-8a-d])-\d\d$/.test(id);
+    const valid=id=>/^(?:rs21-s[1-4]|rs24-s[1-5]|rs24-r[1-6]|rs19-[rs][1-9]|jp19-[1-8a-d])-\d\d$/.test(id);
     const deck=d=>/^rs19-[rs][1-9]$/.test(d.id);
     const subject=id=>id.startsWith('jp19-')?'国語':id[5]==='r'?'理科':'社会';
     const stamp=()=>asaDay(new Date());
@@ -11759,8 +11894,8 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       put(s)
     }
     const held=c=>valid(c.id)&&!!read()[stamp()]?.[c.id]?.h;
-    const say24=id=>["rs24-s1-02", "rs24-s1-04", "rs24-s1-05", "rs24-s2-01", "rs24-s4-03"].includes(id);
-    const titleMap=()=>new Map((D?.decks||[]).filter(d=>deck(d)||d.id.startsWith('rs21-s')||d.id.startsWith('rs24-s')||/^jp19-[1-8a-d]$/.test(d.id)).map(d=>[d.id,d.title]));
+    const say24=id=>/^rs24-r(?:[16]-0[123]|5-02)$/.test(id)||["rs24-s1-02", "rs24-s1-04", "rs24-s1-05", "rs24-s2-01", "rs24-s4-03"].includes(id);
+    const titleMap=()=>new Map((D?.decks||[]).filter(d=>deck(d)||d.id.startsWith('rs21-s')||d.id.startsWith('rs24-s')||d.id.startsWith('rs24-r')||/^jp19-[1-8a-d]$/.test(d.id)).map(d=>[d.id,d.title]));
     function group(day,data,titles,jp=false){
       const a=Object.entries(data[day]||{}).filter(([id,r])=>valid(id)&&r&&typeof r.ok==='boolean');
       const out=[];
@@ -11771,7 +11906,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
         const text=[first.length?'手がかりなしで正解 '+first.filter(([,r])=>r.ok).length+'/'+first.length+'枚':'',guided.length?'手がかりありで正解 '+guided.filter(([,r])=>r.ok).length+'/'+guided.length+'枚':''].filter(Boolean).join('、');
         out.push(sub+'　'+text+'（'+topics.join('・')+'）'+(entries.some(([id])=>say24(id))?' ※判定は選択のみ。口頭の説明は採点していません。':entries.some(([id])=>['rs21-s2-06','rs21-s4-05'].includes(id))?' ※一文の問題は選択を採点。話した内容は採点しません。':entries.some(([id])=>id.startsWith('rs19-s8-'))?' ※「理由を一文で」は選択の正誤。話した内容の採点はありません。':''))
       }
-      return out.join(' ／ ')
+      return out.join(' ／ ')+(jp?'':ri24Report(day,data))
     }
     const status=d=>group(d,read(),titleMap());
     const statusJP=d=>group(d,read(),titleMap(),true);
@@ -11808,6 +11943,10 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
       box.id='rs19dialog';box.setAttribute('aria-label','手がかりを一つ');
       let step=p,answers=shuffle([p.a,p.b]);
       box.innerHTML='<div class="rshead"><b>手がかりを一つ</b><button type="button" data-return>とじる</button></div><p class="rsGiven">'+esc(c.front)+'</p><h3>'+esc(p.q)+'</h3><div class="rsAsk">'+answers.map((s,i)=>'<button type="button" data-pick="'+i+'">'+esc(s)+'</button>').join('')+'</div><p role="status"></p><button type="button" class="btn main wide" data-return hidden>元の問いに答える</button>';
+      if(ri24Id(c.id)){
+        box.classList.add('ri24dialog');
+        box.querySelector('.rsGiven').insertAdjacentHTML('afterend',scienceDrawing(c));
+      }
       const quit=()=>{
         if(dialog!==box)return;
         dialog=null;box.close();box.remove();
@@ -11829,9 +11968,13 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
         }
         if(!b.hasAttribute('data-pick'))return;
         const feedback=box.querySelector('[role=status]');
-        if(answers[+b.dataset.pick]!==step.a){feedback.textContent='もう一度、上の条件を見てみよう。';b.classList.add('retry');return}
+        if(answers[+b.dataset.pick]!==step.a){feedback.textContent=ri24Id(c.id)?'もう一度。「'+step.q+'」のところだけ考えよう。':'もう一度、上の条件を見てみよう。';b.classList.add('retry');feedback.scrollIntoView({block:'nearest'});return}
         box.querySelectorAll('[data-pick]').forEach(x=>x.disabled=true);
         b.classList.add('got');feedback.textContent=step.why;
+        if(ri24Id(c.id)){
+          const art=box.querySelector('.ri24art');
+          if(art)art.outerHTML=scienceDrawing(c,step.next?1:2);
+        }
         const next=box.querySelector('.btn');
         if(step.next){next.removeAttribute('data-return');next.dataset.more='';next.textContent='次の手がかりへ'}
         next.hidden=false;next.focus({preventScroll:true});next.scrollIntoView({block:'nearest'})
@@ -12083,7 +12226,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     offer.append(show, '数字の選択肢をはじめから出す');
     shelf.append(offer);
     const jumps=[['算数',shelf],['国語',$('jp19s')||findGroup('国語')?.previousElementSibling],
-       ['理科',findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss24')||findGroup('社会')?.previousElementSibling]];
+       ['理科',$('ri24')||findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss24')||findGroup('社会')?.previousElementSibling]];
     for(const [name,target] of jumps){
       if(!target)continue;
       const go=document.createElement('button');go.type='button';go.textContent=name;
@@ -12097,7 +12240,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   }
   const renderCards = () => {
     const decks = visDecks();
-    let h = social24Menu(decks) + social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
+    let h = ri24Menu(decks) + social24Menu(decks) + social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
     if (ready() && cardYen > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>' + (cardToday() ? '<i class="ym">（きょう' + ym(cardToday()) + '）</i>' : '') + '</p>';
     const w = weakMix().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
@@ -12144,7 +12287,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (!list.length) return;
     const size = list.length <= 12 ? list.length : 10;
     const picked = shuffle(list.slice()).sort((a, b) => sqLater(a) - sqLater(b) || score(a) - score(b)).slice(0, size);   // きょうの算数（sq）：その日に解いた段のカードはうしろへ
-    startSession({ kind: 'deck', cards: id==='rs24-s1'?list.slice():shuffle(picked) });
+    startSession({ kind: 'deck', cards: (id==='rs24-s1'||/^rs24-r[1-6]$/.test(id))?list.slice():shuffle(picked) });
   };
   const startWeak = () => {
     lastDeck = '*weak';
@@ -12370,6 +12513,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     }
     nstAfter(c);
     hktAfter(c);
+    ri24Prepare(c);
     rs19.prepare(c);
     jp19.prepare(c);
     void card.offsetWidth;
@@ -12559,7 +12703,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   const sqAvail = () => !!nstH();
   const sqStepCard = c => nstHas(c) && sqAvail();
   // 教科のまざるセット（きょうのカード・苦手だけ）に入れないカード
-  const sqMixOut = c => sqStepCard(c);
+  const sqMixOut = c => sqStepCard(c) || /^rs24-r[16]-/.test(c.id);
   const weakMix = () => weakAll().filter(c => !sqMixOut(c));
   const sqDay = () => logSt.d[dayKey(Date.now())] || {};
   const sqDoneToday = () => { const a = sqDay().sqc; return new Set(Array.isArray(a) ? a : []); };
@@ -14473,7 +14617,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   // 印の設問は g を 0点にして数える（つけ終わった扱い。解き直しにも出る）。おうちの人が ○・△・× を押すと印が消える
   const saiAsks = k => (sai.ask && sai.ask[k] && typeof sai.ask[k] === 'object') ? sai.ask[k] : {};
   const saiAskN = k => Object.keys(saiAsks(k)).length;
-  const saiAskable = it => !!(it.w || (it.t || []).some(t => t === '式・考え方も' || t === '漢字で' || t === '送りがなも' || t === '作図'));
+  const saiExample = it => !!it.w || /[（(]例[）)]|解答例/.test(String(it.a));
+  const saiPartial = it => it.part || saiExample(it);
+  const saiAskable = it => !!(saiExample(it) || (it.t || []).some(t => t === '式・考え方も' || t === '漢字で' || t === '送りがなも' || t === '作図'));
   const saiTot = (k, s) => {
     if (!s || !s.ans) return null;
     const v = Object.values(saiMarks(k)).filter(x => typeof x === 'number' && isFinite(x));
@@ -14703,13 +14849,22 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     const st = ask ? 'k' : saiState(v, it), long = !!it.w || String(it.a).length > 14;
     const tags = (it.t || []).map(t => '<span class="saiqt">' + esc(t) + '</span>').join('') + (it.w ? '<span class="saiqt">記述</span>' : '');
     const btn = (c, label, aria) => '<button class="' + c + '" data-sv="' + c + '" aria-pressed="' + (st === c) + '" aria-label="' + aria + '">' + label + '</button>';
+    let field = '';
+    if (st === 'h') {
+      const amounts = Array.from({length:it.p * 2 - 1}, (_,i)=>(i+1)/2);
+      if (!amounts.includes(v)) amounts.push(v);
+      field = '<div class="saiqs"><span>△ 部分点</span>' +
+        (it.p === 1 ? '<b>0.5点</b>' :
+          '<select data-sai-points aria-label="'+esc(it.q)+'の部分点">' +
+          amounts.map(n=>'<option value="'+n+'"'+(n===v?' selected':'')+'>'+n+'点</option>').join('') +
+          '</select>') + '<span>／'+it.p+'点</span></div>';
+    }
     let h = '<div class="saiq' + (long ? ' long' : '') + '" data-q="' + esc(it.id) + '">' +
       '<div class="saiqh">' + esc(it.q) + '<small>' + it.p + '点</small>' + (tags ? '<br>' + tags : '') + '</div>' +
-      '<div class="saiqb">' + btn('o', '○', 'まる') + (it.part || st === 'h' ? btn('h', '△', 'さんかく（部分点）') : '') + btn('x', '×', 'ばつ') + '</div>' +
-      '<div class="saiqa">' + esc(it.a).replace(/\n/g, '<br>') + '</div>';
+      '<div class="saiqb">' + btn('o', '○', 'まる') + (saiPartial(it) || saiCur?.allPoints || st === 'h' ? btn('h', '△', 'さんかく（部分点）') : '') + btn('x', '×', 'ばつ') + '</div>' +
+      (long ? field : '') + '<div class="saiqa">' + esc(it.a).replace(/\n/g, '<br>') + '</div>' + (long ? '' : field);
     if (it.figu) h += '<button class="saiqf" data-saifig="1" aria-label="答えの図を大きく見る"><img src="' + esc(it.figu) + '" alt="答えの図"></button><div class="saiqfn">答えの図だよ。おすと大きくなるよ</div>';
     if (it.m) h += '<div class="saiqm">' + esc(it.m) + '</div>';
-    if (st === 'h') h += '<div class="saiqs"><span>△の点</span>' + (it.p > 2 ? '<button data-sv="-" aria-label="1点へらす"' + (v <= 1 ? ' disabled' : '') + '>－</button>' : '') + '<b>' + v + '点</b>' + (it.p > 2 ? '<button data-sv="+" aria-label="1点ふやす"' + (v >= it.p - 1 ? ' disabled' : '') + '>＋</button>' : '') + '</div>';
     if (saiAskable(it) || st === 'k') h += '<div class="saiqk"><button data-sv="k" aria-pressed="' + (st === 'k') + '">' + (st === 'k' ? '見てもらう（いまは0点）' : 'おうちの人に見てもらう') + '</button></div>';
     return h + '</div>';
   };
@@ -14719,12 +14874,11 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     let h = '<div class="saiw"><div class="saibar"><b>' + f1(sm.got) + '<small>点</small></b><span>／' + a.full + '点' + (a.est ? '（配点は予想）' : '') + '</span>' +
       (sm.left ? '<span>のこり' + sm.left + '問</span>' : '<span class="fin">ぜんぶつけた！</span>') + (na ? '<span class="ask">見てもらう' + na + '問（0点）</span>' : '') + '</div>';
     h += '<h3>' + saiName(x) + '</h3>';
-    h += '<p class="hnote">紙の答えと見くらべて、○か×を押してね。合計はすぐ出るよ。もう一度押すと消せます。' +
+    h += '<p class="hnote">○は満点、×は０点。部分点は△を押して、点数を選ぼう。もう一度同じ印を押すと消せるよ。' +
       (a.est ? '配点は予想です（学校は配点を出していないので、本の予想の配点で数えています）。' : '配点は学校の解答のとおりです。') + '</p>';
-    const hpt = a.items.some(it => it.part && it.p > 2) ? '△を押すと、部分点を1点ずつえらべます。' : '△は部分点で、1点です。';
-    if (a.items.some(saiAskable)) h += '<p class="hnote">' + (a.items.some(it => it.w) ? '記述など、' : '') + '自分で決められないときは「おうちの人に見てもらう」を押してね。おうちの人が○・△・×を押すまでは、0点で数えるよ。' + (a.items.some(it => it.part) ? hpt : '') + '</p>';
-    else if (a.items.some(it => it.w)) h += '<p class="hnote">記述は、おうちの人に見てもらってもいいよ。' + (a.items.some(it => it.part) ? hpt : '') + '</p>';
-    else if (a.items.some(it => it.part)) h += '<p class="hnote">' + hpt + '</p>';
+    h += '<p class="hnote">おうちで決めた点を0.5点きざみで記録できるよ。学校で部分点がつくかはわからないよ。「完答」は全部合っていたら○だよ。</p>';
+    if (a.items.some(it=>!saiPartial(it))) h += '<label class="saiAll"><input id="saiAll" type="checkbox"'+(c.allPoints?' checked':'')+'>すべての問題に△を表示する</label>';
+    if (a.items.some(saiAskable)) h += '<p class="hnote">迷ったら「おうちの人に見てもらう」を押そう。印をつけ直すまで０点で数えるよ。</p>';
     if (a.items.some(it => (it.t || []).includes('式・考え方も'))) h += '<p class="hnote">「式・考え方も」の問題は、式や考え方が書けているかも見てね。</p>';
     if (a.items.some(it => (it.t || []).includes('目安'))) h += '<p class="hnote">「目安」の印は、学校の決まりではなく、丸つけのめやすです。迷ったら、おうちの人に聞いてもいいよ。</p>';
     if (a.tips && a.tips.length) h += '<details class="saitip"><summary>丸つけのめやす</summary><ul>' + a.tips.map(t => '<li' + (t[0] === '\u3000' ? ' class="sub"' : '') + '>' + esc(t.trim()) + '</li>').join('') + '</ul></details>';
@@ -14745,7 +14899,7 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (!x.r.keep && !solvedKeys().has(k)) h += '<p class="hnote">解いた日の記録は、まだついていないよ。' + (kakomonYen() > 0 && ready() ? '「きょうやった」を押すと+' + ym(kakomonYen()) + '。' : '') + '</p><div class="row"><button class="btn main" data-mark="' + esc(k) + '"><span>きょうやった' + (kakomonYen() > 0 && ready() ? '（+' + ym(kakomonYen()) + '）' : '') + '</span></button></div>';
     h += '<div class="row">' + (!sm.left ? '<button class="btn main" data-saicmp="' + esc(k) + '">合格最低点や平均とくらべる</button>' : '') +
       '<button class="btn main send" data-saisend="' + esc(k) + '">おうちの人に送る</button><button class="btn ghost" data-close="1">とじる</button></div>' +
-      '<div class="ask-row" style="justify-content:center;margin-top:18px"><button class="link" data-sairst="' + esc(k) + '">' + (saiRst > Date.now() ? 'もう一度押すと、○と×がぜんぶ消えるよ' : '最初からつけなおす') + '</button></div></div></div>';
+      '<div class="ask-row" style="justify-content:center;margin-top:18px"><button class="link" data-sairst="' + esc(k) + '">' + (saiRst > Date.now() ? 'もう一度押すと、丸つけの記録がぜんぶ消えるよ' : '最初からつけなおす') + '</button></div></div></div>';
     const el = $('sheetIn'), top = el.scrollTop;
     el.innerHTML = h; $('sheet').hidden = false;
     if (keep) el.scrollTop = top;
@@ -14759,24 +14913,36 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     if (v === 'k') { if (st === 'k') { delete ak[id]; delete m[id]; } else { ak[id] = Date.now(); m[id] = 0; } }
     else if (v === 'o') { if (st === 'o') delete m[id]; else m[id] = it.p; }
     else if (v === 'x') { if (st === 'x') delete m[id]; else m[id] = 0; }
-    else if (v === 'h') { if (st === 'h') delete m[id]; else m[id] = Math.min(it.p - 1, Math.max(1, it.pv || Math.floor(it.p / 2))); }
-    else if (v === '-' || v === '+') { if (st !== 'h') return; m[id] = Math.min(it.p - 1, Math.max(1, was + (v === '+' ? 1 : -1))); }
+    else if (v === 'h') {
+      if (st === 'h') delete m[id];
+      else if (it.p === 1) m[id] = 0.5;
+      else m[id] = Math.min(it.p - 1, Math.max(1, it.pv || Math.floor(it.p / 2)));
+    }
+    else if (typeof v === 'number' && st === 'h' && v > 0 && v < it.p && Number.isInteger(2 * v)) m[id] = v;
     else return;
-    if (it.p < 2 && v === 'h') delete m[id];
     if (v !== 'k') delete ak[id];
     if (!saiSave()) { if (was === undefined) delete m[id]; else m[id] = was; if (wasK === undefined) delete ak[id]; else ak[id] = wasK; return; }
     const after = saiSum(c.a, m).left;
     if (before > 0 && after === 0) { markDaily('sai'); snd('done'); meow(2); catBurst(8); } else snd('flip');
     saiDraw(true);
   };
+  $('sheet').addEventListener('change', e => {
+    const target = e.target;
+    if (!saiCur?.a || !$('sheetIn').contains(target)) return;
+    if (target.id === 'saiAll') { saiCur.allPoints = target.checked; saiDraw(true); return; }
+    if (target.matches('select[data-sai-points]')) {
+      const row = target.closest('[data-q]');
+      if (row) { saiMark(row.dataset.q, Number(target.value)); if (target.isConnected) saiDraw(true); }
+    }
+  });
   const saiText = k => {
     const c = saiCur && saiCur.k === k && saiCur.a ? saiCur : null, x = findExam(k);
     if (!c || !x) return '';
     const m = saiMarks(k), sm = saiSum(c.a, m), a = c.a, ak = saiAsks(k);
     const ask = a.items.filter(it => ak[it.id]).map(it => it.q);
     const ng = a.items.filter(it => !ak[it.id] && saiState(m[it.id], it) === 'x').map(it => it.q);
-    const half = a.items.filter(it => !ak[it.id] && !it.w && saiState(m[it.id], it) === 'h').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
-    const kij = a.items.filter(it => !ak[it.id] && it.w && typeof m[it.id] === 'number').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
+    const half = a.items.filter(it => !ak[it.id] && !saiExample(it) && saiState(m[it.id], it) === 'h').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
+    const kij = a.items.filter(it => !ak[it.id] && saiExample(it) && typeof m[it.id] === 'number').map(it => it.q + '（' + m[it.id] + '／' + it.p + '点）');
     const L = ['過去問の丸つけ（自分で採点）', x.e.school + '　' + x.r.year + '年度' + x.r.round + '　' + x.s.subj,
       f1(sm.got) + '点／' + a.full + '点' + (a.est ? '（配点は予想）' : '') + (ask.length ? '（見てもらう' + ask.length + '問は0点で数えています）' : '') + (sm.left ? '　まだつけていない問題：' + sm.left + '問' : '')];
     if (ask.length) L.push('■おうちの人に見てほしい問題：' + (x.e.short || x.e.school) + x.r.year + x.r.round + x.s.subj + '　' + ask.join('、'));
@@ -15081,7 +15247,9 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
     try { return Number(window.TanteiRead.paperReport(day,day).byDay[day]) || 0; } catch (_) { return 0; }
   };
   const asaScience = () => {
-    const ds = visDecks().filter(d=>d.group==='理科' && deckCards(d).length);
+    const ds = visDecks().filter(d=>d.group==='理科' && deckCards(d).length && d.id!=='rs24-r6');
+    const intro=ds.find(d=>d.id==='rs24-r1');
+    if(intro&&intro.cards.some(c=>!Object.values(rs19.read()).some(day=>typeof day?.[c.id]?.ok==='boolean')))return intro;
     const rated = ds.map(d=>{
       const cards = deckCards(d), bad = cards.filter(c=>rec[c.id] && rec[c.id].r==='miss').length;
       const due = cards.filter(c=>isDue(rec[c.id],Date.now())).length;
@@ -18478,6 +18646,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 112, d: '12/22', t: 'おさいふは、上のメニューにあるよ', s: '上の「おさいふ」を押すと、すぐに残高が見られるよ。予定にもどるときは、左はしの「きょう」を押してね。' },
     { id: 113, d: '12/22', t: '算数　ねこの横の「まずは」から考えよう', s: '「ひとつずつ解く」では、今の問いに黄色い線がついたよ。数が浮かんだら「選択肢を見る」を押そう。迷ったら、ヒントや計算スペースも使えるよ。' },
     { id: 114, d: '12/22', t: '算数でねこのシールを集めよう', s: ()=>'計算は１問で休んでいいよ。続きは今日のうちに。「さいごまで」には店長ねこもいるよ。'+(calcYen&&calcBonus?'計算５問で１日１回、基本'+yen(calcYen)+'＋ボーナス'+yen(calcBonus)+'ﾊﾑｺｲﾝ！':'') },
+    { id: 115, d: '12/23', t: '理科の３問と、丸つけの△', s: '「カード」→「理科」→「図から３問」。次の日は新しい図に挑戦！　過去問の丸つけは△で部分点を選べるよ。△がないときは、上の「すべての問題に△を表示する」を使おう。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -24296,7 +24465,7 @@ const studyMemo21=s=>{
     if(!v||used.has(c.id))continue;
     used.add(c.id);
     const subj=weekSubject(deck,c);
-    const exact=/^(?:jp19-[1-8a-d]|rs19-[rs][1-9]|rs21-s[1-4]|rs24-s[1-5])$/.test(deck.id);
+    const exact=/^(?:jp19-[1-8a-d]|rs19-[rs][1-9]|rs21-s[1-4]|rs24-s[1-5]|rs24-r[1-6])$/.test(deck.id);
     const topic=exact ? deck.title : (weekTopics.find(x=>String(deck.title).includes(x))||weekTopics.find(x=>String(deck.group).includes(x))||'カード');
     const oldStage=v.last?.k==='v'&&s.rec[c.id]?.r==='miss' ? ({y:'読み取り',z:'図',s:'立式',k:'計算'})[s.rec[c.id].m] : '';
     rows.push({...v,subj,topic,oldStage});
