@@ -15,6 +15,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+/* 田調25② 社会 */
+.s25tile,#s25dialog button{font:inherit;box-shadow:none;display:block;width:100%;color:#214c4b;background:#fff;border:1px solid #8bb5a9;border-radius:15px;text-align:left;padding:12px 14px;margin:8px 0;cursor:pointer;line-height:1.45;min-height:46px;white-space:normal}
+.s25tile{background:#fff4d9;color:#653e23;border-color:#d5b477;border-left:6px solid #bf6528;margin:10px 0}
+.s25tile b,.s25tile span,#s25dialog .item b{display:block}
+.s25tile b{font-size:20px}.s25tile span{font-size:14px}
+#s25dialog{box-sizing:border-box;inset:0;margin:auto;max-width:none;max-height:none;width:min(100%,560px);height:94vh;height:94dvh;overflow:auto;overscroll-behavior:contain;background:#fffcf4;color:#183e3a;font:16px/1.7 "Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;border:0;padding:0;border-radius:22px;text-align:left;overflow-wrap:anywhere}
+#s25dialog::backdrop{background:#0c332eaa}#s25dialog *{box-sizing:border-box}
+#s25dialog section{padding:12px clamp(14px,5vw,28px) 40px}
+#s25dialog h2{font-size:23px;line-height:1.45;margin:6px 0 10px;color:#184c45}
+#s25dialog h3{font-size:17px;color:#89461d;margin:24px 0 6px}
+#s25dialog p{margin:10px 0}#s25dialog small,.s25tile small{font-size:13px;font-weight:bold;letter-spacing:.03em}
+#s25dialog .ask{color:#183e3a;font-weight:600;font-size:18px;white-space:pre-line}
+#s25dialog .bar,#s25dialog .table div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#s25dialog .bar{background:#f7edd7;padding:4px 14px;position:sticky;top:0;z-index:1}
+#s25dialog .bar button,#s25dialog .mini{width:auto;margin:0;padding:6px 12px;background:transparent;border:0;text-decoration:underline;font-size:15px}
+#s25dialog .go{background:#00685f;color:#fff;font-weight:bold;border-color:#00685f;text-align:center}
+#s25dialog .good,#s25dialog .table{background:#e7f4ec;padding:12px 14px;margin:12px 0;border-radius:14px}
+#s25dialog .table{background:#fff;border:1px solid #dccfac;font-size:15px}
+#s25dialog .table div{border-bottom:1px solid #dce5e2;font-variant-numeric:tabular-nums}
+#s25dialog .table hr{border:0;border-top:2px solid #94774c}
+#s25dialog .scroll{width:100%;overflow:auto}#s25dialog img{display:block;width:100%;max-width:none;height:auto}#s25dialog img.zoom{width:800px}
+#s25dialog .step{scroll-margin-top:60px}#s25dialog .oops{color:#a03b09}
+#s25dialog button:active,.s25tile:active{box-shadow:inset 0 0 0 2px #e99c3e}
+
 /* VOICE everyday study tool for an 11-year-old: quick, cheerful, one thumb, cats everywhere when she gets it right
    IDEA a ring-bound 単語カード plus a pocket-money book, kept by a crowd of cats
    COLOUR cobalt cover ground, paper-white cards, red-pen ○ for 正解, pink paw stamps
@@ -11060,6 +11084,118 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hitoState = (
   /* ---------- encrypted study data ---------- */
   let D = null;          // decrypted data
   let aesKey = null;
+// 田調25②社会。丸つけ・財布と分けて、自分で比べた結果を残す。
+const social25=(()=>{
+ const exam='田園調布学園|2025|第2回|社会',key='tangocho-social25-v1';
+ const list=()=>aesKey&&D?.social25||[],day=()=>asaDay(new Date());
+ const find=id=>list().find(x=>x.id===id);
+ function read(){try{let v=JSON.parse(localStorage.getItem(key));if(v&&Array.isArray(v.log)&&v.work)return v}catch{}return {log:[],work:{}}}
+ let box,db,c,w,zoom=false,warning=false;
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(db));warning=false}catch{warning=true}};
+ const btn=(to,label,cl='')=>'<button type="button" data-s25="'+to+'" class="'+cl+'">'+label+'</button>';
+ function tile(main=false){return !list().length?'':'<button type="button" '+(main?'id="ss25"':'')+' class="s25tile" data-social25="open"><small>田調 25②　社会</small><b>まず３問　›</b><span>海の動物 ・ 特産品 ・ 国会</span></button>'}
+ const done=(x,n=false)=>db.log.filter(e=>e.id===x.id&&!!e.other===n);
+ const ready=x=>x.other&&done(x).some(e=>e.day<day());
+ const tag=e=>(e.other?'別問':'練習')+(e.again?'・再挑戦':'・初回')+(e.help?'・手がかりあり':'・自力');
+ const state=(x,n=false)=>{let e=db.work[x.id+(n?'x':'')]||done(x,n).at(-1);return !e?'':(e.grade?e.grade:'途中')+(e.help?' 補助':'')};
+ function menu(){
+   c=w=null;let xs=list(),first=xs.slice(0,3),later=xs.filter(ready);
+   let ongoing=Object.keys(db.work).find(k=>find(db.work[k].id));
+   let next=ongoing?find(db.work[ongoing].id):first.find(x=>!done(x).length);
+   let draw=(x,n=false)=>btn('do-'+x.id+(n?'x':''),'<small>'+esc(x.label)+'　'+state(x,n)+'</small><b>'+esc((n?x.other:x).title)+'　›</b>','item');
+   let h='<h2>社会　まず３問</h2><p>一つずつ、自分の言葉で。<br>今日は１問だけでも大丈夫。</p>';
+   if(next)h+=btn('do-'+(ongoing||next.id),(ongoing?'続きから　':'ここから　')+esc(next.label)+'　›','go');
+   else h+='<div class="good">最初の３問を見比べたね。ここで一区切り。</div>';
+   h+='<h3>まず３問</h3>'+first.map(x=>draw(x)).join('')+'<h3>別の日にためす</h3>';
+   if(later.length)h+=later.map(x=>draw(x,true)).join('');
+   else h+='<p>練習した翌日から、同じ考え方を使う別の問題が出るよ。全部で８問。</p>';
+   for(let name of new Set(xs.slice(3).map(x=>x.group)))h+='<h3>'+esc(name)+'</h3>'+xs.filter(x=>x.group===name).map(x=>draw(x)).join('');
+   h+='<p>○△×は自分で比べた記録だよ。過去問の点数やコインは変わらないよ。</p>';
+   frame(h)
+ }
+ function frame(html){
+   box.innerHTML='<div class="bar">'+(c?btn('menu','‹ 一覧'):'<b>田調 25②</b>')+btn('exit','閉じる')+'</div><section>'+(warning?'<p role="alert">記録できません。空き容量を確かめてね。</p>':'')+html+'</section>';
+   box.scrollTop=0;
+ }
+ function view(anchor=false){
+   let h='<small>'+esc(c.label)+'　'+tag(w)+'</small><h2>'+esc(c.title)+'</h2><p class="ask">'+esc(c.q)+'</p>';
+   if(c.tbl){
+     let [r,...rows]=c.tbl;
+     h+='<div class="table">'+esc(r.join('　'))+'<hr>（お）の収穫量　2021年'+rows.map(row=>'<div><span>'+esc(row[0])+'</span><b>'+esc(row[1])+'</b></div>').join('')+'<small>農林水産省「特産果樹生産動態等調査」より</small></div>';
+   }
+   if(c.img)h+='<div class="scroll"><img class="'+(zoom?'zoom':'')+'" src="'+c.img+'" alt="'+esc(c.alt)+'"></div>'+btn('zoom',zoom?'全体を見る':'図を大きく見る','mini');
+   h+='<div class="step" aria-live="polite">';
+   if(!w.reveal){
+     if(w.how)h+='<div class="good">'+esc(c.h[w.how-1][3])+'</div>';
+     if(w.ask){
+       let [q,yes,no]=c.h[w.how],opts=[btn('yes',esc(yes)),btn('no',esc(no))];
+       h+='<p><b>'+esc(q)+'</b></p>'+(w.flip?opts.reverse():opts).join('');
+       if(w.wrong)h+='<p class="oops">もう一度、条件を見てみよう。</p>';
+     }else{
+       h+='<p>'+(w.help?'元の問いに戻って、':'')+'声に出すか、頭の中で答えよう。</p>';
+       if(c.h.length>w.how)h+=btn('guide',w.how?'次の手がかり':'手がかりを１つ見る');
+       h+=btn('show','答えたので見比べる','go')+btn('skip','浮かばなかった','mini');
+     }
+   }else{
+     h+='<div class="good"><small>答えの例</small><h2>'+esc(c.a)+'</h2><p>'+esc(c.why)+'</p></div>';
+     h+='<p><b>○の目安</b>　'+esc(c.ok)+'</p>';
+     if(w.grade){
+        let arr=w.other?list().filter(ready):list().filter(x=>x.group===c.group);
+        let next=arr[arr.findIndex(x=>x.id===w.id)+1];
+        h+='<p><b>'+esc(w.grade)+'</b>　'+(warning?'保存できませんでした':'記録したよ')+'</p>';
+        if(!w.other&&w.id==='16d')h+='<p>まず３問はここまで。続けるなら、同じ国会の問題へ。</p>'+btn('do-16a','憲法第59条へ　›','go');
+        else if(next)h+=btn('do-'+next.id+(w.other?'x':''),'次の１問　›','go');
+        else h+='<p>ここで一区切り。おつかれさま！</p>';
+        h+=btn('menu','一覧に戻る')+btn('exit','ここまでにする');
+     }else{
+        if(!w.skip)h+=btn('○','○　言えた','go')+btn('△','△　途中まで言えた');
+        h+=btn('×','×　もう一度練習する');
+     }
+   }
+   frame(h+'</div>');
+   if(anchor)box.querySelector('.step').scrollIntoView({block:'nearest'})
+ }
+ function start(code){
+   let n=code.endsWith('x'),x=find(n?code.slice(0,-1):code);
+   if(!x||n&&!ready(x))return;
+   c=n?x.other:x;zoom=false;
+   w=db.work[code]||(db.work[code]={code,id:x.id,other:n,day:day(),again:!!done(x,n).length,how:0,help:false,flip:Math.random()<.5});
+   save();view()
+ }
+ function close(){if(box){box.close();box.remove()}box=c=w=db=null;zoom=false}
+ function open(){
+   if(!list().length||box)return;
+   db=read();box=document.createElement('dialog');box.id='s25dialog';box.setAttribute('aria-label','田調25② 社会');
+   document.body.appendChild(box);box.oncancel=e=>{e.preventDefault();close()};
+   box.onclick=e=>{
+     let cmd=e.target.closest('[data-s25]')?.dataset.s25;
+     if(!cmd)return;
+     if(cmd==='exit')return close();
+     if(cmd==='menu')return menu();
+     if(cmd.startsWith('do-'))return start(cmd.slice(3));
+     if(cmd==='zoom'){zoom=!zoom;return view()}
+     if(!w||w.grade)return;
+     if(cmd==='guide'){w.help=w.ask=true}
+     if(cmd==='no')w.wrong=true;
+     if(cmd==='yes'){w.ask=w.wrong=false;w.how++;w.flip=!w.flip}
+     if(cmd==='show'||cmd==='skip'){w.reveal=true;w.skip=cmd==='skip'}
+     if(['○','△','×'].includes(cmd)&&w.reveal){
+       w.grade=cmd;w.day=day();db.log.push(w);delete db.work[w.code];
+     }
+     save();view(true)
+   };
+   menu();box.showModal()
+ }
+ document.addEventListener('click',e=>{if(e.target.closest?.('[data-social25]'))open()});
+ function report(days){
+   if(!list().length)return [];
+   let d=read();
+   return [...d.log,...Object.values(d.work)].filter(e=>find(e.id)&&(!days||days.includes(e.day))).map(e=>e.day+'　'+find(e.id).label+'　'+tag(e)+'　'+(e.grade||'途中')+'（自己確認）')
+ }
+ window.SocialLab25={report};
+ return {tile,exam,close}
+})();
+
 // 数と図の一問。教材はロック中には読み出さない。
 const math25=(()=>{
  const key='tangocho-math25-v1',exam='田園調布学園|2025|第2回|算数';
@@ -11444,7 +11580,7 @@ const math25=(()=>{
       lockMsg = '読みこめませんでした。電波のあるところで、もう一度押してください。';
     } finally { loading = false; renderMain(); }
   };
-  const forgetKey = () => { math25.close(); aesKey = null; D = null; try { localStorage.removeItem(KKEY); localStorage.removeItem(DKEY); } catch (e) {} closeSheet(); renderMain(); };
+  const forgetKey = () => { social25.close(); math25.close(); aesKey = null; D = null; try { localStorage.removeItem(KKEY); localStorage.removeItem(DKEY); } catch (e) {} closeSheet(); renderMain(); };
   const bootData = async () => {
     const k = readLS(KKEY);
     if (!k.k || !canCrypto()) return;
@@ -11555,6 +11691,7 @@ const math25=(()=>{
     for (const g of groups) {
       const n = g.items.length, done = g.items.filter(it => redoP[it.id] && redoP[it.id].d), dn = done.length;
       body += '<p class="sec" id="g-' + esc(g.school + g.subject + g.year + g.round) + '">' + esc(examName(g)) + '<small>' + esc(g.school) + '　<span class="k">' + dn + '／' + n + '</span></small></p>';
+      if([g.school,g.year,g.round,g.subject].join('|')===social25.exam)body+=social25.tile();
       if([g.school,g.year,g.round,g.subject].join('|')===math25.exam)body+=math25.tile();
       body += (window.NekoHojo && window.NekoHojo.entry(g, D)) || '';   // ひとつずつ図で解く（hitoJs）の入口。手順データのない回では空
       const left = g.items.filter(it => !(redoP[it.id] && redoP[it.id].d));
@@ -12761,7 +12898,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     offer.append(show, '数字の選択肢をはじめから出す');
     shelf.append(offer);
     const jumps=[['算数',shelf],['国語',$('jp19s')||findGroup('国語')?.previousElementSibling],
-       ['理科',$('ri25')||$('ri24')||findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss24')||findGroup('社会')?.previousElementSibling]];
+       ['理科',$('ri25')||$('ri24')||findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss25')||$('ss24')||findGroup('社会')?.previousElementSibling]];
     for(const [name,target] of jumps){
       if(!target)continue;
       const go=document.createElement('button');go.type='button';go.textContent=name;
@@ -12775,7 +12912,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   }
   const renderCards = () => {
     const decks = visDecks();
-    let h = r25menu(decks) + ri24Menu(decks) + social24Menu(decks) + social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
+    let h = r25menu(decks) + ri24Menu(decks) + social25.tile(true) + social24Menu(decks) + social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
     if (ready() && cardYen > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>' + (cardToday() ? '<i class="ym">（きょう' + ym(cardToday()) + '）</i>' : '') + '</p>';
     const w = weakMix().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
@@ -19196,6 +19333,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 115, d: '12/23', t: '理科の３問と、丸つけの△', s: '「カード」→「理科」→「図から３問」。次の日は新しい図に挑戦！　過去問の丸つけは△で部分点を選べるよ。△がないときは、上の「すべての問題に△を表示する」を使おう。' },
     { id: 116, d: '12/23', t: '算数　図で１問', s: '「カード」→「算数」の上にある「田調 25②」から。途中で休んでも続きからできるよ。別の日には、数字を変えた問題も！' },
     { id: 117, d: '12/24', t: '理科　電池と窓', s: '「カード」→「理科」→「田調 25②」の「まず３問」から。○と×を１つずつ決めよう。別の日にちがう条件でもためせるよ。' },
+    { id: 118, d: '12/24', t: '社会　まず３問', s: '「カード」→「社会」の「田調 25②」から。まず１問、何を手がかりにしたか言えるかな？　別の日にはちがう問いもあるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -24947,6 +25085,8 @@ const weekReport = s => {
   if(jpRows.length)add('国語　読解｜7日間',...jpRows,'カードごとの初答。抜き出した範囲と選択の正誤です。発話内容は採点しません。');
   const rsRows=(window.NekoRS19?.report()||[]).filter(x=>dates.includes(x.slice(0,10)));
   if(rsRows.length)add('理科・社会　考えるカード｜7日間',...rsRows,'各カードでその日の最初に答えた回です。');
+  const soc25Week=window.SocialLab25?.report(dates)||[];
+  if(soc25Week.length)add('社会　田調25②｜7日間',...soc25Week);
   const lab25Week=window.MathLab25?.report(dates)||[];
   if(lab25Week.length)add('算数　田調25②｜7日間',...lab25Week);
   const goalWeek=window.Goal23?.report(dates)||[];
@@ -25186,6 +25326,8 @@ const fullReport=s=>{
   for(const l of s5)inc(l.slice(0,10),'social5');
   const twinRows=(window.TwinLab21?.report()||[]).filter(x=>dayKey(x.slice(0,10)));
   for(const l of twinRows)inc(l.slice(0,10),'twin21');
+  const soc25Rows=window.SocialLab25?.report()||[];
+  for(const line of soc25Rows)if(dayKey(line.slice(0,10)))inc(line.slice(0,10),'soc25');
   const lab25Rows=window.MathLab25?.report()||[];
   for(const line of lab25Rows)if(dayKey(line.slice(0,10)))inc(line.slice(0,10),'lab25');
   const goalRows=window.Goal23?.report()||[];
@@ -25201,6 +25343,7 @@ const fullReport=s=>{
   const fmt=n=>n>=60?Math.floor(n/60)+'分'+(n%60?n%60+'秒':''):n+'秒';
   const daily=d=>{
     const a=[];
+    if(d.soc25)a.push('田調25② 社会');
     if(d.lab25)a.push('田調25② 算数');
     if(d.goal23)a.push('さいごまで '+d.goal23+'問');
     if(d.eq22)a.push('図で１問');
@@ -25233,6 +25376,7 @@ const fullReport=s=>{
   const starts=starts114(s,[...byDate.keys()]);
   if(starts.length)add('計算の１セット目（途中も含む）',...starts,'完了した分は日別の計算と重なります。見直して正解した分は初回○に含めません。');
   const seen19=window.NekoMathStep?.overview()||[];
+  if(soc25Rows.length)add('社会　田調25②',...soc25Rows,'○△×は自己確認です。手がかり・初回・再挑戦・別問を分けています。');
   if(lab25Rows.length)add('算数　田調25②',...lab25Rows,'図で練習、元の問い、別の問題を区別。説明は数字の照合と自己確認です。過去問の点やコインは変わりません。');
   if(goalRows.length)add('算数　さいごまで',...goalRows,'過去問や計算５問とは別の練習。時間は画面を開いていた目安です。');
   if(eqRows.length)add('算数　図で１問（直近120件まで）',...eqRows,'最終操作日で集計。旧「式だけ１問」を含みます。過去問の自力正解や計算５問の数には含めません。');
