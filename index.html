@@ -6823,6 +6823,33 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 #m25 input:focus,#m25 button:focus-visible{outline:3px solid #eca944;outline-offset:1px}
 @media(max-width:360px){#m25 main{padding:10px}#m25 .stem{font-size:15px}#m25 .thin{font-size:13px}#m25 h2{font-size:18px}}
 </style>
+<style id="ri25style">
+#ri25{padding:14px 12px;border-radius:18px;background:#edf8f6;color:#17463f;margin:0 0 14px;text-align:left;box-shadow:0 3px 0 #bfdcd3}
+#ri25 .rshead,#ri25 .rsOpen:first-child,#ri25 .rsOpen:last-child:nth-child(even){display:flex;align-items:center;justify-content:space-between;gap:5px;grid-column:1/-1}
+#ri25 .rshead b{font-size:17px}#ri25 small{font-size:12px;color:#35625e;font-weight:700}
+#ri25 .rsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#ri25 .rsOpen{background:white;color:#144843;padding:12px 9px 11px;font-size:15px;line-height:1.5;text-align:left;border:1px solid #bedbd5;border-radius:12px}
+#ri25 .rsOpen small{display:block}#ri25 .rsOpen:first-child{border-left:6px solid #138673;font-size:18px}
+#ri25 .rsOpen:last-child:nth-child(even){border-left:6px solid #8764ab}#ri25 p{margin:0;font-size:13px;line-height:1.6}
+.choices.r25pick{display:grid;grid-template-columns:1fr;gap:6px;min-width:0}
+.r25pick .guide25{font-size:14px;color:#233651;background:#e5f6f1;border-radius:10px;padding:5px;text-align:center;font-weight:700}
+.r25pick .row25{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:2px 0}
+.r25pick strong{font-size:15px;line-height:1.38;text-align:left;overflow-wrap:anywhere;background:#fff8ee;color:#233651;border-radius:9px;padding:6px}
+.choices.r25pick button{min-width:49px;min-height:44px;align-items:center;justify-content:center;font-size:17px;padding:6px 12px;color:#174740;background:white;box-shadow:0 2px 0 #9db4b8}
+.choices.r25pick button[aria-pressed=true]{color:white;background:#02665e;box-shadow:0 2px 0 #123537}
+.choices.r25pick .go25{background:#124952;color:white;margin-top:4px}
+.choices.r25pick .go25:disabled{opacity:.55}
+#play.r25play{overflow-y:auto;overscroll-behavior:contain}
+#play.r25play .stage{min-height:358px;flex:1 0 358px}
+#play.r25play .stage:has(#card.on){min-height:435px}
+#play.r25play .dock,#play.r25play .cheer,#play.r25play .bar{flex-shrink:0}
+#play.r25play .face{overflow-y:auto}
+#play.r25play #fText{font-size:16px}
+#play.r25play .front .ri24art{max-height:162px}
+#play.r25play .back .ri24art{max-height:142px}
+#play.r25play #bText{font-size:18px}
+
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -12143,13 +12170,143 @@ const math25=(()=>{
   };
   const visDecks = () => {
     const done = solvedKeys();
-    return deckList().filter(d=>d.id!=='rs24-r6'||ri24Ready()).map(d => d.cards.some(c => c.ex) ? Object.assign({}, d, { cards: d.cards.filter(c => !c.ex || done.has(c.ex)) }) : d).filter(d => d.cards.length);
+    return deckList().filter(d=>d.id!=='rs25-r6'||r25ready()).filter(d=>d.id!=='rs24-r6'||ri24Ready()).map(d => d.cards.some(c => c.ex) ? Object.assign({}, d, { cards: d.cards.filter(c => !c.ex || done.has(c.ex)) }) : d).filter(d => d.cards.length);
   };
   const lockedN = () => { const done = solvedKeys(); return (D && D.decks || []).reduce((n, d) => n + d.cards.filter(c => c.ex && !done.has(c.ex)).length, 0) + preLockedN(); };
   const weakAll = () => visDecks().flatMap(d => deckCards(d).filter(c => rec[c.id] && rec[c.id].r === 'miss'));
   // 理科と社会の新しい束。ほかのカードの採点・おさいふは本体に任せる。
 // 図は元の条件だけから開始。手がかりの進み方に合わせて線を足す。
+function diagram25(c,s){
+ const k=c.board.scene25,ink='#243859',sea='#006c64',red='#ab431c',blue='#d8effc',light='#c4d4df';
+ let html='',h=128;const done=s===3;
+ const line=(d,color=ink,size=2,dash='')=>html+='<path d="'+d+'" stroke="'+color+'" stroke-width="'+size+'" stroke-linejoin="round" fill="none" stroke-dasharray="'+dash+'"/>';
+ const box=(x,y,w,h,b='white',stroke=light)=>html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+b+'" stroke="'+stroke+'"/>';
+ const dot=(x,y,r=4,b=sea)=>html+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+b+'"/>';
+ const T=(x,y,str,col=ink,size=14)=>html+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+col+'">'+esc(String(str))+'</text>';
+ const table=(rows,w=[130,78,78],marked=[])=>{
+   h=rows.length*26+8;
+   rows.forEach((row,i)=>{let x=7;row.forEach((v,j)=>{let b=marked.includes(i);box(x,5+i*26,w[j]-2,24,b?'#ffedc7':i?'white':blue);T(x+w[j]/2-1,22+i*26,v,b?red:ink,String(v).length>9?12:14);x+=w[j]})});
+ };
+ const sun=(x,y)=>{dot(x,y,12,'#f7b536');for(let i=0;i<8;i++)dot(x+17*Math.cos(i*Math.PI/4),y+17*Math.sin(i*Math.PI/4),2,'#df7621')};
+ const plant=(x,y,dir=1)=>{line('M'+x+' '+y+'q0 -24 '+dir*12+' -37',sea,4);dot(x+12*dir,y-38,7,'#69a340');dot(x+3*dir,y-40,6,'#88b355')};
+ if(['bright','long','other','duration'].includes(k)){
+   const time=k==='long'||k==='duration',alt=k==='other',cap=k==='duration';
+   const rows=cap?[[1,1200],[1,1200],[1,900]]:alt?[[1,800],[0,800],[1,1500],[0,1500]]:[[0,1500],[1,1500],[0,800],[1,800]];
+   h=154;
+   rows.forEach(([p,m],i)=>{
+     const x=cap?53+97*i:40+73*i,w=m>=1200?14:9,mark=done?c.board.check[i][1]:s&&p===+time;
+     box(x-(cap?45:34),5,cap?90:68,113,mark?'#fff1cc':'white',mark?red:light);T(x,22,'アイウエ'[i],mark?red:ink,16);
+     line('M'+(x-21)+' 47v-15h32v59h-32V65',ink);
+     dot(x-21,56,10,ink);dot(x-21,56,8,mark?'#ffd458':'white');line('M'+(x-26)+' 51l10 10m0 -10l-10 10');
+     const cell=(cx,cy)=>{box(cx-w/2,cy-10,w,21,m>=1200?'#d5ece8':'#ccd3e1',ink);line('M'+(cx-2)+' '+(cy-12)+'h4',ink,3);T(cx,cy+3,'+',ink,10)};
+     if(!p){cell(x+11,47);cell(x+11,74)}
+     else {line('M'+(x+11)+' 38h-11v44h22V38h-11');dot(x+11,38,2,ink);dot(x+11,82,2,ink);line('M'+(x+11)+' 40v40',mark?'#fff1cc':'white',4);cell(x,60);cell(x+22,60)}
+     T(x,110,cap?m+'×２':m===1500?'単３':'単４',ink,13)
+   });
+   if(cap)T(150,140,'１本の容量（mAh）× 本数');
+   else if(s>=2&&time)T(150,141,'イ  3000 mAh　　エ  1600 mAh',red);
+   else if(s>=1&&!time)T(150,141,'一列の２本は電圧が加わるよ',red);
+   else T(150,141,'１本　単３ 1500 ／ 単４ 800 mAh',ink,14);
+ }else if(k==='window'||k==='gas'||k==='heater'){
+   const cup=k==='glass',warm=k==='heater'||k==='gas';h=127;
+   [0,1].forEach(i=>{
+     let x=8+145*i;
+     box(x,6,139,113,'white');T(x+69,26,cup?(i?'湿度 30％':'湿度 70％'):warm?(i?'電気で加熱':k==='gas'?'ガスを燃やす':'灯油を燃やす'):(i?'湿度 低い':'湿度 高い'));
+     if(cup){line('M'+(x+47)+' 46l5 53h35l5 -53',ink,3);box(x+54,63,31,32,blue);T(x+69,85,'氷')}
+     else {box(x+107,34,16,71,blue);T(x+115,75,'窓');if(warm){box(x+12,69,51,32,'#ffe1cb');T(x+37,90,i?'電気':k==='gas'?'ガス':'灯油')}}
+     if(s){for(let j=0;j<(i?(warm?0:3):8);j++)dot(x+(warm?16:22)+j%4*20,(warm?41:56)+Math.floor(j/4)*17,3,'#418bc1');
+       if(s>1&&!i)for(let j=0;j<3;j++)dot(x+(cup?43:101),62+j*14,4,'#1163ab');}
+   });
+ }else if(k==='fuel')table([['2021年度','割合'],['天然ガス','34％'],['石炭','31％'],['石油','７％'],['再生可能','20％'],['原子力','７％']], [164,122],s?[1,2,3]:[]);
+ else if(k==='share')table([['年度','2021','2030予想'],['合計（億kWh）','10327','9340'],['再生可能','20％','36〜38％'],['風力','0.9％','約５％'],['太陽光','8.3％','14〜16％'],['原子力','７％','20〜22％']],[116,80,90],s>1?[2,3]:s?[1,2]:[]);
+ else if(k==='units')table([['','前','後'],['発電量の合計','100','80'],['風力の割合','10％','12％'],...(done?[['風力の量','10','9.6']]:[])]);
+ else if(k==='handle'){
+   h=88;['導線','ガラス','豆電球'].forEach((v,i)=>{let x=55+i*95;line('M'+(x-40)+' 32h80');if(i===1)box(x-20,17,40,30,blue,ink);if(i===2){dot(x,31,17,ink);dot(x,31,15,'white');line('M235 20l20 22m0 -22l-20 22')}T(x,73,v,s&&i===1?red:ink)})
+ }else if(k==='burn'){h=88;T(150,27,'灯油 ＋ 酸素');T(150,52,'↓　燃焼');T(150,77,done?'熱 ＋ 水 ＋ 二酸化炭素':s?'炭素と水素が酸素と結びつく':'熱 ＋ ？ ＋ ？',s?sea:ink)}
+ else if(k==='ice'){
+   h=132;box(24,11,100,109,'white',ink);box(26,43,96,75,blue);box(54,36,42,77,'#fff',ink);line('M18 43h118',sea,2,'4 3');line('M18 50h18',ink);T(210,31,'氷全体 11 cm³');T(210,63,'後　110 cm³',sea);T(210,87,'前　100 cm³');if(s)T(210,113,'水中 10 cm³',red);if(done)T(74,28,'上 1 cm³',red)
+ }else if(k==='cloud'){
+   h=100;box(12,51,133,40,blue);T(79,77,'冷たい空気');box(150,51,138,40,'#ffe3cf');T(219,77,'湿った南風');
+   if(s){line('M241 45Q152 8 62 28l12 -10m-12 10l14 5',red);if(done)for(let x=39;x<97;x+=16)dot(x,22,11,'#98bed9')}
+ }else if(k==='photo'){
+   h=108;T(55,24,'花の正面');dot(55,62,24,'#f7ba34');dot(55,62,14,'#82532d');line('M69 62h74l-8 -6m8 6l-8 6',sea);box(157,42,48,38,'#4e627e');box(147,50,12,22,ink);T(181,99,'カメラ');if(s>0)line('M210 62h67',sea,2,'4 4');if(done)sun(266,62);
+ }else if(k==='bend'){
+   table([['','左','右'],['ア','−１','−１'],['イ','２','−１'],['ウ','０','２'],['エ','２','０'],['オ','１','３']],[60,68,68],done?[3,5]:[]);
+   T(249,28,'左へ',ink);line('M236 130Q236 70 211 70');line('M262 130Q262 46 211 46',s?red:ink,s?4:2);T(224,151,'左');T(272,151,'右',s?red:ink)
+ }else if(k==='dark'||k==='leaf'){
+   h=126;if(k==='dark'){box(6,6,288,114,'#203045');T(72,31,'はじめ','white');T(223,31,'１日後','white');line('M24 89h76M170 89h35q32 0 32 -36','#88cf83',5);dot(101,89,8,'#88cf83');dot(237,54,8,'#88cf83');T(143,79,'→','white',21);if(done)T(144,108,'重力 ↓','#ffe1ad')}
+   else {sun(150,28);plant(130,111);plant(172,111,-1);line('M94 111h109',sea);if(s)line('M150 49v30l-6 -8m6 8l6 -8',red)}
+ }else if(k==='mid'){
+   h=101;line('M35 59h230',ink,3);dot(35,59);dot(265,59);dot(150,59,5,red);T(36,87,'4:40');T(264,87,'19:48');T(150,39,done?'12:14':'？',red,18);if(s)T(150,16,s===1?'昼 15時間８分':'左から７時間34分',sea)
+ }else if(k==='latitude'||k==='equinox'){
+   h=129;line('M20 91h260',sea,2,'5 3');T(247,84,'赤道',sea);[1,2,3].forEach((i)=>{let y=[0,19,43,117][i];dot(40,y,4,done&&i===1?red:ink);T(149,y+5,['','チリワック　北緯49度','東京　北緯36度','ケアンズ　南緯17度'][i])})
+ }else if(k==='path'){
+   h=184;line('M27 126A123 112 0 0 1 273 126A123 30 0 0 1 27 126A123 30 0 0 1 273 126H27');line('M127 155L172 97',light);T(13,132,'南');T(287,132,'北');T(126,175,'東');T(168,89,'西');T(222,22,'点線＝東京',ink,12);
+   line('M170 156Q78 18 105 22Q134 20 210 100','#61748a',2,'4 3');
+   if(s){dot(206,153,5,sea);dot(244,107,5,sea)}
+   if(s>=2)dot(73,39,5,red);
+   if(done)line('M206 153Q66 99 73 39Q109 28 244 107',red,3)
+ }else if(k==='moon'){h=98;box(12,5,276,88,ink);['チリワック','東京','ケアンズ'].forEach((v,i)=>{let x=64+i*87;T(x,28,v,'white',13);if(!i||done)dot(x,59,21,'#ffeda9');else T(x,68,'？','white',23)})}
+ else return '';
+ return '<svg class="ri24art" viewBox="0 0 300 '+h+'" role="img" aria-label="'+esc(c.board.label)+'" xmlns="http://www.w3.org/2000/svg">'+html+'</svg>'
+}
+
+
+const r25id=id=>/^rs25-r[1-6]-\d\d$/.test(id);
+function r25ready(){
+ const db=rs19.read(),day=asaDay(new Date());
+ return [1,2,3].every(i=>Object.keys(db).some(k=>k<day&&typeof db[k]?.['rs25-r1-0'+i]?.ok==='boolean'));
+}
+function r25report(day,db){
+ const txt=[];
+ for(const n of [1,6]){
+  const first=[1,2,3].map(i=>{const id='rs25-r'+n+'-0'+i,v=db[day]?.[id];
+    if(typeof v?.ok!=='boolean')return '';
+    const prev=Object.keys(db).some(k=>k<day&&typeof db[k]?.[id]?.ok==='boolean');
+    return ['明るさ',n===6?'早く消える':'長持ち','結露'][i-1]+' '+(prev?'再挑戦':'初回')+(v.guided?'補助あり':'自力')+(v.ok?'○':'×')+(v.delta?'（'+v.delta+'）':'')
+  }).filter(Boolean);
+  if(first.length)txt.push((n===6?'別の条件':'電池と窓')+'　'+first.join('、'));
+ }
+ return txt.length?' ／ '+txt.join(' ／ '):'';
+}
+function r25menu(ds){
+ const list=ds.filter(d=>/^rs25-r[1-6]$/.test(d.id));if(!list.length)return '';
+ const test=list.some(d=>d.id==='rs25-r6');
+ return '<section id="ri25"><div class="rshead"><b>理科　田調 25②</b><small>１組ずつ</small></div><div class="rsgrid">'+list.map(d=>'<button class="rsOpen" data-deck="'+esc(d.id)+'" type="button"><b>'+esc(d.title)+'</b><small>自力○ '+d.cards.filter(c=>rec[c.id]?.r==='ok').length+' / '+d.cards.length+'枚　›</small></button>').join('')+'</div><p>'+(test?'別の日は、手がかりを外してやってみよう。':'まず３問に答えたら、次の日から別の３問も出てくるよ。')+(cardYen>0?' コインは５枚の組から。':'')+'</p></section>'
+}
+function r25prepare(c){
+ const active25=r25id(c.id);
+ $('play').classList.toggle('r25play',active25);
+ if(active25)$('play').scrollTop=0;
+ const list=active25&&c.board?.check,root=$('choices');
+ root.classList.toggle('r25pick',!!list);
+ if(!list)return;
+ const free=c.id.startsWith('rs25-r6-'),v=list.map(()=>free?0:null);
+ const flags=c.board.pair||['○','×'];
+ root.innerHTML='<div class="guide25">'+(free?'当てはまるものを全部タップ':c.board.pair?'それぞれ１つ選ぼう':'１つずつ、当てはまれば○、ちがえば×')+'</div>'+
+ list.map(([name],i)=>free?'<button type="button" class="free25" data-row="'+i+'" aria-pressed="false">'+esc(name)+'</button>':
+ '<div class="row25"><strong>'+esc(name)+'</strong>'+flags.map((f,j)=>'<button type="button" aria-label="'+esc(name+' '+f)+'" aria-pressed="false" data-row="'+i+'" data-yes="'+(1-j)+'">'+esc(f)+'</button>').join('')+'</div>').join('')+
+ '<button type="button" class="go25" disabled>答え合わせ</button>';
+ const go=root.querySelector('.go25');
+ const sync=()=>{
+  for(const el of root.querySelectorAll('[data-row]'))el.setAttribute('aria-pressed',String(v[+el.dataset.row]===(free?1:+el.dataset.yes)));
+  go.disabled=free?!v.some(Boolean):v.includes(null);
+ };
+ for(const el of root.querySelectorAll('[data-row]'))el.onclick=()=>{if(sess.answered)return;const i=+el.dataset.row;v[i]=free?1-v[i]:+el.dataset.yes;sync()};
+ go.onclick=()=>{
+  if(sess.answered||go.disabled||curCard()!==c||rs19.active())return;
+  const miss=list.flatMap(([n,a],i)=>a!==v[i]?[c.board.pair?n+'を確認':n+(a?'も選ぶ':'は外す')]:[]);
+  const detail=miss.join('、');
+  const feedback=miss.length?list.length-miss.length+'／'+list.length+'か所が合っていたよ。'+detail+'。':'全部確かめられたね。';
+  $('bWhy').textContent=feedback+'　'+c.why;
+  c.r25delta=detail;
+  for(const el of root.querySelectorAll('button'))el.disabled=true;
+  choose(miss.length?(c.ai+1)%c.choices.length:c.ai,false,true);
+ }
+}
+
   function scienceDrawing(c,stage=0){
+    if(c?.board?.scene25)return diagram25(c,stage);
     const k=c?.board?.scene24;
     if(!k||k==='none')return '';
     const ink='#253958',a='#007369',b='#a43e2b',g='#bacbd7',violet='#553e94';
@@ -12221,7 +12378,7 @@ const math25=(()=>{
     return '<svg class="ri24art" viewBox="0 0 290 '+h+'" role="img" aria-label="'+esc(desc)+'" xmlns="http://www.w3.org/2000/svg">'+svg+'</svg>';
   }
 
-const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
+const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   function ri24Ready(){
     const db=rs19.read(),now=asaDay(new Date());
     return [1,2,3].every(i=>Object.keys(db).some(d=>d<now&&typeof db[d]?.['rs24-r1-0'+i]?.ok==='boolean'));
@@ -12256,7 +12413,7 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
 
   const rs19=(()=>{
     const key='tangocho-rs-1219-v1';
-    const valid=id=>/^(?:rs21-s[1-4]|rs24-s[1-5]|rs24-r[1-6]|rs19-[rs][1-9]|jp19-[1-8a-d])-\d\d$/.test(id);
+    const valid=id=>/^(?:rs21-s[1-4]|rs24-s[1-5]|rs24-r[1-6]|rs25-r[1-6]|rs19-[rs][1-9]|jp19-[1-8a-d])-\d\d$/.test(id);
     const deck=d=>/^rs19-[rs][1-9]$/.test(d.id);
     const subject=id=>id.startsWith('jp19-')?'国語':id[5]==='r'?'理科':'社会';
     const stamp=()=>asaDay(new Date());
@@ -12267,12 +12424,12 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
       if(!valid(c.id))return;
       const d=stamp(),s=read(),m=s[d]||(s[d]={}),r=m[c.id]||(m[c.id]={});
       if(field==='help'){r.h=true}
-      else if(typeof r.ok!=='boolean'){r.ok=!!value;r.guided=!!r.h;}
+      else if(typeof r.ok!=='boolean'){r.ok=!!value;r.guided=!!r.h;if(r25id(c.id)&&c.r25delta)r.delta=c.r25delta;}
       put(s)
     }
     const held=c=>valid(c.id)&&!!read()[stamp()]?.[c.id]?.h;
-    const say24=id=>/^rs24-r(?:[16]-0[123]|5-02)$/.test(id)||["rs24-s1-02", "rs24-s1-04", "rs24-s1-05", "rs24-s2-01", "rs24-s4-03"].includes(id);
-    const titleMap=()=>new Map((D?.decks||[]).filter(d=>deck(d)||d.id.startsWith('rs21-s')||d.id.startsWith('rs24-s')||d.id.startsWith('rs24-r')||/^jp19-[1-8a-d]$/.test(d.id)).map(d=>[d.id,d.title]));
+    const say24=id=>/^rs25-r(?:1-03|3-02|4-05|5-02|6-03)$/.test(id)||/^rs24-r(?:[16]-0[123]|5-02)$/.test(id)||["rs24-s1-02", "rs24-s1-04", "rs24-s1-05", "rs24-s2-01", "rs24-s4-03"].includes(id);
+    const titleMap=()=>new Map((D?.decks||[]).filter(d=>deck(d)||d.id.startsWith('rs21-s')||d.id.startsWith('rs24-s')||d.id.startsWith('rs24-r')||d.id.startsWith('rs25-r')||/^jp19-[1-8a-d]$/.test(d.id)).map(d=>[d.id,d.title]));
     function group(day,data,titles,jp=false){
       const a=Object.entries(data[day]||{}).filter(([id,r])=>valid(id)&&r&&typeof r.ok==='boolean');
       const out=[];
@@ -12283,7 +12440,7 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
         const text=[first.length?'手がかりなしで正解 '+first.filter(([,r])=>r.ok).length+'/'+first.length+'枚':'',guided.length?'手がかりありで正解 '+guided.filter(([,r])=>r.ok).length+'/'+guided.length+'枚':''].filter(Boolean).join('、');
         out.push(sub+'　'+text+'（'+topics.join('・')+'）'+(entries.some(([id])=>say24(id))?' ※判定は選択のみ。口頭の説明は採点していません。':entries.some(([id])=>['rs21-s2-06','rs21-s4-05'].includes(id))?' ※一文の問題は選択を採点。話した内容は採点しません。':entries.some(([id])=>id.startsWith('rs19-s8-'))?' ※「理由を一文で」は選択の正誤。話した内容の採点はありません。':''))
       }
-      return out.join(' ／ ')+(jp?'':ri24Report(day,data))
+      return out.join(' ／ ')+(jp?'':ri24Report(day,data)+r25report(day,data))
     }
     const status=d=>group(d,read(),titleMap());
     const statusJP=d=>group(d,read(),titleMap(),true);
@@ -12604,7 +12761,7 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
     offer.append(show, '数字の選択肢をはじめから出す');
     shelf.append(offer);
     const jumps=[['算数',shelf],['国語',$('jp19s')||findGroup('国語')?.previousElementSibling],
-       ['理科',$('ri24')||findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss24')||findGroup('社会')?.previousElementSibling]];
+       ['理科',$('ri25')||$('ri24')||findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('ss24')||findGroup('社会')?.previousElementSibling]];
     for(const [name,target] of jumps){
       if(!target)continue;
       const go=document.createElement('button');go.type='button';go.textContent=name;
@@ -12618,7 +12775,7 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
   }
   const renderCards = () => {
     const decks = visDecks();
-    let h = ri24Menu(decks) + social24Menu(decks) + social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
+    let h = r25menu(decks) + ri24Menu(decks) + social24Menu(decks) + social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
     if (ready() && cardYen > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>' + (cardToday() ? '<i class="ym">（きょう' + ym(cardToday()) + '）</i>' : '') + '</p>';
     const w = weakMix().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
@@ -12665,7 +12822,7 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
     if (!list.length) return;
     const size = list.length <= 12 ? list.length : 10;
     const picked = shuffle(list.slice()).sort((a, b) => sqLater(a) - sqLater(b) || score(a) - score(b)).slice(0, size);   // きょうの算数（sq）：その日に解いた段のカードはうしろへ
-    startSession({ kind: 'deck', cards: (id==='rs24-s1'||/^rs24-r[1-6]$/.test(id))?list.slice():shuffle(picked) });
+    startSession({ kind: 'deck', cards: (id==='rs24-s1'||/^rs2[45]-r[1-6]$/.test(id))?list.slice():shuffle(picked) });
   };
   const startWeak = () => {
     lastDeck = '*weak';
@@ -12894,6 +13051,7 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
     ri24Prepare(c);
     rs19.prepare(c);
     jp19.prepare(c);
+    r25prepare(c);
     void card.offsetWidth;
     card.classList.remove('snap');
     sess.seen = false; sess.answered = false;
@@ -13081,7 +13239,7 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
   const sqAvail = () => !!nstH();
   const sqStepCard = c => nstHas(c) && sqAvail();
   // 教科のまざるセット（きょうのカード・苦手だけ）に入れないカード
-  const sqMixOut = c => sqStepCard(c) || /^rs24-r[16]-/.test(c.id);
+  const sqMixOut = c => sqStepCard(c) || /^rs24-r[16]-/.test(c.id) || r25id(c.id);
   const weakMix = () => weakAll().filter(c => !sqMixOut(c));
   const sqDay = () => logSt.d[dayKey(Date.now())] || {};
   const sqDoneToday = () => { const a = sqDay().sqc; return new Set(Array.isArray(a) ? a : []); };
@@ -13404,7 +13562,9 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
   };
   const hktAfter = c => { try { if (window.HktCard && typeof window.HktCard.after === 'function') window.HktCard.after(c, hktHost); } catch (e) {} };
   const hktHeld = c => { try { return !!(c && window.HktCard && typeof window.HktCard.held === 'function' && window.HktCard.held(c.id)); } catch (e) { return false; } };
-  const choose = (k,viaJP=false) => {
+  const choose = (k,viaJP=false,via25=false) => {
+    if(sess&&r25id(curCard()?.id)&&curCard()?.board?.check&&!via25)return;
+    if(sess&&r25id(curCard()?.id))$('play').scrollTop=0;
     if (!sess || sess.answered || rs19.active() || (jp19.custom()&&!viaJP)) return;
     if (jp19.inJP(curCard()) && (!Number.isInteger(k)||k<0||k>=curCard().choices.length)) return;
     const c = curCard();
@@ -13413,14 +13573,14 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
     const ok = k === c.ai;
     rs19.mark(c,ok);
     jp19.mark(c,ok,k);
-    for (const b of $('choices').children) { const j = +b.dataset.k; if (j === c.ai) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); }
+    if(!via25)for (const b of $('choices').children) { const j = +b.dataset.k; if (j === c.ai) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); }
     record(ok);
     if (jp19.inJP(c)) {
       if (!ok) say('根拠を見てみよう','think',true);
       snd('flip');setFlip(true);
       return;
     }
-    if (!ok) say('こたえは「' + c.back + '」', 'think', true);
+    if (!ok) say(via25?'どこまで合っていたかな？':'こたえは「' + c.back + '」', 'think', true);
     setTimeout(() => { if (sess && sess.answered && curCard() === c) { snd('flip'); setFlip(true); } }, ok ? 450 : 700);
     docks('dockChoice');
     setTimeout(() => { if (sess && sess.answered && curCard() === c) docks('dockNext'); }, 300);
@@ -15632,7 +15792,9 @@ const ri24Id=id=>/^rs24-r[1-6]-\d\d$/.test(id);
     try { return Number(window.TanteiRead.paperReport(day,day).byDay[day]) || 0; } catch (_) { return 0; }
   };
   const asaScience = () => {
-    const ds = visDecks().filter(d=>d.group==='理科' && deckCards(d).length && d.id!=='rs24-r6');
+    const ds = visDecks().filter(d=>d.group==='理科' && deckCards(d).length && d.id!=='rs24-r6' && d.id!=='rs25-r6');
+    const first25=ds.find(d=>d.id==='rs25-r1');
+    if(first25&&first25.cards.some(c=>!Object.values(rs19.read()).some(day=>typeof day?.[c.id]?.ok==='boolean')))return first25;
     const intro=ds.find(d=>d.id==='rs24-r1');
     if(intro&&intro.cards.some(c=>!Object.values(rs19.read()).some(day=>typeof day?.[c.id]?.ok==='boolean')))return intro;
     const rated = ds.map(d=>{
@@ -19033,6 +19195,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 114, d: '12/22', t: '算数でねこのシールを集めよう', s: ()=>'計算は１問で休んでいいよ。続きは今日のうちに。「さいごまで」には店長ねこもいるよ。'+(calcYen&&calcBonus?'計算５問で１日１回、基本'+yen(calcYen)+'＋ボーナス'+yen(calcBonus)+'ﾊﾑｺｲﾝ！':'') },
     { id: 115, d: '12/23', t: '理科の３問と、丸つけの△', s: '「カード」→「理科」→「図から３問」。次の日は新しい図に挑戦！　過去問の丸つけは△で部分点を選べるよ。△がないときは、上の「すべての問題に△を表示する」を使おう。' },
     { id: 116, d: '12/23', t: '算数　図で１問', s: '「カード」→「算数」の上にある「田調 25②」から。途中で休んでも続きからできるよ。別の日には、数字を変えた問題も！' },
+    { id: 117, d: '12/24', t: '理科　電池と窓', s: '「カード」→「理科」→「田調 25②」の「まず３問」から。○と×を１つずつ決めよう。別の日にちがう条件でもためせるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -24853,7 +25016,7 @@ const studyMemo21=s=>{
     if(!v||used.has(c.id))continue;
     used.add(c.id);
     const subj=weekSubject(deck,c);
-    const exact=/^(?:jp19-[1-8a-d]|rs19-[rs][1-9]|rs21-s[1-4]|rs24-s[1-5]|rs24-r[1-6])$/.test(deck.id);
+    const exact=/^(?:jp19-[1-8a-d]|rs19-[rs][1-9]|rs21-s[1-4]|rs24-s[1-5]|rs24-r[1-6]|rs25-r[1-6])$/.test(deck.id);
     const topic=exact ? deck.title : (weekTopics.find(x=>String(deck.title).includes(x))||weekTopics.find(x=>String(deck.group).includes(x))||'カード');
     const oldStage=v.last?.k==='v'&&s.rec[c.id]?.r==='miss' ? ({y:'読み取り',z:'図',s:'立式',k:'計算'})[s.rec[c.id].m] : '';
     rows.push({...v,subj,topic,oldStage});
