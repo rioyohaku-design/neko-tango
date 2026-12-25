@@ -6874,6 +6874,43 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 #play.r25play #bText{font-size:18px}
 
 </style>
+<style>
+.wkEntry{box-sizing:border-box;display:flex;width:100%;min-height:58px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 8px;background:#e2f5f1;border:1px solid #9acdc4;border-radius:16px;padding:13px 15px;text-align:left;color:#105755;font-size:16px;font-weight:700;line-height:1.5;margin:8px 0 12px;cursor:pointer}
+.wkEntry span{font-size:17px;font-weight:800}.wkEntry small{font-size:14px;color:#225b63}
+#wk14,#wk14 *{box-sizing:border-box}
+#wk14{width:min(680px,100vw);height:min(960px,100dvh);max-height:100%;max-width:100%;border:0;border-radius:18px;margin:auto;padding:0;color:#153450;background:#f4f8fa;font-size:17px;line-height:1.62;overflow:auto;overscroll-behavior:contain}
+#wk14::backdrop{background:#0c2639b5}
+#wk14 .wkBar{position:sticky;top:0;z-index:3;display:flex;gap:6px;align-items:center;padding:max(7px,env(safe-area-inset-top)) 10px 7px;justify-content:space-between;background:#153450;color:white;font-size:16px}
+#wk14 section{margin:0;padding:14px clamp(12px,4vw,23px) max(34px,env(safe-area-inset-bottom))}
+#wk14 button{font:inherit;font-weight:700;line-height:1.45;text-align:center;background:white;color:#174361;border:1px solid #b3cbd7;border-radius:14px;display:block;width:100%;min-height:48px;padding:10px 12px;margin:8px 0;cursor:pointer;white-space:normal;overflow-wrap:anywhere;box-shadow:none;}
+#wk14 .minor{font-size:14px;min-height:44px;width:auto;flex:none;color:white;border:1px solid #7791a7;background:#214561;margin:0;padding:6px 9px}
+#wk14 .primary{background:#007467;color:#fff;border:1px solid #007467}
+#wk14 .lite{background:#def4ee;color:#07594f;border-color:#bbdfd9}
+#wk14 .outline{font-size:16px;background:transparent}
+#wk14 .wkIntro{background:white;padding:14px;border-radius:18px}
+#wk14 h2{font-size:22px;line-height:1.4;margin:6px 0 16px}
+#wk14 h3{font-size:19px;line-height:1.55;margin:16px 0 8px}
+#wk14 .wkRow{display:flex;gap:6px;text-align:left;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:16px}
+#wk14 small{font-size:14px;color:#006959}
+#wk14 .wkAsk{font-weight:750;background:#fff2d5;border-radius:14px;padding:12px;margin:10px 0;color:#6e3908}
+#wk14 details{margin:0;padding:6px;color:#174361}
+#wk14 summary{font-weight:bold;cursor:pointer}
+#wk14 .wkPast{overflow:auto;max-height:115px;line-height:1.65;font-size:15px;background:#dcf1eb;border-radius:12px;padding:8px 10px;color:#00594e}
+#wk14 img,#wk14 video{display:block;margin:9px auto;width:100%;border-radius:10px}
+#wk14 video{background:#0d263a;aspect-ratio:16/9}
+#wk14 p{margin:12px 0;white-space:pre-line}
+#wk14 .wkPair{display:flex;gap:10px}
+#wk14 #wkHint:not(:empty){background:#fcebd7;color:#7b370d;padding:12px;border-radius:12px}
+#wk14 input,#wk14 select{width:4em;min-height:48px;max-width:24%;border:2px solid #6f929e;background:white;color:#153450;border-radius:10px;text-align:center;font:700 21px system-ui;padding:6px}
+#wk14 input:only-of-type{max-width:55%;width:8em}
+#wk14 button:disabled{opacity:.52;text-decoration:line-through}
+#wk14 button:active{transform:translateY(2px)}
+#wk14 a{color:#075d8c;text-decoration:underline}
+@media(max-width:680px){#wk14{border-radius:0}}
+@media(orientation:landscape) and (max-height:520px){#wk14{width:100%}#wk14 video{max-height:calc(100dvh - 92px);width:100%}#wk14 section{padding-top:3px}}
+
+
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -11353,6 +11390,172 @@ const social25=(()=>{
 })();
 
 // 数と図の一問。教材はロック中には読み出さない。
+const Week14=(()=>{
+ const key='tangocho-week14-v1';
+ let dlg,db,s,q,mode,token=0,blob,warning='',idx=0;
+ const date=()=>asaDay(new Date());
+ const state=()=>{try{const a=JSON.parse(localStorage.getItem(key));if(a?.work&&Array.isArray(a.log))return a}catch{}return {work:{},log:[]}};
+ function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{warning='この端末では途中の記録を残せないよ。'}}
+ function log(kind,id=q.i,step=null){
+    s.log.push({day:date(),id,kind,step});s.log=s.log.slice(-300);save();
+ }
+ const done=(id,k)=>s.log.some(a=>a.id===id&&a.kind===k);
+ const assisted=id=>s.log.some(a=>a.day===date()&&a.id===id&&['動画を再生','図で練習','練習を完了','やり直し','ヒント'].includes(a.kind));
+ function status(id){
+    if(done(id,'別日に自力で正解'))return '別の日にできた';
+    if(done(id,'自力で正解'))return '自力でできた';
+    if(s.work[id])return '練習の続き';
+    if(done(id,'練習を完了')||done(id,'練習後に正解'))return '練習できた';
+    if(done(id,'動画を再生'))return '再生したよ';
+    return '';
+ }
+ const b=(a,t,c='')=>'<button type="button" data-wk="'+a+'" class="'+c+'">'+t+'</button>';
+ const tile=()=>'<button type="button" class="wkEntry" data-week14><span>▶　算数　週テスト 第14回</span><small>動画を見る・１問ずつ解く　〉</small></button>';
+ function stop(){
+   token++;const v=dlg?.querySelector('video');
+   if(v){v.pause();v.removeAttribute('src');v.load()}
+   if(blob)URL.revokeObjectURL(blob);blob=null;
+ }
+ function close(){if(!dlg)return;stop();dlg.close();dlg.remove();dlg=null;s=null;db=null;q=null}
+ const top=(t,a)=>'<div class="wkBar">'+(a?b(a,'‹ 戻る','minor'):'')+'<strong>'+t+'</strong>'+b('x','とじる','minor')+'</div>';
+ function show(t,a,content){stop();dlg.innerHTML=top(t,a)+'<section>'+(warning?'<p role="alert">'+warning+'</p>':'')+content+'</section>';dlg.scrollTop=0}
+ async function fetch14(f){const r=await fetch(f);if(!r.ok)throw Error();return openBox(await r.arrayBuffer())}
+ async function open(){
+    if(!aesKey||!D||dlg)return;
+    dlg=document.createElement('dialog');dlg.id='wk14';dlg.setAttribute('aria-label','算数　週テスト第14回');document.body.append(dlg);
+    dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
+    dlg.addEventListener('click',click);dlg.addEventListener('submit',e=>{e.preventDefault();check()});
+    dlg.showModal();show('週テスト 第14回','','問題を準備中…');
+    const now=token;
+    try{const buf=await fetch14('w/d2faed195446500cede7.bin');if(now!==token)return;db=JSON.parse(new TextDecoder().decode(buf));s=state();menu()}
+    catch{if(now===token)show('週テスト 第14回','','通信を確かめて、もう一度開いてね。')}
+ }
+ function menu(){
+    mode='menu';q=null;
+    const next=Object.keys(s.work).sort((a,b)=>s.work[b].time-s.work[a].time)[0];
+    const first=next||[6,7,3,1,9,4,2,5,8,10].find(i=>!s.log.some(x=>x.id===i&&/正解|完了/.test(x.kind)))||6;
+    const fresh=db.slice(1).find(v=>s.log.some(e=>e.id===v.i&&e.day<date()&&['練習を完了','動画を再生','練習後に正解','やり直し'].includes(e.kind))&&!assisted(v.i)&&!done(v.i,'別日に自力で正解'));
+    const count=db.slice(1).filter(v=>s.log.some(e=>e.id===v.i&&/正解|完了/.test(e.kind))).length;
+    let h='<div class="wkIntro"><small>算数 Ｂ　・　練習できた '+count+' / 10</small><h2>きょうはどれにする？</h2>'+
+    b('q'+first,(next?'つづきから　':'まずは　')+db[first].name,'primary')+
+    (Number(first)!==1?b('q1','１問だけなら　食塩水','lite'):'')+
+    (fresh?b('s'+fresh.i,'別の日にひとりで　'+fresh.name,'lite'):'')+'</div><h3>問題番号から選ぶ</h3>';
+    for(const z of db.slice(1))h+=b('q'+z.i,'<span>'+z.num+'　'+z.name+'</span><small>'+status(z.i)+' 〉</small>','wkRow');
+    show('週テスト 第14回','',h+'<p>動画は好きなところから。見た日と、ひとりで解けた日は分けて記録するよ。</p>')
+ }
+ function problem(fold=false){
+    const t='<p>'+esc(q.body)+'</p>'+(q.fig?'<img alt="問題の図" src="'+q.fig+'">':'');
+    return (fold?'<details><summary>元の問題を読む</summary>'+t+'</details>':t)+'<div class="wkAsk">'+esc(q.ask)+'</div>'
+ }
+ function entry(i){
+    q=db[i];mode='entry';
+    const title=q.num+'　'+q.name;
+    show(title,'menu','<div class="wkLead">'+b('v','▶　解説動画を見る　'+q.len,'primary')+
+       b('g',s.work[i]?'練習のつづき':q.short?'答案の続きから１歩':'最初の１歩から','lite')+
+       b('solo','ひとりで解く','outline')+'</div>'+problem()+
+       (q.short?b('full','はじめから図で解く','outline'):'')+
+       (status(i)?'<p>この端末の記録　'+status(i)+'</p>':'')+
+       (q.pair?b('q'+q.pair,'同じ大問　'+db[q.pair].num+'　'+db[q.pair].name,'outline'):''))
+ }
+ async function movie(){
+    mode='v';
+    const row=q;const start=q.start;
+    show(q.num+'　'+q.name,'back','<video controls playsinline preload="metadata"></video><p id="wkMsg" aria-live="polite">動画を準備中…</p>'+
+     (q.pair?'<div class="wkPair">'+b('j'+Math.min(q.i,q.pair),'（１）から','lite')+b('j'+Math.max(q.i,q.pair),'（２）から','lite')+'</div>':'')+
+     b('g',s.work[q.i]?'練習のつづき':'いっしょに解こう','primary')+b('solo','ひとりで解く','outline')+problem(true));
+    const now=token,v=dlg.querySelector('video'),msg=dlg.querySelector('#wkMsg');
+    const fallback=()=>{if(now===token)msg.innerHTML='再生できないときは '+b('v','もう一度読み込む','outline')+(row.link?'<a href="'+row.link+'" target="_blank" rel="noopener noreferrer">親子用 Drive で見る</a>':'')};
+    try{
+       const buf=await fetch14(row.file);if(now!==token)return;
+       blob=URL.createObjectURL(new Blob([buf],{type:'video/mp4'}));
+       v.onerror=fallback;
+       let ready=false;
+       v.onloadedmetadata=()=>{if(start>0)v.currentTime=start;ready=true;msg.textContent='▶ を押してね。横向きでも見られるよ。'};
+       v.ontimeupdate=()=>{if(now!==token||!ready||v.paused||v.seeking||v.currentTime<.2)return;
+         let id=row.i;
+         if(row.pair){const hi=Math.max(id,row.pair);id=v.currentTime>=db[hi].start?hi:hi-1}
+         if(!s.log.some(z=>z.id===id&&z.kind==='動画を再生'&&z.day===date()))log('動画を再生',id)
+         if(id!==q.i){q=db[id];dlg.querySelector('.wkBar strong').textContent=q.num+'　'+q.name;dlg.querySelector('.wkAsk').textContent=q.ask}
+       };
+       v.onended=()=>{msg.textContent='おつかれさま。ここで終わってもいいよ。'};
+       v.src=blob;v.load()
+    }catch{fallback()}
+ }
+ const fig=j=>j&&q.images[j]?'<img class="wkFig" alt="考え方の図。下の文と見比べよう" src="'+q.images[j]+'">':'';
+ function start(full=false){
+    mode='g';let w=s.work[q.i];
+    if(full||!w){w={at:full?0:q.short,got:[],time:Date.now()};s.work[q.i]=w}
+    log('図で練習',q.i,w.at);practice()
+ }
+ function fields(ans){
+    const a=ans.split(',');
+    return '<form autocomplete="off">'+(a.length===2?'午後 ':'')+a.map((val,i)=>{
+      const unit=a.length>1||mode==='solo'||idx===q.steps.length-1?q.units.split(',')[i]:'';
+      return (val==='水'?'<select aria-label="曜日" required><option value="">選ぶ</option>'+[...'月火水木金土日'].map(x=>'<option>'+x+'</option>').join('')+'</select>':'<input aria-label="'+(unit||'答え')+'" inputmode="numeric" pattern="[0-9０-９]+" required maxlength="5">')+unit
+    }).join(' ')+'<button class="primary" type="submit">たしかめる</button></form>'
+ }
+ function practice(){
+    const w=s.work[q.i];idx=w.at;const [j,ask,a]=q.steps[idx];
+    let html=problem(true);
+    if(w.got.length)html+='<div class="wkPast">'+w.got.map(i=>'<div>✓ '+esc(q.steps[i][3])+'</div>').join('')+'</div>';
+    if(q.i===7&&w.branch&&idx===1)html+='<p>'+esc(w.branch)+'</p>';
+    html+=fig(j)+'<h3>'+esc(ask)+'</h3>';
+    if(Array.isArray(a)){
+       const o=a.map((t,i)=>[t,i]);for(let k=o.length-1;k>0;k--){let z=Math.floor(Math.random()*(k+1));[o[k],o[z]]=[o[z],o[k]]}
+       html+=o.map(([t,i])=>b('a'+i,esc(t),'wkPick')).join('')
+    }else html+=fields(a);
+    html+='<p id="wkHint" role="status"></p><div class="wkPair">'+b('v','▶ 動画','outline')+(q.steps[idx][4]?b('hint','ヒント','outline'):'')+'</div>';
+    if(q.short&&w.at>=q.short&&!w.got.includes(0))html+=b('full','数の出し方から','outline');
+    show(q.num+'　練習 '+(idx+1)+' / '+q.steps.length,'back',html);
+    const last=dlg.querySelector('.wkPast');if(last)last.scrollTop=last.scrollHeight
+ }
+ function solo(){
+    mode='solo';idx=q.steps.length-1;
+    show(q.num+'　ひとりで','back',problem()+fields(q.steps[idx][2])+'<p id="wkHint" role="status"></p>'+b('g','困ったら１歩ずつ','outline'))
+ }
+ function hint(){const z=dlg.querySelector('#wkHint');if(z){z.textContent=q.steps[idx][4];log('ヒント',q.i,idx);z.scrollIntoView({block:'nearest'})}}
+ function check(option){
+    const step=q.steps[idx],a=step[2];
+    let ok=false;const reflection=q.i===7&&idx===0&&mode==='g';
+    if(Array.isArray(a))ok=reflection||option===0;
+    else ok=Array.from(dlg.querySelectorAll('input,select')).map(x=>x.value.normalize('NFKC').replace(/^0+(?=\d)/,'')).join(',')===a;
+    if(!ok){
+       const z=dlg.querySelector('#wkHint');
+       if(mode==='solo'){log('やり直し',q.i);z.textContent='もう一度、聞かれたものと単位を見よう。';z.scrollIntoView({block:'nearest'})}
+       else{hint();if(option!==undefined)dlg.querySelector('[data-wk="a'+option+'"]').disabled=true}
+       return
+    }
+    let summary=step[3];
+    if(mode==='g'){
+       const w=s.work[q.i];
+       if(reflection)w.branch=option===0?'100人は25分間の人数。１分間で考えよう。':'10分で列をなくすには、前より入口が多くいるね。何が変わらないかな？';
+       w.got.push(idx);w.at++;w.time=Date.now();save();
+       if(w.at<q.steps.length){practice();return}
+       delete s.work[q.i];log('練習を完了');
+    }else{
+       let prior=s.log.some(e=>e.id===q.i&&e.day<date());
+       log(assisted(q.i)?'練習後に正解':prior?'別日に自力で正解':'自力で正解')
+    }
+    const last=s.log[s.log.length-1].kind;
+    show(q.num+'　できたね','back','<h2>'+esc(summary)+'</h2><p>'+last+'</p>'+fig(q.end)+
+        (q.i===6?b('q7','４人を使って（２）へ','primary'):'')+
+        (mode==='g'?b('solo','元の問題でためす','lite'):'')+b('menu','問題を選ぶ','outline')+b('x','今日はここまで','outline'))
+ }
+ function click(e){
+    const el=e.target.closest('[data-wk]');if(!el)return;
+    const a=el.dataset.wk,i=Number(a.slice(1));
+    if(a==='x')close();else if(a==='menu')menu();else if(a==='back')entry(q.i);
+    else if(a==='g'||a==='full')start(a==='full');else if(a==='solo')solo();else if(a==='v')movie();else if(a==='hint')hint();
+    else if(a[0]==='q')entry(i);else if(a[0]==='a')check(i);else if(a[0]==='s'){q=db[i];solo()}
+    else if(a[0]==='j'){q=db[i];movie()}
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('[data-week14]'))open()});
+ window.Week14Report=()=>state().log.filter(e=>e.kind!=='図で練習').slice(-35).map(a=>a.day+'　'+['','2(4)','2(5)','2(6)','2(7)','2(9)②','3(1)','3(2)','4(2)','5(1)','5(2)'][a.id]+'　'+a.kind+(a.step!=null?'　'+(a.step+1)+'段目':''));
+ return {tile,close}
+})();
+
+
+
 const math25=(()=>{
  let scheduled=false;
  const key='tangocho-math25-v1',exam='田園調布学園|2025|第2回|算数';
@@ -11737,7 +11940,7 @@ const math25=(()=>{
       lockMsg = '読みこめませんでした。電波のあるところで、もう一度押してください。';
     } finally { loading = false; renderMain(); }
   };
-  const forgetKey = () => { social25.close(); math25.close(); on25.close(); aesKey = null; D = null; try { localStorage.removeItem(KKEY); localStorage.removeItem(DKEY); } catch (e) {} closeSheet(); renderMain(); };
+  const forgetKey = () => { Week14.close(); social25.close(); math25.close(); on25.close(); aesKey = null; D = null; try { localStorage.removeItem(KKEY); localStorage.removeItem(DKEY); } catch (e) {} closeSheet(); renderMain(); };
   const bootData = async () => {
     const k = readLS(KKEY);
     if (!k.k || !canCrypto()) return;
@@ -13024,7 +13227,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     if(header?.classList.contains('sec'))header.remove();
     row.innerHTML='<strong>算数カード</strong><span>好きな単元から１問</span>';
     shelf.append(row,math);
-    row.insertAdjacentHTML('afterend',math25.tile()+on25.tile());
+    row.insertAdjacentHTML('afterend',Week14.tile()+math25.tile()+on25.tile());
     for(const btn of math.querySelectorAll('.deck')){
       const title=btn.querySelector('b'),part=btn.dataset.part;
       if(part){
@@ -19390,6 +19593,7 @@ const createDataURL = function(width, height, getPixel) {
     if(bundle&&alt30)h+=bundle.exam||bundle.minutes===10?'<div class="m30More"><details><summary>算数カード・図で１問</summary>'+alt30+'</details></div>':'<div class="m30More">'+alt30+'</div>';
     if(bundle&&m30Warning)h+='<p role="alert" class="amWarn">途中の記録を保存できないことがあるよ。おうちの人に伝えてね。</p>';
     h+=asaWaiting(list,s);
+    if(iso<='2027-01-10')h+=Week14.tile();
     if(!s.rest && iso==='2026-12-19' && list.some(t=>t.stepLab&&!t.done) && cur?.id!=='math')
       h+=asaBtn('stepToday','算数　カードの右はしを開く','amAlt');
     if(!winter&&!s.rest && !list.some(t=>t.id==='social5') && iso<='2026-12-25') h+=asaBtn('socialMenu','社会の５分　カードを選ぶ','amAlt');
@@ -19685,6 +19889,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 118, d: '12/24', t: '社会　まず３問', s: '「カード」→「社会」の「田調 25②」から。まず１問、何を手がかりにしたか言えるかな？　別の日にはちがう問いもあるよ。' },
     { id: 119, d: '12/24', t: 'きょうの最初の１問', s: '25日からは「きょう」のボタンで、その日の問題へ。元気がないときは「今日はここまで」でおしまい。次の日に増えないよ。' },
     { id: 120, d: '12/24', t: '算数　１問ずつ解こう', s: '「解き直し」から１問ずつ。時間、分数、定価の３問は別の日に数字を変えて挑戦できるよ。社会の予算の問題は、丸つけの目安を直したよ。' },
+    { id: 122, d: '12/25', t: '算数　週テスト第14回の動画', s: '「カード」→「算数」から。好きな問題の動画を見たり、答案の続きから１歩ずつ解いたりできるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -25734,6 +25939,8 @@ const fullReport=s=>{
   const seen19=window.NekoMathStep?.overview()||[];
   if(soc25Rows.length)add('社会　田調25②',...soc25Rows,'○△×は自己確認です。手がかり・初回・再挑戦・別問を分けています。');
   if(on25Rows.length)add('算数　'+window.Nakano25.label(),...on25Rows,'練習・自力の元問・別問を区別。分数の途中式は自己確認です。');
+  const wk14Rows=window.Week14Report?.()||[];
+  if(wk14Rows.length)add('算数　週テスト第14回',...wk14Rows,'動画の再生は視聴完了とは別。端末での練習と自力の結果を分けて記録。');
   if(lab25Rows.length)add('算数　田調25②',...lab25Rows,'図で練習、元の問い、別の問題を区別。説明は数字の照合と自己確認です。過去問の点やコインは変わりません。');
   if(goalRows.length)add('算数　さいごまで',...goalRows,'過去問や計算５問とは別の練習。時間は画面を開いていた目安です。');
   if(eqRows.length)add('算数　図で１問（直近120件まで）',...eqRows,'最終操作日で集計。旧「式だけ１問」を含みます。過去問の自力正解や計算５問の数には含めません。');
