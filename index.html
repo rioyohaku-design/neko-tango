@@ -7012,6 +7012,69 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 #pCards #shelf22 .shelfTools .menu small{font-size:12px}
 #pCards .cPage .cSpecial>.s25tile:last-child{margin-bottom:2px}
 </style>
+<style id="start30">
+/* 予定の入口。日付、１件の名前、始めるボタンの順。 */
+#asa .focus30{padding:16px clamp(14px,5vw,26px) 6px;text-align:center;position:relative;border-radius:24px}
+#mainScroll #asa:has(.focus30){margin-top:clamp(4px,4vh,42px)}
+#asa .date30{font-size:15px;line-height:1.3;font-weight:700;color:var(--sub);text-align:left}
+#asa .task30{position:relative}
+#asa .welcome30{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 8px}
+#asa .welcome30 svg.cat{width:clamp(62px,21vw,86px);height:auto;display:block;margin:0;overflow:visible}
+#asa .welcome30 b{position:relative;display:block;border-radius:20px;padding:8px 14px;font-size:clamp(16px,4.7vw,20px);background:#e4edff;color:#183c91;line-height:1.4}
+#asa .welcome30 b:before{content:'';position:absolute;top:52%;left:-6px;width:14px;height:12px;background:inherit;transform:skew(-28deg) rotate(-21deg)}
+#asa .focus30 h2{font-size:clamp(22px,6.6vw,28px);line-height:1.42;margin:6px 0 8px;letter-spacing:.015em;text-wrap:balance}
+#asa .focus30 p{font-size:clamp(16px,4.45vw,18px);line-height:1.55;margin:6px 0 15px;text-wrap:pretty}
+#asa .focus30 .amGo,#pCards #mToday .cGo{background:#ffda55;color:#262039;border:1px solid #f2b72b;box-shadow:0 5px 0 #d58a0c;border-radius:18px;font-size:clamp(19px,5.5vw,24px);font-weight:900;min-height:66px;line-height:1.35;gap:10px;padding:10px;display:flex;justify-content:center;align-items:center;margin:8px 0 10px}
+#asa .focus30 .amGo:before,#pCards #mToday .cGo:before{content:'';display:block;width:0;height:0;border:9px solid transparent;border-left:14px solid currentColor;border-right:0}
+#asa .task30 [data-asa=go]:after{content:'';position:absolute;inset:0;border-radius:20px}
+#asa .focus30 .amGo:active,#pCards #mToday:active .cGo{box-shadow:0 2px 0 #d58a0c;transform:none;background:#ffc936}
+#asa .focus30 button:focus-visible,#pCards #mToday:focus-visible{outline:3px solid #348aff;outline-offset:3px}
+#asa .focus30 .amRow{justify-content:center}
+#asa .focus30 .amRow button,#asa .paper30 button,#asa .focus30 .amAlt{font-size:15px;min-height:46px;color:var(--sub);text-underline-offset:4px;text-decoration:underline;padding:7px 6px;flex:0 1 auto;margin:0 auto}
+#asa .focus30 .amAlt,#asa .paper30 button{color:var(--ink)}
+#asa .paper30{display:flex;flex-wrap:wrap;justify-content:space-evenly;border-bottom:1px solid var(--rule)}
+#asa #more30{margin-top:14px}
+#asa #more30>summary{color:white;padding:9px 8px;min-height:48px;font-size:clamp(14px,4vw,16px);border:0;justify-content:center;gap:12px}
+#asa #more30>summary::after{content:'＋';font-size:18px}
+#asa #more30[open]>summary::after{content:'−'}
+#asa #more30 .extra30{padding:10px 15px}
+#asa #more30 .extra30>details:not([open])>summary::after{content:'＋'}
+#asa #more30 .extra30>details>summary{font-size:15px;min-height:48px}
+#home112:has(#more30:not([open]))>:is(#pgGo,#bagGo,#bagGoZ){display:none!important}
+#pCards #mToday{display:block;padding:16px;text-align:center}
+#pCards #mToday .cGo{margin:12px 0 4px;font-size:19px;min-height:54px}
+#pCards #mToday small{font-size:15px}
+@media (prefers-color-scheme:dark){
+ #asa .welcome30 b{background:#384873;color:#fff}
+ #asa .focus30 .amGo,#pCards #mToday .cGo{box-shadow:0 5px 0 #b2720e}
+}
+@media(max-height:680px){
+ #mainScroll #asa:has(.focus30){margin-top:4px}
+ #asa .focus30{padding:10px 13px 4px}
+ #asa .welcome30{margin:-5px 0 0}
+ #asa .welcome30 svg.cat{width:56px}
+ #asa .welcome30 b{padding:6px 11px;font-size:16px}
+ #asa .focus30 h2{font-size:21px;margin:4px 0}
+ #asa .focus30 p{margin:4px 0 9px;font-size:16px;line-height:1.4}
+ #asa .focus30 .amGo{min-height:56px;margin:7px 0}
+ #asa #more30{margin-top:6px}
+}
+@media(max-height:480px){
+ #asa .date30,#asa .welcome30 span{display:none}
+ #asa .welcome30{margin:0}
+ #asa .welcome30 b{background:none;color:var(--sub);padding:0}
+ #asa .focus30 .amGo{min-height:48px}
+}
+#asa .round30{display:block;margin-top:2px;font-size:17px;font-weight:700;color:var(--sub)}
+#asa .focus30 .amRow button{padding-left:15px;padding-right:15px}
+#asa .extra30>button[data-asa=skip]{width:100%;margin:0 0 8px}
+@media(max-width:360px){#pCards #mToday small{font-size:14px}}
+#asa #more30:not([open])>.extra30{display:none}
+#asa .focus30 .amWaiting button{font-size:16px;min-height:52px}
+#asa .focus30:not(:has(.amGo)) .amWaiting button{background:#ffda55;color:#262039}
+#asa .focus30 .amWaiting b{display:none}
+
+</style>
 </head>
 <body>
 <script id="hshaJs">
@@ -14314,7 +14377,7 @@ const math25=(()=>{
       writeLS(KKEY, { salt: m.salt, k: b64e(raw) });
       await loadData(m);
       $('phrase').value = '';
-      meow(2); catBurst(10);
+      meow(2); // はじめのボタンを写真でかくさない。
     } catch (e) {
       console.warn('unlock', e);
       lockMsg = '読みこめませんでした。電波のあるところで、もう一度押してください。';
@@ -14382,7 +14445,7 @@ const math25=(()=>{
     if (v==='main' && asaBusy) asaReturn();
   };
   const setTab = t => {
-    if (t === 'today') asaSmall = false;
+    if (t === 'today') {asaSmall=false;const more=$('more30');if(more)more.open=false;}
     if(t==='cards'){cardSubject='';cardFold=''}
     ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0;
   };
@@ -15664,7 +15727,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     const dailyCount=daily.querySelector('.ck').textContent;
     const priority=daily.classList.contains('plan21priority');
     daily.classList.remove('plan21priority');
-    daily.innerHTML='<span><b>きょうのカード</b><small>'+(priority?'おさらい入り ':'')+TODAY_N+'枚'+(paid&&ready()?' おわると <strong>＋'+ym(paid)+'</strong>':'')+'</small></span><span class="cGo">'+(dailyCount?'もう１回':'はじめる')+' ›</span>';
+    daily.innerHTML='<span><b>きょうのカード</b><small>おまかせ '+(priority?'おさらい入り ':'')+TODAY_N+'枚'+(paid&&ready()?' おわると <strong>＋'+ym(paid)+'</strong>':'')+'</small></span><span class="cGo">'+(dailyCount?'もう１回':'タップしてはじめる')+'</span>';
     start.append(daily);
     if(weak){label(weak,weakPay,'');start.append(weak)}
     if(stamp){
@@ -22125,6 +22188,61 @@ const createDataURL = function(width, height, getPixel) {
     }
   }
 
+  // 「きょう」では、端末の予定が選んだ１件にだけスタートを付ける。
+  // 紙の用意・丸つけ・休みは問題を始める操作と分けておく。
+  const todayFront30 = (now,cur,s,list,done,skipped,winter) => {
+    const iso=asaDay(now);
+    const stamp=(text,mood)=>'<div class="welcome30"><span aria-hidden="true">'+catSVG(mood,0)+'</span><b>'+esc(text)+'</b></div>';
+    let h='<div class="amBox focus30"><div class="date30">'+esc(dLabel(now))+'</div>';
+    let secondary='';
+    if(cur){
+      const exam=cur.id==='exam',paper=cur.id==='paper',held=paper&&s.hold==='paper';
+      const back=cur.btn==='つづきから';
+      const single=!!(cur.wmath||cur.wsocial||cur.id==='review'||paper);
+      const print=asaPrintTask(cur);
+      const tag=cur.optional?'ここからは自由だよ':cur.pending?'きょうは丸つけ':exam?'きょうはこの１教科':back?'途中からできるよ':held?'紙に書いてみよう':single?'きょうはこの１問':cur.wcards?'きょうはこの'+cur.wcards.length+'枚':'きょうはこれ';
+      const what=cur.files?.[0]===winterJP[0]||cur.files?.[0]==='redo'?'国語の直しと本文':exam?'問題用紙と解答用紙':'前の問題と答案';
+      const label=exam?cur.btn:held?'紙で直して比べた':back?'つづきから':paper?'紙で１問はじめる':'タップしてはじめる';
+      const title=exam?'<span>'+esc(cur.exam.e.short||cur.exam.e.school)+'　'+esc(cur.exam.s.subj)+'</span><span class="round30">'+esc(cur.exam.r.year+'年度 '+cur.exam.r.round)+'</span>':esc(cur.title);
+      let hint=cur.hint;
+      if(cur.wmath)hint=cur.wmath[1]==='g'?'図を見ながら、一歩ずつ。':'はじめはヒントなしでやってみよう。';
+      if(exam&&!cur.pending)hint=what+'を用意しよう。';
+      if(cur.wcards){
+        hint=hint.replace(/^元気なら、あとで。/,'');
+        if(!cur.optional)hint=hint.replace(/残り[0-9]+枚。$/,'');
+      }
+      if(winter.badge==='５分まで')hint='５分まで。'+hint;
+      h+='<div class="task30">'+stamp(tag,back?'happy':'wink')+'<h2 id="taskTitle30">'+title+'</h2>';
+      if(hint)h+='<p>'+esc(hint)+'</p>';
+      if(print&&!exam&&!held)h+='<p class="need30">'+what+'を使うよ。</p>';
+      if(held){
+        h+='<p class="amWhy">'+esc(cur.steps||'紙に直して、答えと比べよう。')+'</p>';
+        h+=asaBtn('paper',label,'amGo','aria-describedby="taskTitle30"')+'<small>自分のふり返りだけ。自力正解の数には入らないよ。</small>';
+      }else{
+        h+=asaBtn('go',label,'amGo','data-task="'+cur.id+'" data-day="'+iso+'" aria-describedby="taskTitle30"');
+      }
+      h+='</div>';
+      if(print){
+        h+='<div class="paper30">'+asaBtn('wait','紙がまだない','','data-task="'+cur.id+'" data-day="'+iso+'"');
+        if(exam)h+=asaBtn('record','もう解いた　記録と丸つけへ','','data-day="'+iso+'"');
+        h+='</div>';
+      }
+      h+='<div class="amRow">'+(list.length>1?asaBtn('skip','あとでやる'):'')+asaBtn('rest','今日はここまで')+'</div>';
+      if(list.length===1)secondary=asaBtn('skip','あとでやる','amAlt');
+    }else{
+      const wait=skipped.some(t=>s.wait.includes(t.id)),later=skipped.some(t=>!s.wait.includes(t.id));
+      const complete=list.length>0&&done===list.length;
+      const state=!list.length?'今日はお休み':wait&&!s.rest?'紙がきたらつづきへ':'今日はここまで';
+      const note=!list.length?winter.note:complete?'きょうの予定はおしまいだよ。':wait&&!s.rest?'紙をもらったら、下のボタンを押してね。':later&&!s.rest?'あとで、ここから始められるよ。':'ゆっくり休もう。';
+      h+=stamp(complete?'おつかれさま！':wait&&!s.rest?'紙を待っているよ':'ひとやすみ','happy');
+      h+='<h2>'+state+'</h2><p>'+esc(note)+'</p>';
+      if(!complete&&(later||s.rest&&!wait&&list.length))h+=asaBtn('resume','つづきに戻る','amAlt');
+    }
+    h+=asaWaiting(list,s);
+    if(asaError)h+='<p role="alert" class="amWarn">予定の変更を保存できなかったよ。この画面を閉じると元に戻るよ。</p>';
+    if(!asaPriv.first)h+='<p class="amWarn">予定の一部を読めなかったよ。おうちの人に聞いてね。</p>';
+    return h+'</div><details id="more30" data-day="'+iso+'"><summary>ほかの練習・記録・おうちの人へ</summary><div class="amBox extra30">'+secondary;
+  };
   const asaRender = () => {
     const box=$('asa');
     if(!D || !aesKey){box.hidden=true;box.replaceChildren();asaPriv=null;asaKeyUsed=null;return;}
@@ -22144,6 +22262,9 @@ const createDataURL = function(width, height, getPixel) {
     if(kind==='off'){
       box.innerHTML=h+'<h2>いってらっしゃい！</h2><p>今日は新しい問題はお休み。持ち物を確かめて、ゆっくり深呼吸しよう。</p></div>';return;
     }
+    if(winter){
+      h=todayFront30(now,cur,s,list,done,skipped,winter);
+    }else{
     const alt30=!winter&&sh22Day(iso,s,rule)&&(cur||window.Shiki22.done()||bundle?.steps.length)?window.Shiki22.entry(true):'';
     if(bundle)h+=m30Strip(bundle,s,cur,iso);else h+=alt30;
     if(cur?.id==='calc')calcHint114(cur,m30Load(iso));
@@ -22173,13 +22294,14 @@ const createDataURL = function(width, height, getPixel) {
     if(bundle&&alt30)h+=bundle.exam||bundle.minutes===10?'<div class="m30More"><details><summary>算数カード・図で１問</summary>'+alt30+'</details></div>':'<div class="m30More">'+alt30+'</div>';
     if(bundle&&m30Warning)h+='<p role="alert" class="amWarn">途中の記録を保存できないことがあるよ。おうちの人に伝えてね。</p>';
     h+=asaWaiting(list,s);
+    }
     if(iso<='2027-01-10')h+=Week14.tile();
     if(!s.rest && list.length && iso<'2027-01-28')h+=nekoTouan.turn()?nekoTouan.tile():firstMove.tile();
     if(!s.rest && iso==='2026-12-19' && list.some(t=>t.stepLab&&!t.done) && cur?.id!=='math')
       h+=asaBtn('stepToday','算数　カードの右はしを開く','amAlt');
     if(!winter&&!s.rest && !list.some(t=>t.id==='social5') && iso<='2026-12-25') h+=asaBtn('socialMenu','社会の５分　カードを選ぶ','amAlt');
-    if(asaError) h+='<p role="alert" class="amWarn">予定の変更を保存できなかったよ。この画面を閉じると元に戻るよ。</p>';
-    if(!asaPriv.first) h+='<p class="amWarn">予定の一部を読めなかったよ。おうちの人に聞いてね。</p>';
+    if(!winter&&asaError) h+='<p role="alert" class="amWarn">予定の変更を保存できなかったよ。この画面を閉じると元に戻るよ。</p>';
+    if(!winter&&!asaPriv.first) h+='<p class="amWarn">予定の一部を読めなかったよ。おうちの人に聞いてね。</p>';
     const preview=asaRule(asaShift(now,1));
     h+='<details '+(asaOpen?'open':'')+'><summary>'+(winter?'きょうの記録と明日の予定':'きょうの順番・量を変える')+'</summary><ol>'+list.map(t=>'<li>'+esc(t.title)+'　<small>'+esc(status(t))+'</small></li>').join('')+'</ol>';
     const tomorrow=asaDay(asaShift(now,1));
@@ -22191,7 +22313,9 @@ const createDataURL = function(width, height, getPixel) {
     if(skipped.some(t=>!s.wait.includes(t.id)) && cur)h+=asaBtn('resume','あとでやるものを戻す','amAlt');
     if(s.paper) h+=asaBtn('undoPaper','紙の直しの印を取り消す');
     h+='<div class="amRow">'+asaBtn('week','7日分の記録')+asaBtn('fold','予定を小さく')+'</div></details>'+(list.length?asaBtn('tell','おうちの人に進みを知らせる','amTell'):'')+(bundle?album114():'')+asaHome(now,list,s,cur)+'</div>';
-    const opened=Array.from(box.querySelectorAll('details[id][open]'),x=>x.id);
+    if(winter)h+='</details>';
+    const prevMore=box.querySelector('#more30');
+    const opened=prevMore&&prevMore.dataset.day!==iso?[]:Array.from(box.querySelectorAll('details[id][open]'),x=>x.id);
     box.innerHTML=h;
     for(const id of opened){const el=$(id);if(el&&box.contains(el))el.open=true;}
     box.querySelector('.amBox > details').addEventListener('toggle',e=>{if(e.target.isConnected)asaOpen=e.target.open;});
@@ -22481,6 +22605,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 130, d: '12/27', t: '理科　坂道と発芽のカード', s: '「カード」→「理科」で、まずは坂道の１問。合っていたところを残して直せるよ。次の日には別の問題も選べるよ。' },
     { id: 131, d: '12/27', t: '坂道と発芽のカードにごほうび', s: '練習と別の問題で、初めて１問終えるたびに＋10ハムコイン。ヒントを使っても、まだ分からないところに「？」を残しても、同じだよ。' },
     { id: 132, d: '12/30', t: 'カードをえらびやすくしたよ', s: '「きょうのカード」か好きな教科をえらぼう。短いセットも、カードで最後までやると１セット分のコインが入るよ。' },
+    { id: 133, d: '12/30', t: 'きょうは黄色いボタンから', s: '「きょう」を開いたら、黄色いボタンをタップ。きょうの分が終わったら、もう選ばなくていいよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -22505,7 +22630,7 @@ const createDataURL = function(width, height, getPixel) {
     try { $('newsOk').focus({ preventScroll: true }); } catch (e) {}
   };
   document.addEventListener('click', e => { if (e.target.closest('[data-news]')) showNews(true); });
-  showNews(false);
+  // 「カード」の「あたらしくなったこと」から好きなときに読む。
 }
 </script>
 <script id="bagJs">
