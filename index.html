@@ -452,6 +452,12 @@ h1{flex:1;font-size:clamp(26px,7.5vw,38px);line-height:1.05;font-weight:900;marg
 .card{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .34s cubic-bezier(.3,.7,.3,1);cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:20px}
 .card.on{transform:rotateY(180deg)}
 .card.snap{transition:none}
+/* ミニクイズでは、3D の裏面描画を使わず問題と答えを一面ずつ見せる */
+#card.miniCard31,#card.miniCard31 .face{transition:none;transform:none}
+#card.miniCard31 .front>.qt{margin-bottom:auto;text-wrap:balance}
+#card.miniCard31 .front>.qt.L{font-size:clamp(24px,8vw,40px)}
+@media(max-width:355px){#card.miniCard31 .tag{font-size:11px}#card.miniCard31 .front{padding-inline:12px}}
+#card.miniCard31:not(.on) .back,#card.miniCard31.on .front{visibility:hidden;pointer-events:none}
 .face{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:absolute;inset:0;border-radius:20px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:46px 16px 18px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 0 var(--deep);overflow-y:auto}
 .back{transform:rotateY(180deg)}
 .face>.pre{align-self:stretch;font-size:14px;font-weight:700;color:var(--sub);line-height:1.6;white-space:pre-line;word-break:break-word;text-align:left;border-bottom:1px dashed currentColor;padding-bottom:8px}
@@ -7026,7 +7032,8 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 #asa .focus30 p{font-size:clamp(16px,4.45vw,18px);line-height:1.55;margin:6px 0 15px;text-wrap:pretty}
 #asa .focus30 .amGo,#pCards #mToday .cGo{background:#ffda55;color:#262039;border:1px solid #f2b72b;box-shadow:0 5px 0 #d58a0c;border-radius:18px;font-size:clamp(19px,5.5vw,24px);font-weight:900;min-height:66px;line-height:1.35;gap:10px;padding:10px;display:flex;justify-content:center;align-items:center;margin:8px 0 10px}
 #asa .focus30 .amGo:before,#pCards #mToday .cGo:before{content:'';display:block;width:0;height:0;border:9px solid transparent;border-left:14px solid currentColor;border-right:0}
-#asa .task30 [data-asa=go]:after{content:'';position:absolute;inset:0;border-radius:20px}
+#asa .focus30 p.miniPay31{font-size:15px;color:#735029;margin:5px auto 0}
+#asa .task30 :is([data-asa=go],[data-asa=mini31]):after{content:'';position:absolute;inset:0;border-radius:20px}
 #asa .focus30 .amGo:active,#pCards #mToday:active .cGo{box-shadow:0 2px 0 #d58a0c;transform:none;background:#ffc936}
 #asa .focus30 button:focus-visible,#pCards #mToday:focus-visible{outline:3px solid #348aff;outline-offset:3px}
 #asa .focus30 .amRow{justify-content:center}
@@ -7163,7 +7170,7 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
       <button type="button" data-tab="today" aria-controls="home112"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span>きょう</span></button>
       <button type="button" data-tab="redo" aria-controls="pRedo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.4 8.4 0 1 1 1.5 7m-2-12v5.5H9"/><path d="m9 13 2.2 2.2 4.4-4.7"/></svg><span>解き直し</span></button>
       <button type="button" data-tab="cards" aria-controls="pCards"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="7" width="15" height="13" rx="2.8"/><path d="M3 15 2 6.7a2.5 2.5 0 0 1 2.4-2.8l11-1m-4.5 9h6.3m-6.3 3.5h3.6"/></svg><span>カード</span></button>
-      <button type="button" data-tab="log" aria-controls="pLog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9L14 3Z"/><path d="M13.5 3.5V9h6M8 13h8m-8 4h5"/></svg><span>過去問</span></button>
+      <button type="button" data-tab="log" aria-controls="pLog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9L14 3Z"/><path d="M13.5 3.5V9h6M8 13h8m-8 4h5"/></svg><span>丸つけ</span></button>
       <button type="button" data-tab="money" aria-controls="pMoney"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V7a2 2 0 0 1 1.6-2l11-2.2A2 2 0 0 1 18 5v3"/><rect x="3" y="7" width="18" height="14" rx="3" fill="#ffda74"/><path d="M21 11.5h-4.5a2.5 2.5 0 0 0 0 5H21" fill="#fffdf7"/><circle cx="17" cy="14" r=".8" fill="currentColor" stroke="none"/></svg><span>おさいふ</span></button>
     </div>
   <div class="scroll" id="mainScroll">
@@ -16117,10 +16124,21 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   const say = (text, mood, bounce, coat) => { $('bubble').textContent = text; setCat('playCat', mood, bounce, coat); };
   const sizeOf = t => { const s = String(t || ''); const n = s.length; return n <= 12 && !s.includes('\n') ? 'L' : n <= 44 ? 'M' : 'S'; };
   const startSession = o => {
+    $('card').classList.toggle('miniCard31',!!o.mini31);
     sess = { kind: o.kind, once:!!o.once, q: o.cards.slice(), i: 0, on: false, seen: false, answered: false, missed: [], rep: {}, total: o.cards.length, ok: 0 };
+    if(o.mini31){
+      const {day,marks}=o.mini31;
+      sess.miniDay31=day;
+      sess.i=Math.min(marks.length,sess.total-1);
+      sess.missed=sess.q.filter((c,i)=>marks[i]==='0').map(c=>c.id);
+      sess.ok=marks.split('1').length-1;
+    }
     sqInit(o);   // きょうの算数（sq）：段で解く算数だけの回は、1問ずつ完結
     show('play');
     renderCard();
+    if(o.mini31&&o.mini31.marks.length===sess.total){
+      sess.answered=true;setFlip(true);docks('dockNext');say('答えを見たら、つぎへ','norm');
+    }
   };
   const curCard = () => sess.q[sess.i];
   const docks = which => { for (const id of ['dockFlip', 'dockJudge', 'dockChoice', 'dockNext']) $(id).hidden = id !== which; };
@@ -16705,6 +16723,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     jp19.mark(c,ok,k);
     if(!via25)for (const b of $('choices').children) { const j = +b.dataset.k; if (j === c.ai) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); }
     record(ok);
+    if(sess.miniDay31)miniSave31(sess,false);
     if (jp19.inJP(c)) {
       if (!ok) say('根拠を見てみよう','think',true);
       snd('flip');setFlip(true);
@@ -16720,6 +16739,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   const finish = () => {
     if (!sess || sess.finished) return;
     if (sess.sq) { sqFinish(); return; }
+    if(sess.miniDay31)miniSave31(sess,true);
     sess.finished=true;   // きょうの算数（sq）：1問ずつの回のまとめ
     $('meterFill').style.width = '100%';
     addStamp();
@@ -19241,6 +19261,60 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   }
 
   // Daily plan data and print URLs are part of the locked materials.
+  // 講習の合間に、本人が開きたいときだけ。日課、未実施、翌日の繰り越しには含めない。
+  const break31 = day => day>='2026-12-31' && day<='2027-01-10';
+  const free31 = {
+    '2026-12-31':['rika-dobutsu','動物クイズ',[9,6,4,12,13]],
+    '2027-01-02':['ko-kigo','どの季節かな？',[4,6,9,8,1]],
+    '2027-01-04':['rika-shokubutsu','植物クイズ',[10,9,8,14,2]],
+    '2027-01-05':['rika-tentai','太陽と月',[2,9,3,11,12]],
+    '2027-01-06':['rika-sugata','水と火のクイズ',[6,2,5,11,16]],
+    '2027-01-07':['rika-junkan','血液の旅',[11,12,4,6,1]]
+  };
+  const miniKey31='tangocho-winter-mini31-v1';
+  const mini31=now=>{
+    const day=asaDay(now),item=free31[day];
+    if(!item||!break31(day))return null;
+    const [key,title,nums]=item;
+    const d=visDecks().find(x=>x.id===key);
+    if(!d)return null;
+    const cards=nums.map(n=>d.cards.find(c=>c.id===key+'-'+String(n).padStart(key==='ko-kigo'?3:2,'0')));
+    if(cards.some(c=>!c||c.ex||!Array.isArray(c.choices)||!Number.isInteger(c.answer_index)))return null;
+    const prev=readLS(miniKey31),same=prev.day===day;
+    const marks=same&&typeof prev.marks==='string'&&/^[01]{0,5}$/.test(prev.marks)?prev.marks:'';
+    const done=!!(same&&prev.done||logSt.d[dayKey(now)]?.cards);
+    return {day,title,d,cards,marks,done};
+  };
+  const miniSave31=(session,done)=>{
+    const day=session.miniDay31;
+    if(!day||day!==asaDay(new Date()))return;
+    const marks=session.q.slice(0,session.i+1).map(c=>session.missed.includes(c.id)?'0':'1').join('');
+    writeLS(miniKey31,{day,marks,done});
+  };
+  const miniStart31=m=>{
+    if(!m||m.done||view!=='main'||ui.tab!=='today'||asaBusy)return;
+    const cards=deckCards({...m.d,cards:m.cards});
+    asaBusy=true;asaOpen=false;$('mainScroll').scrollTop=0;
+    lastDeck=m.d.id;lastPart=null;
+    startSession({kind:'deck',cards,once:true,asa:true,mini31:m});
+  };
+  const miniShow31=(now,s,stamp)=>{
+    const m=mini31(now);
+    if(!m)return '';
+    if(m.done)return stamp('おつかれさま！','happy')+'<h2>今日はここまで</h2><p>カード、できたね。</p>';
+    if(s.rest)return stamp('ひとやすみ','happy')+'<h2>今日はここまで</h2><p>ゆっくり休もう。</p>'+asaBtn('resume','つづきに戻る','amAlt');
+    const n=m.marks.length;
+    const hint=n===5?'最後の答えを見て、おしまい。':n?'あと'+(5-n)+'枚でおしまい。':'５枚だけ。まちがえても増えないよ。';
+    const coin=ready()&&cardYen>0?'<p class="miniPay31">おわると ＋'+ym(cardYen)+'</p>':'';
+    return '<div class="task30">'+stamp('やりたいときだけ','wink')+'<h2 id="taskTitle30">'+esc(m.title)+'</h2><p>'+hint+'</p>'+coin+
+      asaBtn('mini31',n?'つづきから':'タップしてはじめる','amGo','data-day="'+m.day+'" aria-describedby="taskTitle30"')+
+      '</div><div class="amRow">'+asaBtn('rest','今日はここまで')+'</div>';
+  };
+  const menu31=()=>{
+    const span=document.querySelector('#main .tabs [data-tab="log"] span');
+    const name=break31(asaDay(new Date()))?'丸つけ':'過去問';
+    if(span&&span.textContent!==name)span.textContent=name;
+  };
   const winterKey='tangocho-winter-options-v1';
   const winterExam=(code,priv)=>{
     const a=code[0]==='a',e=D.exams.find(x=>x.school===(a?priv.first:priv.second));
@@ -19261,6 +19335,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     return true;
   });
   const winterPlan=(day,priv)=>{
+    if(break31(day))return ['冬期講習','-'];
     const row=priv.winter?.[day];
     if(!row||!priv.options?.[day])return row;
     const choice=readLS(winterKey)[day];
@@ -19269,6 +19344,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   };
   const winterJP=['jp25|redo','jp25|text'];
   const winterNote=(day,priv,planned)=>{
+    if(break31(day))return [free31[day]?'自由参加　'+free31[day][1]+'５枚':'お休み'];
     const [name,code]=winterPlan(day,priv);
     if(code==='-')return [name+'・お休み'];
     if(code==='j')return ['国語　25②【二】問三・直しと本文',winterJP];
@@ -19292,9 +19368,11 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     let out='';
     if(iso>='2026-12-25'&&iso<='2027-01-31'){
       out+='<h3>確かめたいこと</h3><p class="amNext">手助けを使った練習と、別の日に自分で解けた回を分けます。紙の直しは本人の申告です。しんどい日は「今日はここまで」。翌日には加えません。</p>';
-      if(iso>='2026-12-30')out+='<p class="amNext">４科は同じ年度・同じ回の初回点だけを合計。'+esc(priv.first)+'の第２回は2024年度206点、2023年度207点（各320点満点）が当時の合格最低点です。算数は問われた数まで出したか、理科は選び漏れがないかも見ます。</p>';
+      if(break31(iso))out+='<p class="amNext">1月10日までは日課をお休みします。ミニクイズは自由参加です。やらなかった分は翌日以降に足しません。</p>';
+      else if(iso>='2026-12-30')out+='<p class="amNext">４科は同じ年度・同じ回の初回点だけを合計。'+esc(priv.first)+'の第２回は2024年度206点、2023年度207点（各320点満点）が当時の合格最低点です。算数は問われた数まで出したか、理科は選び漏れがないかも見ます。</p>';
     }
     for(const day of Object.keys(priv.options||{})){
+      if(break31(day))continue;
       if(iso>day||asaDay(asaShift(now,7))<day)continue;
       const options=winterChoices(day,priv).filter(x=>!x.seen||x.code===readLS(winterKey)[day]);
       const date=day.slice(5).replace('-','/'),pick=readLS(winterKey)[day],active=options.some(x=>x.code===pick);
@@ -19577,7 +19655,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     const n=sqDay(), act='算数　自力 '+(n.sqj||0)+'問 ／ ヒントあり '+(n.sqh||0)+'問';
     return '<details id="amHome"><summary>おうちの人へ　印刷と進みぐあい</summary>'+
       '<p class="amNext">子どもが使った端末で進みぐあいを確認してください。別のスマホやパソコンでは予定が異なることがあります。</p>'+
-      winterHome(now,asaPriv)+'<div class="amLocal"><b>'+esc(asaTime(now))+' 時点　この端末</b><h3>'+done+' / '+list.length+' 件に記録あり</h3>'+
+      winterHome(now,asaPriv)+'<div class="amLocal"><b>'+esc(asaTime(now))+' 時点　この端末</b><h3>'+(break31(asaDay(now))?'決まった課題はありません':done+' / '+list.length+' 件に記録あり')+'</h3>'+
       '<p>'+esc(s.rest?'今日はここまで':cur?'いまの案内　'+cur.title:'いまの案内はありません')+'</p>'+
       '<ol>'+list.map(t=>'<li>'+esc(t.title)+'<small>'+esc(asaStatus(t,s,cur))+'</small></li>').join('')+'</ol>'+
       (!asaPriv.winter?.[asaDay(now)]&&m30On(asaDay(now))?'<p>'+esc(m30Text(asaBuild(now,asaPriv,s).bundle,s,asaDay(now)))+'</p>':'')+
@@ -22195,7 +22273,9 @@ const createDataURL = function(width, height, getPixel) {
     const stamp=(text,mood)=>'<div class="welcome30"><span aria-hidden="true">'+catSVG(mood,0)+'</span><b>'+esc(text)+'</b></div>';
     let h='<div class="amBox focus30"><div class="date30">'+esc(dLabel(now))+'</div>';
     let secondary='';
-    if(cur){
+    const offer=break31(iso)?miniShow31(now,s,stamp):'';
+    if(offer)h+=offer;
+    else if(cur){
       const exam=cur.id==='exam',paper=cur.id==='paper',held=paper&&s.hold==='paper';
       const back=cur.btn==='つづきから';
       const single=!!(cur.wmath||cur.wsocial||cur.id==='review'||paper);
@@ -22244,6 +22324,7 @@ const createDataURL = function(width, height, getPixel) {
     return h+'</div><details id="more30" data-day="'+iso+'"><summary>ほかの練習・記録・おうちの人へ</summary><div class="amBox extra30">'+secondary;
   };
   const asaRender = () => {
+    menu31();
     const box=$('asa');
     if(!D || !aesKey){box.hidden=true;box.replaceChildren();asaPriv=null;asaKeyUsed=null;return;}
     if(asaKeyUsed!==aesKey){asaPriv=null;asaLoad(aesKey);}
@@ -22305,7 +22386,8 @@ const createDataURL = function(width, height, getPixel) {
     const preview=asaRule(asaShift(now,1));
     h+='<details '+(asaOpen?'open':'')+'><summary>'+(winter?'きょうの記録と明日の予定':'きょうの順番・量を変える')+'</summary><ol>'+list.map(t=>'<li>'+esc(t.title)+'　<small>'+esc(status(t))+'</small></li>').join('')+'</ol>';
     const tomorrow=asaDay(asaShift(now,1));
-    if(asaPriv.winter?.[tomorrow])h+='<p class="amNext">あした　'+esc(winterNote(tomorrow,asaPriv,new Set())[0])+'</p>';
+    if(break31(iso)&&!break31(tomorrow))h+='<p class="amNext">あしたの分は、あした見よう。</p>';
+    else if(asaPriv.winter?.[tomorrow])h+='<p class="amNext">あした　'+esc(winterNote(tomorrow,asaPriv,new Set())[0])+'</p>';
     else h+='<p class="amNext">'+asaPeriod(iso)+'<br>あしたは「'+preview.name+'」。今日の記録で決めるよ。</p>';
     if(bundle&&s.mode)h+=asaBtn('auto30','今日の自動の予定に戻す','amAlt');
     if(winter?.choice)h+=s.mode==='one'?asaBtn('auto30','余裕があるので理科も見る','amAlt'):asaBtn('one','今日は算数だけにする','amAlt');
@@ -22376,8 +22458,14 @@ const createDataURL = function(width, height, getPixel) {
       asaSmall=false;asaPaint();$('mainScroll').scrollTop=0;return;
     }
     const {list,bundle}=asaBuild(now,asaPriv,s), t=asaChoice(list,s);
+    if(a==='mini31'){
+      if(b.dataset.day===iso&&!s.rest&&break31(iso)&&!list.length)miniStart31(mini31(now));
+      else asaPaint();
+      return;
+    }
     if(a==='winter'){
       const day=b.dataset.for,value=b.dataset.opt;
+      if(break31(day))return;
       if(!asaPriv.options?.[day]||day<iso||day>asaDay(asaShift(now,7)))return;
       if(value&&!winterChoices(day,asaPriv).some(x=>x.code===value&&!x.seen))return;
       const opts=readLS(winterKey);
@@ -22606,6 +22694,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 131, d: '12/27', t: '坂道と発芽のカードにごほうび', s: '練習と別の問題で、初めて１問終えるたびに＋10ハムコイン。ヒントを使っても、まだ分からないところに「？」を残しても、同じだよ。' },
     { id: 132, d: '12/30', t: 'カードをえらびやすくしたよ', s: '「きょうのカード」か好きな教科をえらぼう。短いセットも、カードで最後までやると１セット分のコインが入るよ。' },
     { id: 133, d: '12/30', t: 'きょうは黄色いボタンから', s: '「きょう」を開いたら、黄色いボタンをタップ。きょうの分が終わったら、もう選ばなくていいよ。' },
+    { id: 134, d: '12/31', t: '冬のミニクイズ', s: '「きょう」に黄色いボタンが出たら、気が向いたときだけ５枚。お休みの日もあるよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
