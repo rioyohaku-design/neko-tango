@@ -7080,6 +7080,33 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 #asa .focus30 .amWaiting button{font-size:16px;min-height:52px}
 #asa .focus30:not(:has(.amGo)) .amWaiting button{background:#ffda55;color:#262039}
 #asa .focus30 .amWaiting b{display:none}
+/* 次の１枚はその場で答えられる。結果と終了も一度のタップで。 */
+#done.streaming31 > :not(#stream31){display:none!important}
+#stream31{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;overflow:auto;padding:2px 2px max(12px,env(safe-area-inset-bottom))}
+#badge31{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;line-height:1.35}
+#badge31 svg{width:48px;height:48px}
+#badge31 b{font-size:19px;font-weight:900}
+#badge31 strong{display:inline-flex;align-items:baseline;font-size:18px;background:#ffdf65;color:#4e2c00;padding:6px 11px;border-radius:20px;line-height:1.2}
+#badge31 small{flex-basis:100%;text-align:center;font-size:14px}
+#nextPaper31{background:var(--paper);color:var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--deep);padding:16px 18px 24px;flex:1 0 auto;display:flex;flex-direction:column;gap:14px;min-height:152px}
+#nextPaper31 header{display:flex;align-items:center;justify-content:space-between;font-weight:800;color:var(--sub);font-size:15px}
+#kind31{border-radius:10px;background:#e5eeff;color:#1c42a3;padding:5px 11px}
+#prompt31{margin:auto;text-align:center;text-wrap:balance;font-size:clamp(19px,6vw,27px);font-weight:900}
+#prompt31.L{font-size:clamp(24px,8vw,38px)}
+#prompt31.S{font-size:18px}
+#answers31{flex:none;gap:10px}
+#answers31 button{font-size:17px;min-height:54px}
+#stream31 footer{display:flex;gap:8px;justify-content:space-between}
+#stream31 footer button{min-height:44px;flex:1;line-height:1.25;font-size:15px;font-weight:700;border-radius:12px;color:inherit;background:rgba(255,255,255,.13)}
+#stream31 button:focus-visible{outline:3px solid #ffdf65;outline-offset:-3px}
+@media(max-height:680px){
+ #stream31{gap:9px;padding-top:0}
+ #badge31 svg{width:36px;height:36px}
+ #badge31 b,#badge31 strong{font-size:16px}
+ #nextPaper31{padding:10px 13px 14px;min-height:116px;gap:8px}
+ #nextPaper31 header,#stream31 footer button{font-size:14px}
+ #answers31{gap:7px}#answers31 button{min-height:46px;font-size:16px;padding:6px 10px}
+}
 
 </style>
 </head>
@@ -7317,6 +7344,15 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 </section>
 
 <section class="view" id="done" hidden>
+  <div id="stream31" hidden>
+    <div id="badge31" role="status"></div>
+    <div id="nextPaper31">
+      <header><span id="kind31"></span><span id="count31"></span></header>
+      <div id="prompt31" aria-live="polite"></div>
+    </div>
+    <div id="answers31" class="choices" role="group" aria-labelledby="prompt31"></div>
+    <footer><button id="result31" type="button">前の結果を見る</button><button id="stop31" type="button">ここでおわる</button></footer>
+  </div>
   <div class="bar"><button class="icon" id="doneQuit" aria-label="もどる">×</button></div>
   <div class="scroll">
     <div class="donehead"><span id="doneCat"></span><h2 id="doneTitle">おわり</h2></div>
@@ -14438,6 +14474,7 @@ const math25=(()=>{
   /* ---------- screens ---------- */
   let view = 'main';
   const show = v => {
+    if(view==='done'&&v!=='done')streamToggle31(false);
     if(asaBusy&&view!==v)document.querySelectorAll('body > .party').forEach(el=>el.remove());
     view = v; for (const id of ['main', 'vview', 'play', 'done', 'calc', 'r2v']) $(id).hidden = id !== v;
     if($('sh22Offer')) {
@@ -15734,7 +15771,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     const dailyCount=daily.querySelector('.ck').textContent;
     const priority=daily.classList.contains('plan21priority');
     daily.classList.remove('plan21priority');
-    daily.innerHTML='<span><b>きょうのカード</b><small>おまかせ '+(priority?'おさらい入り ':'')+TODAY_N+'枚'+(paid&&ready()?' おわると <strong>＋'+ym(paid)+'</strong>':'')+'</small></span><span class="cGo">'+(dailyCount?'もう１回':'タップしてはじめる')+'</span>';
+    daily.innerHTML='<span><b>きょうのカード</b><small>おまかせ '+(priority?'おさらい入り ':'')+TODAY_N+'枚'+(paid&&ready()?' おわると <strong>＋'+ym(paid)+'</strong>':'')+'</small></span><span class="cGo">'+(randomRead31(TODAY_N)?'つづきから':dailyCount?'もう１回':'タップしてはじめる')+'</span>';
     start.append(daily);
     if(weak){label(weak,weakPay,'');start.append(weak)}
     if(stamp){
@@ -16124,11 +16161,13 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   const say = (text, mood, bounce, coat) => { $('bubble').textContent = text; setCat('playCat', mood, bounce, coat); };
   const sizeOf = t => { const s = String(t || ''); const n = s.length; return n <= 12 && !s.includes('\n') ? 'L' : n <= 44 ? 'M' : 'S'; };
   const startSession = o => {
-    $('card').classList.toggle('miniCard31',!!o.mini31);
+    const saved31=o.mini31||o.random31;
+    $('card').classList.toggle('miniCard31',!!saved31||lastDeck==='*today'&&o.kind==='deck');
     sess = { kind: o.kind, once:!!o.once, q: o.cards.slice(), i: 0, on: false, seen: false, answered: false, missed: [], rep: {}, total: o.cards.length, ok: 0 };
-    if(o.mini31){
-      const {day,marks}=o.mini31;
-      sess.miniDay31=day;
+    if(saved31){
+      const {day,marks}=saved31;
+      if(o.random31)sess.randomDay31=day;
+      else sess.miniDay31=day;
       sess.i=Math.min(marks.length,sess.total-1);
       sess.missed=sess.q.filter((c,i)=>marks[i]==='0').map(c=>c.id);
       sess.ok=marks.split('1').length-1;
@@ -16136,7 +16175,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     sqInit(o);   // きょうの算数（sq）：段で解く算数だけの回は、1問ずつ完結
     show('play');
     renderCard();
-    if(o.mini31&&o.mini31.marks.length===sess.total){
+    if(saved31&&saved31.marks.length===sess.total){
       sess.answered=true;setFlip(true);docks('dockNext');say('答えを見たら、つぎへ','norm');
     }
   };
@@ -16168,6 +16207,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     for (const d of deckList()) { const x = d.cards.find(y => y.id === id); if (x) return saDeck(d, x); }
     return false;
   };
+  const choicesHTML31 = c => c.choices.map((t, k) => '<button data-k="' + k + '"><b>' + 'アイウエオカ'[k] + '</b><span>' + esc(String(t).replace(/^[アイウエオカ][．.、。:：\s]+/, '')) + '</span></button>').join('');
   const renderCard = () => {
     const card = $('card');
     card.classList.add('snap'); card.classList.remove('on');
@@ -16189,7 +16229,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     if ($('pMemo')) $('pMemo').hidden = !sa;
     if (c.choices) {
       $('choices').classList.toggle('two', (!!c.fig || sa) && (c.choices.length === 2 || c.choices.length === 4) && c.choices.every(t => String(t).length <= 8));
-      $('choices').innerHTML = c.choices.map((t, k) => '<button data-k="' + k + '"><b>' + 'アイウエオカ'[k] + '</b><span>' + esc(String(t).replace(/^[アイウエオカ][．.、。:：\s]+/, '')) + '</span></button>').join('');
+      $('choices').innerHTML = choicesHTML31(c);
     }
     nstAfter(c);
     hktAfter(c);
@@ -16724,6 +16764,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     if(!via25)for (const b of $('choices').children) { const j = +b.dataset.k; if (j === c.ai) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); }
     record(ok);
     if(sess.miniDay31)miniSave31(sess,false);
+    if(sess.randomDay31)randomSave31(sess,false);
     if (jp19.inJP(c)) {
       if (!ok) say('根拠を見てみよう','think',true);
       snd('flip');setFlip(true);
@@ -16740,13 +16781,14 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     if (!sess || sess.finished) return;
     if (sess.sq) { sqFinish(); return; }
     if(sess.miniDay31)miniSave31(sess,true);
+    if(sess.randomDay31)randomSave31(sess,true);
     sess.finished=true;   // きょうの算数（sq）：1問ずつの回のまとめ
     $('meterFill').style.width = '100%';
     addStamp();
     const missN = sess.missed.length;
     if (sess.kind !== 'redo') {
       const dk = lastDeck && lastDeck[0] !== '*' ? visDecks().find(x => x.id === lastDeck) : null;
-      const tl = dk ? dk.title : lastDeck === '*today' ? 'きょうのカード' : '苦手だけ';
+      const tl = dk ? dk.title : lastDeck === '*today' ? 'きょうのカード' : lastDeck === '*mini31' ? 'ランダム５枚' : '苦手だけ';
       logDay(l => { l.cards = (l.cards || 0) + 1; l.ok = (l.ok || 0) + (sess.total - missN); l.miss = (l.miss || 0) + missN; l.decks = l.decks || {}; l.decks[tl] = (l.decks[tl] || 0) + 1; });
     }
     $('stampsDone').innerHTML = stampsHTML();
@@ -16782,7 +16824,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
       const short = sess.once && sess.total < CARD_MIN && cardYen > 0;
       if (sess.total > 0 && !short && cardYen > 0) {
         const d = lastDeck && lastDeck[0] === '*' ? null : visDecks().find(x => x.id === lastDeck);
-        got = addReward('カード　' + (d ? d.title : lastDeck === '*today' ? 'きょうのカード' : '苦手だけ'), cardYen, 'card');
+        got = addReward('カード　' + (d ? d.title : lastDeck === '*today' ? 'きょうのカード' : lastDeck === '*mini31' ? 'ランダム５枚' : '苦手だけ'), cardYen, 'card');
       }
       $('rewardBox').hidden = !(got || got === null || short);
       $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
@@ -16798,7 +16840,8 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     }
     show('done');
     setCat('doneCat', 'love', true, Math.floor(Math.random() * COATS.length));
-    snd('done'); meow(3); catRain(48);
+    snd('done'); meow(3);
+    if(!streamOffer31())catRain(48);
   };
   const leavePlay = () => { sess = null; show('main'); renderMain(); };
   const again = () => {
@@ -17388,6 +17431,10 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
 
   const TODAY_N = 10;
   const startToday = () => {
+    if(randomRead31(TODAY_N)){
+      const round=randomSet31(TODAY_N);
+      if(round){startRandom31(round);return;}
+    }
     const out = practice21.select(todayPool());
     if (!out.length) { leavePlay(); return; }
     if (!ui.mute) ac();
@@ -18800,7 +18847,11 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   $('quit').addEventListener('click', () => { if (sess && sess.sq && sess.sq.n) finish(); else leavePlay(); });   // きょうの算数（sq）：1問でも進んでいたら、まとめを出す
   $('toHome').addEventListener('click', leavePlay);
   $('doneQuit').addEventListener('click', leavePlay);
-  $('againBtn').addEventListener('click', () => asaBusy ? m30GoNext(leavePlay) : again());
+  $('againBtn').addEventListener('click', () => {
+    if(view!=='done')return;
+    if(sess?.next31){streamToggle31(true);return;}
+    if(asaBusy)m30GoNext(leavePlay);else again();
+  });
   $('againWeak').addEventListener('click', startWeak);
   $('catVidBtn').addEventListener('click', playCatVideo);
   $('card').addEventListener('click', () => { if (sess) flip(!sess.on); });
@@ -18879,6 +18930,11 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
       if (/^[0-9]$/.test(e.key) || e.key === '.' || e.key === '/') calcKey(e.key);
       else if (e.key === 'Backspace') { e.preventDefault(); calcKey('del'); }
       else if (e.key === 'Enter') { e.preventDefault(); calcKey('go'); }
+      return;
+    }
+    if(view==='done'&&!$('stream31').hidden){
+      if(/^[1-4]$/.test(e.key)&&!e.repeat)streamChoose31(+e.key-1);
+      else if(e.key==='Escape')leavePlay();
       return;
     }
     if (view !== 'play' || !sess || rs19.active()) return;
@@ -19282,7 +19338,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     if(cards.some(c=>!c||c.ex||!Array.isArray(c.choices)||!Number.isInteger(c.answer_index)))return null;
     const prev=readLS(miniKey31),same=prev.day===day;
     const marks=same&&typeof prev.marks==='string'&&/^[01]{0,5}$/.test(prev.marks)?prev.marks:'';
-    const done=!!(same&&prev.done||logSt.d[dayKey(now)]?.cards);
+    const done=!!(same&&prev.done||!marks&&logSt.d[dayKey(now)]?.cards);
     return {day,title,d,cards,marks,done};
   };
   const miniSave31=(session,done)=>{
@@ -19292,7 +19348,14 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     writeLS(miniKey31,{day,marks,done});
   };
   const miniStart31=m=>{
-    if(!m||m.done||view!=='main'||ui.tab!=='today'||asaBusy)return;
+    if(!m||view!=='main'||ui.tab!=='today'||asaBusy)return;
+    if(m.done){
+      const round=randomSet31(5);
+      if(!round)return;
+      asaBusy=true;asaOpen=false;$('mainScroll').scrollTop=0;
+      startRandom31(round);
+      return;
+    }
     const cards=deckCards({...m.d,cards:m.cards});
     asaBusy=true;asaOpen=false;$('mainScroll').scrollTop=0;
     lastDeck=m.d.id;lastPart=null;
@@ -19301,15 +19364,124 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   const miniShow31=(now,s,stamp)=>{
     const m=mini31(now);
     if(!m)return '';
-    if(m.done)return stamp('おつかれさま！','happy')+'<h2>今日はここまで</h2><p>カード、できたね。</p>';
+    if(m.done&&!s.rest){
+      const n=randomRead31(5)?.marks.length||0;
+      const hint=n===5?'最後の答えを見ると、１セットだよ。':n?'つづきはあと'+(5-n)+'枚だよ。':'国語・理科・社会をまぜて５枚。';
+      return '<div class="task30">'+stamp('おつかれさま！','happy')+'<h2 id="taskTitle30">ランダムクイズ</h2><p>'+hint+'</p>'+
+        asaBtn('mini31',n?'つづきから':'もっとやる　５枚','amGo','data-day="'+m.day+'" aria-describedby="taskTitle30"')+
+        '</div><div class="amRow">'+asaBtn('rest','今日はここまで')+'</div>';
+    }
     if(s.rest)return stamp('ひとやすみ','happy')+'<h2>今日はここまで</h2><p>ゆっくり休もう。</p>'+asaBtn('resume','つづきに戻る','amAlt');
     const n=m.marks.length;
-    const hint=n===5?'最後の答えを見て、おしまい。':n?'あと'+(5-n)+'枚でおしまい。':'５枚だけ。まちがえても増えないよ。';
+    const hint=n===5?'最後の答えを見ると、１セットだよ。':n?'あと'+(5-n)+'枚で１セット。':'まずは５枚。まちがえても増えないよ。';
     const coin=ready()&&cardYen>0?'<p class="miniPay31">おわると ＋'+ym(cardYen)+'</p>':'';
     return '<div class="task30">'+stamp('やりたいときだけ','wink')+'<h2 id="taskTitle30">'+esc(m.title)+'</h2><p>'+hint+'</p>'+coin+
       asaBtn('mini31',n?'つづきから':'タップしてはじめる','amGo','data-day="'+m.day+'" aria-describedby="taskTitle30"')+
       '</div><div class="amRow">'+asaBtn('rest','今日はここまで')+'</div>';
   };
+  // 続きは、図や前問を見なくても選べる通常のカードだけ。表示した段階では記録しない。
+  const randomKey31=n=>'tangocho-random31-'+n+'-v1';
+  const randomRead31=n=>{
+    const a=readLS(randomKey31(n));
+    return a.day===asaDay(new Date())&&Array.isArray(a.ids)&&a.ids.length===n&&new Set(a.ids).size===n&&
+      typeof a.marks==='string'&&/^[01]+$/.test(a.marks)&&a.marks.length<=n?a:null;
+  };
+  const randomSave31=(s,done)=>{
+    if(s.randomDay31!==asaDay(new Date()))return;
+    const ids=s.q.map(c=>c.id),marks=ids.slice(0,s.i+1).map(id=>s.missed.includes(id)?'0':'1').join('');
+    writeLS(randomKey31(s.total),done?{}:{day:s.randomDay31,ids,marks});
+  };
+  function randomSet31(n,previous=[]){
+    const day=asaDay(new Date()),resume=randomRead31(n),pool=new Map();
+    const blocked=new Set(previous.map(c=>c.id)),fronts=new Set(previous.map(c=>c.front.trim()));
+    for(const d of visDecks()){
+      const subject=/^(ko|kc)-/.test(d.id)?'国語':/^sh-/.test(d.id)?'社会':/^(rika|ri|rt)-/.test(d.id)?'理科':'';
+      if(!subject||d.id==='kc-nyushi')continue;
+      for(const c of d.cards){
+        if(!c.id||c.ex||c.fig||c.fig_a||c.board||c.steps||!c.q||c.q.length>48||
+          /過去問|入試|年度|20[0-9]{2}第|次の図|右の図|下の図|上の図|次の表|右の表|下の表/.test([d.title,c.src,c.q].join(' ')))continue;
+        if(!Array.isArray(c.choices)||![2,3,4].includes(c.choices.length)||!Number.isInteger(c.answer_index)||
+          c.answer_index<0||c.answer_index>=c.choices.length||c.choices.some(x=>!String(x).trim()||String(x).length>18))continue;
+        pool.set(c.id,{c,d,subject});
+      }
+    }
+    const make=x=>{
+      const card=deckCards({...x.d,cards:[x.c]})[0];
+      card.tag=x.subject+'　'+x.d.title;
+      return card;
+    };
+    if(resume&&resume.ids.every(id=>pool.has(id)))
+      return {day,marks:resume.marks,cards:resume.ids.map(id=>make(pool.get(id)))};
+    const chosen=[],seen=new Set(),recent=new Set();
+    for(const {c} of pool.values())if(rec[c.id]?.t&&asaDay(new Date(rec[c.id].t))===day)recent.add(c.q.trim());
+    // 同日に答えた問題を後回しにし、各教科から順番をくじ引き。候補を一巡しても直前のセットは除く。
+    for(const repeat of [false,true]){
+      const bins=new Map();
+      for(const x of pool.values()){
+        const q=x.c.q.trim();
+        if(blocked.has(x.c.id)||fronts.has(q)||seen.has(q)||recent.has(q)!==repeat)continue;
+        if(!bins.has(x.subject))bins.set(x.subject,[]);
+        bins.get(x.subject).push(x);
+      }
+      for(const bin of bins.values())shuffle(bin);
+      while(chosen.length<n&&bins.size){
+        for(const key of shuffle([...bins.keys()])){
+          const bin=bins.get(key),x=bin.pop(),q=x.c.q.trim();
+          if(!bin.length)bins.delete(key);
+          if(seen.has(q))continue;
+          chosen.push(x);seen.add(q);
+          if(chosen.length===n)break;
+        }
+      }
+      if(chosen.length===n)break;
+    }
+    if(chosen.length!==n)return null;
+    return {day,marks:'',cards:chosen.map(make)};
+  }
+  function startRandom31(round,k){
+    if(!round||round.day!==asaDay(new Date())){leavePlay();return;}
+    lastDeck=round.cards.length===5?'*mini31':'*today';lastPart=null;
+    startSession({kind:'deck',cards:round.cards,once:true,random31:round});
+    if(Number.isInteger(k))choose(k);
+  }
+  function streamToggle31(show){
+    $('done').classList.toggle('streaming31',show);
+    $('stream31').hidden=!show;
+    $('done').querySelector('.scroll').scrollTop=0;
+    $('stream31').scrollTop=0;
+  }
+  function streamOffer31(){
+    if(sess.kind!=='deck'||!(sess.miniDay31||sess.randomDay31||lastDeck==='*today'))return false;
+    const n=(sess.miniDay31||lastDeck==='*mini31')?5:TODAY_N;
+    if(n===5&&(!free31[asaDay(new Date())]||(sess.miniDay31||sess.randomDay31)!==asaDay(new Date())))return false;
+    const round=randomSet31(n,sess.q);
+    if(!round||round.marks)return false;
+    sess.next31=round;
+    const c=round.cards[0],pay=$('rewardBox');
+    $('badge31').innerHTML=catSVG('happy',0)+'<b>'+sess.total+'枚できた！</b>'+
+      (pay.hidden?'':$('rewardYen').textContent.startsWith('+')?'<strong>'+$('rewardYen').innerHTML+'</strong>':'<small>'+esc($('rewardNote').textContent)+'</small>');
+    $('kind31').textContent='ランダム　'+c.tag.split('　')[0];
+    $('count31').textContent='1 / '+n;
+    $('prompt31').textContent=c.front;
+    $('prompt31').className='qt '+sizeOf(c.front);
+    $('answers31').innerHTML=choicesHTML31(c);
+    $('againBtn').textContent='つぎのカードへ';
+    document.querySelectorAll('body > .party,body > .boss,body > .plus').forEach(el=>el.remove());
+    streamToggle31(true);
+    return true;
+  }
+  function streamChoose31(k){
+    if(view!=='done'||$('stream31').hidden||!sess?.finished||!sess.next31)return;
+    const round=sess.next31;
+    if(!Number.isInteger(k)||k<0||k>=round.cards[0].choices.length)return;
+    sess.next31=null;
+    startRandom31(round,k);
+  }
+  $('answers31').addEventListener('click',e=>{
+    const b=e.target.closest('[data-k]');if(b)streamChoose31(+b.dataset.k);
+  });
+  $('result31').addEventListener('click',()=>streamToggle31(false));
+  $('stop31').addEventListener('click',leavePlay);
   const menu31=()=>{
     const span=document.querySelector('#main .tabs [data-tab="log"] span');
     const name=break31(asaDay(new Date()))?'丸つけ':'過去問';
@@ -22695,6 +22867,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 132, d: '12/30', t: 'カードをえらびやすくしたよ', s: '「きょうのカード」か好きな教科をえらぼう。短いセットも、カードで最後までやると１セット分のコインが入るよ。' },
     { id: 133, d: '12/30', t: 'きょうは黄色いボタンから', s: '「きょう」を開いたら、黄色いボタンをタップ。きょうの分が終わったら、もう選ばなくていいよ。' },
     { id: 134, d: '12/31', t: '冬のミニクイズ', s: '「きょう」に黄色いボタンが出たら、気が向いたときだけ５枚。お休みの日もあるよ。' },
+    { id: 135, d: '12/31', t: 'つぎは何のカードかな？', s: 'ミニクイズや「きょうのカード」が終わると、つぎはランダム！　そのまま答えても、ここでおわってもいいよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
