@@ -6441,18 +6441,18 @@ button.imozuruChip{border:0;font:inherit;font-weight:700;min-height:44px;align-i
 #card.rs19flat>.front #fText{margin:auto 0;line-height:1.65}
 #card.rs19flat>.back #bText{font-size:clamp(21px,6vw,28px);line-height:1.45}
 #card.rs19flat>.back #bWhy{font-size:16px;line-height:1.65}
-#rs19s,#rs19dialog{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px;box-sizing:border-box}
-#rs19s{margin:0 0 12px;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.14)}
-#rs19s .rshead,#rs19dialog .rshead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px}
-#rs19s small{font-size:12px;color:var(--sub)}
-#rs19s .rsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-#rs19s .rsOpen{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:3px;min-width:0;padding:10px;color:var(--ink);background:var(--rule);border-radius:12px;border:0;line-height:1.45}
-#rs19s .rsOpen span{font-size:13px;font-weight:700;color:var(--ink)}
-#rs19s .rsOpen b{font-size:16px;flex:1}
-#rs19s .rsOpen small{font-weight:800}
-#rs19s .rsOpen[data-deck^=rs19-r]{border-top:4px solid #169989}
-#rs19s .rsOpen[data-deck^=rs19-s]{border-top:4px solid #cd8548}
-#rs19s summary{font-weight:bold;padding:13px 0 5px;font-size:14px;min-height:40px;cursor:pointer}
+:is(#rs19s,.cThinking),#rs19dialog{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px;box-sizing:border-box}
+:is(#rs19s,.cThinking){margin:0 0 12px;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+:is(#rs19s,.cThinking) .rshead,#rs19dialog .rshead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px}
+:is(#rs19s,.cThinking) small{font-size:12px;color:var(--sub)}
+:is(#rs19s,.cThinking) .rsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+:is(#rs19s,.cThinking) .rsOpen{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:3px;min-width:0;padding:10px;color:var(--ink);background:var(--rule);border-radius:12px;border:0;line-height:1.45}
+:is(#rs19s,.cThinking) .rsOpen span{font-size:13px;font-weight:700;color:var(--ink)}
+:is(#rs19s,.cThinking) .rsOpen b{font-size:16px;flex:1}
+:is(#rs19s,.cThinking) .rsOpen small{font-weight:800}
+:is(#rs19s,.cThinking) .rsOpen[data-deck^=rs19-r]{border-top:4px solid #169989}
+:is(#rs19s,.cThinking) .rsOpen[data-deck^=rs19-s]{border-top:4px solid #cd8548}
+:is(#rs19s,.cThinking) summary{font-weight:bold;padding:13px 0 5px;font-size:14px;min-height:40px;cursor:pointer}
 #rs19say:not([hidden]){width:100%;font-size:clamp(14px,4vw,18px);white-space:normal;padding:12px 4px;line-height:1.6}
 #choices[hidden],#rs19say[hidden],#rs19help[hidden]{display:none!important}
 #rs19help{flex-shrink:0;background:#fff3c4;color:#18336d;border:0;padding:8px 10px;font-weight:800;font-size:15px;min-height:44px;max-width:88px;border-radius:14px}
@@ -6945,6 +6945,72 @@ button.goal23go,#asa .goal23go,#shelf22 .goal23go{display:flex;align-items:cente
 @media(orientation:landscape) and (max-height:520px){#wk14{width:100%}#wk14 video{max-height:calc(100dvh - 92px);width:100%}#wk14 section{padding-top:3px}}
 
 
+</style>
+<style id="cardPickerStyle">#pCards .cStart{margin:6px 0 20px}
+#pCards #mToday{background:#fffdf7;color:#18213a;margin:0;border:0;padding:18px 14px;border-radius:18px;box-shadow:0 4px 0 #172f91}
+#pCards #mToday b{font-size:clamp(18px,5.4vw,23px)}
+#pCards #mToday small{color:#36486c;margin-top:6px;font-size:15px}
+#pCards #mToday strong,.cAmount,.cMathPrice,.cPrice{display:inline-block;white-space:nowrap;color:#714006;background:#ffeaac;border-radius:8px;padding:3px 6px;font-size:14px;font-weight:800;line-height:1.4}
+#pCards .cGo{background:#2145be;color:#fff;min-width:86px;text-align:center;border-radius:13px;font-size:16px;font-weight:800;padding:12px}
+#pCards .cPrompt{font-size:17px;font-weight:800;margin:0 0 8px}
+#pCards .cStart .stamps{font-size:14px;margin:13px 4px;line-height:1.5}
+#pCards .cEarned{color:#ffeb99;margin-left:auto}
+#pCards .cStart #weakAllBtn{display:flex;justify-content:space-between;align-items:center;gap:5px;background:var(--deep);color:#fff;margin:11px 0;text-align:left;padding:9px 12px;font-size:15px}
+#mainScroll #jump22:not(.cSelected){position:static;gap:7px;padding-bottom:18px}
+#jump22:not(.cSelected) button{background:var(--paper);color:var(--ink);min-height:62px;font-size:18px;box-shadow:0 3px 0 var(--deep)}
+#jump22.cSelected button[aria-expanded=true]{color:#18213a;background:#ffe38e}
+#pCards .cFold{background:var(--deep);border-radius:15px;margin-bottom:9px}
+#pCards .cFold>summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:55px;cursor:pointer;font-size:16px;font-weight:800;line-height:1.35;padding:10px 13px}
+#pCards .cFold>summary::-webkit-details-marker{display:none}
+#pCards .cFold>summary::after{content:"";flex:0 0 7px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 3px 6px}
+#pCards .cFold[open]>summary::after{transform:rotate(225deg);margin-top:7px}
+#pCards .cFold>summary>span:first-child{flex:1}
+#pCards .cFold>summary:focus-visible{outline:3px solid #f3a32a;outline-offset:-2px;border-radius:15px}
+#pCards .cFold .decks,.cSpecial{padding:0 8px 10px}
+#pCards .cFold .today{margin:0;padding-bottom:3px}
+#pCards .cPage>.cFold{background:var(--paper);color:var(--ink);box-shadow:0 2px 0 var(--deep)}
+#pCards .cPage>.cFold[open]>.decks{background:var(--rule);padding-top:8px;border-radius:0 0 15px 15px}
+#pCards .cPrice{font-size:12px;background:var(--rule);color:var(--sub)}
+#pCards .cQuick{margin:4px 0 14px}
+#pCards .cQuick h3{font-size:17px;font-weight:800;margin:0 0 8px}
+#pCards .cQuick .rsOpen{display:grid;width:100%;background:var(--paper);color:var(--ink);text-align:left;grid-template-columns:1fr auto;margin:0 0 8px;padding:11px 14px;border-radius:15px;align-items:center;gap:4px;font-size:17px;box-shadow:0 3px 0 var(--deep)}
+#pCards .cQuick small{font-size:13px;color:var(--sub);font-weight:600;grid-column:1}
+.cQuick .cAmount{grid-row:1/3;grid-column:2}
+#pCards .cReturn{width:100%;font-size:16px;font-weight:bold;color:white;min-height:48px;background:var(--deep);border-radius:12px;margin:6px 0}
+#pCards #shelf22 .shelfTools{margin:0 0 12px}
+#shelf22 .cFold{background:var(--rule);color:var(--ink)}
+#pCards #shelf22 .cFold[open]{padding:0 6px 2px}
+#pCards .cMathPrice{background:none;color:inherit;padding:0;font-size:11px;letter-spacing:-.3px}
+#pCards .cMathPrice .hcu{display:none}
+#pCards .cMathPrice strong{font-weight:900}
+#pCards .cHint{font-size:13px;line-height:1.6;font-weight:600;margin:10px 1px}
+#pCards #shelf22 .cHint{color:var(--sub)}
+#pCards .cMore>.note{font-size:13px}
+#pCards .cMore>.cFold:last-of-type{margin-bottom:14px}
+#pCards .cPage .rsgrid .rsOpen{line-height:1.4}
+#pCards :is(#ri24,#ri25,#ss24) .rsOpen:first-child{display:block;grid-column:auto;border-left-width:1px;font-size:14px}
+#pCards :is(#ri24,#ri25,#ss24) .rsOpen:first-child small{display:block}
+#pCards :is(#ri24,#ri25) .rsOpen:last-child:nth-child(even){display:block;grid-column:auto;border-left-width:1px}
+@media(max-width:355px){
+ #pCards #mToday{padding:14px 10px;gap:5px}
+ #pCards #mToday small{font-size:13px}
+ #pCards .cGo{padding:12px 7px;font-size:15px}
+ #pCards .cFold>summary{font-size:15px;gap:4px;padding:9px 10px}
+ #pCards .cQuick .rsOpen{font-size:15px;padding:10px}
+ #pCards .cPrice{font-size:11px}
+}
+#pCards .cPage>.cFold:not([open]) .cPrice{display:none}
+#pCards .cPage>.cFold[open]>summary{flex-wrap:wrap}
+#pCards .cPage>.cFold>summary>span:first-child{min-width:9em}
+#pCards .cPage>.cFold[open]>summary>.cPrice{background:#ffeaac;color:#714006}
+#pCards .cPage>.cFold[open]>summary::after{margin-left:auto}
+#pCards .cFold>.note{padding:4px 12px 12px;margin:0}
+#pCards .cSpecial .cHint{margin:0 3px 8px}
+#pCards .cFold>.cHint{padding:0 9px}
+#pCards .cPage>.s25tile{margin:0 0 10px}
+#pCards .cStart .stamps[hidden]{display:none}
+#pCards #shelf22 .shelfTools .menu small{font-size:12px}
+#pCards .cPage .cSpecial>.s25tile:last-child{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -14317,6 +14383,7 @@ const math25=(()=>{
   };
   const setTab = t => {
     if (t === 'today') asaSmall = false;
+    if(t==='cards'){cardSubject='';cardFold=''}
     ui.tab = t; saveUI(); closeSheet(); renderMain(); $('mainScroll').scrollTop = 0;
   };
 
@@ -15083,7 +15150,7 @@ function r25report(day,db){
 function r25menu(ds){
  const list=ds.filter(d=>/^rs25-r[1-6]$/.test(d.id));if(!list.length)return '';
  const test=list.some(d=>d.id==='rs25-r6');
- return '<section id="ri25"><div class="rshead"><b>理科　田調 25②</b><small>１組ずつ</small></div><div class="rsgrid">'+list.map(d=>'<button class="rsOpen" data-deck="'+esc(d.id)+'" type="button"><b>'+esc(d.title)+'</b><small>自力○ '+d.cards.filter(c=>rec[c.id]?.r==='ok').length+' / '+d.cards.length+'枚　›</small></button>').join('')+'</div><p>'+(test?'別の日は、手がかりを外してやってみよう。':'まず３問に答えたら、次の日から別の３問も出てくるよ。')+(cardYen>0?' コインは５枚の組から。':'')+'</p></section>'
+ return '<section id="ri25"><div class="rshead"><b>理科　田調 25②</b><small>１組ずつ</small></div><div class="rsgrid">'+list.map(d=>'<button class="rsOpen" data-deck="'+esc(d.id)+'" type="button"><b>'+esc(d.title)+'</b><small>自力○ '+d.cards.filter(c=>rec[c.id]?.r==='ok').length+' / '+d.cards.length+'枚　›</small></button>').join('')+'</div><p>'+(test?'別の日は、手がかりを外してやってみよう。':'まず３問に答えたら、次の日から別の３問も出てくるよ。')+'</p></section>'
 }
 function r25prepare(c){
  const active25=r25id(c.id);
@@ -15211,7 +15278,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     const list=ds.filter(d=>/^rs24-r[1-6]$/.test(d.id));if(!list.length)return '';
     const btn=d=>'<button class="rsOpen" type="button" data-deck="'+esc(d.id)+'"><b>'+esc(d.title)+'</b><small>自力○ '+d.cards.filter(c=>rec[c.id]?.r==='ok').length+' / '+d.cards.length+'枚　›</small></button>';
     const test=list.find(d=>d.id==='rs24-r6');
-    return '<section id="ri24"><div class="rshead"><b>理科　図から考える</b><small>１組ずつでいいよ</small></div><div class="rsgrid">'+list.map(btn).join('')+'</div><p>'+(test?'別の日の３問は、手がかりなしで挑戦。':'最初の３枚に答えると、次の日から新しい３問が出るよ。')+(cardYen>0?' コインは５枚の組から。':'')+'</p></section>';
+    return '<section id="ri24"><div class="rshead"><b>理科　図から考える</b><small>１組ずつでいいよ</small></div><div class="rsgrid">'+list.map(btn).join('')+'</div><p>'+(test?'別の日の３問は、手がかりなしで挑戦。':'最初の３枚に答えると、次の日から新しい３問が出るよ。')+'</p></section>';
   }
   function ri24Prepare(c){
     const card=$('card'),yes=ri24Id(c.id);
@@ -15521,7 +15588,6 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   function cardsTop22(decks){
     const panel=$('pCards'),list=Array.from(panel.querySelectorAll('.decks'));
     const groups=name=>list.filter(group=>decks.some(d=>d.group===name&&d.id===group.querySelector('.deck')?.dataset.deck));
-    const findGroup=name=>groups(name)[0];
     const [math,...rest]=groups('算数');
     if(!math)return;
     for(const block of rest){
@@ -15571,23 +15637,210 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
     show.addEventListener('change', () => { ui.showNumbers = show.checked; saveUI(); });
     offer.append(show, '数字の選択肢をはじめから出す');
     shelf.append(offer);
-    const jumps=[['算数',shelf],['国語',$('jp19s')||findGroup('国語')?.previousElementSibling],
-       ['理科',document.querySelector('#pCards [data-edo]')||$('rwinter26')||$('ri25')||$('ri24')||findGroup('理科')?.previousElementSibling||$('rs19s')],['社会',$('swinter26')||$('ss25')||$('ss24')||findGroup('社会')?.previousElementSibling]];
-    for(const [name,target] of jumps){
-      if(!target)continue;
-      const go=document.createElement('button');go.type='button';go.textContent=name;
-      go.onclick=()=>{
-        const sc=$('mainScroll');
-        sc.scrollTop+=target.getBoundingClientRect().top-sc.getBoundingClientRect().top-nav.offsetHeight-6;
-        target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
-      };
-      nav.append(go);
-    }
+    cardPicker(panel,nav,shelf,decks);
   }
+  // Show one subject at a time. Reuse the actual buttons so locked cards, partial
+  // decks, help and the learner's own records keep their original behaviour.
+  let cardSubject = '', cardFold = '';
+  function cardPicker(panel,nav,shelf,decks) {
+    const sc=$('mainScroll');
+    panel.ownerDocument.querySelectorAll('body > .party,body > .boss,body > .plus').forEach(el=>el.remove());
+    const make=(tag,cls,txt)=>{
+      const el=document.createElement(tag);el.className=cls;
+      if(txt)el.textContent=txt;
+      return el;
+    };
+    const start=make('div','cStart');
+    const daily=$('mToday'),weak=$('weakAllBtn'),stamp=panel.querySelector('.stamps');
+    const earn=(value,label='おわると')=>ready()&&value>0?label+' <strong>＋'+ym(value)+'</strong>':'';
+    const label=(b,v,l)=>{
+      if(!b)return;
+      const amount=earn(v,l);
+      if(!amount)return;
+      const tag=make('span','cAmount');tag.innerHTML=amount;
+      b.append(tag);
+    };
+    const paid=cardYen, weakPay=cardYen;
+    const dailyCount=daily.querySelector('.ck').textContent;
+    const priority=daily.classList.contains('plan21priority');
+    daily.classList.remove('plan21priority');
+    daily.innerHTML='<span><b>きょうのカード</b><small>'+(priority?'おさらい入り ':'')+TODAY_N+'枚'+(paid&&ready()?' おわると <strong>＋'+ym(paid)+'</strong>':'')+'</small></span><span class="cGo">'+(dailyCount?'もう１回':'はじめる')+' ›</span>';
+    start.append(daily);
+    if(weak){label(weak,weakPay,'');start.append(weak)}
+    if(stamp){
+      const total=cardToday();
+      if(!total&&!ui.stamps[dayKey(Date.now())])stamp.hidden=true;
+      if(total)stamp.insertAdjacentHTML('beforeend','<span class="cEarned">カードで ＋'+ym(total)+'</span>');
+      start.append(stamp);
+    }
+    const prompt=make('p','cPrompt','教科からえらぶ');
+    panel.prepend(start,prompt,nav);
+    const pages=new Map();
+    const page=(name,key)=>{
+      const body=make('div','cPage');
+      body.id='cardPage-'+key;
+      body.setAttribute('role','region');body.setAttribute('aria-label',name);
+      const btn=make('button','',name);
+      btn.type='button';btn.setAttribute('aria-controls',body.id);
+      btn.onclick=()=>select(cardSubject===name?'':name,true);
+      nav.append(btn);panel.append(body);pages.set(name,{body,btn});return body;
+    };
+    const math=page('算数','math'),jp=page('国語','lang'),ri=page('理科','science'),so=page('社会','social');
+    const more=make('div','cMore');panel.append(more);
+    const bars=[...panel.querySelectorAll(':scope > .decks')];
+    const section=(parent,key,title,nodes,amount='')=>{
+      if(!nodes.some(Boolean))return;
+      const box=make('details','cFold'),sum=make('summary','');
+      box.dataset.fold=key;
+      sum.append(make('span','',title));
+      if(amount){const badge=make('span','cPrice');badge.innerHTML=amount;sum.append(badge)}
+      box.append(sum,...nodes.filter(Boolean));parent.append(box);
+      box.open=key===cardFold;
+      box.addEventListener('toggle',()=>{
+        if(!box.isConnected)return;
+        if(!box.open){if(cardFold===key)cardFold='';return}
+        cardFold=key;
+        for(const other of panel.querySelectorAll('.cFold[open]'))if(other!==box)other.open=false;
+        if(!box.getClientRects().length)return;
+        const y=box.getBoundingClientRect().top-sc.getBoundingClientRect().top;
+        const top=cardSubject?nav.offsetHeight+6:6;
+        if(y<top || y>sc.clientHeight*.55)sc.scrollTop+=y-top;
+      });
+      return box;
+    };
+    function select(name,user){
+      cardSubject=name;
+      start.hidden=prompt.hidden=more.hidden=!!name;
+      nav.classList.toggle('cSelected',!!name);
+      for(const [s,{btn,body}] of pages){
+        const active=name===s;
+        body.hidden=!active;btn.setAttribute('aria-expanded',String(active));
+      }
+      if(user){
+        cardFold='';
+        for(const item of panel.querySelectorAll('.cFold[open]'))item.open=false;
+        sc.scrollTop=0;
+      }
+    }
+    // A single entrance for the extra exercises, separate from the decks.
+    const setPrice=earn(paid,'１セット');
+    const grouped=(parent,sel,title)=>{
+      const els=Array.from(panel.querySelectorAll(sel));
+      if(!els.length)return;
+      const wrap=make('div','cSpecial');
+      const bonus=els.find(el=>el.matches('[data-edo]')&&el.textContent.includes('＋10'));
+      if(bonus){parent.querySelector('.cQuick')?.after(bonus)}
+      const rest=els.filter(x=>x!==bonus);
+      if(!rest.length)return;
+      wrap.append(make('p','cHint','練習用（コインなし）'),...rest);
+      const box=section(parent,'extra-'+parent.id,bonus?(rest.length>1?'図と表・ねこの実験室':'ねこの実験室'):title,[wrap]);
+      (bonus||parent.querySelector('.cQuick'))?.after(box);
+    };
+    math.append(shelf);
+    const grid=shelf.querySelector('.decks'),head=shelf.querySelector('.shelfTitle');
+    head.querySelector('strong').textContent='単元からえらぶ';head.querySelector('span').remove();
+    const tools=shelf.querySelector('.shelfTools');
+    shelf.prepend(tools);
+    tools.querySelectorAll('.menu small').forEach(s=>s.textContent='');
+    const sq=$('mSansu'),calc=$('mCalc');
+    if(sq)sq.querySelector('small').innerHTML=earn(sansuYen,'１問')||'１問ずつ';
+    if(calc)calc.querySelector('small').innerHTML=calcPaid()?'きょうの分は受け取り済み':(calcYen>0?earn(calcYen+calcBonus,'１日１回'):'');
+    const picks=Array.from(shelf.children).filter(x=>x.matches('button')||x.querySelector('.goal23go'));
+    const mathMore=section(shelf,'mx','最初の一手・ねこの答案・過去問',[make('p','cHint','練習用（コインなし）'),...picks]);
+    if(mathMore)tools.after(mathMore);
+    for(const b of grid.querySelectorAll('.deck')){
+      const d=decks.find(d=>d.id===b.dataset.deck);
+      const sqMode=b.dataset.part==='sq'||(!b.dataset.part&&sqAvail()&&d.cards.every(nstHas));
+      const price=sqMode?(d.cards.filter(nstHas).every(c=>sqPaidToday(c.id))?'受け取り済み':earn(sansuYen,'１問')):setPrice;
+      if(price){const tag=make('span','cMathPrice');tag.innerHTML=price;b.append(tag)}
+    }
+    if(ready()&&sansuYen)grid.after(make('p','cHint','１問ずつのコインは、同じ問題なら１日１回だよ。'));
+    const get=s=>panel.querySelector(s);
+    const kj=get('#jp19s [data-kj25]');
+    if(kj)kj.remove();
+    const rs=$('rs19s');
+    if(rs){
+      // The same sixteen topics were listed in both the combined and subject lists.
+      for(const [subject,body,prefix] of [['理科',ri,'r'],['社会',so,'s']]){
+        const content=rs.cloneNode(true);content.id='rs19s-'+prefix;content.classList.add('cThinking');
+        for(const btn of content.querySelectorAll('[data-deck]'))if(!btn.dataset.deck.startsWith('rs19-'+prefix))btn.remove();
+        const count=content.querySelectorAll('details [data-deck]').length;
+        if(!count)continue;
+        content.querySelector('b').textContent=subject+'　考えるカード';
+        content.querySelector('summary').textContent='テーマを選ぶ（全'+count+'テーマ）';
+        section(body,'think-'+prefix,'考えるカード',[content],setPrice);
+      }
+      rs.remove();
+    }
+    if($('jp19s')){
+      const block=$('jp19s');
+      const sub=block.querySelector('.jpTop small');
+      if(sub&&setPrice)sub.innerHTML='６枚で ＋'+ym(paid);
+      jp.prepend(block);
+    }
+    for(const [body,id,title] of [[ri,'ri25','発電・水と空気・太陽と月'],[ri,'ri24','ふりこ・台風など'],[so,'ss24','資料の読み分け'],[so,'ss21','自然・産業・歴史']]){
+      const box=$(id);if(!box)continue;
+      section(body,id,title,[box],setPrice);
+    }
+    // Put the short, ordinary sets in direct reach, without copying their buttons.
+    for(const [body,ids,txt] of [[ri,['rs25-r1','rs24-r1'],'３問だけやってみる'],[so,['rs24-s1'],'資料を読んでみる']]){
+      const block=make('div','cQuick');
+      block.append(make('h3','',txt));
+      for(const id of ids){
+        const b=get('.rsOpen[data-deck="'+id+'"]');if(!b)continue;
+        label(b,paid,'');block.append(b);
+      }
+      if(block.childElementCount>1)body.prepend(block);
+    }
+    if($('mKaku'))so.append($('mKaku'));
+    const buckets=new Map();
+    for(const bar of bars){
+      const caption=bar.previousElementSibling;
+      const name=caption?.firstChild?.textContent||'ほかのカード';
+      if(caption?.classList.contains('sec'))caption.remove();
+      const body=pages.get(name)?.body||(['年号','社会の用語','憲法の穴埋め'].includes(name)?so:more);
+      for(const b of [...bar.children]){
+        const id=b.dataset.deck;
+        if(panel.querySelector('.rsOpen[data-deck="'+CSS.escape(id)+'"],.jpDeck[data-deck="'+CSS.escape(id)+'"]')){b.remove();continue}
+        const k=name==='国語'?(id.startsWith('kc-')?'ことば・文法の復習':'漢字・ことわざ・季語'):
+          name==='理科'?(id.startsWith('zu-')?'写真でえらぶ':id.startsWith('rika-')?'からだ・天気・実験など':id.startsWith('rt-')?'単元別の復習':'生物・地学・化学・物理'):
+          name==='社会'?(id.startsWith('zu-')?'絵と写真・地図記号':'地理・歴史・公民'):name;
+        if(!buckets.has(k))buckets.set(k,{body,list:make('div','decks')});
+        buckets.get(k).list.append(b);
+      }
+      bar.remove();
+    }
+    for(const [k,{body,list}] of buckets){
+      section(body,'deck-'+k,k,[list],setPrice);
+    }
+    if(kj){jp.append(kj);kj.querySelector('small').append('　コインなし')}
+    grouped(ri,'[data-edo], [data-sc27], #rwinter26',get('[data-sc27]')?'坂道と発芽・図と表・ねこの実験室':'坂道と発芽・ねこの実験室');
+    grouped(so,'#sprimes, #swinter26, #ss25',$('sprimes')?'歴代総理大臣・鎌倉仏教・過去問':'鎌倉仏教・過去問');
+    const other=panel.querySelector(':scope > .today');
+    if(other){
+      other.querySelector('.sec')?.remove();
+      section(more,'other','過去問・取り返す・おうちの人に送る',[other]);
+    }
+    const notes=Array.from(panel.querySelectorAll(':scope > .note'));
+    const exams=more.querySelector('[data-fold="deck-解いた過去問から"]')||more;
+    for(const note of notes){
+      if(note.querySelector('[data-news]'))more.append(note);
+      else if(note.textContent.includes('過去問タブ'))exams.append(note);
+      else (other||more).append(note);
+    }
+    more.append(...panel.querySelectorAll(':scope > .msg'));
+    if(!ready()) start.prepend(make('p','cHint','おさいふに保存できない状態だよ。'));
+    for(const {body} of pages.values()){
+      const back=make('button','cReturn','‹ カードのはじめにもどる');back.type='button';
+      back.onclick=()=>{select('',true);daily.focus({preventScroll:true})};
+      body.append(back);
+    }
+    select(cardSubject,false);
+  }
+
   const renderCards = () => {
     const decks = visDecks();
     let h = edoScience.tile() + winterRika.tile() + r25menu(decks) + ri24Menu(decks) + winter26.tile() + social25.tile(true) + social24Menu(decks) + social21Menu(decks) + jp19.menu(decks) + rs19.menu(decks) + todayMenuH() + '<div class="stamps">' + stampsHTML() + '</div>';
-    if (ready() && cardYen > 0) h += '<p class="lead">1セットおわるごとに<b>+' + ym(cardYen) + '</b>' + (cardToday() ? '<i class="ym">（きょう' + ym(cardToday()) + '）</i>' : '') + '</p>';
     const w = weakMix().length;
     const okN = w && w < CARD_MIN ? todayPool().all.filter(x => x.r && x.r.r === 'ok').length : 0, addN = Math.min(Math.max(0, CARD_MIN - w), okN);
     if (w) h += '<button class="btn main wide" id="weakAllBtn">苦手だけ（' + w + '枚' + (addN ? '＋おさらい' + addN + '枚' : '') + '）</button>';
@@ -15906,7 +16159,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
       say(sess.once?'どこがちがったか、見てみよう。':'だいじょうぶ、あとでもう一回出るよ', 'think', true);
     }
   };
-  const advance = () => { if (sess && sess.sq) { sqNext(); return; } sess.i++; sess.on = false; if (sess.i >= sess.q.length) finish(); else renderCard(); };
+  const advance = () => { if (!sess || sess.finished) return; if (sess.sq) { sqNext(); return; } sess.i++; sess.on = false; if (sess.i >= sess.q.length) finish(); else renderCard(); };
   const judge = ok => { if (!sess || !sess.seen) return; record(ok); advance(); };
   /* NST-START 段階カード（nst-v2）。カードに steps があるときは、補助輪の共通部品（NekoHojo 第3版）で1段ずつ解く */
   const nstHas = c => !!(c && Array.isArray(c.steps) && c.steps.length);
@@ -16402,7 +16655,9 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
 
   let cats = [];
   const finish = () => {
-    if (sess && sess.sq) { sqFinish(); return; }   // きょうの算数（sq）：1問ずつの回のまとめ
+    if (!sess || sess.finished) return;
+    if (sess.sq) { sqFinish(); return; }
+    sess.finished=true;   // きょうの算数（sq）：1問ずつの回のまとめ
     $('meterFill').style.width = '100%';
     addStamp();
     const missN = sess.missed.length;
@@ -16441,14 +16696,14 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
       try { if (window.NekoBag) window.NekoBag.done({ kind: 'deck', s: sess, n: sess.total, dk: lastDeck }); } catch (e) {}   // 推しねこバッグ：1セットに1こ
       if (lastDeck === '*today') markDaily('cards');
       let got = 0;
-      const short = sess.total < CARD_MIN && cardYen > 0;
-      if (sess.total >= CARD_MIN && cardYen > 0) {
+      const short = sess.once && sess.total < CARD_MIN && cardYen > 0;
+      if (sess.total > 0 && !short && cardYen > 0) {
         const d = lastDeck && lastDeck[0] === '*' ? null : visDecks().find(x => x.id === lastDeck);
         got = addReward('カード　' + (d ? d.title : lastDeck === '*today' ? 'きょうのカード' : '苦手だけ'), cardYen, 'card');
       }
       $('rewardBox').hidden = !(got || got === null || short);
       $('rewardYen').innerHTML = got ? '+' + ym(got) : 'できた！';
-      $('rewardNote').innerHTML = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした' : short ? CARD_MIN + '枚より少ないセットは、おこづかいなし' : '';
+      $('rewardNote').innerHTML = got ? 'おこづかいに入れたよ' : got === null ? 'おこづかいの記録ができませんでした' : short ? 'きょうの予定の練習だよ。カードで１セット終えるとコインが入るよ。' : '';
       $('tallyBox').hidden = false;
       const byId = {}; for (const c of sess.q) byId[c.id] = c;
       $('missList').innerHTML = sess.missed.map(id => { const c = byId[id]; return '<li><b>' + esc(c.back) + '</b>' + esc(String(c.front).slice(0, 60)) + '</li>'; }).join('');
@@ -17506,7 +17761,7 @@ const ri24Id=id=>r25id(id)||/^rs24-r[1-6]-\d\d$/.test(id);
   let sansuYen = 10; // きょうの算数（sq）：段で解く算数の1問ごと（同じカードはその日1回。0で止まる。おうちの人が「算数（1問）」で変えられる）
   let calcYen = 20; let calcBonus = 30; // 計算と逆算：その日の最初の1回を終えたら入る（ご家庭「つける」。30分で100円の目安、計算と逆算は5〜8分）
   let prices = [], ledger = [], xfers = [], redoYen = 50, vidYen = 10, redo2Yen = 30, tgN = 0, tgYen = 100, cardYen = 10, cardMax = 100;
-  const CARD_MIN = 5; // 5枚より少ないセットはおこづかいに数えない
+  const CARD_MIN = 5; // 苦手だけの補充・練習の案内・日課の基準。カードで選んだセットは枚数を問わない。
   // 2026-12-11 ご家庭「上限でﾊﾑｺｲﾝがもらえなくなるのはやめたい（モチベーションが下がる）。バランスは声掛けでとる」で、
   // カードのセット数の上限と、カードのおこづかいの1日の上限をなくした。下の値（cardMax・capBase など）は、保存の形を変えないために残しているだけで使わない。
   // もとの決まり：カードの1日のセット数（ご家庭「カードはやらせたいけど偏りすぎないようにしたい」）：ふだん capBase セット、解き直しが1問おわるごとに +capRedo、
@@ -22101,7 +22356,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 4, d: '12/11', t: '「白紙で」が分かりやすくなった', s: '解き直しに「きょう白紙で」「あした白紙で」のように、いつやるかが出るよ。「きょう白紙で」を押すと、白紙でやる画面が開くよ。' },
     { id: 5, d: '12/11', t: '計算の画面にメモ', s: '紙がないときは「メモ」を押すと、問題の上に指で書けるよ。つぎの問題で消えるよ。' },
     { id: 6, d: '12/11', t: '理科の解き直しに解説動画', s: '理科（2025年度第1回）の解き直しで、解説動画が見られるよ。図も動画の中に出るよ。' },
-    { id: 7, d: '12/11', t: 'カードの上限がなくなった', s: () => 'カードは何セットやってもいいよ。5枚以上のセットがおわるごとに、毎回+' + yen(cardYen) + 'ﾊﾑｺｲﾝ入るよ。' },
+    { id: 7, d: '12/11', t: 'カードの上限がなくなった', s: () => 'カードは何セットやってもいいよ。１セットおわるごとに、毎回+' + yen(cardYen) + 'ﾊﾑｺｲﾝ入るよ。' },
     { id: 8, d: '12/11', t: '12/11のカードの分', need: () => capfixN() > 0, s: () => '上限でもらえなかった' + capfixN() + 'セットの分を、おさいふに入れたよ。' },
     { id: 9, d: '12/11', t: '丸つけで答えの図', s: '理科の丸つけで、答えが図の問題は、答えの下に図が出るよ。おすと大きくなるよ。' },
     { id: 10, d: '12/11', t: 'ねこ動画からもどれるようにした', s: 'ねこ動画の「とじる」が、いつも押せるようにしたよ。動画をさわると、止まる・流れるが切りかわるよ。うまく流れないときは、つぎはほかの動画が出るよ。' },
@@ -22225,6 +22480,7 @@ const createDataURL = function(width, height, getPixel) {
     { id: 129, d: '12/27', t: '社会　写真と絵で６人に会おう', s: '「カード」→「社会」→「鎌倉時代の仏教」へ。れんこんとお坊さんに、どんなつながりが？　気になる写真を１枚めくってみよう。' },
     { id: 130, d: '12/27', t: '理科　坂道と発芽のカード', s: '「カード」→「理科」で、まずは坂道の１問。合っていたところを残して直せるよ。次の日には別の問題も選べるよ。' },
     { id: 131, d: '12/27', t: '坂道と発芽のカードにごほうび', s: '練習と別の問題で、初めて１問終えるたびに＋10ハムコイン。ヒントを使っても、まだ分からないところに「？」を残しても、同じだよ。' },
+    { id: 132, d: '12/30', t: 'カードをえらびやすくしたよ', s: '「きょうのカード」か好きな教科をえらぼう。短いセットも、カードで最後までやると１セット分のコインが入るよ。' },
   ];
   const NEWSK = 'tangocho-news-v1', NEWS_MAX = 8;
   const newsLast = () => { try { const v = JSON.parse(localStorage.getItem(NEWSK) || 'null'); return v && Number.isFinite(v.last) ? v.last : 0; } catch (e) { return 0; } };
@@ -28555,7 +28811,7 @@ const jump = w => {
   const t = TABJ[w]; if (!t || typeof s.setTab !== 'function') return;
   closePg(true);
   s.setTab(t);   // カードはタブを開くだけ（始めない）。一番上の「きょうのメニュー」が見える位置
-  if (t === 'cards') { const m = document.querySelector('#pCards .today'); if (m && m.scrollIntoView) m.scrollIntoView({ block: 'nearest' }); }
+
   const tb = document.querySelector('#main .tabs [aria-current="page"]');
   if (tb) try { tb.focus({ preventScroll: true }); } catch (e) {}
 };
